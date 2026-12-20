@@ -1,0 +1,119 @@
+# Spec: Case Flow, Data Model, Learning Engine, Modes
+Version 0.1 — Dec 19, 2026. Build from this spec; flag conflicts with CLAUDE.md.
+
+## 1. Case data model (JSON schema)
+One file per pack: `content/cases/<pack>.json`, an array of Case objects.
+Validate at build time (Vitest schema test): required fields present,
+exactly one correct option per question, image attribution present.
+
+```jsonc
+{
+  "id": "ankle-weber-001",              // stable, never reused
+  "pack": "ankle-weber",
+  "fractureType": "ankle",              // dashboard grouping key
+  "classificationSystem": "Danis-Weber",
+  "difficulty": 1,                      // 1 obvious, 2 standard, 3 subtle/borderline
+  "history": "24F, twisted ankle playing soccer, lateral ankle pain, able to bear weight with a limp.",
+  "image": {
+    "src": "/images/ankle-weber-001.webp",
+    "alt": "Mortise view ankle radiograph showing fibula fracture at joint level",
+    "views": ["mortise", "lateral"],
+    "attributionId": "attr-0001"        // must exist in ATTRIBUTION.md
+  },
+  "questions": [
+    { "kind": "locate",   "prompt": "Which region is fractured?",
+      "options": ["Distal fibula / lateral malleolus", "Medial malleolus only", "Talus", "Base of 5th metatarsal"],
+      "correctIndex": 0, "explanation": "..." },
+    { "kind": "classify", "prompt": "Danis-Weber classification?",
+      "options": ["Weber A", "Weber B", "Weber C", "Maisonneuve"],
+      "correctIndex": 1, "explanation": "..." },
+    { "kind": "decide",   "prompt": "Stability and next step?",
+      "options": ["...", "...", "...", "..."],
+      "correctIndex": 2, "explanation": "..." }
+  ],
+  "reveal": {
+    "annotations": [ { "x": 0.68, "y": 0.52, "label": "Spiral fibula fracture at syndesmosis level" } ],
+    "scienceCard": {
+      "mechanism": "...", "stability": "...", "bloodSupply": "...",
+      "healing": "...", "missRisk": "..."
+    },
+    "pearl": "B = at the joint = test stability; always check the medial side."
+  },
+  "tags": ["syndesmosis", "stress-test"],
+  "sources": [ { "label": "StatPearls: Ankle Fractures", "url": "https://..." } ]
+}
+```
+Annotation x/y are normalized 0-1 coordinates on the image so overlays
+survive resizing. Options order is shuffled at runtime; correctIndex refers
+to authored order.
+
+## 2. Case screen flow (Learn mode, the core loop)
+States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
+1. FILM: X-ray fills width; pinch zoom + pan; brightness/contrast sliders
+   (CSS filters); history card above; view switcher if multiple views.
+   "Begin questions" button. No timer in Learn mode.
+2. Q1/Q2/Q3: one question per screen, film stays visible (shrinks to top
+   half on phone). Four options, large tap targets. Selecting locks the
+   answer, shows correct/incorrect + one-line explanation, then Continue.
+   No going back (retrieval practice; changing answers teaches guessing).
+3. REVEAL: annotated film (annotation pins toggleable), science card in
+   five labeled rows, pearl highlighted, sources collapsed at bottom.
+4. CONFIDENCE: "How sure were you overall?" Guessed / Fairly sure /
+   Certain. One tap, then auto-advance.
+5. NEXT: next case or set summary (score, accuracy by type, streak).
+
+Scoring: per-question correct/incorrect; case score = Q2+Q3 weighted most
+(classify + decide are the skills; Q1 is warm-up). Store per-case history:
+attempts, last result, confidence, next due date.
+
+## 3. Spaced repetition rules
+Simplified SM-2 style intervals, stored per case in localStorage:
+- Wrong on Q2 or Q3, OR confident-and-wrong: due tomorrow (interval 1d),
+  ease resets.
+- Correct but "guessed": due in 2 days.
+- Correct + fairly sure: interval x2 (1→3→7→14 days).
+- Correct + certain, 3rd consecutive: retire to 30-day maintenance.
+- Daily set composition (5 cases): due reviews first (oldest first),
+  then weakness-targeted new cases (lowest accuracy type), then new
+  cases in pack order. Never serve the same case twice in one day.
+- Streak: consecutive calendar days with a completed daily set.
+All scheduler logic pure functions + Vitest tests (no Date.now inside;
+inject today).
+
+## 4. Dashboard
+- Streak, total cases, overall accuracy.
+- Accuracy by fractureType (bar per type, min 5 attempts to display %).
+- Due today count; "confident and wrong" list (the danger zone) with
+  one-tap review.
+- Pack progress: seen/total per pack.
+
+## 5. Modes
+- Learn: flow above, untimed, full teaching reveal.
+- Rounds: 10 cases, 45s/case soft timer (visual only, no lockout),
+  Q2+Q3 only, no explanations until end summary with per-case review
+  links into Learn reveal. Shareable score card (text summary; no account).
+- Browse: reference page per classification system from
+  `content/browse/<system>.json`: criteria table, schematic diagram,
+  classic example case links, pearls, sources. Bookmarkable routes
+  (/browse/weber). This is the SEO/share surface.
+- Compare: two films side by side (stacked on phone), one question
+  ("Which ankle is unstable?"), reveal explains the discriminating
+  feature. Data: pairs referencing existing case ids + prompt + explanation.
+
+## 6. Home screen
+"Start Today's Cases" primary button (shows due count), streak flame,
+accuracy-by-type mini bars, pack list with progress, mode entries
+(Rounds/Browse/Compare), footer disclaimer + attribution link.
+
+## 7. Persistence (localStorage v1)
+Key `ft:v1`: { streak: {count, lastDay}, cases: { [id]: {attempts,
+lastCorrect, confidence, intervalDays, dueDate} }, settings }.
+Versioned key; migration function on load; export/import JSON button in
+settings (user owns their data; also the future study-data bridge).
+
+## 8. Acceptance criteria for v1 case engine
+- 5 placeholder cases playable end-to-end on a phone viewport.
+- Scheduler unit tests pass (wrong→1d, confident-wrong→1d, retire path).
+- Case schema validation test fails loudly on missing attribution/sources.
+- Offline: after first load, daily set works with network off (PWA cache).
+- Disclaimer visible on home + reveal; attribution page reachable.
