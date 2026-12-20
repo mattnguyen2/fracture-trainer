@@ -49,7 +49,8 @@ describe("browse", () => {
 
   it("flags cases still waiting on a licensed image", () => {
     const pending = browseItems(cases, emptyProgress(), null).filter((i) => i.pendingImage).map((i) => i.id);
-    expect(pending.sort()).toEqual(["clavicle-allman-003", "distal-radius-003"]);
+    const placeholders = cases.filter((c) => JSON.stringify(c.image).includes("placeholder-do-not-ship")).map((c) => c.id);
+    expect(pending.sort()).toEqual(placeholders.sort());
   });
 
   it("status: new, right, wrong, danger (confident and wrong wins)", () => {
@@ -113,6 +114,6 @@ describe("progress export / import", () => {
   });
 
   it("export file name carries the day", () => {
-    expect(exportFileName("2026-12-19")).toBe("fracture-trainer-progress-2026-12-19.json");
+    expect(exportFileName("2026-12-19")).toBe("fracturely-progress-2026-12-19.json");
   });
 });

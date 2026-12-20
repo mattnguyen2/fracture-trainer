@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { APP_NAME } from "@/lib/brand";
 import { loadAttribution, loadCases } from "@/lib/content";
 import { hasPendingFilm, shippedAttributionIds } from "@/lib/films";
 
-export const metadata = { title: "Image credits · Fracture Classification Trainer" };
+export const metadata = { title: "Image credits" };
 
 /**
  * Full credits for every film the app shows (primary images and every view). Case screens show
@@ -22,7 +23,7 @@ export default function AttributionPage() {
       <h1 className="text-2xl font-semibold">Image credits and licenses</h1>
       <p className="text-zinc-400">
         Every image is public domain, openly licensed, or an original drawing. Classification for teaching by
-        Fracture Classification Trainer; no endorsement implied. Each case also shows its image credit after the
+        {` ${APP_NAME}`}; no endorsement implied. Each case also shows its image credit after the
         answers are revealed.
       </p>
       {pending > 0 && (

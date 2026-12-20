@@ -3,6 +3,7 @@
 // into the Learn reveal and offers a text score card to share.
 // Pure: no clock, no storage, no Math.random. The component injects rng and elapsed time.
 
+import { APP_NAME } from "./brand";
 import { hasPendingFilm } from "./films";
 import { permutation } from "./shuffle";
 import type { Case } from "./types";
@@ -130,7 +131,7 @@ export function caseGlyph(r: RoundRecord): string {
 export function shareText(records: RoundRecord[], url?: string): string {
   const s = summarizeRound(records);
   const lines = [
-    "Fracture Trainer Rounds",
+    `${APP_NAME} Rounds`,
     `${s.casesCorrect}/${s.cases} cases right (classify ${s.classifyCorrect}/${s.cases}, decide ${s.decideCorrect}/${s.cases})`,
     `Avg ${s.avgSeconds}s per case`,
     records.map(caseGlyph).join(""),

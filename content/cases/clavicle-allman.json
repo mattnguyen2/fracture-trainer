@@ -167,12 +167,19 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 3,
-    "history": "A 29-year-old man is brought to the emergency department after a high-energy motorcycle crash. He has severe pain at the inner end of the right collarbone, difficulty swallowing, and venous congestion in the neck. The skin is closed, radial pulse is 2+, and hand sensation and motion are intact. He is breathing comfortably with normal oxygen saturation. A chest and clavicle radiograph is shown.",
+    "history": "A 29-year-old man is brought to the emergency department after a high-energy motorcycle crash. He has severe pain at the inner end of the left collarbone. The skin is closed but tented over the medial fragment, radial pulse is 2+, and hand sensation and motion are intact. He is breathing comfortably with normal oxygen saturation. An AP radiograph of the left shoulder/clavicle is shown.",
     "image": {
       "src": "/images/clavicle-allman-003.webp",
-      "alt": "chest/clavicle film with medial clavicle injury; CT slot, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP left shoulder/clavicle, displaced medial-third clavicle fracture",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/clavicle-allman-003.webp",
+          "alt": "AP left shoulder/clavicle, displaced medial-third clavicle fracture",
+          "attributionId": "attr-0115"
+        }
+      ],
+      "attributionId": "attr-0115"
     },
     "questions": [
       {
@@ -185,7 +192,7 @@
           "Medial third of the clavicle at the sternoclavicular region"
         ],
         "correctIndex": 3,
-        "explanation": "Pain at the inner collarbone with dysphagia and venous congestion localizes to the medial third and sternoclavicular region, where posterior displacement threatens mediastinal structures. Middle and distal fractures would not explain the neck symptoms. The humeral head is lateral and would present with shoulder deformity."
+        "explanation": "Pain at the inner collarbone with skin tenting over the medial fragment localizes to the medial third and sternoclavicular region, where posterior displacement threatens mediastinal structures. Middle and distal fractures would not present at the inner end. The humeral head is lateral and would present with shoulder deformity."
       },
       {
         "kind": "classify",

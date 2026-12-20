@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fracturely
 
-## Getting Started
+A free, educational web app that teaches fracture classification to medical students.
+See a public-domain or openly licensed X-ray with a short history, answer Locate, Classify
+and Decide, then get an annotated reveal with a science card and a one-line pearl.
 
-First, run the development server:
+> Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.
 
+## Modes
+- **Learn**: a daily set of 5 cases with spaced repetition and a confidence tap after each case.
+- **Rounds**: 10 quick-fire cases, a 45-second soft timer, scored at the end.
+- **Browse**: every case by pack; study any case with the full reveal.
+- **Progress** and **Settings**: accuracy by type, the danger zone (confident and wrong), and progress export/import.
+
+No accounts, no ads, no tracking of individuals. Progress stays in your browser. Works offline
+after the first visit (installable PWA).
+
+## Images and sources
+Every image is public domain or openly licensed and has a row in [ATTRIBUTION.md](ATTRIBUTION.md).
+Every case carries its sources in `content/cases/*.json`.
+
+## Development
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
+npm test               # Vitest: scheduler, scoring, content validation
+npm run check:launch   # fails if any case still lacks a licensed image
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js (App Router), TypeScript, Tailwind CSS. Cases are data under `content/`; specs under `specs/`.

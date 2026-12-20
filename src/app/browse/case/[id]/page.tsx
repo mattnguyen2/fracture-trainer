@@ -20,9 +20,9 @@ async function find(params: Promise<{ id: string }>) {
 // Title names the pack, never the answer.
 export async function generateMetadata({ params }: PageProps<"/browse/case/[id]">) {
   const found = await find(params);
-  if (!found) return { title: "Case not found · Fracture Classification Trainer" };
+  if (!found) return { title: "Case not found" };
   const n = found.inPack.indexOf(found.c) + 1;
-  return { title: `${found.pack.title} case ${n} · Browse · Fracture Classification Trainer` };
+  return { title: `${found.pack.title} case ${n} · Browse` };
 }
 
 export default async function StudyPage({ params }: PageProps<"/browse/case/[id]">) {

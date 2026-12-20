@@ -1,6 +1,7 @@
 // localStorage persistence (specs/case-flow.md §7). Parsing and migration are pure;
 // only readProgress/writeProgress touch the browser.
 
+import { APP_NAME } from "./brand";
 import type { CaseProgress, Progress } from "./types";
 
 export const STORAGE_KEY = "ft:v1";
@@ -86,6 +87,7 @@ export function writeProgress(p: Progress): void {
 // Export / import (spec §7): the learner owns their data. Pure; the settings page does the
 // file download, file reading and the final writeProgress.
 
+/** Data identifier inside export files. Not the display name: kept so older exports still import. */
 export const EXPORT_APP = "fracture-trainer";
 /** Largest import accepted. A full pack history is a few KB; this only stops accidents. */
 export const MAX_IMPORT_BYTES = 1_000_000;
@@ -104,9 +106,9 @@ export function exportProgress(progress: Progress, exportedAt: string): string {
   return JSON.stringify(data, null, 2);
 }
 
-/** File name for an export, e.g. fracture-trainer-progress-2026-12-19.json. */
+/** File name for an export, e.g. fracturely-progress-2026-12-19.json. */
 export function exportFileName(day: string): string {
-  return `fracture-trainer-progress-${day}.json`;
+  return `${APP_NAME.toLowerCase()}-progress-${day}.json`;
 }
 
 export type ImportResult =
@@ -127,7 +129,7 @@ export function parseImport(text: string, knownCaseIds: Set<string>): ImportResu
     return { ok: false, error: "This file is not valid JSON." };
   }
   if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return { ok: false, error: "This file does not look like Fracture Trainer progress." };
+    return { ok: false, error: `This file does not look like ${APP_NAME} progress.` };
   }
   const outer = data as Record<string, unknown>;
   if (outer.app !== undefined && outer.app !== EXPORT_APP) {
@@ -135,7 +137,7 @@ export function parseImport(text: string, knownCaseIds: Set<string>): ImportResu
   }
   const raw = (outer.app === EXPORT_APP ? outer.progress : outer) as Record<string, unknown> | undefined;
   if (!raw || typeof raw !== "object" || (typeof raw.cases !== "object" && typeof raw.streak !== "object")) {
-    return { ok: false, error: "This file does not look like Fracture Trainer progress." };
+    return { ok: false, error: `This file does not look like ${APP_NAME} progress.` };
   }
   if (raw.version !== undefined && raw.version !== 1) {
     return { ok: false, error: "This file was made by a newer version of the app. Update, then try again." };

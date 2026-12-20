@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { APP_NAME } from "@/lib/brand";
 import type { CaseSummary, PackSummary, Summary } from "@/lib/dashboard";
 import { Bar, Flame, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
 import { useSummary } from "@/components/useSummary";
@@ -25,7 +26,7 @@ export function HomeScreen({ cases, packs }: Props) {
     <main className="flex flex-1 flex-col gap-7 px-4 pt-6 pb-6">
       <header className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Fracture Trainer</p>
+          <p className="text-sm font-medium uppercase tracking-widest text-amber-500">{APP_NAME}</p>
           <h1 className="mt-1 text-2xl font-semibold leading-tight">Read the film. Name the pattern. Make the call.</h1>
         </div>
         <Link

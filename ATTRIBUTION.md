@@ -24,11 +24,13 @@ Inspect for identifiers (name/date/accession/face/tattoo/logo); strip EXIF.
 | attr-0111 | /images/proximal-humerus-neer-003.webp | Neer 4-part proximal humerus fracture, Fig. 1 | Lim J-H et al. | https://pmc.ncbi.nlm.nih.gov/articles/PMC11050512/ | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | Figure JPG (panels A and B) converted to lossy WebP; all metadata stripped (EXIF/XMP/ICC); not resized (741x295); panel labels left unaltered | Mathew / faculty TBD | 2026-12-19 |
 | attr-0112 | /images/clavicle-allman-001.webp | Typische mittlere Klavikulafraktur 39W | Hellerhoff | https://commons.wikimedia.org/wiki/File:Typische_mittlere_Klavikulafraktur_mit_verkippten_Kleinfragmenten_39W_-_CR_-_001.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | JPG converted to lossy WebP; all metadata stripped (EXIF/XMP/ICC); resized from 1741x618 to 1600x568; adaptation shared under CC BY-SA 4.0 | Mathew / faculty TBD | 2026-12-19 |
 | attr-0113 | /images/clavicle-allman-002.webp | Processus conoideus der Klavikula 64M | Hellerhoff | https://commons.wikimedia.org/wiki/File:Processus_conoideus_der_Klavikula_bei_Klavikulafraktur_64M_-_CR_pa_-_001.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0 | JPG converted to lossy WebP; all metadata stripped (EXIF/XMP/ICC); not resized (795x432); adaptation shared under CC BY-SA 4.0 | Mathew / faculty TBD | 2026-12-19 |
+| attr-0114 | /images/distal-radius-003.webp | Intra-articular distal radius fracture, Fig. 1 | French JM, Assiotis A, Uppal HS | https://pmc.ncbi.nlm.nih.gov/articles/PMC7849924/ | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | Panels cropped to remove screenshot handles and reassembled, converted to WebP, EXIF stripped; burned-in white arrows retained | Mathew / faculty TBD | 2026-12-19 |
+| attr-0115 | /images/clavicle-allman-003.webp | Displaced medial-end clavicle fracture, Fig. 1 | Pokle S et al. | https://doi.org/10.7759/cureus.57743 | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0 | Burned-in red arrow inpainted/removed, converted to WebP, EXIF stripped | Mathew / faculty TBD | 2026-12-19 |
 
 ## Credit line format (display on image / reveal screen)
 "[Title]" by [Author], via [Source], licensed under [License + version]
 ([license URL]). Changes: [none / cropped / annotated]. Classification
-for teaching by Fracture Classification Trainer; no endorsement implied.
+for teaching by Fracturely; no endorsement implied.
 
 ## Source-specific notes
 - FracAtlas: cite Abedeen et al., Scientific Data 2023; figshare DOI

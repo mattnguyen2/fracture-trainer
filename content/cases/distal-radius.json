@@ -163,12 +163,19 @@
     "fractureType": "distal-radius",
     "classificationSystem": "Colles vs Smith",
     "difficulty": 3,
-    "history": "A 45-year-old woman is evaluated after falling on her dominant right wrist. Closed reduction was performed in the emergency department, and post-reduction radiographs show radial shortening of 4 mm, dorsal tilt of 14 degrees, and an intra-articular step-off of 3 mm. The skin is closed, fingers are pink, and sensation is intact in all digits. She works as a dental hygienist. Post-reduction PA and lateral wrist radiographs are shown.",
+    "history": "A 45-year-old woman is evaluated after falling on her dominant right wrist. PA and lateral wrist radiographs are shown. Closed reduction was performed in the emergency department; post-reduction measurements show radial shortening of 4 mm, dorsal tilt of 14 degrees, and an intra-articular step-off of 3 mm. The skin is closed, fingers are pink, and sensation is intact in all digits. She works as a dental hygienist.",
     "image": {
       "src": "/images/distal-radius-003.webp",
-      "alt": "post-reduction PA/lateral wrist with measurements annotated, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "PA and lateral right wrist, intra-articular distal radius fracture with radial shortening and dorsal comminution",
+      "views": [
+        {
+          "label": "PA / lateral",
+          "src": "/images/distal-radius-003.webp",
+          "alt": "PA and lateral right wrist, intra-articular distal radius fracture with radial shortening and dorsal comminution",
+          "attributionId": "attr-0114"
+        }
+      ],
+      "attributionId": "attr-0114"
     },
     "questions": [
       {

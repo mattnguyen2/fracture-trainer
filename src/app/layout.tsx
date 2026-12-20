@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Disclaimer } from "@/components/Disclaimer";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,10 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fracture Classification Trainer",
-  description: "Free educational fracture classification practice for medical students. Not for clinical use.",
-  applicationName: "Fracture Trainer",
-  appleWebApp: { capable: true, title: "Fracture Trainer", statusBarStyle: "black-translucent" },
+  // Pages set a short title ("Learn"); the template adds the app name.
+  title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
+  description: APP_DESCRIPTION,
+  applicationName: APP_NAME,
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "black-translucent" },
   icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
