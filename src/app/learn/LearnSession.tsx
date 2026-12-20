@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FilmViewer } from "@/components/FilmViewer";
 import { localDay } from "@/lib/dates";
+import { parseReviewIds } from "@/lib/dashboard";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
@@ -26,6 +27,8 @@ interface Session {
   /** Today's set was already completed earlier today; `extra` is an optional practice set. */
   doneToday: boolean;
   extra: string[];
+  /** One-tap review from the dashboard (?review=ids): not the daily set, so no streak credit. */
+  review: boolean;
 }
 
 function shuffles(ids: string[], byId: Map<string, Case>): Session["order"] {
@@ -60,9 +63,11 @@ export function LearnSession({ cases, credits }: Props) {
   useEffect(() => {
     const today = localDay(new Date());
     const progress = readProgress();
-    const ids = buildDailySet(cases, progress, today);
+    const reviewIds = parseReviewIds(window.location.search, new Set(byId.keys()));
+    const review = reviewIds.length > 0;
+    const ids = review ? reviewIds : buildDailySet(cases, progress, today);
     // A daily set is one set: once it is completed today, offer more practice instead of starting another.
-    const doneToday = progress.streak.lastDay === today;
+    const doneToday = !review && progress.streak.lastDay === today;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage, the local date and Math.random exist only in the browser; reading them after hydration avoids a server/client mismatch
     setSession({
       today,
@@ -71,6 +76,7 @@ export function LearnSession({ cases, credits }: Props) {
       order: shuffles(ids, byId),
       doneToday,
       extra: doneToday ? ids : [],
+      review,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- build the set once per visit
   }, []);
@@ -97,7 +103,7 @@ export function LearnSession({ cases, credits }: Props) {
     const nextFlow = flowReducer(flow, { type: "confidence", confidence }, keyFor);
     const rec = nextFlow.records[nextFlow.records.length - 1];
     let progress = recordAttempt(session.progress, rec.caseId, { correct: rec.correct, confidence }, session.today);
-    if (nextFlow.phase === "summary") progress = { ...progress, streak: updateStreak(progress.streak, session.today) };
+    if (nextFlow.phase === "summary" && !session.review) progress = { ...progress, streak: updateStreak(progress.streak, session.today) };
     writeProgress(progress);
     setSession({ ...session, progress });
     setTimeout(() => {
@@ -378,7 +384,7 @@ function Summary({
 
   return (
     <main className="flex flex-col gap-5 px-4 pt-8 pb-6">
-      <h1 className="text-2xl font-semibold">Set complete</h1>
+      <h1 className="text-2xl font-semibold">{session.review ? "Review complete" : "Set complete"}</h1>
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-zinc-800 p-4">
           <p className="text-xs uppercase tracking-wider text-zinc-500">Score</p>

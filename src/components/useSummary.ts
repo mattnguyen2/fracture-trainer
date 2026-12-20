@@ -1,0 +1,27 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { summarize, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
+import { localDay } from "@/lib/dates";
+import { readProgress } from "@/lib/storage";
+
+/**
+ * Progress summary for the home screen and dashboard. Null until mounted: progress lives in
+ * localStorage and "today" is the device's local day, neither of which exists at build time.
+ * Re-reads when the tab becomes visible again (e.g. after finishing a set in another tab).
+ */
+export function useSummary(cases: CaseSummary[], packs: PackSummary[]): Summary | null {
+  const [summary, setSummary] = useState<Summary | null>(null);
+  useEffect(() => {
+    const refresh = () => setSummary(summarize(cases, packs, readProgress(), localDay(new Date())));
+    refresh();
+    const onVisible = () => document.visibilityState === "visible" && refresh();
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, [cases, packs]);
+  return summary;
+}

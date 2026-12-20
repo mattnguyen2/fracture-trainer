@@ -6,7 +6,7 @@ import { filmsFor } from "./films";
 import type { Case } from "./types";
 
 /** Pages that make up the app shell. Case content is rendered into these at build time. */
-export const SHELL_PAGES = ["/", "/learn", "/attribution"] as const;
+export const SHELL_PAGES = ["/", "/learn", "/dashboard", "/attribution"] as const;
 
 /** Install and home-screen assets, served from public/ (plus the generated manifest). */
 export const SHELL_ASSETS = [
