@@ -36,7 +36,7 @@ are the builder: code, tests, commits. Mathew makes product decisions.
    bonus. Test at 390px width before calling anything done.
 
 ## Stack (settled — do not re-litigate; log changes in DECISIONS.md)
-- React + Vite + TypeScript + Tailwind CSS, single-page app
+- Next.js (App Router) + TypeScript + Tailwind CSS
 - PWA: installable, offline caching of downloaded packs
 - Hosting: Vercel free tier, auto-deploy from GitHub main
 - Data: JSON files in repo; images compressed WebP/JPG in repo (or free CDN)
