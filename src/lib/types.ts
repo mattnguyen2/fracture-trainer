@@ -18,6 +18,16 @@ export interface Annotation {
   x: number;
   y: number;
   label: string;
+  /** Label of the view the pin sits on; omitted = the primary film (image.src). */
+  view?: string;
+}
+
+/** One film in the view switcher. */
+export interface ImageView {
+  label: string;
+  src: string;
+  alt: string;
+  attributionId: string;
 }
 
 export interface ScienceCard {
@@ -43,7 +53,8 @@ export interface Case {
   image: {
     src: string;
     alt: string;
-    views: string[];
+    /** Every film in switcher order; empty = just the image above. Must include image.src when non-empty. */
+    views: ImageView[];
     attributionId: string;
   };
   questions: [Question, Question, Question];

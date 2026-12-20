@@ -1,18 +1,28 @@
 "use client";
 
 import { useRef, useState, type PointerEvent } from "react";
+import type { Film } from "@/lib/films";
 import type { Annotation } from "@/lib/types";
 
 interface Props {
-  src: string;
-  alt: string;
+  /** Films in switcher order (from filmsFor). One film = no switcher. */
+  films: Film[];
+  /** Film shown first (the primary film, image.src). */
+  initialIndex?: number;
+  /** attributionId -> credit line. */
+  credits: Record<string, string>;
   /** Shrink to the top part of the screen (questions) instead of filling width. */
   compact?: boolean;
+  /** Show annotation pins (reveal only). */
+  withPins?: boolean;
+}
+
+interface FilmProps {
+  src: string;
+  alt: string;
+  compact: boolean;
   annotations?: Annotation[];
   credit?: string;
-  views?: string[];
-  /** Image not licensed yet (placeholder-do-not-ship): show a panel instead of the file. */
-  pending?: boolean;
 }
 
 const MIN_SCALE = 1;
@@ -24,30 +34,61 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
  * brightness/contrast via CSS filters, optional toggleable annotation pins.
  * Pins are positioned in % of the image box, so normalized 0-1 coordinates survive resizing and zoom.
  */
-export function FilmViewer(props: Props) {
-  if (props.pending) return <PendingImage alt={props.alt} compact={props.compact} views={props.views} />;
-  return <ZoomableFilm {...props} />;
-}
-
-function PendingImage({ alt, compact, views }: { alt: string; compact?: boolean; views?: string[] }) {
+export function FilmViewer({ films, initialIndex = 0, credits, compact = false, withPins = false }: Props) {
+  const [index, setIndex] = useState(initialIndex);
+  const film = films[Math.min(index, films.length - 1)];
   return (
-    <figure className="flex flex-col gap-2">
-      <div
-        role="img"
-        aria-label={`Image pending license check. Intended image: ${alt}`}
-        className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-900 px-6 text-center ${
-          compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58dvh]"
-        }`}
-      >
-        <p className="text-sm font-semibold uppercase tracking-widest text-amber-500">Image pending license check</p>
-        {!compact && <p className="text-sm text-zinc-400">Intended film: {alt}</p>}
-      </div>
-      {views && views.length > 0 && <p className="text-xs text-zinc-500">View: {views.join(", ")}</p>}
-    </figure>
+    <div className="flex flex-col gap-2">
+      {films.length > 1 && (
+        <div role="tablist" aria-label="Views" className="flex gap-2 overflow-x-auto">
+          {films.map((f, i) => (
+            <button
+              key={f.src}
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              onClick={() => setIndex(i)}
+              className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm ${
+                i === index ? "border-amber-500 bg-amber-500 font-semibold text-zinc-950" : "border-zinc-700 bg-zinc-900 text-zinc-200"
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {film.pending ? (
+        <PendingImage alt={film.alt} compact={compact} />
+      ) : (
+        <ZoomableFilm
+          key={film.src}
+          src={film.src}
+          alt={film.alt}
+          compact={compact}
+          annotations={withPins ? film.annotations : undefined}
+          credit={credits[film.attributionId]}
+        />
+      )}
+    </div>
   );
 }
 
-function ZoomableFilm({ src, alt, compact = false, annotations, credit, views }: Props) {
+function PendingImage({ alt, compact }: { alt: string; compact: boolean }) {
+  return (
+    <div
+      role="img"
+      aria-label={`Image pending license check. Intended image: ${alt}`}
+      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-900 px-6 text-center ${
+        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58dvh]"
+      }`}
+    >
+      <p className="text-sm font-semibold uppercase tracking-widest text-amber-500">Image pending license check</p>
+      {!compact && <p className="text-sm text-zinc-400">Intended film: {alt}</p>}
+    </div>
+  );
+}
+
+function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
   const [scale, setScale] = useState(1);
   const [tx, setTx] = useState(0);
   const [ty, setTy] = useState(0);
@@ -169,9 +210,6 @@ function ZoomableFilm({ src, alt, compact = false, annotations, credit, views }:
           <button type="button" className={btn} aria-pressed={showPins} onClick={() => setShowPins((v) => !v)}>
             {showPins ? "Hide pins" : "Show pins"}
           </button>
-        )}
-        {views && views.length > 0 && (
-          <span className="ml-auto text-xs text-zinc-500">View: {views.join(", ")}</span>
         )}
       </div>
 

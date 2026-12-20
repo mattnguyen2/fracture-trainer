@@ -113,6 +113,35 @@ describe("validator fails loudly on broken content", () => {
     const id = (other.data as any[])[0].id;
     expect(errorsFor((c) => (c.id = id))).toMatch(/duplicate id/);
   });
+  describe("image views", () => {
+    const twoViews = (c: any) => {
+      c.image.views = [
+        { label: "AP", src: "/images/example.webp", alt: "AP view", attributionId: "attr-0001" },
+        { label: "lateral", src: "/images/lateral.webp", alt: "Lateral view", attributionId: "placeholder-do-not-ship" },
+      ];
+    };
+    it("a primary view plus a pending view is valid", () => expect(errorsFor(twoViews)).toBe(""));
+    it("old-style string views fail", () => expect(errorsFor((c) => (c.image.views = ["mortise"]))).toMatch(/views\/0/));
+    it("view missing src", () =>
+      expect(errorsFor((c) => (twoViews(c), delete c.image.views[1].src))).toMatch(/views\/1.*src/));
+    it("image.src not among views", () =>
+      expect(errorsFor((c) => (twoViews(c), (c.image.views[0].src = "/images/ap2.webp")))).toMatch(/not one of image.views/));
+    it("duplicate view labels", () =>
+      expect(errorsFor((c) => (twoViews(c), (c.image.views[1].label = "AP")))).toMatch(/duplicate view labels/));
+    it("view with no attribution row", () =>
+      expect(errorsFor((c) => (twoViews(c), (c.image.views[1].attributionId = "attr-zz99")))).toMatch(/lateral\.webp\) has no row/));
+    it("annotation on an unknown view", () =>
+      expect(
+        errorsFor((c) => (twoViews(c), c.reveal.annotations.push({ x: 0.5, y: 0.5, label: "pin", view: "oblique" }))),
+      ).toMatch(/not in image.views/));
+    it("a pending view counts toward the launch check", () => {
+      const data = structuredClone(good.data) as any[];
+      withRealImage(data[0]);
+      twoViews(data[0]);
+      expect(pendingImageCases([{ name: good.name, data }])).toContain(data[0].id);
+    });
+  });
+
   it("pack not in content/packs.json", () =>
     expect(validatePacks(packs, { ...ctx, manifestPacks: manifestPacks.slice(1) }).join("\n")).toMatch(
       /not listed in content\/packs\.json/,

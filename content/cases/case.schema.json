@@ -9,6 +9,23 @@
   "definitions": {
     "nonEmpty": { "type": "string", "minLength": 1 },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "attributionId": {
+      "description": "An attr-xxxx row in ATTRIBUTION.md, or the marker placeholder-do-not-ship for an image still pending license check (listed by npm run check:launch).",
+      "type": "string",
+      "pattern": "^(attr-[a-z0-9]+|placeholder-do-not-ship)$"
+    },
+    "imageSrc": { "type": "string", "pattern": "^/images/.+\\.(webp|jpg|jpeg|png|svg)$" },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "src", "alt", "attributionId"],
+      "properties": {
+        "label": { "$ref": "#/definitions/nonEmpty" },
+        "src": { "$ref": "#/definitions/imageSrc" },
+        "alt": { "$ref": "#/definitions/nonEmpty" },
+        "attributionId": { "$ref": "#/definitions/attributionId" }
+      }
+    },
     "question": {
       "type": "object",
       "additionalProperties": false,
@@ -46,14 +63,14 @@
           "additionalProperties": false,
           "required": ["src", "alt", "views", "attributionId"],
           "properties": {
-            "src": { "type": "string", "pattern": "^/images/.+\\.(webp|jpg|jpeg|png|svg)$" },
+            "src": { "$ref": "#/definitions/imageSrc" },
             "alt": { "$ref": "#/definitions/nonEmpty" },
-            "views": { "type": "array", "items": { "$ref": "#/definitions/nonEmpty" } },
-            "attributionId": {
-              "description": "An attr-xxxx row in ATTRIBUTION.md, or the marker placeholder-do-not-ship for a case whose image is still pending license check (listed by npm run check:launch).",
-              "type": "string",
-              "pattern": "^(attr-[a-z0-9]+|placeholder-do-not-ship)$"
-            }
+            "views": {
+              "description": "Every film for the case, in switcher order; empty means the single image above. When non-empty the viewer shows these with a view switcher, and image.src must be one of them (the primary film).",
+              "type": "array",
+              "items": { "$ref": "#/definitions/view" }
+            },
+            "attributionId": { "$ref": "#/definitions/attributionId" }
           }
         },
         "questions": {
@@ -80,7 +97,12 @@
                 "properties": {
                   "x": { "type": "number", "minimum": 0, "maximum": 1 },
                   "y": { "type": "number", "minimum": 0, "maximum": 1 },
-                  "label": { "$ref": "#/definitions/nonEmpty" }
+                  "label": { "$ref": "#/definitions/nonEmpty" },
+                  "view": {
+                    "description": "Label of the view this pin sits on. Omit to place it on the primary film (image.src).",
+                    "type": "string",
+                    "minLength": 1
+                  }
                 }
               }
             },

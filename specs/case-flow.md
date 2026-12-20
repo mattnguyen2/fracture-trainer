@@ -1,5 +1,5 @@
 # Spec: Case Flow, Data Model, Learning Engine, Modes
-Version 0.1 — Dec 19, 2026. Build from this spec; flag conflicts with CLAUDE.md.
+Version 0.2 — Dec 19, 2026 (views list, mixed daily sets; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
 
 ## 1. Case data model (JSON schema)
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
@@ -17,8 +17,13 @@ exactly one correct option per question, image attribution present.
   "image": {
     "src": "/images/ankle-weber-001.webp",
     "alt": "Mortise view ankle radiograph showing fibula fracture at joint level",
-    "views": ["mortise", "lateral"],
-    "attributionId": "attr-0001"        // must exist in ATTRIBUTION.md
+    "views": [                          // every film, switcher order; [] = just src above
+      { "label": "mortise", "src": "/images/ankle-weber-001.webp",
+        "alt": "Mortise view ...", "attributionId": "attr-0001" },
+      { "label": "lateral", "src": "/images/ankle-weber-001-lat.webp",
+        "alt": "Lateral view ...", "attributionId": "attr-0002" }
+    ],
+    "attributionId": "attr-0001"        // must exist in ATTRIBUTION.md (or placeholder-do-not-ship)
   },
   "questions": [
     { "kind": "locate",   "prompt": "Which region is fractured?",
@@ -44,7 +49,9 @@ exactly one correct option per question, image attribution present.
 }
 ```
 Annotation x/y are normalized 0-1 coordinates on the image so overlays
-survive resizing. Options order is shuffled at runtime; correctIndex refers
+survive resizing. An annotation may name a `"view"` label; without one it
+sits on the primary film (`image.src`, which must be one of `views` when
+views is non-empty). Each view carries its own attributionId. Options order is shuffled at runtime; correctIndex refers
 to authored order.
 
 ## 2. Case screen flow (Learn mode, the core loop)
@@ -74,8 +81,9 @@ Simplified SM-2 style intervals, stored per case in localStorage:
 - Correct + fairly sure: interval x2 (1→3→7→14 days).
 - Correct + certain, 3rd consecutive: retire to 30-day maintenance.
 - Daily set composition (5 cases): due reviews first (oldest first),
-  then weakness-targeted new cases (lowest accuracy type), then new
-  cases in pack order. Never serve the same case twice in one day.
+  then new cases mixed across fracture types, one per type in turn
+  (weakest-accuracy type first, others in pack order), so day one covers
+  all five types. Never serve the same case twice in one day.
 - Streak: consecutive calendar days with a completed daily set.
 All scheduler logic pure functions + Vitest tests (no Date.now inside;
 inject today).

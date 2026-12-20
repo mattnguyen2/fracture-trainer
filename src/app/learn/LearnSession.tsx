@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FilmViewer } from "@/components/FilmViewer";
-import { PLACEHOLDER_ATTRIBUTION } from "@/lib/attribution";
 import { localDay } from "@/lib/dates";
+import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
@@ -120,8 +120,8 @@ export function LearnSession({ cases, credits }: Props) {
 
   const c = byId.get(flow.caseIds[flow.caseIndex])!;
   const total = flow.caseIds.length;
-  const credit = credits[c.image.attributionId];
-  const pending = c.image.attributionId === PLACEHOLDER_ATTRIBUTION;
+  const films = filmsFor(c);
+  const first = primaryFilmIndex(c, films);
 
   return (
     <main ref={topRef} className="flex flex-col gap-4 px-4 pt-4 pb-6 scroll-mt-0">
@@ -141,7 +141,7 @@ export function LearnSession({ cases, credits }: Props) {
             <p className="text-xs uppercase tracking-wider text-zinc-500">History</p>
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </section>
-          <FilmViewer key={c.id} src={c.image.src} alt={c.image.alt} views={c.image.views} credit={credit} pending={pending} />
+          <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
           <PrimaryButton onClick={() => dispatch({ type: "begin" })}>Begin questions</PrimaryButton>
         </>
       )}
@@ -153,15 +153,16 @@ export function LearnSession({ cases, credits }: Props) {
           qIndex={flow.qIndex}
           selected={flow.answers[flow.qIndex]}
           order={session.order[c.id][flow.qIndex]}
-          credit={credit}
-          pending={pending}
+          films={films}
+          first={first}
+          credits={credits}
           onAnswer={(i) => dispatch({ type: "answer", authoredIndex: i })}
           onContinue={() => dispatch({ type: "continue" })}
         />
       )}
 
       {flow.phase === "reveal" && (
-        <Reveal c={c} answers={flow.answers as number[]} credit={credit} pending={pending} onContinue={() => dispatch({ type: "continue" })} />
+        <Reveal c={c} answers={flow.answers as number[]} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
       )}
 
       {flow.phase === "confidence" && (
@@ -208,19 +209,20 @@ function QuestionStep(props: {
   qIndex: number;
   selected: number | null;
   order: number[];
-  credit?: string;
-  pending: boolean;
+  films: Film[];
+  first: number;
+  credits: Record<string, string>;
   onAnswer: (authoredIndex: number) => void;
   onContinue: () => void;
 }) {
-  const { c, qIndex, selected, order, credit, pending, onAnswer, onContinue } = props;
+  const { c, qIndex, selected, order, films, first, credits, onAnswer, onContinue } = props;
   const q = c.questions[qIndex];
   const answered = selected !== null;
   const right = selected === q.correctIndex;
 
   return (
     <>
-      <FilmViewer key={c.id} src={c.image.src} alt={c.image.alt} compact credit={credit} pending={pending} />
+      <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} compact />
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
         <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
@@ -264,14 +266,16 @@ function QuestionStep(props: {
 function Reveal({
   c,
   answers,
-  credit,
-  pending,
+  films,
+  first,
+  credits,
   onContinue,
 }: {
   c: Case;
   answers: number[];
-  credit?: string;
-  pending: boolean;
+  films: Film[];
+  first: number;
+  credits: Record<string, string>;
   onContinue: () => void;
 }) {
   const correct = c.questions.map((q, i) => answers[i] === q.correctIndex) as [boolean, boolean, boolean];
@@ -294,14 +298,7 @@ function Reveal({
         ))}
       </ul>
 
-      <FilmViewer
-        key={`${c.id}-reveal`}
-        src={c.image.src}
-        alt={c.image.alt}
-        annotations={c.reveal.annotations}
-        credit={credit}
-        pending={pending}
-      />
+      <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins />
 
       <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>

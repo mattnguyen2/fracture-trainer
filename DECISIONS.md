@@ -11,3 +11,5 @@ Dated one-line decision log. Newest at the bottom.
 - 2026-12-19: Pack order comes from content/packs.json (data, not code), used for "new cases in pack order".
 - 2026-12-19: Once today's set is completed, revisiting Learn shows "Today's set is done" with an optional "Practice 5 more", rather than silently starting another set.
 - 2026-12-19: @types/node raised to ^24 (Vitest 5 peer requirement; machine runs Node 26). Ajv added (dev) for the case schema test.
+- 2026-12-19: New cases in the daily set are mixed across fracture types (round-robin, weakest type first, then pack order) instead of filled in pack order, so day one covers all five types. Supersedes spec §3 "new cases in pack order"; spec updated to v0.2.
+- 2026-12-19: image.views is a list of films {label, src, alt, attributionId} in switcher order (was a list of names), so the view switcher works when real films arrive. Empty = the single image.src. image.src must be one of the views when views is non-empty; each view has its own attribution; annotations may name a "view" (default: the primary film). Spec §1 updated to v0.2.

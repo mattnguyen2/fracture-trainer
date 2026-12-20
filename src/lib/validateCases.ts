@@ -4,6 +4,7 @@
 import Ajv from "ajv";
 import { PLACEHOLDER_ATTRIBUTION, type AttributionRow } from "./attribution";
 import type { Case } from "./types";
+import { filmsFor } from "./films";
 
 export interface PackFile {
   /** File name without extension, e.g. "ankle-weber". */
@@ -46,16 +47,28 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
       if (dupe) errors.push(`${where}: duplicate id, also in ${dupe}`);
       seenIds.set(c.id, `${pack.name}.json`);
 
-      // Image still pending license check: no row or file expected yet (see pendingImageCases).
-      if (c.image.attributionId === PLACEHOLDER_ATTRIBUTION) return;
-
-      const row = attrById.get(c.image.attributionId);
-      if (!row) {
-        errors.push(`${where}: attributionId "${c.image.attributionId}" has no row in ATTRIBUTION.md`);
-      } else if (row.file !== c.image.src) {
-        errors.push(`${where}: ATTRIBUTION.md row ${row.attributionId} is for "${row.file}", not "${c.image.src}"`);
+      if (c.image.views.length > 0 && !c.image.views.some((v) => v.src === c.image.src)) {
+        errors.push(`${where}: image.src "${c.image.src}" is not one of image.views`);
       }
-      if (!ctx.publicFileExists(c.image.src)) errors.push(`${where}: image file public${c.image.src} not found`);
+      const labels = c.image.views.map((v) => v.label);
+      if (new Set(labels).size !== labels.length) errors.push(`${where}: duplicate view labels`);
+      for (const a of c.reveal.annotations) {
+        if (a.view !== undefined && !labels.includes(a.view)) {
+          errors.push(`${where}: annotation "${a.label}" is on view "${a.view}", which is not in image.views`);
+        }
+      }
+
+      // Every film (primary + views): attribution row and file, unless still pending license check.
+      for (const f of [c.image, ...c.image.views]) {
+        if (f.attributionId === PLACEHOLDER_ATTRIBUTION) continue;
+        const row = attrById.get(f.attributionId);
+        if (!row) {
+          errors.push(`${where}: attributionId "${f.attributionId}" (${f.src}) has no row in ATTRIBUTION.md`);
+        } else if (row.file !== f.src) {
+          errors.push(`${where}: ATTRIBUTION.md row ${row.attributionId} is for "${row.file}", not "${f.src}"`);
+        }
+        if (!ctx.publicFileExists(f.src)) errors.push(`${where}: image file public${f.src} not found`);
+      }
     });
   }
 
@@ -71,11 +84,11 @@ export function unattributedImages(imageSrcs: string[], attribution: Attribution
   return imageSrcs.filter((src) => !files.has(src));
 }
 
-/** Case ids whose image is still the placeholder marker; launch is blocked until this is empty. */
+/** Case ids with any film (primary or view) still on the placeholder marker; launch is blocked until empty. */
 export function pendingImageCases(packs: PackFile[]): string[] {
   return packs.flatMap((p) =>
     Array.isArray(p.data)
-      ? (p.data as Case[]).filter((c) => c?.image?.attributionId === PLACEHOLDER_ATTRIBUTION).map((c) => c.id)
+      ? (p.data as Case[]).filter((c) => filmsFor(c).some((f) => f.pending)).map((c) => c.id)
       : [],
   );
 }

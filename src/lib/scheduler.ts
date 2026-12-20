@@ -112,8 +112,9 @@ export function weakestType(cases: SchedulableCase[], progress: Progress): strin
 /**
  * Build today's set. `cases` must be in pack order.
  * 1. Due reviews (dueDate <= today), oldest due first.
- * 2. New cases of the weakest fractureType.
- * 3. Remaining new cases in pack order.
+ * 2. New cases, mixed across fractureTypes: one per type in turn (round-robin), the weakest
+ *    type first, then the other types in pack order; within a type, pack order.
+ *    So a fresh user's first set covers every type (DECISIONS.md 2026-12-19).
  * A case already attempted today is never included.
  */
 export function buildDailySet(
@@ -136,13 +137,27 @@ export function buildDailySet(
     });
 
   const fresh = cases.filter((c) => !progress.cases[c.id]);
-  const weak = weakestType(cases, progress);
-  const freshOrdered =
-    weak === null
-      ? fresh
-      : [...fresh.filter((c) => c.fractureType === weak), ...fresh.filter((c) => c.fractureType !== weak)];
+  return [...due, ...interleaveByType(fresh, weakestType(cases, progress))].slice(0, size).map((c) => c.id);
+}
 
-  return [...due, ...freshOrdered].slice(0, size).map((c) => c.id);
+/**
+ * Round-robin across fractureTypes: [A1, B1, C1, A2, B2, ...]. Types rotate in pack order
+ * (first appearance), with `first` moved to the front. Order within a type is kept.
+ */
+export function interleaveByType<T extends SchedulableCase>(cases: T[], first: string | null = null): T[] {
+  const queues = new Map<string, T[]>();
+  if (first !== null && cases.some((c) => c.fractureType === first)) queues.set(first, []);
+  for (const c of cases) {
+    const q = queues.get(c.fractureType);
+    if (q) q.push(c);
+    else queues.set(c.fractureType, [c]);
+  }
+  const out: T[] = [];
+  const lists = [...queues.values()];
+  for (let round = 0; out.length < cases.length; round++) {
+    for (const q of lists) if (round < q.length) out.push(q[round]);
+  }
+  return out;
 }
 
 /** Record a completed daily set on `today`. Same day: unchanged. Yesterday: +1. Otherwise: restart at 1. */

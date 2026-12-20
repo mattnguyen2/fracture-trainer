@@ -6,6 +6,7 @@ import {
   recordAttempt,
   scheduleCase,
   updateStreak,
+  interleaveByType,
   weakestType,
 } from "@/lib/scheduler";
 import { emptyProgress } from "@/lib/storage";
@@ -159,8 +160,21 @@ function withCases(cases: Record<string, CaseProgress>): Progress {
 }
 
 describe("buildDailySet", () => {
-  it("fresh user gets the first 5 cases in pack order", () => {
-    expect(buildDailySet(CASES, emptyProgress(), TODAY)).toEqual(["dr-1", "dr-2", "an-1", "an-2", "fn-1"]);
+  it("fresh user gets one new case of each type, in pack order", () => {
+    expect(buildDailySet(CASES, emptyProgress(), TODAY)).toEqual(["dr-1", "an-1", "fn-1", "ph-1", "cl-1"]);
+  });
+
+  it("interleaves types round-robin and keeps order within a type", () => {
+    const ids = (xs: { id: string }[]) => xs.map((x) => x.id);
+    expect(ids(interleaveByType(CASES))).toEqual(["dr-1", "an-1", "fn-1", "ph-1", "cl-1", "dr-2", "an-2", "fn-2"]);
+    expect(ids(interleaveByType(CASES, "ankle")).slice(0, 3)).toEqual(["an-1", "dr-1", "fn-1"]);
+    expect(ids(interleaveByType(CASES, "not-a-type"))).toEqual(ids(interleaveByType(CASES)));
+    expect(interleaveByType([])).toEqual([]);
+  });
+
+  it("with fewer types than slots, the rotation wraps", () => {
+    const two = CASES.filter((c) => c.fractureType === "distal-radius" || c.fractureType === "ankle");
+    expect(buildDailySet(two, emptyProgress(), TODAY)).toEqual(["dr-1", "an-1", "dr-2", "an-2"]);
   });
 
   it("due reviews come first, oldest due first, then new cases", () => {
@@ -180,13 +194,14 @@ describe("buildDailySet", () => {
     expect(buildDailySet(CASES, p, TODAY).slice(0, 2)).toEqual(["dr-2", "cl-1"]);
   });
 
-  it("new cases from the weakest type are served before other new cases", () => {
+  it("new cases from the weakest type are served first, then other types mixed in", () => {
     const p = withCases({
       "dr-1": prog({ attempts: 4, correctCount: 4, dueDate: "2027-01-01" }),
       "fn-1": prog({ attempts: 4, correctCount: 1, dueDate: "2027-01-01" }),
     });
     expect(weakestType(CASES, p)).toBe("femoral-neck");
-    expect(buildDailySet(CASES, p, TODAY)).toEqual(["fn-2", "dr-2", "an-1", "an-2", "ph-1"]);
+    // weakest type leads the rotation, the rest follow in pack order
+    expect(buildDailySet(CASES, p, TODAY)).toEqual(["fn-2", "dr-2", "an-1", "ph-1", "cl-1"]);
   });
 
   it("never serves a case already attempted today", () => {
@@ -206,7 +221,7 @@ describe("buildDailySet", () => {
     const set = buildDailySet(CASES.slice(0, 5), p, TODAY);
     for (const id of set) p = recordAttempt(p, id, r(true, false, true, "guessed"), TODAY);
     expect(buildDailySet(CASES.slice(0, 5), p, TODAY)).toEqual([]);
-    expect(buildDailySet(CASES.slice(0, 5), p, "2026-12-20")).toEqual(set); // all wrong -> all due tomorrow
+    expect([...buildDailySet(CASES.slice(0, 5), p, "2026-12-20")].sort()).toEqual([...set].sort()); // all wrong -> all due tomorrow
   });
 });
 
