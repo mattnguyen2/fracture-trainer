@@ -4,3 +4,10 @@ Dated one-line decision log. Newest at the bottom.
 
 - 2026-12-19: Stack is Next.js (App Router) + TypeScript + Tailwind, not React + Vite. Reason: already deployed on Vercel with auto-deploy from GitHub main, and better for Browse pages and sharing.
 - 2026-12-19: Spaced repetition "fairly sure" intervals follow the written sequence 1 → 3 → 7 → 14 days (specs/case-flow.md §3), not strict doubling.
+- 2026-12-19: Case score weights locate 1, classify 2, decide 2 (max 5). Spec §2 says Q2+Q3 "weighted most" without numbers.
+- 2026-12-19: Scheduler: a case is "correct" when Q2 and Q3 are right (Q1 is warm-up). "Confident and wrong" = any wrong answer, Q1 included, with fairly sure or certain; it also schedules 1 day. Spec §3 leaves Q1-only misses undefined.
+- 2026-12-19: Scheduler: "fairly sure" (and 1st/2nd consecutive "certain") moves to the next ladder rung above max(current, 2), so a new case goes to 3 days, never sooner than "guessed" (2). Holds at 14; a retired 30-day case answered "fairly sure" drops to 14.
+- 2026-12-19: image.attributionId may be "placeholder-do-not-ship" while images are pending license check. Viewer shows a pending panel; `npm run check:launch` fails and lists every such case. image.views may be empty.
+- 2026-12-19: Pack order comes from content/packs.json (data, not code), used for "new cases in pack order".
+- 2026-12-19: Once today's set is completed, revisiting Learn shows "Today's set is done" with an optional "Practice 5 more", rather than silently starting another set.
+- 2026-12-19: @types/node raised to ^24 (Vitest 5 peer requirement; machine runs Node 26). Ajv added (dev) for the case schema test.

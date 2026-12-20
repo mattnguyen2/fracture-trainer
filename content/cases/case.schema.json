@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://fracture-trainer/content/cases/case.schema.json",
+  "title": "Case pack",
+  "description": "One pack file: content/cases/<pack>.json, an array of Case objects. See specs/case-flow.md section 1. Cross-file rules (unique ids, pack matches filename, attribution row exists, image file exists) are checked in tests/caseSchema.test.ts.",
+  "type": "array",
+  "minItems": 1,
+  "items": { "$ref": "#/definitions/case" },
+  "definitions": {
+    "nonEmpty": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "prompt", "options", "correctIndex", "explanation"],
+      "properties": {
+        "kind": { "enum": ["locate", "classify", "decide"] },
+        "prompt": { "$ref": "#/definitions/nonEmpty" },
+        "options": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/nonEmpty" }
+        },
+        "correctIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "explanation": { "$ref": "#/definitions/nonEmpty" }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "pack", "fractureType", "classificationSystem", "difficulty", "history",
+        "image", "questions", "reveal", "tags", "sources"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/slug" },
+        "pack": { "$ref": "#/definitions/slug" },
+        "fractureType": { "$ref": "#/definitions/slug" },
+        "classificationSystem": { "$ref": "#/definitions/nonEmpty" },
+        "difficulty": { "enum": [1, 2, 3] },
+        "history": { "$ref": "#/definitions/nonEmpty" },
+        "image": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["src", "alt", "views", "attributionId"],
+          "properties": {
+            "src": { "type": "string", "pattern": "^/images/.+\\.(webp|jpg|jpeg|png|svg)$" },
+            "alt": { "$ref": "#/definitions/nonEmpty" },
+            "views": { "type": "array", "items": { "$ref": "#/definitions/nonEmpty" } },
+            "attributionId": {
+              "description": "An attr-xxxx row in ATTRIBUTION.md, or the marker placeholder-do-not-ship for a case whose image is still pending license check (listed by npm run check:launch).",
+              "type": "string",
+              "pattern": "^(attr-[a-z0-9]+|placeholder-do-not-ship)$"
+            }
+          }
+        },
+        "questions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": [
+            { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "locate" } } }] },
+            { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "classify" } } }] },
+            { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "decide" } } }] }
+          ]
+        },
+        "reveal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["annotations", "scienceCard", "pearl"],
+          "properties": {
+            "annotations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y", "label"],
+                "properties": {
+                  "x": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "y": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "label": { "$ref": "#/definitions/nonEmpty" }
+                }
+              }
+            },
+            "scienceCard": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mechanism", "stability", "bloodSupply", "healing", "missRisk"],
+              "properties": {
+                "mechanism": { "$ref": "#/definitions/nonEmpty" },
+                "stability": { "$ref": "#/definitions/nonEmpty" },
+                "bloodSupply": { "$ref": "#/definitions/nonEmpty" },
+                "healing": { "$ref": "#/definitions/nonEmpty" },
+                "missRisk": { "$ref": "#/definitions/nonEmpty" }
+              }
+            },
+            "pearl": { "$ref": "#/definitions/nonEmpty" }
+          }
+        },
+        "tags": { "type": "array", "items": { "$ref": "#/definitions/slug" } },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "$ref": "#/definitions/nonEmpty" },
+              "url": { "type": "string", "pattern": "^https?://\\S+$" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

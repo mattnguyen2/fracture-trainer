@@ -1,0 +1,220 @@
+[
+  {
+    "id": "proximal-humerus-neer-001",
+    "pack": "proximal-humerus-neer",
+    "fractureType": "proximal-humerus",
+    "classificationSystem": "Neer",
+    "difficulty": 1,
+    "history": "70F, fall onto shoulder. X-ray shows fracture lines through surgical neck and greater tuberosity, no segment displaced >1 cm or angulated >45 degrees. Axillary nerve intact.",
+    "image": {
+      "src": "/images/proximal-humerus-neer-001.webp",
+      "alt": "AP shoulder, proximal humerus fracture lines, minimal displacement, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Proximal humerus",
+          "Clavicle",
+          "Glenoid only",
+          "Humeral shaft"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Neer 1-part",
+          "Neer 2-part",
+          "Neer 3-part",
+          "Neer 4-part"
+        ],
+        "correctIndex": 0,
+        "explanation": "count displaced parts, not fracture lines. One-part can have multiple lines/fragments."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Reverse shoulder arthroplasty",
+          "Sling + early mobilization",
+          "ORIF all proximal humerus fractures",
+          "Spica cast"
+        ],
+        "correctIndex": 1,
+        "explanation": "minimally displaced fractures usually do well nonoperatively; stiffness is enemy."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall, osteoporotic metaphysis fails.",
+        "stability": "Soft-tissue hinge intact, segments in continuity.",
+        "bloodSupply": "Head perfusion largely preserved.",
+        "healing": "Metaphyseal bone heals in about 6 weeks; early motion prevents frozen shoulder.",
+        "missRisk": "Axillary nerve injury (deltoid + regimental badge sensation), stiffness."
+      },
+      "pearl": "Neer counts displaced parts (>1 cm or >45 degrees), never lines."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for One-part, lines do not count",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923/"
+      }
+    ]
+  },
+  {
+    "id": "proximal-humerus-neer-002",
+    "pack": "proximal-humerus-neer",
+    "fractureType": "proximal-humerus",
+    "classificationSystem": "Neer",
+    "difficulty": 2,
+    "history": "38M, active overhead worker, shoulder dislocation reduced. Isolated greater tuberosity fracture displaced superiorly 7 mm.",
+    "image": {
+      "src": "/images/proximal-humerus-neer-002.webp",
+      "alt": "AP shoulder, greater tuberosity fragment displaced superiorly, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Greater tuberosity, proximal humerus",
+          "Lesser tuberosity only",
+          "Coracoid",
+          "Acromion"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Neer 1-part",
+          "Neer 2-part, greater tuberosity",
+          "Neer 4-part",
+          "Allman II"
+        ],
+        "correctIndex": 1,
+        "explanation": "one segment displaced; note convention: generic Neer threshold is >1 cm/>45 degrees, while >5 mm GT displacement is widely used treatment-significance threshold. State which convention a case uses."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Ignore, only 2-part",
+          "Operative fixation consideration, especially active patient: >5 mm superior GT displacement risks impingement/cuff dysfunction",
+          "Hemiarthroplasty",
+          "No follow-up"
+        ],
+        "correctIndex": 1,
+        "explanation": "thresholds discussed around 3 mm for overhead athletes, up to ~10 mm tolerated in selected older low-demand patients, direction matters."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Dislocation/avulsion, rotator cuff pulls tuberosity up/back.",
+        "stability": "Cuff forces displace fragment.",
+        "bloodSupply": "Tuberosity heals if reduced; head not main issue.",
+        "healing": "Bone-to-bone healing restores cuff lever arm.",
+        "missRisk": "Subacromial impingement, weak abduction/external rotation."
+      },
+      "pearl": "GT >5 mm in active patient: think fixation, even though it is \"only\" 2-part."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Greater tuberosity 7 mm",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923/"
+      },
+      {
+        "label": "Source 2 for Greater tuberosity 7 mm",
+        "url": "https://www.orthopaedicsone.com/review/orthopaedicsone-review-fractures-of-the-proximal-humerus/"
+      }
+    ]
+  },
+  {
+    "id": "proximal-humerus-neer-003",
+    "pack": "proximal-humerus-neer",
+    "fractureType": "proximal-humerus",
+    "classificationSystem": "Neer",
+    "difficulty": 3,
+    "history": "81F, low-demand, fall. Four-part proximal humerus fracture, head displaced, tuberosities displaced. Deltoid contracts, sensation intact. No dislocation, skin intact.",
+    "image": {
+      "src": "/images/proximal-humerus-neer-003.webp",
+      "alt": "AP shoulder, four-part proximal humerus fracture, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Proximal humerus, all segments",
+          "Scapular neck",
+          "Humeral shaft",
+          "Clavicle"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Neer 2-part",
+          "Neer 3-part",
+          "Neer 4-part",
+          "Garden IV"
+        ],
+        "correctIndex": 2,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Surgery mandatory for all 4-part",
+          "Shared decision: nonoperative vs ORIF vs hemi/reverse arthroplasty by demand, bone quality, cuff/deltoid, comorbidity; many older adults do acceptably without surgery",
+          "Cannulated screws like hip",
+          "Discharge no sling"
+        ],
+        "correctIndex": 1,
+        "explanation": "PROFHER/Cochrane found no clinically important functional advantage to surgery in broad displaced surgical-neck populations, with more reoperations; do not generalize to young, head-splitting, fracture-dislocation, open/vascular injuries. Reverse arthroplasty needs functioning deltoid/axillary nerve."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall, four Codman segments separate along old growth-plate lines.",
+        "stability": "Unstable, cuff pulls tuberosities, shaft pulled medially.",
+        "bloodSupply": "Head at AVN risk when medial hinge/calcar disrupted.",
+        "healing": "Tuberosity healing determines function more than head position alone.",
+        "missRisk": "Axillary nerve injury, AVN, stiffness, cuff failure."
+      },
+      "pearl": "4-part describes anatomy, not an automatic operation, especially in older low-demand patients."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Four-part in older adult, surgery not automatic",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923/"
+      },
+      {
+        "label": "Source 2 for Four-part in older adult, surgery not automatic",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31500986/"
+      }
+    ]
+  }
+]

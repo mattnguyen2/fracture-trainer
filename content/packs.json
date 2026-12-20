@@ -1,0 +1,9 @@
+{
+  "packs": [
+    { "id": "distal-radius", "title": "Distal radius", "system": "Colles / Smith" },
+    { "id": "ankle-weber", "title": "Ankle", "system": "Danis-Weber" },
+    { "id": "femoral-neck-garden", "title": "Femoral neck", "system": "Garden" },
+    { "id": "proximal-humerus-neer", "title": "Proximal humerus", "system": "Neer" },
+    { "id": "clavicle-allman", "title": "Clavicle", "system": "Allman" }
+  ]
+}

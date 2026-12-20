@@ -1,0 +1,234 @@
+import { describe, expect, it } from "vitest";
+import {
+  buildDailySet,
+  currentStreak,
+  nextLadderInterval,
+  recordAttempt,
+  scheduleCase,
+  updateStreak,
+  weakestType,
+} from "@/lib/scheduler";
+import { emptyProgress } from "@/lib/storage";
+import type { CaseProgress, CaseResult, Confidence, Progress } from "@/lib/types";
+
+const TODAY = "2026-12-19";
+const C: Confidence[] = ["guessed", "fairly-sure", "certain"];
+const r = (q1: boolean, q2: boolean, q3: boolean, confidence: Confidence): CaseResult => ({
+  correct: [q1, q2, q3],
+  confidence,
+});
+
+describe("scheduleCase: every correctness x confidence combination (new case)", () => {
+  // Expected interval for a never-seen case.
+  // Case is "correct" when Q2 and Q3 are right. Confident-and-wrong = any wrong answer
+  // (Q1 included) with fairly sure / certain.
+  const rows: Array<[boolean, boolean, boolean, Confidence, number, boolean]> = [];
+  for (const q1 of [true, false])
+    for (const q2 of [true, false])
+      for (const q3 of [true, false])
+        for (const conf of C) {
+          const core = q2 && q3;
+          const anyWrong = !(q1 && q2 && q3);
+          const confidentWrong = anyWrong && conf !== "guessed";
+          let interval: number;
+          if (!core || confidentWrong) interval = 1;
+          else if (conf === "guessed") interval = 2;
+          else interval = 3; // fairly sure or 1st certain: first ladder rung above "guessed"
+          rows.push([q1, q2, q3, conf, interval, confidentWrong]);
+        }
+
+  it("covers all 24 combinations", () => expect(rows).toHaveLength(24));
+
+  it.each(rows)("Q1=%s Q2=%s Q3=%s %s -> %i day(s), confidentWrong=%s", (q1, q2, q3, conf, interval, cw) => {
+    const next = scheduleCase(undefined, r(q1, q2, q3, conf), TODAY);
+    expect(next.intervalDays).toBe(interval);
+    expect(next.confidentWrong).toBe(cw);
+    expect(next.lastCorrect).toBe(q2 && q3);
+    expect(next.attempts).toBe(1);
+    expect(next.correctCount).toBe(q2 && q3 ? 1 : 0);
+    expect(next.lastSeen).toBe(TODAY);
+    expect(next.confidence).toBe(conf);
+  });
+
+  it("spot checks from the spec", () => {
+    expect(scheduleCase(undefined, r(true, false, true, "guessed"), TODAY).dueDate).toBe("2026-12-20"); // wrong -> tomorrow
+    expect(scheduleCase(undefined, r(true, true, false, "certain"), TODAY).dueDate).toBe("2026-12-20"); // confident wrong -> tomorrow
+    expect(scheduleCase(undefined, r(true, true, true, "guessed"), TODAY).dueDate).toBe("2026-12-21"); // correct guessed -> 2 days
+  });
+});
+
+function prog(over: Partial<CaseProgress>): CaseProgress {
+  return {
+    attempts: 3,
+    correctCount: 2,
+    lastCorrect: true,
+    confidence: "fairly-sure",
+    intervalDays: 3,
+    dueDate: TODAY,
+    lastSeen: "2026-12-16",
+    certainStreak: 0,
+    confidentWrong: false,
+    ...over,
+  };
+}
+
+describe("scheduleCase: progressions", () => {
+  it("fairly sure walks the ladder 1 -> 3 -> 7 -> 14 and holds at 14", () => {
+    expect(nextLadderInterval(0)).toBe(3);
+    expect(nextLadderInterval(1)).toBe(3);
+    expect(nextLadderInterval(2)).toBe(3);
+    expect(nextLadderInterval(3)).toBe(7);
+    expect(nextLadderInterval(7)).toBe(14);
+    expect(nextLadderInterval(14)).toBe(14);
+    expect(nextLadderInterval(30)).toBe(14);
+
+    let p: CaseProgress | undefined = scheduleCase(undefined, r(true, false, true, "fairly-sure"), TODAY);
+    expect(p.intervalDays).toBe(1);
+    const seen: number[] = [];
+    for (let i = 0; i < 4; i++) {
+      p = scheduleCase(p, r(true, true, true, "fairly-sure"), TODAY);
+      seen.push(p.intervalDays);
+    }
+    expect(seen).toEqual([3, 7, 14, 14]);
+  });
+
+  it("retire path: 3rd consecutive correct + certain -> 30 days, and stays there", () => {
+    let p = scheduleCase(undefined, r(true, true, true, "certain"), TODAY);
+    expect([p.intervalDays, p.certainStreak]).toEqual([3, 1]);
+    p = scheduleCase(p, r(true, true, true, "certain"), TODAY);
+    expect([p.intervalDays, p.certainStreak]).toEqual([7, 2]);
+    p = scheduleCase(p, r(true, true, true, "certain"), TODAY);
+    expect([p.intervalDays, p.certainStreak]).toEqual([30, 3]);
+    expect(p.dueDate).toBe("2027-01-18");
+    p = scheduleCase(p, r(true, true, true, "certain"), TODAY);
+    expect(p.intervalDays).toBe(30);
+  });
+
+  it("a non-certain answer breaks the certain streak", () => {
+    for (const conf of ["guessed", "fairly-sure"] as const) {
+      const p = scheduleCase(prog({ certainStreak: 2, intervalDays: 7 }), r(true, true, true, conf), TODAY);
+      expect(p.certainStreak).toBe(0);
+      const after = scheduleCase(p, r(true, true, true, "certain"), TODAY);
+      expect(after.certainStreak).toBe(1);
+      expect(after.intervalDays).not.toBe(30);
+    }
+  });
+
+  it("wrong resets interval and streak, even from retirement", () => {
+    const p = scheduleCase(prog({ intervalDays: 30, certainStreak: 5 }), r(true, false, false, "certain"), TODAY);
+    expect(p.intervalDays).toBe(1);
+    expect(p.certainStreak).toBe(0);
+    expect(p.confidentWrong).toBe(true);
+  });
+
+  it("guessed correct is always 2 days, even from a long interval", () => {
+    expect(scheduleCase(prog({ intervalDays: 14 }), r(true, true, true, "guessed"), TODAY).intervalDays).toBe(2);
+  });
+
+  it("fairly sure on a retired case drops to 14 days", () => {
+    expect(scheduleCase(prog({ intervalDays: 30 }), r(true, true, true, "fairly-sure"), TODAY).intervalDays).toBe(14);
+  });
+
+  it("accumulates attempts and correctCount", () => {
+    const p = scheduleCase(prog({ attempts: 3, correctCount: 2 }), r(false, true, true, "guessed"), TODAY);
+    expect([p.attempts, p.correctCount]).toEqual([4, 3]);
+    const q = scheduleCase(p, r(true, false, true, "guessed"), TODAY);
+    expect([q.attempts, q.correctCount]).toEqual([5, 3]);
+  });
+
+  it("due dates cross month and year boundaries", () => {
+    expect(scheduleCase(prog({ intervalDays: 7 }), r(true, true, true, "fairly-sure"), "2026-12-25").dueDate).toBe(
+      "2027-01-08",
+    );
+  });
+});
+
+const CASES = [
+  { id: "dr-1", fractureType: "distal-radius" },
+  { id: "dr-2", fractureType: "distal-radius" },
+  { id: "an-1", fractureType: "ankle" },
+  { id: "an-2", fractureType: "ankle" },
+  { id: "fn-1", fractureType: "femoral-neck" },
+  { id: "fn-2", fractureType: "femoral-neck" },
+  { id: "ph-1", fractureType: "proximal-humerus" },
+  { id: "cl-1", fractureType: "clavicle" },
+];
+
+function withCases(cases: Record<string, CaseProgress>): Progress {
+  return { ...emptyProgress(), cases };
+}
+
+describe("buildDailySet", () => {
+  it("fresh user gets the first 5 cases in pack order", () => {
+    expect(buildDailySet(CASES, emptyProgress(), TODAY)).toEqual(["dr-1", "dr-2", "an-1", "an-2", "fn-1"]);
+  });
+
+  it("due reviews come first, oldest due first, then new cases", () => {
+    const p = withCases({
+      "an-1": prog({ dueDate: "2026-12-18" }),
+      "fn-1": prog({ dueDate: "2026-12-10" }),
+      "dr-1": prog({ dueDate: "2026-12-25" }), // not due yet
+    });
+    const set = buildDailySet(CASES, p, TODAY);
+    expect(set.slice(0, 2)).toEqual(["fn-1", "an-1"]);
+    expect(set).not.toContain("dr-1");
+    expect(set).toHaveLength(5);
+  });
+
+  it("due ties break by pack order", () => {
+    const p = withCases({ "cl-1": prog({ dueDate: TODAY }), "dr-2": prog({ dueDate: TODAY }) });
+    expect(buildDailySet(CASES, p, TODAY).slice(0, 2)).toEqual(["dr-2", "cl-1"]);
+  });
+
+  it("new cases from the weakest type are served before other new cases", () => {
+    const p = withCases({
+      "dr-1": prog({ attempts: 4, correctCount: 4, dueDate: "2027-01-01" }),
+      "fn-1": prog({ attempts: 4, correctCount: 1, dueDate: "2027-01-01" }),
+    });
+    expect(weakestType(CASES, p)).toBe("femoral-neck");
+    expect(buildDailySet(CASES, p, TODAY)).toEqual(["fn-2", "dr-2", "an-1", "an-2", "ph-1"]);
+  });
+
+  it("never serves a case already attempted today", () => {
+    const p = withCases({ "an-1": prog({ dueDate: TODAY, lastSeen: TODAY }) });
+    expect(buildDailySet(CASES, p, TODAY)).not.toContain("an-1");
+    expect(new Set(buildDailySet(CASES, p, TODAY)).size).toBe(buildDailySet(CASES, p, TODAY).length);
+  });
+
+  it("returns fewer than 5 when nothing else is due or new", () => {
+    const all = Object.fromEntries(CASES.map((c) => [c.id, prog({ dueDate: "2027-02-01" })]));
+    all["cl-1"] = prog({ dueDate: TODAY });
+    expect(buildDailySet(CASES, withCases(all), TODAY)).toEqual(["cl-1"]);
+  });
+
+  it("after finishing today's set, the same day yields nothing new from that set", () => {
+    let p = emptyProgress();
+    const set = buildDailySet(CASES.slice(0, 5), p, TODAY);
+    for (const id of set) p = recordAttempt(p, id, r(true, false, true, "guessed"), TODAY);
+    expect(buildDailySet(CASES.slice(0, 5), p, TODAY)).toEqual([]);
+    expect(buildDailySet(CASES.slice(0, 5), p, "2026-12-20")).toEqual(set); // all wrong -> all due tomorrow
+  });
+});
+
+describe("streak", () => {
+  it("starts at 1, increments on consecutive days, ignores repeats, restarts after a gap", () => {
+    let s = updateStreak({ count: 0, lastDay: null }, "2026-12-19");
+    expect(s).toEqual({ count: 1, lastDay: "2026-12-19" });
+    s = updateStreak(s, "2026-12-19");
+    expect(s.count).toBe(1);
+    s = updateStreak(s, "2026-12-20");
+    expect(s.count).toBe(2);
+    s = updateStreak(s, "2026-12-31");
+    expect(s).toEqual({ count: 1, lastDay: "2026-12-31" });
+    s = updateStreak(s, "2027-01-01");
+    expect(s.count).toBe(2);
+  });
+
+  it("displays as 0 once a day is missed", () => {
+    const s = { count: 4, lastDay: "2026-12-17" };
+    expect(currentStreak(s, "2026-12-17")).toBe(4);
+    expect(currentStreak(s, "2026-12-18")).toBe(4);
+    expect(currentStreak(s, "2026-12-19")).toBe(0);
+    expect(currentStreak({ count: 0, lastDay: null }, TODAY)).toBe(0);
+  });
+});

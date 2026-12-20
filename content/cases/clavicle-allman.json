@@ -1,0 +1,224 @@
+[
+  {
+    "id": "clavicle-allman-001",
+    "pack": "clavicle-allman",
+    "fractureType": "clavicle",
+    "classificationSystem": "Allman",
+    "difficulty": 1,
+    "history": "24M, bicycle crash onto shoulder. Midshaft clavicle fracture, complete displacement, no cortical contact, shortening 22 mm, skin intact, neurovascular intact.",
+    "image": {
+      "src": "/images/clavicle-allman-001.webp",
+      "alt": "AP clavicle, displaced midshaft fracture with shortening, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Clavicle middle third",
+          "Clavicle medial third",
+          "Scapula",
+          "First rib only"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Allman I",
+          "Allman II",
+          "Allman III",
+          "Neer II distal"
+        ],
+        "correctIndex": 0,
+        "explanation": "middle third is most common, roughly 75-80% (80/15/5 is rounded shorthand)."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Sling always, displacement irrelevant",
+          "Discuss plate fixation vs sling: complete displacement/no contact + shortening >~15-20 mm supports operative consideration in active adult",
+          "Emergency vascular surgery",
+          "Figure-of-eight cast mandatory"
+        ],
+        "correctIndex": 1,
+        "explanation": "shortening thresholds vary (15/18/20 mm), measurement is technique-dependent; >2 cm is relative indication, not biological cliff. Open, skin tenting, neurovascular compromise are stronger indications."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Axial load through shoulder strut, thinnest midshaft fails.",
+        "stability": "Sternocleidomastoid lifts medial fragment, arm weight drops lateral fragment.",
+        "bloodSupply": "Generally good; nonunion risk rises with displacement/comminution.",
+        "healing": "About 6-12 weeks; bump from callus common.",
+        "missRisk": "Skin compromise, neurovascular injury, symptomatic malunion/nonunion."
+      },
+      "pearl": "Midshaft + no contact + >~2 cm short in active patient: have the fixation conversation."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Midshaft, shortened and displaced",
+        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.pdf"
+      },
+      {
+        "label": "Source 2 for Midshaft, shortened and displaced",
+        "url": "https://emedicine.medscape.com/article/92429-treatment"
+      }
+    ]
+  },
+  {
+    "id": "clavicle-allman-002",
+    "pack": "clavicle-allman",
+    "fractureType": "clavicle",
+    "classificationSystem": "Allman",
+    "difficulty": 2,
+    "history": "46F, fall onto shoulder. Distal clavicle fracture medial to coracoclavicular ligaments, medial fragment displaced superiorly.",
+    "image": {
+      "src": "/images/clavicle-allman-002.webp",
+      "alt": "AP clavicle/shoulder, distal clavicle fracture with superior medial fragment, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Clavicle distal/lateral third",
+          "Clavicle middle third",
+          "Acromion only",
+          "Coracoid only"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Allman II, Neer type II distal",
+          "Allman I",
+          "Allman III",
+          "Weber C"
+        ],
+        "correctIndex": 0,
+        "explanation": "distal fractures subclassified by CC ligament relationship; type II = medial to/detached from ligaments, unstable. Type I lateral to intact ligaments stable; type III into AC joint."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Sling, nonunion rare",
+          "Operative stabilization often recommended; nonunion with nonoperative care commonly quoted ~28-44% for Neer II",
+          "Hip screws",
+          "No follow-up"
+        ],
+        "correctIndex": 1,
+        "explanation": "do not apply Neer II nonunion rate to all distal fractures; some patients function acceptably despite nonunion, shared decision still applies."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Direct shoulder blow, ligaments become fulcrum.",
+        "stability": "Arm weight pulls lateral fragment down, trapezius/SCM lift medial fragment.",
+        "bloodSupply": "Small distal fragment, motion at fracture impairs union.",
+        "healing": "Unstable gap favors fibrous nonunion.",
+        "missRisk": "Painful nonunion, shoulder weakness."
+      },
+      "pearl": "Distal clavicle: ligaments decide. Neer II = unstable = high nonunion."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Distal third, Neer II unstable",
+        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.pdf"
+      },
+      {
+        "label": "Source 2 for Distal third, Neer II unstable",
+        "url": "https://www.fpnotebook.com/Ortho/Shoulder/ClvclFrctr.htm"
+      }
+    ]
+  },
+  {
+    "id": "clavicle-allman-003",
+    "pack": "clavicle-allman",
+    "fractureType": "clavicle",
+    "classificationSystem": "Allman",
+    "difficulty": 3,
+    "history": "29M, high-energy motorcycle crash. Medial clavicle pain, posterior displacement suspected, dysphagia and venous congestion in neck.",
+    "image": {
+      "src": "/images/clavicle-allman-003.webp",
+      "alt": "chest/clavicle film with medial clavicle injury; CT slot, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Clavicle medial/proximal third / sternoclavicular region",
+          "Midshaft clavicle",
+          "Humeral head",
+          "Rib fracture only"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Allman I",
+          "Allman II",
+          "Allman III",
+          "Garden III"
+        ],
+        "correctIndex": 2,
+        "explanation": "medial third least common, <5%. Distinguish medial fracture from posterior sternoclavicular dislocation; under ~23-25 years apparent SC dislocation may be physeal fracture-separation."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Sling and discharge",
+          "Urgent CT, CT angiography if vascular concern, ortho + cardiothoracic/vascular involvement",
+          "Closed reduction blindly in ED",
+          "Outpatient PT"
+        ],
+        "correctIndex": 1,
+        "explanation": "posterior displacement threatens great vessels, trachea, esophagus, lung/pleura, brachial plexus. Not every minimally displaced medial fracture is equally dangerous; posterior displacement/symptoms drive urgency."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "High-energy axial/direct force to medial strut.",
+        "stability": "Sternoclavicular joint is only bony arm-trunk link.",
+        "bloodSupply": "Bone less issue than neighboring vessels.",
+        "healing": "Secondary to surviving mediastinal structures.",
+        "missRisk": "Vascular/tracheal/esophageal injury, pneumothorax."
+      },
+      "pearl": "Medial + posterior + symptoms = CT/CTA and help, not a sling."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Medial injury, posterior displacement danger",
+        "url": "https://radiopaedia.org/articles/sternoclavicular-joint-injury"
+      },
+      {
+        "label": "Source 2 for Medial injury, posterior displacement danger",
+        "url": "https://posna.org/physician-education/study-guide/sternoclavicular-fractures-and-dislocations"
+      }
+    ]
+  }
+]

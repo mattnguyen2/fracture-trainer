@@ -1,0 +1,220 @@
+[
+  {
+    "id": "femoral-neck-garden-001",
+    "pack": "femoral-neck-garden",
+    "fractureType": "femoral-neck",
+    "classificationSystem": "Garden",
+    "difficulty": 1,
+    "history": "74F, fall at home, groin pain, still able to limp. X-ray: valgus-impacted femoral neck fracture.",
+    "image": {
+      "src": "/images/femoral-neck-garden-001.webp",
+      "alt": "AP pelvis/hip, valgus-impacted femoral neck fracture, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Femoral neck, intracapsular",
+          "Intertrochanteric femur",
+          "Pubic ramus",
+          "Acetabulum"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Garden I",
+          "Garden II",
+          "Garden III",
+          "Garden IV"
+        ],
+        "correctIndex": 0,
+        "explanation": "incomplete/valgus-impacted pattern; I-II grouped as nondisplaced. Caveat: many radiographic Garden I fractures are actually complete on advanced imaging; displaced vs nondisplaced is the robust distinction."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Discharge, she can walk",
+          "Admit, usually cannulated screw fixation to prevent displacement (selected stable cases may be considered for arthroplasty/nonoperative per AAOS limited recommendation)",
+          "Total hip for every Garden I",
+          "Bed rest 6 weeks"
+        ],
+        "correctIndex": 1,
+        "explanation": "walking does not exclude fracture; nondisplaced fractures can displace."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Low-energy fall, osteoporotic bone impacts into valgus.",
+        "stability": "Impacted and relatively stable, but not trustworthy.",
+        "bloodSupply": "Retinacular vessels from medial femoral circumflex largely intact; AVN roughly 5-15% range in nondisplaced summaries.",
+        "healing": "Intracapsular, limited callus, fixation protects biology.",
+        "missRisk": "Displacement, AVN, loss of independence."
+      },
+      "pearl": "Garden I-II = nondisplaced = usually fix it. Walking proves nothing."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Garden I, the walker",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+      },
+      {
+        "label": "Source 2 for Garden I, the walker",
+        "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+      }
+    ]
+  },
+  {
+    "id": "femoral-neck-garden-002",
+    "pack": "femoral-neck-garden",
+    "fractureType": "femoral-neck",
+    "classificationSystem": "Garden",
+    "difficulty": 2,
+    "history": "82M, active, cognitively intact, fall. Leg shortened and externally rotated. Complete femoral neck fracture, partially displaced, head rotated, some contact remains.",
+    "image": {
+      "src": "/images/femoral-neck-garden-002.webp",
+      "alt": "AP hip, displaced femoral neck fracture Garden III pattern, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Femoral neck",
+          "Femoral shaft",
+          "Greater trochanter only",
+          "Sacrum"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Garden I",
+          "Garden II",
+          "Garden III",
+          "Garden IV"
+        ],
+        "correctIndex": 2,
+        "explanation": "partial displacement = III; full dissociation = IV. II vs III is hardest boundary; four-grade reliability is poor-to-moderate (kappa roughly 0.03-0.56), collapsed displaced/nondisplaced agrees better."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Cannulated screws, same as Garden I",
+          "Arthroplasty favored over fixation in older displaced fractures; total hip considered in active/cognitively intact, hemiarthroplasty in lower-demand/higher-risk",
+          "Cast",
+          "Traction until union"
+        ],
+        "correctIndex": 1,
+        "explanation": "displaced fixation failure is high: AVN commonly 16-30% (some series 30-45%), nonunion about 20-33%. In a physiologically young patient (often taught under ~60, no magic birthday) urgent anatomic reduction + fixation to save native head."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall, neck fails, shaft rotates/shortens under muscle pull.",
+        "stability": "Unstable, fragments dissociated.",
+        "bloodSupply": "Retinacular vessels kinked/torn, head at risk.",
+        "healing": "Poor intracapsular environment plus vascular injury.",
+        "missRisk": "AVN collapse, nonunion, reoperation, mortality/morbidity of hip fracture."
+      },
+      "pearl": "III-IV displaced: elderly replace, young urgently reduce and fix. No single AVN percentage is gospel."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Displaced, age/physiology flips treatment",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+      }
+    ]
+  },
+  {
+    "id": "femoral-neck-garden-003",
+    "pack": "femoral-neck-garden",
+    "fractureType": "femoral-neck",
+    "classificationSystem": "Garden",
+    "difficulty": 3,
+    "history": "79F, fall, severe groin pain, cannot bear weight. AP pelvis and hip X-rays read as no fracture.",
+    "image": {
+      "src": "/images/femoral-neck-garden-003.webp",
+      "alt": "AP pelvis without visible fracture line, source to license-check; teaching point is negative film",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "No injury, discharge",
+          "Suspected occult femoral neck/hip fracture",
+          "Lumbar strain only",
+          "Trochanteric bursitis"
+        ],
+        "correctIndex": 1,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Garden IV",
+          "Unclassifiable until imaging; suspected nondisplaced/occult",
+          "Weber B",
+          "Neer 2-part"
+        ],
+        "correctIndex": 1,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Discharge with walker",
+          "Admit/non-weight-bear and MRI (preferred); CT only if MRI unavailable/contraindicated, negative CT does not fully exclude",
+          "Repeat X-ray in 6 weeks",
+          "Steroid injection"
+        ],
+        "correctIndex": 1,
+        "explanation": "in selected series about 39% with negative/equivocal films and persistent suspicion had occult fracture needing surgery; CT sensitivity varies roughly 79-94%."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Osteoporotic insufficiency/low-energy trauma, trabecular fracture without cortical displacement.",
+        "stability": "Unknown until characterized; loading can displace it.",
+        "bloodSupply": "Preserved if nondisplaced, threatened if it shifts.",
+        "healing": "Fixation protects; missed displacement worsens prognosis.",
+        "missRisk": "Sending home a hip fracture."
+      },
+      "pearl": "Cannot bear weight + groin pain + negative X-ray = MRI, not discharge."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Occult fracture, negative X-ray",
+        "url": "https://www.emergencymedicine.app/cited/hip-fracture-in-older-adults"
+      },
+      {
+        "label": "Source 2 for Occult fracture, negative X-ray",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "id": "distal-radius-001",
+    "pack": "distal-radius",
+    "fractureType": "distal-radius",
+    "classificationSystem": "Colles vs Smith",
+    "difficulty": 1,
+    "history": "68F, fell on outstretched hand at home. Wrist swollen, \"dinner fork\" profile. Fingers pink, sensation intact.",
+    "image": {
+      "src": "/images/distal-radius-001.webp",
+      "alt": "lateral + PA wrist, distal radius fracture, distal fragment dorsally displaced/angulated, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Distal radius",
+          "Scaphoid",
+          "Distal ulna only",
+          "Metacarpal"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Smith",
+          "Colles",
+          "Barton",
+          "Galeazzi"
+        ],
+        "correctIndex": 1,
+        "explanation": "dorsal displacement/angulation of distal fragment = Colles; volar = Smith; Barton is intra-articular rim with carpal subluxation."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Immediate plate fixation for all Colles",
+          "Splint/cast, elevation, close radiographic follow-up",
+          "No follow-up needed",
+          "Discharge without splint"
+        ],
+        "correctIndex": 1,
+        "explanation": "many Colles fractures, especially in older/low-demand patients, do well nonoperatively; AAOS found surgery does not improve long-term patient-reported outcomes at age 65+ despite better X-rays."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "FOOSH with wrist extended, bending load, dorsal cortex fails.",
+        "stability": "Depends on post-reduction alignment and comminution; dorsal comminution lets it settle/shorten, so recheck films.",
+        "bloodSupply": "Distal radius metaphysis is well vascularized, AVN is not the issue here.",
+        "healing": "Typically 6-8 weeks to clinical union in adults, remodeling limited.",
+        "missRisk": "Median nerve compression, malunion with dinner-fork deformity, stiffness, late EPL tendon rupture."
+      },
+      "pearl": "Colles = dorsal = dinner fork. Say the direction out loud on every wrist film."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Classic Colles",
+        "url": "https://aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.Pdf"
+      },
+      {
+        "label": "Source 2 for Classic Colles",
+        "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/29158"
+      }
+    ]
+  },
+  {
+    "id": "distal-radius-002",
+    "pack": "distal-radius",
+    "fractureType": "distal-radius",
+    "classificationSystem": "Colles vs Smith",
+    "difficulty": 2,
+    "history": "34M, fell onto flexed wrist skateboarding. Volar wrist prominence (\"garden spade\"), numbness in thumb/index/middle fingers.",
+    "image": {
+      "src": "/images/distal-radius-002.webp",
+      "alt": "lateral wrist, distal radius fracture, distal fragment volarly displaced, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Distal radius",
+          "Lunate",
+          "Triquetrum",
+          "Radial head"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Colles",
+          "Smith",
+          "Chauffeur",
+          "Monteggia"
+        ],
+        "correctIndex": 1,
+        "explanation": "volar displacement/angulation = Smith (reverse Colles), roughly 3-5% of distal radius fractures (denominator varies by source, do not overstate)."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Cast and routine 6-week follow-up",
+          "Urgent ortho/hand evaluation; likely volar plate fixation, monitor median nerve / acute carpal tunnel",
+          "Buddy tape",
+          "Reassure, numbness is expected"
+        ],
+        "correctIndex": 1,
+        "explanation": "Smith fractures are inherently less stable in a cast because strong volar ligaments keep pulling the fragment volarly; volar plate buttresses against re-displacement. Not every Smith needs surgery, but displaced + median symptoms pushes strongly that way."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall on flexed wrist / blow to dorsum, reverse bending moment.",
+        "stability": "Poor in cast, re-displacement common.",
+        "bloodSupply": "Good metaphyseal supply; the endangered structure is the median nerve at the carpal tunnel, not bone viability.",
+        "healing": "Bone heals in weeks; nerve recovery is the race.",
+        "missRisk": "Permanent median nerve injury, malunion, wrist arthritis."
+      },
+      "pearl": "Smith = volar = garden spade = unstable + check the median nerve."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Smith with median nerve symptoms",
+        "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/29158"
+      }
+    ]
+  },
+  {
+    "id": "distal-radius-003",
+    "pack": "distal-radius",
+    "fractureType": "distal-radius",
+    "classificationSystem": "Colles vs Smith",
+    "difficulty": 3,
+    "history": "45F, dominant-hand distal radius fracture, closed reduction done. Post-reduction films: radial shortening 4 mm, dorsal tilt 14 degrees, intra-articular step-off 3 mm.",
+    "image": {
+      "src": "/images/distal-radius-003.webp",
+      "alt": "post-reduction PA/lateral wrist with measurements annotated, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Distal radius, intra-articular",
+          "Extra-articular distal ulna",
+          "Scaphoid waist",
+          "Distal radius, extra-articular only"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Colles pattern with intra-articular extension",
+          "Smith",
+          "Barton with dislocation",
+          "Normal variant"
+        ],
+        "correctIndex": 0,
+        "explanation": "Colles pattern does not guarantee extra-articular; many extend into the joint. Displacement and angulation are different things, name both."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Accept and cast, thresholds do not matter",
+          "Operative fixation supported: she crosses all three AAOS post-reduction thresholds for non-geriatric patients (shortening >3 mm, dorsal tilt >10 degrees, step-off >2 mm)",
+          "Surgery only if she is over 65",
+          "Repeat reduction weekly"
+        ],
+        "correctIndex": 1,
+        "explanation": "thresholds are post-reduction, moderate-strength evidence, and support operative consideration, not a command; demand, dominance, comorbidity, and preference still count. Same films in a low-demand 78-year-old could reasonably be cast."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "High-energy FOOSH with articular involvement.",
+        "stability": "Shortened, tilted, stepped joint will not remodel in an adult.",
+        "bloodSupply": "Fine; joint congruity is the issue.",
+        "healing": "Bone unites, but a 3 mm step loads cartilage unevenly.",
+        "missRisk": "Post-traumatic wrist arthritis, weak grip, malunion."
+      },
+      "pearl": "AAOS trio after reduction: >3 mm short, >10 degrees dorsal, >2 mm step. Younger patient, think fixation."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for AAOS thresholds, age changes the answer",
+        "url": "https://aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.Pdf"
+      },
+      {
+        "label": "Source 2 for AAOS thresholds, age changes the answer",
+        "url": "https://www.aaos.org/aaos-home/newsroom/press-releases/management-of-distal-radius-fractures-clinical-practice-guidelines-cpg-fact-sheet/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,216 @@
+[
+  {
+    "id": "ankle-weber-001",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 1,
+    "history": "26F, rolled ankle inward. Lateral pain below joint line, mortise congruent, medial side nontender.",
+    "image": {
+      "src": "/images/ankle-weber-001.webp",
+      "alt": "mortise ankle, transverse fibula fracture below syndesmosis, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Distal fibula below joint",
+          "Medial malleolus",
+          "Talus",
+          "Proximal fibula"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "Maisonneuve"
+        ],
+        "correctIndex": 0,
+        "explanation": "fracture below syndesmosis, syndesmosis intact."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "ORIF + syndesmotic screw",
+          "Boot/brace, weight-bear as tolerated",
+          "Non-weight-bearing cast 12 weeks",
+          "Above-knee cast"
+        ],
+        "correctIndex": 1,
+        "explanation": "isolated stable Weber A behaves like a severe sprain."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Supination-adduction, lateral structures fail in tension.",
+        "stability": "Ring broken in one place only, talus centered.",
+        "bloodSupply": "Distal fibula heals reliably.",
+        "healing": "About 6 weeks, early motion helps.",
+        "missRisk": "Calling it \"just a sprain\" without checking medial side and mortise."
+      },
+      "pearl": "A = below = stable, if isolated and mortise is congruent."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Weber A, stable",
+        "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      },
+      {
+        "label": "Source 2 for Weber A, stable",
+        "url": "https://www.michiganfootdoctors.com/fibula-fracture-ankle/"
+      }
+    ]
+  },
+  {
+    "id": "ankle-weber-002",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 2,
+    "history": "31M, twisting injury. Spiral fibula fracture at joint level. Medial ankle bruising, mortise looks congruent on resting films.",
+    "image": {
+      "src": "/images/ankle-weber-002.webp",
+      "alt": "mortise + lateral ankle, spiral distal fibula fracture at syndesmosis level, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Distal fibula at joint level",
+          "Posterior malleolus only",
+          "Calcaneus",
+          "Tibial plafond only"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "Pilon"
+        ],
+        "correctIndex": 1,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Book ORIF, all Weber B need surgery",
+          "Assess stability: weight-bearing or gravity/manual stress views + medial exam; boot if stable and mortise holds, ORIF if unstable/medial injury",
+          "Discharge, no follow-up",
+          "Syndesmotic screw regardless"
+        ],
+        "correctIndex": 1,
+        "explanation": "\"Weber B means surgery\" is false. Medial clear space roughly >4-5 mm or wider than superior clear space suggests deltoid incompetence; threshold is not an exact 4 mm law, technique and comparison matter. Medial bruising alone poorly predicts deltoid rupture."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Supination-external rotation, talus rotates and drives fibula fracture spirally.",
+        "stability": "Variable, syndesmosis partly injured, medial side is tiebreaker.",
+        "bloodSupply": "Good.",
+        "healing": "Stable patterns may need shorter immobilization than traditional 6 weeks in selected patients.",
+        "missRisk": "Missed deltoid injury, talus shifts, early ankle arthritis."
+      },
+      "pearl": "B = at the joint = test it. The medial side decides."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Weber B, test stability",
+        "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      }
+    ]
+  },
+  {
+    "id": "ankle-weber-003",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 3,
+    "history": "40F, ankle twisting injury. Medial ankle pain/swelling, mortise widened, no distal fibula fracture. Tenderness over proximal fibula near knee.",
+    "image": {
+      "src": "/images/ankle-weber-003.webp",
+      "alt": "mortise ankle widened + full-length tibia/fibula showing proximal fibula fracture, source to license-check",
+      "views": [],
+      "attributionId": "placeholder-do-not-ship"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which region is fractured?",
+        "options": [
+          "Proximal fibula + syndesmosis/medial ankle injury",
+          "Isolated medial malleolus sprain",
+          "Achilles rupture",
+          "Lisfranc injury"
+        ],
+        "correctIndex": 0,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "classify",
+        "prompt": "How is this classified?",
+        "options": [
+          "Weber A",
+          "Weber B",
+          "Maisonneuve injury (Weber C equivalent)",
+          "Salter-Harris II"
+        ],
+        "correctIndex": 2,
+        "explanation": "See the reveal science card and pearl for the reasoning."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Stability and next step?",
+        "options": [
+          "Boot, proximal fibula will heal",
+          "Operative stabilization of ankle mortise/syndesmosis; proximal fibula itself usually not fixed",
+          "Fix proximal fibula only",
+          "Cast above knee"
+        ],
+        "correctIndex": 1,
+        "explanation": "force traveled up interosseous membrane, tearing syndesmosis; ring broken in two places, talus unstable. Weber C generally needs surgery, but syndesmotic fixation type/need is judged on reduction and intraoperative stability, not automatic screw dogma."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Pronation-external rotation, energy exits proximally.",
+        "stability": "Unstable mortise.",
+        "bloodSupply": "Bone heals; joint congruity is at stake.",
+        "healing": "Ligaments/syndesmosis need protected healing after stabilization.",
+        "missRisk": "Examining only the ankle and missing proximal fracture; chronic instability and arthritis."
+      },
+      "pearl": "Medial ankle injury + no distal fibula fracture = palpate and image the whole fibula."
+    },
+    "tags": [],
+    "sources": [
+      {
+        "label": "Source 1 for Maisonneuve trap",
+        "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      }
+    ]
+  }
+]
