@@ -18,7 +18,8 @@ input[type="range"] {
   accent-color: #f59e0b;
 }
 
-/* Mascot (src/components/Bro.tsx): short, one-shot animations; never loop forever. */
+/* Mascot (src/components/Bro.tsx): each pose loops while on screen; the reveal shake plays once.
+   All of it stops under prefers-reduced-motion. */
 .bro-bubble::before {
   content: "";
   position: absolute;
@@ -38,68 +39,75 @@ input[type="range"] {
   transform-box: fill-box;
 }
 .bro-anim-press .bro-press {
-  animation: bro-press 0.8s ease-in-out 2;
+  animation: bro-press 0.9s ease-in-out infinite;
 }
 .bro-anim-bounce {
-  animation: bro-bounce 0.5s ease-out 2;
+  animation: bro-bounce 0.7s ease-out infinite;
 }
 .bro-anim-jump {
-  animation: bro-jump 0.24s ease-out 5;
+  animation: bro-jump 0.34s ease-in-out infinite;
 }
 .bro-anim-shake .bro-head {
   transform-origin: 50% 100%;
-  animation: bro-shake 0.45s ease-in-out 2;
+  animation: bro-shake 0.5s ease-in-out infinite;
 }
 .bro-anim-shake.bro-hard {
-  animation: bro-shake-body 0.3s ease-in-out 3;
+  animation: bro-shake-body 0.28s ease-in-out infinite;
 }
 .bro-anim-shake.bro-hard .bro-head {
-  animation: bro-shake-hard 0.3s ease-in-out 3;
+  animation: bro-shake-hard 0.28s ease-in-out infinite;
 }
 .bro-anim-lift .bro-lift {
-  animation: bro-lift 0.7s ease-in-out 2;
+  animation: bro-lift 1s ease-in-out infinite;
 }
 .bro-anim-lift .bro-flame {
   transform-origin: 50% 100%;
-  animation: bro-flame 0.35s ease-in-out 6 alternate;
+  animation: bro-flame 0.3s ease-in-out infinite alternate;
 }
 .bro-screen-shake {
-  animation: bro-screen-shake 0.3s ease-in-out 1;
+  animation: bro-screen-shake 0.45s ease-in-out 1;
 }
 @keyframes bro-press {
-  50% { transform: translateY(-6px); }
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-11px); }
 }
 @keyframes bro-bounce {
-  40% { transform: translateY(-10%); }
-  70% { transform: translateY(0); }
-  85% { transform: translateY(-3%); }
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-16%) rotate(-3deg); }
+  60% { transform: translateY(0); }
+  80% { transform: translateY(-5%); }
 }
 @keyframes bro-jump {
-  50% { transform: translateY(-22%); }
+  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1, 0.94); }
+  50% { transform: translateY(-32%) rotate(4deg) scale(1.04); }
 }
 @keyframes bro-shake {
-  25% { transform: rotate(-6deg); }
-  75% { transform: rotate(6deg); }
+  25% { transform: rotate(-9deg); }
+  75% { transform: rotate(9deg); }
 }
 @keyframes bro-shake-hard {
-  25% { transform: rotate(-12deg); }
-  75% { transform: rotate(12deg); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
 }
 @keyframes bro-shake-body {
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
+  25% { transform: translateX(-5px) rotate(-2deg); }
+  75% { transform: translateX(5px) rotate(2deg); }
 }
 @keyframes bro-lift {
-  50% { transform: translateY(-8%); }
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-12%); }
 }
 @keyframes bro-flame {
-  to { transform: scale(1.18, 1.3); opacity: 0.85; }
+  from { transform: scale(0.95, 0.9); opacity: 1; }
+  to { transform: scale(1.3, 1.45); opacity: 0.8; }
 }
 @keyframes bro-screen-shake {
-  20% { transform: translate(-3px, 1px); }
-  40% { transform: translate(3px, -1px); }
-  60% { transform: translate(-2px, 0); }
-  80% { transform: translate(2px, 1px); }
+  10% { transform: translate(-8px, 3px) rotate(-0.6deg); }
+  25% { transform: translate(8px, -3px) rotate(0.6deg); }
+  40% { transform: translate(-7px, 2px); }
+  55% { transform: translate(6px, -2px); }
+  70% { transform: translate(-4px, 1px); }
+  85% { transform: translate(2px, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .bro,

@@ -87,11 +87,10 @@ describe("mascot copy and assets", () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.bro,\s*\.bro \*,\s*\.bro-screen-shake\s*\{\s*animation: none !important;/);
     const animations = [...css.matchAll(/animation: (bro-[a-z-]+)[^;]*;/g)].map((m) => m[0]);
     expect(animations.length).toBeGreaterThanOrEqual(9);
-    for (const a of animations) {
-      expect(a).not.toContain("infinite");
-      // short: duration x iterations under 2.5 s
-      const [, dur, n] = a.match(/ ([\d.]+)s \S+ (\d+)/)!;
-      expect(Number(dur) * Number(n)).toBeLessThan(2.5);
-    }
+    // every pose loops while on screen; the screen shake is the only one-shot, and it is brief
+    for (const a of animations.filter((x) => !x.startsWith("animation: bro-screen-shake"))) expect(a).toContain("infinite");
+    const shake = animations.find((x) => x.startsWith("animation: bro-screen-shake"))!;
+    const [, dur, n] = shake.match(/ ([\d.]+)s \S+ (\d+)/)!;
+    expect(Number(dur) * Number(n)).toBeLessThanOrEqual(0.5);
   });
 });

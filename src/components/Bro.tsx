@@ -3,8 +3,8 @@ import type { BroPose, BroReaction } from "@/lib/mascot";
 /**
  * The Fracturely mascot: a blocky ortho bro drawn as inline SVG (no image file, no dependency,
  * works offline). Decorative: hidden from screen readers and never takes taps, so it can sit
- * next to anything without blocking an answer. Animations are CSS (globals.css, "bro-") and
- * switch off under prefers-reduced-motion.
+ * next to anything without blocking an answer. Animations are CSS (globals.css, "bro-"): each
+ * pose loops while on screen and everything switches off under prefers-reduced-motion.
  */
 
 const SKIN = "#f0c08f";
