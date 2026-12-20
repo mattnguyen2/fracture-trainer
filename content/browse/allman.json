@@ -1,0 +1,178 @@
+{
+  "system": "Allman (clavicle), with Neer distal-clavicle subtypes",
+  "slug": "allman",
+  "title": "Allman Classification of Clavicle Fractures",
+  "fractureType": "clavicle",
+  "pack": "clavicle-allman",
+  "overview": "Allman divides clavicle fractures by location into thirds: Group I middle third (midshaft, most common), Group II lateral/distal third, and Group III medial/proximal third (least common). Location predicts the key question: midshaft fractures turn on displacement, shortening, comminution, and skin/neurovascular status; distal fractures turn on the coracoclavicular (CC) ligaments (Neer subtypes), which determine stability and nonunion risk; medial fractures turn on high-energy associated injury and posterior displacement toward mediastinal structures. Proportions are cohort-dependent (roughly 70-80% middle, 15-28% lateral, <5% medial in published series), so ranges are given rather than a single 80/15/5 split.",
+  "keyFacts": {
+    "proportions": "Approximately: middle third 69-80%, lateral third 15-28%, medial third <5% (series-dependent; classic teaching ~80/15/5).",
+    "displacementForces": "Sternocleidomastoid elevates the medial fragment; arm weight and pectoralis major depress/medialize the lateral fragment, producing overlap and shortening.",
+    "shortening": "Midshaft shortening around >=1.5-2 cm (or >=15% vs contralateral side) is associated with nonunion/symptomatic malunion in several series and is a common surgical-discussion threshold, not an absolute indication.",
+    "redFlags": "Open fracture, skin tenting/compromise, neurovascular injury, floating shoulder, and posteriorly displaced medial fracture/dislocation need urgent specialist assessment; medial injuries may need CT and chest imaging."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "location",
+        "label": "Location"
+      },
+      {
+        "key": "approxFrequency",
+        "label": "Approx. frequency"
+      },
+      {
+        "key": "ligamentRelation",
+        "label": "Ligament relation"
+      },
+      {
+        "key": "stabilityNonunion",
+        "label": "Stability / nonunion risk"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Allman Group I",
+        "location": "Middle third (midshaft), often at junction of middle and lateral thirds where bone is thinnest and unsupported",
+        "approxFrequency": "Most common, roughly 69-80%",
+        "ligamentRelation": "Medial to CC ligaments; no direct ligament attachment at fracture site",
+        "stabilityNonunion": "Nondisplaced: stable, heals well. Displaced/comminuted/shortened: higher nonunion and symptomatic malunion risk",
+        "managementImplication": "Sling and early motion for most nondisplaced/minimally displaced fractures; operative fixation discussed for displaced fractures with shortening >=~1.5-2 cm, comminution, skin tenting, open/neurovascular injury, or high functional demand (shared decision)",
+        "sourceLabels": [
+          "StatPearls: Clavicle Fracture (NCBI Bookshelf)",
+          "AAFP: Clavicle Fractures (Am Fam Physician 2008)"
+        ]
+      },
+      {
+        "classification": "Allman Group II, Neer type I (distal)",
+        "location": "Lateral/distal third, lateral to CC ligaments",
+        "approxFrequency": "Part of lateral-third group, roughly 15-28% overall",
+        "ligamentRelation": "CC ligaments (conoid + trapezoid) intact and attached to medial fragment",
+        "stabilityNonunion": "Stable, minimally displaced; low nonunion risk",
+        "managementImplication": "Usually nonoperative (sling, symptomatic care); monitor for displacement",
+        "sourceLabels": [
+          "StatPearls: Clavicle Fracture (NCBI Bookshelf)",
+          "AAFP: Clavicle Fractures (Am Fam Physician 2008)"
+        ]
+      },
+      {
+        "classification": "Allman Group II, Neer type II (distal)",
+        "location": "Lateral/distal third, medial to or between CC ligaments",
+        "approxFrequency": "Part of lateral-third group, roughly 15-28% overall",
+        "ligamentRelation": "Medial fragment separated from CC complex (IIA: both ligaments on distal fragment; IIB: conoid torn, trapezoid on distal fragment)",
+        "stabilityNonunion": "Unstable: medial fragment displaced superiorly, distal fragment inferiorly; high nonunion risk (often quoted up to ~30%)",
+        "managementImplication": "Operative fixation commonly recommended/discussed because of instability and nonunion risk; specialist referral",
+        "sourceLabels": [
+          "StatPearls: Clavicle Fracture (NCBI Bookshelf)",
+          "AAFP: Clavicle Fractures (Am Fam Physician 2008)",
+          "Medscape: Clavicle Fractures"
+        ]
+      },
+      {
+        "classification": "Allman Group II, Neer type III (distal)",
+        "location": "Lateral/distal third extending into acromioclavicular (AC) joint",
+        "approxFrequency": "Part of lateral-third group, roughly 15-28% overall",
+        "ligamentRelation": "CC ligaments intact; fracture is intra-articular at AC joint",
+        "stabilityNonunion": "Stable/minimally displaced; late AC joint arthritis is the main concern",
+        "managementImplication": "Usually nonoperative; later distal clavicle excision only if symptomatic AC arthritis develops",
+        "sourceLabels": [
+          "StatPearls: Clavicle Fracture (NCBI Bookshelf)",
+          "AAFP: Clavicle Fractures (Am Fam Physician 2008)"
+        ]
+      },
+      {
+        "classification": "Allman Group III",
+        "location": "Medial/proximal third, near sternoclavicular (SC) joint",
+        "approxFrequency": "Least common, <5% (about 2-5% in series)",
+        "ligamentRelation": "SC joint/costoclavicular region; distinguish fracture from SC dislocation and, in adolescents/young adults, medial physeal injury",
+        "stabilityNonunion": "Often high-energy; posterior displacement threatens trachea, esophagus, and great vessels",
+        "managementImplication": "CT (and chest imaging as indicated) for displaced/medial injuries; urgent specialist assessment if posterior displacement, dyspnea, dysphagia, hoarseness, or vascular signs; nondisplaced fractures often nonoperative",
+        "sourceLabels": [
+          "StatPearls: Clavicle Fracture (NCBI Bookshelf)",
+          "AAFP: Clavicle Fractures (Am Fam Physician 2008)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Allman answers 'where' (middle/lateral/medial third); Neer distal subtypes answer 'do the CC ligaments still hold the medial fragment down?'",
+    "Distal fracture + superiorly displaced medial fragment = Neer type II unstable pattern until proven otherwise.",
+    "Medial-third injury: first exclude posterior SC dislocation and mediastinal injury; AP clavicle film alone is insensitive.",
+    "Report displacement, shortening (vs contralateral if available), comminution, and skin status for every midshaft fracture; 'Group I' alone does not grade severity."
+  ],
+  "pearls": [
+    "Figure-of-eight brace has not shown superiority over a simple sling for most midshaft fractures and is less comfortable; sling + early elbow/wrist motion is standard teaching.",
+    "Skin tenting over a displaced midshaft fragment is a surgical urgency sign, not a 'watch and wait' finding.",
+    "Check the whole shoulder girdle and chest: scapular fracture/floating shoulder, rib fractures, pneumothorax, and brachial plexus/subclavian injury travel with high-energy clavicle fractures.",
+    "In adolescents, a 'medial clavicle fracture' may be a medial physeal separation; posterior displacement is managed with the same mediastinal caution."
+  ],
+  "pitfalls": [
+    "Quoting 80/15/5 as exact epidemiology; published cohorts range roughly 69-80 / 15-28 / <5.",
+    "Calling a distal fracture 'Group II, sling it' without assessing CC ligament relation (Neer I vs II changes nonunion risk and management).",
+    "Missing posterior SC dislocation on an AP film in a medial injury with breathing/swallowing symptoms.",
+    "Treating shortening >=2 cm as an automatic operation rather than a shared-decision threshold alongside displacement, comminution, demand, and patient preference."
+  ],
+  "schematic": {
+    "description": "Clavicle schematic divided into medial, middle, and lateral thirds with CC ligaments (conoid/trapezoid) and AC/SC joints labeled; inset showing Neer I (ligaments intact), Neer II (medial fragment free, displaced up), Neer III (into AC joint).",
+    "labels": [
+      "Medial third (III)",
+      "Middle third (I)",
+      "Lateral third (II)",
+      "Conoid",
+      "Trapezoid",
+      "AC joint",
+      "SC joint"
+    ]
+  },
+  "exampleCaseIds": [
+    "clavicle-allman-001",
+    "clavicle-allman-002"
+  ],
+  "exampleCases": [
+    {
+      "id": "clavicle-allman-001",
+      "classification": "Allman Group I",
+      "imageStatus": "licensed",
+      "note": "CC BY-SA 4.0 per MANIFEST.md."
+    },
+    {
+      "id": "clavicle-allman-002",
+      "classification": "Allman Group II, Neer type II",
+      "imageStatus": "licensed",
+      "note": "CC BY-SA 4.0 per MANIFEST.md; subclassification inferred, needs expert review, vignette edit needed."
+    },
+    {
+      "id": "clavicle-allman-003",
+      "classification": "Allman Group III (as authored)",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "Excluded from exampleCaseIds: MANIFEST.md flags image as posterior SC dislocation with no fracture, so classify question is technically wrong for the image. Reword case or replace image before linking."
+    }
+  ],
+  "uncertainties": [
+    "Group proportions vary by cohort/age mix (69/28/3 in one cited adult series vs ~75-80/15-25/<5 in AAFP review); ranges shown.",
+    "One StatPearls mirror snippet reverses Neer type II fragment displacement direction; this page follows AAFP/Medscape (medial fragment up via sternocleidomastoid, distal fragment down with arm weight).",
+    "Shortening threshold for surgery (1.5 cm vs 2 cm vs 15% contralateral) is not settled; framed as discussion threshold."
+  ],
+  "sources": [
+    {
+      "label": "StatPearls: Clavicle Fracture (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK507892/?report=printable"
+    },
+    {
+      "label": "AAFP: Clavicle Fractures (Am Fam Physician 2008)",
+      "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.pdf"
+    },
+    {
+      "label": "Medscape: Clavicle Fractures",
+      "url": "https://emedicine.medscape.com/article/92429-print"
+    }
+  ]
+}

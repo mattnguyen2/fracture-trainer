@@ -1,0 +1,196 @@
+{
+  "system": "Distal radius eponyms (Colles / Smith / Barton / Galeazzi)",
+  "slug": "distal-radius",
+  "title": "Distal Radius Fractures: Colles, Smith, Barton, Galeazzi",
+  "fractureType": "distal-radius",
+  "pack": "distal-radius",
+  "overview": "These eponyms sort distal radius injuries by direction of displacement, whether the fracture enters the radiocarpal joint as a rim shear, and whether the distal radioulnar joint (DRUJ) is dislocated. Colles and Smith are mirror-image metaphyseal patterns (dorsal vs volar); Barton is an intra-articular rim fracture-dislocation in which the carpus travels with the rim fragment; Galeazzi pairs a radial shaft fracture with DRUJ dislocation. Naming the pattern is only the first step: stability, articular step-off, radial shortening/tilt, median-nerve status, and DRUJ congruence drive management.",
+  "keyFacts": {
+    "acceptableAlignmentThresholds": "Commonly cited post-reduction targets: radial shortening <2-3 mm, dorsal tilt no more than about 10 degrees (toward volar tilt up to ~20 degrees), intra-articular step-off <2 mm, radial inclination at least ~10 degrees. Exact cut-offs vary by guideline and patient age/demand; treat as referral/discussion thresholds, not absolute rules.",
+    "imaging": "PA and true lateral wrist radiographs; CT for complex/intra-articular patterns and surgical planning; include forearm/elbow views when a Galeazzi pattern or DRUJ injury is suspected.",
+    "nerveCheck": "Document median nerve function (including acute carpal tunnel symptoms), ulnar/radial function, perfusion, and compartments before and after any reduction."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "location",
+        "label": "Location"
+      },
+      {
+        "key": "articularInvolvement",
+        "label": "Articular involvement"
+      },
+      {
+        "key": "displacementDirection",
+        "label": "Displacement direction"
+      },
+      {
+        "key": "mechanism",
+        "label": "Typical mechanism"
+      },
+      {
+        "key": "keyDiscriminator",
+        "label": "Key discriminator"
+      },
+      {
+        "key": "stability",
+        "label": "Stability"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Colles",
+        "location": "Distal radial metaphysis, ~1.5 in (about 2.5-4 cm) proximal to radiocarpal joint",
+        "articularInvolvement": "Classically extra-articular (intra-articular extension can occur and should be stated separately)",
+        "displacementDirection": "Distal fragment dorsally displaced and dorsally angulated; radial shortening common",
+        "mechanism": "Fall on outstretched hand (FOOSH), wrist extended/dorsiflexed",
+        "keyDiscriminator": "'Dinner-fork' deformity on lateral view; dorsal tilt reverses normal volar tilt",
+        "stability": "Variable; dorsal comminution, marked initial angulation/shortening, intra-articular extension, and ulnar-sided injury predict redisplacement",
+        "managementImplication": "Analgesia, closed reduction and splint/cast if alignment acceptable; operative fixation discussed when post-reduction alignment exceeds thresholds, especially in younger/active patients; recheck alignment early",
+        "sourceLabels": [
+          "StatPearls: Distal Radius Fractures",
+          "AAOS OrthoInfo: Distal Radius Fractures (Broken Wrist)",
+          "Lim et al., Perioperative management of distal radius fractures (PMC)"
+        ]
+      },
+      {
+        "classification": "Smith (reverse Colles)",
+        "location": "Distal radial metaphysis",
+        "articularInvolvement": "Classically extra-articular (oblique intra-articular variants overlap with volar Barton; state articular involvement explicitly)",
+        "displacementDirection": "Distal fragment volarly displaced and volarly angulated",
+        "mechanism": "Fall onto flexed wrist, or direct blow to dorsal hand/wrist",
+        "keyDiscriminator": "'Garden-spade' deformity; volar displacement is the mirror image of Colles",
+        "stability": "Often unstable; volar displacement patterns have a higher tendency to redisplace in a cast than a well-reduced Colles pattern",
+        "managementImplication": "Reduction and immobilization with close radiographic follow-up; lower threshold for operative fixation / hand-surgery referral if alignment cannot be held",
+        "sourceLabels": [
+          "StatPearls: Distal Radius Fractures",
+          "StatPearls: Colles Fracture"
+        ]
+      },
+      {
+        "classification": "Barton, dorsal rim",
+        "location": "Dorsal rim of distal radius",
+        "articularInvolvement": "Intra-articular rim (shear) fracture",
+        "displacementDirection": "Dorsal rim fragment migrates dorsally, with carpus subluxing/dislocating dorsally with it",
+        "mechanism": "Forced dorsiflexion and pronation (FOOSH-type shear)",
+        "keyDiscriminator": "Rim fragment + radiocarpal subluxation; the carpus moves with the fragment, unlike a Colles fracture where the joint itself stays located",
+        "stability": "Unstable fracture-dislocation",
+        "managementImplication": "Urgent orthopaedic/hand referral; usually operative fixation to restore the articular rim and keep the carpus reduced",
+        "sourceLabels": [
+          "StatPearls: Distal Radius Fractures",
+          "Lim et al., Perioperative management of distal radius fractures (PMC)"
+        ]
+      },
+      {
+        "classification": "Barton, volar rim (reverse Barton)",
+        "location": "Volar rim of distal radius",
+        "articularInvolvement": "Intra-articular rim (shear) fracture",
+        "displacementDirection": "Volar rim fragment migrates volarly, with carpus subluxing/dislocating volarly with it",
+        "mechanism": "Fall onto supinated hand/wrist or volar shear load",
+        "keyDiscriminator": "Volar rim fragment + volar radiocarpal subluxation; distinguish from Smith fracture, where the whole distal metaphysis displaces volarly without a rim shear fragment carrying the carpus",
+        "stability": "Unstable fracture-dislocation",
+        "managementImplication": "Urgent orthopaedic/hand referral; usually operative (volar buttress) fixation",
+        "sourceLabels": [
+          "StatPearls: Distal Radius Fractures",
+          "Lim et al., Perioperative management of distal radius fractures (PMC)"
+        ]
+      },
+      {
+        "classification": "Galeazzi fracture-dislocation",
+        "location": "Radial shaft, classically distal third (junction of middle and distal thirds also described)",
+        "articularInvolvement": "Radiocarpal joint typically intact; injury is at the DRUJ",
+        "displacementDirection": "Radial fracture with DRUJ subluxation/dislocation (ulna typically displaced dorsally relative to radius)",
+        "mechanism": "FOOSH / axial load with forearm rotation",
+        "keyDiscriminator": "Radius fracture + incongruent/widened DRUJ, prominent ulnar head ('piano-key' sign), painful/limited forearm rotation; always image and examine the DRUJ",
+        "stability": "Unstable fracture-dislocation in adults",
+        "managementImplication": "Operative fixation of the radius in adults, then reassess DRUJ stability (repair/pin if still unstable); missed DRUJ injury causes chronic rotation loss and ulnar-sided pain",
+        "sourceLabels": [
+          "StatPearls: Distal Radius Fractures",
+          "Lim et al., Perioperative management of distal radius fractures (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Direction first: dorsal = Colles pattern, volar = Smith pattern, on a true lateral.",
+    "Joint second: a rim fragment with the carpus subluxed with it = Barton, not Colles/Smith.",
+    "DRUJ third: radial shaft fracture + DRUJ dislocation = Galeazzi; a normal-looking wrist joint does not exclude it.",
+    "State articular extension, shortening, tilt, and ulnar styloid/DRUJ status separately; eponym alone does not grade severity."
+  ],
+  "pearls": [
+    "Check and document median nerve function before and after reduction; acute carpal tunnel syndrome is a recognized complication.",
+    "Post-reduction films and an early (about 1-week) alignment recheck catch redisplacement while it is still fixable.",
+    "In older, lower-demand adults, operative benefit over casting is less clear than in younger patients; frame fixation as shared decision-making, not an automatic rule.",
+    "Any forearm fracture deserves a look at both ends: elbow/radial head proximally and DRUJ distally."
+  ],
+  "pitfalls": [
+    "Calling every dorsally displaced distal radius fracture 'Colles' and missing intra-articular extension or a dorsal Barton rim fragment.",
+    "Reading displacement direction off the PA view alone; direction is a lateral-view call.",
+    "Missing Galeazzi by cropping attention to the wrist and never assessing DRUJ congruence or forearm rotation.",
+    "Treating alignment thresholds as pass/fail without age, demand, bone quality, and patient preference."
+  ],
+  "schematic": {
+    "description": "Lateral wrist schematic in four panels: Colles (distal fragment dorsal), Smith (distal fragment volar), Barton (rim fragment with carpus subluxed), Galeazzi (radial shaft fracture with DRUJ dislocation on PA).",
+    "labels": [
+      "Dorsal",
+      "Volar",
+      "Rim fragment",
+      "Carpus",
+      "DRUJ"
+    ]
+  },
+  "exampleCaseIds": [
+    "distal-radius-001",
+    "distal-radius-002"
+  ],
+  "exampleCases": [
+    {
+      "id": "distal-radius-001",
+      "classification": "Colles",
+      "imageStatus": "licensed",
+      "note": "CC BY 3.0 image per images-candidates/MANIFEST.md."
+    },
+    {
+      "id": "distal-radius-002",
+      "classification": "Smith",
+      "imageStatus": "licensed",
+      "note": "CC BY-SA 4.0 image per MANIFEST.md; share-alike applies to derivatives."
+    },
+    {
+      "id": "distal-radius-003",
+      "classification": "Colles pattern with intra-articular extension (post-reduction measurements)",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "Excluded from exampleCaseIds: MANIFEST.md flags no good legal image (single AP, no lateral/post-reduction context). Do not link until a licensed PA+lateral film replaces it."
+    }
+  ],
+  "uncertainties": [
+    "Which Barton rim (dorsal vs volar) is more common is reported inconsistently across sources; this page deliberately does not rank their frequency.",
+    "Acceptable-alignment cut-offs differ slightly between sources (e.g., radial shortening <2 mm vs >3 mm as a surgical discussion point); ranges are shown instead of a single number."
+  ],
+  "sources": [
+    {
+      "label": "StatPearls: Distal Radius Fractures",
+      "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/20616"
+    },
+    {
+      "label": "StatPearls: Colles Fracture",
+      "url": "https://www.statpearls.com/point-of-care/19715"
+    },
+    {
+      "label": "AAOS OrthoInfo: Distal Radius Fractures (Broken Wrist)",
+      "url": "https://www.orthoinfo.org/bodypart/hand-wrist/distal-radius-fractures-broken-wrist/"
+    },
+    {
+      "label": "Lim et al., Perioperative management of distal radius fractures (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8474299/"
+    }
+  ]
+}

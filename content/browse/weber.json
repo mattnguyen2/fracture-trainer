@@ -1,0 +1,164 @@
+{
+  "system": "Danis-Weber (ankle)",
+  "slug": "weber",
+  "title": "Danis-Weber Classification of Ankle Fractures",
+  "fractureType": "ankle",
+  "pack": "ankle-weber",
+  "overview": "Danis-Weber sorts ankle fractures by the level of the fibular fracture relative to the distal tibiofibular syndesmosis: below (A), at (B), or above (C). The higher the fibular fracture, the more likely the syndesmosis and medial side are disrupted and the mortise is unstable. Weber level alone does not decide treatment: medial-side injury (deltoid ligament or medial malleolus), mortise congruence, and stress/weight-bearing views determine stability, especially for Weber B. Maisonneuve injury is the proximal extreme: a proximal fibular fracture with syndesmotic and medial injury and often no fibular fracture visible on ankle films.",
+  "keyFacts": {
+    "medialClearSpace": "On a mortise view, medial clear space >4-5 mm, or wider than the superior clear space, suggests deltoid incompetence / talar shift. Verify mortise rotation before measuring.",
+    "syndesmosis": "Anterior and posterior inferior tibiofibular ligaments, interosseous ligament/membrane; tibiofibular clear space >=6 mm (measured ~1 cm above plafond) suggests syndesmotic injury.",
+    "examination": "Palpate the entire fibula including the proximal fibula/knee, the medial ankle, and the syndesmosis in every ankle fracture; obtain full-length tibia/fibula films if proximal tenderness or a Maisonneuve pattern is suspected."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "fibulaLevel",
+        "label": "Fibular fracture level"
+      },
+      {
+        "key": "syndesmosis",
+        "label": "Syndesmosis"
+      },
+      {
+        "key": "medialSide",
+        "label": "Medial side"
+      },
+      {
+        "key": "stability",
+        "label": "Stability"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Weber A",
+        "fibulaLevel": "Below the syndesmosis / below tibial plafond (infrasyndesmotic), often transverse avulsion of lateral malleolus",
+        "syndesmosis": "Intact",
+        "medialSide": "Usually intact; a vertical medial malleolar fracture, if present, changes the injury and must be sought",
+        "stability": "Typically stable if isolated with congruent mortise",
+        "managementImplication": "Usually nonoperative: boot/brace, weight-bearing as tolerated, follow-up; surgery reserved for displaced fragments causing mortise incongruity or associated medial injury",
+        "sourceLabels": [
+          "StatPearls: Ankle Fracture",
+          "Weber-B lateral malleolus fracture: an imaging case review (PMC)",
+          "Goost et al., Fractures of the ankle joint (Dtsch Arztebl Int)"
+        ]
+      },
+      {
+        "classification": "Weber B",
+        "fibulaLevel": "At the level of the syndesmosis / tibial plafond (transsyndesmotic), often spiral-oblique",
+        "syndesmosis": "Intact or partially injured; variable",
+        "medialSide": "Decisive: intact deltoid/medial malleolus vs deltoid rupture or medial malleolar fracture",
+        "stability": "Variable; stable only if mortise congruent and medial side competent on weight-bearing/stress assessment",
+        "managementImplication": "Stable isolated Weber B: boot/cast with weight-bearing as tolerated and follow-up. Unstable or medial injury (bimalleolar equivalent): ORIF of fibula +/- medial fixation +/- syndesmotic stabilization",
+        "sourceLabels": [
+          "StatPearls: Ankle Fracture",
+          "Weber-B lateral malleolus fracture: an imaging case review (PMC)"
+        ]
+      },
+      {
+        "classification": "Weber C",
+        "fibulaLevel": "Above the syndesmosis (suprasyndesmotic), distal or diaphyseal fibula",
+        "syndesmosis": "Disrupted (interosseous membrane torn up to fracture level)",
+        "medialSide": "Usually injured: deltoid rupture or medial malleolar fracture",
+        "stability": "Usually unstable",
+        "managementImplication": "Usually operative: restore fibular length/rotation and mortise, fix medial side if fractured, assess and stabilize syndesmosis",
+        "sourceLabels": [
+          "StatPearls: Ankle Fracture",
+          "Goost et al., Fractures of the ankle joint (Dtsch Arztebl Int)"
+        ]
+      },
+      {
+        "classification": "Maisonneuve injury",
+        "fibulaLevel": "Proximal fibula (near fibular head/neck), often outside the ankle film field",
+        "syndesmosis": "Disrupted, with interosseous membrane injury",
+        "medialSide": "Deltoid injury and/or medial malleolar fracture; medial clear space widened",
+        "stability": "Unstable (pronation-external rotation pattern)",
+        "managementImplication": "Operative stabilization of the syndesmosis/mortise (and medial side as needed); the proximal fibular fracture itself is usually not fixed. Missed injury leads to chronic instability/arthritis",
+        "sourceLabels": [
+          "StatPearls: Ankle Fracture",
+          "Goost et al., Fractures of the ankle joint (Dtsch Arztebl Int)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "A = below, B = at, C = above the syndesmosis: name the level from the fibular fracture, then judge stability from the medial side and mortise.",
+    "Weber B is the judgment call: congruent mortise + quiet medial side + stable stress/weight-bearing view = boot; medial tenderness, widened medial clear space, or talar shift = unstable.",
+    "No fibular fracture on ankle films + widened medial clear space = look proximally for Maisonneuve; image the whole fibula.",
+    "Posterior malleolar fragment, talar shift/tilt, and syndesmotic widening each independently push toward operative management."
+  ],
+  "pearls": [
+    "Palpate the proximal fibula in every 'ankle sprain' and ankle fracture; Maisonneuve is missed by not examining/imaging high enough.",
+    "Medial ankle pain/bruising after a lateral fracture is deltoid injury until proven otherwise, even without a medial fracture.",
+    "A congruent mortise on a non-weight-bearing film does not prove stability in Weber B; weight-bearing or gravity/external-rotation stress views test it.",
+    "Restoring fibular length and rotation is what recenters the talus; syndesmotic fixation cannot compensate for a shortened, malrotated fibula."
+  ],
+  "pitfalls": [
+    "Equating Weber letter with treatment ('B always operates' / 'B never operates') without assessing the medial side.",
+    "Measuring medial clear space on a poorly rotated mortise view and over- or under-calling talar shift.",
+    "Discharging a Maisonneuve injury as a sprain because the ankle films show no fibular fracture.",
+    "Missing a posterior malleolar fragment on the lateral view."
+  ],
+  "schematic": {
+    "description": "Coronal ankle/leg schematic with syndesmosis band shaded; fibular fracture lines shown below (A), at (B), above (C), and at proximal fibula (Maisonneuve) with torn syndesmosis/medial side.",
+    "labels": [
+      "Syndesmosis",
+      "Weber A",
+      "Weber B",
+      "Weber C",
+      "Maisonneuve",
+      "Medial clear space"
+    ]
+  },
+  "exampleCaseIds": [
+    "ankle-weber-001",
+    "ankle-weber-002",
+    "ankle-weber-003"
+  ],
+  "exampleCases": [
+    {
+      "id": "ankle-weber-001",
+      "classification": "Weber A",
+      "imageStatus": "licensed",
+      "note": "CC BY-SA 4.0 per MANIFEST.md."
+    },
+    {
+      "id": "ankle-weber-002",
+      "classification": "Weber B",
+      "imageStatus": "licensed",
+      "note": "CC BY-SA 4.0 per MANIFEST.md."
+    },
+    {
+      "id": "ankle-weber-003",
+      "classification": "Maisonneuve injury",
+      "imageStatus": "licensed",
+      "note": "CC BY 4.0 (PMC4512960 Fig. 3) per MANIFEST.md; low resolution, burned-in arrows."
+    }
+  ],
+  "uncertainties": [
+    "Medial clear space cut-off is quoted as >4 mm in some sources and >4-5 mm in others; this page shows the range and the comparison with the superior clear space.",
+    "How often an isolated Weber B is unstable depends on the stress-test method and cohort; no single percentage is stated here."
+  ],
+  "sources": [
+    {
+      "label": "StatPearls: Ankle Fracture",
+      "url": "https://www.statpearls.uk/point-of-care/17597"
+    },
+    {
+      "label": "Weber-B lateral malleolus fracture: an imaging case review (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520741/"
+    },
+    {
+      "label": "Goost et al., Fractures of the ankle joint (Dtsch Arztebl Int)",
+      "url": "https://api.aerzteblatt.de/pdf/di/111/21/m377.pdf"
+    }
+  ]
+}

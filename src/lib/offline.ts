@@ -6,7 +6,7 @@ import { filmsFor } from "./films";
 import type { Case } from "./types";
 
 /** Pages that make up the app shell. Case content is rendered into these at build time. */
-export const SHELL_PAGES = ["/", "/learn", "/rounds", "/browse", "/dashboard", "/settings", "/attribution"] as const;
+export const SHELL_PAGES = ["/", "/learn", "/rounds", "/browse", "/compare", "/dashboard", "/settings", "/attribution"] as const;
 
 /** Install and home-screen assets, served from public/ (plus the generated manifest). */
 export const SHELL_ASSETS = [
@@ -21,15 +21,15 @@ export const SHELL_ASSETS = [
 /**
  * Every URL the worker saves on install: shell pages, shell assets, every film any case
  * references that actually exists in public/ (placeholder films have no file yet), then
- * every Browse study page.
+ * every Browse study page, then `extraPages` (reference pages and Compare pairs, from content).
  * `exists` takes a public URL path such as "/images/x.webp".
  */
-export function precacheUrls(cases: Case[], exists: (publicPath: string) => boolean): string[] {
+export function precacheUrls(cases: Case[], exists: (publicPath: string) => boolean, extraPages: string[] = []): string[] {
   const films = cases.flatMap((c) => [c.image.src, ...filmsFor(c).map((f) => f.src)]);
   const images = [...new Set(films)].filter((src) => src.startsWith("/") && exists(src));
   // Browse study pages are small static HTML; saving them all keeps Browse usable offline.
   const studyPages = cases.map((c) => `/browse/case/${encodeURIComponent(c.id)}`);
-  return [...SHELL_PAGES, ...SHELL_ASSETS, ...images, ...studyPages];
+  return [...SHELL_PAGES, ...SHELL_ASSETS, ...images, ...studyPages, ...extraPages];
 }
 
 export type Strategy =

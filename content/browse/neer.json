@@ -1,0 +1,173 @@
+{
+  "system": "Neer (proximal humerus)",
+  "slug": "neer",
+  "title": "Neer Classification of Proximal Humerus Fractures",
+  "fractureType": "proximal-humerus",
+  "pack": "proximal-humerus-neer",
+  "overview": "Neer counts displaced segments among Codman's four parts of the proximal humerus: articular head, greater tuberosity, lesser tuberosity, and shaft (surgical neck). A segment counts as a separate 'part' only if displaced more than 1 cm or angulated more than 45 degrees; fracture lines alone do not add parts. One-part means nothing meets the displacement threshold however comminuted the film looks; two-, three-, and four-part fractures have one, two, and three displaced segments respectively (counting the shaft among the parts). Part count describes anatomy and head-ischemia risk; it does not by itself mandate surgery, particularly in older low-demand patients.",
+  "keyFacts": {
+    "segments": [
+      "Articular head (anatomic neck)",
+      "Greater tuberosity (supraspinatus/infraspinatus/teres minor)",
+      "Lesser tuberosity (subscapularis)",
+      "Shaft (surgical neck; pectoralis major pulls shaft anteromedially)"
+    ],
+    "displacementRule": "Displaced segment = >1 cm separation OR >45 degrees angulation. Count displaced parts, not fracture lines.",
+    "greaterTuberosityException": "The 1 cm rule defines a Neer part, not the fixation threshold for an isolated greater tuberosity fracture: >5 mm displacement (less in high-demand/overhead athletes) is commonly used to discuss operative fixation because of subacromial impingement and cuff dysfunction.",
+    "imaging": "True AP (Grashey), scapular Y, and axillary (or Velpeau) views; axillary/Y views reveal posterior greater-tuberosity displacement and glenohumeral dislocation. CT for complex patterns/surgical planning.",
+    "nerveCheck": "Document axillary nerve function (deltoid contraction, lateral shoulder sensation), brachial plexus, and perfusion."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "displacedSegments",
+        "label": "Displaced segments (>1 cm or >45 deg)"
+      },
+      {
+        "key": "definition",
+        "label": "Definition"
+      },
+      {
+        "key": "typicalPatterns",
+        "label": "Typical patterns"
+      },
+      {
+        "key": "bloodSupplyRisk",
+        "label": "Head blood-supply / AVN risk"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Neer 1-part",
+        "displacedSegments": "0",
+        "definition": "No segment displaced >1 cm or angulated >45 degrees, regardless of number of fracture lines (minimally displaced)",
+        "typicalPatterns": "Minimally displaced surgical neck or tuberosity fracture lines",
+        "bloodSupplyRisk": "Low; soft-tissue hinge generally preserved",
+        "managementImplication": "Sling and early supervised motion (typically within 1-2 weeks) for most; recheck for secondary displacement. Exception: greater tuberosity displacement >5 mm may still warrant surgical discussion",
+        "sourceLabels": [
+          "StatPearls: Proximal Humerus Fracture",
+          "Baker et al., Management of Proximal Humerus Fractures in Adults (PMC)"
+        ]
+      },
+      {
+        "classification": "Neer 2-part",
+        "displacedSegments": "1",
+        "definition": "One segment displaced beyond threshold; name the segment (e.g., '2-part greater tuberosity')",
+        "typicalPatterns": "Surgical neck (most common displaced pattern), greater tuberosity, lesser tuberosity, or anatomic neck (rare)",
+        "bloodSupplyRisk": "Low-moderate; rises if anatomic neck/head segment is the displaced part",
+        "managementImplication": "Pattern-specific: displaced surgical neck and tuberosity fractures often discussed for fixation in active patients; many older/low-demand patients do well nonoperatively if head-shaft contact and alignment are acceptable",
+        "sourceLabels": [
+          "StatPearls: Proximal Humerus Fracture",
+          "Baker et al., Management of Proximal Humerus Fractures in Adults (PMC)",
+          "Fracture Dislocations of the Glenohumeral Joint (PMC)"
+        ]
+      },
+      {
+        "classification": "Neer 3-part",
+        "displacedSegments": "2",
+        "definition": "Two segments displaced beyond threshold, typically shaft plus one tuberosity; the tuberosity still attached to the head rotates it",
+        "typicalPatterns": "Surgical neck + greater tuberosity, or surgical neck + lesser tuberosity",
+        "bloodSupplyRisk": "Moderate-high; medial hinge/calcar disruption worsens head ischemia risk",
+        "managementImplication": "Specialist/shared decision among nonoperative care, ORIF (younger, good bone, reconstructible), and arthroplasty (older, osteoporotic, cuff-deficient); tuberosity healing drives function",
+        "sourceLabels": [
+          "StatPearls: Proximal Humerus Fracture",
+          "Baker et al., Management of Proximal Humerus Fractures in Adults (PMC)",
+          "Fracture Dislocations of the Glenohumeral Joint (PMC)"
+        ]
+      },
+      {
+        "classification": "Neer 4-part",
+        "displacedSegments": "3 (head, both tuberosities, and shaft all separated/displaced)",
+        "definition": "All four segments displaced relative to each other; classic form has head displaced from glenoid contact with both tuberosities separated",
+        "typicalPatterns": "Four-part with varus or valgus head displacement; distinguish valgus-impacted pattern, which may retain a medial hinge and better perfusion",
+        "bloodSupplyRisk": "Highest of the part counts, especially with medial hinge disruption and short calcar segment",
+        "managementImplication": "Shared decision among nonoperative care (selected older low-demand patients), ORIF (young/reconstructible), hemiarthroplasty, and reverse shoulder arthroplasty (older, cuff/tuberosity concerns); 4-part is not an automatic operation",
+        "sourceLabels": [
+          "StatPearls: Proximal Humerus Fracture",
+          "Baker et al., Management of Proximal Humerus Fractures in Adults (PMC)",
+          "Fracture Dislocations of the Glenohumeral Joint (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Count displaced parts (>1 cm or >45 degrees), not fracture lines: a shattered-looking film with no segment past threshold is 1-part.",
+    "Always name the displaced segment(s): '2-part greater tuberosity' and '2-part surgical neck' are different injuries with different decisions.",
+    "Fracture-dislocation and head-splitting/articular-surface injuries are separate Neer groups (Group VI / articular), not simply '4-part'; state dislocation explicitly.",
+    "Greater tuberosity displacement is judged twice: >1 cm for Neer counting, >5 mm for the fixation discussion."
+  ],
+  "pearls": [
+    "Muscle pull predicts displacement: greater tuberosity goes posterosuperior, lesser tuberosity medial, shaft anteromedial (pectoralis major).",
+    "Get an axillary or Y view: posterior greater-tuberosity displacement and dislocation hide on AP alone.",
+    "In older adults with displaced surgical-neck fractures, trials (e.g., PROFHER) found no clear functional advantage to routine surgery; present nonoperative care as a legitimate option, not a failure.",
+    "Tuberosity position/healing and cuff function determine outcome as much as head position; an arthroplasty that loses the tuberosities loses external rotation/abduction strength."
+  ],
+  "pitfalls": [
+    "Upgrading part count by counting every fracture line or comminuted fragment.",
+    "Applying the 1 cm threshold to dismiss a 7 mm displaced greater tuberosity that will impinge and weaken abduction.",
+    "Missing glenohumeral dislocation or axillary nerve injury while focusing on part count.",
+    "Treating '4-part' as synonymous with 'must operate' in an older low-demand patient, or '1-part' as 'no follow-up needed'."
+  ],
+  "schematic": {
+    "description": "Proximal humerus schematic with four color-coded segments (head, greater tuberosity, lesser tuberosity, shaft) and 1 cm / 45 degree displacement callouts; panels for 1- to 4-part patterns.",
+    "labels": [
+      "Head",
+      "Greater tuberosity",
+      "Lesser tuberosity",
+      "Shaft",
+      ">1 cm",
+      ">45 degrees"
+    ]
+  },
+  "exampleCaseIds": [
+    "proximal-humerus-neer-001",
+    "proximal-humerus-neer-002",
+    "proximal-humerus-neer-003"
+  ],
+  "exampleCases": [
+    {
+      "id": "proximal-humerus-neer-001",
+      "classification": "Neer 1-part",
+      "imageStatus": "licensed",
+      "note": "CC BY-SA 4.0 per MANIFEST.md; barely displaced greater tuberosity, single AP."
+    },
+    {
+      "id": "proximal-humerus-neer-002",
+      "classification": "Neer 2-part, greater tuberosity",
+      "imageStatus": "licensed",
+      "note": "CC BY 4.0 (PMC12477521 Fig. 1A, cropped) per MANIFEST.md; fragment subtle unannotated."
+    },
+    {
+      "id": "proximal-humerus-neer-003",
+      "classification": "Neer 4-part",
+      "imageStatus": "licensed",
+      "note": "CC BY 4.0 (PMC11050512 Fig. 1) per MANIFEST.md."
+    }
+  ],
+  "uncertainties": [
+    "Neer inter-observer reliability is only fair-to-moderate; borderline 1 cm/45 degree calls should be described with measurements, not just a part count.",
+    "Operative thresholds beyond the greater-tuberosity 5 mm rule (varus/valgus, head-shaft contact, age/demand) remain debated; management rows are framed as shared decisions."
+  ],
+  "sources": [
+    {
+      "label": "StatPearls: Proximal Humerus Fracture",
+      "url": "https://www.statpearls.com/articlelibrary/viewarticle/27907"
+    },
+    {
+      "label": "Baker et al., Management of Proximal Humerus Fractures in Adults (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9604576/"
+    },
+    {
+      "label": "Fracture Dislocations of the Glenohumeral Joint (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382466/"
+    }
+  ]
+}

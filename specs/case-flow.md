@@ -1,5 +1,5 @@
 # Spec: Case Flow, Data Model, Learning Engine, Modes
-Version 0.2 — Dec 19, 2026 (views list, mixed daily sets; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
+Version 0.3 — Dec 19, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
 
 ## 1. Case data model (JSON schema)
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
@@ -100,13 +100,37 @@ inject today).
 - Rounds: 10 cases, 45s/case soft timer (visual only, no lockout),
   Q2+Q3 only, no explanations until end summary with per-case review
   links into Learn reveal. Shareable score card (text summary; no account).
-- Browse: reference page per classification system from
-  `content/browse/<system>.json`: criteria table, schematic diagram,
-  classic example case links, pearls, sources. Bookmarkable routes
-  (/browse/weber). This is the SEO/share surface.
-- Compare: two films side by side (stacked on phone), one question
-  ("Which ankle is unstable?"), reveal explains the discriminating
-  feature. Data: pairs referencing existing case ids + prompt + explanation.
+- Browse: two layers, both bookmarkable and saved for offline use. This is
+  the SEO/share surface.
+  - Reference pages, one per classification system, at /browse/<slug>
+    (e.g. /browse/weber), from `content/browse/<slug>.json` (schema and
+    rules in content/browse/README.md): overview, key facts, criteria
+    table, discriminators ("tell them apart"), pearls, pitfalls, where
+    sources disagree, example case links, numbered sources. On a phone
+    the criteria table renders as one card per class, each citing its
+    >=2 row sources. Example links come only from `exampleCaseIds`, and
+    every linked case must have a licensed film. The schematic diagram
+    shows once its art exists (`schematic` is the art brief).
+  - Case library at /browse: every case filterable by pack (?pack=<id>),
+    spoiler-free rows (first sentence of history, difficulty, last result,
+    never the classification). /browse/case/<id> shows history and film,
+    then one tap reveals each question's answer and explanation plus the
+    full reveal. Studying records nothing; "Quiz me" runs a normal Learn
+    review. "case" is reserved and can never be a system slug.
+- Compare: two films stacked on phone, one question, reveal explains the
+  discriminating features. Data: `content/compare-pairs.json`, a list of
+  {id, title, caseIds[2], prompt, options[2], correctCaseId,
+  discriminatingFeatures[{feature, caseA, caseB}], explanation, pearl,
+  sources}. Routes /compare (list) and /compare/<id> (bookmarkable).
+  - Film order is the authored order: caseIds[i] is film i and option i,
+    and caseA/caseB describe caseIds[0]/caseIds[1]. Explanations name
+    films by position ("the second film"), so the app never shuffles;
+    authors balance which position is correct across pairs.
+  - Neutral until answered: no history, pair title, credits, pins or
+    diagnostic alt text; films are "First film" / "Second film". The
+    reveal shows the answer, explanation, discriminating features per
+    film, pearl, sources, each film's credit and pins, and study links.
+  - Both cases must have licensed films. Practice only: nothing recorded.
 
 ## 6. Home screen
 "Start Today's Cases" primary button (shows due count), streak flame,

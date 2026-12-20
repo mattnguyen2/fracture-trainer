@@ -3,12 +3,14 @@
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { loadCases } from "@/lib/content";
+import { loadCases, loadComparePairs, loadReferences } from "@/lib/content";
 import { precacheUrls } from "@/lib/offline";
+import { compareHref, referenceHref } from "@/lib/reference";
 import { buildServiceWorker } from "@/lib/serviceWorker";
 
 export function GET() {
-  const precache = precacheUrls(loadCases(), (p) => existsSync(join(process.cwd(), "public", p)));
+  const pages = [...loadReferences().map((r) => referenceHref(r.slug)), ...loadComparePairs().map((p) => compareHref(p.id))];
+  const precache = precacheUrls(loadCases(), (p) => existsSync(join(process.cwd(), "public", p)), pages);
   const script = buildServiceWorker({ version: process.env.SW_VERSION ?? "dev", precache });
   return new Response(script, {
     headers: {

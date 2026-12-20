@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { browseHref, browseItems, parsePackFilter, studyHref, type BrowseItem, type CaseStatus, type PackRef } from "@/lib/browse";
+import { referenceHref } from "@/lib/reference";
 import { emptyProgress, readProgress } from "@/lib/storage";
 import type { Case, Progress } from "@/lib/types";
 
 interface Props {
   cases: Case[];
   packs: PackRef[];
+  references: { slug: string; title: string; system: string; pack: string }[];
 }
 
 const STATUS: Record<CaseStatus, { label: string; className: string }> = {
@@ -19,7 +21,7 @@ const STATUS: Record<CaseStatus, { label: string; className: string }> = {
 };
 
 /** Browse case library: filter by pack, tap a case to study it. Static list; progress fills in after mount. */
-export function BrowseLibrary({ cases, packs }: Props) {
+export function BrowseLibrary({ cases, packs, references }: Props) {
   const [pack, setPack] = useState<string | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
 
@@ -46,8 +48,34 @@ export function BrowseLibrary({ cases, packs }: Props) {
       </Link>
       <div>
         <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Browse</p>
-        <h1 className="mt-1 text-2xl font-semibold leading-tight">Every case, any time.</h1>
-        <p className="mt-2 text-zinc-400">
+        <h1 className="mt-1 text-2xl font-semibold leading-tight">References and every case.</h1>
+      </div>
+
+      <section aria-labelledby="references">
+        <h2 id="references" className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+          Classification references
+        </h2>
+        <ul className="mt-2 grid gap-2">
+          {references.map((r) => (
+            <li key={r.slug}>
+              <Link
+                href={referenceHref(r.slug)}
+                className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-zinc-700 px-4 py-2 active:bg-zinc-900"
+              >
+                <span>
+                  <span className="font-medium">{r.system}</span>
+                  <span className="block text-sm text-zinc-400">Criteria, pearls, pitfalls, sources</span>
+                </span>
+                <span aria-hidden className="text-xl text-amber-500">›</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div>
+        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Cases</h2>
+        <p className="mt-1 text-zinc-400">
           Tap a case to study the film, then reveal the answers, science card and pearl. Studying here does not
           count as an attempt.
         </p>

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { loadCases, loadCredits, loadPacks } from "@/lib/content";
+import { loadCases, loadCredits, loadPacks, loadReferences } from "@/lib/content";
+import { referenceHref } from "@/lib/reference";
 import { StudyCase } from "./StudyCase";
 
 /** Every case is prerendered, so study pages work offline and are bookmarkable. */
@@ -36,6 +37,10 @@ export default async function StudyPage({ params }: PageProps<"/browse/case/[id]
       pack={pack}
       position={{ index: i, total: inPack.length, prev: inPack[i - 1]?.id ?? null, next: inPack[i + 1]?.id ?? null }}
       credits={loadCredits()}
+      reference={(() => {
+        const r = loadReferences().find((x) => x.pack === c.pack);
+        return r ? { href: referenceHref(r.slug), system: r.system } : null;
+      })()}
     />
   );
 }

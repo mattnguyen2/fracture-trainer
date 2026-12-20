@@ -13,6 +13,8 @@ interface Props {
   pack: PackRef;
   position: { index: number; total: number; prev: string | null; next: string | null };
   credits: Record<string, string>;
+  /** The pack's classification reference page, linked after the reveal. */
+  reference: { href: string; system: string } | null;
 }
 
 /**
@@ -20,7 +22,7 @@ interface Props {
  * shows the full reveal with each question's answer and explanation. Credits only on the reveal.
  * Nothing is recorded; "Quiz me" runs the case in Learn as a normal one-tap review.
  */
-export function StudyCase({ c, pack, position, credits }: Props) {
+export function StudyCase({ c, pack, position, credits, reference }: Props) {
   const [revealed, setRevealed] = useState(false);
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
@@ -42,7 +44,17 @@ export function StudyCase({ c, pack, position, credits }: Props) {
       </section>
 
       {revealed ? (
-        <CaseReveal c={c} films={films} first={first} credits={credits} />
+        <>
+          <CaseReveal c={c} films={films} first={first} credits={credits} />
+          {reference && (
+            <Link
+              href={reference.href}
+              className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-700 px-4 text-center font-medium active:bg-zinc-900"
+            >
+              {reference.system} reference: criteria, pearls, pitfalls
+            </Link>
+          )}
+        </>
       ) : (
         <>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />

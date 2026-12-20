@@ -1,0 +1,166 @@
+{
+  "system": "Garden (femoral neck)",
+  "slug": "garden",
+  "title": "Garden Classification of Femoral Neck Fractures",
+  "fractureType": "femoral-neck",
+  "pack": "femoral-neck-garden",
+  "overview": "Garden grades intracapsular femoral neck fractures on the AP radiograph by completeness and displacement, incorporating the alignment of bony trabeculae in the head and neck. In practice the four types collapse into two treatment groups: nondisplaced (I-II), usually fixed to preserve the head, and displaced (III-IV), usually replaced with arthroplasty in older adults and fixed only selectively in younger patients. Displacement threatens the retinacular blood supply to the femoral head, so avascular necrosis (AVN) and nonunion risk rise from I/II to III/IV. Exact Garden type has only fair inter-observer reliability; the displaced-vs-nondisplaced call is more reproducible and more decision-relevant.",
+  "keyFacts": {
+    "practicalSplit": "Nondisplaced = Garden I-II (fixation favored); displaced = Garden III-IV (arthroplasty favored in older adults, head-preserving fixation favored in younger patients).",
+    "bloodSupply": "Femoral head perfusion depends largely on retinacular vessels (from medial femoral circumflex artery) running along the neck; displacement can tear/kink them.",
+    "occultFracture": "A normal or equivocal radiograph with hip pain and inability to bear weight does not exclude fracture; MRI (or CT if MRI unavailable/contraindicated) is the next step, and the fracture is unclassifiable by Garden until seen.",
+    "posteriorTilt": "Valgus-impacted (Garden I) fractures with marked posterior tilt/retroversion behave worse and may be treated like displaced injuries by some surgeons; AP-only Garden grading can miss this."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "completeness",
+        "label": "Completeness"
+      },
+      {
+        "key": "displacement",
+        "label": "Displacement"
+      },
+      {
+        "key": "alignmentTrabeculae",
+        "label": "Alignment / trabeculae"
+      },
+      {
+        "key": "practicalGroup",
+        "label": "Practical group"
+      },
+      {
+        "key": "avnNonunionRisk",
+        "label": "AVN / nonunion risk"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Garden I",
+        "completeness": "Incomplete (lateral cortex disrupted, medial cortex preserved)",
+        "displacement": "Nondisplaced; valgus-impacted",
+        "alignmentTrabeculae": "Head impacted in valgus; trabeculae angulated into valgus",
+        "practicalGroup": "Nondisplaced",
+        "avnNonunionRisk": "Lowest of the four, but not zero; impacted fractures can displace secondarily if left unfixed",
+        "managementImplication": "Internal fixation (e.g., cannulated screws or sliding hip screw) generally favored over nonoperative care to allow early weight-bearing and prevent displacement; check lateral view for posterior tilt",
+        "sourceLabels": [
+          "StatPearls: Femoral Neck Fractures",
+          "Kazley et al., Classifications in Brief: Garden Classification (PMC)"
+        ]
+      },
+      {
+        "classification": "Garden II",
+        "completeness": "Complete fracture line across the neck",
+        "displacement": "Nondisplaced",
+        "alignmentTrabeculae": "Trabecular alignment preserved / normal",
+        "practicalGroup": "Nondisplaced",
+        "avnNonunionRisk": "Low relative to displaced types, higher than Garden I in several series",
+        "managementImplication": "Urgent internal fixation preserving the femoral head; protected weight-bearing per surgeon/protocol",
+        "sourceLabels": [
+          "StatPearls: Femoral Neck Fractures",
+          "Kazley et al., Classifications in Brief: Garden Classification (PMC)"
+        ]
+      },
+      {
+        "classification": "Garden III",
+        "completeness": "Complete",
+        "displacement": "Partially displaced; fragments remain in some contact",
+        "alignmentTrabeculae": "Head typically in varus; head trabeculae misaligned with acetabulum/neck; posterior retinaculum partly intact",
+        "practicalGroup": "Displaced",
+        "avnNonunionRisk": "High: displaced fractures fixed internally have substantial nonunion and AVN rates in meta-analysis",
+        "managementImplication": "Older adults: arthroplasty (hemiarthroplasty or total hip, by activity/cognition/acetabular disease). Younger patients: urgent anatomic reduction and fixation to preserve the head",
+        "sourceLabels": [
+          "StatPearls: Femoral Neck Fractures",
+          "Kazley et al., Classifications in Brief: Garden Classification (PMC)"
+        ]
+      },
+      {
+        "classification": "Garden IV",
+        "completeness": "Complete",
+        "displacement": "Fully displaced; no contact between head and neck fragments",
+        "alignmentTrabeculae": "Head dissociated and free in acetabulum; trabeculae paradoxically realigned parallel with acetabulum; posterior retinaculum torn",
+        "practicalGroup": "Displaced",
+        "avnNonunionRisk": "Highest; Garden's original series reported markedly lower union for type IV than types I-II",
+        "managementImplication": "Older adults: arthroplasty. Younger patients: urgent reduction/fixation attempt is time-sensitive and specialist-led, with high AVN/nonunion counseling",
+        "sourceLabels": [
+          "StatPearls: Femoral Neck Fractures",
+          "Kazley et al., Classifications in Brief: Garden Classification (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Incomplete + valgus-impacted = I; complete + aligned = II; complete + partial displacement/varus = III; complete + no contact = IV.",
+    "If you cannot separate III from IV confidently, say 'displaced (Garden III-IV)': that is the reproducible, treatment-driving call.",
+    "Garden is an AP-view system; a lateral view (posterior tilt) and, when films are negative but suspicion is high, MRI change management.",
+    "Do not confuse Garden (displacement) with Pauwels (fracture-line angle/shear); they answer different questions."
+  ],
+  "pearls": [
+    "Age and physiology, not Garden number alone, choose fixation vs replacement: preserve the head in the young, replace displaced fractures in most older adults.",
+    "Nondisplaced does not mean nonoperative: Garden I-II fractures can displace, so fixation is generally recommended even when impacted.",
+    "Shortened, externally rotated leg after a fall in an older adult is a hip fracture until proven otherwise; inability to bear weight with normal films mandates advanced imaging.",
+    "Total hip vs hemiarthroplasty turns on pre-injury activity, cognition, and acetabular arthritis, not on III vs IV."
+  ],
+  "pitfalls": [
+    "Discharging an occult femoral neck fracture because the AP pelvis 'looks normal' without MRI/CT or protected weight-bearing plan.",
+    "Over-precise Garden grading (arguing III vs IV) while missing the displaced/nondisplaced decision or posterior tilt on the lateral.",
+    "Applying Garden to intertrochanteric (extracapsular) fractures; Garden is for femoral neck (intracapsular) fractures only.",
+    "Assuming Garden I valgus impaction is always benign; posterior tilt/retroversion worsens prognosis."
+  ],
+  "schematic": {
+    "description": "AP hip schematic in four panels showing valgus impaction (I), complete nondisplaced line (II), partial displacement with varus (III), and complete displacement with dissociated head (IV); trabecular lines drawn in head and neck.",
+    "labels": [
+      "Valgus-impacted",
+      "Nondisplaced",
+      "Varus, partial contact",
+      "No contact"
+    ]
+  },
+  "exampleCaseIds": [
+    "femoral-neck-garden-001",
+    "femoral-neck-garden-002",
+    "femoral-neck-garden-003"
+  ],
+  "exampleCases": [
+    {
+      "id": "femoral-neck-garden-001",
+      "classification": "Garden I",
+      "imageStatus": "licensed",
+      "note": "CC BY 4.0 (PMC12254171 Fig. 2, cropped) per MANIFEST.md."
+    },
+    {
+      "id": "femoral-neck-garden-002",
+      "classification": "Garden III",
+      "imageStatus": "licensed",
+      "note": "CC BY-SA 4.0 per MANIFEST.md; vignette side/demographics need edit to match image."
+    },
+    {
+      "id": "femoral-neck-garden-003",
+      "classification": "Unclassifiable until advanced imaging (occult fracture, normal film)",
+      "imageStatus": "licensed",
+      "note": "CC0 normal hip per MANIFEST.md; included as the occult-fracture teaching case, not as a Garden type."
+    }
+  ],
+  "uncertainties": [
+    "Exact AVN/nonunion percentages vary widely by age, displacement, reduction quality, and follow-up; this page states relative risk (I/II vs III/IV) rather than a single rate.",
+    "Inter-observer reliability for exact Garden type is poor-to-moderate in published studies; the two-group split is more reliable."
+  ],
+  "sources": [
+    {
+      "label": "StatPearls: Femoral Neck Fractures",
+      "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/21679"
+    },
+    {
+      "label": "Kazley et al., Classifications in Brief: Garden Classification (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+    }
+  ]
+}

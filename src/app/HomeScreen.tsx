@@ -13,8 +13,8 @@ interface Props {
 
 const MODES: { name: string; blurb: string; href?: string }[] = [
   { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds" },
-  { name: "Browse", blurb: "Every case by pack, study any one in full", href: "/browse" },
-  { name: "Compare", blurb: "Two films, one question" },
+  { name: "Browse", blurb: "Classification references and every case", href: "/browse" },
+  { name: "Compare", blurb: "Two films, one question", href: "/compare" },
 ];
 
 /** Home screen (specs/case-flow.md §6). Static shell; progress fills in after mount. */
