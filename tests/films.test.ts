@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filmsFor, primaryFilmIndex } from "@/lib/films";
+import { filmsFor, hasPendingFilm, primaryFilmIndex, shippedAttributionIds } from "@/lib/films";
 import type { Case } from "@/lib/types";
 
 function makeCase(image: Partial<Case["image"]>, annotations: Case["reveal"]["annotations"] = []): Case {
@@ -41,5 +41,32 @@ describe("filmsFor", () => {
     expect(films[0].annotations.map((a) => a.label)).toEqual(["ap pin"]);
     expect(films[1].annotations.map((a) => a.label)).toEqual(["primary pin"]);
     expect(primaryFilmIndex(c, films)).toBe(1);
+  });
+});
+
+describe("shippedAttributionIds (credits page coverage)", () => {
+  it("includes view-only attributions, de-duplicates, and skips placeholders", () => {
+    const a = makeCase({
+      src: "/images/ap.webp",
+      attributionId: "attr-0001",
+      views: [
+        { label: "AP", src: "/images/ap.webp", alt: "AP", attributionId: "attr-0001" },
+        { label: "lateral", src: "/images/lat.webp", alt: "Lat", attributionId: "attr-0002" },
+      ],
+    });
+    const b = makeCase({ attributionId: "placeholder-do-not-ship" });
+    const c = makeCase({ attributionId: "attr-0003" });
+    expect(shippedAttributionIds([a, b, c])).toEqual(["attr-0001", "attr-0002", "attr-0003"]);
+  });
+
+  it("hasPendingFilm is true when any view is still a placeholder", () => {
+    const mixed = makeCase({
+      views: [
+        { label: "AP", src: "/images/a.webp", alt: "AP", attributionId: "attr-0001" },
+        { label: "lateral", src: "/images/lat.webp", alt: "Lat", attributionId: "placeholder-do-not-ship" },
+      ],
+    });
+    expect(hasPendingFilm(mixed)).toBe(true);
+    expect(hasPendingFilm(makeCase({}))).toBe(false);
   });
 });

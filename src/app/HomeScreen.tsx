@@ -10,8 +10,8 @@ interface Props {
   packs: PackSummary[];
 }
 
-const MODES = [
-  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end" },
+const MODES: { name: string; blurb: string; href?: string }[] = [
+  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds" },
   { name: "Browse", blurb: "Reference pages for each classification" },
   { name: "Compare", blurb: "Two films, one question" },
 ];
@@ -97,18 +97,32 @@ export function HomeScreen({ cases, packs }: Props) {
       <section>
         <SectionTitle>Modes</SectionTitle>
         <ul className="mt-3 grid gap-2">
-          {MODES.map((m) => (
-            <li
-              key={m.name}
-              className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 py-2 text-zinc-400"
-            >
+          {MODES.map((m) => {
+            const label = (
               <span>
                 <span className="font-medium text-zinc-200">{m.name}</span>
                 <span className="block text-sm">{m.blurb}</span>
               </span>
-              <span className="shrink-0 text-xs uppercase tracking-wider">Coming soon</span>
-            </li>
-          ))}
+            );
+            return (
+              <li key={m.name}>
+                {m.href ? (
+                  <Link
+                    href={m.href}
+                    className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-700 px-4 py-2 text-zinc-400 active:bg-zinc-900"
+                  >
+                    {label}
+                    <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>
+                  </Link>
+                ) : (
+                  <div className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 py-2 text-zinc-400">
+                    {label}
+                    <span className="shrink-0 text-xs uppercase tracking-wider">Coming soon</span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
     </main>

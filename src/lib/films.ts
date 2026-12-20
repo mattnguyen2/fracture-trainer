@@ -45,3 +45,18 @@ export function primaryFilmIndex(c: Case, films: Film[]): number {
   const i = films.findIndex((f) => f.src === c.image.src);
   return i < 0 ? 0 : i;
 }
+
+/**
+ * Every licensed attributionId the app shows, in case order, de-duplicated: the primary image
+ * plus every view. Placeholders are left out. The credits page lists exactly these, so a film
+ * that appears anywhere (with its credit hidden until the reveal) is always credited there.
+ */
+export function shippedAttributionIds(cases: Case[]): string[] {
+  const ids = cases.flatMap((c) => [c.image.attributionId, ...filmsFor(c).map((f) => f.attributionId)]);
+  return [...new Set(ids)].filter((id) => id !== PLACEHOLDER_ATTRIBUTION);
+}
+
+/** True when any film of the case is still pending license check. */
+export function hasPendingFilm(c: Case): boolean {
+  return c.image.attributionId === PLACEHOLDER_ATTRIBUTION || filmsFor(c).some((f) => f.pending);
+}

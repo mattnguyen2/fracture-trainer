@@ -10,6 +10,7 @@ import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/le
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
+import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
 import { readProgress, writeProgress } from "@/lib/storage";
 import type { Case, Confidence, Progress, ScienceCard } from "@/lib/types";
 
@@ -57,18 +58,25 @@ export function LearnSession({ cases, credits }: Props) {
   const byId = new Map(cases.map((c) => [c.id, c]));
   const [session, setSession] = useState<Session | null>(null);
   const [pendingConfidence, setPendingConfidence] = useState<Confidence | null>(null);
+  /** ?reveal=<id>&a=..: review one case's reveal (from the Rounds summary). Records nothing. */
+  const [revealOnly, setRevealOnly] = useState<RevealRequest | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   // Today, stored progress and option shuffles are browser-only values: read them after mount.
   useEffect(() => {
     const today = localDay(new Date());
     const progress = readProgress();
+    const revealReq = parseRevealRequest(window.location.search, new Set(byId.keys()));
+    // Always set (null included): with cacheComponents a hidden route keeps its state and
+    // re-runs this effect when shown again, possibly under a different query string.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage, the query string, the local date and Math.random exist only in the browser; reading them after hydration avoids a server/client mismatch
+    setRevealOnly(revealReq);
+    if (revealReq) return;
     const reviewIds = parseReviewIds(window.location.search, new Set(byId.keys()));
     const review = reviewIds.length > 0;
     const ids = review ? reviewIds : buildDailySet(cases, progress, today);
     // A daily set is one set: once it is completed today, offer more practice instead of starting another.
     const doneToday = !review && progress.streak.lastDay === today;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage, the local date and Math.random exist only in the browser; reading them after hydration avoids a server/client mismatch
     setSession({
       today,
       progress,
@@ -85,6 +93,30 @@ export function LearnSession({ cases, credits }: Props) {
   useEffect(() => {
     topRef.current?.scrollIntoView({ block: "start" });
   }, [phaseKey]);
+
+  if (revealOnly) {
+    const rc = byId.get(revealOnly.caseId)!;
+    const rFilms = filmsFor(rc);
+    return (
+      <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+        <div className="flex items-center justify-between text-sm text-zinc-400">
+          <Link href="/rounds?done=1" className="min-h-11 py-3 underline underline-offset-2">
+            Back to Rounds summary
+          </Link>
+          <span>Case review</span>
+        </div>
+        <Reveal
+          c={rc}
+          answers={revealOnly.answers}
+          films={rFilms}
+          first={primaryFilmIndex(rc, rFilms)}
+          credits={credits}
+          continueHref="/rounds?done=1"
+          continueLabel="Back to Rounds summary"
+        />
+      </main>
+    );
+  }
 
   if (!session) {
     return <p className="px-4 pt-10 text-zinc-400">Loading today&apos;s cases…</p>;
@@ -276,35 +308,49 @@ function Reveal({
   first,
   credits,
   onContinue,
+  continueHref,
+  continueLabel = "Continue",
 }: {
   c: Case;
-  answers: number[];
+  /** Authored-order answer per question; null = not asked (locate in Rounds). */
+  answers: (number | null)[];
   films: Film[];
   first: number;
   credits: Record<string, string>;
-  onContinue: () => void;
+  onContinue?: () => void;
+  /** Render Continue as a link instead (case review from Rounds). */
+  continueHref?: string;
+  continueLabel?: string;
 }) {
   const correct = c.questions.map((q, i) => answers[i] === q.correctIndex) as [boolean, boolean, boolean];
-  const { points } = scoreCase(correct);
+  const asked = answers.map((a) => a !== null);
+  // Points only mean something for a full Learn attempt; a Rounds review skipped locate.
+  const points = asked.every(Boolean) ? scoreCase(correct).points : null;
   return (
     <>
       <div className="flex items-baseline justify-between">
         <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
-        <span className="text-zinc-400">
-          {points}/{MAX_CASE_POINTS} pts
-        </span>
+        {points !== null && (
+          <span className="text-zinc-400">
+            {points}/{MAX_CASE_POINTS} pts
+          </span>
+        )}
       </div>
       <ul className="flex flex-col gap-1 text-sm">
         {c.questions.map((q, i) => (
           <li key={q.kind} className="flex gap-2">
-            <span className={correct[i] ? "text-emerald-400" : "text-rose-400"}>{correct[i] ? "✓" : "✗"}</span>
+            {asked[i] ? (
+              <span className={correct[i] ? "text-emerald-400" : "text-rose-400"}>{correct[i] ? "✓" : "✗"}</span>
+            ) : (
+              <span className="text-zinc-500" aria-label="not asked">·</span>
+            )}
             <span className="text-zinc-400">{STEP_LABEL[i]}:</span>
             <span>{q.options[q.correctIndex]}</span>
           </li>
         ))}
       </ul>
 
-      <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins />
+      <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins withCredits />
 
       <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
@@ -336,7 +382,16 @@ function Reveal({
         </ul>
       </details>
 
-      <PrimaryButton onClick={onContinue}>Continue</PrimaryButton>
+      {continueHref ? (
+        <Link
+          href={continueHref}
+          className="flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+        >
+          {continueLabel}
+        </Link>
+      ) : (
+        <PrimaryButton onClick={onContinue!}>{continueLabel}</PrimaryButton>
+      )}
     </>
   );
 }

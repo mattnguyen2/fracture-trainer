@@ -15,6 +15,11 @@ interface Props {
   compact?: boolean;
   /** Show annotation pins (reveal only). */
   withPins?: boolean;
+  /**
+   * Show the credit line under the film (reveal only). Source titles often name the
+   * diagnosis, so credits stay hidden before the answers; /attribution lists every film.
+   */
+  withCredits?: boolean;
 }
 
 interface FilmProps {
@@ -34,7 +39,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
  * brightness/contrast via CSS filters, optional toggleable annotation pins.
  * Pins are positioned in % of the image box, so normalized 0-1 coordinates survive resizing and zoom.
  */
-export function FilmViewer({ films, initialIndex = 0, credits, compact = false, withPins = false }: Props) {
+export function FilmViewer({ films, initialIndex = 0, credits, compact = false, withPins = false, withCredits = false }: Props) {
   const [index, setIndex] = useState(initialIndex);
   const film = films[Math.min(index, films.length - 1)];
   return (
@@ -66,7 +71,7 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
           alt={film.alt}
           compact={compact}
           annotations={withPins ? film.annotations : undefined}
-          credit={credits[film.attributionId]}
+          credit={withCredits ? credits[film.attributionId] : undefined}
         />
       )}
     </div>

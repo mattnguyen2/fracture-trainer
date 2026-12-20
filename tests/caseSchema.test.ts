@@ -6,6 +6,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseAttribution } from "@/lib/attribution";
+import { shippedAttributionIds } from "@/lib/films";
+import type { Case } from "@/lib/types";
 import { pendingImageCases, unattributedImages, validatePacks, type PackFile, type ValidationContext } from "@/lib/validateCases";
 
 const ROOT = join(__dirname, "..");
@@ -55,6 +57,18 @@ describe("content/cases", () => {
     const imgDir = join(ROOT, "public/images");
     const srcs = listFiles(imgDir).map((p) => p.slice(join(ROOT, "public").length));
     expect(unattributedImages(srcs, attribution)).toEqual([]);
+  });
+
+  it("every shipped film's credit row is complete: license URL and real changes (no TBD)", () => {
+    const rows = new Map(attribution.map((r) => [r.attributionId, r]));
+    const ids = shippedAttributionIds(packs.flatMap((p) => p.data as Case[]));
+    for (const id of ids) {
+      const r = rows.get(id);
+      expect(r, `${id} row`).toBeDefined();
+      expect(r!.licenseUrl, `${id} license URL`).toMatch(/^https:\/\//);
+      expect(r!.changes, `${id} changes`).not.toMatch(/TBD/i);
+      if (/BY-SA/.test(r!.license)) expect(r!.changes, `${id} SA note`).toMatch(/CC BY-SA/);
+    }
   });
 
   it("user-facing case text has no em dashes (CLAUDE.md tone rule)", () => {

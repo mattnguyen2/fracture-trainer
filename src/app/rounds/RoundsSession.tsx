@@ -1,0 +1,390 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { FilmViewer } from "@/components/FilmViewer";
+import { teaserOf } from "@/lib/dashboard";
+import { filmsFor, primaryFilmIndex } from "@/lib/films";
+import {
+  buildRound,
+  caseGlyph,
+  initRound,
+  LAST_ROUND_KEY,
+  parseStoredRound,
+  revealHref,
+  ROUND_QUESTIONS,
+  roundReducer,
+  shareText,
+  SOFT_LIMIT_SECONDS,
+  summarizeRound,
+  type RoundRecord,
+  type RoundState,
+} from "@/lib/rounds";
+import { permutation } from "@/lib/shuffle";
+import type { Case } from "@/lib/types";
+
+interface Props {
+  cases: Case[];
+}
+
+type View =
+  | { kind: "loading" }
+  | { kind: "intro" }
+  | { kind: "case"; round: RoundState; order: Record<string, [number[], number[]]> }
+  | { kind: "summary"; records: RoundRecord[] };
+
+/** Brief highlight of the tapped option before moving on, so the tap registers. */
+const ADVANCE_MS = 180;
+
+/**
+ * Rounds mode (specs/case-flow.md §5). Separate from the Learn scheduler: a round never
+ * changes spaced repetition, streak or the daily set (see DECISIONS.md).
+ */
+export function RoundsSession({ cases }: Props) {
+  const byId = new Map(cases.map((c) => [c.id, c]));
+  const [view, setView] = useState<View>({ kind: "loading" });
+
+  // ?done=1 comes back from a case review: show the last finished round from this tab.
+  useEffect(() => {
+    const stored = new URLSearchParams(window.location.search).has("done")
+      ? parseStoredRound(sessionStorage.getItem(LAST_ROUND_KEY), new Set(byId.keys()))
+      : null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage and the query string are browser-only
+    setView(stored ? { kind: "summary", records: stored } : { kind: "intro" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
+  }, []);
+
+  const start = () => {
+    const ids = buildRound(cases, Math.random);
+    const order: Record<string, [number[], number[]]> = {};
+    for (const id of ids) {
+      const c = byId.get(id)!;
+      order[id] = [
+        permutation(c.questions[ROUND_QUESTIONS[0]].options.length, Math.random),
+        permutation(c.questions[ROUND_QUESTIONS[1]].options.length, Math.random),
+      ];
+    }
+    window.history.replaceState(null, "", "/rounds");
+    setView({ kind: "case", round: initRound(ids), order });
+  };
+
+  const finish = (records: RoundRecord[]) => {
+    try {
+      sessionStorage.setItem(LAST_ROUND_KEY, JSON.stringify(records));
+    } catch {
+      /* private mode: review links just will not come back to this summary */
+    }
+    window.history.replaceState(null, "", "/rounds?done=1");
+    setView({ kind: "summary", records });
+    window.scrollTo({ top: 0 });
+  };
+
+  if (view.kind === "loading") return <p className="px-4 pt-10 text-zinc-400">Loading Rounds…</p>;
+  if (view.kind === "intro") return <Intro count={buildRound(cases, () => 0).length} onStart={start} />;
+  if (view.kind === "summary") return <Summary records={view.records} byId={byId} onNewRound={start} />;
+  return (
+    <CaseScreen
+      key={view.round.caseIds[view.round.caseIndex]}
+      round={view.round}
+      order={view.order}
+      byId={byId}
+      onQuit={() => setView({ kind: "intro" })}
+      onAnswer={(authoredIndex, elapsedSeconds) => {
+        const keyFor = (id: string) => {
+          const c = byId.get(id)!;
+          return [c.questions[ROUND_QUESTIONS[0]].correctIndex, c.questions[ROUND_QUESTIONS[1]].correctIndex] as [
+            number,
+            number,
+          ];
+        };
+        const next = roundReducer(view.round, { authoredIndex, elapsedSeconds }, keyFor);
+        if (next.done) finish(next.records);
+        else setView({ ...view, round: next });
+      }}
+    />
+  );
+}
+
+function Intro({ count, onStart }: { count: number; onStart: () => void }) {
+  return (
+    <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
+      <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
+        Home
+      </Link>
+      <div>
+        <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Rounds</p>
+        <h1 className="mt-1 text-2xl font-semibold leading-tight">Quick fire, like questions on rounds.</h1>
+      </div>
+      <ul className="flex flex-col gap-2 text-zinc-300">
+        <li>{count} cases, mixed across fracture types.</li>
+        <li>Two calls per film: classify, then decide.</li>
+        <li>Aim for {SOFT_LIMIT_SECONDS} seconds a case. The clock never locks you out.</li>
+        <li>No feedback until the end. Then review any case in full.</li>
+      </ul>
+      <p className="text-sm text-zinc-500">Rounds is practice only. It does not change your daily set or streak.</p>
+      <button
+        type="button"
+        onClick={onStart}
+        disabled={count === 0}
+        className="min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400 disabled:opacity-40"
+      >
+        Start Rounds
+      </button>
+    </main>
+  );
+}
+
+function CaseScreen({
+  round,
+  order,
+  byId,
+  onAnswer,
+  onQuit,
+}: {
+  round: RoundState;
+  order: Record<string, [number[], number[]]>;
+  byId: Map<string, Case>;
+  onAnswer: (authoredIndex: number, elapsedSeconds: number) => void;
+  onQuit: () => void;
+}) {
+  const c = byId.get(round.caseIds[round.caseIndex])!;
+  const films = filmsFor(c);
+  const q = c.questions[ROUND_QUESTIONS[round.step]];
+  const [chosen, setChosen] = useState<number | null>(null);
+  const startedAt = useRef(0);
+  const [elapsed, setElapsed] = useState(0);
+  const questionRef = useRef<HTMLElement>(null);
+
+  // The case clock starts when the film appears (this component remounts per case).
+  useEffect(() => {
+    startedAt.current = performance.now();
+    window.scrollTo({ top: 0 });
+    const t = setInterval(() => setElapsed((performance.now() - startedAt.current) / 1000), 250);
+    return () => clearInterval(t);
+  }, []);
+
+  // Moving from classify to decide keeps the film; bring the new question into view.
+  useEffect(() => {
+    if (round.step === 1) questionRef.current?.scrollIntoView({ block: "nearest" });
+  }, [round.step]);
+
+  /** tappedAt: the click's event.timeStamp, on the same clock as performance.now(). */
+  const tap = (authored: number, tappedAt: number) => {
+    if (chosen !== null) return;
+    setChosen(authored);
+    const seconds = (tappedAt - startedAt.current) / 1000;
+    setTimeout(() => {
+      setChosen(null);
+      onAnswer(authored, seconds);
+    }, ADVANCE_MS);
+  };
+
+  return (
+    <main className="flex flex-col gap-3 px-4 pt-4 pb-6">
+      <div className="flex items-center justify-between text-sm text-zinc-400">
+        <button type="button" onClick={onQuit} className="min-h-11 py-3 underline underline-offset-2">
+          Quit
+        </button>
+        <span>
+          Case {round.caseIndex + 1} of {round.caseIds.length} · {round.step === 0 ? "Classify" : "Decide"}
+        </span>
+      </div>
+      <SoftTimer elapsed={elapsed} />
+      <section className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3">
+        <p className="leading-snug">{c.history}</p>
+      </section>
+      <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
+      <section ref={questionRef} className="flex scroll-mt-4 flex-col gap-2">
+        <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
+        <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
+          {order[c.id][round.step].map((authored) => (
+            <button
+              key={`${round.step}-${authored}`}
+              type="button"
+              disabled={chosen !== null}
+              aria-pressed={chosen === authored}
+              onClick={(e) => tap(authored, e.timeStamp)}
+              className={`min-h-14 rounded-xl border px-4 py-3 text-left text-base leading-snug ${
+                chosen === authored
+                  ? "border-amber-500 bg-amber-500/20 text-amber-100"
+                  : "border-zinc-700 bg-zinc-900 active:bg-zinc-800"
+              }`}
+            >
+              {q.options[authored]}
+            </button>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+/** Visual only (spec §5): drains over 45 s, then shows time over. Never blocks an answer. */
+function SoftTimer({ elapsed }: { elapsed: number }) {
+  const left = SOFT_LIMIT_SECONDS - elapsed;
+  const over = left < 0;
+  const frac = Math.max(0, left / SOFT_LIMIT_SECONDS);
+  return (
+    <div className="flex items-center gap-3" role="timer" aria-label="Soft timer, 45 seconds per case">
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-800">
+        <div
+          className={`h-2 rounded-full ${over ? "bg-rose-500" : left < 10 ? "bg-amber-400" : "bg-amber-500"}`}
+          style={{ width: over ? "100%" : `${frac * 100}%`, transition: "width 250ms linear" }}
+        />
+      </div>
+      <span className={`w-20 text-right text-sm tabular-nums ${over ? "text-rose-400" : "text-zinc-400"}`}>
+        {over ? `+${Math.floor(-left)}s over` : `${Math.ceil(left)}s`}
+      </span>
+    </div>
+  );
+}
+
+function Summary({
+  records,
+  byId,
+  onNewRound,
+}: {
+  records: RoundRecord[];
+  byId: Map<string, Case>;
+  onNewRound: () => void;
+}) {
+  const s = summarizeRound(records);
+  const [origin, setOrigin] = useState("");
+  const [status, setStatus] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- location is browser-only
+    setOrigin(window.location.origin);
+  }, []);
+  const text = shareText(records, origin ? `${origin}/rounds` : undefined);
+
+  const share = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({ text });
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      setStatus("Copied to clipboard");
+    } catch (e) {
+      if ((e as Error)?.name !== "AbortError") setStatus("Could not share. Select the text above to copy it.");
+    }
+  };
+
+  return (
+    <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
+      <div>
+        <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Rounds complete</p>
+        <p className="mt-1 text-4xl font-semibold tabular-nums">
+          {s.casesCorrect}
+          <span className="text-xl text-zinc-500">/{s.cases} cases right</span>
+        </p>
+        <p className="mt-1 text-sm text-zinc-500">A case is right when classify and decide are both right.</p>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 text-center">
+        <Stat label="Classify" value={`${s.classifyCorrect}/${s.cases}`} />
+        <Stat label="Decide" value={`${s.decideCorrect}/${s.cases}`} />
+        <Stat label="Avg time" value={`${s.avgSeconds}s`} sub={s.overLimit ? `${s.overLimit} over ${SOFT_LIMIT_SECONDS}s` : undefined} />
+      </div>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Score card</h2>
+        <pre className="whitespace-pre-wrap rounded-2xl border border-zinc-800 bg-zinc-900 p-4 font-sans text-sm leading-relaxed text-zinc-200 [overflow-wrap:anywhere]">
+          {text}
+        </pre>
+        <button
+          type="button"
+          onClick={share}
+          className="min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+        >
+          Share score
+        </button>
+        <p aria-live="polite" className="min-h-5 text-center text-sm text-zinc-400">
+          {status}
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Review</h2>
+        <ol className="flex flex-col gap-3">
+          {records.map((r, i) => (
+            <CaseResultCard key={r.caseId} index={i} r={r} c={byId.get(r.caseId)!} />
+          ))}
+        </ol>
+      </section>
+
+      <button
+        type="button"
+        onClick={onNewRound}
+        className="min-h-14 rounded-2xl border border-zinc-700 px-6 text-lg font-medium active:bg-zinc-900"
+      >
+        New round
+      </button>
+      <Link
+        href="/"
+        className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-800 text-zinc-300 active:bg-zinc-900"
+      >
+        Home
+      </Link>
+    </main>
+  );
+}
+
+function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
+  return (
+    <div className="rounded-2xl border border-zinc-800 px-2 py-3">
+      <p className="text-xs uppercase tracking-wider text-zinc-500">{label}</p>
+      <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
+      {sub && <p className="text-xs text-rose-400">{sub}</p>}
+    </div>
+  );
+}
+
+function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Case }) {
+  return (
+    <li className="rounded-2xl border border-zinc-800 p-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="font-semibold">
+          {index + 1}. {c.classificationSystem} <span aria-hidden>{caseGlyph(r)}</span>
+        </span>
+        <span className={`shrink-0 text-sm tabular-nums ${r.seconds > SOFT_LIMIT_SECONDS ? "text-rose-400" : "text-zinc-400"}`}>
+          {r.seconds}s
+        </span>
+      </div>
+      <p className="mt-1 text-sm text-zinc-400">{teaserOf(c.history)}</p>
+      <dl className="mt-3 flex flex-col gap-2 text-sm">
+        {ROUND_QUESTIONS.map((qi, k) => {
+          const q = c.questions[qi];
+          const right = r.correct[k];
+          return (
+            <div key={qi}>
+              <dt className="text-xs uppercase tracking-wider text-zinc-500">{k === 0 ? "Classify" : "Decide"}</dt>
+              <dd className="mt-0.5 flex gap-2">
+                <span className={right ? "text-emerald-400" : "text-rose-400"}>{right ? "✓" : "✗"}</span>
+                <span>
+                  <span className={right ? "" : "text-zinc-400 line-through"}>{q.options[r.answers[k]]}</span>
+                  <span className="sr-only">{right ? " (correct)" : " (your answer, incorrect)"}</span>
+                  {!right && <span className="block text-zinc-100">{q.options[q.correctIndex]}</span>}
+                </span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      <details className="mt-3">
+        <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Why</summary>
+        <div className="mt-2 flex flex-col gap-2 text-sm text-zinc-300">
+          {ROUND_QUESTIONS.map((qi) => (
+            <p key={qi}>{c.questions[qi].explanation}</p>
+          ))}
+        </div>
+      </details>
+      <Link
+        href={revealHref(r)}
+        className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-zinc-700 text-sm font-medium active:bg-zinc-900"
+      >
+        Review case: film, science card, pearl
+      </Link>
+    </li>
+  );
+}
