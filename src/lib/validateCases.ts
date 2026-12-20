@@ -64,7 +64,7 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
         const row = attrById.get(f.attributionId);
         if (!row) {
           errors.push(`${where}: attributionId "${f.attributionId}" (${f.src}) has no row in ATTRIBUTION.md`);
-        } else if (row.file !== f.src) {
+        } else if (!row.files.includes(f.src)) {
           errors.push(`${where}: ATTRIBUTION.md row ${row.attributionId} is for "${row.file}", not "${f.src}"`);
         }
         if (!ctx.publicFileExists(f.src)) errors.push(`${where}: image file public${f.src} not found`);
@@ -80,7 +80,7 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
 
 /** Every image file shipped under public/images must have an ATTRIBUTION.md row (CLAUDE.md rule 4). */
 export function unattributedImages(imageSrcs: string[], attribution: AttributionRow[]): string[] {
-  const files = new Set(attribution.map((r) => r.file));
+  const files = new Set(attribution.flatMap((r) => r.files));
   return imageSrcs.filter((src) => !files.has(src));
 }
 

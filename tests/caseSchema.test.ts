@@ -162,3 +162,21 @@ describe("validator fails loudly on broken content", () => {
       /not listed in content\/packs\.json/,
     ));
 });
+
+describe("attribution rows covering several files (views cropped from one figure)", () => {
+  const md = [
+    "| attr-0901 | /images/x-ap.webp, /images/x-lat.webp | Fig. 1 | A | https://e.org | CC BY 4.0 | https://cc.org | Split into views | R | 2026-12-19 |",
+    "| attr-0902 | /images/y.webp | Fig. 2 | B | https://e.org | CC BY 4.0 | https://cc.org | None | R | 2026-12-19 |",
+  ].join("\n");
+  const rows = parseAttribution(md);
+
+  it("parses one path or a comma-separated list", () => {
+    expect(rows[0].files).toEqual(["/images/x-ap.webp", "/images/x-lat.webp"]);
+    expect(rows[1].files).toEqual(["/images/y.webp"]);
+  });
+
+  it("counts every listed file as attributed, and only exact paths", () => {
+    expect(unattributedImages(["/images/x-ap.webp", "/images/x-lat.webp", "/images/y.webp"], rows)).toEqual([]);
+    expect(unattributedImages(["/images/x.webp", "/images/x-ap"], rows)).toEqual(["/images/x.webp", "/images/x-ap"]);
+  });
+});

@@ -9,7 +9,10 @@ export const PLACEHOLDER_ATTRIBUTION = "placeholder-do-not-ship";
 
 export interface AttributionRow {
   attributionId: string;
+  /** The App file cell as written. */
   file: string;
+  /** Every file the row covers: one path, or several comma-separated paths (views cropped from one figure). */
+  files: string[];
   title: string;
   author: string;
   sourceUrl: string;
@@ -29,7 +32,8 @@ export function parseAttribution(markdown: string): AttributionRow[] {
     if (cells.length < 10) continue;
     const [attributionId, file, title, author, sourceUrl, license, licenseUrl, changes, reviewer, dateVerified] =
       cells;
-    rows.push({ attributionId, file, title, author, sourceUrl, license, licenseUrl, changes, reviewer, dateVerified });
+    const files = file.split(",").map((f) => f.trim()).filter(Boolean);
+    rows.push({ attributionId, file, files, title, author, sourceUrl, license, licenseUrl, changes, reviewer, dateVerified });
   }
   return rows;
 }
