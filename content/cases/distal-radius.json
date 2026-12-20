@@ -8,9 +8,16 @@
     "history": "A 68-year-old woman is evaluated in the emergency department after falling on her outstretched right hand at home. The wrist is swollen with a dinner-fork profile, and she has pain just proximal to the wrist joint. The skin is closed, fingers are pink with brisk capillary refill, and sensation is intact in all digits. She lives independently and has osteoporosis. PA and lateral wrist radiographs are shown.",
     "image": {
       "src": "/images/distal-radius-001.webp",
-      "alt": "lateral + PA wrist, distal radius fracture, distal fragment dorsally displaced/angulated, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "lateral + PA wrist, distal radius fracture, distal fragment dorsally displaced/angulated",
+      "views": [
+        {
+          "label": "PA / lateral / oblique",
+          "src": "/images/distal-radius-001.webp",
+          "alt": "lateral + PA wrist, distal radius fracture, distal fragment dorsally displaced/angulated",
+          "attributionId": "attr-0101"
+        }
+      ],
+      "attributionId": "attr-0101"
     },
     "questions": [
       {
@@ -82,9 +89,16 @@
     "history": "A 34-year-old man is evaluated in the emergency department after falling onto his flexed left wrist while skateboarding. He has a volar wrist prominence and numbness in the thumb, index, and middle fingers. The skin is closed, fingers are pink with brisk capillary refill, and finger motion is intact. He works as an electrician and is left-hand dominant. PA and lateral wrist radiographs are shown.",
     "image": {
       "src": "/images/distal-radius-002.webp",
-      "alt": "lateral wrist, distal radius fracture, distal fragment volarly displaced, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "lateral wrist, distal radius fracture, distal fragment volarly displaced",
+      "views": [
+        {
+          "label": "PA / lateral",
+          "src": "/images/distal-radius-002.webp",
+          "alt": "lateral wrist, distal radius fracture, distal fragment volarly displaced",
+          "attributionId": "attr-0102"
+        }
+      ],
+      "attributionId": "attr-0102"
     },
     "questions": [
       {

@@ -69,6 +69,7 @@ describe("validator fails loudly on broken content", () => {
   const withRealImage = (c: any) => {
     c.image.attributionId = "attr-0001";
     c.image.src = "/images/example.webp";
+    c.image.views = []; // single-image fixture, independent of the real case's views
   };
   const ctxWithExample: ValidationContext = {
     ...ctx,

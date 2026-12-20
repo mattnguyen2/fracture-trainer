@@ -249,7 +249,7 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
         </ol>
       )}
 
-      {credit && <figcaption className="text-[11px] leading-snug text-zinc-500">{credit}</figcaption>}
+      {credit && <figcaption className="text-[11px] leading-snug text-zinc-500 [overflow-wrap:anywhere]">{credit}</figcaption>}
     </figure>
   );
 }

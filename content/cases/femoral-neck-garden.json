@@ -5,12 +5,19 @@
     "fractureType": "femoral-neck",
     "classificationSystem": "Garden",
     "difficulty": 1,
-    "history": "A 74-year-old woman is brought to the emergency department after falling at home onto her right hip. She has groin pain but can limp with a walker, and leg length appears symmetric without obvious rotation. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. She has osteoporosis and lives independently. An AP pelvis radiograph is shown.",
+    "history": "A 74-year-old woman is brought to the emergency department after falling at home onto her right hip. She has groin pain but can limp with a walker, and leg length appears symmetric without obvious rotation. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. She has osteoporosis and lives independently. An AP hip radiograph is shown.",
     "image": {
       "src": "/images/femoral-neck-garden-001.webp",
-      "alt": "AP pelvis/hip, valgus-impacted femoral neck fracture, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP hip, valgus-impacted femoral neck fracture",
+      "views": [
+        {
+          "label": "AP hip",
+          "src": "/images/femoral-neck-garden-001.webp",
+          "alt": "AP hip, valgus-impacted femoral neck fracture",
+          "attributionId": "attr-0106"
+        }
+      ],
+      "attributionId": "attr-0106"
     },
     "questions": [
       {
@@ -79,12 +86,19 @@
     "fractureType": "femoral-neck",
     "classificationSystem": "Garden",
     "difficulty": 2,
-    "history": "An 82-year-old man is brought to the emergency department after falling at home. He has severe right groin pain and cannot bear weight. The right leg is shortened and externally rotated. He lives independently, walks without assistance, and has no cognitive impairment. He takes apixaban for atrial fibrillation. An AP pelvis radiograph is shown.",
+    "history": "An 82-year-old man is brought to the emergency department after falling at home. He has severe left groin pain and cannot bear weight. The left leg is shortened and externally rotated. He lives independently, walks without assistance, and has no cognitive impairment. He takes apixaban for atrial fibrillation. An AP pelvis radiograph is shown.",
     "image": {
       "src": "/images/femoral-neck-garden-002.webp",
-      "alt": "AP hip, displaced femoral neck fracture Garden III pattern, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP hip, displaced femoral neck fracture Garden III pattern",
+      "views": [
+        {
+          "label": "AP pelvis",
+          "src": "/images/femoral-neck-garden-002.webp",
+          "alt": "AP hip, displaced femoral neck fracture Garden III pattern",
+          "attributionId": "attr-0107"
+        }
+      ],
+      "attributionId": "attr-0107"
     },
     "questions": [
       {
@@ -149,12 +163,19 @@
     "fractureType": "femoral-neck",
     "classificationSystem": "Garden",
     "difficulty": 3,
-    "history": "A 79-year-old woman is brought to the emergency department after falling at home. She has severe right groin pain and cannot bear weight, although leg length is symmetric. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. She lives independently and has osteoporosis. AP pelvis and hip radiographs show no visible fracture line.",
+    "history": "A 79-year-old woman is brought to the emergency department after falling at home. She has severe right groin pain and cannot bear weight, although leg length is symmetric. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. She lives independently and has osteoporosis. An AP hip radiograph shows no visible fracture line.",
     "image": {
       "src": "/images/femoral-neck-garden-003.webp",
-      "alt": "AP pelvis without visible fracture line, source to license-check; teaching point is negative film",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP hip without visible fracture line; teaching point is negative film",
+      "views": [
+        {
+          "label": "AP hip",
+          "src": "/images/femoral-neck-garden-003.webp",
+          "alt": "AP hip without visible fracture line; teaching point is negative film",
+          "attributionId": "attr-0108"
+        }
+      ],
+      "attributionId": "attr-0108"
     },
     "questions": [
       {

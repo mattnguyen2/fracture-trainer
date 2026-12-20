@@ -8,9 +8,16 @@
     "history": "A 24-year-old man is evaluated in the emergency department after crashing his bicycle onto his right shoulder. He has visible deformity and tenderness over the middle of the collarbone, and the shoulder droops on the injured side. The skin is closed without tenting, radial pulse is 2+, and sensation and hand motion are intact. He works as a carpenter and is right-hand dominant. An AP clavicle radiograph is shown.",
     "image": {
       "src": "/images/clavicle-allman-001.webp",
-      "alt": "AP clavicle, displaced midshaft fracture with shortening, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP clavicle, displaced midshaft fracture with shortening",
+      "views": [
+        {
+          "label": "AP clavicle",
+          "src": "/images/clavicle-allman-001.webp",
+          "alt": "AP clavicle, displaced midshaft fracture with shortening",
+          "attributionId": "attr-0112"
+        }
+      ],
+      "attributionId": "attr-0112"
     },
     "questions": [
       {
@@ -79,12 +86,19 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 2,
-    "history": "A 46-year-old woman is evaluated after falling directly onto her left shoulder at home. She has pain and a palpable step-off near the outer end of the collarbone, close to the acromioclavicular joint. The skin is closed without tenting, radial pulse is 2+, and sensation and hand motion are intact. She swims recreationally several times a week. AP clavicle and shoulder radiographs are shown.",
+    "history": "A 64-year-old man is evaluated after falling directly onto his right shoulder at home. He has pain and a palpable step-off near the outer end of the collarbone, close to the acromioclavicular joint. The skin is closed without tenting, radial pulse is 2+, and sensation and hand motion are intact. He swims recreationally several times a week. AP clavicle and shoulder radiographs are shown.",
     "image": {
       "src": "/images/clavicle-allman-002.webp",
-      "alt": "AP clavicle/shoulder, distal clavicle fracture with superior medial fragment, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP clavicle/shoulder, distal clavicle fracture with superior medial fragment",
+      "views": [
+        {
+          "label": "AP clavicle",
+          "src": "/images/clavicle-allman-002.webp",
+          "alt": "AP clavicle/shoulder, distal clavicle fracture with superior medial fragment",
+          "attributionId": "attr-0113"
+        }
+      ],
+      "attributionId": "attr-0113"
     },
     "questions": [
       {

@@ -26,7 +26,7 @@ export default function AttributionPage() {
       )}
       <ul className="flex flex-col gap-3">
         {rows.map((r) => (
-          <li key={r.attributionId} className="rounded-xl border border-zinc-800 p-3 text-sm">
+          <li key={r.attributionId} className="rounded-xl border border-zinc-800 p-3 text-sm [overflow-wrap:anywhere]">
             <p className="font-mono text-xs text-zinc-500">{r.file}</p>
             <p className="mt-1 text-zinc-200">{creditLine(r)}</p>
           </li>

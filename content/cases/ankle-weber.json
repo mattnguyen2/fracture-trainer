@@ -5,12 +5,19 @@
     "fractureType": "ankle",
     "classificationSystem": "Danis-Weber",
     "difficulty": 1,
-    "history": "A 26-year-old woman is evaluated in urgent care 4 hours after rolling her right ankle inward while running. She has lateral ankle pain and swelling and can bear weight with a limp. The medial ankle is nontender without bruising, the skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. There is no tenderness over the proximal fibula. Mortise and lateral radiographs are shown.",
+    "history": "A 26-year-old woman is evaluated in urgent care 4 hours after rolling her left ankle inward while running. She has lateral ankle pain and swelling and can bear weight with a limp. The medial ankle is nontender without bruising, the skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. There is no tenderness over the proximal fibula. An AP mortise radiograph is shown.",
     "image": {
       "src": "/images/ankle-weber-001.webp",
-      "alt": "mortise ankle, transverse fibula fracture below syndesmosis, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "mortise ankle, transverse fibula fracture below syndesmosis",
+      "views": [
+        {
+          "label": "AP mortise",
+          "src": "/images/ankle-weber-001.webp",
+          "alt": "mortise ankle, transverse fibula fracture below syndesmosis",
+          "attributionId": "attr-0103"
+        }
+      ],
+      "attributionId": "attr-0103"
     },
     "questions": [
       {
@@ -82,9 +89,16 @@
     "history": "A 31-year-old man is evaluated in the emergency department after twisting his right ankle playing basketball 3 hours ago. He has lateral ankle pain and swelling and bruising over the medial ankle. He can bear weight with a limp. Dorsalis pedis pulse is 2+, sensation is intact, and there is no tenderness over the proximal fibula. Mortise and lateral radiographs are shown.",
     "image": {
       "src": "/images/ankle-weber-002.webp",
-      "alt": "mortise + lateral ankle, spiral distal fibula fracture at syndesmosis level, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "mortise + lateral ankle, spiral distal fibula fracture at syndesmosis level",
+      "views": [
+        {
+          "label": "AP / lateral",
+          "src": "/images/ankle-weber-002.webp",
+          "alt": "mortise + lateral ankle, spiral distal fibula fracture at syndesmosis level",
+          "attributionId": "attr-0104"
+        }
+      ],
+      "attributionId": "attr-0104"
     },
     "questions": [
       {
@@ -152,9 +166,16 @@
     "history": "A 40-year-old woman is evaluated in the emergency department after twisting her left ankle stepping off a curb. She has medial ankle pain and swelling, cannot bear weight, and has tenderness over the proximal fibula near the knee. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. Ankle radiographs show a widened mortise without a distal fibular fracture; full-length tibia and fibula films are shown.",
     "image": {
       "src": "/images/ankle-weber-003.webp",
-      "alt": "mortise ankle widened + full-length tibia/fibula showing proximal fibula fracture, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "mortise ankle widened + full-length tibia/fibula showing proximal fibula fracture",
+      "views": [
+        {
+          "label": "Ankle / proximal fibula",
+          "src": "/images/ankle-weber-003.webp",
+          "alt": "mortise ankle widened + full-length tibia/fibula showing proximal fibula fracture",
+          "attributionId": "attr-0105"
+        }
+      ],
+      "attributionId": "attr-0105"
     },
     "questions": [
       {

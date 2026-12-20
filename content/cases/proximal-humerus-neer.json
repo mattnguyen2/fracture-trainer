@@ -5,12 +5,19 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 1,
-    "history": "A 70-year-old woman is evaluated after falling onto her right shoulder at home. She has shoulder pain and swelling and holds the arm against her body. The skin is closed, radial pulse is 2+, deltoid sensation is preserved, and she can move her fingers. She has osteoporosis and lives independently. AP and axillary shoulder radiographs are shown.",
+    "history": "A 70-year-old woman is evaluated after falling onto her right shoulder at home. She has shoulder pain and swelling and holds the arm against her body. The skin is closed, radial pulse is 2+, deltoid sensation is preserved, and she can move her fingers. She has osteoporosis and lives independently. An AP shoulder radiograph is shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-001.webp",
-      "alt": "AP shoulder, proximal humerus fracture lines, minimal displacement, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP shoulder, proximal humerus fracture lines, minimal displacement",
+      "views": [
+        {
+          "label": "AP shoulder",
+          "src": "/images/proximal-humerus-neer-001.webp",
+          "alt": "AP shoulder, proximal humerus fracture lines, minimal displacement",
+          "attributionId": "attr-0109"
+        }
+      ],
+      "attributionId": "attr-0109"
     },
     "questions": [
       {
@@ -75,12 +82,19 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 2,
-    "history": "A 38-year-old man who works overhead as an electrician is evaluated after a shoulder dislocation was reduced in the emergency department. He has persistent lateral shoulder pain and weak abduction. The skin is closed, radial pulse is 2+, and deltoid sensation is preserved. Post-reduction AP and axillary shoulder radiographs are shown.",
+    "history": "A 38-year-old man who works overhead as an electrician is evaluated after a shoulder dislocation was reduced in the emergency department. He has persistent lateral shoulder pain and weak abduction. The skin is closed, radial pulse is 2+, and deltoid sensation is preserved. A post-reduction AP shoulder radiograph is shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-002.webp",
-      "alt": "AP shoulder, greater tuberosity fragment displaced superiorly, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP shoulder, greater tuberosity fragment displaced superiorly",
+      "views": [
+        {
+          "label": "AP shoulder",
+          "src": "/images/proximal-humerus-neer-002.webp",
+          "alt": "AP shoulder, greater tuberosity fragment displaced superiorly",
+          "attributionId": "attr-0110"
+        }
+      ],
+      "attributionId": "attr-0110"
     },
     "questions": [
       {
@@ -152,9 +166,16 @@
     "history": "An 81-year-old woman with low functional demand is brought to the emergency department after falling onto her left shoulder. She has marked pain, swelling, and bruising over the shoulder and holds the arm still. The skin is closed, radial pulse is 2+, deltoid contracts, and sensation is intact. There is no dislocation. AP and axillary shoulder radiographs are shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-003.webp",
-      "alt": "AP shoulder, four-part proximal humerus fracture, source to license-check",
-      "views": [],
-      "attributionId": "placeholder-do-not-ship"
+      "alt": "AP shoulder, four-part proximal humerus fracture",
+      "views": [
+        {
+          "label": "AP / axillary",
+          "src": "/images/proximal-humerus-neer-003.webp",
+          "alt": "AP shoulder, four-part proximal humerus fracture",
+          "attributionId": "attr-0111"
+        }
+      ],
+      "attributionId": "attr-0111"
     },
     "questions": [
       {
