@@ -6,6 +6,11 @@ Inspect for identifiers (name/date/accession/face/tattoo/logo); strip EXIF.
 | attributionId | App file | Title / description | Author / contributor | Source URL | License (name + version) | License URL | Changes made | Classification reviewer | Date verified |
 |---|---|---|---|---|---|---|---|---|---|
 | attr-0001 | /images/example.webp | EXAMPLE — replace | Author Name | https://example.org/file | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | Cropped, contrast adjusted, arrows added on reveal overlay only | Mathew / faculty TBD | YYYY-MM-DD |
+| attr-icon-01 | /icons/icon.svg | App icon source drawing (bone with transverse break) | Fracture Classification Trainer (original drawing) | n/a (made for this project) | Original work, project-owned | n/a | none | n/a (not a clinical image) | 2026-12-19 |
+| attr-icon-02 | /icons/icon-192.png | App icon 192px, rendered from icon.svg | Fracture Classification Trainer (original drawing) | n/a (made for this project) | Original work, project-owned | n/a | none | n/a (not a clinical image) | 2026-12-19 |
+| attr-icon-03 | /icons/icon-512.png | App icon 512px, rendered from icon.svg | Fracture Classification Trainer (original drawing) | n/a (made for this project) | Original work, project-owned | n/a | none | n/a (not a clinical image) | 2026-12-19 |
+| attr-icon-04 | /icons/icon-maskable-512.png | Maskable app icon 512px, rendered from icon.svg | Fracture Classification Trainer (original drawing) | n/a (made for this project) | Original work, project-owned | n/a | none | n/a (not a clinical image) | 2026-12-19 |
+| attr-icon-05 | /icons/apple-touch-icon.png | iOS home screen icon 180px, rendered from icon.svg | Fracture Classification Trainer (original drawing) | n/a (made for this project) | Original work, project-owned | n/a | none | n/a (not a clinical image) | 2026-12-19 |
 
 ## Credit line format (display on image / reveal screen)
 "[Title]" by [Author], via [Source], licensed under [License + version]

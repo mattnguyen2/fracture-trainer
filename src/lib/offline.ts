@@ -1,0 +1,70 @@
+// Offline support (specs/case-flow.md §8): what the service worker precaches and how it
+// answers each request. Pure; the /sw.js route turns this into the worker script, and
+// Vitest covers it directly.
+
+import { filmsFor } from "./films";
+import type { Case } from "./types";
+
+/** Pages that make up the app shell. Case content is rendered into these at build time. */
+export const SHELL_PAGES = ["/", "/learn", "/attribution"] as const;
+
+/** Install and home-screen assets, served from public/ (plus the generated manifest). */
+export const SHELL_ASSETS = [
+  "/manifest.webmanifest",
+  "/favicon.ico",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/icon-maskable-512.png",
+  "/icons/apple-touch-icon.png",
+] as const;
+
+/**
+ * Every URL the worker saves on install: shell pages, shell assets, then every film any
+ * case references that actually exists in public/ (placeholder films have no file yet).
+ * `exists` takes a public URL path such as "/images/x.webp".
+ */
+export function precacheUrls(cases: Case[], exists: (publicPath: string) => boolean): string[] {
+  const films = cases.flatMap((c) => [c.image.src, ...filmsFor(c).map((f) => f.src)]);
+  const images = [...new Set(films)].filter((src) => src.startsWith("/") && exists(src));
+  return [...SHELL_PAGES, ...SHELL_ASSETS, ...images];
+}
+
+export type Strategy =
+  /** Not ours to handle: let the browser go to the network as usual. */
+  | "passthrough"
+  /** HTML page: network first (fresh content online), saved copy when offline. */
+  | "page"
+  /** Fingerprinted build files and films: saved copy first, network only on a miss. */
+  | "cache-first"
+  /** Other same-origin files (manifest, icons): network first, saved copy when offline. */
+  | "network-first";
+
+export interface RequestInfo {
+  method: string;
+  /** Request.mode: "navigate" for page loads. */
+  mode: string;
+  /** Absolute request URL. */
+  url: string;
+  /** The worker's own origin. */
+  origin: string;
+  /** True when the request carries Next's RSC header (client-side navigation data). */
+  rsc: boolean;
+}
+
+/**
+ * How the service worker answers a request. Must stay self-contained (no imports, no outside
+ * references, plain ES2017): the /sw.js route inlines it into the worker with toString().
+ */
+export function swStrategy(req: RequestInfo): Strategy {
+  if (req.method !== "GET") return "passthrough";
+  const u = new URL(req.url);
+  if (u.origin !== req.origin) return "passthrough";
+  if (u.pathname === "/sw.js") return "passthrough";
+  // Client-side navigation data. Varies by router-state headers, so never served from a cache;
+  // when it fails offline, Next falls back to a full page load, which "page" answers.
+  if (req.rsc || u.searchParams.has("_rsc")) return "passthrough";
+  if (req.mode === "navigate") return "page";
+  if (u.pathname.startsWith("/_next/static/") || u.pathname.startsWith("/images/")) return "cache-first";
+  if (u.pathname.startsWith("/_next/")) return "passthrough";
+  return "network-first";
+}
