@@ -163,19 +163,19 @@
     "fractureType": "ankle",
     "classificationSystem": "Danis-Weber",
     "difficulty": 3,
-    "history": "A 40-year-old woman is evaluated in the emergency department after twisting her left ankle stepping off a curb. She has medial ankle pain and swelling, cannot bear weight, and has tenderness over the proximal fibula near the knee. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. Ankle radiographs show a widened mortise without a distal fibular fracture; full-length tibia and fibula films are shown.",
+    "history": "A 40-year-old woman is evaluated in the emergency department after twisting her right ankle stepping off a curb. She has medial ankle pain and swelling, cannot bear weight, and has tenderness over the proximal fibula near the knee. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. Ankle radiographs, a contralateral comparison view, and a full-length lower-leg film are shown.",
     "image": {
       "src": "/images/ankle-weber-003.webp",
-      "alt": "mortise ankle widened + full-length tibia/fibula showing proximal fibula fracture",
+      "alt": "AP, lateral and mortise right ankle with widened medial clear space, contralateral comparison, and full-length lower leg showing proximal fibula fracture",
       "views": [
         {
-          "label": "Ankle / proximal fibula",
+          "label": "Ankle series / full-length leg",
           "src": "/images/ankle-weber-003.webp",
-          "alt": "mortise ankle widened + full-length tibia/fibula showing proximal fibula fracture",
-          "attributionId": "attr-0105"
+          "alt": "AP, lateral and mortise right ankle with widened medial clear space, contralateral comparison, and full-length lower leg showing proximal fibula fracture",
+          "attributionId": "attr-0117"
         }
       ],
-      "attributionId": "attr-0105"
+      "attributionId": "attr-0117"
     },
     "questions": [
       {

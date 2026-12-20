@@ -5,19 +5,19 @@
     "fractureType": "distal-radius",
     "classificationSystem": "Colles vs Smith",
     "difficulty": 1,
-    "history": "A 68-year-old woman is evaluated in the emergency department after falling on her outstretched right hand at home. The wrist is swollen with a dinner-fork profile, and she has pain just proximal to the wrist joint. The skin is closed, fingers are pink with brisk capillary refill, and sensation is intact in all digits. She lives independently and has osteoporosis. PA and lateral wrist radiographs are shown.",
+    "history": "A 68-year-old woman is evaluated in the emergency department after falling on her outstretched left hand at home. The wrist is swollen and deformed, and she has pain just proximal to the wrist joint. The skin is closed, fingers are pink with brisk capillary refill, and sensation is intact in all digits. She lives independently and has osteoporosis. PA and lateral wrist radiographs are shown.",
     "image": {
       "src": "/images/distal-radius-001.webp",
-      "alt": "lateral + PA wrist, distal radius fracture, distal fragment dorsally displaced/angulated",
+      "alt": "PA and lateral left wrist, distal radius fracture with dorsal displacement and ulnar styloid fracture",
       "views": [
         {
-          "label": "PA / lateral / oblique",
+          "label": "PA / lateral",
           "src": "/images/distal-radius-001.webp",
-          "alt": "lateral + PA wrist, distal radius fracture, distal fragment dorsally displaced/angulated",
-          "attributionId": "attr-0101"
+          "alt": "PA and lateral left wrist, distal radius fracture with dorsal displacement and ulnar styloid fracture",
+          "attributionId": "attr-0116"
         }
       ],
-      "attributionId": "attr-0101"
+      "attributionId": "attr-0116"
     },
     "questions": [
       {
@@ -172,10 +172,10 @@
           "label": "PA / lateral",
           "src": "/images/distal-radius-003.webp",
           "alt": "PA and lateral right wrist, intra-articular distal radius fracture with radial shortening and dorsal comminution",
-          "attributionId": "attr-0114"
+          "attributionId": "attr-0118"
         }
       ],
-      "attributionId": "attr-0114"
+      "attributionId": "attr-0118"
     },
     "questions": [
       {
