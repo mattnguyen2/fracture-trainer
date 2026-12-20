@@ -17,3 +17,94 @@ body {
 input[type="range"] {
   accent-color: #f59e0b;
 }
+
+/* Mascot (src/components/Bro.tsx): short, one-shot animations; never loop forever. */
+.bro-bubble::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+/* fill-box only on animated groups: on others it would shift their transform attributes. */
+.bro-press,
+.bro-head,
+.bro-lift,
+.bro-flame {
+  transform-box: fill-box;
+}
+.bro-anim-press .bro-press {
+  animation: bro-press 0.8s ease-in-out 2;
+}
+.bro-anim-bounce {
+  animation: bro-bounce 0.5s ease-out 2;
+}
+.bro-anim-jump {
+  animation: bro-jump 0.24s ease-out 5;
+}
+.bro-anim-shake .bro-head {
+  transform-origin: 50% 100%;
+  animation: bro-shake 0.45s ease-in-out 2;
+}
+.bro-anim-shake.bro-hard {
+  animation: bro-shake-body 0.3s ease-in-out 3;
+}
+.bro-anim-shake.bro-hard .bro-head {
+  animation: bro-shake-hard 0.3s ease-in-out 3;
+}
+.bro-anim-lift .bro-lift {
+  animation: bro-lift 0.7s ease-in-out 2;
+}
+.bro-anim-lift .bro-flame {
+  transform-origin: 50% 100%;
+  animation: bro-flame 0.35s ease-in-out 6 alternate;
+}
+.bro-screen-shake {
+  animation: bro-screen-shake 0.3s ease-in-out 1;
+}
+@keyframes bro-press {
+  50% { transform: translateY(-6px); }
+}
+@keyframes bro-bounce {
+  40% { transform: translateY(-10%); }
+  70% { transform: translateY(0); }
+  85% { transform: translateY(-3%); }
+}
+@keyframes bro-jump {
+  50% { transform: translateY(-22%); }
+}
+@keyframes bro-shake {
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+@keyframes bro-shake-hard {
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+@keyframes bro-shake-body {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes bro-lift {
+  50% { transform: translateY(-8%); }
+}
+@keyframes bro-flame {
+  to { transform: scale(1.18, 1.3); opacity: 0.85; }
+}
+@keyframes bro-screen-shake {
+  20% { transform: translate(-3px, 1px); }
+  40% { transform: translate(3px, -1px); }
+  60% { transform: translate(-2px, 0); }
+  80% { transform: translate(2px, 1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bro,
+  .bro *,
+  .bro-screen-shake {
+    animation: none !important;
+  }
+}

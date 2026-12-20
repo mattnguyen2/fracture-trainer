@@ -9,6 +9,16 @@ import { parseReviewIds } from "@/lib/dashboard";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
+import { Bro } from "@/components/Bro";
+import {
+  CONFIDENCE_BEAT_MS,
+  CONFIDENT_WRONG_BEAT_MS,
+  BRO_SET_COMPLETE,
+  answerTime,
+  confidenceReaction,
+  revealReaction,
+  type BroReaction,
+} from "@/lib/mascot";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
@@ -50,6 +60,9 @@ export function LearnSession({ cases, credits }: Props) {
   const byId = new Map(cases.map((c) => [c.id, c]));
   const [session, setSession] = useState<Session | null>(null);
   const [pendingConfidence, setPendingConfidence] = useState<Confidence | null>(null);
+  const [confidenceBro, setConfidenceBro] = useState<BroReaction | null>(null);
+  /** Ms on each question screen of the current case until its answer tap (fast-correct mascot). */
+  const [answerMs, setAnswerMs] = useState<number[]>([]);
   /** ?reveal=<id>&a=..: review one case's reveal (from the Rounds summary). Records nothing. */
   const [revealOnly, setRevealOnly] = useState<RevealRequest | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
@@ -130,10 +143,14 @@ export function LearnSession({ cases, credits }: Props) {
     if (nextFlow.phase === "summary" && !session.review) progress = { ...progress, streak: updateStreak(progress.streak, session.today) };
     writeProgress(progress);
     setSession({ ...session, progress });
+    // Confident and wrong: a facepalm plays during a slightly longer beat (buttons are already locked).
+    const bro = confidenceReaction({ correct: rec.correct, confidence });
+    setConfidenceBro(bro);
     setTimeout(() => {
       setSession((s) => (s ? { ...s, flow: nextFlow } : s));
       setPendingConfidence(null);
-    }, 350);
+      setConfidenceBro(null);
+    }, bro ? CONFIDENT_WRONG_BEAT_MS : CONFIDENCE_BEAT_MS);
   };
 
   if (flow.phase === "summary") {
@@ -172,7 +189,14 @@ export function LearnSession({ cases, credits }: Props) {
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </section>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
-          <PrimaryButton onClick={() => dispatch({ type: "begin" })}>Begin questions</PrimaryButton>
+          <PrimaryButton
+            onClick={() => {
+              setAnswerMs([]);
+              dispatch({ type: "begin" });
+            }}
+          >
+            Begin questions
+          </PrimaryButton>
         </>
       )}
 
@@ -186,13 +210,24 @@ export function LearnSession({ cases, credits }: Props) {
           films={films}
           first={first}
           credits={credits}
-          onAnswer={(i) => dispatch({ type: "answer", authoredIndex: i })}
+          onAnswer={(i, ms) => {
+            const qi = flow.qIndex;
+            setAnswerMs((prev) => Object.assign([...prev], { [qi]: ms }));
+            dispatch({ type: "answer", authoredIndex: i });
+          }}
           onContinue={() => dispatch({ type: "continue" })}
         />
       )}
 
       {flow.phase === "reveal" && (
-        <CaseReveal c={c} answers={flow.answers as number[]} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
+        <RevealWithBro
+          reaction={revealReaction(
+            c.questions.map((q, i) => flow.answers[i] === q.correctIndex) as [boolean, boolean, boolean],
+            answerTime(answerMs),
+          )}
+        >
+          <CaseReveal c={c} answers={flow.answers as number[]} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
+        </RevealWithBro>
       )}
 
       {flow.phase === "confidence" && (
@@ -216,9 +251,20 @@ export function LearnSession({ cases, credits }: Props) {
               </button>
             ))}
           </div>
+          {confidenceBro && <Bro reaction={confidenceBro} size={80} className="mt-2" />}
         </section>
       )}
     </main>
+  );
+}
+
+/** Mascot above the reveal; a fast correct case gives the whole reveal one small shake. */
+function RevealWithBro({ reaction, children }: { reaction: BroReaction; children: React.ReactNode }) {
+  return (
+    <div className={`flex flex-col gap-4 ${reaction.screenShake ? "bro-screen-shake" : ""}`}>
+      <Bro reaction={reaction} size={72} />
+      {children}
+    </div>
   );
 }
 
@@ -242,12 +288,17 @@ function QuestionStep(props: {
   films: Film[];
   first: number;
   credits: Record<string, string>;
-  onAnswer: (authoredIndex: number) => void;
+  /** ms: time from this question appearing to the tap. */
+  onAnswer: (authoredIndex: number, ms: number) => void;
   onContinue: () => void;
 }) {
   const { c, qIndex, selected, order, films, first, credits, onAnswer, onContinue } = props;
   const q = c.questions[qIndex];
   const answered = selected !== null;
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
   const right = selected === q.correctIndex;
 
   return (
@@ -269,7 +320,7 @@ function QuestionStep(props: {
                 type="button"
                 disabled={answered}
                 aria-pressed={isChosen}
-                onClick={() => onAnswer(authored)}
+                onClick={(e) => onAnswer(authored, e.timeStamp - shownAt.current)}
                 className={`min-h-14 rounded-xl border px-4 py-3 text-left text-base leading-snug ${style}`}
               >
                 {q.options[authored]}
@@ -336,6 +387,7 @@ function Summary({
 
   return (
     <main className="flex flex-col gap-5 px-4 pt-8 pb-6">
+      <Bro reaction={BRO_SET_COMPLETE} size={96} />
       <h1 className="text-2xl font-semibold">{session.review ? "Review complete" : "Set complete"}</h1>
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-zinc-800 p-4">

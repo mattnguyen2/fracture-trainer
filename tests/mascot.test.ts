@@ -1,0 +1,97 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  BRO_IDLE,
+  BRO_SET_COMPLETE,
+  CONFIDENCE_BEAT_MS,
+  CONFIDENT_WRONG_BEAT_MS,
+  FAST_CORRECT_MS,
+  answerTime,
+  confidenceReaction,
+  revealReaction,
+} from "@/lib/mascot";
+
+describe("mascot reactions", () => {
+  it("idles on home with a bone shoulder press and Ready?", () => {
+    expect(BRO_IDLE).toEqual({ pose: "press", line: "Ready?" });
+  });
+
+  it("correct at normal speed: thumbs up, Nice.", () => {
+    expect(revealReaction([true, true, true], 12000)).toEqual({ pose: "thumbs", line: "Nice." });
+    expect(revealReaction([true, true, true], FAST_CORRECT_MS)).toMatchObject({ pose: "thumbs" }); // 5 s is not under 5 s
+    expect(revealReaction([true, true, true], null)).toMatchObject({ pose: "thumbs" }); // unknown timing never celebrates
+  });
+
+  it("correct in under 5 seconds: jump, ANCEF!, screen shake", () => {
+    expect(revealReaction([true, true, true], 4999)).toEqual({ pose: "jump", line: "ANCEF!", screenShake: true });
+    expect(revealReaction([false, true, true], 3000).pose).toBe("jump"); // locate is warm-up, same rule as scoring
+  });
+
+  it("wrong (classify or decide) is a facepalm, however fast", () => {
+    expect(revealReaction([true, false, true], 2000)).toEqual({ pose: "facepalm", line: "Bro..." });
+    expect(revealReaction([true, true, false], 20000).pose).toBe("facepalm");
+  });
+
+  it("confident and wrong is the harder facepalm; nothing otherwise", () => {
+    expect(confidenceReaction({ correct: [true, false, true], confidence: "certain" })).toEqual({
+      pose: "facepalm",
+      line: "Bro. Confidence?",
+      hard: true,
+    });
+    expect(confidenceReaction({ correct: [false, true, true], confidence: "fairly-sure" })?.hard).toBe(true);
+    expect(confidenceReaction({ correct: [true, false, true], confidence: "guessed" })).toBeNull();
+    expect(confidenceReaction({ correct: [true, true, true], confidence: "certain" })).toBeNull();
+  });
+
+  it("set complete and streak milestone: deadlift, Gains secured.", () => {
+    expect(BRO_SET_COMPLETE).toEqual({ pose: "deadlift", line: "Gains secured." });
+  });
+
+  it("keeps the confident-wrong pause short", () => {
+    expect(CONFIDENCE_BEAT_MS).toBeLessThan(CONFIDENT_WRONG_BEAT_MS);
+    expect(CONFIDENT_WRONG_BEAT_MS).toBeLessThanOrEqual(1000);
+  });
+});
+
+describe("answer timing", () => {
+  it("sums the three question screens and rejects incomplete or bad timings", () => {
+    expect(answerTime([1000, 1500, 2000])).toBe(4500);
+    expect(answerTime([1000, 1500])).toBeNull();
+    expect(answerTime([1000, Number.NaN, 2000])).toBeNull();
+    expect(answerTime([1000, -5, 2000])).toBeNull();
+    const holey: number[] = [];
+    holey[0] = 1000;
+    holey[2] = 2000;
+    expect(answerTime(holey)).toBeNull();
+  });
+});
+
+describe("mascot copy and assets", () => {
+  it("has no em dashes in any line", () => {
+    const lines = [
+      BRO_IDLE,
+      BRO_SET_COMPLETE,
+      revealReaction([true, true, true], 1000),
+      revealReaction([true, true, true], 9000),
+      revealReaction([true, false, false], 1000),
+      confidenceReaction({ correct: [false, false, false], confidence: "certain" })!,
+    ].map((r) => r.line);
+    for (const l of lines) expect(l).not.toContain("\u2014");
+  });
+
+  it("is inline SVG only (nothing extra to cache offline) and respects reduced motion", () => {
+    const tsx = readFileSync("src/components/Bro.tsx", "utf8");
+    expect(tsx).toContain("<svg");
+    expect(tsx).not.toMatch(/<img|https?:\/\/|\.webp|\.png/);
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)\s*\{\s*\.bro,\s*\.bro \*,\s*\.bro-screen-shake\s*\{\s*animation: none !important;/);
+    const animations = [...css.matchAll(/animation: (bro-[a-z-]+)[^;]*;/g)].map((m) => m[0]);
+    expect(animations.length).toBeGreaterThanOrEqual(9);
+    for (const a of animations) {
+      expect(a).not.toContain("infinite");
+      // short: duration x iterations under 2.5 s
+      const [, dur, n] = a.match(/ ([\d.]+)s \S+ (\d+)/)!;
+      expect(Number(dur) * Number(n)).toBeLessThan(2.5);
+    }
+  });
+});

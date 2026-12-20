@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { Bro } from "@/components/Bro";
 import { APP_NAME } from "@/lib/brand";
+import { BRO_IDLE } from "@/lib/mascot";
 import type { CaseSummary, PackSummary, Summary } from "@/lib/dashboard";
 import { Bar, Flame, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
 import { useSummary } from "@/components/useSummary";
@@ -38,6 +40,8 @@ export function HomeScreen({ cases, packs }: Props) {
           <span className="text-lg font-semibold tabular-nums">{s ? s.streak : "\u00a0"}</span>
         </Link>
       </header>
+
+      <Bro reaction={BRO_IDLE} size={84} className="-mb-2" />
 
       <TodayCard s={s} labelOf={labelOf} />
 
