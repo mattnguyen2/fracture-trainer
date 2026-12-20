@@ -5,7 +5,7 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 1,
-    "history": "24M, bicycle crash onto shoulder. Midshaft clavicle fracture, complete displacement, no cortical contact, shortening 22 mm, skin intact, neurovascular intact.",
+    "history": "A 24-year-old man is evaluated in the emergency department after crashing his bicycle onto his right shoulder. He has visible deformity and tenderness over the middle of the collarbone, and the shoulder droops on the injured side. The skin is closed without tenting, radial pulse is 2+, and sensation and hand motion are intact. He works as a carpenter and is right-hand dominant. An AP clavicle radiograph is shown.",
     "image": {
       "src": "/images/clavicle-allman-001.webp",
       "alt": "AP clavicle, displaced midshaft fracture with shortening, source to license-check",
@@ -15,39 +15,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Clavicle middle third",
-          "Clavicle medial third",
-          "Scapula",
-          "First rib only"
+          "Medial third of the clavicle",
+          "Middle third of the clavicle at the midshaft",
+          "Distal third of the clavicle near the acromion",
+          "Acromioclavicular joint only"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 1,
+        "explanation": "The deformity and fracture involve the middle third of the clavicle, between the sternoclavicular and acromioclavicular ends. Medial and distal third fractures localize to those segments instead. An isolated acromioclavicular injury would not produce a midshaft deformity."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Allman I",
-          "Allman II",
-          "Allman III",
-          "Neer II distal"
+          "Allman group III",
+          "Neer type II distal fracture",
+          "Allman group I",
+          "Allman group II"
         ],
-        "correctIndex": 0,
-        "explanation": "middle third is most common, roughly 75-80% (80/15/5 is rounded shorthand)."
+        "correctIndex": 2,
+        "explanation": "Middle-third fractures are Allman group I and account for roughly 75-80% of clavicle fractures. Group II is the distal third and group III is the medial third. Neer type II subclassifies distal fractures by coracoclavicular ligament relationship."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Sling always, displacement irrelevant",
-          "Discuss plate fixation vs sling: complete displacement/no contact + shortening >~15-20 mm supports operative consideration in active adult",
-          "Emergency vascular surgery",
-          "Figure-of-eight cast mandatory"
+          "Urgent vascular exploration and repair of the subclavian vessels",
+          "Sling immobilization without discussion of operative fixation options",
+          "Figure-of-eight brace immobilization until radiographic union occurs",
+          "Shared decision-making about plate fixation versus sling treatment"
         ],
-        "correctIndex": 1,
-        "explanation": "shortening thresholds vary (15/18/20 mm), measurement is technique-dependent; >2 cm is relative indication, not biological cliff. Open, skin tenting, neurovascular compromise are stronger indications."
+        "correctIndex": 3,
+        "explanation": "Complete displacement with shortening in the roughly 15-20 mm range supports discussing plate fixation versus sling treatment in an active adult, weighing nonunion and function against surgical risks. Sling-only care may be reasonable but should not skip that discussion. A figure-of-eight brace has no proven advantage and is uncomfortable. Vascular exploration is for vascular compromise, which is absent."
       }
     ],
     "reveal": {
@@ -79,7 +79,7 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 2,
-    "history": "46F, fall onto shoulder. Distal clavicle fracture medial to coracoclavicular ligaments, medial fragment displaced superiorly.",
+    "history": "A 46-year-old woman is evaluated after falling directly onto her left shoulder at home. She has pain and a palpable step-off near the outer end of the collarbone, close to the acromioclavicular joint. The skin is closed without tenting, radial pulse is 2+, and sensation and hand motion are intact. She swims recreationally several times a week. AP clavicle and shoulder radiographs are shown.",
     "image": {
       "src": "/images/clavicle-allman-002.webp",
       "alt": "AP clavicle/shoulder, distal clavicle fracture with superior medial fragment, source to license-check",
@@ -89,39 +89,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Clavicle distal/lateral third",
-          "Clavicle middle third",
-          "Acromion only",
-          "Coracoid only"
+          "Distal third of the clavicle near the acromion",
+          "Coracoid process only",
+          "Middle third of the clavicle at the midshaft",
+          "Medial third of the clavicle"
         ],
         "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "explanation": "The step-off and fracture are in the distal third of the clavicle near the acromioclavicular joint. Middle and medial third fractures localize more centrally. An isolated coracoid fracture would not create this distal clavicular step-off."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Allman II, Neer type II distal",
-          "Allman I",
-          "Allman III",
-          "Weber C"
+          "Allman group I",
+          "Allman group II, Neer type II",
+          "Allman group III",
+          "Allman group II, Neer type I"
         ],
-        "correctIndex": 0,
-        "explanation": "distal fractures subclassified by CC ligament relationship; type II = medial to/detached from ligaments, unstable. Type I lateral to intact ligaments stable; type III into AC joint."
+        "correctIndex": 1,
+        "explanation": "A distal-third fracture is Allman group II, and displacement medial to or detached from the coracoclavicular ligaments makes it Neer type II and unstable. Group I is midshaft and group III is medial. Neer type I lies lateral to intact coracoclavicular ligaments and is stable."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Sling, nonunion rare",
-          "Operative stabilization often recommended; nonunion with nonoperative care commonly quoted ~28-44% for Neer II",
-          "Hip screws",
-          "No follow-up"
+          "Discharge without sling or follow-up",
+          "Sling treatment with reassurance that nonunion is rare",
+          "Operative stabilization after shared decision-making",
+          "Plate fixation of the middle third of the clavicle"
         ],
-        "correctIndex": 1,
-        "explanation": "do not apply Neer II nonunion rate to all distal fractures; some patients function acceptably despite nonunion, shared decision still applies."
+        "correctIndex": 2,
+        "explanation": "Neer type II distal fractures have a substantial nonunion risk with nonoperative care, commonly quoted around 28-44%, so operative stabilization is often recommended after shared decision-making. Sling treatment remains an option for some patients, but reassurance that nonunion is rare is incorrect. Fixation targets the distal fragment, not the midshaft. Discharge without support or follow-up risks missed displacement and nonunion."
       }
     ],
     "reveal": {
@@ -153,7 +153,7 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 3,
-    "history": "29M, high-energy motorcycle crash. Medial clavicle pain, posterior displacement suspected, dysphagia and venous congestion in neck.",
+    "history": "A 29-year-old man is brought to the emergency department after a high-energy motorcycle crash. He has severe pain at the inner end of the right collarbone, difficulty swallowing, and venous congestion in the neck. The skin is closed, radial pulse is 2+, and hand sensation and motion are intact. He is breathing comfortably with normal oxygen saturation. A chest and clavicle radiograph is shown.",
     "image": {
       "src": "/images/clavicle-allman-003.webp",
       "alt": "chest/clavicle film with medial clavicle injury; CT slot, source to license-check",
@@ -163,39 +163,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is injured?",
         "options": [
-          "Clavicle medial/proximal third / sternoclavicular region",
-          "Midshaft clavicle",
-          "Humeral head",
-          "Rib fracture only"
+          "Head of the humerus at the glenohumeral joint",
+          "Middle third of the clavicle at the midshaft",
+          "Distal third of the clavicle near the acromion",
+          "Medial third of the clavicle at the sternoclavicular region"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 3,
+        "explanation": "Pain at the inner collarbone with dysphagia and venous congestion localizes to the medial third and sternoclavicular region, where posterior displacement threatens mediastinal structures. Middle and distal fractures would not explain the neck symptoms. The humeral head is lateral and would present with shoulder deformity."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Allman I",
-          "Allman II",
-          "Allman III",
-          "Garden III"
+          "Allman group III",
+          "Neer type II distal fracture",
+          "Allman group I",
+          "Allman group II"
         ],
-        "correctIndex": 2,
-        "explanation": "medial third least common, <5%. Distinguish medial fracture from posterior sternoclavicular dislocation; under ~23-25 years apparent SC dislocation may be physeal fracture-separation."
+        "correctIndex": 0,
+        "explanation": "Medial-third fractures are Allman group III and are the least common, under about 5%. Group I is the middle third and group II is the distal third. Neer type II subclassifies distal fractures, not medial injuries."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate immediate next step in management?",
         "options": [
-          "Sling and discharge",
-          "Urgent CT, CT angiography if vascular concern, ortho + cardiothoracic/vascular involvement",
-          "Closed reduction blindly in ED",
-          "Outpatient PT"
+          "Sling immobilization and discharge home with routine follow-up",
+          "Urgent CT, with CT angiography if vascular concern, and orthopedic plus cardiothoracic or vascular involvement",
+          "Blind closed reduction attempted in the emergency department",
+          "Outpatient physical therapy with routine clinic follow-up"
         ],
         "correctIndex": 1,
-        "explanation": "posterior displacement threatens great vessels, trachea, esophagus, lung/pleura, brachial plexus. Not every minimally displaced medial fracture is equally dangerous; posterior displacement/symptoms drive urgency."
+        "explanation": "Posterior displacement at the sternoclavicular region can threaten great vessels, trachea, esophagus, lung, and brachial plexus, so urgent CT and specialist involvement come first. Sling and discharge or outpatient therapy risk missing a life-threatening injury. Blind reduction can worsen vascular injury and should not precede imaging and specialist planning."
       }
     ],
     "reveal": {

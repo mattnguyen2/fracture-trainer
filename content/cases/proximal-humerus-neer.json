@@ -5,7 +5,7 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 1,
-    "history": "70F, fall onto shoulder. X-ray shows fracture lines through surgical neck and greater tuberosity, no segment displaced >1 cm or angulated >45 degrees. Axillary nerve intact.",
+    "history": "A 70-year-old woman is evaluated after falling onto her right shoulder at home. She has shoulder pain and swelling and holds the arm against her body. The skin is closed, radial pulse is 2+, deltoid sensation is preserved, and she can move her fingers. She has osteoporosis and lives independently. AP and axillary shoulder radiographs are shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-001.webp",
       "alt": "AP shoulder, proximal humerus fracture lines, minimal displacement, source to license-check",
@@ -15,39 +15,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
           "Proximal humerus",
-          "Clavicle",
-          "Glenoid only",
-          "Humeral shaft"
+          "Humeral shaft below the surgical neck",
+          "Clavicle, middle third segment",
+          "Glenoid"
         ],
         "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "explanation": "Pain and swelling after a fall onto the shoulder with fracture lines in the humeral head and neck region localize to the proximal humerus. Clavicle and glenoid fractures center on those structures. Humeral shaft fracture causes mid-arm pain and deformity."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Neer 1-part",
+          "Neer 4-part, head and both tuberosities",
+          "Neer 1-part, minimally displaced segments",
           "Neer 2-part",
-          "Neer 3-part",
-          "Neer 4-part"
+          "Neer 3-part, surgical neck and tuberosity"
         ],
-        "correctIndex": 0,
-        "explanation": "count displaced parts, not fracture lines. One-part can have multiple lines/fragments."
+        "correctIndex": 1,
+        "explanation": "Neer counts displaced parts, not fracture lines; with no segment displaced more than 1 cm or angulated more than 45 degrees, this is a 1-part fracture despite multiple lines. Two, three, and four-part fractures require that many displaced segments."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
+          "Shoulder spica cast immobilization",
           "Reverse shoulder arthroplasty",
-          "Sling + early mobilization",
-          "ORIF all proximal humerus fractures",
-          "Spica cast"
+          "Sling immobilization with early mobilization",
+          "Open reduction and internal fixation"
         ],
-        "correctIndex": 1,
-        "explanation": "minimally displaced fractures usually do well nonoperatively; stiffness is enemy."
+        "correctIndex": 2,
+        "explanation": "Minimally displaced proximal humerus fractures usually do well with a sling and early mobilization; stiffness is the main enemy. Arthroplasty and ORIF are reserved for displaced, unstable, or otherwise complicated patterns. A spica cast prolongs immobilization and worsens stiffness."
       }
     ],
     "reveal": {
@@ -75,7 +75,7 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 2,
-    "history": "38M, active overhead worker, shoulder dislocation reduced. Isolated greater tuberosity fracture displaced superiorly 7 mm.",
+    "history": "A 38-year-old man who works overhead as an electrician is evaluated after a shoulder dislocation was reduced in the emergency department. He has persistent lateral shoulder pain and weak abduction. The skin is closed, radial pulse is 2+, and deltoid sensation is preserved. Post-reduction AP and axillary shoulder radiographs are shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-002.webp",
       "alt": "AP shoulder, greater tuberosity fragment displaced superiorly, source to license-check",
@@ -85,39 +85,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Greater tuberosity, proximal humerus",
-          "Lesser tuberosity only",
-          "Coracoid",
-          "Acromion"
+          "Coracoid process of the scapula",
+          "Acromion of the scapula laterally",
+          "Lesser tuberosity of the proximal humerus",
+          "Greater tuberosity of the proximal humerus"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 3,
+        "explanation": "Lateral shoulder pain and weak abduction after a reduced dislocation point to the greater tuberosity, where the rotator cuff inserts. Lesser tuberosity injury affects internal rotation and subscapularis function. Coracoid and acromion fractures do not explain cuff weakness this way."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Neer 1-part",
           "Neer 2-part, greater tuberosity",
-          "Neer 4-part",
-          "Allman II"
+          "Neer 3-part, surgical neck and tuberosity",
+          "Neer 4-part, head and both tuberosities",
+          "Neer 1-part, minimally displaced segments"
         ],
-        "correctIndex": 1,
-        "explanation": "one segment displaced; note convention: generic Neer threshold is >1 cm/>45 degrees, while >5 mm GT displacement is widely used treatment-significance threshold. State which convention a case uses."
+        "correctIndex": 0,
+        "explanation": "One displaced segment, the greater tuberosity, makes this a Neer 2-part fracture. A 1-part fracture has no displaced segment. Three and four-part fractures require additional displaced segments among head, tuberosities, and shaft."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Ignore, only 2-part",
-          "Operative fixation consideration, especially active patient: >5 mm superior GT displacement risks impingement/cuff dysfunction",
-          "Hemiarthroplasty",
-          "No follow-up"
+          "Sling treatment without follow-up imaging or referral",
+          "Operative fixation consideration with orthopedic referral",
+          "Hemiarthroplasty replacement of the humeral head",
+          "Immediate return to unrestricted overhead work duties"
         ],
         "correctIndex": 1,
-        "explanation": "thresholds discussed around 3 mm for overhead athletes, up to ~10 mm tolerated in selected older low-demand patients, direction matters."
+        "explanation": "Superior greater tuberosity displacement greater than about 5 mm in an active overhead worker risks impingement and cuff dysfunction, so operative fixation should be considered; thresholds discussed range from about 3 mm in overhead athletes to roughly 10 mm in selected older low-demand patients. Sling treatment without follow-up risks missed displacement and weakness. Hemiarthroplasty is disproportionate for an isolated tuberosity fragment. Immediate overhead work risks further displacement."
       }
     ],
     "reveal": {
@@ -149,7 +149,7 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 3,
-    "history": "81F, low-demand, fall. Four-part proximal humerus fracture, head displaced, tuberosities displaced. Deltoid contracts, sensation intact. No dislocation, skin intact.",
+    "history": "An 81-year-old woman with low functional demand is brought to the emergency department after falling onto her left shoulder. She has marked pain, swelling, and bruising over the shoulder and holds the arm still. The skin is closed, radial pulse is 2+, deltoid contracts, and sensation is intact. There is no dislocation. AP and axillary shoulder radiographs are shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-003.webp",
       "alt": "AP shoulder, four-part proximal humerus fracture, source to license-check",
@@ -159,39 +159,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
+          "Clavicle, middle third segment",
+          "Scapular neck below the glenoid",
           "Proximal humerus, all segments",
-          "Scapular neck",
-          "Humeral shaft",
-          "Clavicle"
+          "Humeral shaft below the surgical neck"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 2,
+        "explanation": "The fracture involves the proximal humerus broadly, with head, greater and lesser tuberosities, and shaft all displaced. Scapular neck, humeral shaft, and clavicle fractures localize to those separate structures."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
+          "Neer 1-part, minimally displaced segments",
           "Neer 2-part",
-          "Neer 3-part",
-          "Neer 4-part",
-          "Garden IV"
+          "Neer 3-part, surgical neck and tuberosity",
+          "Neer 4-part, head and both tuberosities"
         ],
-        "correctIndex": 2,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 3,
+        "explanation": "Head, both tuberosities, and shaft are all displaced segments, which is a Neer 4-part fracture. Neer counts displaced parts, not fracture lines, so 1, 2, and 3-part labels undercount the displaced segments here."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Surgery mandatory for all 4-part",
-          "Shared decision: nonoperative vs ORIF vs hemi/reverse arthroplasty by demand, bone quality, cuff/deltoid, comorbidity; many older adults do acceptably without surgery",
-          "Cannulated screws like hip",
-          "Discharge no sling"
+          "Shared decision-making among nonoperative care, fixation, and arthroplasty",
+          "Discharge home without a sling or follow-up plan",
+          "Cannulated screw fixation as used for hip fractures",
+          "Operative fixation presented as the only acceptable option"
         ],
-        "correctIndex": 1,
-        "explanation": "PROFHER/Cochrane found no clinically important functional advantage to surgery in broad displaced surgical-neck populations, with more reoperations; do not generalize to young, head-splitting, fracture-dislocation, open/vascular injuries. Reverse arthroplasty needs functioning deltoid/axillary nerve."
+        "correctIndex": 0,
+        "explanation": "In an older low-demand patient, management is a shared decision among nonoperative care, ORIF, and hemiarthroplasty or reverse arthroplasty based on demand, bone quality, cuff and deltoid function, and comorbidity; many do acceptably without surgery. Fixation is not the only acceptable option. Discharge without a sling leaves the arm unsupported. Hip-style cannulated screws do not address this fracture pattern."
       }
     ],
     "reveal": {

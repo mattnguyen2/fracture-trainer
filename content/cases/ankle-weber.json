@@ -5,7 +5,7 @@
     "fractureType": "ankle",
     "classificationSystem": "Danis-Weber",
     "difficulty": 1,
-    "history": "26F, rolled ankle inward. Lateral pain below joint line, mortise congruent, medial side nontender.",
+    "history": "A 26-year-old woman is evaluated in urgent care 4 hours after rolling her right ankle inward while running. She has lateral ankle pain and swelling and can bear weight with a limp. The medial ankle is nontender without bruising, the skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. There is no tenderness over the proximal fibula. Mortise and lateral radiographs are shown.",
     "image": {
       "src": "/images/ankle-weber-001.webp",
       "alt": "mortise ankle, transverse fibula fracture below syndesmosis, source to license-check",
@@ -15,39 +15,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Distal fibula below joint",
-          "Medial malleolus",
-          "Talus",
-          "Proximal fibula"
+          "Distal fibula below the joint line with medial injury",
+          "Posterior malleolus",
+          "Base of the fifth metatarsal",
+          "Medial malleolus"
         ],
         "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "explanation": "The fracture is in the distal fibula below the syndesmosis, with a quiet medial side. Medial and posterior malleolar fractures would center tenderness and the fracture line on the tibia. A fifth metatarsal base fracture causes lateral foot rather than ankle pain."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Weber A",
-          "Weber B",
           "Weber C",
-          "Maisonneuve"
+          "Weber A",
+          "Maisonneuve injury",
+          "Weber B"
         ],
-        "correctIndex": 0,
-        "explanation": "fracture below syndesmosis, syndesmosis intact."
+        "correctIndex": 1,
+        "explanation": "A fibular fracture below the syndesmosis is Weber A, and the syndesmosis remains intact. Weber B is at syndesmosis level and Weber C is above it. Maisonneuve injury involves a proximal fibular fracture with syndesmotic disruption."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "ORIF + syndesmotic screw",
-          "Boot/brace, weight-bear as tolerated",
-          "Non-weight-bearing cast 12 weeks",
-          "Above-knee cast"
+          "Non-weight-bearing cast for 12 weeks",
+          "Syndesmotic screw fixation",
+          "Walking boot with weight-bearing as tolerated and follow-up",
+          "Open reduction and internal fixation of the fibula"
         ],
-        "correctIndex": 1,
-        "explanation": "isolated stable Weber A behaves like a severe sprain."
+        "correctIndex": 2,
+        "explanation": "An isolated Weber A fracture with a congruent mortise and no medial injury is stable and behaves like a severe sprain, so a boot, early weight-bearing, and follow-up are appropriate. ORIF and syndesmotic fixation treat instability that is absent. Prolonged non-weight-bearing casting adds stiffness without improving stability."
       }
     ],
     "reveal": {
@@ -79,7 +79,7 @@
     "fractureType": "ankle",
     "classificationSystem": "Danis-Weber",
     "difficulty": 2,
-    "history": "31M, twisting injury. Spiral fibula fracture at joint level. Medial ankle bruising, mortise looks congruent on resting films.",
+    "history": "A 31-year-old man is evaluated in the emergency department after twisting his right ankle playing basketball 3 hours ago. He has lateral ankle pain and swelling and bruising over the medial ankle. He can bear weight with a limp. Dorsalis pedis pulse is 2+, sensation is intact, and there is no tenderness over the proximal fibula. Mortise and lateral radiographs are shown.",
     "image": {
       "src": "/images/ankle-weber-002.webp",
       "alt": "mortise + lateral ankle, spiral distal fibula fracture at syndesmosis level, source to license-check",
@@ -89,39 +89,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Distal fibula at joint level",
-          "Posterior malleolus only",
-          "Calcaneus",
-          "Tibial plafond only"
+          "medial malleolus",
+          "posterior malleolus",
+          "base of the fifth metatarsal",
+          "distal fibula at the level of the syndesmosis"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 3,
+        "explanation": "The fracture is in the distal fibula at the level of the syndesmosis, which is why medial-sided stability must be assessed. Medial and posterior malleolar fractures involve the tibia rather than the lateral fibula. A fifth metatarsal base fracture produces lateral foot pain, not this ankle pattern."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies?",
         "options": [
-          "Weber A",
           "Weber B",
           "Weber C",
-          "Pilon"
+          "Maisonneuve injury",
+          "Weber A"
         ],
-        "correctIndex": 1,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 0,
+        "explanation": "A fibular fracture at the level of the syndesmosis is Weber B. Weber A is below the syndesmosis and Weber C is above it. Maisonneuve injury is a proximal fibular fracture with syndesmotic and medial ankle disruption."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Book ORIF, all Weber B need surgery",
-          "Assess stability: weight-bearing or gravity/manual stress views + medial exam; boot if stable and mortise holds, ORIF if unstable/medial injury",
-          "Discharge, no follow-up",
-          "Syndesmotic screw regardless"
+          "Open reduction and internal fixation of the fibula",
+          "Weight-bearing or gravity stress radiographs to assess mortise stability",
+          "Syndesmotic screw fixation",
+          "Discharge in a boot without further imaging or follow-up"
         ],
         "correctIndex": 1,
-        "explanation": "\"Weber B means surgery\" is false. Medial clear space roughly >4-5 mm or wider than superior clear space suggests deltoid incompetence; threshold is not an exact 4 mm law, technique and comparison matter. Medial bruising alone poorly predicts deltoid rupture."
+        "explanation": "A Weber B fracture sits at syndesmosis level, so stability depends on the medial side. Medial bruising raises concern for deltoid injury, but a congruent resting mortise does not prove instability, so stress/weight-bearing views come before any operative decision. ORIF is for demonstrated instability or medial injury, not every Weber B. Syndesmotic fixation requires syndesmotic disruption, not shown here. Discharge without stability assessment risks a missed unstable mortise."
       }
     ],
     "reveal": {
@@ -149,7 +149,7 @@
     "fractureType": "ankle",
     "classificationSystem": "Danis-Weber",
     "difficulty": 3,
-    "history": "40F, ankle twisting injury. Medial ankle pain/swelling, mortise widened, no distal fibula fracture. Tenderness over proximal fibula near knee.",
+    "history": "A 40-year-old woman is evaluated in the emergency department after twisting her left ankle stepping off a curb. She has medial ankle pain and swelling, cannot bear weight, and has tenderness over the proximal fibula near the knee. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. Ankle radiographs show a widened mortise without a distal fibular fracture; full-length tibia and fibula films are shown.",
     "image": {
       "src": "/images/ankle-weber-003.webp",
       "alt": "mortise ankle widened + full-length tibia/fibula showing proximal fibula fracture, source to license-check",
@@ -159,39 +159,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Proximal fibula + syndesmosis/medial ankle injury",
-          "Isolated medial malleolus sprain",
-          "Achilles rupture",
-          "Lisfranc injury"
+          "Posterior malleolus fracture with syndesmotic injury",
+          "Isolated medial malleolus fracture without syndesmotic injury",
+          "Proximal fibula with syndesmotic and medial ankle injury",
+          "Distal fibula below the joint line with medial injury"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 2,
+        "explanation": "The proximal fibular tenderness and widened mortise without a distal fibular fracture indicate force traveled up the interosseous membrane, injuring the syndesmosis and medial ankle. An isolated medial or posterior malleolar fracture would not explain proximal tenderness. A distal fibular fracture is absent."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
+          "Isolated syndesmotic sprain",
           "Weber A",
           "Weber B",
-          "Maisonneuve injury (Weber C equivalent)",
-          "Salter-Harris II"
+          "Maisonneuve injury"
         ],
-        "correctIndex": 2,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 3,
+        "explanation": "A proximal fibular fracture with syndesmotic disruption and medial ankle injury is a Maisonneuve injury, functionally a Weber C equivalent. Weber A and B describe distal fibular fractures below or at the syndesmosis. Calling it an isolated sprain misses the proximal fracture and unstable mortise."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Boot, proximal fibula will heal",
-          "Operative stabilization of ankle mortise/syndesmosis; proximal fibula itself usually not fixed",
-          "Fix proximal fibula only",
-          "Cast above knee"
+          "Operative stabilization of the mortise and syndesmosis",
+          "Walking boot with weight-bearing as tolerated",
+          "Isolated fixation of the proximal fibula",
+          "Non-weight-bearing cast with routine follow-up"
         ],
-        "correctIndex": 1,
-        "explanation": "force traveled up interosseous membrane, tearing syndesmosis; ring broken in two places, talus unstable. Weber C generally needs surgery, but syndesmotic fixation type/need is judged on reduction and intraoperative stability, not automatic screw dogma."
+        "correctIndex": 0,
+        "explanation": "The mortise is widened and unstable, so operative stabilization of the ankle and syndesmosis is appropriate; the proximal fibula itself usually is not fixed. A boot or cast does not restore mortise stability. Fixing only the proximal fibula leaves the syndesmosis and talus unstable."
       }
     ],
     "reveal": {

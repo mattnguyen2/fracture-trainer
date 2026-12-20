@@ -5,7 +5,7 @@
     "fractureType": "femoral-neck",
     "classificationSystem": "Garden",
     "difficulty": 1,
-    "history": "74F, fall at home, groin pain, still able to limp. X-ray: valgus-impacted femoral neck fracture.",
+    "history": "A 74-year-old woman is brought to the emergency department after falling at home onto her right hip. She has groin pain but can limp with a walker, and leg length appears symmetric without obvious rotation. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. She has osteoporosis and lives independently. An AP pelvis radiograph is shown.",
     "image": {
       "src": "/images/femoral-neck-garden-001.webp",
       "alt": "AP pelvis/hip, valgus-impacted femoral neck fracture, source to license-check",
@@ -15,19 +15,19 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Femoral neck, intracapsular",
-          "Intertrochanteric femur",
           "Pubic ramus",
-          "Acetabulum"
+          "Acetabulum",
+          "Intertrochanteric femur",
+          "Femoral neck"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 3,
+        "explanation": "Groin pain after a fall with an intracapsular fracture line localizes to the femoral neck. Intertrochanteric fractures are extracapsular, between the trochanters. Pubic ramus and acetabular fractures involve the pelvis rather than the femoral neck."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
           "Garden I",
           "Garden II",
@@ -35,19 +35,19 @@
           "Garden IV"
         ],
         "correctIndex": 0,
-        "explanation": "incomplete/valgus-impacted pattern; I-II grouped as nondisplaced. Caveat: many radiographic Garden I fractures are actually complete on advanced imaging; displaced vs nondisplaced is the robust distinction."
+        "explanation": "An incomplete or valgus-impacted femoral neck fracture is Garden I; Garden I and II are grouped as nondisplaced. Garden II is complete but nondisplaced. Garden III is partially displaced and Garden IV is fully displaced."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Discharge, she can walk",
-          "Admit, usually cannulated screw fixation to prevent displacement (selected stable cases may be considered for arthroplasty/nonoperative per AAOS limited recommendation)",
-          "Total hip for every Garden I",
-          "Bed rest 6 weeks"
+          "Discharge home because she can bear weight",
+          "Admission for cannulated screw fixation",
+          "Total hip arthroplasty as the default treatment",
+          "Six weeks of bed rest without surgery"
         ],
         "correctIndex": 1,
-        "explanation": "walking does not exclude fracture; nondisplaced fractures can displace."
+        "explanation": "Nondisplaced femoral neck fractures can displace, so admission and usually cannulated screw fixation to prevent displacement are appropriate. Ability to limp does not make discharge safe. Total hip arthroplasty is not the default for a nondisplaced fracture. Prolonged bed rest risks immobility complications and displacement."
       }
     ],
     "reveal": {
@@ -79,7 +79,7 @@
     "fractureType": "femoral-neck",
     "classificationSystem": "Garden",
     "difficulty": 2,
-    "history": "82M, active, cognitively intact, fall. Leg shortened and externally rotated. Complete femoral neck fracture, partially displaced, head rotated, some contact remains.",
+    "history": "An 82-year-old man is brought to the emergency department after falling at home. He has severe right groin pain and cannot bear weight. The right leg is shortened and externally rotated. He lives independently, walks without assistance, and has no cognitive impairment. He takes apixaban for atrial fibrillation. An AP pelvis radiograph is shown.",
     "image": {
       "src": "/images/femoral-neck-garden-002.webp",
       "alt": "AP hip, displaced femoral neck fracture Garden III pattern, source to license-check",
@@ -89,39 +89,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which structure is fractured?",
         "options": [
+          "Greater trochanter",
+          "Pubic ramus",
           "Femoral neck",
-          "Femoral shaft",
-          "Greater trochanter only",
-          "Sacrum"
+          "Intertrochanteric femur"
         ],
-        "correctIndex": 0,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 2,
+        "explanation": "A shortened, externally rotated leg after a fall with an intracapsular fracture line indicates a femoral neck fracture. Intertrochanteric fractures are extracapsular. Isolated greater trochanter and pubic ramus fractures do not produce this degree of shortening and rotation."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies?",
         "options": [
+          "Garden IV",
           "Garden I",
           "Garden II",
-          "Garden III",
-          "Garden IV"
+          "Garden III"
         ],
-        "correctIndex": 2,
-        "explanation": "partial displacement = III; full dissociation = IV. II vs III is hardest boundary; four-grade reliability is poor-to-moderate (kappa roughly 0.03-0.56), collapsed displaced/nondisplaced agrees better."
+        "correctIndex": 3,
+        "explanation": "Partial displacement with some remaining contact is Garden III. Garden I is incomplete or valgus-impacted and Garden II is complete but nondisplaced. Garden IV is fully displaced with no contact between fragments."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate definitive management?",
         "options": [
-          "Cannulated screws, same as Garden I",
-          "Arthroplasty favored over fixation in older displaced fractures; total hip considered in active/cognitively intact, hemiarthroplasty in lower-demand/higher-risk",
-          "Cast",
-          "Traction until union"
+          "Total hip arthroplasty",
+          "Hemiarthroplasty",
+          "Nonoperative management with protected weight-bearing",
+          "Cannulated screw fixation"
         ],
-        "correctIndex": 1,
-        "explanation": "displaced fixation failure is high: AVN commonly 16-30% (some series 30-45%), nonunion about 20-33%. In a physiologically young patient (often taught under ~60, no magic birthday) urgent anatomic reduction + fixation to save native head."
+        "correctIndex": 0,
+        "explanation": "This is a displaced femoral neck fracture (Garden III, partial contact) in an older adult, where fixation carries high rates of nonunion and avascular necrosis, so arthroplasty is favored. Total hip is preferred over hemiarthroplasty in an active, cognitively intact, independent patient because of better function and lower revision risk. Cannulated screws suit nondisplaced fractures. Nonoperative care in a displaced fracture predicts pain, immobility, and their complications. Surgery should be prompt once medically optimized; anticoagulation is managed perioperatively and does not change the implant choice."
       }
     ],
     "reveal": {
@@ -149,7 +149,7 @@
     "fractureType": "femoral-neck",
     "classificationSystem": "Garden",
     "difficulty": 3,
-    "history": "79F, fall, severe groin pain, cannot bear weight. AP pelvis and hip X-rays read as no fracture.",
+    "history": "A 79-year-old woman is brought to the emergency department after falling at home. She has severe right groin pain and cannot bear weight, although leg length is symmetric. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. She lives independently and has osteoporosis. AP pelvis and hip radiographs show no visible fracture line.",
     "image": {
       "src": "/images/femoral-neck-garden-003.webp",
       "alt": "AP pelvis without visible fracture line, source to license-check; teaching point is negative film",
@@ -159,39 +159,39 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which region is fractured?",
+        "prompt": "Which injury is most likely despite the radiographs?",
         "options": [
-          "No injury, discharge",
-          "Suspected occult femoral neck/hip fracture",
-          "Lumbar strain only",
+          "Hip osteoarthritis flare",
+          "Occult femoral neck fracture",
+          "Lumbar muscle strain",
           "Trochanteric bursitis"
         ],
         "correctIndex": 1,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "explanation": "Severe groin pain with inability to bear weight after a fall is a hip fracture until proven otherwise, most concerning for an occult femoral neck fracture despite negative films. Lumbar strain and bursitis do not explain inability to bear weight after trauma. Osteoarthritis causes chronic pain rather than this acute presentation."
       },
       {
         "kind": "classify",
-        "prompt": "How is this classified?",
+        "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Garden IV",
-          "Unclassifiable until imaging; suspected nondisplaced/occult",
-          "Weber B",
-          "Neer 2-part"
+          "Garden II nondisplaced fracture",
+          "Garden IV displaced fracture",
+          "Unclassifiable until advanced imaging",
+          "Garden I valgus-impacted fracture"
         ],
-        "correctIndex": 1,
-        "explanation": "See the reveal science card and pearl for the reasoning."
+        "correctIndex": 2,
+        "explanation": "With no fracture visible, there is nothing to grade yet; this is a suspected occult, likely nondisplaced fracture until advanced imaging shows it. Garden I, II, and IV all require a visible fracture pattern to assign."
       },
       {
         "kind": "decide",
-        "prompt": "Stability and next step?",
+        "prompt": "Which of the following is the most appropriate immediate next step in management?",
         "options": [
-          "Discharge with walker",
-          "Admit/non-weight-bear and MRI (preferred); CT only if MRI unavailable/contraindicated, negative CT does not fully exclude",
-          "Repeat X-ray in 6 weeks",
-          "Steroid injection"
+          "Repeat radiographs in 6 weeks",
+          "Corticosteroid injection into the hip joint",
+          "Discharge home with a walker",
+          "Admission, non-weight-bearing, and MRI of the hip"
         ],
-        "correctIndex": 1,
-        "explanation": "in selected series about 39% with negative/equivocal films and persistent suspicion had occult fracture needing surgery; CT sensitivity varies roughly 79-94%."
+        "correctIndex": 3,
+        "explanation": "Admission with non-weight-bearing and MRI, the preferred test for occult hip fracture, is appropriate; CT is an alternative if MRI is unavailable, but a negative CT does not fully exclude fracture. Discharge or delayed repeat films risk displacement of an occult fracture. Steroid injection treats inflammation, not a suspected fracture."
       }
     ],
     "reveal": {
