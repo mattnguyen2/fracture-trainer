@@ -6,8 +6,9 @@ import { precacheUrls, SHELL_ASSETS, SHELL_PAGES, swStrategy, type RequestInfo }
 import { buildServiceWorker } from "@/lib/serviceWorker";
 import type { Case } from "@/lib/types";
 
-function makeCase(src: string, views: string[] = []): Case {
+function makeCase(src: string, views: string[] = [], id = src.replace(/\W/g, "")): Case {
   return {
+    id,
     image: {
       src,
       alt: "x",
@@ -19,13 +20,18 @@ function makeCase(src: string, views: string[] = []): Case {
 }
 
 describe("precacheUrls", () => {
-  it("lists shell pages, shell assets, then every existing film once", () => {
-    const cases = [makeCase("/images/a.webp", ["/images/a.webp", "/images/a-lat.webp"]), makeCase("/images/a.webp")];
+  it("lists shell pages, shell assets, every existing film once, then every Browse study page", () => {
+    const cases = [
+      makeCase("/images/a.webp", ["/images/a.webp", "/images/a-lat.webp"], "case-1"),
+      makeCase("/images/a.webp", [], "case-2"),
+    ];
     expect(precacheUrls(cases, () => true)).toEqual([
       ...SHELL_PAGES,
       ...SHELL_ASSETS,
       "/images/a.webp",
       "/images/a-lat.webp",
+      "/browse/case/case-1",
+      "/browse/case/case-2",
     ]);
   });
 
@@ -45,7 +51,9 @@ describe("precacheUrls", () => {
 
   it("real content: the daily-set pages and Learn are always saved", () => {
     const urls = precacheUrls(loadCases(), (p) => existsSync(join(__dirname, "../public", p)));
-    expect(urls).toEqual(expect.arrayContaining(["/", "/learn", "/attribution"]));
+    expect(urls).toEqual(expect.arrayContaining(["/", "/learn", "/rounds", "/browse", "/settings", "/attribution"]));
+    // Browse works offline for every case, including ones whose film is still pending.
+    for (const c of loadCases()) expect(urls).toContain(`/browse/case/${c.id}`);
   });
 });
 

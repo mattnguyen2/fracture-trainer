@@ -91,6 +91,15 @@ export function Dashboard({ cases, packs }: Props) {
           </p>
         </>
       )}
+      <Link
+        href="/settings"
+        className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 text-zinc-300 active:bg-zinc-900"
+      >
+        <span>
+          Settings <span className="block text-sm text-zinc-500">Export or import your progress</span>
+        </span>
+        <span aria-hidden className="text-xl text-zinc-500">›</span>
+      </Link>
     </main>
   );
 }

@@ -82,3 +82,68 @@ export function writeProgress(p: Progress): void {
     // Storage full or blocked (private mode). Progress for this session is lost; the flow still works.
   }
 }
+
+// Export / import (spec §7): the learner owns their data. Pure; the settings page does the
+// file download, file reading and the final writeProgress.
+
+export const EXPORT_APP = "fracture-trainer";
+/** Largest import accepted. A full pack history is a few KB; this only stops accidents. */
+export const MAX_IMPORT_BYTES = 1_000_000;
+
+export interface ProgressExport {
+  app: typeof EXPORT_APP;
+  format: 1;
+  /** ISO timestamp, passed in (no clock here). */
+  exportedAt: string;
+  storageKey: typeof STORAGE_KEY;
+  progress: Progress;
+}
+
+export function exportProgress(progress: Progress, exportedAt: string): string {
+  const data: ProgressExport = { app: EXPORT_APP, format: 1, exportedAt, storageKey: STORAGE_KEY, progress };
+  return JSON.stringify(data, null, 2);
+}
+
+/** File name for an export, e.g. fracture-trainer-progress-2026-12-19.json. */
+export function exportFileName(day: string): string {
+  return `fracture-trainer-progress-${day}.json`;
+}
+
+export type ImportResult =
+  | { ok: true; progress: Progress; cases: number; dropped: number }
+  | { ok: false; error: string };
+
+/**
+ * Validate an imported file. Accepts an export file or a bare stored value (the ft:v1 JSON).
+ * Runs the same migration as loading, drops entries that are malformed or name cases this
+ * version does not have, and reports how many were dropped. Never throws.
+ */
+export function parseImport(text: string, knownCaseIds: Set<string>): ImportResult {
+  if (text.length > MAX_IMPORT_BYTES) return { ok: false, error: "This file is too large to be a progress export." };
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { ok: false, error: "This file is not valid JSON." };
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return { ok: false, error: "This file does not look like Fracture Trainer progress." };
+  }
+  const outer = data as Record<string, unknown>;
+  if (outer.app !== undefined && outer.app !== EXPORT_APP) {
+    return { ok: false, error: "This file is from a different app." };
+  }
+  const raw = (outer.app === EXPORT_APP ? outer.progress : outer) as Record<string, unknown> | undefined;
+  if (!raw || typeof raw !== "object" || (typeof raw.cases !== "object" && typeof raw.streak !== "object")) {
+    return { ok: false, error: "This file does not look like Fracture Trainer progress." };
+  }
+  if (raw.version !== undefined && raw.version !== 1) {
+    return { ok: false, error: "This file was made by a newer version of the app. Update, then try again." };
+  }
+  const migrated = migrate(raw);
+  const total = raw.cases && typeof raw.cases === "object" ? Object.keys(raw.cases).length : 0;
+  const cases: Progress["cases"] = {};
+  for (const [id, c] of Object.entries(migrated.cases)) if (knownCaseIds.has(id)) cases[id] = c;
+  const kept = Object.keys(cases).length;
+  return { ok: true, progress: { ...migrated, cases }, cases: kept, dropped: total - kept };
+}

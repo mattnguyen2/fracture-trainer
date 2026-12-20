@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { CaseReveal, STEP_LABEL } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
@@ -12,7 +13,7 @@ import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
 import { readProgress, writeProgress } from "@/lib/storage";
-import type { Case, Confidence, Progress, ScienceCard } from "@/lib/types";
+import type { Case, Confidence, Progress } from "@/lib/types";
 
 interface Props {
   cases: Case[];
@@ -44,15 +45,6 @@ const CONFIDENCE: { value: Confidence; label: string }[] = [
   { value: "certain", label: "Certain" },
 ];
 
-const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
-  { key: "mechanism", label: "Mechanism" },
-  { key: "stability", label: "Stability" },
-  { key: "bloodSupply", label: "Blood supply" },
-  { key: "healing", label: "Healing" },
-  { key: "missRisk", label: "Miss risk" },
-];
-
-const STEP_LABEL = ["Locate", "Classify", "Decide"];
 
 export function LearnSession({ cases, credits }: Props) {
   const byId = new Map(cases.map((c) => [c.id, c]));
@@ -105,7 +97,7 @@ export function LearnSession({ cases, credits }: Props) {
           </Link>
           <span>Case review</span>
         </div>
-        <Reveal
+        <CaseReveal
           c={rc}
           answers={revealOnly.answers}
           films={rFilms}
@@ -200,7 +192,7 @@ export function LearnSession({ cases, credits }: Props) {
       )}
 
       {flow.phase === "reveal" && (
-        <Reveal c={c} answers={flow.answers as number[]} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
+        <CaseReveal c={c} answers={flow.answers as number[]} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
       )}
 
       {flow.phase === "confidence" && (
@@ -297,101 +289,6 @@ function QuestionStep(props: {
           </div>
         )}
       </section>
-    </>
-  );
-}
-
-function Reveal({
-  c,
-  answers,
-  films,
-  first,
-  credits,
-  onContinue,
-  continueHref,
-  continueLabel = "Continue",
-}: {
-  c: Case;
-  /** Authored-order answer per question; null = not asked (locate in Rounds). */
-  answers: (number | null)[];
-  films: Film[];
-  first: number;
-  credits: Record<string, string>;
-  onContinue?: () => void;
-  /** Render Continue as a link instead (case review from Rounds). */
-  continueHref?: string;
-  continueLabel?: string;
-}) {
-  const correct = c.questions.map((q, i) => answers[i] === q.correctIndex) as [boolean, boolean, boolean];
-  const asked = answers.map((a) => a !== null);
-  // Points only mean something for a full Learn attempt; a Rounds review skipped locate.
-  const points = asked.every(Boolean) ? scoreCase(correct).points : null;
-  return (
-    <>
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
-        {points !== null && (
-          <span className="text-zinc-400">
-            {points}/{MAX_CASE_POINTS} pts
-          </span>
-        )}
-      </div>
-      <ul className="flex flex-col gap-1 text-sm">
-        {c.questions.map((q, i) => (
-          <li key={q.kind} className="flex gap-2">
-            {asked[i] ? (
-              <span className={correct[i] ? "text-emerald-400" : "text-rose-400"}>{correct[i] ? "✓" : "✗"}</span>
-            ) : (
-              <span className="text-zinc-500" aria-label="not asked">·</span>
-            )}
-            <span className="text-zinc-400">{STEP_LABEL[i]}:</span>
-            <span>{q.options[q.correctIndex]}</span>
-          </li>
-        ))}
-      </ul>
-
-      <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins withCredits />
-
-      <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
-        <p className="mt-1 text-lg font-medium leading-snug">{c.reveal.pearl}</p>
-      </section>
-
-      <section>
-        <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Science card</h3>
-        <dl className="mt-2 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
-          {SCIENCE_ROWS.map((r) => (
-            <div key={r.key} className="px-4 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{r.label}</dt>
-              <dd className="mt-1 leading-snug text-zinc-200">{c.reveal.scienceCard[r.key]}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <details className="rounded-2xl border border-zinc-800 px-4 py-3">
-        <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Sources ({c.sources.length})</summary>
-        <ul className="mt-2 flex flex-col gap-2 text-sm">
-          {c.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-
-      {continueHref ? (
-        <Link
-          href={continueHref}
-          className="flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
-        >
-          {continueLabel}
-        </Link>
-      ) : (
-        <PrimaryButton onClick={onContinue!}>{continueLabel}</PrimaryButton>
-      )}
     </>
   );
 }

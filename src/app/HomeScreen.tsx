@@ -12,7 +12,7 @@ interface Props {
 
 const MODES: { name: string; blurb: string; href?: string }[] = [
   { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds" },
-  { name: "Browse", blurb: "Reference pages for each classification" },
+  { name: "Browse", blurb: "Every case by pack, study any one in full", href: "/browse" },
   { name: "Compare", blurb: "Two films, one question" },
 ];
 
@@ -125,6 +125,16 @@ export function HomeScreen({ cases, packs }: Props) {
           })}
         </ul>
       </section>
+
+      <Link
+        href="/settings"
+        className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 text-zinc-300 active:bg-zinc-900"
+      >
+        <span>
+          Settings <span className="block text-sm text-zinc-500">Export or import your progress</span>
+        </span>
+        <span aria-hidden className="text-xl text-zinc-500">›</span>
+      </Link>
     </main>
   );
 }
