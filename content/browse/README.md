@@ -57,10 +57,13 @@ Files: `distal-radius.json`, `weber.json`, `garden.json`, `neer.json`,
   classification is supportable by ≥2 listed sources. URLs were copied from
   search/fetch results at authoring time (Dec 19, 2026), never constructed.
 - **Example cases:** `exampleCaseIds` contains only cases whose images are
-  licensed per `images-candidates/MANIFEST.md`. Placeholder cases
-  (`distal-radius-003`, `clavicle-allman-003`) appear only in
-  `exampleCases` with `imageStatus: "placeholder-do-not-ship"` and must not
-  be linked until their images are replaced/reworded.
+  licensed. As of Dec 19, 2026 all 15 starter cases are licensed, including
+  `distal-radius-003` (French et al., Cureus 2021, CC BY 4.0) and
+  `clavicle-allman-003` (Pokle et al., Cureus 2024, CC BY 4.0; its earlier
+  stem/explanation contradiction is fixed), so both are linkable example
+  cases. Any future unlicensed case must stay out of `exampleCaseIds` and
+  carry `imageStatus: "placeholder-do-not-ship"` in `exampleCases` until a
+  licensed image lands.
 - **Uncertainties:** where sources disagree (thresholds, proportions,
   frequencies), the JSON gives a range and records the disagreement in
   `uncertainties` instead of picking a single number silently.

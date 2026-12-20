@@ -134,7 +134,8 @@
   },
   "exampleCaseIds": [
     "clavicle-allman-001",
-    "clavicle-allman-002"
+    "clavicle-allman-002",
+    "clavicle-allman-003"
   ],
   "exampleCases": [
     {
@@ -151,9 +152,9 @@
     },
     {
       "id": "clavicle-allman-003",
-      "classification": "Allman Group III (as authored)",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "Excluded from exampleCaseIds: MANIFEST.md flags image as posterior SC dislocation with no fracture, so classify question is technically wrong for the image. Reword case or replace image before linking."
+      "classification": "Allman Group III",
+      "imageStatus": "licensed",
+      "note": "CC BY 4.0 image (Pokle et al., Cureus 2024, Fig. 1) per final2 attribution rows; licensed Dec 19, 2026. Stem/explanation contradiction fixed: skin tenting and displacement justify urgent CT because AP cannot exclude posterior displacement."
     }
   ],
   "uncertainties": [

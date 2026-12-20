@@ -192,7 +192,7 @@
           "Medial third of the clavicle at the sternoclavicular region"
         ],
         "correctIndex": 3,
-        "explanation": "Pain at the inner collarbone with skin tenting over the medial fragment localizes to the medial third and sternoclavicular region, where posterior displacement threatens mediastinal structures. Middle and distal fractures would not present at the inner end. The humeral head is lateral and would present with shoulder deformity."
+        "explanation": "Pain at the inner collarbone with skin tenting over the medial fragment localizes to the medial third and sternoclavicular region. Tenting shows significant displacement and threatened skin, but an AP film alone cannot exclude posterior displacement toward mediastinal structures. Middle and distal fractures would not present at the inner end. The humeral head is lateral and would present with shoulder deformity."
       },
       {
         "kind": "classify",
@@ -216,7 +216,7 @@
           "Outpatient physical therapy with routine clinic follow-up"
         ],
         "correctIndex": 1,
-        "explanation": "Posterior displacement at the sternoclavicular region can threaten great vessels, trachea, esophagus, lung, and brachial plexus, so urgent CT and specialist involvement come first. Sling and discharge or outpatient therapy risk missing a life-threatening injury. Blind reduction can worsen vascular injury and should not precede imaging and specialist planning."
+        "explanation": "Skin tenting signals significant displacement and threatened skin, and the AP film cannot determine whether part of the injury is displaced posteriorly toward the great vessels, trachea, esophagus, lung, or brachial plexus. Urgent CT, with CT angiography if vascular concern, and specialist involvement therefore come first. Sling and discharge or outpatient therapy risk missing threatened skin or a life-threatening injury. Blind reduction can worsen vascular injury and should not precede imaging and specialist planning."
       }
     ],
     "reveal": {
@@ -228,7 +228,7 @@
         "healing": "Secondary to surviving mediastinal structures.",
         "missRisk": "Vascular/tracheal/esophageal injury, pneumothorax."
       },
-      "pearl": "Medial + posterior + symptoms = CT/CTA and help, not a sling."
+      "pearl": "Medial + displaced or skin-tented = CT first; AP cannot exclude posterior danger."
     },
     "tags": [],
     "sources": [

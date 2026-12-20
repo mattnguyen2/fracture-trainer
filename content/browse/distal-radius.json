@@ -149,7 +149,8 @@
   },
   "exampleCaseIds": [
     "distal-radius-001",
-    "distal-radius-002"
+    "distal-radius-002",
+    "distal-radius-003"
   ],
   "exampleCases": [
     {
@@ -167,8 +168,8 @@
     {
       "id": "distal-radius-003",
       "classification": "Colles pattern with intra-articular extension (post-reduction measurements)",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "Excluded from exampleCaseIds: MANIFEST.md flags no good legal image (single AP, no lateral/post-reduction context). Do not link until a licensed PA+lateral film replaces it."
+      "imageStatus": "licensed",
+      "note": "CC BY 4.0 image (French et al., Cureus 2021, Fig. 1) per specs/image-manifest.md and final2 attribution rows; licensed Dec 19, 2026."
     }
   ],
   "uncertainties": [

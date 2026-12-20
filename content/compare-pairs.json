@@ -1,10 +1,10 @@
 [
   {
     "id": "compare-distal-radius-dorsal-volar-001",
-    "title": "Distal radius: dorsal vs volar displacement",
+    "title": "Distal radius: volar vs dorsal displacement",
     "caseIds": [
-      "distal-radius-001",
-      "distal-radius-002"
+      "distal-radius-002",
+      "distal-radius-001"
     ],
     "prompt": "Both films show a distal radius fracture. Which wrist has the distal fragment displaced and angulated volarly, the pattern that is less stable in a cast and needs urgent hand/orthopedic evaluation?",
     "options": [
@@ -15,21 +15,21 @@
     "discriminatingFeatures": [
       {
         "feature": "Direction of distal fragment on lateral",
-        "caseA": "Dorsal displacement/angulation (dinner-fork profile)",
-        "caseB": "Volar displacement/angulation (garden-spade profile)"
+        "caseA": "Volar displacement/angulation (garden-spade profile)",
+        "caseB": "Dorsal displacement/angulation (dinner-fork profile)"
       },
       {
         "feature": "Classification",
-        "caseA": "Colles fracture",
-        "caseB": "Smith fracture (reverse Colles)"
+        "caseA": "Smith fracture (reverse Colles)",
+        "caseB": "Colles fracture"
       },
       {
         "feature": "Stability / nerve check",
-        "caseA": "Often closed treatment with close radiographic follow-up in an older, lower-demand patient, if alignment is acceptable",
-        "caseB": "Unstable tendency in a cast; check median nerve / acute carpal tunnel symptoms and seek urgent hand evaluation for likely fixation"
+        "caseA": "Unstable tendency in a cast; check median nerve / acute carpal tunnel symptoms and seek urgent hand evaluation for likely fixation",
+        "caseB": "Often closed treatment with close radiographic follow-up in an older, lower-demand patient, if alignment is acceptable"
       }
     ],
-    "explanation": "The second film is the Smith fracture: say the direction out loud on the lateral. Dorsal displacement is Colles (first film); volar displacement is Smith (second). Direction is not trivia: it reverses the reduction maneuver, and the volar pattern tends to redisplace in a cast, so it more often needs operative fixation and a careful median-nerve exam. The Colles pattern may still need fixation if alignment, age, and demand dictate, but many older lower-demand patients do well closed with close follow-up for loss of reduction.",
+    "explanation": "The first film is the Smith fracture: say the direction out loud on the lateral. Volar displacement is Smith (first film); dorsal displacement is Colles (second). Direction is not trivia, it reverses the reduction maneuver, and the volar pattern tends to redisplace in a cast, so it more often needs operative fixation and a careful median-nerve exam. The Colles pattern may still need fixation if alignment, age, and demand dictate, but many older lower-demand patients do well closed with close follow-up for loss of reduction.",
     "pearl": "Colles = dorsal = dinner fork. Smith = volar = garden spade = unstable + check the median nerve.",
     "sources": [
       {
@@ -68,11 +68,11 @@
       },
       {
         "feature": "Stability implication",
-        "caseA": "Syndesmosis intact; if isolated with a congruent mortise and quiet medial side, stable: boot and weight-bearing as tolerated",
+        "caseA": "Syndesmosis intact; if isolated with a congruent mortise and quiet medial side, stable, boot and weight-bearing as tolerated",
         "caseB": "Stability depends on deltoid/medial injury; use weight-bearing or gravity stress views to test the mortise"
       }
     ],
-    "explanation": "The second film is Weber B: the fracture line is at syndesmosis level, so the ring may be broken in a second place on the medial side even if the resting mortise looks congruent. That is why the next step is a stability test, not an automatic boot or automatic surgery. The first film is Weber A, below the syndesmosis; isolated with no medial injury it behaves like a severe sprain. In both, examine and image the medial side; Weber level alone does not prove stability.",
+    "explanation": "The second film is Weber B: the fracture line is at syndesmosis level, so the ring may be broken in a second place on the medial side even if the resting mortise looks congruent. That is why the next step is a stability test, not an automatic boot or automatic surgery. The first film is Weber A, below the syndesmosis; isolated with no medial injury it behaves like a severe sprain. In both, examine and image the medial side, Weber level alone does not prove stability.",
     "pearl": "A = below = stable if isolated. B = at the joint = test it; the medial side decides.",
     "sources": [
       {
@@ -107,8 +107,8 @@
       },
       {
         "feature": "Classification / next step",
-        "caseA": "Weber B: weight-bearing or gravity stress radiographs",
-        "caseB": "Maisonneuve injury (Weber C equivalent): operative stabilization of ankle/syndesmosis; proximal fibula usually not fixed"
+        "caseA": "Weber B, weight-bearing or gravity stress radiographs",
+        "caseB": "Maisonneuve injury (Weber C equivalent), operative stabilization of ankle/syndesmosis; proximal fibula usually not fixed"
       }
     ],
     "explanation": "The second pattern is a Maisonneuve injury: external-rotation force tears the medial side and syndesmosis, travels up the interosseous membrane, and exits through the proximal fibula. A widened mortise means the talus is no longer held centered, so a boot or cast cannot restore stability. Contrast the first film, Weber B, where a congruent resting mortise leaves stability genuinely uncertain and stress imaging decides. The trap is stopping at the ankle film: medial injury with no distal fibula fracture means palpate and image the whole fibula.",
@@ -122,10 +122,10 @@
   },
   {
     "id": "compare-femoral-neck-garden-i-iii-001",
-    "title": "Femoral neck: impacted vs displaced",
+    "title": "Femoral neck: displaced vs impacted",
     "caseIds": [
-      "femoral-neck-garden-001",
-      "femoral-neck-garden-002"
+      "femoral-neck-garden-002",
+      "femoral-neck-garden-001"
     ],
     "prompt": "Both are intracapsular femoral neck fractures in older adults. Which one is displaced, so fixation carries high nonunion/avascular necrosis risk and arthroplasty is favored over cannulated screws?",
     "options": [
@@ -136,25 +136,25 @@
     "discriminatingFeatures": [
       {
         "feature": "Displacement",
-        "caseA": "Incomplete / valgus-impacted, nondisplaced group",
-        "caseB": "Complete and partially displaced, with some remaining contact"
+        "caseA": "Complete and partially displaced, with some remaining contact",
+        "caseB": "Incomplete / valgus-impacted, nondisplaced group"
       },
       {
         "feature": "Classification",
-        "caseA": "Garden I",
-        "caseB": "Garden III"
+        "caseA": "Garden III",
+        "caseB": "Garden I"
       },
       {
         "feature": "Usual operation in an older adult",
-        "caseA": "Admission and cannulated screw fixation to prevent secondary displacement",
-        "caseB": "Arthroplasty (total hip vs hemiarthroplasty by activity/comorbidity); in a young patient, urgent anatomic reduction and fixation instead"
+        "caseA": "Arthroplasty (total hip vs hemiarthroplasty by activity/comorbidity); in a young patient, urgent anatomic reduction and fixation instead",
+        "caseB": "Admission and cannulated screw fixation to prevent secondary displacement"
       }
     ],
-    "explanation": "The second film is Garden III, in the displaced group (III\u2013IV). Displacement threatens the retinacular blood supply to the femoral head, which is why fixing a displaced fracture in an older adult risks nonunion and avascular necrosis and arthroplasty is favored. The first film is Garden I, valgus-impacted and grouped with Garden II as nondisplaced: preserve the head, usually with cannulated screws, because an impacted fracture can still displace; the fact that the patient can limp does not make discharge safe. Age flips the displaced-fracture answer: a young patient gets urgent reduction and fixation to try to save the head.",
-    "pearl": "Garden I\u2013II nondisplaced = usually fix it. III\u2013IV displaced: elderly replace, young urgently reduce and fix.",
+    "explanation": "The first film is Garden III, in the displaced group (III-IV). Displacement threatens the retinacular blood supply to the femoral head, which is why fixing a displaced fracture in an older adult risks nonunion and avascular necrosis and arthroplasty is favored. The second film is Garden I, valgus-impacted and grouped with Garden II as nondisplaced: preserve the head, usually with cannulated screws, because an impacted fracture can still displace; the fact that the patient can limp does not make discharge safe. Age flips the displaced-fracture answer: a young patient gets urgent reduction and fixation to try to save the head.",
+    "pearl": "Garden I–II nondisplaced = usually fix it. III–IV displaced: elderly replace, young urgently reduce and fix.",
     "sources": [
       {
-        "label": "PMC: Classifications in Brief: Garden Classification of Femoral Neck Fractures",
+        "label": "PMC: Classifications in Brief, Garden Classification of Femoral Neck Fractures",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
       }
     ]
@@ -175,13 +175,13 @@
     "discriminatingFeatures": [
       {
         "feature": "Fracture visible on plain film",
-        "caseA": "Yes: displaced femoral neck fracture",
+        "caseA": "Yes, displaced femoral neck fracture",
         "caseB": "No visible fracture line; film looks normal"
       },
       {
         "feature": "Classification",
         "caseA": "Garden III (displaced)",
-        "caseB": "Unclassifiable until advanced imaging: suspected occult, likely nondisplaced fracture"
+        "caseB": "Unclassifiable until advanced imaging, suspected occult, likely nondisplaced fracture"
       },
       {
         "feature": "Next step",
@@ -189,7 +189,7 @@
         "caseB": "Admit, non-weight-bearing, MRI of the hip (preferred test); CT only if MRI unavailable, and a negative CT does not fully exclude fracture"
       }
     ],
-    "explanation": "The second film is the dangerous one precisely because it looks normal. A small proportion of nondisplaced femoral neck fractures are occult on plain radiographs, and the clinical picture (groin pain plus inability to bear weight after a fall) outranks the negative film. MRI is more accurate than CT for detecting these fractures and also shows mimics such as pubic ramus or sacral fractures. The first film needs no diagnostic hunt: the displaced fracture is already visible and the question is the operation. Never let 'no fracture seen' become 'no fracture' in a patient who cannot bear weight.",
+    "explanation": "The second film is the dangerous one precisely because it looks normal. A small proportion of nondisplaced femoral neck fractures are occult on plain radiographs, and the clinical picture, groin pain plus inability to bear weight after a fall, outranks the negative film. MRI is more accurate than CT for detecting these fractures and also shows mimics such as pubic ramus or sacral fractures. The first film needs no diagnostic hunt: the displaced fracture is already visible and the question is the operation. Never let 'no fracture seen' become 'no fracture' in a patient who cannot bear weight.",
     "pearl": "Cannot bear weight + groin pain + negative X-ray = MRI, not discharge.",
     "sources": [
       {
@@ -197,7 +197,7 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840676/"
       },
       {
-        "label": "PMC: Classifications in Brief: Garden Classification of Femoral Neck Fractures",
+        "label": "PMC: Classifications in Brief, Garden Classification of Femoral Neck Fractures",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
       }
     ]
@@ -209,7 +209,7 @@
       "proximal-humerus-neer-001",
       "proximal-humerus-neer-003"
     ],
-    "prompt": "Both shoulders have proximal humerus fracture lines. Which one has every segment displaced (head, both tuberosities, and shaft), putting humeral head blood supply most at risk?",
+    "prompt": "Both shoulders have proximal humerus fracture lines. Which one has every segment displaced, head, both tuberosities, and shaft, putting humeral head blood supply most at risk?",
     "options": [
       "First film",
       "Second film"
@@ -217,7 +217,7 @@
     "correctCaseId": "proximal-humerus-neer-003",
     "discriminatingFeatures": [
       {
-        "feature": "Displaced segments (>1 cm or >45\u00b0 angulation)",
+        "feature": "Displaced segments (>1 cm or >45° angulation)",
         "caseA": "None, despite fracture lines",
         "caseB": "All four: articular head, greater tuberosity, lesser tuberosity, and shaft"
       },
@@ -232,8 +232,8 @@
         "caseB": "Shared decision among nonoperative care, fixation, and arthroplasty by demand, bone quality, cuff/deltoid function, and comorbidity, not an automatic operation in an older low-demand patient"
       }
     ],
-    "explanation": "The second film is Neer 4-part. Neer counts displaced parts, not fracture lines: a segment only counts if it is displaced more than 1 cm or angulated more than 45 degrees. That is why the first film, with lines but no displaced segment, is still 1-part and usually does well in a sling with early motion. When all four segments are displaced, head perfusion and cuff mechanics are both threatened, so the conversation widens to fixation versus arthroplasty versus nonoperative care: anatomy informs, but age, demand, and comorbidity decide.",
-    "pearl": "Neer counts displaced parts (>1 cm or >45\u00b0), never lines.",
+    "explanation": "The second film is Neer 4-part. Neer counts displaced parts, not fracture lines: a segment only counts if it is displaced more than 1 cm or angulated more than 45 degrees. That is why the first film, with lines but no displaced segment, is still 1-part and usually does well in a sling with early motion. When all four segments are displaced, head perfusion and cuff mechanics are both threatened, so the conversation widens to fixation versus arthroplasty versus nonoperative care, anatomy informs, but age, demand, and comorbidity decide.",
+    "pearl": "Neer counts displaced parts (>1 cm or >45°), never lines.",
     "sources": [
       {
         "label": "StatPearls: Humerus Fractures Overview",
@@ -261,8 +261,8 @@
     "discriminatingFeatures": [
       {
         "feature": "Displaced segments",
-        "caseA": "One: greater tuberosity, displaced superiorly",
-        "caseB": "Four: head, greater and lesser tuberosities, and shaft"
+        "caseA": "One, greater tuberosity, displaced superiorly",
+        "caseB": "Four, head, greater and lesser tuberosities, and shaft"
       },
       {
         "feature": "Classification",
@@ -290,10 +290,10 @@
   },
   {
     "id": "compare-clavicle-allman-i-ii-001",
-    "title": "Clavicle: midshaft vs distal third",
+    "title": "Clavicle: distal third vs midshaft",
     "caseIds": [
-      "clavicle-allman-001",
-      "clavicle-allman-002"
+      "clavicle-allman-002",
+      "clavicle-allman-001"
     ],
     "prompt": "Both clavicles are fractured and displaced. Which fracture is in the distal third, separated from the coracoclavicular ligaments, so the medial fragment rides up unsupported and nonunion risk drives an operative-stabilization discussion?",
     "options": [
@@ -304,21 +304,21 @@
     "discriminatingFeatures": [
       {
         "feature": "Location (Allman group)",
-        "caseA": "Middle third / midshaft: Allman group I",
-        "caseB": "Distal (lateral) third near the acromioclavicular joint: Allman group II"
+        "caseA": "Distal (lateral) third near the acromioclavicular joint, Allman group II",
+        "caseB": "Middle third / midshaft, Allman group I"
       },
       {
         "feature": "Ligament relationship",
-        "caseA": "Coracoclavicular ligaments not the deciding issue; displacement and shortening are",
-        "caseB": "Neer type II distal fracture: medial fragment separated from the coracoclavicular complex and displaced superiorly, distal fragment pulled down by arm weight"
+        "caseA": "Neer type II distal fracture: medial fragment separated from the coracoclavicular complex and displaced superiorly, distal fragment pulled down by arm weight",
+        "caseB": "Coracoclavicular ligaments not the deciding issue; displacement and shortening are"
       },
       {
         "feature": "Management implication",
-        "caseA": "Shared decision on plate fixation vs sling, especially with complete displacement and ~15\u201320 mm shortening in an active adult",
-        "caseB": "Substantial nonunion risk with nonoperative care (commonly quoted ~28\u201344%); operative stabilization often recommended after shared decision-making"
+        "caseA": "Substantial nonunion risk with nonoperative care (commonly quoted ~28–44%); operative stabilization often recommended after shared decision-making",
+        "caseB": "Shared decision on plate fixation vs sling, especially with complete displacement and ~15–20 mm shortening in an active adult"
       }
     ],
-    "explanation": "The second film is Allman group II, Neer type II: location alone does not decide distal clavicle fractures; the coracoclavicular ligaments do. When the fracture is medial to or through those ligaments, the medial fragment loses its tether to the coracoid and is pulled up while the arm drags the distal fragment down, leaving a gap that frequently fails to unite. The first film is a midshaft Allman I fracture, where the fixation conversation is driven instead by complete displacement, shortening, and patient demand. Same bone, different third, different deciding feature.",
+    "explanation": "The first film is Allman group II, Neer type II: location alone does not decide distal clavicle fractures, the coracoclavicular ligaments do. When the fracture is medial to or through those ligaments, the medial fragment loses its tether to the coracoid and is pulled up while the arm drags the distal fragment down, leaving a gap that frequently fails to unite. The second film is a midshaft Allman I fracture, where the fixation conversation is driven instead by complete displacement, shortening, and patient demand. Same bone, different third, different deciding feature.",
     "pearl": "Distal clavicle: ligaments decide. Neer II = unstable = high nonunion.",
     "sources": [
       {
@@ -326,7 +326,7 @@
         "url": "https://www.statpearls.com/point-of-care/21949"
       },
       {
-        "label": "PMC: Classifications in Brief: Modified Neer Classification for Distal-third Clavicle Fractures",
+        "label": "PMC: Classifications in Brief, Modified Neer Classification for Distal-third Clavicle Fractures",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7899602/"
       }
     ]
