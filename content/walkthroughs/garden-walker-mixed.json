@@ -151,11 +151,16 @@
           }
         ],
         "correctIndex": 0,
-        "explanation": "Garden I looks stable and often feels stable. The reason to fix it is what it can become, not what it looks like today.",
+        "explanation": "Garden I looks stable and often feels stable. The reason to fix it is what it can become, not what it looks like today. At her age a partial replacement is a real alternative to screws, so expect surgeons to differ.",
         "claims": [
           {
             "text": "Pooling 47 studies of valgus-impacted fractures, 22.8% displaced without surgery versus 2.8% after fixation. Further surgery was needed in 23% versus 10%. Mortality, union and avascular necrosis did not differ, so nonoperative care is possible, just riskier.",
             "source": 2,
+            "grade": "B"
+          },
+          {
+            "text": "In 4 trials of 454 patients aged 65 and over with Garden I-II fractures, the odds of reoperation were about 4 times higher after fixation than after hemiarthroplasty. Mortality and long-term function were similar, and hemiarthroplasty meant more blood loss and a longer operation.",
+            "source": 4,
             "grade": "B"
           }
         ]
@@ -221,7 +226,7 @@
     {
       "type": "outcome",
       "standard": {
-        "right": "She is admitted and the fracture is fixed in place. Her own hip joint is kept, and the risk of it displacing falls from about 1 in 5 to about 1 in 35.",
+        "right": "She is admitted and the fracture is fixed in place. Her own hip joint is kept, and the risk of it displacing falls from about 1 in 5 to about 1 in 35. Screws can still fail, so she is told that a second operation is possible.",
         "wrong": "Left unfixed, about 1 in 5 of these displace. Then the choice is no longer a few screws but a hip replacement."
       },
       "field": {
@@ -271,6 +276,18 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/22161361/",
       "pmid": "22161361",
       "doi": "10.1002/14651858.CD000168.pub3"
+    },
+    {
+      "label": "Xamza et al 2026, internal fixation versus hemiarthroplasty for Garden I-II fractures at age 65 and over, meta-analysis of 4 trials (PMID 42037933)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42037933/",
+      "pmid": "42037933",
+      "doi": "10.7759/cureus.105817"
+    },
+    {
+      "label": "Boutros et al 2025, screw fixation versus hemiarthroplasty for undisplaced femoral neck fractures in the elderly, meta-analysis (PMID 41284064)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41284064/",
+      "pmid": "41284064",
+      "doi": "10.1007/s00590-025-04603-y"
     }
   ]
 }

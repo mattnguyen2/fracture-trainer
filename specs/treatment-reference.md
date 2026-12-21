@@ -110,7 +110,7 @@ textbook is wrong" case.
   blood loss and a longer operation. Trials here are statistically fragile (PMID 40395172).
 - **Conflict with the app:** the garden-001 pearl says "Garden I-II = nondisplaced =
   usually fix it" and Browse says fixation is favored. That is still common practice, so
-  it is not wrong, but it does not mention this trade-off. Not changed here.
+  it is not wrong, but it did not mention this trade-off. Added to both on 2026-12-21.
 - **Teach:** "In patients 65 and over, fixing an undisplaced neck fracture is the smaller
   operation but is reoperated on more often. Hemiarthroplasty is a real alternative."
   Grade B.
@@ -207,8 +207,8 @@ district (E: C-arm NA; Chan: non-SIGN nails not recommended) and modeled at regi
 (E: C-arm Ex; Chan: nail sets desirable). District external fixation stays modeled: at two
 Malawi districts, none of 52 open fractures was initially fixed (PMID 34347803).
 
-**Effect on code (not changed here).** `REGIONAL` in src/lib/walkthrough.ts lists
-`internal-fixation` as a default. Disagreements 8 and 9 make it modeled, so it should move
+**Effect on code (applied 2026-12-21).** Disagreements 8 and 9 make `internal-fixation`
+modeled at regional, so it moved from the `REGIONAL` defaults in src/lib/walkthrough.ts
 to `MODELED_CAPABILITIES`. No shipped walkthrough has a regional-tier step, so nothing
 live breaks. There is no field hospital tier in the code.
 

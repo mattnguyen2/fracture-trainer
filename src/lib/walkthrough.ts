@@ -55,7 +55,7 @@ const DISTRICT: Capability[] = [
   ...HEALTH_POST, "parenteral-antibiotics", "opioid", "oxygen", "tetanus-immune-globulin", "xray", "plaster", "procedural-sedation",
 ];
 const REGIONAL: Capability[] = [
-  ...DISTRICT, "operating-room", "closed-reduction", "traction", "external-fixation", "fasciotomy", "internal-fixation",
+  ...DISTRICT, "operating-room", "closed-reduction", "traction", "external-fixation", "fasciotomy",
 ];
 
 /** What each tier has by default: the "supported" cells of specs/capability-tiers.md. */
@@ -63,7 +63,7 @@ export const TIER_CAPABILITIES: Record<Tier, Capability[]> = {
   "health-post": HEALTH_POST,
   district: DISTRICT,
   regional: REGIONAL,
-  standard: [...REGIONAL, "orthopedist", "ct", "mri"],
+  standard: [...REGIONAL, "internal-fixation", "orthopedist", "ct", "mri"],
 };
 
 /**
@@ -74,7 +74,7 @@ export const TIER_CAPABILITIES: Record<Tier, Capability[]> = {
 export const MODELED_CAPABILITIES: Record<Tier, Capability[]> = {
   "health-post": ["parenteral-antibiotics", "opioid", "closed-reduction"],
   district: ["operating-room", "closed-reduction", "traction", "external-fixation", "fasciotomy"],
-  regional: ["orthopedist", "ct"],
+  regional: ["internal-fixation", "orthopedist", "ct"],
   standard: [],
 };
 
@@ -87,6 +87,7 @@ const STIPULATED_AS: Partial<Record<Capability, string>> = {
   traction: "\\btraction",
   "external-fixation": "\\bexternal fixat",
   fasciotomy: "\\bfasciotom",
+  "internal-fixation": "\\b(?:internal fixation|implants?|plates?|screws?|nails?)",
   orthopedist: "\\borthop(?:a)?edi",
   ct: "\\bCT\\b",
 };

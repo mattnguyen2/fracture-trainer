@@ -54,7 +54,7 @@
           "Six weeks of bed rest without surgery"
         ],
         "correctIndex": 1,
-        "explanation": "Nondisplaced femoral neck fractures can displace, so admission and usually cannulated screw fixation to prevent displacement are appropriate. Ability to limp does not make discharge safe. Total hip arthroplasty is not the default for a nondisplaced fracture. Prolonged bed rest risks immobility complications and displacement."
+        "explanation": "Nondisplaced femoral neck fractures can displace, so admission and usually cannulated screw fixation to prevent displacement are appropriate. Ability to limp does not make discharge safe. At 65 and over, hemiarthroplasty is a real alternative: screws are the smaller operation, but in trials the odds of reoperation were about 4 times higher after fixation, with similar mortality. Total hip arthroplasty is not the default for a nondisplaced fracture. Prolonged bed rest risks immobility complications and displacement."
       }
     ],
     "reveal": {
@@ -66,7 +66,7 @@
         "healing": "Intracapsular, limited callus, fixation protects biology.",
         "missRisk": "Displacement, AVN, loss of independence."
       },
-      "pearl": "Garden I-II = nondisplaced = usually fix it. Walking proves nothing."
+      "pearl": "Garden I-II = nondisplaced = usually fix it. At 65 and over, screws are the smaller operation but are redone more often, so hemiarthroplasty is a real alternative. Walking proves nothing."
     },
     "tags": [],
     "sources": [
@@ -77,6 +77,14 @@
       {
         "label": "Source 2 for Garden I, the walker",
         "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+      },
+      {
+        "label": "Xamza et al 2026, internal fixation versus hemiarthroplasty for Garden I-II fractures at age 65 and over, meta-analysis of 4 trials (PMID 42037933)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42037933/"
+      },
+      {
+        "label": "Boutros et al 2025, screw fixation versus hemiarthroplasty for undisplaced femoral neck fractures in the elderly, meta-analysis (PMID 41284064)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41284064/"
       }
     ],
     "fieldVariant": {

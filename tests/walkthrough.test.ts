@@ -186,7 +186,7 @@ describe("tier honesty", () => {
     expect(TIER_CAPABILITIES["health-post"]).not.toContain("parenteral-antibiotics");
     expect(TIER_CAPABILITIES.district).not.toContain("operating-room");
     expect(TIER_CAPABILITIES.district).toContain("plaster");
-    for (const cap of ["ct", "orthopedist"] as const) {
+    for (const cap of ["ct", "orthopedist", "internal-fixation"] as const) {
       expect(TIER_CAPABILITIES.regional).not.toContain(cap);
       expect(MODELED_CAPABILITIES.regional).toContain(cap);
       expect(TIER_CAPABILITIES.standard).toContain(cap);
@@ -214,6 +214,20 @@ describe("tier honesty", () => {
     expect(errorsOf(silent).join("\n")).toMatch(/stipulates traction but its tierLine does not say so/);
     manage.tierLine = "District hospital: X-ray, no skin traction.";
     expect(errorsOf(silent).join("\n")).toMatch(/stipulates traction but its tierLine does not say so/);
+  });
+
+  it("a regional hospital can fix a fracture only if its tierLine says it has the implants", () => {
+    const w = clone(byId.get("garden-walker-mixed")!);
+    const manage = w.steps.find((s: any) => s.type === "manage" && s.track === "field");
+    manage.tier = "regional";
+    manage.question.options[0].requires = ["operating-room", "internal-fixation"];
+    manage.stipulates = [];
+    manage.tierLine = "Regional hospital: X-ray and an operating room.";
+    expect(errorsOf(w).join("\n")).toMatch(/needs internal-fixation, which a Regional hospital does not have/);
+    manage.stipulates = ["internal-fixation"];
+    expect(errorsOf(w).join("\n")).toMatch(/stipulates internal-fixation but its tierLine does not say so/);
+    manage.tierLine = "Regional hospital: X-ray, an operating room and hip screws in stock.";
+    expect(errorsOf(w).join("\n")).not.toMatch(/internal-fixation/);
   });
 
   it("rejects stipulating something unsupported at the tier", () => {

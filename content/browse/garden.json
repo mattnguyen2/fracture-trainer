@@ -4,9 +4,9 @@
   "title": "Garden Classification of Femoral Neck Fractures",
   "fractureType": "femoral-neck",
   "pack": "femoral-neck-garden",
-  "overview": "Garden grades intracapsular femoral neck fractures on the AP radiograph by completeness and displacement, incorporating the alignment of bony trabeculae in the head and neck. In practice the four types collapse into two treatment groups: nondisplaced (I-II), usually fixed to preserve the head, and displaced (III-IV), usually replaced with arthroplasty in older adults and fixed only selectively in younger patients. Displacement threatens the retinacular blood supply to the femoral head, so avascular necrosis (AVN) and nonunion risk rise from I/II to III/IV. Exact Garden type has only fair inter-observer reliability; the displaced-vs-nondisplaced call is more reproducible and more decision-relevant.",
+  "overview": "Garden grades intracapsular femoral neck fractures on the AP radiograph by completeness and displacement, incorporating the alignment of bony trabeculae in the head and neck. In practice the four types collapse into two treatment groups: nondisplaced (I-II), usually fixed to preserve the head (hemiarthroplasty is an alternative at 65 and over), and displaced (III-IV), usually replaced with arthroplasty in older adults and fixed only selectively in younger patients. Displacement threatens the retinacular blood supply to the femoral head, so avascular necrosis (AVN) and nonunion risk rise from I/II to III/IV. Exact Garden type has only fair inter-observer reliability; the displaced-vs-nondisplaced call is more reproducible and more decision-relevant.",
   "keyFacts": {
-    "practicalSplit": "Nondisplaced = Garden I-II (fixation favored); displaced = Garden III-IV (arthroplasty favored in older adults, head-preserving fixation favored in younger patients).",
+    "practicalSplit": "Nondisplaced = Garden I-II (fixation usual; hemiarthroplasty an alternative at 65 and over); displaced = Garden III-IV (arthroplasty favored in older adults, head-preserving fixation favored in younger patients).",
     "bloodSupply": "Femoral head perfusion depends largely on retinacular vessels (from medial femoral circumflex artery) running along the neck; displacement can tear/kink them.",
     "occultFracture": "A normal or equivocal radiograph with hip pain and inability to bear weight does not exclude fracture; MRI (or CT if MRI unavailable/contraindicated) is the next step, and the fracture is unclassifiable by Garden until seen.",
     "posteriorTilt": "Valgus-impacted (Garden I) fractures with marked posterior tilt/retroversion behave worse and may be treated like displaced injuries by some surgeons; AP-only Garden grading can miss this."
@@ -50,10 +50,12 @@
         "alignmentTrabeculae": "Head impacted in valgus; trabeculae angulated into valgus",
         "practicalGroup": "Nondisplaced",
         "avnNonunionRisk": "Lowest of the four, but not zero; impacted fractures can displace secondarily if left unfixed",
-        "managementImplication": "Internal fixation (e.g., cannulated screws or sliding hip screw) generally favored over nonoperative care to allow early weight-bearing and prevent displacement; check lateral view for posterior tilt",
+        "managementImplication": "Internal fixation (e.g., cannulated screws or sliding hip screw) generally favored over nonoperative care to allow early weight-bearing and prevent displacement; at 65 and over, hemiarthroplasty is an alternative with fewer reoperations; check lateral view for posterior tilt",
         "sourceLabels": [
           "StatPearls: Femoral Neck Fractures",
-          "Kazley et al., Classifications in Brief: Garden Classification (PMC)"
+          "Kazley et al., Classifications in Brief: Garden Classification (PMC)",
+          "Xamza et al 2026, internal fixation versus hemiarthroplasty for Garden I-II fractures at age 65 and over, meta-analysis of 4 trials (PMID 42037933)",
+          "Boutros et al 2025, screw fixation versus hemiarthroplasty for undisplaced femoral neck fractures in the elderly, meta-analysis (PMID 41284064)"
         ]
       },
       {
@@ -63,10 +65,12 @@
         "alignmentTrabeculae": "Trabecular alignment preserved / normal",
         "practicalGroup": "Nondisplaced",
         "avnNonunionRisk": "Low relative to displaced types, higher than Garden I in several series",
-        "managementImplication": "Urgent internal fixation preserving the femoral head; protected weight-bearing per surgeon/protocol",
+        "managementImplication": "Urgent internal fixation preserving the femoral head; at 65 and over, hemiarthroplasty is an alternative with fewer reoperations; protected weight-bearing per surgeon/protocol",
         "sourceLabels": [
           "StatPearls: Femoral Neck Fractures",
-          "Kazley et al., Classifications in Brief: Garden Classification (PMC)"
+          "Kazley et al., Classifications in Brief: Garden Classification (PMC)",
+          "Xamza et al 2026, internal fixation versus hemiarthroplasty for Garden I-II fractures at age 65 and over, meta-analysis of 4 trials (PMID 42037933)",
+          "Boutros et al 2025, screw fixation versus hemiarthroplasty for undisplaced femoral neck fractures in the elderly, meta-analysis (PMID 41284064)"
         ]
       },
       {
@@ -105,7 +109,8 @@
   ],
   "pearls": [
     "Age and physiology, not Garden number alone, choose fixation vs replacement: preserve the head in the young, replace displaced fractures in most older adults.",
-    "Nondisplaced does not mean nonoperative: Garden I-II fractures can displace, so fixation is generally recommended even when impacted.",
+    "Nondisplaced does not mean nonoperative: Garden I-II fractures can displace, so surgery, usually fixation, is generally recommended even when impacted.",
+    "At 65 and over, fixing a Garden I-II fracture is the smaller operation, with less blood loss, but the odds of reoperation are about 4 times those of hemiarthroplasty. Mortality and long-term function are similar.",
     "Shortened, externally rotated leg after a fall in an older adult is a hip fracture until proven otherwise; inability to bear weight with normal films mandates advanced imaging.",
     "Total hip vs hemiarthroplasty turns on pre-injury activity, cognition, and acetabular arthritis, not on III vs IV."
   ],
@@ -161,6 +166,14 @@
     {
       "label": "Kazley et al., Classifications in Brief: Garden Classification (PMC)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+    },
+    {
+      "label": "Xamza et al 2026, internal fixation versus hemiarthroplasty for Garden I-II fractures at age 65 and over, meta-analysis of 4 trials (PMID 42037933)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42037933/"
+    },
+    {
+      "label": "Boutros et al 2025, screw fixation versus hemiarthroplasty for undisplaced femoral neck fractures in the elderly, meta-analysis (PMID 41284064)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41284064/"
     }
   ]
 }

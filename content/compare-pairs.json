@@ -147,15 +147,23 @@
       {
         "feature": "Usual operation in an older adult",
         "caseA": "Arthroplasty (total hip vs hemiarthroplasty by activity/comorbidity); in a young patient, urgent anatomic reduction and fixation instead",
-        "caseB": "Admission and cannulated screw fixation to prevent secondary displacement"
+        "caseB": "Admission and usually cannulated screw fixation to prevent displacement; hemiarthroplasty is an alternative at 65 and over"
       }
     ],
-    "explanation": "The first film is Garden III, in the displaced group (III-IV). Displacement threatens the retinacular blood supply to the femoral head, which is why fixing a displaced fracture in an older adult risks nonunion and avascular necrosis and arthroplasty is favored. The second film is Garden I, valgus-impacted and grouped with Garden II as nondisplaced: preserve the head, usually with cannulated screws, because an impacted fracture can still displace; the fact that the patient can limp does not make discharge safe. Age flips the displaced-fracture answer: a young patient gets urgent reduction and fixation to try to save the head.",
-    "pearl": "Garden I–II nondisplaced = usually fix it. III–IV displaced: elderly replace, young urgently reduce and fix.",
+    "explanation": "The first film is Garden III, in the displaced group (III-IV). Displacement threatens the retinacular blood supply to the femoral head, which is why fixing a displaced fracture in an older adult risks nonunion and avascular necrosis and arthroplasty is favored. The second film is Garden I, valgus-impacted and grouped with Garden II as nondisplaced: preserve the head, usually with cannulated screws, because an impacted fracture can still displace. At 65 and over, fixation is reoperated on more often than hemiarthroplasty, so replacement is a real alternative there too. The fact that the patient can limp does not make discharge safe. Age flips the displaced-fracture answer: a young patient gets urgent reduction and fixation to try to save the head.",
+    "pearl": "Garden I–II nondisplaced = usually fix it, though at 65 and over hemiarthroplasty means fewer reoperations. III–IV displaced: elderly replace, young urgently reduce and fix.",
     "sources": [
       {
         "label": "PMC: Classifications in Brief, Garden Classification of Femoral Neck Fractures",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+      },
+      {
+        "label": "Xamza et al 2026, internal fixation versus hemiarthroplasty for Garden I-II fractures at age 65 and over, meta-analysis of 4 trials (PMID 42037933)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42037933/"
+      },
+      {
+        "label": "Boutros et al 2025, screw fixation versus hemiarthroplasty for undisplaced femoral neck fractures in the elderly, meta-analysis (PMID 41284064)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41284064/"
       }
     ]
   },

@@ -246,7 +246,7 @@ especially at commune health stations" (Son 2007, PMID 17659288,
 | district: procedural-sedation | supported (sedation Co at first-level) | none |
 | district: plaster | supported on field data (EsTC Ex) | none |
 | district: **operating-room** | **modeled** ("may or may not"; 19 of 25 in Malawi) | Stipulate in the tierLine, or accept as a modeled default and log it in DECISIONS |
-| regional: internal-fixation | **modeled** (Co, but sustainable implants at about 10% of referral hospitals, PMID 27178767); was "supported" until 2026-12-21 | Move to MODELED_CAPABILITIES |
+| regional: internal-fixation | **modeled** (Co, but sustainable implants at about 10% of referral hospitals, PMID 27178767); was "supported" until 2026-12-21 | Done 2026-12-21: moved to MODELED_CAPABILITIES |
 | regional: **orthopedist** | **modeled** ("may include"; at 2 of 4 Malawi central hospitals) | Same as operating-room |
 | regional: **ct** | **modeled** (CT Ex at second-level, Co only at tertiary) | Move CT to standard, or stipulate per case |
 | (missing) traction, external fixation, fasciotomy, oxygen, TIG, closed reduction | not modeled at all | Add as Capability values so the validator can catch, e.g., TIG keyed at a health post |
