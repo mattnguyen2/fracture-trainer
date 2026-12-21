@@ -7,6 +7,7 @@ import {
   CONFIDENT_WRONG_BEAT_MS,
   FAST_CORRECT_MS,
   answerTime,
+  fastCorrectMs,
   confidenceReaction,
   revealReaction,
 } from "@/lib/mascot";
@@ -63,6 +64,27 @@ describe("answer timing", () => {
     holey[0] = 1000;
     holey[2] = 2000;
     expect(answerTime(holey)).toBeNull();
+  });
+});
+
+describe("Mixed (paired) cases: four question screens", () => {
+  it("times all four screens (it used to return null, so a paired case could never be fast)", () => {
+    expect(answerTime([1000, 1500, 2000, 1000], 4)).toBe(5500);
+    expect(answerTime([1000, 1500, 2000], 4)).toBeNull();
+    expect(answerTime([1000, 1500, 2000, 1000])).toBeNull(); // a 3-question case never takes 4 timings
+  });
+
+  it("gets the same pace per screen: 4/3 of the 5 s budget", () => {
+    expect(fastCorrectMs(3)).toBe(FAST_CORRECT_MS);
+    expect(fastCorrectMs(4)).toBeCloseTo(6666.67, 1);
+    expect(revealReaction([true, true, true], answerTime([1500, 1500, 1500, 1500], 4), 4)).toMatchObject({ pose: "jump", screenShake: true });
+    expect(revealReaction([true, true, true], 6700, 4).pose).toBe("thumbs");
+    expect(revealReaction([true, true, true], 5500).pose).toBe("thumbs"); // 3 screens keep the 5 s rule
+  });
+
+  it("a paired miss is still a facepalm, however fast", () => {
+    // schedulerCorrect in paired mode folds a field miss into Q3
+    expect(revealReaction([true, true, false], 2000, 4).pose).toBe("facepalm");
   });
 });
 

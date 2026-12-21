@@ -256,7 +256,8 @@ export function LearnSession({ cases, credits }: Props) {
         <RevealWithBro
           reaction={revealReaction(
             schedulerCorrect(flow.mode, asked.map((q, i) => flow.answers[i] === q.correctIndex)),
-            answerTime(answerMs),
+            answerTime(answerMs, asked.length),
+            asked.length,
           )}
         >
           <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />

@@ -23,10 +23,21 @@ export const BRO_IDLE: BroReaction = { pose: "press", line: "Ready?" };
  */
 export const FAST_CORRECT_MS = 5000;
 
-/** Case reveal in Learn: same "correct" rule as scoring (classify and decide both right). */
-export function revealReaction(correct: [boolean, boolean, boolean], answerMs: number | null): BroReaction {
+/**
+ * Fast-correct budget for a case with `questions` question screens: the same pace per screen as a
+ * three-question case, so a Mixed (paired) case with four screens gets 4/3 of the budget.
+ */
+export function fastCorrectMs(questions: number): number {
+  return (FAST_CORRECT_MS * questions) / 3;
+}
+
+/**
+ * Case reveal in Learn: same "correct" rule as scoring (classify and decide both right).
+ * questions: question screens asked (3, or 4 in Mixed), which sets the fast-correct budget.
+ */
+export function revealReaction(correct: [boolean, boolean, boolean], answerMs: number | null, questions = 3): BroReaction {
   if (!isCaseCorrect({ correct, confidence: "guessed" })) return { pose: "facepalm", line: "Bro..." };
-  if (answerMs !== null && answerMs >= 0 && answerMs < FAST_CORRECT_MS) {
+  if (answerMs !== null && answerMs >= 0 && answerMs < fastCorrectMs(questions)) {
     return { pose: "jump", line: "ANCEF!", screenShake: true };
   }
   return { pose: "thumbs", line: "Nice." };
@@ -44,11 +55,14 @@ export const CONFIDENT_WRONG_BEAT_MS = 900;
 /** Set or review complete, which is also when a streak milestone is reached. */
 export const BRO_SET_COMPLETE: BroReaction = { pose: "deadlift", line: "Gains secured." };
 
-/** Sum of time spent on each question screen until its answer tap. */
-export function answerTime(perQuestionMs: number[]): number | null {
-  if (perQuestionMs.length !== 3) return null;
+/**
+ * Sum of time spent on each question screen until its answer tap. questions: screens asked
+ * (3, or 4 in a Mixed paired case); null unless every one has a valid time.
+ */
+export function answerTime(perQuestionMs: number[], questions = 3): number | null {
+  if (perQuestionMs.length !== questions) return null;
   let total = 0;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < questions; i++) {
     const ms = perQuestionMs[i]; // indexed, so a hole (unanswered question) is caught too
     if (typeof ms !== "number" || !Number.isFinite(ms) || ms < 0) return null;
     total += ms;
