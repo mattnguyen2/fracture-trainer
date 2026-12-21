@@ -54,7 +54,7 @@
           "No antibiotics because the wound is tiny"
         ],
         "correctIndex": 0,
-        "explanation": "Give gram-positive cover as early as feasible: delay is not known to be safe, but pooled data cannot support an exact time threshold such as 1 hour. Gram-positive cover, photograph once, sterile saline dressing, splint, and formal debridement are correct, with a tetanus booster for a tetanus-prone wound over 5 years. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
+        "explanation": "Give gram-positive cover as early as feasible: delay is not known to be safe, but pooled data cannot support an exact time threshold such as 1 hour. Gram-positive cover, photograph once, sterile saline dressing, splint, and formal debridement are correct, with a tetanus booster for a tetanus-prone wound when it has been 5 years or more since the last dose. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
       }
     ],
     "reveal": {
