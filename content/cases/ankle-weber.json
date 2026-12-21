@@ -24,7 +24,7 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Distal fibula below the joint line, medial side uninjured",
+          "Distal fibula below the joint line",
           "Posterior malleolus",
           "Base of the fifth metatarsal",
           "Medial malleolus"
@@ -50,8 +50,8 @@
         "options": [
           "Non-weight-bearing cast for 12 weeks",
           "Syndesmotic screw fixation",
-          "Walking boot with weight-bearing as tolerated and follow-up",
-          "Open reduction and internal fixation of the fibula"
+          "Walking boot, weight-bearing as tolerated, follow-up",
+          "Open reduction and internal fixation of the distal fibula"
         ],
         "correctIndex": 2,
         "explanation": "An isolated Weber A fracture with a congruent mortise and no medial injury is stable and behaves like a severe sprain, so a boot, early weight-bearing, and follow-up are appropriate. ORIF and syndesmotic fixation treat instability that is absent. Prolonged non-weight-bearing casting adds stiffness without improving stability."
@@ -176,7 +176,7 @@
           "medial malleolus",
           "posterior malleolus",
           "base of the fifth metatarsal",
-          "distal fibula at the level of the syndesmosis"
+          "distal fibula at the syndesmosis"
         ],
         "correctIndex": 3,
         "explanation": "The fracture is in the distal fibula at the level of the syndesmosis, which is why medial-sided stability must be assessed. Medial and posterior malleolar fractures involve the tibia rather than the lateral fibula. A fifth metatarsal base fracture produces lateral foot pain, not this ankle pattern."
@@ -198,12 +198,12 @@
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "Open reduction and internal fixation of the fibula",
-          "Weight-bearing or gravity stress radiographs to assess mortise stability",
+          "Stress or weight-bearing radiographs of the ankle",
           "Syndesmotic screw fixation",
           "Discharge in a boot without further imaging or follow-up"
         ],
         "correctIndex": 1,
-        "explanation": "A Weber B fracture sits at syndesmosis level, so stability depends on the medial side. Medial bruising raises concern for deltoid injury but does not prove instability, and a congruent resting mortise does not prove stability, so stress or weight-bearing views come before any operative decision. ORIF is for demonstrated instability or medial injury, not every Weber B. Syndesmotic fixation requires syndesmotic disruption, not shown here. Discharge without stability assessment risks a missed unstable mortise."
+        "explanation": "A Weber B fracture sits at syndesmosis level, so stability depends on the medial side. Medial bruising raises concern for deltoid injury but does not prove instability, and a congruent resting mortise does not prove stability, so weight-bearing or gravity stress views come before any operative decision. ORIF is for demonstrated instability or medial injury, not every Weber B. Syndesmotic fixation requires syndesmotic disruption, not shown here. Discharge without stability assessment risks a missed unstable mortise."
       }
     ],
     "reveal": {

@@ -25,7 +25,7 @@
         "prompt": "Which structure is fractured?",
         "options": [
           "Medial tibial plateau",
-          "Lateral tibial plateau, split and depressed",
+          "Lateral tibial plateau",
           "Intercondylar eminence only",
           "Fibular head"
         ],
@@ -50,7 +50,7 @@
         "options": [
           "Hinged brace with weight-bearing as tolerated",
           "Arthroscopic ACL reconstruction first",
-          "Open reduction and internal fixation with elevation of the depressed segment",
+          "Open reduction, elevation, and internal fixation",
           "Cast immobilization for 12 weeks"
         ],
         "correctIndex": 2,
@@ -171,11 +171,11 @@
         "options": [
           "Discharge in a hinged brace",
           "MRI before any vascular assessment",
-          "Urgent orthopedic and vascular assessment with ABI and CT angiography",
+          "Urgent vascular assessment with ABI and CT angiography",
           "Closed reduction and casting in the emergency department"
         ],
         "correctIndex": 2,
-        "explanation": "Medial plateau fractures can be fracture-dislocation equivalents, and a diminished pulse with peroneal weakness needs urgent vascular assessment and CT angiography. MRI and discharge delay limb-threatening injury care. Casting does not control this unstable pattern."
+        "explanation": "Medial plateau fractures can be fracture-dislocation equivalents, and a diminished pulse with peroneal weakness needs urgent orthopedic and vascular assessment with ABI and CT angiography. MRI and discharge delay limb-threatening injury care. Casting does not control this unstable pattern."
       }
     ],
     "reveal": {
@@ -286,7 +286,7 @@
         "prompt": "Which structure is fractured?",
         "options": [
           "Lateral plateau only",
-          "Both plateaus with dissociation from the shaft",
+          "Both tibial plateaus",
           "Medial plateau only",
           "Distal femur"
         ],
@@ -310,7 +310,7 @@
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "Immediate dual-plate fixation through the blistered skin",
-          "Temporary knee-spanning external fixation, then delayed definitive fixation",
+          "Knee-spanning external fixator now, definitive plates later",
           "Cast and non-weight-bearing for 6 weeks",
           "Arthroscopic washout and early weight-bearing"
         ],

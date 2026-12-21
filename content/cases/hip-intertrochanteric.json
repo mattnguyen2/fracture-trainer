@@ -49,12 +49,12 @@
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "Hemiarthroplasty",
-          "Sliding hip screw or cephalomedullary nail within 24 to 48 hours",
+          "Sliding hip screw or nail within 48 hours",
           "Three cannulated screws",
-          "Nonoperative bed rest with traction"
+          "Nonoperative bed rest with traction for 6 weeks"
         ],
         "correctIndex": 1,
-        "explanation": "This extracapsular fracture usually heals, so fixation with a sliding hip screw or cephalomedullary nail is appropriate once optimized. Hemiarthroplasty and cannulated screws are femoral neck treatments. Bed rest invites immobility complications."
+        "explanation": "This extracapsular fracture usually heals, so fixation with a sliding hip screw or cephalomedullary nail is appropriate within 24 to 48 hours, once optimized. Hemiarthroplasty and cannulated screws are femoral neck treatments. Bed rest invites immobility complications."
       }
     ],
     "reveal": {
@@ -90,7 +90,7 @@
       ],
       "stem": "The family hears the word stable and asks to take him home to rest instead. What do you advise?",
       "options": [
-        "Transfer today for fixation; stable describes the fracture, not his risk",
+        "Transfer today for fixation; stable does not mean safe to wait",
         "Home bed rest for 6 weeks, since stable fractures heal on their own",
         "Wait at home until the pain settles enough for the long bus trip",
         "Skin traction here for 6 weeks, then decide about surgery"
@@ -147,7 +147,7 @@
         "prompt": "Which structure is fractured?",
         "options": [
           "Femoral neck with displaced head fragment",
-          "Intertrochanteric femur with posteromedial fragment",
+          "Intertrochanteric femur",
           "Acetabulum",
           "Femoral shaft"
         ],
@@ -172,11 +172,11 @@
         "options": [
           "Cannulated screws, as for a femoral neck fracture",
           "Hemiarthroplasty",
-          "Cephalomedullary nail within 24 to 48 hours after rapid optimization",
+          "Cephalomedullary nail within 24 to 48 hours",
           "Delay surgery 5 days for routine cardiac stress testing"
         ],
         "correctIndex": 2,
-        "explanation": "Fix it promptly. A nail is preferred here, not proven essential: pooled trials of unstable patterns found similar mortality with a nail or a sliding hip screw and disagree on whether nails fail less. What tips this case is the thin lateral wall, which predicts that the wall will break after a sliding hip screw used alone. Cannulated screws and hemiarthroplasty are femoral neck answers. The anticoagulant is managed in parallel, not by drifting past 48 hours."
+        "explanation": "Fix it within 24 to 48 hours, after rapid optimization. A nail is preferred here, not proven essential: pooled trials of unstable patterns found similar mortality with a nail or a sliding hip screw and disagree on whether nails fail less. What tips this case is the thin lateral wall, which predicts that the wall will break after a sliding hip screw used alone. Cannulated screws and hemiarthroplasty are femoral neck answers. The anticoagulant is managed in parallel, not by drifting past 48 hours."
       }
     ],
     "reveal": {
@@ -224,7 +224,7 @@
       ],
       "stem": "She takes apixaban, and her hemoglobin has dropped since she arrived. Where does she go?",
       "options": [
-        "The provincial hospital, where she can be transfused and operated on",
+        "The provincial hospital, which has both blood and surgeons",
         "The nearer clinic, because the shorter trip matters most",
         "Stay here 2 days for the apixaban to wear off, then transfer",
         "Stay here in traction until her hemoglobin recovers by itself"
@@ -286,7 +286,7 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Intertrochanteric femur, reverse oblique line",
+          "Intertrochanteric femur",
           "Femoral neck, subcapital",
           "Greater trochanter only",
           "Iliac wing"
@@ -311,12 +311,12 @@
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "Sliding hip screw",
-          "Cephalomedullary nail spanning the subtrochanteric extension",
+          "Cephalomedullary nail",
           "Three cannulated screws",
           "Hemiarthroplasty"
         ],
         "correctIndex": 1,
-        "explanation": "A sliding hip screw slides parallel to a reverse oblique fracture and cannot resist shaft medialization, so a cephalomedullary nail, often long, is used. Cannulated screws and hemiarthroplasty are femoral neck answers."
+        "explanation": "A sliding hip screw slides parallel to a reverse oblique fracture and cannot resist shaft medialization, so a cephalomedullary nail is used, often a long one to span the subtrochanteric extension. Cannulated screws and hemiarthroplasty are femoral neck answers."
       }
     ],
     "reveal": {

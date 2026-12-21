@@ -88,7 +88,7 @@
       ],
       "stem": "Her minimally displaced fracture needs weeks of rehabilitation, and there is no physiotherapist. What is the best rehabilitation plan?",
       "options": [
-        "Teach home exercises now and start gentle motion at about 1 week",
+        "Teach home exercises; start gentle motion at about 1 week",
         "Keep the arm strapped to her body for 6 weeks until it heals",
         "Weekly 3-hour trips for supervised physiotherapy sessions",
         "Transfer for fixation, since no therapy is available here"
@@ -289,7 +289,7 @@
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Shared decision-making among nonoperative care, fixation, and arthroplasty",
+          "Shared decision between nonoperative care and surgery",
           "Discharge home without a sling or follow-up plan",
           "Cannulated screw fixation as used for hip fractures",
           "Operative fixation presented as the only acceptable option"

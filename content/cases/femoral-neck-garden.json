@@ -214,7 +214,7 @@
       ],
       "stem": "He is in severe pain and the family is raising money for the implant. What do you do while transfer is arranged?",
       "options": [
-        "Nerve block for pain, no traction, transfer for replacement soon",
+        "Nerve block, no traction, and transfer soon for replacement",
         "Skin traction for comfort while the family raises the money",
         "Bed rest and traction here as the definitive treatment",
         "Screw fixation here so he can avoid the long transfer"
@@ -282,7 +282,7 @@
         "kind": "locate",
         "prompt": "Which injury is most likely despite the radiographs?",
         "options": [
-          "Hip osteoarthritis flare",
+          "Acute flare of hip osteoarthritis",
           "Occult femoral neck fracture",
           "Lumbar muscle strain",
           "Trochanteric bursitis"
@@ -346,7 +346,7 @@
       "stem": "Her hip film is negative but she still cannot bear weight. Which plan uses the imaging she can reach?",
       "options": [
         "CT at the provincial hospital today; MRI only if CT is negative",
-        "Repeat a plain film here in 2 weeks while she rests at home",
+        "Repeat a plain film here in 2 weeks while she rests in bed at home",
         "Discharge her: a negative film rules out a hip fracture",
         "Treat as a bruised hip with a walker and review if worse"
       ],

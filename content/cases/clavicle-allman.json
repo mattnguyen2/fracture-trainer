@@ -90,7 +90,7 @@
       "options": [
         "Sling and early motion; fixation later only if it fails to heal",
         "Figure-of-eight brace until the bone is fully united",
-        "Borrow for a plate now, since sling care rarely heals",
+        "Borrow for a plate now, since a break like this rarely heals in a sling",
         "Discharge with no sling or follow-up, it will heal"
       ],
       "correctIndex": 0,
@@ -267,7 +267,7 @@
           "Head of the humerus at the glenohumeral joint",
           "Middle third of the clavicle at the midshaft",
           "Distal third of the clavicle near the acromion",
-          "Medial third of the clavicle at the sternoclavicular region"
+          "Medial third of the clavicle near the sternum"
         ],
         "correctIndex": 3,
         "explanation": "Pain at the inner collarbone with skin tenting over the medial fragment localizes to the medial third and sternoclavicular region. Tenting shows significant displacement and threatened skin, but an AP film alone cannot exclude posterior displacement toward mediastinal structures. Middle and distal fractures would not present at the inner end. The humeral head is lateral and would present with shoulder deformity."
@@ -289,12 +289,12 @@
         "prompt": "Which of the following is the most appropriate immediate next step in management?",
         "options": [
           "Sling immobilization and discharge home with routine follow-up",
-          "Urgent CT, with CT angiography if vascular concern, and orthopedic plus cardiothoracic or vascular involvement",
+          "Urgent CT with orthopedic and cardiothoracic involvement",
           "Blind closed reduction attempted in the emergency department",
           "Outpatient physical therapy with routine clinic follow-up"
         ],
         "correctIndex": 1,
-        "explanation": "Skin tenting signals significant displacement and threatened skin, and the AP film cannot determine whether part of the injury is displaced posteriorly toward the great vessels, trachea, esophagus, lung, or brachial plexus. Urgent CT, with CT angiography if vascular concern, and specialist involvement therefore come first. Sling and discharge or outpatient therapy risk missing threatened skin or a life-threatening injury. Blind reduction can worsen vascular injury and should not precede imaging and specialist planning."
+        "explanation": "Skin tenting signals significant displacement and threatened skin, and the AP film cannot determine whether part of the injury is displaced posteriorly toward the great vessels, trachea, esophagus, lung, or brachial plexus. Urgent CT, with CT angiography if vascular concern, and orthopedic plus cardiothoracic or vascular involvement therefore come first. Sling and discharge or outpatient therapy risk missing threatened skin or a life-threatening injury. Blind reduction can worsen vascular injury and should not precede imaging and specialist planning."
       }
     ],
     "reveal": {

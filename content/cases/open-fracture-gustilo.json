@@ -24,7 +24,7 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Distal-third radial and ulnar shafts, transverse fractures",
+          "Radial and ulnar shafts",
           "Distal radius only",
           "Radial head and olecranon",
           "Ulna only, Monteggia pattern"
@@ -48,13 +48,13 @@
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Cefazolin as early as feasible, saline dressing, splint, tetanus booster, urgent orthopedics",
+          "Cefazolin as early as feasible, dressing, splint, tetanus booster",
           "Cefazolin plus gentamicin plus metronidazole",
-          "Emergency department irrigation, exploration, and primary closure",
+          "Emergency department irrigation, exploration, and primary wound closure",
           "No antibiotics because the wound is tiny"
         ],
         "correctIndex": 0,
-        "explanation": "Give gram-positive cover as early as feasible: delay is not known to be safe, but pooled data cannot support an exact time threshold such as 1 hour. Gram-positive cover, photograph once, sterile saline dressing, splint, and formal debridement are correct, with a tetanus booster for a tetanus-prone wound when it has been 5 years or more since the last dose. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
+        "explanation": "Give gram-positive cover as early as feasible: delay is not known to be safe, but pooled data cannot support an exact time threshold such as 1 hour. Gram-positive cover, photograph once, sterile saline dressing, splint, and urgent orthopedic referral for formal debridement are correct, with a tetanus booster for a tetanus-prone wound when it has been 5 years or more since the last dose. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
       }
     ],
     "reveal": {
@@ -172,7 +172,7 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Tibial and fibular shafts, displaced, with exposed cortex",
+          "Tibial and fibular shafts",
           "Tibial plateau only",
           "Ankle mortise",
           "Femoral shaft"
@@ -197,12 +197,12 @@
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "Cefazolin alone and delayed debridement in several days",
-          "Cefazolin plus gram-negative cover, urgent orthoplastic debridement, fixation and flap coverage within 72 hours",
+          "Gram-negative cover added, urgent debridement, fixation, flap",
           "Split-thickness skin graft directly on stripped cortical bone",
           "Primary closure in the emergency department"
         ],
         "correctIndex": 1,
-        "explanation": "Type III injury needs gram-negative cover added as early as feasible (no exact time threshold is supported by pooled data), urgent debridement, stable fixation, and flap coverage ideally within 72 hours. Cefazolin alone, delay, graft on stripped bone, and ED closure all raise infection and coverage failure risk."
+        "explanation": "Type III injury needs gram-negative cover added to cefazolin as early as feasible (no exact time threshold is supported by pooled data), urgent orthoplastic debridement, stable fixation, and flap coverage ideally within 72 hours. Cefazolin alone, delay, graft on stripped bone, and ED closure all raise infection and coverage failure risk."
       }
     ],
     "reveal": {
@@ -241,7 +241,7 @@
       ],
       "stem": "The general surgeon offers to wash out the wound here first so it is debrided within 6 hours. What is the best plan?",
       "options": [
-        "Antibiotics, dress and splint, then transfer for one debridement and flap plan",
+        "Antibiotics, splint, and transfer for one debridement and flap plan",
         "Debride here first, because open fractures must be debrided within 6 hours",
         "Close the wound here so the bone is covered for the long trip",
         "Admit here on antibiotics until a plastic surgeon can visit next week"
@@ -328,12 +328,12 @@
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "Definitive intramedullary nail and flap before restoring perfusion",
-          "Urgent orthopedic and vascular surgery for revascularization coordinated with debridement and stabilization",
+          "Urgent revascularization with debridement and stabilization",
           "Cefazolin alone and observation of the foot",
           "Automatic primary amputation for every type IIIC injury"
         ],
         "correctIndex": 1,
-        "explanation": "Restore perfusion urgently with shunt or repair coordinated with debridement and skeletal stabilization, broad type III antibiotics, and low threshold for fasciotomy. Definitive fixation before perfusion, observation, and automatic amputation are wrong; many limbs are salvageable with rapid revascularization."
+        "explanation": "Orthopedic and vascular surgeons work together: restore perfusion urgently with shunt or repair coordinated with debridement and skeletal stabilization, broad type III antibiotics, and low threshold for fasciotomy. Definitive fixation before perfusion, observation, and automatic amputation are wrong; many limbs are salvageable with rapid revascularization."
       }
     ],
     "reveal": {
@@ -369,7 +369,7 @@
       ],
       "stem": "Here there is no CT. After the leg is straightened and splinted, the foot is still cold and pulseless with no Doppler signal. What now?",
       "options": [
-        "Leave now for vascular surgery; a cold, pulseless foot needs no scan to act",
+        "Leave now for vascular surgery; this foot needs no scan to act",
         "Go first to the hospital 1 hour away for CT angiography, then decide",
         "Amputate here, because the trip is too long to save the leg",
         "Observe 2 hours in the splint to see if the pulse comes back"

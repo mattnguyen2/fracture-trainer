@@ -48,7 +48,7 @@
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Closed treatment in a splint or cast with close radiographic follow-up",
+          "Splint or cast with close radiographic follow-up",
           "Discharge home without immobilization or follow-up",
           "Buddy taping of the wrist to the adjacent finger",
           "Immediate plate fixation of the distal radius"
@@ -148,7 +148,7 @@
         "options": [
           "Triquetrum",
           "Distal radius",
-          "Radial head",
+          "Radial head and neck",
           "Lunate"
         ],
         "correctIndex": 1,
@@ -173,10 +173,10 @@
           "Removable wrist brace and immediate return to work",
           "Reassurance that numbness is expected and needs no evaluation",
           "Cast application with routine follow-up in 6 weeks",
-          "Urgent orthopedic or hand evaluation for likely volar plate fixation and median nerve monitoring"
+          "Urgent hand surgery evaluation for likely plate fixation"
         ],
         "correctIndex": 3,
-        "explanation": "Smith fractures are usually unstable after closed reduction, and median-nerve symptoms raise concern for acute carpal tunnel syndrome, so urgent hand evaluation is needed. Routine cast follow-up or a brace risks re-displacement and nerve injury. Reassurance alone ignores a potentially progressive neurologic deficit."
+        "explanation": "Smith fractures are usually unstable after closed reduction, and median-nerve symptoms raise concern for acute carpal tunnel syndrome, so urgent orthopedic or hand evaluation is needed, for likely volar plate fixation with median nerve monitoring. Routine cast follow-up or a brace risks re-displacement and nerve injury. Reassurance alone ignores a potentially progressive neurologic deficit."
       }
     ],
     "reveal": {

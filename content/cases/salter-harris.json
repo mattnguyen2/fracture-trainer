@@ -147,9 +147,9 @@
         "prompt": "Which structure is fractured?",
         "options": [
           "Distal fibular physis",
-          "Anterolateral distal tibial epiphysis and plafond",
+          "Distal tibial epiphysis",
           "Talar dome",
-          "Medial malleolus"
+          "Medial malleolus of the tibia"
         ],
         "correctIndex": 1,
         "explanation": "The fragment is the anterolateral distal tibial epiphysis splitting into the plafond. Fibular physis, talus, and medial malleolus are not the fractured structures."
@@ -172,11 +172,11 @@
         "options": [
           "Walking boot with weight-bearing as tolerated",
           "Cast and accept the 3 mm articular step",
-          "Splint non-weight-bearing, urgent orthopedics, anatomic fixation of the epiphyseal fragment",
+          "Urgent anatomic fixation of the fragment",
           "Closed manipulation repeated until the step improves"
         ],
         "correctIndex": 2,
-        "explanation": "Intra-articular displacement over about 2 mm needs anatomic fixation, usually an epiphyseal screw parallel to the physis, with growth surveillance. Weight-bearing or accepting the step risks arthritis and arrest. Repeated manipulation injures the physis."
+        "explanation": "Splint her non-weight-bearing and get urgent orthopedic care. Intra-articular displacement over about 2 mm needs anatomic fixation, usually an epiphyseal screw parallel to the physis, with growth surveillance. Weight-bearing or accepting the step risks arthritis and arrest. Repeated manipulation injures the physis."
       }
     ],
     "reveal": {

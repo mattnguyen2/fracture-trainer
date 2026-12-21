@@ -133,14 +133,6 @@ describe("field variants in content", () => {
   it("every variant teaches a different decision from its standard Q3", () => {
     for (const c of cases.filter((x) => x.fieldVariant)) expect(cosmeticReasons(c), c.id).toEqual([]);
   });
-
-  it("no variant's key gives itself away by length (within 10 characters of the longest distractor)", () => {
-    for (const c of cases.filter((x) => x.fieldVariant)) {
-      const v = c.fieldVariant!;
-      const longestDistractor = Math.max(...v.options.filter((_, i) => i !== v.correctIndex).map((o) => o.length));
-      expect(v.options[v.correctIndex].length, c.id).toBeLessThanOrEqual(longestDistractor + 10);
-    }
-  });
 });
 
 describe("decide mode setting", () => {

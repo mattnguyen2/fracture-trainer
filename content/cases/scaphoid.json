@@ -25,7 +25,7 @@
         "prompt": "Which structure is fractured?",
         "options": [
           "Distal radius",
-          "Scaphoid, suspected occult fracture",
+          "Scaphoid",
           "First metacarpal base",
           "Lunate"
         ],
@@ -37,20 +37,20 @@
         "prompt": "Which classification best applies to this injury?",
         "options": [
           "Herbert B3 proximal pole fracture",
-          "Suspected occult scaphoid fracture, unclassified until imaging confirms",
+          "Suspected occult fracture, ungraded",
           "Herbert A1 tubercle fracture",
           "Scapholunate dissociation"
         ],
         "correctIndex": 1,
-        "explanation": "With negative films this is a suspected occult fracture and cannot be Herbert-classified yet. A1 and B3 require a visible fracture, and scapholunate dissociation needs widening or malalignment."
+        "explanation": "With negative films this is a suspected occult fracture and cannot be Herbert-classified until imaging confirms it. A1 and B3 require a visible fracture, and scapholunate dissociation needs widening or malalignment."
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "Discharge as a wrist sprain with NSAIDs",
-          "Thumb spica immobilization and MRI of the wrist within days",
-          "Immediate percutaneous screw fixation",
+          "Thumb spica and MRI of the wrist within days",
+          "Immediate percutaneous screw fixation of the scaphoid",
           "Bone scan as the first test"
         ],
         "correctIndex": 1,
@@ -89,7 +89,7 @@
       ],
       "stem": "His films are normal and he cannot afford the MRI trip. What is the plan?",
       "options": [
-        "Thumb spica splint now, then repeat scaphoid films here in 10 to 14 days",
+        "Thumb spica splint now, repeat films here in 10 to 14 days",
         "Make the MRI trip this week; nothing else can rule out a fracture",
         "Discharge as a sprain, since the films were normal",
         "Cast for 12 weeks as if broken, with no further films"
@@ -176,12 +176,12 @@
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           "No immobilization and return to play",
-          "Percutaneous headless compression screw after shared decision-making",
+          "Percutaneous screw after shared decision-making",
           "Proximal row carpectomy",
           "Long-arm cast for 6 months without follow-up imaging"
         ],
         "correctIndex": 1,
-        "explanation": "Cast treatment is standard, but this athlete explicitly wants fastest safe return and accepts surgical risk, so percutaneous screw fixation is reasonable with CT union surveillance. Playing unprotected risks displacement, carpectomy is salvage, and prolonged casting without surveillance misses nonunion."
+        "explanation": "Cast treatment is standard, but this athlete explicitly wants fastest safe return and accepts surgical risk, so a percutaneous headless compression screw is reasonable with CT union surveillance. Playing unprotected risks displacement, carpectomy is salvage, and prolonged casting without surveillance misses nonunion."
       }
     ],
     "reveal": {
@@ -273,7 +273,7 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Scaphoid tubercle",
+          "Scaphoid tubercle and distal pole",
           "Scaphoid proximal pole",
           "Triquetrum",
           "Radial styloid"
@@ -299,11 +299,11 @@
         "options": [
           "Thumb spica cast for 6 weeks and discharge",
           "Repeat radiographs in 10 to 14 days as an occult fracture",
-          "Urgent hand surgery referral for headless compression screw fixation",
+          "Urgent hand surgery referral for screw fixation",
           "Observation because the proximal fragment is small"
         ],
         "correctIndex": 2,
-        "explanation": "Displaced proximal pole fractures have the highest nonunion and avascular necrosis risk, so fixation, usually dorsal approach screw, is indicated after splinting and CT planning. Casting alone, occult-fracture follow-up, and observation invite humpback deformity and SNAC arthritis."
+        "explanation": "Displaced proximal pole fractures have the highest nonunion and avascular necrosis risk, so fixation, usually a headless compression screw from a dorsal approach, is indicated after splinting and CT planning. Casting alone, occult-fracture follow-up, and observation invite humpback deformity and SNAC arthritis."
       }
     ],
     "reveal": {
