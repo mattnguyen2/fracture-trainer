@@ -7,6 +7,7 @@ import { creditLine, parseAttribution, type AttributionRow } from "./attribution
 import { teaserOf, type CaseSummary } from "./dashboard";
 import type { ComparePair, ReferenceSystem } from "./reference";
 import type { Case } from "./types";
+import type { Walkthrough } from "./walkthrough";
 
 const ROOT = process.cwd();
 
@@ -64,4 +65,11 @@ export function loadReferences(): ReferenceSystem[] {
 
 export function loadComparePairs(): ComparePair[] {
   return JSON.parse(readFileSync(join(ROOT, "content/compare-pairs.json"), "utf8")) as ComparePair[];
+}
+
+/** Walkthroughs (specs/walkthrough.md), in content/walkthroughs/index.json order. */
+export function loadWalkthroughs(): Walkthrough[] {
+  const dir = join(ROOT, "content/walkthroughs");
+  const ids: string[] = JSON.parse(readFileSync(join(dir, "index.json"), "utf8")).walkthroughs;
+  return ids.map((id) => JSON.parse(readFileSync(join(dir, `${id}.json`), "utf8")) as Walkthrough);
 }

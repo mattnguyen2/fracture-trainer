@@ -7,7 +7,7 @@ import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import type { Case, FieldVariant, ScienceCard } from "@/lib/types";
 
-const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
+export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
   { key: "mechanism", label: "Mechanism" },
   { key: "stability", label: "Stability" },
   { key: "bloodSupply", label: "Blood supply" },

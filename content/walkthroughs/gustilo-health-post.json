@@ -1,0 +1,167 @@
+{
+  "id": "gustilo-health-post",
+  "title": "Open forearm fracture at a health post",
+  "caseId": "open-fracture-gustilo-001",
+  "density": "sparse",
+  "steps": [
+    {
+      "type": "presentation",
+      "tier": "health-post",
+      "tierLine": "Health post: a nurse, a doctor on the phone, dressings, splints, oral pain relief, IV cefazolin and tetanus vaccine in stock. No X-ray and no operating room. The district hospital is 4 hours by road, and the family pays for the trip.",
+      "headline": "A 16-year-old boy is helped in after falling from a skateboard onto concrete. His forearm is bent and a small wound on the inner forearm is oozing blood.",
+      "facts": [
+        { "label": "Age", "text": "16" },
+        { "label": "Mechanism", "text": "Fall from a skateboard onto concrete" },
+        { "label": "Transfer", "text": "District hospital, 4 hours by road, paid by the family" }
+      ],
+      "examine": [
+        { "label": "Look at the wound", "text": "A 0.7 cm clean puncture over the inner distal forearm, right over the deformity. Bleeding is minor and stops with pressure." },
+        { "label": "Check the hand", "text": "Radial pulse present, fingers pink, sensation and finger movement normal. The forearm is soft." },
+        { "label": "Ask about tetanus", "text": "His vaccination card shows the last tetanus booster 7 years ago." },
+        { "label": "Ask about allergies", "text": "No known drug allergies." }
+      ]
+    },
+    {
+      "type": "gate",
+      "tier": "health-post",
+      "question": {
+        "prompt": "Before anything else is decided, what do you give and do here?",
+        "options": [
+          {
+            "text": "IV cefazolin and a tetanus booster now, photograph the wound once, cover it with a saline dressing, and splint the forearm",
+            "why": "A wound over the fracture makes it open until proven otherwise, so gram-positive cover starts here, not 4 hours later on arrival. His booster is 7 years old on a dirty-mechanism wound, so it is due. One photo means nobody lifts the dressing again on the way, and the splint controls pain and protects the soft tissue.",
+            "requires": ["parenteral-antibiotics", "tetanus-vaccine", "dressing", "splint"]
+          },
+          {
+            "text": "Dress and splint, but hold antibiotics until the hospital surgeon has seen the wound",
+            "why": "Holding the antibiotic adds at least 4 hours of delay for nothing. No pooled data show that waiting is safe, and nobody on the road can give it sooner.",
+            "requires": ["dressing", "splint"]
+          },
+          {
+            "text": "Stitch the wound closed to stop the bleeding, then splint",
+            "why": "Closing the skin seals contamination in over the fracture. Pressure already controls the bleeding, and any closure belongs after debridement in an operating room.",
+            "requires": ["dressing", "splint"]
+          },
+          {
+            "text": "Pull the forearm straight, give oral pain relief, and send him home in a sling",
+            "why": "Straightening the arm does not treat the real problem. A wound over the fracture is an open fracture that needs debridement in an operating room, so home in a sling is never the plan.",
+            "requires": ["analgesia"]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Open fracture first aid is the same everywhere: antibiotic as early as feasible, tetanus if due, one photo, a sterile saline dressing, and a splint. What a health post changes is timing: all of it happens before the long trip, because this is the earliest anyone can give it.",
+        "claims": [
+          { "text": "Give the first antibiotic dose as early as feasible. A 2026 meta-analysis found no safe delay and could not estimate any time threshold (very low certainty), so no fixed 1-hour rule is taught.", "source": 0, "grade": "B" },
+          { "text": "A tetanus toxoid booster (Td or Tdap) is given for wound management when it is due; for a tetanus-prone wound that means more than 5 years since the last dose.", "source": 1, "grade": "D" }
+        ]
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "health-post",
+      "track": "field",
+      "question": {
+        "prompt": "The dressing and splint are on. His parents ask if he can wait for next week's clinic, because the trip costs a week of wages. What is the plan?",
+        "options": [
+          {
+            "text": "Transfer today to the district hospital for debridement in an operating room, dressing and splint left in place",
+            "why": "Debridement needs an operating room and a surgeon this health post does not have, so the trip is the treatment, not an option. Go today, as soon as transport allows, so the receiving team can debride once the right people and equipment are there.",
+            "requires": ["transfer"]
+          },
+          {
+            "text": "Keep him here on IV antibiotics and wait for the visiting surgeon next week",
+            "why": "Antibiotics do not replace debridement. A week of waiting leaves the contamination on the bone that the operation exists to remove.",
+            "requires": ["parenteral-antibiotics"]
+          },
+          {
+            "text": "Oral antibiotics at home and an orthopedic clinic visit next week",
+            "why": "Same problem plus less cover: no debridement for a week, and nobody watching the arm.",
+            "requires": ["analgesia"]
+          },
+          {
+            "text": "Wash the wound out here with saline to beat the 6-hour rule, then go",
+            "why": "The 6-hour rule is not supported by pooled data, and a washout at a health post is not a debridement. It adds a procedure and a delay and still needs the operating room.",
+            "requires": ["dressing"]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "At a health post the management decision is the transfer decision. The cost to the family is real, so say plainly why it cannot wait a week: the fracture needs a debridement only the hospital can do, and the goal is the right theatre today, not beating a clock.",
+        "claims": [
+          { "text": "In a meta-analysis of 20 studies and 10,032 open tibial fractures, delayed debridement was not linked to infection (OR 0.87) or nonunion; the authors advise debridement as soon as reasonably possible once the right personnel and equipment are available. Applied to the forearm by extension.", "source": 2, "grade": "B" }
+        ]
+      }
+    },
+    {
+      "type": "hardStop",
+      "tier": "health-post",
+      "question": {
+        "prompt": "Two hours into the drive he says the forearm pain is much worse, and straightening his fingers makes him cry out. The splint feels tight. What now?",
+        "options": [
+          {
+            "text": "Loosen the dressing and splint down to skin, keep driving to the hospital, and phone ahead: this could be compartment syndrome",
+            "why": "Pain out of proportion and pain on passive finger stretch are the early warning. Taking off every circumferential layer lowers the pressure you can lower, and calling ahead gets theatre ready for a fasciotomy.",
+            "requires": ["phone", "transfer"]
+          },
+          {
+            "text": "Give more oral pain relief and carry on as planned",
+            "why": "Pain is the earliest sign of compartment syndrome. Treating it as a pain problem silences the only alarm you have.",
+            "requires": ["analgesia"]
+          },
+          {
+            "text": "Turn back to the health post and watch him overnight",
+            "why": "Nothing at the health post can release a compartment. Turning back spends hours moving away from the only treatment.",
+            "requires": ["transfer"]
+          },
+          {
+            "text": "Wrap the splint tighter to control the swelling",
+            "why": "Tightening adds pressure to a compartment that may already be too tight. The constriction must come off, not on.",
+            "requires": ["splint"]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Compartment syndrome is a surgical emergency, and examination cannot rule it out. Take off every constriction, keep moving toward the surgeon who can do a fasciotomy, and call ahead.",
+        "claims": [
+          { "text": "Acute compartment syndrome presents with pain out of proportion, pain with passive stretch, paresthesias and a tense compartment; pain is typically the earliest finding, history and examination cannot rule it out, and treatment is emergent fasciotomy.", "source": 3, "grade": "D" },
+          { "text": "In an animal model, splitting and spreading a cast lowered compartment pressure by about 65%, and cutting the padding lowered it by another 10 to 20%. Animal data, so grade D; loosening is first aid, not treatment.", "source": 4, "grade": "D" }
+        ]
+      },
+      "fail": {
+        "title": "Hard stop: missed compartment syndrome",
+        "detail": "Worsening pain and pain on passive stretch in a fractured forearm is compartment syndrome until proven otherwise. Every hour without release risks permanent muscle and nerve damage. In a real patient this path ends in harm, so the case stops here."
+      }
+    },
+    {
+      "type": "imaging",
+      "mode": "delayed-film",
+      "text": "He reaches the district hospital that afternoon with the splint loosened. The compartments are checked at once, then the first film is taken: there was no X-ray at the health post, and every decision so far was made from the wound, the hand and the setting."
+    },
+    { "type": "locate" },
+    { "type": "classify" },
+    {
+      "type": "outcome",
+      "field": {
+        "right": "Same-day transfer: he reaches theatre the day of injury. The wound is debrided, the fracture reduced and stabilized, and the provisional type I grade is confirmed at debridement. Deep infection, the complication the antibiotic and the trip exist to prevent, is now unlikely.",
+        "wrong": "Waiting for next week leaves an open fracture without debridement, and deep infection is the risk this plan exists to prevent."
+      },
+      "followUp": "Wound check and antibiotic plan from the operating team, a splint or cast as they decide, and a clinic review with films. Return at once for fever, spreading redness, discharge, or forearm pain that keeps climbing.",
+      "claims": [
+        { "text": "Antibiotic timing evidence is very low certainty, but giving antibiotics as early as feasible remains sound on biological and guideline grounds.", "source": 0, "grade": "B" }
+      ]
+    }
+  ],
+  "summary": {
+    "pearl": "Small wound over a fracture still means open. Antibiotic, tetanus, photo, dressing, splint, then the trip, and listen to the pain on the road.",
+    "fieldNotes": {
+      "changes": "Everything that can be given happens before the trip, because the health post is the earliest point of care. The management decision is where debridement happens, and the answer is the district hospital today.",
+      "unchanged": "A wound that reaches the fracture makes it open, however small. Gram-positive cover for a provisional type I, debridement in an operating room, and a classification confirmed at debridement.",
+      "transferTrigger": "Pain out of proportion, pain on passive finger stretch, or new numbness on the road: loosen everything to skin, keep going, and call ahead for possible compartment syndrome."
+    }
+  },
+  "sources": [
+    { "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)", "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/", "pmid": "43066384", "doi": "10.7759/cureus.118304" },
+    { "label": "Havers et al 2020, ACIP Tdap and Td recommendations, MMWR (PMID 31971933)", "url": "https://pubmed.ncbi.nlm.nih.gov/31971933/", "pmid": "31971933", "doi": "10.15585/mmwr.mm6903a5" },
+    { "label": "Nicolaides et al 2021, delayed debridement of open tibial fractures, systematic review and meta-analysis (PMID 34199379)", "url": "https://pubmed.ncbi.nlm.nih.gov/34199379/", "pmid": "34199379", "doi": "10.3390/diagnostics11061017" },
+    { "label": "Long et al 2019, acute compartment syndrome in the emergency department, review (PMID 30685220)", "url": "https://pubmed.ncbi.nlm.nih.gov/30685220/", "pmid": "30685220", "doi": "10.1016/j.jemermed.2018.12.021" },
+    { "label": "Garfin et al 1981, compartment pressure under plaster casts, animal study (PMID 7204445)", "url": "https://pubmed.ncbi.nlm.nih.gov/7204445/", "pmid": "7204445" }
+  ]
+}

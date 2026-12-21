@@ -194,5 +194,10 @@ export interface Progress {
   standard?: Record<string, FieldProgress>;
   /** Field decide track: attempts where the field Q3 was asked (field and paired). */
   field?: Record<string, FieldProgress>;
+  /**
+   * Walkthrough attempts by walkthrough id (specs/walkthrough.md), scheduled like a case but kept
+   * apart so Walkthrough accuracy never changes Learn stats or the daily set.
+   */
+  walkthroughs?: Record<string, CaseProgress>;
   settings: Record<string, unknown>;
 }

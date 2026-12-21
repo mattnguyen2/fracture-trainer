@@ -14,6 +14,7 @@ interface Props {
 }
 
 const MODES: { name: string; blurb: string; href?: string }[] = [
+  { name: "Walkthrough", blurb: "One patient from first look to outcome, setting by setting", href: "/walkthrough" },
   { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds" },
   { name: "Browse", blurb: "Classification references and every case", href: "/browse" },
   { name: "Compare", blurb: "Two films, one question", href: "/compare" },
@@ -136,7 +137,7 @@ export function HomeScreen({ cases, packs }: Props) {
         className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 text-zinc-300 active:bg-zinc-900"
       >
         <span>
-          Settings <span className="block text-sm text-zinc-500">Export or import your progress</span>
+          Settings <span className="block text-sm text-zinc-500">Setting, export or import your progress</span>
         </span>
         <span aria-hidden className="text-xl text-zinc-500">›</span>
       </Link>

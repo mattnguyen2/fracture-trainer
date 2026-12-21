@@ -77,6 +77,14 @@ export function migrate(raw: unknown): Progress {
   if (field && Object.keys(field).length > 0) base.field = field;
   // Standard track: stored since Paired Decide; older data derives it (all attempts minus field).
   base.standard = track(r.standard) ?? deriveStandardTrack(base);
+  if (r.walkthroughs && typeof r.walkthroughs === "object") {
+    const w: Record<string, CaseProgress> = {};
+    for (const [id, c] of Object.entries(r.walkthroughs as Record<string, unknown>)) {
+      const m = migrateCase(c);
+      if (m) w[id] = m;
+    }
+    if (Object.keys(w).length > 0) base.walkthroughs = w;
+  }
   if (r.settings && typeof r.settings === "object") base.settings = r.settings as Record<string, unknown>;
   return base;
 }
