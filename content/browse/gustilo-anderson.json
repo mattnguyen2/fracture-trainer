@@ -6,7 +6,7 @@
   "pack": "open-fracture-gustilo",
   "overview": "Gustilo-Anderson grades open fractures by wound size, soft tissue damage, contamination, fracture energy, bone coverage, and arterial injury. Types I and II are lower-energy wounds; type III is high energy and splits into IIIA (coverage adequate), IIIB (bone exposed, flap needed), and IIIC (arterial injury requiring repair). The grade predicts infection and nonunion risk and guides antibiotics, but it is provisional in the emergency department and finalized in the operating room after debridement.",
   "keyFacts": {
-    "antibiotics": "Give antibiotics as soon as possible, ideally within 1 hour. Cefazolin for types I and II; add gram-negative cover for type III; add anaerobic cover for farm or fecal contamination.",
+    "antibiotics": "Give antibiotics as early as feasible; pooled data support no exact time threshold such as 1 hour, but delay is not known to be safe. Cefazolin for types I and II; add gram-negative cover for type III; add anaerobic cover for farm or fecal contamination.",
     "edCare": "Photograph the wound, cover with a saline dressing, splint, and update tetanus. No probing, irrigation, or closure in the emergency department.",
     "timing": "Debridement of high-energy injuries within about 12 hours and others within about 24 hours; definitive soft tissue coverage ideally within about 72 hours.",
     "finalGrade": "The grade is assigned after operative debridement, when the true zone of injury and coverage needs are known."
@@ -169,6 +169,10 @@
     {
       "label": "NICE open fractures guideline",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+    },
+    {
+      "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/"
     }
   ]
 }

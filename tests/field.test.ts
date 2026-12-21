@@ -50,13 +50,37 @@ describe("field variants in content", () => {
     expect(fieldVariantCases(packs).sort()).toEqual(["ankle-weber-001", "distal-radius-001", "open-fracture-gustilo-001"]);
   });
 
-  it("gustilo-001 teaches antibiotics as early as feasible, not a fixed 1-hour threshold (Asad 2026)", () => {
-    const g = byId.get("open-fracture-gustilo-001")!;
-    const text = JSON.stringify({ q: g.questions[2].options, pearl: g.reveal.pearl });
-    expect(text).not.toMatch(/within (1|one) hour/i);
-    expect(g.questions[2].options[g.questions[2].correctIndex]).toMatch(/as early as feasible/);
-    expect(g.reveal.pearl).toMatch(/as early as feasible/);
-    expect(g.sources.some((s) => s.url.includes("43066384"))).toBe(true);
+  describe("Gustilo antibiotic timing: as early as feasible, no fixed 1-hour threshold (Asad 2026)", () => {
+    const ASAD = "43066384";
+    const HOUR_RULE = /within (1|one|an) hour|ideally within 1 hour|within 60 min/i;
+    const gustiloCases = cases.filter((c) => c.pack === "open-fracture-gustilo");
+    const gustiloBrowse = JSON.parse(readFileSync(join(ROOT, "content/browse/gustilo-anderson.json"), "utf8"));
+
+    it("covers every case in the pack and the Browse page", () => {
+      expect(gustiloCases.map((c) => c.id)).toEqual(["open-fracture-gustilo-001", "open-fracture-gustilo-002", "open-fracture-gustilo-003"]);
+      expect(gustiloBrowse.pack).toBe("open-fracture-gustilo");
+    });
+
+    it("no Gustilo case or Browse text states a 1-hour antibiotic threshold", () => {
+      for (const c of gustiloCases) expect(JSON.stringify(c), c.id).not.toMatch(HOUR_RULE);
+      expect(JSON.stringify(gustiloBrowse)).not.toMatch(HOUR_RULE);
+    });
+
+    it("every Gustilo text that teaches antibiotic timing cites Asad 2026", () => {
+      const items = [...gustiloCases.map((c) => ({ id: c.id, data: c as unknown })), { id: "browse/gustilo-anderson", data: gustiloBrowse }];
+      const teaching = items.filter((i) => /as early as feasible/i.test(JSON.stringify(i.data)));
+      expect(teaching.map((i) => i.id)).toEqual(["open-fracture-gustilo-001", "open-fracture-gustilo-002", "browse/gustilo-anderson"]);
+      for (const i of teaching) {
+        const sources = (i.data as { sources: { url: string }[] }).sources;
+        expect(sources.some((src) => src.url.includes(ASAD)), i.id).toBe(true);
+      }
+    });
+
+    it("gustilo-001 key and pearl carry the softened wording", () => {
+      const g = byId.get("open-fracture-gustilo-001")!;
+      expect(g.questions[2].options[g.questions[2].correctIndex]).toMatch(/as early as feasible/);
+      expect(g.reveal.pearl).toMatch(/as early as feasible/);
+    });
   });
 
   it("every variant source carries a PMID or DOI", () => {

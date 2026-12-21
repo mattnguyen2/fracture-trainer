@@ -196,7 +196,7 @@
           "Primary closure in the emergency department"
         ],
         "correctIndex": 1,
-        "explanation": "Type III injury needs gram-negative cover added within 1 hour, urgent debridement, stable fixation, and flap coverage ideally within 72 hours. Cefazolin alone, delay, graft on stripped bone, and ED closure all raise infection and coverage failure risk."
+        "explanation": "Type III injury needs gram-negative cover added as early as feasible (no exact time threshold is supported by pooled data), urgent debridement, stable fixation, and flap coverage ideally within 72 hours. Cefazolin alone, delay, graft on stripped bone, and ED closure all raise infection and coverage failure risk."
       }
     ],
     "reveal": {
@@ -221,6 +221,10 @@
       {
         "label": "Open fracture antibiotics review",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7243599/"
+      },
+      {
+        "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/"
       }
     ]
   },
