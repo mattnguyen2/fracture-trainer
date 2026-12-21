@@ -2,7 +2,7 @@
 // only readProgress/writeProgress touch the browser.
 
 import { APP_NAME } from "./brand";
-import type { CaseProgress, Progress } from "./types";
+import type { CaseProgress, FieldProgress, Progress } from "./types";
 
 export const STORAGE_KEY = "ft:v1";
 
@@ -35,6 +35,14 @@ function migrateCase(raw: unknown): CaseProgress | null {
   };
 }
 
+function migrateField(raw: unknown): FieldProgress | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.attempts !== "number" || typeof r.correctCount !== "number") return null;
+  if (r.attempts < 0 || r.correctCount < 0 || r.correctCount > r.attempts) return null;
+  return { attempts: r.attempts, correctCount: r.correctCount };
+}
+
 /** Bring any stored shape up to the current version. Unknown or corrupt data becomes empty progress. */
 export function migrate(raw: unknown): Progress {
   const base = emptyProgress();
@@ -54,6 +62,14 @@ export function migrate(raw: unknown): Progress {
       const m = migrateCase(c);
       if (m) base.cases[id] = m;
     }
+  }
+  if (r.field && typeof r.field === "object") {
+    const field: Record<string, FieldProgress> = {};
+    for (const [id, f] of Object.entries(r.field as Record<string, unknown>)) {
+      const m = migrateField(f);
+      if (m) field[id] = m;
+    }
+    if (Object.keys(field).length > 0) base.field = field;
   }
   if (r.settings && typeof r.settings === "object") base.settings = r.settings as Record<string, unknown>;
   return base;
@@ -147,5 +163,11 @@ export function parseImport(text: string, knownCaseIds: Set<string>): ImportResu
   const cases: Progress["cases"] = {};
   for (const [id, c] of Object.entries(migrated.cases)) if (knownCaseIds.has(id)) cases[id] = c;
   const kept = Object.keys(cases).length;
-  return { ok: true, progress: { ...migrated, cases }, cases: kept, dropped: total - kept };
+  const progress: Progress = { ...migrated, cases };
+  if (migrated.field) {
+    const field = Object.fromEntries(Object.entries(migrated.field).filter(([id]) => knownCaseIds.has(id)));
+    if (Object.keys(field).length > 0) progress.field = field;
+    else delete progress.field;
+  }
+  return { ok: true, progress, cases: kept, dropped: total - kept };
 }

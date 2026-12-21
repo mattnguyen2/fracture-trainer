@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { FilmViewer } from "@/components/FilmViewer";
+import { askedQuestions } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
-import type { Case, ScienceCard } from "@/lib/types";
+import type { Case, FieldVariant, ScienceCard } from "@/lib/types";
 
 const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
   { key: "mechanism", label: "Mechanism" },
@@ -27,10 +28,12 @@ const PRIMARY =
  *
  * answers: authored-order answer per question, null = not asked (locate in Rounds).
  * Omit answers for study mode (Browse): each question's key and explanation are listed instead.
+ * field: Q3 was the case's field variant (Learn with Field setting on); adds the Field notes card.
  */
 export function CaseReveal({
   c,
   answers,
+  field = false,
   films,
   first,
   credits,
@@ -40,6 +43,7 @@ export function CaseReveal({
 }: {
   c: Case;
   answers?: (number | null)[];
+  field?: boolean;
   films: Film[];
   first: number;
   credits: Record<string, string>;
@@ -49,9 +53,10 @@ export function CaseReveal({
   continueLabel?: string;
 }) {
   const teaching = teachingFilmFor(c);
+  const fieldVariant = field ? c.fieldVariant : undefined;
   return (
     <>
-      {answers ? <AnswerRows c={c} answers={answers} /> : <StudyAnswers c={c} />}
+      {answers ? <AnswerRows c={c} answers={answers} field={!!fieldVariant} /> : <StudyAnswers c={c} />}
 
       <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins withCredits />
 
@@ -80,6 +85,8 @@ export function CaseReveal({
         </dl>
       </section>
 
+      {fieldVariant && <FieldNotes v={fieldVariant} />}
+
       <details className="rounded-2xl border border-zinc-800 px-4 py-3">
         <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Sources ({c.sources.length})</summary>
         <ul className="mt-2 flex flex-col gap-2 text-sm">
@@ -106,8 +113,9 @@ export function CaseReveal({
   );
 }
 
-function AnswerRows({ c, answers }: { c: Case; answers: (number | null)[] }) {
-  const correct = c.questions.map((q, i) => answers[i] === q.correctIndex) as [boolean, boolean, boolean];
+function AnswerRows({ c, answers, field }: { c: Case; answers: (number | null)[]; field: boolean }) {
+  const questions = askedQuestions(c, field);
+  const correct = questions.map((q, i) => answers[i] === q.correctIndex) as [boolean, boolean, boolean];
   const asked = answers.map((a) => a !== null);
   // Points only mean something for a full Learn attempt; a Rounds review skipped locate.
   const points = asked.every(Boolean) ? scoreCase(correct).points : null;
@@ -122,7 +130,7 @@ function AnswerRows({ c, answers }: { c: Case; answers: (number | null)[] }) {
         )}
       </div>
       <ul className="flex flex-col gap-1 text-sm">
-        {c.questions.map((q, i) => (
+        {questions.map((q, i) => (
           <li key={q.kind} className="flex gap-2">
             {asked[i] ? (
               <span className={correct[i] ? "text-emerald-400" : "text-rose-400"}>{correct[i] ? "✓" : "✗"}</span>
@@ -131,7 +139,10 @@ function AnswerRows({ c, answers }: { c: Case; answers: (number | null)[] }) {
                 ·
               </span>
             )}
-            <span className="text-zinc-400">{STEP_LABEL[i]}:</span>
+            <span className="text-zinc-400">
+              {STEP_LABEL[i]}
+              {field && i === 2 ? " (field)" : ""}:
+            </span>
             <span>{q.options[q.correctIndex]}</span>
           </li>
         ))}
@@ -155,5 +166,65 @@ function StudyAnswers({ c }: { c: Case }) {
         ))}
       </ol>
     </>
+  );
+}
+
+const FIELD_ROWS: { key: "changes" | "unchanged" | "transferTrigger"; label: string }[] = [
+  { key: "changes", label: "What changes" },
+  { key: "unchanged", label: "What does not" },
+  { key: "transferTrigger", label: "Transfer trigger" },
+];
+
+/** Field notes card (specs/underserved-field-setting.md): shown only after a field Q3. */
+function FieldNotes({ v }: { v: FieldVariant }) {
+  const n = v.fieldNotes;
+  const cite = v.sources[n.evidenceSource];
+  return (
+    <section aria-label="Field notes">
+      <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Field notes</h3>
+      <dl className="mt-2 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
+        <div className="px-4 py-3">
+          <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Setting</dt>
+          <dd className="mt-1 leading-snug text-zinc-200">{v.setting}</dd>
+        </div>
+        {FIELD_ROWS.slice(0, 2).map((r) => (
+          <div key={r.key} className="px-4 py-3">
+            <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{r.label}</dt>
+            <dd className="mt-1 leading-snug text-zinc-200">{n[r.key]}</dd>
+          </div>
+        ))}
+        <div className="px-4 py-3">
+          <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            Evidence <span className="normal-case tracking-normal text-zinc-500">· grade {v.evidenceGrade}</span>
+          </dt>
+          <dd className="mt-1 leading-snug text-zinc-200">
+            {n.evidence}{" "}
+            {cite && (
+              <a href={cite.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+                {cite.label}
+              </a>
+            )}
+          </dd>
+        </div>
+        <div className="px-4 py-3">
+          <dt className="text-xs font-semibold uppercase tracking-wider text-rose-400">{FIELD_ROWS[2].label}</dt>
+          <dd className="mt-1 leading-snug text-zinc-200">{n.transferTrigger}</dd>
+        </div>
+      </dl>
+      {v.sources.length > 1 && (
+        <details className="mt-2 rounded-2xl border border-zinc-800 px-4 py-3">
+          <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Field sources ({v.sources.length})</summary>
+          <ul className="mt-2 flex flex-col gap-2 text-sm">
+            {v.sources.map((src) => (
+              <li key={src.url}>
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+                  {src.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
   );
 }

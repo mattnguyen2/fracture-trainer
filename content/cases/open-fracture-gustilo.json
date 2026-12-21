@@ -84,7 +84,58 @@
         "label": "Ventura et al 2024 Gustilo I forearm, CC BY 4.0",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456662/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "Rural district health center: IV cefazolin and tetanus vaccine in stock, no operating room or orthopedist, and the nearest orthopedic hospital is 4 hours by road.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "The wound is small and the transfer is long and costly for the family. What is the best plan?",
+      "options": [
+        "Give IV cefazolin and tetanus here, dress and splint, then transfer the same day",
+        "Close the wound here, start oral antibiotics, and review in clinic in 1 week",
+        "Dress and splint now, but hold antibiotics until the receiving surgeon sees him",
+        "Splint, give tetanus, and book an orthopedic clinic visit for next week"
+      ],
+      "correctIndex": 0,
+      "explanation": "Start the antibiotic and tetanus booster here, before the long drive: nothing favors waiting, and no one on the road can give it sooner. A small wound is still an open fracture that needs operative debridement, which this center cannot do, so the transfer is not optional. Closing the wound here seals contamination over the fracture, holding antibiotics adds hours of delay, and a clinic visit next week leaves an open fracture without debridement.",
+      "fieldNotes": {
+        "changes": "The antibiotic and tetanus booster go in before the transfer, not on arrival. Photograph the wound once and dress it so nobody reopens it on the way. The real decision is where debridement happens, and this center cannot do it.",
+        "unchanged": "A wound that reaches the fracture makes it open, however small. Gram-positive cover is enough for a provisional type I, and debridement still happens in an operating room.",
+        "evidence": "A 2026 meta-analysis could not estimate any time threshold for the first antibiotic dose (very low certainty) and concluded that giving antibiotics as early as feasible remains sound.",
+        "evidenceSource": 0,
+        "transferTrigger": "Transfer is already needed. Make it an emergency if forearm pain grows out of proportion or on passive finger stretch, or numbness appears: loosen the dressing and splint and go now for possible compartment syndrome."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/",
+          "pmid": "43066384",
+          "doi": "10.7759/cureus.118304"
+        },
+        {
+          "label": "Tiondi et al 2026, fracture fixation resources in LMICs, systematic review (PMID 41510526)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41510526/",
+          "pmid": "41510526",
+          "doi": "10.1097/OI9.0000000000000461"
+        },
+        {
+          "label": "Long et al 2019, acute compartment syndrome in the emergency department (PMID 30685220)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30685220/",
+          "pmid": "30685220",
+          "doi": "10.1016/j.jemermed.2018.12.021"
+        },
+        {
+          "label": "Gottlieb et al 2019, acute compartment syndrome in pediatric patients (PMID 31157749)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31157749/",
+          "pmid": "31157749",
+          "doi": "10.1097/PEC.0000000000001855"
+        }
+      ]
+    }
   },
   {
     "id": "open-fracture-gustilo-002",

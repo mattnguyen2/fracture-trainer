@@ -80,6 +80,7 @@ describe("learn flow", () => {
       answers: [0, 3, 2],
       correct: [true, false, true],
       confidence: "fairly-sure",
+      field: false,
     });
     s = run(
       s,

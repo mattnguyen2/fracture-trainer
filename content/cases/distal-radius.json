@@ -78,7 +78,52 @@
         "label": "Source 2 for Classic Colles",
         "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/29158"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital at night: X-ray and plaster available, no orthopedist, the orthopedic hospital is 3 hours away, and a phone can send films for telehealth review.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "telehealth-available"
+      ],
+      "stem": "Her post-reduction films are acceptable and her hand is pink with normal sensation. Does she need the 3-hour transfer tonight?",
+      "options": [
+        "No: splint, elevate, telehealth review of the films, and a repeat film",
+        "Yes: every displaced wrist fracture needs an orthopedist the same night",
+        "No: alignment is acceptable, so she needs no further films",
+        "Yes: transfer now so plate fixation can be done in the morning"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nothing tonight needs a surgeon: the reduction is acceptable, perfusion and sensation are normal, and in patients 65 and older plating does not beat casting on long-term function. A telehealth review gets an orthopedic opinion without the drive, and a repeat film catches a reduction that slips in the splint. A same-night transfer adds cost and a night on the road without changing treatment, and stopping films would miss loss of reduction.",
+      "fieldNotes": {
+        "changes": "The question shifts from cast versus plate to whether she must travel tonight. A telehealth review of the films can stand in for the drive, with a low threshold to see her in person, and the repeat film can be done here.",
+        "unchanged": "Closed treatment for an acceptable reduction, elevation, and a repeat film to catch loss of reduction. Document perfusion and median nerve sensation before she leaves.",
+        "evidence": "In one trauma registry, 49% of 2,837 interhospital transfers were discharged without any intervention or ICU care, and 70.7% of those went straight home.",
+        "evidenceSource": 0,
+        "transferTrigger": "Transfer that night if numbness grows in the thumb, index, or middle finger: progressive median nerve compression after a wrist fracture is acute carpal tunnel syndrome and needs emergent release."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "May et al 2024, futile and potentially avoidable interhospital trauma transfers (PMID 38806305)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38806305/",
+          "pmid": "38806305",
+          "doi": "10.1016/j.injury.2024.111629"
+        },
+        {
+          "label": "Chaudhry et al 2021, telemedicine in orthopaedic care, meta-analysis (PMID 33009231)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33009231/",
+          "pmid": "33009231",
+          "doi": "10.1097/CORR.0000000000001494"
+        },
+        {
+          "label": "Gillig et al 2016, acute carpal tunnel syndrome review (PMID 27241382)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27241382/",
+          "pmid": "27241382",
+          "doi": "10.1016/j.ocl.2016.03.005"
+        }
+      ]
+    }
   },
   {
     "id": "distal-radius-002",

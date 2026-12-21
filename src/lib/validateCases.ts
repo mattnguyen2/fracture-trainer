@@ -5,6 +5,7 @@ import Ajv from "ajv";
 import { isPlaceholderAttribution, type AttributionRow } from "./attribution";
 import type { Case } from "./types";
 import { filmsFor } from "./films";
+import { cosmeticReasons, variantStrings } from "./field";
 
 export interface PackFile {
   /** File name without extension, e.g. "ankle-weber". */
@@ -61,6 +62,22 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
         }
       }
 
+      // Field Setting variant (specs/underserved-field-setting.md): cited, no em dashes, and a real
+      // change in reasoning from the standard Q3 (a reworded copy is rejected as cosmetic).
+      const v = c.fieldVariant;
+      if (v) {
+        if (v.sources.length === 0) errors.push(`${where}: fieldVariant needs at least one source with a PMID or DOI`);
+        if (v.fieldNotes.evidenceSource >= v.sources.length) {
+          errors.push(`${where}: fieldVariant.fieldNotes.evidenceSource ${v.fieldNotes.evidenceSource} is not one of its ${v.sources.length} sources`);
+        }
+        if (variantStrings(c).some((str) => str.includes("\u2014"))) {
+          errors.push(`${where}: fieldVariant contains an em dash (CLAUDE.md tone rule)`);
+        }
+        for (const reason of cosmeticReasons(c)) {
+          errors.push(`${where}: fieldVariant is cosmetic: ${reason}; the field key must teach a different decision`);
+        }
+      }
+
       const t = c.reveal.teachingImage;
       const questionFilms = c.image.noFilm ? [] : [c.image, ...c.image.views];
       if (t && questionFilms.some((f) => f.src === t.src)) {
@@ -106,4 +123,9 @@ export function pendingImageCases(packs: PackFile[]): string[] {
       ? (p.data as Case[]).filter((c) => filmsFor(c).some((f) => f.pending)).map((c) => c.id)
       : [],
   );
+}
+
+/** Case ids with a Field Setting variant, in pack order. */
+export function fieldVariantCases(packs: PackFile[]): string[] {
+  return packs.flatMap((p) => (Array.isArray(p.data) ? (p.data as Case[]).filter((c) => c.fieldVariant).map((c) => c.id) : []));
 }

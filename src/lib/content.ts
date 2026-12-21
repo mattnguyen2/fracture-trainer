@@ -44,6 +44,7 @@ export function loadCaseSummaries(): CaseSummary[] {
     fractureType: c.fractureType,
     difficulty: c.difficulty,
     teaser: teaserOf(c.history),
+    hasField: !!c.fieldVariant,
   }));
 }
 

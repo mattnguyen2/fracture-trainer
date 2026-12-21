@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CaseReveal, STEP_LABEL } from "@/components/CaseReveal";
+import { FieldToggle } from "@/components/FieldToggle";
 import { FilmViewer } from "@/components/FilmViewer";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
+import { answerKey, askedQuestions, isFieldSettingOn, recordFieldAttempt, usesField, withFieldSetting } from "@/lib/field";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
@@ -23,7 +25,7 @@ import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
 import { readProgress, writeProgress } from "@/lib/storage";
-import type { Case, Confidence, Progress } from "@/lib/types";
+import type { Case, Confidence, Progress, Question } from "@/lib/types";
 
 interface Props {
   cases: Case[];
@@ -34,7 +36,7 @@ interface Session {
   today: string;
   progress: Progress;
   flow: FlowState;
-  /** caseId -> per-question display order (indexes into authored options). */
+  /** caseId -> per-question display order (indexes into authored options); [3] is the field variant's. */
   order: Record<string, number[][]>;
   /** Today's set was already completed earlier today; `extra` is an optional practice set. */
   doneToday: boolean;
@@ -45,7 +47,11 @@ interface Session {
 
 function shuffles(ids: string[], byId: Map<string, Case>): Session["order"] {
   const order: Session["order"] = {};
-  for (const id of ids) order[id] = byId.get(id)!.questions.map((q) => permutation(q.options.length, Math.random));
+  for (const id of ids) {
+    const c = byId.get(id)!;
+    order[id] = c.questions.map((q) => permutation(q.options.length, Math.random));
+    if (c.fieldVariant) order[id].push(permutation(c.fieldVariant.options.length, Math.random));
+  }
   return order;
 }
 
@@ -128,7 +134,14 @@ export function LearnSession({ cases, credits }: Props) {
   }
 
   const { flow } = session;
-  const keyFor = (id: string) => byId.get(id)!.questions.map((q) => q.correctIndex) as [number, number, number];
+  const keyFor = (id: string, field: boolean) => answerKey(byId.get(id)!, field);
+  const fieldOn = isFieldSettingOn(session.progress);
+  const setFieldOn = (on: boolean) => {
+    // Re-read so a write from another tab is not overwritten; only the setting changes.
+    const progress = withFieldSetting(readProgress(), on);
+    writeProgress(progress);
+    setSession((s) => (s ? { ...s, progress } : s));
+  };
 
   const dispatch = (action: FlowAction) =>
     setSession((s) => (s ? { ...s, flow: flowReducer(s.flow, action, keyFor) } : s));
@@ -140,6 +153,7 @@ export function LearnSession({ cases, credits }: Props) {
     const nextFlow = flowReducer(flow, { type: "confidence", confidence }, keyFor);
     const rec = nextFlow.records[nextFlow.records.length - 1];
     let progress = recordAttempt(session.progress, rec.caseId, { correct: rec.correct, confidence }, session.today);
+    if (rec.field) progress = recordFieldAttempt(progress, rec.caseId, rec.correct);
     if (nextFlow.phase === "summary" && !session.review) progress = { ...progress, streak: updateStreak(progress.streak, session.today) };
     writeProgress(progress);
     setSession({ ...session, progress });
@@ -169,6 +183,7 @@ export function LearnSession({ cases, credits }: Props) {
   const total = flow.caseIds.length;
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
+  const asked = askedQuestions(c, flow.field);
 
   return (
     <main ref={topRef} className="flex flex-col gap-4 px-4 pt-4 pb-6 scroll-mt-0">
@@ -189,10 +204,15 @@ export function LearnSession({ cases, credits }: Props) {
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </section>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
+          <FieldToggle
+            on={fieldOn}
+            onChange={setFieldOn}
+            note={fieldOn && !c.fieldVariant ? "No field version of this case yet. You get the standard questions." : undefined}
+          />
           <PrimaryButton
             onClick={() => {
               setAnswerMs([]);
-              dispatch({ type: "begin" });
+              dispatch({ type: "begin", field: usesField(c, fieldOn) });
             }}
           >
             Begin questions
@@ -204,9 +224,11 @@ export function LearnSession({ cases, credits }: Props) {
         <QuestionStep
           key={`${c.id}-${flow.qIndex}`}
           c={c}
+          q={asked[flow.qIndex]}
+          setting={flow.field && flow.qIndex === 2 ? c.fieldVariant?.setting : undefined}
           qIndex={flow.qIndex}
           selected={flow.answers[flow.qIndex]}
-          order={session.order[c.id][flow.qIndex]}
+          order={session.order[c.id][flow.field && flow.qIndex === 2 ? 3 : flow.qIndex]}
           films={films}
           first={first}
           credits={credits}
@@ -222,11 +244,11 @@ export function LearnSession({ cases, credits }: Props) {
       {flow.phase === "reveal" && (
         <RevealWithBro
           reaction={revealReaction(
-            c.questions.map((q, i) => flow.answers[i] === q.correctIndex) as [boolean, boolean, boolean],
+            asked.map((q, i) => flow.answers[i] === q.correctIndex) as [boolean, boolean, boolean],
             answerTime(answerMs),
           )}
         >
-          <CaseReveal c={c} answers={flow.answers as number[]} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
+          <CaseReveal c={c} answers={flow.answers as number[]} field={flow.field} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
         </RevealWithBro>
       )}
 
@@ -282,6 +304,10 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
 
 function QuestionStep(props: {
   c: Case;
+  /** The question as asked (Q3 may be the field variant). */
+  q: Question;
+  /** Field setting line, shown above a field Q3. */
+  setting?: string;
   qIndex: number;
   selected: number | null;
   order: number[];
@@ -292,8 +318,7 @@ function QuestionStep(props: {
   onAnswer: (authoredIndex: number, ms: number) => void;
   onContinue: () => void;
 }) {
-  const { c, qIndex, selected, order, films, first, credits, onAnswer, onContinue } = props;
-  const q = c.questions[qIndex];
+  const { c, q, setting, qIndex, selected, order, films, first, credits, onAnswer, onContinue } = props;
   const answered = selected !== null;
   const shownAt = useRef(0);
   useEffect(() => {
@@ -305,6 +330,12 @@ function QuestionStep(props: {
     <>
       <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} compact />
       <section className="flex flex-col gap-3">
+        {setting && (
+          <p className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm leading-snug text-zinc-300">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Field setting</span>
+            {setting}
+          </p>
+        )}
         <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
         <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
           {order.map((authored) => {

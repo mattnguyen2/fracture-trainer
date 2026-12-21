@@ -2,6 +2,7 @@
 // progress in, plain data out; "today" is injected. Uses the scheduler so what the home screen
 // promises is exactly what Learn serves.
 
+import { standardCounts } from "./field";
 import { accuracyByType, buildDailySet, currentStreak } from "./scheduler";
 import type { Progress } from "./types";
 
@@ -16,6 +17,8 @@ export interface CaseSummary {
   difficulty: 1 | 2 | 3;
   /** First sentence of the history, used to name a case without giving away the answer. */
   teaser: string;
+  /** The case has a Field Setting variant. */
+  hasField?: boolean;
 }
 
 export interface PackSummary {
@@ -59,8 +62,9 @@ export interface Summary {
   /** Distinct cases attempted at least once. */
   casesSeen: number;
   totalCases: number;
+  /** Standard attempts (Field setting attempts are in `field`). */
   totalAttempts: number;
-  /** Case-level accuracy over all attempts (Q2 and Q3 right), or null with no attempts. */
+  /** Case-level accuracy over standard attempts (Q2 and Q3 right), or null with none. */
   overallAccuracy: number | null;
   /** Reviews due today or earlier and not yet seen today. */
   dueToday: number;
@@ -74,6 +78,63 @@ export interface Summary {
   weakest: TypeRow | null;
   dangerZone: DangerItem[];
   packs: { id: string; title: string; system: string; seen: number; total: number }[];
+  /** Field Setting accuracy, kept apart from the standard numbers above. */
+  field: FieldSummary;
+}
+
+export interface FieldSummary {
+  /** Cases that have a field variant. */
+  variants: number;
+  attempts: number;
+  correct: number;
+  /** 0-1, or null below MIN_ATTEMPTS_FOR_PERCENT attempts. */
+  accuracy: number | null;
+  /** One row per fractureType that has a field variant, in pack order. */
+  byType: TypeRow[];
+  /** Same rule as the standard weakest type, over field attempts. Null before any field attempt. */
+  weakest: TypeRow | null;
+}
+
+function weakestRow(rows: TypeRow[]): TypeRow | null {
+  let weakest: TypeRow | null = null;
+  for (const row of rows) {
+    if (row.attempts === 0) continue;
+    if (weakest === null || row.correct / row.attempts < weakest.correct / weakest.attempts) weakest = row;
+  }
+  return weakest;
+}
+
+/** Field Setting accuracy per type, from progress.field only. */
+export function summarizeField(cases: CaseSummary[], typeLabel: Map<string, string>, progress: Progress): FieldSummary {
+  const withVariant = cases.filter((c) => c.hasField);
+  const rows = new Map<string, TypeRow>();
+  for (const c of withVariant) {
+    const row = rows.get(c.fractureType) ?? {
+      fractureType: c.fractureType,
+      label: typeLabel.get(c.fractureType) ?? c.fractureType,
+      attempts: 0,
+      correct: 0,
+      accuracy: null,
+    };
+    const f = progress.field?.[c.id];
+    row.attempts += f?.attempts ?? 0;
+    row.correct += f?.correctCount ?? 0;
+    rows.set(c.fractureType, row);
+  }
+  const byType = [...rows.values()].map((r) => ({
+    ...r,
+    accuracy: r.attempts >= MIN_ATTEMPTS_FOR_PERCENT ? r.correct / r.attempts : null,
+  }));
+  const attempts = byType.reduce((n, r) => n + r.attempts, 0);
+  const correct = byType.reduce((n, r) => n + r.correct, 0);
+  return {
+    variants: withVariant.length,
+    attempts,
+    correct,
+    accuracy: attempts >= MIN_ATTEMPTS_FOR_PERCENT ? correct / attempts : null,
+    byType,
+    weakest: weakestRow(byType),
+  };
 }
 
 /** First sentence of a history, capped so it fits one or two lines on a phone. */
@@ -109,15 +170,11 @@ export function summarize(
     };
   });
 
-  let weakest: TypeRow | null = null;
-  for (const row of byType) {
-    if (row.attempts === 0) continue;
-    if (weakest === null || row.correct / row.attempts < weakest.correct / weakest.attempts) weakest = row;
-  }
+  const weakest = weakestRow(byType);
 
   const seen = cases.filter((c) => (progress.cases[c.id]?.attempts ?? 0) > 0);
-  const totalAttempts = seen.reduce((s, c) => s + progress.cases[c.id].attempts, 0);
-  const totalCorrect = seen.reduce((s, c) => s + progress.cases[c.id].correctCount, 0);
+  const totalAttempts = seen.reduce((s, c) => s + standardCounts(progress, c.id).attempts, 0);
+  const totalCorrect = seen.reduce((s, c) => s + standardCounts(progress, c.id).correctCount, 0);
 
   const isDue = (id: string) => {
     const p = progress.cases[id];
@@ -166,6 +223,7 @@ export function summarize(
         total: inPack.length,
       };
     }),
+    field: summarizeField(cases, typeLabel, progress),
   };
 }
 

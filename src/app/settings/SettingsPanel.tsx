@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { FieldToggle } from "@/components/FieldToggle";
 import { localDay } from "@/lib/dates";
+import { isFieldSettingOn, withFieldSetting } from "@/lib/field";
 import { exportFileName, exportProgress, parseImport, readProgress, writeProgress } from "@/lib/storage";
 import type { Progress } from "@/lib/types";
 
@@ -70,6 +72,19 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
         Home
       </Link>
       <h1 className="text-2xl font-semibold">Settings</h1>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Learn</h2>
+        <FieldToggle
+          on={current ? isFieldSettingOn(current) : false}
+          onChange={(on) => {
+            const progress = withFieldSetting(readProgress(), on);
+            writeProgress(progress);
+            setCurrent(progress);
+          }}
+          note="Cases with a field version swap the decide question for a resource-limited one and add Field notes to the reveal. Locate and classify do not change."
+        />
+      </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Your progress</h2>

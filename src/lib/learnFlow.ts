@@ -12,6 +12,8 @@ export interface CaseRecord {
   answers: [number, number, number];
   correct: [boolean, boolean, boolean];
   confidence: Confidence;
+  /** Q3 was the case's field variant (Field setting on). */
+  field: boolean;
 }
 
 export interface FlowState {
@@ -22,11 +24,14 @@ export interface FlowState {
   qIndex: number;
   /** Authored-order answer per question for the current case; null until answered. */
   answers: (number | null)[];
+  /** The current case is asked in its field version; fixed at "begin" so Q3 never swaps mid-case. */
+  field: boolean;
   records: CaseRecord[];
 }
 
 export type FlowAction =
-  | { type: "begin" }
+  /** field: ask this case's field variant as Q3 (toggle on and the case has one). */
+  | { type: "begin"; field?: boolean }
   | { type: "answer"; authoredIndex: number }
   | { type: "continue" }
   | { type: "confidence"; confidence: Confidence };
@@ -38,20 +43,21 @@ export function initFlow(caseIds: string[]): FlowState {
     phase: caseIds.length === 0 ? "summary" : "film",
     qIndex: 0,
     answers: [null, null, null],
+    field: false,
     records: [],
   };
 }
 
-/** correctIndexes: authored correctIndex for Q1..Q3 of the current case. */
+/** correctIndexes: authored correctIndex for Q1..Q3 of the current case as asked (field Q3 when field). */
 export function flowReducer(
   state: FlowState,
   action: FlowAction,
-  correctIndexes: (caseId: string) => [number, number, number],
+  correctIndexes: (caseId: string, field: boolean) => [number, number, number],
 ): FlowState {
   switch (action.type) {
     case "begin":
       if (state.phase !== "film") return state;
-      return { ...state, phase: "question", qIndex: 0 };
+      return { ...state, phase: "question", qIndex: 0, field: action.field === true };
 
     case "answer": {
       // Selecting locks the answer: a second tap on the same question is ignored.
@@ -73,13 +79,14 @@ export function flowReducer(
     case "confidence": {
       if (state.phase !== "confidence") return state;
       const caseId = state.caseIds[state.caseIndex];
-      const key = correctIndexes(caseId);
+      const key = correctIndexes(caseId, state.field);
       const answers = state.answers as [number, number, number];
       const record: CaseRecord = {
         caseId,
         answers,
         correct: [answers[0] === key[0], answers[1] === key[1], answers[2] === key[2]],
         confidence: action.confidence,
+        field: state.field,
       };
       const records = [...state.records, record];
       const last = state.caseIndex >= state.caseIds.length - 1;
@@ -90,6 +97,7 @@ export function flowReducer(
         phase: last ? "summary" : "film",
         qIndex: 0,
         answers: [null, null, null],
+        field: false,
       };
     }
   }

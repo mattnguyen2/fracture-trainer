@@ -63,6 +63,8 @@ export function Dashboard({ cases, packs }: Props) {
             </ul>
           </section>
 
+          <FieldAccuracy s={s} />
+
           <DangerZone s={s} />
 
           <section>
@@ -138,6 +140,44 @@ function Targeting({ s }: { s: Summary }) {
     <section className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4">
       <SectionTitle>Weakness targeting</SectionTitle>
       <p className="mt-2 text-zinc-300">{body}</p>
+    </section>
+  );
+}
+
+/** Field Setting accuracy (specs/underserved-field-setting.md), tracked apart from the numbers above. */
+function FieldAccuracy({ s }: { s: Summary }) {
+  const f = s.field;
+  if (f.variants === 0) return null;
+  const w = f.weakest;
+  return (
+    <section>
+      <SectionTitle>Field setting accuracy</SectionTitle>
+      <p className="mt-1 text-sm text-zinc-400">
+        Attempts with Field setting on, counted separately. {f.variants} case{f.variants === 1 ? " has" : "s have"} a
+        field version so far.
+      </p>
+      {f.attempts === 0 ? (
+        <p className="mt-3 rounded-2xl border border-dashed border-zinc-700 p-4 text-zinc-400">
+          No field attempts yet. Turn on Field setting in Learn or Settings.
+        </p>
+      ) : (
+        <>
+          <p className="mt-3 text-zinc-300">
+            {f.accuracy === null ? `${f.correct} of ${f.attempts} correct` : pct(f.accuracy)} overall
+            {w && (
+              <>
+                {" "}
+                · weakest: <span className="font-semibold text-zinc-100">{w.label}</span>
+              </>
+            )}
+          </p>
+          <ul className="mt-3 flex flex-col gap-4">
+            {f.byType.map((row) => (
+              <TypeAccuracy key={row.fractureType} row={row} />
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

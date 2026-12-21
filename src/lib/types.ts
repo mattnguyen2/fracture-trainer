@@ -84,6 +84,48 @@ export interface NoFilmImage {
   attributionId?: never;
 }
 
+/** A field-variant source: PMID or DOI required (schema enforces at least one). */
+export interface FieldSource {
+  label: string;
+  url: string;
+  pmid?: string;
+  doi?: string;
+}
+
+export type FieldConstraint =
+  | "no-imaging"
+  | "imaging-is-a-trip"
+  | "no-orthopedics"
+  | "transfer-delay"
+  | "limited-supplies"
+  | "work-constraint"
+  | "telehealth-available";
+
+/**
+ * Optional Field Setting variant (specs/underserved-field-setting.md Phase 1). Same patient, limited
+ * resources. With Field setting on, it replaces Q3 (decide); the reveal adds a Field notes card.
+ */
+export interface FieldVariant {
+  /** One line: distance to care, imaging, supplies, work. */
+  setting: string;
+  constraints: FieldConstraint[];
+  stem: string;
+  options: string[];
+  /** The key: index into options in authored order. */
+  correctIndex: number;
+  explanation: string;
+  fieldNotes: {
+    changes: string;
+    unchanged: string;
+    evidence: string;
+    /** Index into sources: the evidence line's citation. */
+    evidenceSource: number;
+    transferTrigger: string;
+  };
+  evidenceGrade: "A" | "B" | "C" | "D";
+  sources: FieldSource[];
+}
+
 export interface Case {
   id: string;
   pack: string;
@@ -102,6 +144,7 @@ export interface Case {
   };
   tags: string[];
   sources: Source[];
+  fieldVariant?: FieldVariant;
 }
 
 export type Confidence = "guessed" | "fairly-sure" | "certain";
@@ -135,9 +178,19 @@ export interface Streak {
   lastDay: string | null;
 }
 
+/** Field Setting attempts on one case, kept apart from the standard counts (Q3 was the field variant). */
+export interface FieldProgress {
+  attempts: number;
+  /** Attempts with classify and the field decide question both right. */
+  correctCount: number;
+}
+
 export interface Progress {
   version: 1;
   streak: Streak;
+  /** Every attempt, standard and field (the scheduler spaces the case on whichever Q3 was asked). */
   cases: Record<string, CaseProgress>;
+  /** Optional, additive: the subset of attempts made with Field setting on. */
+  field?: Record<string, FieldProgress>;
   settings: Record<string, unknown>;
 }

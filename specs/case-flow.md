@@ -71,6 +71,19 @@ question screens show the label and detail as a text panel in place of the
 film. The launch check accepts a no-film case only if its id is on the
 reviewed allowlist in tests/launchReadiness.test.ts.
 
+A case may carry an optional `fieldVariant` (Field Setting layer, see
+specs/underserved-field-setting.md Phase 1): the same patient in a
+resource-limited setting. Fields: `setting` (one line), `constraints`
+(explicit tags such as no-orthopedics, transfer-delay, imaging-is-a-trip),
+`stem`, four `options`, `correctIndex` (the key), `explanation`,
+`fieldNotes` { changes, unchanged, evidence, evidenceSource (index into
+sources), transferTrigger }, `evidenceGrade` A-D (as graded in
+specs/underserved-ortho-research.md), and `sources`, each with a PMID or
+DOI. The validator rejects a variant with no sources, an em dash, an
+out-of-range evidenceSource, or a cosmetic key: the field key, options or
+explanation copying or rewording the standard Q3 (src/lib/field.ts,
+cosmeticReasons).
+
 ## 2. Case screen flow (Learn mode, the core loop)
 States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
 1. FILM: X-ray fills width; pinch zoom + pan; brightness/contrast sliders
@@ -86,6 +99,16 @@ States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
 4. CONFIDENCE: "How sure were you overall?" Guessed / Fairly sure /
    Certain. One tap, then auto-advance.
 5. NEXT: next case or set summary (score, accuracy by type, streak).
+
+Field setting toggle (off by default; on the FILM screen and in Settings,
+stored in progress.settings.fieldSetting). With it off, nothing above
+changes. With it on, a case that has a fieldVariant swaps Q3 for the
+variant, shown under its setting line; Q1 and Q2 are unchanged. The choice
+is fixed when "Begin questions" is tapped, so Q3 never swaps mid-case. The
+REVEAL then adds a Field notes card under the science card (setting, what
+changes, what does not, one evidence line with its citation and grade, and
+a transfer trigger). Cases without a variant keep the standard questions.
+Rounds, Compare and Browse are unchanged.
 
 Scoring: per-question correct/incorrect; case score = Q2+Q3 weighted most
 (classify + decide are the skills; Q1 is warm-up). Store per-case history:
@@ -112,6 +135,11 @@ inject today).
 - Due today count; "confident and wrong" list (the danger zone) with
   one-tap review.
 - Pack progress: seen/total per pack.
+- Field setting accuracy, tracked separately: field attempts are counted
+  in progress.field and kept out of the standard accuracy rows, overall
+  accuracy and weakness targeting. Shown per type for types with a field
+  variant, with the same 5-attempt minimum and weakest-type rule. The
+  scheduler still spaces the case on whichever Q3 was asked.
 
 ## 5. Modes
 - Learn: flow above, untimed, full teaching reveal.

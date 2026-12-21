@@ -2,6 +2,7 @@
 // "today" is always injected as a YYYY-MM-DD string, never read from the clock.
 
 import { addDays } from "./dates";
+import { standardCounts } from "./field";
 import type { CaseProgress, CaseResult, Progress, Streak } from "./types";
 
 /** "Fairly sure" ladder (DECISIONS.md 2026-12-19: 1 -> 3 -> 7 -> 14, not strict doubling). */
@@ -80,15 +81,18 @@ export interface SchedulableCase {
   fractureType: string;
 }
 
-/** Case-level accuracy per fractureType, from stored progress. Types with no attempts are omitted. */
+/**
+ * Case-level accuracy per fractureType, from stored progress. Types with no attempts are omitted.
+ * Standard attempts only: Field setting attempts are tracked separately (src/lib/field.ts).
+ */
 export function accuracyByType(
   cases: SchedulableCase[],
   progress: Progress,
 ): Record<string, { attempts: number; correct: number; accuracy: number }> {
   const out: Record<string, { attempts: number; correct: number; accuracy: number }> = {};
   for (const c of cases) {
-    const p = progress.cases[c.id];
-    if (!p || p.attempts === 0) continue;
+    const p = standardCounts(progress, c.id);
+    if (p.attempts === 0) continue;
     const row = (out[c.fractureType] ??= { attempts: 0, correct: 0, accuracy: 0 });
     row.attempts += p.attempts;
     row.correct += p.correctCount;

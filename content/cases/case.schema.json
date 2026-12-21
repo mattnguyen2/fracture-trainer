@@ -170,7 +170,57 @@
               "url": { "type": "string", "pattern": "^https?://\\S+$" }
             }
           }
-        }
+        },
+        "fieldVariant": { "$ref": "#/definitions/fieldVariant" }
+      }
+    },
+    "fieldSource": {
+      "description": "A field-variant source. Must carry a PMID or a DOI so every field claim is traceable.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "url"],
+      "anyOf": [{ "required": ["pmid"] }, { "required": ["doi"] }],
+      "properties": {
+        "label": { "$ref": "#/definitions/nonEmpty" },
+        "url": { "type": "string", "pattern": "^https?://\\S+$" },
+        "pmid": { "type": "string", "pattern": "^[0-9]{1,9}$" },
+        "doi": { "type": "string", "pattern": "^10\\.[0-9]{4,9}/\\S+$" }
+      }
+    },
+    "fieldVariant": {
+      "description": "Optional Field Setting variant (specs/underserved-field-setting.md Phase 1): the same patient in a resource-limited setting. With Field setting on, it replaces Q3 (decide); Q1 and Q2 are unchanged, and the reveal adds a Field notes card. Cross-checks (key reasoning differs from the standard Q3, no em dashes, evidenceSource in range) are in src/lib/validateCases.ts.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setting", "constraints", "stem", "options", "correctIndex", "explanation", "fieldNotes", "evidenceGrade", "sources"],
+      "properties": {
+        "setting": { "description": "One line stating the constraints: distance to care, imaging, supplies, work.", "$ref": "#/definitions/nonEmpty" },
+        "constraints": {
+          "description": "The setting's constraints as explicit tags; at least one.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["no-imaging", "imaging-is-a-trip", "no-orthopedics", "transfer-delay", "limited-supplies", "work-constraint", "telehealth-available"]
+          }
+        },
+        "stem": { "$ref": "#/definitions/nonEmpty" },
+        "options": { "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/definitions/nonEmpty" } },
+        "correctIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "explanation": { "$ref": "#/definitions/nonEmpty" },
+        "fieldNotes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["changes", "unchanged", "evidence", "evidenceSource", "transferTrigger"],
+          "properties": {
+            "changes": { "description": "What changes in this setting.", "$ref": "#/definitions/nonEmpty" },
+            "unchanged": { "description": "What does not change.", "$ref": "#/definitions/nonEmpty" },
+            "evidence": { "description": "One evidence line, cited by evidenceSource.", "$ref": "#/definitions/nonEmpty" },
+            "evidenceSource": { "description": "Index into sources for the evidence line's citation.", "type": "integer", "minimum": 0 },
+            "transferTrigger": { "description": "One red flag or transfer trigger.", "$ref": "#/definitions/nonEmpty" }
+          }
+        },
+        "evidenceGrade": { "description": "A-D, as graded in specs/underserved-ortho-research.md.", "enum": ["A", "B", "C", "D"] },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/fieldSource" } }
       }
     }
   }
