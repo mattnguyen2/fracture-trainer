@@ -80,7 +80,45 @@
         "label": "Orthobullets tibial plateau",
         "url": "https://www.orthobullets.com/trauma/1044/tibial-plateau-fractures"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, no orthopedist, and the regional hospital that fixes tibial plateaus is 5 hours away by bus at the family's cost.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "It is 11 at night. His foot is warm, the pulses are strong, and the compartments are soft. What is the plan?",
+      "options": [
+        "Splint, keep weight off, elevate, and book transfer for surgery within days",
+        "Emergency ambulance tonight, since plateau surgery cannot wait until morning",
+        "Long-leg cast for 12 weeks here as his definitive treatment",
+        "Hinged brace, walk as tolerated, and review in clinic in 6 weeks"
+      ],
+      "correctIndex": 0,
+      "explanation": "This fracture still needs an operation to lift the sunken joint surface, but it is a planned operation, not a night emergency: surgeons often wait for the swelling to settle, and in one series of 364 plateau fractures the mean wait to fixation was about 15 days. In that same series, delays of 10 to 30 days were linked to more infections, so the plan is days, not weeks. A splint, no weight-bearing and elevation protect the knee while the transfer is booked. A night ambulance spends scarce money and staff without helping the knee, and a long cast or a brace with walking accepts a depressed, widened joint surface that collapses into valgus.",
+      "fieldNotes": {
+        "changes": "This is a booked transfer, not an emergency one, so the money and the ambulance are saved for the night that needs them. The job here is protecting the knee and watching the leg until he goes.",
+        "unchanged": "A depressed, widened lateral plateau still needs elevation and fixation. Bracing or casting it as definitive care accepts a collapsing joint.",
+        "evidence": "In a cohort of 364 plateau fractures, mean time to fixation was about 15 days, and definitive surgery delayed 10 to 30 days was linked to more surgical site infections.",
+        "evidenceSource": 0,
+        "transferTrigger": "Send him tonight if compartment syndrome appears: pain out of proportion, pain on passive toe stretch, or a tense calf. In one cohort it complicated about 10% of plateau fractures, more often in higher-energy patterns."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Risitano et al 2025, surgical timing and infection after tibial plateau fixation, cohort of 364 (PMID 40137424), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40137424/",
+          "pmid": "40137424",
+          "doi": "10.3390/jpm15030108"
+        },
+        {
+          "label": "Gamulin et al 2017, predictors of acute compartment syndrome in tibial plateau fractures, cohort of 265 (PMID 28720096), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28720096/",
+          "pmid": "28720096",
+          "doi": "10.1186/s12891-017-1680-4"
+        }
+      ]
+    }
   },
   {
     "id": "tibial-plateau-schatzker-002",
@@ -163,7 +201,52 @@
         "label": "EMDocs tibial plateau",
         "url": "https://www.emdocs.net/em3am-tibial-plateau-fracture/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and a handheld Doppler, no CT, no vascular or orthopedic surgeon, and the trauma center is 3 hours away by road.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "Here there is no CT. Films show a medial plateau fracture, and his foot pulse is weaker than the other side but present on Doppler. What now?",
+      "options": [
+        "Splint, mark the pulses, and send him now to vascular surgery",
+        "Admit overnight and transfer only if the foot pulse disappears",
+        "Discharge in a splint with an orthopedic clinic visit next week",
+        "Reduce and cast here, then recheck the pulse in the morning"
+      ],
+      "correctIndex": 0,
+      "explanation": "A weak pulse next to a medial plateau fracture is a warning, not reassurance: an artery can be badly injured even when the fracture looks minor on film, and he also has a peroneal nerve deficit. Without CT angiography here, the safe move is to splint the leg, mark where the pulses are felt, and send him now to a center that can image and repair a vessel. Waiting for the pulse to disappear means waiting for ischemia, and time to restoring flow is one of the factors that decides whether the leg is saved. A clinic visit or a cast here leaves a possible arterial injury unmanaged.",
+      "fieldNotes": {
+        "changes": "There is no CT angiography here, so the decision to transfer rests on the exam, and a weak pulse is enough. Marking the pulses gives the receiving team a baseline to compare against.",
+        "unchanged": "A medial plateau fracture with a weak pulse and a peroneal deficit is a limb threat until a vascular team proves otherwise.",
+        "evidence": "In a decade of civilian vascular trauma, time from injury to restoring flow was among the critical factors for outcome; a case report documents popliteal artery transection with only a minimally displaced plateau fracture.",
+        "evidenceSource": 0,
+        "transferTrigger": "A foot that turns pale or cool, a pulse that fades, or growing calf pain on the road mean the leg is losing blood flow or a compartment is filling: call ahead so the vascular team is waiting."
+      },
+      "evidenceGrade": "D",
+      "sources": [
+        {
+          "label": "Jaha et al 2012, a decade of civilian vascular trauma in Kosovo, retrospective series (PMID 22817978), CC BY 2.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22817978/",
+          "pmid": "22817978",
+          "doi": "10.1186/1749-7922-7-24"
+        },
+        {
+          "label": "Liu et al 2020, popliteal artery transection with a minimally displaced tibial plateau fracture, case report and review (PMID 32000749), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32000749/",
+          "pmid": "32000749",
+          "doi": "10.1186/s12891-020-3089-8"
+        },
+        {
+          "label": "Gamulin et al 2017, predictors of acute compartment syndrome in tibial plateau fractures, cohort of 265 (PMID 28720096), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28720096/",
+          "pmid": "28720096",
+          "doi": "10.1186/s12891-017-1680-4"
+        }
+      ]
+    }
   },
   {
     "id": "tibial-plateau-schatzker-003",
@@ -246,6 +329,45 @@
         "label": "StatPearls tibial plateau",
         "url": "https://www.statpearls.com/point-of-care/30177"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital at night: X-ray and plaster, no surgeon on site tonight, no external fixator, and the trauma center is 4 hours away.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "His calf is tense and the skin is blistering. How do you protect the leg, and when does he leave?",
+      "options": [
+        "Bulky splint, no cast, hourly calf checks, and transfer him now",
+        "Circumferential long-leg cast so the leg is secure for the trip",
+        "Splint and elevate overnight, then transfer in the morning light",
+        "Keep him here until the blisters settle, then send him for surgery"
+      ],
+      "correctIndex": 0,
+      "explanation": "A bicondylar plateau fracture with a tense calf is the setting for compartment syndrome, and in one cohort the risk was higher in high-energy patterns like this one. Nobody here can release a compartment tonight, so he goes now, not in the morning. A bulky padded splint holds the leg without squeezing it; a circumferential cast cannot expand as the leg swells and hides the calf from the hourly checks. Waiting for the blisters to settle is the trauma center's job, after a spanning external fixator is on, not a reason to keep him here.",
+      "fieldNotes": {
+        "changes": "Nobody here can release a compartment, so the tense calf sets the clock and he leaves tonight. The splint must leave the calf free to swell and free to examine.",
+        "unchanged": "The skin still decides when definitive plating happens: span the knee first, fix later.",
+        "evidence": "In a cohort of 265 plateau fractures, acute compartment syndrome occurred in 10.4%, and higher-energy patterns (AO/OTA 41-C, Schatzker IV to VI) were associated with it.",
+        "evidenceSource": 0,
+        "transferTrigger": "Pain on passive toe stretch, pain beyond what the fracture explains, or new numbness on the way are compartment syndrome until proven otherwise: call ahead so a surgeon is ready to decompress on arrival."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Gamulin et al 2017, predictors of acute compartment syndrome in tibial plateau fractures, cohort of 265 (PMID 28720096), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28720096/",
+          "pmid": "28720096",
+          "doi": "10.1186/s12891-017-1680-4"
+        },
+        {
+          "label": "Henkelmann et al 2021, surgical site infection after tibial plateau fixation, multicenter cohort (PMID 34107953), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34107953/",
+          "pmid": "34107953",
+          "doi": "10.1186/s12891-021-04402-6"
+        }
+      ]
+    }
   }
 ]

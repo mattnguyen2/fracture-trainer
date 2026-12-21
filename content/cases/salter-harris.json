@@ -80,7 +80,46 @@
         "label": "Distal radius physeal review",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920512/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, no orthopedist and no procedural sedation, and the children's hospital is 4 hours away.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "His hand is pink and his fingers move well. Nobody here can sedate a child for a reduction. What now?",
+      "options": [
+        "Splint as it lies and send him for one gentle reduction tomorrow",
+        "Pull it straight here without anesthesia so it is done tonight",
+        "Cast it as it lies and skip follow-up; children remodel everything",
+        "Splint now, then a reduction after the swelling settles in 2 weeks"
+      ],
+      "correctIndex": 0,
+      "explanation": "The standard answer is a gentle reduction today, but gentle needs analgesia or sedation, and a forced pull on an awake child is exactly the rough manipulation that injures the growth plate. With a pink hand and working fingers, a padded splint as it lies and one reduction by the children's team the next day is safe. Waiting 2 weeks is the opposite error: late manipulation of a healing physeal fracture risks growth arrest. Skipping follow-up misses the growth problems that only show months later.",
+      "fieldNotes": {
+        "changes": "Nobody here can make the reduction gentle, so the reduction moves to the children's hospital tomorrow and the splint holds the wrist until then. Timing still matters: early, not after 2 weeks.",
+        "unchanged": "A displaced type II physeal fracture gets one gentle reduction, a cast and growth follow-up, never repeated or late forceful manipulation.",
+        "evidence": "In a prospective study of physeal fractures, growth arrest was found in 30.1% at follow-up, higher than the up to 5.5% older literature reports, though the authors note diagnostic criteria vary and the true rate may be lower.",
+        "evidenceSource": 0,
+        "transferTrigger": "A hand that turns pale or cold, numb fingers, or pain that climbs despite the splint mean swelling is threatening nerves or blood flow: loosen the splint and send him now, not tomorrow."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Hooper et al 2024, risk factors for growth arrest after pediatric physeal fractures, prospective cohort (PMID 38792486), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38792486/",
+          "pmid": "38792486",
+          "doi": "10.3390/jcm13102946"
+        },
+        {
+          "label": "Liebs et al 2022, quality of life after distal forearm fractures in 432 children and adolescents (PMID 36291423), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36291423/",
+          "pmid": "36291423",
+          "doi": "10.3390/children9101487"
+        }
+      ]
+    }
   },
   {
     "id": "salter-harris-002",
@@ -163,7 +202,46 @@
         "label": "Salter-Harris review",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray only, no CT, and the children's orthopedic service is 5 hours away by bus.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "Here there is no CT. Her films show the vertical epiphyseal line, but nobody can measure the joint step. What is the plan?",
+      "options": [
+        "Splint, no weight on it, and send her for CT and a surgeon within days",
+        "Walking boot, since her growth plate is nearly closed anyway",
+        "Emergency transfer tonight, because the fragment must be fixed within hours",
+        "Below-knee cast here for 6 weeks without further imaging"
+      ],
+      "correctIndex": 0,
+      "explanation": "At 14 her growth plate is closing, which is why a Tillaux fracture happens at all, so the growth risk is small and the joint surface is what matters. Plain films cannot measure the step reliably, and a step over about 2 mm needs anatomic fixation, so she needs CT and a surgeon, within days rather than tonight. A boot or a 6-week cast here gambles that the step is small, and losing that bet leaves a teenager with an incongruent ankle joint.",
+      "fieldNotes": {
+        "changes": "Without CT the step cannot be measured here, so the trip is for imaging and a surgeon, planned in days rather than made as an emergency. Her nearly closed physis takes growth arrest off the top of the worry list.",
+        "unchanged": "A displaced Tillaux fracture with an articular step needs anatomic reduction and fixation, and weight-bearing waits until a surgeon has seen the CT.",
+        "evidence": "A prospective physeal fracture study notes that many patients were approaching skeletal maturity, where any growth arrest is likely to matter less clinically.",
+        "evidenceSource": 0,
+        "transferTrigger": "Rising pain, numb toes or a tense, swollen ankle despite the splint mean she should go today, and so does any wound over the fracture, which makes it an open injury."
+      },
+      "evidenceGrade": "D",
+      "sources": [
+        {
+          "label": "Hooper et al 2024, risk factors for growth arrest after pediatric physeal fractures, prospective cohort (PMID 38792486), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38792486/",
+          "pmid": "38792486",
+          "doi": "10.3390/jcm13102946"
+        },
+        {
+          "label": "Fuchs et al 2022, physeal fractures in the US National Trauma Data Bank (PMID 35740851), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35740851/",
+          "pmid": "35740851",
+          "doi": "10.3390/children9060914"
+        }
+      ]
+    }
   },
   {
     "id": "salter-harris-003",
@@ -260,6 +338,38 @@
         "label": "Tumen et al 2025, MRI findings in pediatric ankle trauma with negative radiographs, BMC Musculoskelet Disord",
         "url": "https://doi.org/10.1186/s12891-025-09155-0"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "Health post: no X-ray, the nearest film is at the district hospital 2 hours away, and the trip costs his mother a day of work.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "work-constraint"
+      ],
+      "stem": "Here there is no X-ray. He walks with a limp, and tenderness is only over the distal fibular physis. Does he need the trip?",
+      "options": [
+        "No trip today: support it, let him walk, and return if not better in a week",
+        "Make the trip today; a growth plate injury cannot be judged without film",
+        "Below-knee cast here and no walking until a film can be arranged",
+        "No support needed; send him home with no follow-up plan"
+      ],
+      "correctIndex": 0,
+      "explanation": "He can walk, the tenderness sits only over the distal fibula, and there is no deformity: whatever a film showed, a sprain or a hidden type I injury, the treatment would be the same removable support and walking as able. On MRI after normal ankle films in children, a type I fibular physeal fracture turned up in only 2 of 100. MRI did find other injuries in that series, which is why a child who is not improving at a week does get imaged. A cast with no walking is more burden than either diagnosis needs, and sending him home with no plan leaves the rare child who does not improve without a next step.",
+      "fieldNotes": {
+        "changes": "The film is a paid trip, so the exam decides whether it is needed, and a walking child tender only over the distal fibula can skip it. The review at a week replaces the film as the safety net.",
+        "unchanged": "Sprain and occult type I injury get the same care: removable support, walking as able, and review if not improving.",
+        "evidence": "In 100 children and adolescents who had MRI after ankle trauma with negative radiographs, a Salter-Harris type I fracture of the distal fibula was found in 2, and ligament injuries were the most common finding.",
+        "evidenceSource": 0,
+        "transferTrigger": "Make the trip for films if he cannot take four steps, if there is tenderness over the tibia or the inner ankle, if the ankle is deformed, or if he is not clearly better in a week."
+      },
+      "evidenceGrade": "D",
+      "sources": [
+        {
+          "label": "Tumen et al 2025, MRI findings in pediatric ankle trauma with negative radiographs, 100 patients (PMID 40954486), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40954486/",
+          "pmid": "40954486",
+          "doi": "10.1186/s12891-025-09155-0"
+        }
+      ]
+    }
   }
 ]

@@ -80,7 +80,46 @@
         "label": "StatPearls intertrochanteric fracture",
         "url": "https://www.statpearls.com/articlelibrary/viewarticle/22891/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray available, no orthopedist or implants, he arrived 2 days after the fall, and the hospital that fixes hips is 5 hours away at the family's cost.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "The family hears the word stable and asks to take him home to rest instead. What do you advise?",
+      "options": [
+        "Transfer today for fixation; stable describes the fracture, not his risk",
+        "Home bed rest for 6 weeks, since stable fractures heal on their own",
+        "Wait at home until the pain settles enough for the long bus trip",
+        "Skin traction here for 6 weeks, then decide about surgery"
+      ],
+      "correctIndex": 0,
+      "explanation": "Stable here means the fracture will hold once it is fixed; it says nothing about the man lying in bed. An older adult who cannot walk is at risk of clots, pressure sores and pneumonia every day he waits, and he has already lost 2 days. In pooled data, surgery after about 48 hours was linked to more deaths, and in one series of intertrochanteric fractures a longer time from injury to admission was an independent risk factor for a clot already present on arrival. Home bed rest and traction trade one operation for weeks of immobility.",
+      "fieldNotes": {
+        "changes": "He has already lost 2 days, so the field job is moving him today, not choosing the implant. Arrange pain relief and pressure care for the trip.",
+        "unchanged": "An intertrochanteric fracture in an older adult is fixed so he can get up, whichever implant the receiving surgeon chooses.",
+        "evidence": "In a meta-analysis of hip fracture cohorts, surgery after about 48 hours was associated with higher mortality (observational data, so causation is not proven).",
+        "evidenceSource": 0,
+        "transferTrigger": "New calf swelling, sudden breathlessness or chest pain, or new confusion mean a clot or delirium is already happening: he needs the hospital now, not when the family can arrange it."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Moja et al 2012, timing of hip fracture surgery and mortality, meta-analysis (PMID 23056256), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23056256/",
+          "pmid": "23056256",
+          "doi": "10.1371/journal.pone.0046175"
+        },
+        {
+          "label": "Fan et al 2021, deep vein thrombosis on admission with intertrochanteric fractures, retrospective study (PMID 33810786), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33810786/",
+          "pmid": "33810786",
+          "doi": "10.1186/s12891-021-04196-7"
+        }
+      ]
+    }
   },
   {
     "id": "hip-intertrochanteric-002",
@@ -163,7 +202,46 @@
         "label": "AO/OTA 2018 summary",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: hemoglobin test but no blood bank, no orthopedist, a private clinic 1 hour away operates on hips without blood on site, and the provincial hospital 4 hours away has both.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "She takes apixaban, and her hemoglobin has dropped since she arrived. Where does she go?",
+      "options": [
+        "The provincial hospital, where she can be transfused and nailed",
+        "The nearer clinic, because the shorter trip matters most",
+        "Stay here 2 days for the apixaban to wear off, then transfer",
+        "Stay here in traction until her hemoglobin recovers by itself"
+      ],
+      "correctIndex": 0,
+      "explanation": "An unstable intertrochanteric fracture bleeds into the thigh, and most of that loss never shows on a dressing: in one series of fixed intertrochanteric fractures, hidden blood loss averaged about 520 mL, more than twice the loss seen during surgery, and more with unstable patterns and anticoagulants. A falling hemoglobin in a woman on apixaban means she may need blood before or during surgery, so the destination must have it, even if the trip is longer. Holding her here 2 days drifts past the window when early surgery is linked to better survival, and traction treats neither the bleeding nor the fracture.",
+      "fieldNotes": {
+        "changes": "The destination is chosen by blood supply, not by distance. Check hemoglobin before she leaves and send the result and the time of her last apixaban dose with her.",
+        "unchanged": "An unstable pattern with an incompetent lateral wall still needs a nail, done promptly, with the anticoagulant managed alongside surgery rather than used as a reason to wait.",
+        "evidence": "In 118 intertrochanteric fractures, hidden blood loss averaged about 518 mL against about 204 mL seen during surgery, and unstable fracture type and anticoagulant use were linked to more hidden loss.",
+        "evidenceSource": 0,
+        "transferTrigger": "A racing pulse, falling blood pressure, fainting or a hemoglobin that keeps dropping mean she is bleeding faster than expected: send her by the fastest transport with fluids running and call ahead for blood."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Cui et al 2021, perioperative hidden blood loss in intertrochanteric fractures, retrospective study of 118 (PMID 33397328), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33397328/",
+          "pmid": "33397328",
+          "doi": "10.1186/s12891-020-03922-x"
+        },
+        {
+          "label": "Moja et al 2012, timing of hip fracture surgery and mortality, meta-analysis (PMID 23056256), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23056256/",
+          "pmid": "23056256",
+          "doi": "10.1371/journal.pone.0046175"
+        }
+      ]
+    }
   },
   {
     "id": "hip-intertrochanteric-003",
@@ -246,6 +324,50 @@
         "label": "StatPearls intertrochanteric fracture",
         "url": "https://www.statpearls.com/articlelibrary/viewarticle/22891/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "Regional hospital: X-ray and an orthopedist, but only sliding hip screws in stock, and the center with cephalomedullary nails is 6 hours away.",
+      "constraints": [
+        "limited-supplies",
+        "transfer-delay"
+      ],
+      "stem": "The surgeon here offers a sliding hip screw tomorrow instead of a 6-hour trip for a nail. What do you advise?",
+      "options": [
+        "Make the 6-hour trip; this fracture line defeats the screw",
+        "Take the screw tomorrow, since any fixation beats a long trip",
+        "Cannulated screws here, which suit an older woman's bone",
+        "Traction at her facility until a nail can be shipped in"
+      ],
+      "correctIndex": 0,
+      "explanation": "In a reverse oblique fracture the line runs the same way the sliding screw slides, so the screw lets the shaft drift inward instead of compressing the fracture: the operation can fail even when it is done well. A nail inside the canal resists that drift, which is why the implant decides the destination. A 6-hour trip delays surgery by hours, not days, and keeps her inside the window when early surgery is linked to better survival. Cannulated screws are a femoral neck implant, and traction leaves an 81-year-old in bed for weeks.",
+      "fieldNotes": {
+        "changes": "The right implant is the scarce resource, so it decides where she goes. A few more hours on the road beats an operation built to fail.",
+        "unchanged": "A reverse oblique intertrochanteric fracture is nailed, usually with a long nail spanning the subtrochanteric extension.",
+        "evidence": "In 193 AO/OTA 31-A3 fractures treated with intramedullary nails, 86% healed uneventfully, and fixation failed more often when the fracture was left in varus.",
+        "evidenceSource": 0,
+        "transferTrigger": "Do not send her without pain control and pressure care. A new pressure sore, confusion or breathlessness on the way means the delay is already harming her: call ahead so theatre is ready when she arrives."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Hoffmann et al 2019, intramedullary nailing of AO/OTA 31-A3 intertrochanteric fractures, cohort of 193 (PMID 31718660), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31718660/",
+          "pmid": "31718660",
+          "doi": "10.1186/s13018-019-1431-3"
+        },
+        {
+          "label": "Hao et al 2019, implant failure in reverse oblique and transverse intertrochanteric fractures treated with PFNA (PMID 31703710), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31703710/",
+          "pmid": "31703710",
+          "doi": "10.1186/s13018-019-1414-4"
+        },
+        {
+          "label": "Moja et al 2012, timing of hip fracture surgery and mortality, meta-analysis (PMID 23056256), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23056256/",
+          "pmid": "23056256",
+          "doi": "10.1371/journal.pone.0046175"
+        }
+      ]
+    }
   }
 ]

@@ -80,7 +80,51 @@
         "label": "ACR wrist trauma",
         "url": "https://gravitas.acr.org/ACPortal/TopicNarrativePdf?topicId=77"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, MRI is an 8-hour trip paid up front, and he is a construction laborer paid by the day.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "work-constraint"
+      ],
+      "stem": "His films are normal and he cannot afford the MRI trip. What is the plan?",
+      "options": [
+        "Thumb spica splint now, then repeat scaphoid films here in 10 to 14 days",
+        "Make the MRI trip this week; nothing else can rule out a fracture",
+        "Discharge as a sprain, since the films were normal",
+        "Cast for 12 weeks as if broken, with no further films"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fewer than 1 in 10 patients like him turn out to have an occult scaphoid fracture, but the ones who do risk nonunion if they are sent off as sprains. When MRI costs more than he earns in a week, protect the wrist in a splint and look again with repeat scaphoid views in 10 to 14 days, because some fractures only show on film weeks after the injury. A fracture on the repeat film, or snuffbox pain that persists with normal films, is when the trip for advanced imaging earns its cost. Twelve weeks of cast for everyone treats nine people who are not broken and keeps a laborer off work; in one cohort, heavy hand-arm jobs already doubled time off after a suspected scaphoid injury.",
+      "fieldNotes": {
+        "changes": "The MRI is a paid 8-hour trip, so the second look comes from repeat films here in 10 to 14 days. The splint protects him while he waits.",
+        "unchanged": "Snuffbox tenderness with normal films is a suspected fracture until a second look says otherwise, never a sprain by default.",
+        "evidence": "A trial protocol summarizing the literature notes that some scaphoid fractures only become visible on radiographs weeks after injury, and that fewer than 10% of patients with a clinically suspected fracture and normal films are eventually diagnosed with one.",
+        "evidenceSource": 0,
+        "transferTrigger": "Send him for CT or MRI if the repeat films show a fracture that may be displaced or involve the proximal pole, or if snuffbox pain persists at 2 weeks with normal films: that is when a missed fracture starts costing union."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Cohen et al 2020, SUSPECT trial protocol, clinically suspected scaphoid fracture with normal radiographs (PMID 32994236), CC BY",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32994236/",
+          "pmid": "32994236",
+          "doi": "10.1136/bmjopen-2020-036998"
+        },
+        {
+          "label": "Krastman et al 2020, diagnostic accuracy of examination and imaging for hand and carpal fractures, systematic review update (PMID 31910838), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31910838/",
+          "pmid": "31910838",
+          "doi": "10.1186/s12891-019-2988-z"
+        },
+        {
+          "label": "Kirkeby et al 2018, return to work after MRI for suspected scaphoid fracture and occupational hand-arm exposure, cohort (PMID 29864121), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29864121/",
+          "pmid": "29864121",
+          "doi": "10.1371/journal.pone.0197978"
+        }
+      ]
+    }
   },
   {
     "id": "scaphoid-002",
@@ -163,7 +207,40 @@
         "label": "SWIFFT trial",
         "url": "https://pubmed.ncbi.nlm.nih.gov/32771106/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital near her family's farm during the season break: X-ray and plaster, the hand surgeon is 6 hours away, and surgery would be paid out of pocket.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "She still wants the screw, but the trip and the cost fall on her family. What do you advise?",
+      "options": [
+        "Below-elbow cast here with films to check union; screw only if it fails",
+        "Make the trip for the screw now; a cast risks nonunion in an athlete",
+        "Removable wrist brace so she can keep training through the break",
+        "Long-arm cast for 6 months, then return to play without films"
+      ],
+      "correctIndex": 0,
+      "explanation": "Surgery for a nondisplaced waist fracture mainly buys a faster return: about 9 in 10 of these fractures unite in a cast, and casting with prompt fixation of the few that fail to unite is a recognized strategy, the one the SWIFFT trial was designed to test against immediate screws. When the screw means a 6-hour trip and an out-of-pocket bill for her family, the trade tips toward the cast. A brace she can train in risks displacement, and 6 months of cast without films neither checks union nor protects her from a missed nonunion.",
+      "fieldNotes": {
+        "changes": "The screw now costs a 6-hour trip and her family's money, so the plan becomes cast first and fix only if it fails to unite. Films at the end of casting decide whether she needs the trip at all.",
+        "unchanged": "A complete, nondisplaced waist fracture still needs real immobilization and proof of union before she plays.",
+        "evidence": "The SWIFFT trial protocol reports that 88 to 90% of these fractures unite in a cast, and it compares casting, with fixation of those that fail to unite, against immediate surgery.",
+        "evidenceSource": 0,
+        "transferTrigger": "If films at the end of casting show a persistent gap, or the fracture displaces in the cast, send her to the hand surgeon promptly: in the cast-first plan, nonunion is fixed urgently, not watched."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Dias et al 2016, SWIFFT trial protocol, cast versus fixation for scaphoid waist fractures (PMID 27260639), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27260639/",
+          "pmid": "27260639",
+          "doi": "10.1186/s12891-016-1107-7"
+        }
+      ]
+    }
   },
   {
     "id": "scaphoid-003",
@@ -251,6 +328,39 @@
         "label": "Dietrich et al 2026 proximal pole CT, CC BY 4.0",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710594/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, no hand surgeon within 8 hours, and fixation would be paid out of pocket.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "His CT from the day of injury confirms the displaced proximal pole fracture. The family asks whether a cast here could spare them the trip. What do you advise?",
+      "options": [
+        "Splint now and get him to the hand surgeon within days, not months",
+        "Cast here for 12 weeks and only refer if it fails to heal",
+        "Emergency transfer tonight, because the bone dies within hours",
+        "Remove the splint early; a small fragment does not need fixing"
+      ],
+      "correctIndex": 0,
+      "explanation": "This is the one scaphoid fracture where a cast is not a fair trade: a displaced proximal pole depends on blood that enters from the far end of the bone, and it has the highest rates of nonunion and avascular necrosis. The trip is worth its cost, but it is a planned trip for fixation in the coming days, not a night emergency. Casting for 12 weeks first spends the weeks when fixation is most straightforward, and a small proximal fragment is a reason to fix, not to ignore.",
+      "fieldNotes": {
+        "changes": "The cast that suits a nondisplaced waist fracture is the wrong economy here, so the family's money goes to the trip. It is a planned journey in the coming days, with the wrist splinted until then.",
+        "unchanged": "A displaced proximal pole fracture is fixed with a headless compression screw, because its blood supply makes it the scaphoid fracture least likely to heal on its own.",
+        "evidence": "The SWIFFT trial protocol notes that scaphoid nonunion, left untreated, almost invariably leads to arthritis, which is why a fracture at high risk of nonunion is fixed rather than watched.",
+        "evidenceSource": 0,
+        "transferTrigger": "If the trip keeps slipping, send the CT images to the hand surgeon by phone so they can set the date: weeks in a cast are not neutral for this fragment."
+      },
+      "evidenceGrade": "D",
+      "sources": [
+        {
+          "label": "Dias et al 2016, SWIFFT trial protocol, cast versus fixation for scaphoid waist fractures (PMID 27260639), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27260639/",
+          "pmid": "27260639",
+          "doi": "10.1186/s12891-016-1107-7"
+        }
+      ]
+    }
   }
 ]

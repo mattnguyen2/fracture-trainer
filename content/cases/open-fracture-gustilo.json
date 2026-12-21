@@ -226,7 +226,45 @@
         "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: operating room and a general surgeon, IV antibiotics in stock, no orthopedic or plastic surgeon, and the orthoplastic center is 6 hours away.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "The general surgeon offers to wash out the wound here first so it is debrided within 6 hours. What is the best plan?",
+      "options": [
+        "Antibiotics, dress and splint, then transfer for one debridement and flap plan",
+        "Debride here first, because open fractures must be debrided within 6 hours",
+        "Close the wound here so the bone is covered for the long trip",
+        "Admit here on antibiotics until a plastic surgeon can visit next week"
+      ],
+      "correctIndex": 0,
+      "explanation": "The 6-hour rule is not supported: a meta-analysis of more than 10,000 open tibial fractures found no link between delayed debridement and infection or nonunion, and its authors advise debridement as soon as the right team and equipment are available. This wound needs surgeons who will debride with the flap in mind, so a partial washout here mostly adds an operation and a delay. Start antibiotics, photograph the wound once, dress and splint it, and send him. Closing the wound traps contamination over stripped bone, and waiting a week for a visiting surgeon misses the window for early coverage.",
+      "fieldNotes": {
+        "changes": "The clock that matters is getting him to the team that can debride and cover in one plan, not beating a 6-hour deadline with a partial washout here. Antibiotics start before he leaves.",
+        "unchanged": "A type IIIB wound needs gram-negative cover, a thorough debridement, stable fixation and flap coverage, done by people who can finish the job.",
+        "evidence": "A meta-analysis of 20 studies and 10,032 open tibial fractures found no significant association between delayed debridement and infection (OR 0.87) or nonunion, and recommends debridement as soon as reasonably possible once appropriate personnel and equipment are available.",
+        "evidenceSource": 0,
+        "transferTrigger": "His compartments are already tense. If pain on passive toe stretch or pain out of proportion appears, compartment syndrome cannot wait 6 hours: the general surgeon here should release the compartments before he travels."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Nicolaides et al 2021, delayed debridement of open tibial fractures, systematic review and meta-analysis (PMID 34199379), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34199379/",
+          "pmid": "34199379",
+          "doi": "10.3390/diagnostics11061017"
+        },
+        {
+          "label": "Wuarin et al 2020, predictors of acute compartment syndrome in tibial shaft fractures, cohort (PMID 31931775), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31931775/",
+          "pmid": "31931775",
+          "doi": "10.1186/s12891-020-3044-8"
+        }
+      ]
+    }
   },
   {
     "id": "open-fracture-gustilo-003",
@@ -315,6 +353,39 @@
         "label": "NICE open fractures",
         "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray, IV antibiotics and a tourniquet, no CT, no vascular or orthopedic surgeon, and the trauma center is 3 hours away.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "Here there is no CT. After the leg is straightened and splinted, the foot is still cold and pulseless with no Doppler signal. What now?",
+      "options": [
+        "Leave now for vascular surgery; a cold, pulseless foot needs no scan to act",
+        "Go first to the hospital 1 hour away for CT angiography, then decide",
+        "Amputate here, because the trip is too long to save the leg",
+        "Observe 2 hours in the splint to see if the pulse comes back"
+      ],
+      "correctIndex": 0,
+      "explanation": "A cold foot with no pulse and no Doppler signal after realignment is a hard sign of arterial injury: the diagnosis is made, and the only question is how fast blood flow can be restored. Time from injury to restoring flow is one of the factors that decides outcome, so a detour for CT spends time the leg does not have; the vascular team can image on arrival if they need to. Control bleeding, give antibiotics, splint, and call ahead. Amputating here decides a salvage question that belongs to the receiving surgeons, and watching for a pulse to return is waiting for ischemia to finish its work.",
+      "fieldNotes": {
+        "changes": "There is no CT, and none is needed: hard signs make the diagnosis, so the decision is about speed. Realign, splint, recheck, and leave.",
+        "unchanged": "Type IIIC means an arterial injury that needs repair, and restoring perfusion comes before definitive fixation or flap coverage.",
+        "evidence": "In a decade of civilian vascular trauma, the decision to operate was made on hard signs of arterial injury, and time from injury to restoring flow was among the critical factors for outcome.",
+        "evidenceSource": 0,
+        "transferTrigger": "He is already a transfer. Bleeding that soaks through pressure, falling blood pressure, or a tense calf on the road need a call ahead, and bleeding that pressure cannot stop needs the tourniquet: the receiving team should be ready in theatre."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Jaha et al 2012, a decade of civilian vascular trauma in Kosovo, retrospective series (PMID 22817978), CC BY 2.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22817978/",
+          "pmid": "22817978",
+          "doi": "10.1186/1749-7922-7-24"
+        }
+      ]
+    }
   }
 ]

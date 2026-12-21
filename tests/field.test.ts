@@ -52,15 +52,39 @@ const noVariant = byId.get("ankle-weber-002")!;
 const TODAY = "2026-12-20";
 
 describe("field variants in content", () => {
-  it("ships exactly Phase 1 plus the wave 1 batch (femoral neck, proximal humerus, clavicle)", () => {
+  it("ships exactly Phase 1 plus the wave 1 and wave 2 batches", () => {
     expect(fieldVariantCases(packs).sort()).toEqual([
       "ankle-weber-001",
       "clavicle-allman-001", "clavicle-allman-002", "clavicle-allman-003",
       "distal-radius-001",
       "femoral-neck-garden-001", "femoral-neck-garden-002", "femoral-neck-garden-003",
-      "open-fracture-gustilo-001",
+      "hip-intertrochanteric-001", "hip-intertrochanteric-002", "hip-intertrochanteric-003",
+      "open-fracture-gustilo-001", "open-fracture-gustilo-002", "open-fracture-gustilo-003",
       "proximal-humerus-neer-001", "proximal-humerus-neer-002", "proximal-humerus-neer-003",
+      "salter-harris-001", "salter-harris-002", "salter-harris-003",
+      "scaphoid-001", "scaphoid-002", "scaphoid-003",
+      "tibial-plateau-schatzker-001", "tibial-plateau-schatzker-002", "tibial-plateau-schatzker-003",
     ]);
+  });
+
+  describe("wave 2 batch (Schatzker, intertrochanteric, scaphoid, Salter-Harris, Gustilo 002/003)", () => {
+    const WAVE2_PACKS = ["tibial-plateau-schatzker", "hip-intertrochanteric", "scaphoid", "salter-harris", "open-fracture-gustilo"];
+    const wave2 = cases.filter((c) => c.fieldVariant && WAVE2_PACKS.includes(c.pack) && c.id !== "open-fracture-gustilo-001");
+
+    it("covers every case in those packs", () => {
+      expect(wave2).toHaveLength(14);
+      for (const c of cases.filter((x) => WAVE2_PACKS.includes(x.pack))) expect(c.fieldVariant, c.id).toBeDefined();
+    });
+
+    it("every setting opens with an explicit capability tier", () => {
+      for (const c of wave2) expect(c.fieldVariant!.setting, c.id).toMatch(/^(Health post|District hospital|Regional hospital|Field hospital)\b[^:]*:/);
+    });
+
+    it("every source is labeled with its CC BY license", () => {
+      for (const c of wave2) {
+        for (const s of c.fieldVariant!.sources) expect(s.label, `${c.id}: ${s.label}`).toMatch(/CC BY( [0-9.]+)?$/);
+      }
+    });
   });
 
   describe("Gustilo antibiotic timing: as early as feasible, no fixed 1-hour threshold (Asad 2026)", () => {
