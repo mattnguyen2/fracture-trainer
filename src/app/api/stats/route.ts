@@ -1,7 +1,9 @@
 // The only way to the numbers on /stats. GET = report (needs the session cookie), POST = sign in,
 // DELETE = sign out. The Vercel token stays in this server route.
 
+import { getCache, ipAddress } from "@vercel/functions";
 import { NextResponse, type NextRequest } from "next/server";
+import { addressKey, makeLoginLimit } from "@/lib/loginLimit";
 import { configProblems, fetchReport, makeSession, passwordOk, readConfig, SESSION_COOKIE, SESSION_SECONDS, sessionOk } from "@/lib/statsServer";
 
 const reply = (body: object, status = 200) =>
@@ -15,6 +17,12 @@ const cookie = (value: string, maxAge: number) => ({
   httpOnly: true,
   sameSite: "strict" as const,
   secure: process.env.NODE_ENV === "production",
+});
+
+const attempt = makeLoginLimit({
+  get: (key) => getCache({ namespace: "ft-stats-login" }).get(key),
+  set: (key, value, options) => getCache({ namespace: "ft-stats-login" }).set(key, value, options),
+  delete: (key) => getCache({ namespace: "ft-stats-login" }).delete(key),
 });
 
 /** The reason goes to the server log (Vercel, Logs), not to whoever is asking. */
@@ -40,7 +48,13 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const config = readConfig(process.env);
   if (!config) return notSetUp();
-  if (!passwordOk(body?.password, config)) {
+  const login = await attempt(addressKey(ipAddress(req), config.token), passwordOk(body?.password, config));
+  if (login.result === "locked") {
+    const res = reply({ error: "locked", retryAfter: login.retryAfter }, 429);
+    res.headers.set("Retry-After", String(login.retryAfter));
+    return res;
+  }
+  if (login.result === "wrong") {
     await new Promise((r) => setTimeout(r, 500));
     return reply({ error: "wrong-password" }, 401);
   }

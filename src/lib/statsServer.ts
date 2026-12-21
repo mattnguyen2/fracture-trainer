@@ -7,7 +7,7 @@ import { buildReport, STATS_ROWS, statsRange, type StatsReport } from "./stats";
 
 export const SESSION_COOKIE = "ft_stats";
 export const SESSION_SECONDS = 12 * 60 * 60;
-/** Long enough that guessing over the network is hopeless without a shared rate limiter. */
+/** Long enough that guessing over the network is hopeless even from many addresses (src/lib/loginLimit.ts locks each one). */
 export const MIN_PASSWORD = 16;
 
 export interface StatsConfig { token: string; password: string; projectId: string; teamId?: string }

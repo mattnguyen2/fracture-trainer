@@ -19,6 +19,7 @@ after the first visit (installable PWA).
 ## Private stats
 `/stats` shows 30 days of page views, visitors and referrers behind a password. It needs the server
 variables in `.env.example`; without them it stays shut.
+Five wrong passwords lock that address out for an hour.
 
 ## Images and sources
 Every image is public domain or openly licensed and has a row in [ATTRIBUTION.md](ATTRIBUTION.md).

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/ProgressParts";
-import { STATS_DAYS, type StatsReport } from "@/lib/stats";
+import { lockedMessage, STATS_DAYS, type StatsReport } from "@/lib/stats";
 
 type View = { at: "loading" } | { at: "signed-out"; message?: string } | { at: "error"; message: string } | { at: "ready"; report: StatsReport };
 
@@ -40,6 +40,7 @@ export function StatsPanel() {
         body: JSON.stringify({ password: form.get("password") }),
       });
       if (res.ok) setView(await load());
+      else if (res.status === 429) setView({ at: "signed-out", message: lockedMessage(res.headers.get("Retry-After")) });
       else setView({ at: "signed-out", message: res.status === 401 ? "Wrong password." : NOT_SET_UP });
     } catch {
       setView({ at: "signed-out", message: "No connection. Stats need the internet." });
