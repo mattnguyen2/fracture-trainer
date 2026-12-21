@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { DEFAULT_DECIDE_MODE, decideModeOf, SETTING_LABEL, type DecideMode } from "@/lib/field";
+import { SettingLine } from "@/components/SettingLine";
+import { DEFAULT_DECIDE_MODE, decideModeOf, type DecideMode } from "@/lib/field";
 import { readProgress } from "@/lib/storage";
 import type { CaseProgress } from "@/lib/types";
 import type { Track } from "@/lib/walkthrough";
@@ -54,12 +55,7 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           what the setting actually has.
         </p>
       </header>
-      <p className="rounded-2xl border border-zinc-800 px-4 py-3 text-sm text-zinc-300">
-        Setting: <span className="font-medium text-zinc-100">{SETTING_LABEL[mode]}</span> ·{" "}
-        <Link href="/settings" className="underline underline-offset-2">
-          Change in Settings
-        </Link>
-      </p>
+      <SettingLine mode={mode} />
       <ul className="flex flex-col gap-3">
         {cards.map((c) => {
           const p = done[c.id];

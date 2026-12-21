@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FilmViewer } from "@/components/FilmViewer";
+import { ResultRows } from "@/components/ResultRows";
 import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
@@ -75,6 +76,8 @@ export function CaseReveal({
         <p className="mt-1 text-lg font-medium leading-snug">{c.reveal.pearl}</p>
       </section>
 
+      {contrast && <ContrastCard line={contrast} />}
+
       <section>
         <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Science card</h3>
         <dl className="mt-2 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
@@ -86,10 +89,6 @@ export function CaseReveal({
           ))}
         </dl>
       </section>
-
-      {contrast && (
-        <p className="rounded-2xl border border-zinc-700 px-4 py-3 leading-snug text-zinc-200">{contrast}</p>
-      )}
 
       {fieldVariant && <FieldNotes v={fieldVariant} />}
 
@@ -119,6 +118,16 @@ export function CaseReveal({
   );
 }
 
+/** Mixed (paired) contrast line, labeled so it reads as its own lesson next to the pearl. */
+export function ContrastCard({ line }: { line: string }) {
+  return (
+    <section aria-label="Setting contrast" className="rounded-2xl border border-zinc-700 bg-zinc-900 px-4 py-3">
+      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Standard clinical vs rural</p>
+      <p className="mt-1 leading-snug text-zinc-200">{line}</p>
+    </section>
+  );
+}
+
 function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[]; mode: DecideMode }) {
   const questions = askedQuestions(c, mode);
   const right = questions.map((q, i) => answers[i] === q.correctIndex);
@@ -136,21 +145,13 @@ function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[];
           </span>
         )}
       </div>
-      <ul className="flex flex-col gap-1 text-sm">
-        {questions.map((q, i) => (
-          <li key={i} className="flex gap-2">
-            {asked[i] ? (
-              <span className={right[i] ? "text-emerald-400" : "text-rose-400"}>{right[i] ? "✓" : "✗"}</span>
-            ) : (
-              <span className="text-zinc-500" aria-label="not asked">
-                ·
-              </span>
-            )}
-            <span className="text-zinc-400">{stepLabel(mode, i)}:</span>
-            <span>{q.options[q.correctIndex]}</span>
-          </li>
-        ))}
-      </ul>
+      <ResultRows
+        rows={questions.map((q, i) => ({
+          label: stepLabel(mode, i),
+          answer: q.options[q.correctIndex],
+          right: asked[i] ? right[i] : null,
+        }))}
+      />
     </>
   );
 }

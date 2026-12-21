@@ -31,7 +31,7 @@ export function DecideModeSelector({
             role="radio"
             aria-checked={mode === m}
             onClick={() => onChange(m)}
-            className={`min-h-12 rounded-xl px-1 text-base font-medium leading-tight ${
+            className={`flex min-h-14 items-center justify-center rounded-xl px-1 text-center text-base font-medium leading-tight ${
               mode === m ? "bg-amber-500 text-zinc-950" : "text-zinc-300 active:bg-zinc-900"
             }`}
           >
@@ -39,8 +39,10 @@ export function DecideModeSelector({
           </button>
         ))}
       </div>
-      <p className="px-1 text-sm text-zinc-400">{HELP[mode]}</p>
-      {note && <p className="px-1 text-sm text-zinc-500">{note}</p>}
+      <p className="text-zinc-200 leading-snug" aria-live="polite">
+        {HELP[mode]}
+      </p>
+      {note && <p className="text-sm leading-snug text-zinc-500">{note}</p>}
     </div>
   );
 }

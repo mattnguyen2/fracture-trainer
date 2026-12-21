@@ -73,8 +73,13 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
       </Link>
       <h1 className="text-2xl font-semibold">Settings</h1>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Setting</h2>
+      <section aria-labelledby="setting-title" className="flex flex-col gap-3 rounded-2xl border border-zinc-800 p-4">
+        <div>
+          <h2 id="setting-title" className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+            Setting
+          </h2>
+          <p className="mt-1 text-sm leading-snug text-zinc-400">Choose before a case.</p>
+        </div>
         <DecideModeSelector
           mode={current ? decideModeOf(current) : DEFAULT_DECIDE_MODE}
           onChange={(mode) => {
@@ -82,7 +87,7 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
             writeProgress(progress);
             setCurrent(progress);
           }}
-          note="Choose before a case. Applies to Learn, daily sets and Walkthrough management questions, for cases with a rural version; the others use standard clinical questions. Locate and classify never change."
+          note="Applies to Learn, daily sets and Walkthrough management questions, for cases with a rural version; the others use standard clinical questions. Locate and classify never change."
         />
       </section>
 

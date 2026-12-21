@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { SCIENCE_ROWS } from "@/components/CaseReveal";
+import { ContrastCard, SCIENCE_ROWS } from "@/components/CaseReveal";
+import { ResultRows } from "@/components/ResultRows";
 import { FilmViewer } from "@/components/FilmViewer";
+import { SettingLine } from "@/components/SettingLine";
 import { localDay } from "@/lib/dates";
-import { decideModeOf, SETTING_LABEL } from "@/lib/field";
+import { decideModeOf, type DecideMode } from "@/lib/field";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
 import { permutation } from "@/lib/shuffle";
 import { readProgress, writeProgress } from "@/lib/storage";
@@ -20,6 +22,7 @@ import {
   recordWalkthrough,
   stepTitle,
   TIER_LABEL,
+  tracksOf,
   walkContrastLine,
   walkReducer,
   walkResult,
@@ -133,7 +136,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
           examined={examined}
           onExamine={(i) => setExamined((e) => (e.includes(i) ? e : [...e, i]))}
           patient={flow.pos > 0 && pres ? [...pres.facts, ...examined.map((i) => pres.examine![i])] : null}
-          settingLabel={SETTING_LABEL[session.setting]}
+          setting={session.setting}
           films={films}
           first={first}
           credits={credits}
@@ -180,7 +183,7 @@ function StepView(props: {
   onExamine: (i: number) => void;
   /** What is known about the patient so far (after the presentation). */
   patient: Fact[] | null;
-  settingLabel: string;
+  setting: DecideMode;
   films: ReturnType<typeof filmsFor>;
   first: number;
   credits: Record<string, string>;
@@ -203,6 +206,14 @@ function StepView(props: {
     case "presentation":
       return (
         <>
+          <SettingLine
+            mode={props.setting}
+            note={
+              tracksOf(w).length === 1
+                ? `This patient has ${tracksOf(w)[0] === "field" ? "rural" : "standard clinical"} management only, whatever the setting.`
+                : undefined
+            }
+          />
           <TierBanner tier={TIER_LABEL[step.tier]} line={step.tierLine} />
           <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
             <p className={LABEL}>Presentation</p>
@@ -235,13 +246,6 @@ function StepView(props: {
               })}
             </section>
           )}
-          <p className="px-1 text-sm text-zinc-500">
-            Setting: {props.settingLabel}.{" "}
-            <Link href="/settings" className="underline underline-offset-2">
-              Change in Settings
-            </Link>{" "}
-            before you start.
-          </p>
           <button type="button" onClick={props.onContinue} className={PRIMARY}>
             Continue
           </button>
@@ -329,7 +333,7 @@ function StepView(props: {
               Something changes on the way.
             </p>
           )}
-          <h2 className="text-xl font-semibold leading-snug">{prompt}</h2>
+          <h2 className="pt-1 text-xl font-semibold leading-snug">{prompt}</h2>
           <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
             {props.order.map((i) => {
               const isKey = i === key;
@@ -356,22 +360,27 @@ function StepView(props: {
           </div>
 
           {answered && (
-            <div aria-live="polite" className="flex flex-col gap-3">
-              <p className={`font-semibold ${right ? "text-emerald-400" : "text-rose-400"}`}>{right ? "Correct." : "Not quite."}</p>
+            <div aria-live="polite" className="mt-1 flex flex-col gap-4">
               {step.type === "hardStop" && !right && (
                 <section className="rounded-2xl border border-rose-700 bg-rose-950/60 p-4">
                   <p className="font-semibold text-rose-200">{step.fail.title}</p>
                   <p className="mt-1 leading-snug text-rose-100">{step.fail.detail}</p>
                 </section>
               )}
-              <p className="leading-snug text-zinc-200">{cq ? cq.explanation : authored!.explanation}</p>
+              <div className={`rounded-2xl border-l-4 bg-zinc-900 px-4 py-3 ${right ? "border-emerald-500" : "border-rose-500"}`}>
+                <p className={`font-semibold ${right ? "text-emerald-400" : "text-rose-400"}`}>{right ? "Correct." : "Not quite."}</p>
+                <p className="mt-1 leading-snug text-zinc-200">{cq ? cq.explanation : authored!.explanation}</p>
+              </div>
               {authored && (
-                <ul className="flex flex-col gap-2">
+                <ul aria-label="Why each option" className="flex flex-col gap-2">
                   {props.order.map((i) => {
                     const o = authored.options[i];
                     const isKey = i === key;
                     return (
-                      <li key={i} className="rounded-xl border border-zinc-800 px-3 py-2 text-sm leading-snug">
+                      <li
+                        key={i}
+                        className={`rounded-xl border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-emerald-800 bg-emerald-950/30" : "border-zinc-800"}`}
+                      >
                         <p className={isKey ? "font-semibold text-emerald-300" : i === props.selected ? "font-semibold text-rose-300" : "text-zinc-400"}>
                           {isKey ? "✓ " : "✗ "}
                           {o.text}
@@ -478,22 +487,18 @@ function Summary(props: {
         </section>
       )}
 
-      <ul className="flex flex-col gap-2 text-sm">
-        {rows.map(({ s, i }) => {
+      <ResultRows
+        rows={rows.map(({ s, i }) => {
           const a = flow.answers[i];
-          const asked = a !== null;
-          const ok = asked && a === keyOf(c, s);
           const cq = caseQuestion(c, s);
-          const keyText = cq ? cq.options[cq.correctIndex] : s.type === "gate" || s.type === "manage" || s.type === "hardStop" ? s.question.options[s.question.correctIndex].text : "";
-          return (
-            <li key={i} className="flex gap-2">
-              <span className={!asked ? "text-zinc-500" : ok ? "text-emerald-400" : "text-rose-400"}>{!asked ? "·" : ok ? "✓" : "✗"}</span>
-              <span className="text-zinc-400">{stepTitle(s)}:</span>
-              <span>{keyText}</span>
-            </li>
-          );
+          const answer = cq
+            ? cq.options[cq.correctIndex]
+            : s.type === "gate" || s.type === "manage" || s.type === "hardStop"
+              ? s.question.options[s.question.correctIndex].text
+              : "";
+          return { label: stepTitle(s), answer, right: a === null ? null : a === keyOf(c, s) };
         })}
-      </ul>
+      />
 
       <FilmViewer key={`${c.id}-summary`} films={films} initialIndex={first} credits={credits} withPins withCredits />
       {teaching && c.reveal.teachingImage && (
@@ -509,7 +514,7 @@ function Summary(props: {
         <p className="mt-1 text-lg font-medium leading-snug">{w.summary.pearl}</p>
       </section>
 
-      {contrast && <p className="rounded-2xl border border-zinc-700 px-4 py-3 leading-snug text-zinc-200">{contrast}</p>}
+      {contrast && <ContrastCard line={contrast} />}
 
       <section>
         <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Science card</h3>

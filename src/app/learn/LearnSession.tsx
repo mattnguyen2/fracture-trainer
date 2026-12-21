@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
+import { SettingLine } from "@/components/SettingLine";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
 import {
@@ -15,7 +16,6 @@ import {
   orderIndex,
   recordTracks,
   schedulerCorrect,
-  SETTING_LABEL,
   stepLabel,
   type DecideMode,
 } from "@/lib/field";
@@ -207,19 +207,15 @@ export function LearnSession({ cases, credits }: Props) {
 
       {flow.phase === "film" && (
         <>
+          <SettingLine
+            mode={decideMode}
+            note={decideMode !== "standard" && !c.fieldVariant ? "Rural version of this case coming. Standard clinical questions for now." : undefined}
+          />
           <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
             <p className="text-xs uppercase tracking-wider text-zinc-500">History</p>
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </section>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
-          <p className="px-1 text-sm text-zinc-400">
-            Setting: <span className="font-medium text-zinc-200">{SETTING_LABEL[decideMode]}</span>
-            {decideMode !== "standard" && !c.fieldVariant && " (rural version of this case coming, standard clinical questions for now)"}
-            {" · "}
-            <Link href="/settings" className="underline underline-offset-2">
-              Change in Settings
-            </Link>
-          </p>
           <PrimaryButton
             onClick={() => {
               setAnswerMs([]);
@@ -349,7 +345,7 @@ function QuestionStep(props: {
             {setting}
           </p>
         )}
-        <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
+        <h2 className="pt-1 text-xl font-semibold leading-snug">{q.prompt}</h2>
         <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
           {order.map((authored) => {
             const isCorrect = authored === q.correctIndex;
@@ -375,11 +371,11 @@ function QuestionStep(props: {
           })}
         </div>
         {answered && (
-          <div aria-live="polite" className="flex flex-col gap-3">
-            <p className={`font-semibold ${right ? "text-emerald-400" : "text-rose-400"}`}>
-              {right ? "Correct." : "Not quite."}
-            </p>
-            <p className="text-zinc-300">{q.explanation}</p>
+          <div aria-live="polite" className="mt-1 flex flex-col gap-4">
+            <div className={`rounded-2xl border-l-4 bg-zinc-900 px-4 py-3 ${right ? "border-emerald-500" : "border-rose-500"}`}>
+              <p className={`font-semibold ${right ? "text-emerald-400" : "text-rose-400"}`}>{right ? "Correct." : "Not quite."}</p>
+              <p className="mt-1 leading-snug text-zinc-200">{q.explanation}</p>
+            </div>
             <PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>
           </div>
         )}

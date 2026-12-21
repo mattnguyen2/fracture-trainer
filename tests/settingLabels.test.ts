@@ -37,7 +37,7 @@ describe("setting labels", () => {
     const learn = readFileSync(join(ROOT, "src/app/learn/LearnSession.tsx"), "utf8");
     const settings = readFileSync(join(ROOT, "src/app/settings/SettingsPanel.tsx"), "utf8");
     expect(learn).not.toMatch(/<DecideModeSelector/);
-    expect(learn).toMatch(/Change in Settings/);
+    expect(learn).toMatch(/<SettingLine/);
     expect(settings).toMatch(/<DecideModeSelector/);
   });
 });
