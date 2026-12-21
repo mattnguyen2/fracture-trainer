@@ -78,7 +78,52 @@
         "label": "Source 2 for Garden I, the walker",
         "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray available, no orthopedist or implants, the nearest hospital that fixes hips is 5 hours away, and the family worries about cost.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "She can limp with her walker, and the family asks whether she could rest at home instead of making the trip. What do you advise?",
+      "options": [
+        "Transfer for fixation: about 1 in 5 displace without it",
+        "Rest at home with a walker since she can bear weight",
+        "Skin traction here for 6 weeks, then a repeat film",
+        "Discharge, and transfer only if the pain gets worse"
+      ],
+      "correctIndex": 0,
+      "explanation": "Walking on it does not make it stable. In a meta-analysis of valgus-impacted femoral neck fractures, 22.8% displaced with nonoperative care versus 2.8% after fixation, and nonoperative care cost more once later surgery was counted. The trip is worth it. Resting at home or waiting for worse pain gambles on displacement, which turns a screw fixation into a hip replacement, and skin traction showed no benefit in hip fracture trials.",
+      "fieldNotes": {
+        "changes": "The cost and the trip are real, so the question becomes whether nonoperative care is safe enough to skip them. It is not: the displacement risk is high, and later surgery costs more than fixing it now.",
+        "unchanged": "Nondisplaced on film does not mean stable. She still needs fixation, and walking with a walker proves nothing.",
+        "evidence": "In a 2024 meta-analysis of 47 studies, 22.8% of valgus-impacted femoral neck fractures displaced with nonoperative care versus 2.8% after fixation, and nonoperative care was about 60% more costly once later surgery was counted.",
+        "evidenceSource": 0,
+        "transferTrigger": "Until she gets there, keep her off the leg. New shortening, external rotation, or inability to bear weight means it has displaced and the operation is now bigger."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Vidakovic et al 2024, valgus-impacted femoral neck fractures, fixation versus nonoperative, meta-analysis (PMID 38116748)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38116748/",
+          "pmid": "38116748",
+          "doi": "10.1177/11207000231210240"
+        },
+        {
+          "label": "Handoll et al 2011, pre-operative traction for hip fractures, Cochrane review (PMID 22161361)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22161361/",
+          "pmid": "22161361",
+          "doi": "10.1002/14651858.CD000168.pub3"
+        },
+        {
+          "label": "Armstrong et al 2022, hip fracture care barriers in five LMICs including Vietnam, qualitative study (PMID 35678318)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35678318/",
+          "pmid": "35678318",
+          "doi": "10.1093/heapol/czac043"
+        }
+      ]
+    }
   },
   {
     "id": "femoral-neck-garden-002",
@@ -159,7 +204,58 @@
         "label": "HEALTH Investigators (Bhandari M et al). Total hip arthroplasty or hemiarthroplasty for hip fracture. N Engl J Med 2019;381:2199-2208",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31557429/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: no orthopedist or arthroplasty, the nearest center that replaces hips is 6 hours away, and the family must pay for the implant.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "He is in severe pain and the family is raising money for the implant. What do you do while transfer is arranged?",
+      "options": [
+        "Nerve block for pain, no traction, transfer for replacement soon",
+        "Skin traction for comfort while the family raises the money",
+        "Bed rest and traction here as the definitive treatment",
+        "Screw fixation here so he can avoid the long transfer"
+      ],
+      "correctIndex": 0,
+      "explanation": "A peripheral nerve block cuts pain on movement and acute confusion after hip fracture, and traction before surgery showed no benefit. Delay is the danger: surgery within about 48 hours is associated with fewer deaths and pressure sores, so cost and distance are barriers to work on, not reasons to treat him in bed. Traction as definitive care leaves a displaced fracture untreated, and screws in a displaced femoral neck at his age carry high nonunion and avascular necrosis rates.",
+      "fieldNotes": {
+        "changes": "The operation is the same, but getting him to it is now the hard part. Pain control and delirium prevention start here, and the cost and distance barriers need work from day one.",
+        "unchanged": "A displaced femoral neck fracture in an older adult needs replacement, not fixation or bed rest, and sooner is better.",
+        "evidence": "In a Cochrane review, nerve blocks reduced pain on movement by about 2.5 points out of 10 and reduced acute confusion, both with high-certainty evidence.",
+        "evidenceSource": 0,
+        "transferTrigger": "Do not let cost hold him past a day or two: in pooled data, surgery after about 48 hours was linked to more deaths and pressure sores. A new pressure sore while waiting means the delay is already doing harm."
+      },
+      "evidenceGrade": "A",
+      "sources": [
+        {
+          "label": "Guay and Kopp 2020, peripheral nerve blocks for hip fractures, Cochrane review (PMID 33238043)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33238043/",
+          "pmid": "33238043",
+          "doi": "10.1002/14651858.CD001159.pub3"
+        },
+        {
+          "label": "Moja et al 2012, timing of hip fracture surgery and mortality, meta-analysis (PMID 23056256)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23056256/",
+          "pmid": "23056256",
+          "doi": "10.1371/journal.pone.0046175"
+        },
+        {
+          "label": "Handoll et al 2011, pre-operative traction for hip fractures, Cochrane review (PMID 22161361)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22161361/",
+          "pmid": "22161361",
+          "doi": "10.1002/14651858.CD000168.pub3"
+        },
+        {
+          "label": "Armstrong et al 2022, hip fracture care barriers in five LMICs including Vietnam, qualitative study (PMID 35678318)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35678318/",
+          "pmid": "35678318",
+          "doi": "10.1093/heapol/czac043"
+        }
+      ]
+    }
   },
   {
     "id": "femoral-neck-garden-003",
@@ -240,6 +336,44 @@
         "label": "Source 2 for Occult fracture, negative X-ray",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "Rural hospital: X-ray only, CT is 1 hour away at the provincial hospital, and MRI is 6 hours away and must be paid for up front.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "no-orthopedics"
+      ],
+      "stem": "Her hip film is negative but she still cannot bear weight. Which plan uses the imaging she can reach?",
+      "options": [
+        "CT at the provincial hospital today; MRI only if CT is negative",
+        "Repeat a plain film here in 2 weeks while she rests at home",
+        "Discharge her: a negative film rules out a hip fracture",
+        "Treat as a bruised hip with a walker and review if worse"
+      ],
+      "correctIndex": 0,
+      "explanation": "CT is a reasonable test when MRI is not readily available: pooled sensitivity was about 94% with specificity near 100%. A negative CT with ongoing pain still needs MRI, because CT misses some fractures. Keep her non-weight-bearing until a fracture is excluded. Discharging on a negative film or waiting 2 weeks at home risks an occult fracture displacing, and calling it a bruise skips the workup her exam demands.",
+      "fieldNotes": {
+        "changes": "The best test is far away and costs money, so you start with the good test nearby. CT answers most cases the same day, and MRI is saved for the patient CT cannot clear.",
+        "unchanged": "Groin pain and inability to bear weight after a fall is a hip fracture until imaging says otherwise. A negative plain film never ends the workup.",
+        "evidence": "Across 13 studies, CT detected occult proximal femoral fractures with about 94% sensitivity and 100% specificity, and the authors advise MRI if concern persists after a normal CT.",
+        "evidenceSource": 0,
+        "transferTrigger": "If CT is negative and she still cannot bear weight, she needs the MRI trip. If CT shows a fracture, she needs transfer for surgery."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Kellock et al 2019, CT for occult proximal femoral fractures, meta-analysis (PMID 31461322)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31461322/",
+          "pmid": "31461322",
+          "doi": "10.2214/AJR.19.21510"
+        },
+        {
+          "label": "Qu and Bian 2024, CT versus MRI for occult hip fracture, meta-analysis (PMID 39114706)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39114706/",
+          "pmid": "39114706",
+          "doi": "10.62347/NUBB1946"
+        }
+      ]
+    }
   }
 ]

@@ -78,7 +78,46 @@
         "label": "Pencle F, Varacallo MA. Proximal Humerus Fracture. StatPearls (NBK470346)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/29262220/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "Commune health station: no physiotherapist, the orthopedic clinic is a 3-hour trip, and she lives alone.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "Her minimally displaced fracture needs weeks of rehabilitation, and there is no physiotherapist. What is the best rehabilitation plan?",
+      "options": [
+        "Teach home exercises now and start gentle motion at about 1 week",
+        "Keep the arm strapped to her body for 6 weeks until it heals",
+        "Weekly 3-hour trips for supervised physiotherapy sessions",
+        "Transfer for fixation, since no therapy is available here"
+      ],
+      "correctIndex": 0,
+      "explanation": "Small trials found that moving at about 1 week gave better early recovery and less pain than waiting 3 weeks, and that home exercises taught once did about as well as supervised physiotherapy. The evidence is low certainty, but nothing favors waiting for a therapist. Strapping the arm for 6 weeks delays the motion that prevents stiffness, weekly trips cost more than they add, and surgery does not replace rehabilitation.",
+      "fieldNotes": {
+        "changes": "No therapist, so you become the therapist: teach the exercises before she leaves and check her motion locally. The trip is for problems, not routine visits.",
+        "unchanged": "Minimally displaced means a sling and early motion, not surgery. Stiffness, not the fracture, is the main enemy.",
+        "evidence": "A Cochrane review found some evidence that mobilizing at about 1 week gave better recovery and less pain than waiting 3 weeks, and that home exercise instruction did about as well as supervised physiotherapy; the trials were small, and the 2022 update rates the timing evidence very low certainty.",
+        "evidenceSource": 0,
+        "transferTrigger": "Arrange films and an orthopedic review if pain worsens instead of easing, or new numbness or weakness appears in the arm."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Handoll and Brorson 2015, interventions for proximal humeral fractures, Cochrane review (PMID 26560014)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26560014/",
+          "pmid": "26560014",
+          "doi": "10.1002/14651858.CD000434.pub4"
+        },
+        {
+          "label": "Handoll et al 2022, interventions for proximal humeral fractures, Cochrane review update (PMID 35727196)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35727196/",
+          "pmid": "35727196",
+          "doi": "10.1002/14651858.CD000434.pub5"
+        }
+      ]
+    }
   },
   {
     "id": "proximal-humerus-neer-002",
@@ -159,7 +198,47 @@
         "label": "Source 2 for Greater tuberosity 7 mm",
         "url": "https://www.orthopaedicsone.com/review/orthopaedicsone-review-fractures-of-the-proximal-humerus/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray only, the shoulder surgeon is 5 hours away, films can be sent by phone, and he is paid by the day.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "work-constraint",
+        "telehealth-available"
+      ],
+      "stem": "He wants to go back to work tomorrow and skip the trip. His greater tuberosity fragment looks displaced. What is the best next step?",
+      "options": [
+        "Sling, no overhead work, telehealth review of the films",
+        "Back to light overhead work tomorrow in a sling",
+        "Sling for 6 weeks with no review: it is only 2 parts",
+        "Ambulance transfer tonight for emergency surgery"
+      ],
+      "correctIndex": 0,
+      "explanation": "Whether he needs surgery turns on how far the tuberosity has moved, and a surgeon can judge that from the films without a 5-hour trip. Telehealth can settle it quickly, and the trip is then made only if fixation is advised. Overhead work now risks pulling the fragment further, a sling without review can miss a displacement that needs fixing, and this is not an emergency.",
+      "fieldNotes": {
+        "changes": "The trip and lost wages decide whether he goes at all, so the films travel first. A telehealth opinion sorts out whether surgery is needed before he spends the days.",
+        "unchanged": "A displaced greater tuberosity in an active overhead worker can need fixation even though it is a 2-part fracture, and randomized trials do not cover tuberosity fractures, so a specialist should judge it. No overhead work until then.",
+        "evidence": "Trials of orthopedic telemedicine found patient satisfaction similar to in-person visits and saved about 180 minutes including travel, but did not measure missed diagnoses.",
+        "evidenceSource": 0,
+        "transferTrigger": "Go in person if the reviewer advises fixation or wants to examine him, or if new numbness or weakness appears in the arm."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Chaudhry et al 2021, telemedicine in orthopaedic care, meta-analysis (PMID 33009231)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33009231/",
+          "pmid": "33009231",
+          "doi": "10.1097/CORR.0000000000001494"
+        },
+        {
+          "label": "Handoll et al 2022, interventions for proximal humeral fractures, Cochrane review update (PMID 35727196)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35727196/",
+          "pmid": "35727196",
+          "doi": "10.1002/14651858.CD000434.pub5"
+        }
+      ]
+    }
   },
   {
     "id": "proximal-humerus-neer-003",
@@ -240,6 +319,45 @@
         "label": "Source 2 for Four-part in older adult, surgery not automatic",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31500986/"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: no shoulder surgeon or arthroplasty, the nearest center is 6 hours away, and surgery would be paid out of pocket.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "She and her family ask whether the long trip for surgery is worth it. What do you advise?",
+      "options": [
+        "Sling and early gentle motion here; surgery is not clearly better",
+        "Transfer for fixation, since 4-part fractures always need surgery",
+        "Transfer for a shoulder replacement as the only real option",
+        "No sling and no follow-up, since nothing changes the outcome"
+      ],
+      "correctIndex": 0,
+      "explanation": "In trials of older adults with displaced proximal humerus fractures, mostly 3- and 4-part, surgery gave no better shoulder function at 1 and 2 years than a sling and may have meant more additional operations. For a low-demand 81-year-old, nonoperative care close to home is a sound default, and the trip makes sense only if she still wants a surgical option after hearing that. Always operating is wrong, and stopping follow-up abandons pain control and rehabilitation.",
+      "fieldNotes": {
+        "changes": "The shared decision is still made, but the trip, the cost, and her low demand all weigh toward the nonoperative choice, which the evidence already supports.",
+        "unchanged": "4-part describes anatomy, not an automatic operation. She still needs a sling, pain control, and early motion.",
+        "evidence": "A Cochrane review of 10 trials, 66% of them three- or four-part fractures, found high-certainty evidence of no clinically important difference in shoulder function at 1 and 2 years between surgery and nonsurgical care.",
+        "evidenceSource": 0,
+        "transferTrigger": "Transfer if the skin is broken, the hand loses pulse or feeling, or the head is dislocated: fracture dislocations are not covered by this evidence."
+      },
+      "evidenceGrade": "A",
+      "sources": [
+        {
+          "label": "Handoll et al 2022, interventions for proximal humeral fractures, Cochrane review update (PMID 35727196)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35727196/",
+          "pmid": "35727196",
+          "doi": "10.1002/14651858.CD000434.pub5"
+        },
+        {
+          "label": "Rangan et al 2015, PROFHER randomized trial, surgical versus nonsurgical proximal humerus fractures (PMID 25756440)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25756440/",
+          "pmid": "25756440",
+          "doi": "10.1001/jama.2015.1629"
+        }
+      ]
+    }
   }
 ]

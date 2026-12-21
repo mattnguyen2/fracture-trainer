@@ -78,7 +78,46 @@
         "label": "Source 2 for Midshaft, shortened and displaced",
         "url": "https://emedicine.medscape.com/article/92429-treatment"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: no orthopedist, plates must be bought by the family, and he cannot work while he recovers.",
+      "constraints": [
+        "no-orthopedics",
+        "limited-supplies",
+        "work-constraint"
+      ],
+      "stem": "The family cannot afford a plate this month. What do you advise?",
+      "options": [
+        "Sling and early motion; fixation later only if it fails to heal",
+        "Figure-of-eight brace until the bone is fully united",
+        "Borrow for a plate now, since sling care rarely heals",
+        "Discharge with no sling or follow-up, it will heal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pooled trials found surgery gave no clinically important gain in function, pain, or quality of life at 1 year, though more nonoperative patients needed later surgery, mostly for symptomatic nonunion (11.6%). Fixing a nonunion later restored strength similar to early fixation, with a small loss of endurance. So a sling now keeps fixation open as a later option. Most sling-treated fractures heal, a figure-of-eight brace adds nothing, and he still needs follow-up films.",
+      "fieldNotes": {
+        "changes": "The plate conversation still happens, but cost and lost work tip it toward the sling, because waiting does not close the door: a nonunion can still be fixed later.",
+        "unchanged": "A displaced, shortened midshaft fracture carries a real nonunion risk. He needs follow-up films and should know the warning signs.",
+        "evidence": "A Cochrane review of 14 trials found no clinically important functional benefit from surgery at 1 year (low quality), while symptomatic nonunion occurred in 11.6% of patients treated without surgery.",
+        "evidenceSource": 0,
+        "transferTrigger": "Refer if the skin over the fragment tents or breaks, the hand loses pulse or feeling, or the fracture is still painful and moving months later."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Lenza et al 2019, surgical versus conservative treatment of midshaft clavicle fractures, Cochrane review (PMID 30666620)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30666620/",
+          "pmid": "30666620",
+          "doi": "10.1002/14651858.CD009363.pub3"
+        },
+        {
+          "label": "Potter et al 2007, immediate fixation versus delayed reconstruction of midshaft clavicle fractures (PMID 17629510)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17629510/",
+          "pmid": "17629510",
+          "doi": "10.1016/j.jse.2007.01.001"
+        }
+      ]
+    }
   },
   {
     "id": "clavicle-allman-002",
@@ -159,7 +198,46 @@
         "label": "Source 2 for Distal third, Neer II unstable",
         "url": "https://www.fpnotebook.com/Ortho/Shoulder/ClvclFrctr.htm"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "Commune health station: X-ray at the district hospital, no shoulder surgeon within 5 hours, and surgery would be paid out of pocket.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "The standard answer favors surgery, but the trip and cost are large for him. What do you advise?",
+      "options": [
+        "Sling now; surgery only if a nonunion becomes symptomatic",
+        "Tell him nonunion is rare, so surgery is never needed",
+        "Emergency transfer tonight before the fracture sets",
+        "Plate the middle of the clavicle at the district hospital"
+      ],
+      "correctIndex": 0,
+      "explanation": "Displaced distal clavicle fractures unite less often without surgery, but pooled studies found shoulder function stayed good after nonoperative care despite the nonunions, and only about 11% needed delayed surgery. So a sling with follow-up is a defensible plan when surgery is far and costly, as long as he knows the nonunion risk. It is not an emergency, telling him nonunion is rare is false, and midshaft plating fixes the wrong part of the bone.",
+      "fieldNotes": {
+        "changes": "The surgical answer is reasonable but no longer the only one. When surgery means a long trip and a large bill, accepting a higher nonunion risk for similar function becomes a fair trade for many patients.",
+        "unchanged": "Neer type II fractures are unstable and often fail to unite without surgery. He must be told that honestly and followed with films.",
+        "evidence": "In a 2024 systematic review of 779 patients, nonoperative union averaged 63.2% versus 96.3% after surgery, yet no included study found a difference in shoulder function, and 11.1% of nonoperative patients needed delayed surgery.",
+        "evidenceSource": 0,
+        "transferTrigger": "Refer if the skin tents over the fragment, the hand loses pulse or feeling, or pain and weakness persist and stop him swimming or working."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Thurston et al 2024, nonoperative management of displaced distal clavicle fractures, systematic review (PMID 38281678)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38281678/",
+          "pmid": "38281678",
+          "doi": "10.1016/j.jse.2023.12.006"
+        },
+        {
+          "label": "Uittenbogaard et al 2023, Neer type II distal clavicle fractures, meta-analysis of 2284 patients (PMID 34779668)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34779668/",
+          "pmid": "34779668",
+          "doi": "10.1177/03635465211053336"
+        }
+      ]
+    }
   },
   {
     "id": "clavicle-allman-003",
@@ -240,6 +318,51 @@
         "label": "Source 2 for Medial injury, posterior displacement danger",
         "url": "https://posna.org/physician-education/study-guide/sternoclavicular-fractures-and-dislocations"
       }
-    ]
+    ],
+    "fieldVariant": {
+      "setting": "District hospital at night: X-ray only, no CT or surgeon, and the trauma center with CT and cardiothoracic surgery is 4 hours away.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "You cannot get a CT here. The AP film shows the medial fragment but cannot show which way it has moved. What do you do?",
+      "options": [
+        "Urgent transfer for CT, no reduction attempt, watch airway and pulses",
+        "Attempt closed reduction here to relieve the skin before transfer",
+        "Sling and review tomorrow, since his breathing is normal now",
+        "Treat as a midshaft fracture: sling, then plate if it fails"
+      ],
+      "correctIndex": 0,
+      "explanation": "A tented medial fragment after high-energy trauma may be displaced back toward the great vessels and trachea, and only CT can show that. Without CT, the job is to get him to it fast and safely: no reduction attempt without imaging and a surgeon present, and checks of breathing, swallowing, voice, and arm pulses on the way. Normal breathing now does not exclude posterior injury, and this is not a midshaft fracture.",
+      "fieldNotes": {
+        "changes": "Imaging and every specialist are 4 hours away, so the decision is how to move him safely, not what the CT shows. Someone in the ambulance needs to watch his airway and arm circulation.",
+        "unchanged": "An AP film cannot exclude posterior displacement. Imaging and a surgical team come before any reduction.",
+        "evidence": "Direct evidence on medial clavicle fractures is thin. In a systematic review of the closest well-studied injury, traumatic posterior sternoclavicular dislocation, these were rare orthopedic emergencies treated by planned closed reduction, with surgery for unstable cases.",
+        "evidenceSource": 0,
+        "transferTrigger": "Already transferring. Call ahead and treat it as an emergency if he develops shortness of breath, trouble swallowing, a hoarse voice, or a cold, pulseless arm."
+      },
+      "evidenceGrade": "D",
+      "sources": [
+        {
+          "label": "Kendal et al 2018, surgical management of traumatic posterior sternoclavicular dislocations, systematic review (PMID 30399119)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30399119/",
+          "pmid": "30399119",
+          "doi": "10.2106/JBJS.RVW.17.00157"
+        },
+        {
+          "label": "Sernandez and Riehl 2019, sternoclavicular joint dislocation, systematic review (PMID 30844956)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30844956/",
+          "pmid": "30844956",
+          "doi": "10.1097/BOT.0000000000001463"
+        },
+        {
+          "label": "Ropars et al 2017, clavicle fractures review (PMID 28043849)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28043849/",
+          "pmid": "28043849",
+          "doi": "10.1016/j.otsr.2016.11.007"
+        }
+      ]
+    }
   }
 ]

@@ -52,8 +52,15 @@ const noVariant = byId.get("ankle-weber-002")!;
 const TODAY = "2026-12-20";
 
 describe("field variants in content", () => {
-  it("Phase 1 ships exactly the first three variants: Gustilo, ankle/Ottawa, distal radius", () => {
-    expect(fieldVariantCases(packs).sort()).toEqual(["ankle-weber-001", "distal-radius-001", "open-fracture-gustilo-001"]);
+  it("ships exactly Phase 1 plus the wave 1 batch (femoral neck, proximal humerus, clavicle)", () => {
+    expect(fieldVariantCases(packs).sort()).toEqual([
+      "ankle-weber-001",
+      "clavicle-allman-001", "clavicle-allman-002", "clavicle-allman-003",
+      "distal-radius-001",
+      "femoral-neck-garden-001", "femoral-neck-garden-002", "femoral-neck-garden-003",
+      "open-fracture-gustilo-001",
+      "proximal-humerus-neer-001", "proximal-humerus-neer-002", "proximal-humerus-neer-003",
+    ]);
   });
 
   describe("Gustilo antibiotic timing: as early as feasible, no fixed 1-hour threshold (Asad 2026)", () => {
