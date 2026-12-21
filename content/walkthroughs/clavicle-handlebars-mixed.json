@@ -171,7 +171,7 @@
       "type": "manage",
       "tier": "district",
       "track": "field",
-      "tierLine": "District hospital: X-ray and slings, no orthopedist. A visiting surgeon could plate it, but the family must buy the plate. He is paid by the day.",
+      "tierLine": "District hospital: X-ray and slings, no orthopedist. The regional hospital can plate it, but that is a day's travel and the family must buy the plate. He is paid by the day.",
       "question": {
         "prompt": "Same film, different story. His father is ready to borrow money for the plate tomorrow. What do you advise?",
         "options": [

@@ -154,7 +154,10 @@
       "type": "manage",
       "tier": "health-post",
       "track": "field",
-      "tierLine": "Health post: commune health station with splints, bandages, oral and topical pain relief, no X-ray and no walking boots. Her film meant a 2-hour bus ride each way and a day of lost wages on the farm.",
+      "tierLine": "Health post: commune health station with splints, bandages, topical and oral pain relief including a few opioid tablets, no X-ray and no walking boots. Her film meant a 2-hour bus ride each way and a day of lost wages on the farm.",
+      "stipulates": [
+        "opioid"
+      ],
       "question": {
         "prompt": "Same film, different story. The district hospital read it as an isolated Weber A with a congruent mortise and sent her home. The next day she is back at the commune health station. What now?",
         "options": [
@@ -177,7 +180,7 @@
             "text": "An oral opioid so she can keep working on the farm",
             "why": "No opioid relieved acute injury pain better than NSAIDs in pooled trials, and opioids caused the most harm. Start with a topical NSAID.",
             "requires": [
-              "analgesia"
+              "opioid"
             ]
           },
           {

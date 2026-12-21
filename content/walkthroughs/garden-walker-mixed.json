@@ -166,6 +166,9 @@
       "tier": "district",
       "track": "field",
       "tierLine": "District hospital: X-ray and skin traction, no orthopedist and no hip implants. The hospital that fixes hips is another 5 hours away, and her family pays for the trip.",
+      "stipulates": [
+        "traction"
+      ],
       "question": {
         "prompt": "Her son says the trip costs a month of income, and she can still take a few steps. What do you advise?",
         "options": [
@@ -188,7 +191,7 @@
             "text": "Skin traction here for 6 weeks",
             "why": "Traction before hip fracture surgery showed no benefit in trials, and as the whole treatment it means 6 weeks in bed with nothing holding the fracture.",
             "requires": [
-              "splint"
+              "traction"
             ]
           },
           {

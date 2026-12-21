@@ -8,6 +8,9 @@
       "type": "presentation",
       "tier": "district",
       "tierLine": "District hospital: X-ray, basic blood tests, skin traction and an oxygen concentrator. No blood bank and no orthopedist.",
+      "stipulates": [
+        "traction"
+      ],
       "headline": "A 65-year-old woman tripped in her kitchen 3 hours ago. She cannot stand, and her right leg is short and turned outward.",
       "facts": [
         {
@@ -50,7 +53,8 @@
             "text": "Paracetamol, small opioid doses, and a repeat hemoglobin later",
             "why": "It treats her pain without adding to the bleeding risk, and it starts tracking the bleed you cannot see. Write down the time of her last apixaban too: the surgical team will ask.",
             "requires": [
-              "analgesia"
+              "analgesia",
+              "opioid"
             ]
           },
           {
@@ -64,14 +68,14 @@
             "text": "Skin traction, to ease the pain and hold the leg out until surgery",
             "why": "It is an old habit that trials do not support: no measurable pain relief, and a leg tied to a weight.",
             "requires": [
-              "splint"
+              "traction"
             ]
           },
           {
             "text": "High-flow oxygen, as for any hip fracture",
             "why": "Her saturation is 96%. A patient at 94% or above does not need oxygen, and a mask would not help her hip.",
             "requires": [
-              "analgesia"
+              "oxygen"
             ]
           }
         ],
@@ -206,7 +210,7 @@
             "text": "Stay here in traction and repeat the blood test each morning",
             "why": "Watching a number fall is not treatment. Traction neither stops the bleeding nor fixes the hip.",
             "requires": [
-              "splint"
+              "traction"
             ]
           }
         ],

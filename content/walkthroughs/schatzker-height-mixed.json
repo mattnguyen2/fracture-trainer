@@ -51,7 +51,8 @@
             "why": "The calf is soft now, but this kind of injury is the setting for compartment syndrome. One good exam is a baseline, not a clearance, and the splint has to let you repeat it.",
             "requires": [
               "analgesia",
-              "splint"
+              "splint",
+              "opioid"
             ]
           },
           {
@@ -114,7 +115,8 @@
             "why": "Pain that outruns the opioid, a tight calf and pain on passive stretch are compartment syndrome until proven otherwise. The treatment is surgical and it is now.",
             "requires": [
               "orthopedist",
-              "operating-room"
+              "operating-room",
+              "fasciotomy"
             ]
           },
           {
@@ -172,7 +174,7 @@
             "requires": [
               "operating-room",
               "orthopedist",
-              "internal-fixation"
+              "external-fixation"
             ]
           },
           {

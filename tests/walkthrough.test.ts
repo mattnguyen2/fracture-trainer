@@ -12,12 +12,14 @@ import { buildDailySet } from "@/lib/scheduler";
 import { emptyProgress, exportProgress, parseImport, parseProgress } from "@/lib/storage";
 import {
   askedTracks,
+  capabilitiesAt,
   caseQuestion,
   filmsVisibleAt,
   imagingIndex,
   initWalk,
   isQuestionStep,
   keyOf,
+  MODELED_CAPABILITIES,
   recordWalkthrough,
   stepsFor,
   TIER_CAPABILITIES,
@@ -171,13 +173,69 @@ describe("tier honesty", () => {
       for (const s of w.steps) {
         if ((s.type !== "gate" && s.type !== "manage" && s.type !== "hardStop") || s.tier !== "health-post") continue;
         for (const o of s.question.options) {
-          for (const cap of o.requires ?? []) expect(TIER_CAPABILITIES["health-post"], `${w.id}: ${o.text}`).toContain(cap);
+          for (const cap of o.requires ?? []) expect(capabilitiesAt(w, s), `${w.id}: ${o.text}`).toContain(cap);
           expect(o.text, w.id).not.toMatch(/\b(CT|MRI)\b/);
         }
       }
     }
     expect(TIER_CAPABILITIES["health-post"]).not.toContain("xray");
     expect(TIER_CAPABILITIES["health-post"]).not.toContain("ct");
+  });
+
+  it("defaults hold only supported cells of specs/capability-tiers.md; modeled ones must be stipulated", () => {
+    expect(TIER_CAPABILITIES["health-post"]).not.toContain("parenteral-antibiotics");
+    expect(TIER_CAPABILITIES.district).not.toContain("operating-room");
+    expect(TIER_CAPABILITIES.district).toContain("plaster");
+    for (const cap of ["ct", "orthopedist"] as const) {
+      expect(TIER_CAPABILITIES.regional).not.toContain(cap);
+      expect(MODELED_CAPABILITIES.regional).toContain(cap);
+      expect(TIER_CAPABILITIES.standard).toContain(cap);
+    }
+    for (const tier of Object.keys(TIER_CAPABILITIES) as (keyof typeof TIER_CAPABILITIES)[]) {
+      for (const cap of MODELED_CAPABILITIES[tier]) expect(TIER_CAPABILITIES[tier], tier).not.toContain(cap);
+    }
+  });
+
+  it("the Gustilo health post says it is unusually well stocked, and fails without it", () => {
+    const line = (w: any) => w.steps[0].tierLine as string;
+    expect(line(gustilo)).toMatch(/unusually well stocked: it also has IV cefazolin/);
+    const plain = clone(gustilo);
+    plain.steps[0].tierLine = line(plain).replace("unusually well stocked", "well stocked");
+    expect(errorsOf(plain).join("\n")).toMatch(/must say this health post is unusually well stocked/);
+    const bare = clone(gustilo);
+    delete bare.steps[0].stipulates;
+    expect(errorsOf(bare).join("\n")).toMatch(/needs parenteral-antibiotics, which a Health post does not have/);
+  });
+
+  it("rejects a stipulation the tierLine does not state, or denies", () => {
+    const silent = clone(byId.get("garden-walker-mixed")!);
+    const manage = silent.steps.find((s: any) => s.type === "manage" && s.track === "field");
+    manage.tierLine = "District hospital: X-ray only.";
+    expect(errorsOf(silent).join("\n")).toMatch(/stipulates traction but its tierLine does not say so/);
+    manage.tierLine = "District hospital: X-ray, no skin traction.";
+    expect(errorsOf(silent).join("\n")).toMatch(/stipulates traction but its tierLine does not say so/);
+  });
+
+  it("rejects stipulating something unsupported at the tier", () => {
+    const w = clone(gustilo);
+    w.steps[0].stipulates.push("ct", "tetanus-immune-globulin");
+    const e = errorsOf(w).join("\n");
+    expect(e).toMatch(/ct cannot be stipulated at a Health post/);
+    expect(e).toMatch(/tetanus-immune-globulin cannot be stipulated at a Health post/);
+  });
+
+  it("catches a capability named in the option text even when requires omits it", () => {
+    for (const [text, cap] of [
+      ["Give tetanus immune globulin now", "tetanus-immune-globulin"],
+      ["High-flow oxygen by mask", "oxygen"],
+      ["Skin traction for the night", "traction"],
+      ["Full plaster cast", "plaster"],
+      ["Morphine by mouth", "opioid"],
+    ]) {
+      const w = clone(gustilo);
+      w.steps[1].question.options[2] = { ...w.steps[1].question.options[2], text, requires: [] };
+      expect(errorsOf(w).join("\n"), text).toContain(`uses ${cap}, which a Health post does not have`);
+    }
   });
 
   it("rejects an imaging option at a health post", () => {

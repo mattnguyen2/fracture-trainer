@@ -46,7 +46,7 @@
             "text": "Oral morphine, because ibuprofen is too weak for a fracture",
             "why": "In a randomized trial of children with fractures, morphine by mouth relieved pain no better than ibuprofen and caused more side effects.",
             "requires": [
-              "analgesia"
+              "opioid"
             ]
           },
           {

@@ -39,25 +39,82 @@ export type Capability =
   | "ct"
   | "orthopedist"
   | "internal-fixation"
-  | "mri";
+  | "mri"
+  | "opioid"
+  | "oxygen"
+  | "traction"
+  | "closed-reduction"
+  | "external-fixation"
+  | "fasciotomy"
+  | "tetanus-immune-globulin";
 
 const HEALTH_POST: Capability[] = [
-  "analgesia", "dressing", "splint", "tetanus-vaccine", "parenteral-antibiotics", "local-anesthetic", "phone", "transfer",
+  "analgesia", "dressing", "splint", "tetanus-vaccine", "local-anesthetic", "phone", "transfer",
 ];
-const DISTRICT: Capability[] = [...HEALTH_POST, "xray", "plaster", "procedural-sedation", "operating-room"];
-const REGIONAL: Capability[] = [...DISTRICT, "ct", "orthopedist", "internal-fixation"];
+const DISTRICT: Capability[] = [
+  ...HEALTH_POST, "parenteral-antibiotics", "opioid", "oxygen", "tetanus-immune-globulin", "xray", "plaster", "procedural-sedation",
+];
+const REGIONAL: Capability[] = [
+  ...DISTRICT, "operating-room", "closed-reduction", "traction", "external-fixation", "fasciotomy", "internal-fixation",
+];
 
-/**
- * Capability per tier (spec: health post = analgesia, haematoma block where taught, splint, rule-out,
- * transfer; district = casting, theatre; regional = operative options). Provisional until the
- * researcher verifies the tiers against the treatment reference (DECISIONS.md 2026-12-20).
- */
+/** What each tier has by default: the "supported" cells of specs/capability-tiers.md. */
 export const TIER_CAPABILITIES: Record<Tier, Capability[]> = {
   "health-post": HEALTH_POST,
   district: DISTRICT,
   regional: REGIONAL,
-  standard: [...REGIONAL, "mri"],
+  standard: [...REGIONAL, "orthopedist", "ct", "mri"],
 };
+
+/**
+ * The "modeled" cells: some places at this tier have it, most cannot be assumed to. A walkthrough
+ * may use one only by listing it in `stipulates` and saying so in that step's tierLine. Anything in
+ * neither table is unsupported at the tier and is only ever a reason to transfer.
+ */
+export const MODELED_CAPABILITIES: Record<Tier, Capability[]> = {
+  "health-post": ["parenteral-antibiotics", "opioid", "closed-reduction"],
+  district: ["operating-room", "closed-reduction", "traction", "external-fixation", "fasciotomy"],
+  regional: ["orthopedist", "ct"],
+  standard: [],
+};
+
+/** How a tierLine names each capability that can be stipulated. */
+const STIPULATED_AS: Partial<Record<Capability, string>> = {
+  "parenteral-antibiotics": "\\bIV (?:antibiotic|cefazolin|benzylpenicillin)",
+  opioid: "\\b(?:opioid|morphine|codeine)",
+  "closed-reduction": "\\b(?:closed reduction|reduce[sd]? fractures)",
+  "operating-room": "\\b(?:operating room|theatre)",
+  traction: "\\btraction",
+  "external-fixation": "\\bexternal fixat",
+  fasciotomy: "\\bfasciotom",
+  orthopedist: "\\borthop(?:a)?edi",
+  ct: "\\bCT\\b",
+};
+
+/** Option wording that means a capability is used on site, so a missing `requires` is still caught. */
+const IMPLIED: [RegExp, Capability][] = [
+  [/\b(opioid|morphine|codeine)/i, "opioid"],
+  [/\boxygen\b/i, "oxygen"],
+  [/\btraction\b/i, "traction"],
+  [/\bexternal fixat/i, "external-fixation"],
+  [/\bfasciotom/i, "fasciotomy"],
+  [/\bimmune globulin|\bTIG\b/i, "tetanus-immune-globulin"],
+  [/\b(plaster|cast)\b/i, "plaster"],
+  [/\b(IV|intravenous) (antibiotic|cefazolin|benzylpenicillin)/i, "parenteral-antibiotics"],
+  [/\bCT\b/, "ct"],
+  [/\bMRI\b/, "mri"],
+];
+
+/** Not stocked at clinic level at all (Essential Trauma Care 2026, Table 12). */
+const HOSPITAL_ANTIBIOTIC = /\b(cefazolin|gentamicin|clindamycin|ceftriaxone)\b/i;
+
+/** True when the line says the place has it ("no orthopedist" does not count). */
+function lineStates(line: string, cap: Capability): boolean {
+  const word = STIPULATED_AS[cap];
+  if (!word) return false;
+  const negated = new RegExp(`\\b(?:no|not|without|nor)\\b[^.,;:]*?${word}`, "gi");
+  return new RegExp(word, "i").test(line.replace(negated, ""));
+}
 
 export type Grade = "A" | "B" | "C" | "D";
 
@@ -106,6 +163,8 @@ export type Step =
       tier: Tier;
       /** Capability line: what this place has and does not have, transfer time and cost. */
       tierLine: string;
+      /** Modeled capabilities this place has; the tierLine must say so (MODELED_CAPABILITIES). */
+      stipulates?: Capability[];
       headline: string;
       /** Shown at once (rich presentations carry many). */
       facts: Fact[];
@@ -120,6 +179,8 @@ export type Step =
       track: Track;
       /** Setting line shown above the question (required when the tier differs from the presentation). */
       tierLine?: string;
+      /** Modeled capabilities this place has; the tierLine must say so (MODELED_CAPABILITIES). */
+      stipulates?: Capability[];
       question: WQuestion;
     }
   | {
@@ -345,9 +406,29 @@ export function walkContrastLine(w: Walkthrough): string | null {
 const IMAGING = /\b(x-?ray|radiograph|film|ct|mri|scan|ultrasound|angiograph)/i;
 const TRAVEL = /\b(trip|transfer|send|refer|district|hospital|bus|travel)/i;
 
-function questionsOf(w: Walkthrough): { where: string; tier: Tier; q: WQuestion }[] {
+/**
+ * What the place has at a step: the tier's defaults plus what the step stipulates, plus what the
+ * presentation stipulates when it is the same tier (the same place).
+ */
+export function capabilitiesAt(w: Walkthrough, s: Step): Capability[] {
+  if (!("tier" in s)) return [];
+  const pres = w.steps[0];
+  const here = pres.type === "presentation" && pres.tier === s.tier ? (pres.stipulates ?? []) : [];
+  const own = s.type === "manage" ? (s.stipulates ?? []) : [];
+  return [...new Set([...TIER_CAPABILITIES[s.tier], ...here, ...own])];
+}
+
+/** The capability lines the learner has read about the place at a step. */
+function placeLines(w: Walkthrough, s: Step): string {
+  if (!("tier" in s)) return "";
+  const pres = w.steps[0];
+  const here = pres.type === "presentation" && pres.tier === s.tier ? pres.tierLine : "";
+  return `${here} ${s.type === "manage" ? (s.tierLine ?? "") : ""}`;
+}
+
+function questionsOf(w: Walkthrough): { where: string; tier: Tier; has: Capability[]; lines: string; q: WQuestion }[] {
   return w.steps.flatMap((s, i) =>
-    s.type === "gate" || s.type === "manage" || s.type === "hardStop" ? [{ where: `step ${i} (${s.type})`, tier: s.tier, q: s.question }] : [],
+    s.type === "gate" || s.type === "manage" || s.type === "hardStop" ? [{ where: `step ${i} (${s.type})`, tier: s.tier, has: capabilitiesAt(w, s), lines: placeLines(w, s), q: s.question }] : [],
   );
 }
 
@@ -412,6 +493,15 @@ export function validateWalkthrough(w: Walkthrough, cases: Map<string, Case>): s
     }
   }
 
+  // Modeled capabilities: only the stipulable ones, and only when the learner is told.
+  for (const [i, s] of w.steps.entries()) {
+    if (s.type !== "presentation" && s.type !== "manage") continue;
+    for (const cap of s.stipulates ?? []) {
+      if (!MODELED_CAPABILITIES[s.tier].includes(cap)) at(`step ${i}: ${cap} cannot be stipulated at a ${TIER_LABEL[s.tier]} (default or unsupported there)`);
+      else if (!lineStates(s.tierLine ?? "", cap)) at(`step ${i}: stipulates ${cap} but its tierLine does not say so`);
+    }
+  }
+
   // Tracks: standard track is Standard clinical tier; field track is not; Mixed needs a contrast line.
   const tracks = tracksOf(w);
   for (const [i, s] of w.steps.entries()) {
@@ -440,16 +530,24 @@ export function validateWalkthrough(w: Walkthrough, cases: Map<string, Case>): s
   }
 
   // Questions: explanation everywhere, a why for every option, cited claims with a grade, tier-honest options.
-  for (const { where, tier, q } of questionsOf(w)) {
+  for (const { where, tier, has, lines, q } of questionsOf(w)) {
     if (!q.explanation.trim()) at(`${where}: explanation is empty`);
     if (q.options.length < 3) at(`${where}: needs at least 3 options`);
     if (q.correctIndex < 0 || q.correctIndex >= q.options.length) at(`${where}: correctIndex out of range`);
     q.options.forEach((o, k) => {
       if (!o.text.trim()) at(`${where}: option ${k} is empty`);
       if (!o.why.trim()) at(`${where}: option ${k} has no why (no naked right or wrong)`);
-      const missing = (o.requires ?? []).filter((cap) => !TIER_CAPABILITIES[tier].includes(cap));
+      const missing = (o.requires ?? []).filter((cap) => !has.includes(cap));
       if (missing.length) at(`${where}: option ${k} needs ${missing.join(", ")}, which a ${TIER_LABEL[tier]} does not have`);
-      if (!TIER_CAPABILITIES[tier].includes("xray") && IMAGING.test(o.text) && !TRAVEL.test(o.text)) {
+      if (!TRAVEL.test(o.text)) {
+        for (const [word, cap] of IMPLIED) {
+          if (word.test(o.text) && !has.includes(cap) && !missing.includes(cap)) at(`${where}: option ${k} uses ${cap}, which a ${TIER_LABEL[tier]} does not have`);
+        }
+      }
+      if (tier === "health-post" && HOSPITAL_ANTIBIOTIC.test(o.text) && !/unusually well stocked/i.test(lines)) {
+        at(`${where}: option ${k} offers a hospital antibiotic; the tierLine must say this health post is unusually well stocked`);
+      }
+      if (!has.includes("xray") && IMAGING.test(o.text) && !TRAVEL.test(o.text)) {
         at(`${where}: option ${k} offers imaging at a ${TIER_LABEL[tier]}, which has none (only a trip or transfer for it)`);
       }
     });

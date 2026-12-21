@@ -7,7 +7,10 @@
     {
       "type": "presentation",
       "tier": "health-post",
-      "tierLine": "Health post: a nurse, a doctor on the phone, dressings, splints, oral pain relief, IV cefazolin and tetanus vaccine in stock. No X-ray and no operating room. The district hospital is 4 hours by road, and the family pays for the trip.",
+      "tierLine": "Health post: a nurse, a doctor on the phone, dressings, splints, oral pain relief and tetanus vaccine. This one is unusually well stocked: it also has IV cefazolin and someone trained to give it, which most health posts do not. No X-ray and no operating room. The district hospital, 4 hours by road, has a surgeon and an operating room. The family pays for the trip.",
+      "stipulates": [
+        "parenteral-antibiotics"
+      ],
       "headline": "A 16-year-old boy is helped in after falling from a skateboard onto concrete. His forearm is bent and a small wound on the inner forearm is oozing blood.",
       "facts": [
         {
@@ -83,7 +86,7 @@
           }
         ],
         "correctIndex": 0,
-        "explanation": "Open fracture first aid is the same everywhere: antibiotic as early as feasible, tetanus if due, one photo, a sterile saline dressing, and a splint. What a health post changes is timing: all of it happens before the long trip, because this is the earliest anyone can give it.",
+        "explanation": "Open fracture first aid is the same everywhere: antibiotic as early as feasible, tetanus if due, one photo, a sterile saline dressing, and a splint. What a health post changes is timing: all of it happens before the long trip, because this is the earliest anyone can give it. Most health posts do not stock cefazolin. This one does, so the first dose does not have to wait for the hospital.",
         "claims": [
           {
             "text": "Give the first antibiotic dose as early as feasible. A 2026 meta-analysis found no safe delay and could not estimate any time threshold (very low certainty), so no fixed 1-hour rule is taught.",
