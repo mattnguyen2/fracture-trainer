@@ -2,7 +2,7 @@
 // the validator and the launch check.
 
 import { isPlaceholderAttribution } from "./attribution";
-import type { Annotation, Case } from "./types";
+import type { Annotation, Case, NoFilm } from "./types";
 
 export interface Film {
   /** View label, or null for a case with a single unlabeled image. */
@@ -12,10 +12,15 @@ export interface Film {
   attributionId: string;
   pending: boolean;
   annotations: Annotation[];
+  /** Set for a deliberate no-film case: the viewer shows this text panel, and src is "". */
+  noFilm?: NoFilm;
 }
 
 export function filmsFor(c: Case): Film[] {
   const pins = c.reveal?.annotations ?? [];
+  if (c.image.noFilm) {
+    return [{ label: null, src: "", alt: c.image.alt, attributionId: "", pending: false, annotations: [], noFilm: c.image.noFilm }];
+  }
   const views = c.image?.views ?? [];
   if (views.length === 0) {
     return [
@@ -53,6 +58,7 @@ export function teachingFilmFor(c: Case): Film | null {
 
 /** Index of the primary film (image.src), shown first. */
 export function primaryFilmIndex(c: Case, films: Film[]): number {
+  if (c.image.noFilm) return 0;
   const i = films.findIndex((f) => f.src === c.image.src);
   return i < 0 ? 0 : i;
 }
@@ -64,8 +70,8 @@ export function primaryFilmIndex(c: Case, films: Film[]): number {
  */
 export function shippedAttributionIds(cases: Case[]): string[] {
   const ids = cases.flatMap((c) => [
-    c.image.attributionId,
-    ...filmsFor(c).map((f) => f.attributionId),
+    ...(c.image.noFilm ? [] : [c.image.attributionId]),
+    ...filmsFor(c).filter((f) => !f.noFilm).map((f) => f.attributionId),
     ...(c.reveal?.teachingImage ? [c.reveal.teachingImage.attributionId] : []),
   ]);
   return [...new Set(ids)].filter((id) => !isPlaceholderAttribution(id));
@@ -73,5 +79,11 @@ export function shippedAttributionIds(cases: Case[]): string[] {
 
 /** True when any film of the case is still pending license check. */
 export function hasPendingFilm(c: Case): boolean {
+  if (c.image.noFilm) return false;
   return isPlaceholderAttribution(c.image.attributionId) || filmsFor(c).some((f) => f.pending);
+}
+
+/** True for a deliberate no-film case (text panel instead of a film). */
+export function isNoFilmCase(c: Case): boolean {
+  return Boolean(c.image.noFilm);
 }

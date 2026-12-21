@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { parseAttribution } from "@/lib/attribution";
 import { shippedAttributionIds } from "@/lib/films";
 import type { Case } from "@/lib/types";
-import { pendingImageCases, unattributedImages, validatePacks, type PackFile, type ValidationContext } from "@/lib/validateCases";
+import { noFilmCases, pendingImageCases, unattributedImages, validatePacks, type PackFile, type ValidationContext } from "@/lib/validateCases";
 
 const ROOT = join(__dirname, "..");
 const CASES_DIR = join(ROOT, "content/cases");
@@ -169,6 +169,33 @@ describe("validator fails loudly on broken content", () => {
       twoViews(data[0]);
       expect(pendingImageCases([{ name: good.name, data }])).toContain(data[0].id);
     });
+  });
+
+  describe("deliberate no-film case", () => {
+    const noFilm = (c: any) => {
+      c.image = {
+        noFilm: { label: "Radiographs read as normal", detail: "No film is shown for this case." },
+        alt: "No film shown",
+        views: [],
+      };
+      c.reveal.annotations = [];
+    };
+    it("a no-film case is valid", () => expect(errorsFor(noFilm)).toBe(""));
+    it("is not counted as pending by the launch check", () => {
+      const data = structuredClone(good.data) as any[];
+      noFilm(data[0]);
+      expect(pendingImageCases([{ name: good.name, data }])).not.toContain(data[0].id);
+      expect(noFilmCases([{ name: good.name, data }])).toEqual([data[0].id]);
+    });
+    it("no-film panel without a label", () => expect(errorsFor((c) => (noFilm(c), delete c.image.noFilm.label))).toMatch(/image/));
+    it("no-film case cannot also carry a film", () =>
+      expect(errorsFor((c) => (noFilm(c), (c.image.src = "/images/example.webp")))).toMatch(/image/));
+    it("no-film case cannot have views", () =>
+      expect(
+        errorsFor((c) => (noFilm(c), c.image.views.push({ label: "AP", src: "/images/example.webp", alt: "AP", attributionId: "attr-0001" }))),
+      ).toMatch(/image/));
+    it("no-film case cannot have annotation pins", () =>
+      expect(errorsFor((c) => (noFilm(c), c.reveal.annotations.push({ x: 0.5, y: 0.5, label: "pin" })))).toMatch(/no-film case cannot have annotations/));
   });
 
   describe("reveal-only teaching image", () => {

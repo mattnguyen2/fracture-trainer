@@ -2,7 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import type { Film } from "@/lib/films";
-import type { Annotation } from "@/lib/types";
+import type { Annotation, NoFilm } from "@/lib/types";
 
 interface Props {
   /** Films in switcher order (from filmsFor). One film = no switcher. */
@@ -62,7 +62,9 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
           ))}
         </div>
       )}
-      {film.pending ? (
+      {film.noFilm ? (
+        <NoFilmPanel noFilm={film.noFilm} compact={compact} />
+      ) : film.pending ? (
         <PendingImage alt={film.alt} compact={compact} />
       ) : (
         <ZoomableFilm
@@ -74,6 +76,22 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
           credit={withCredits ? credits[film.attributionId] : undefined}
         />
       )}
+    </div>
+  );
+}
+
+/** Deliberate no-film case: the text stands in for the film (content from the case JSON). */
+function NoFilmPanel({ noFilm, compact }: { noFilm: NoFilm; compact: boolean }) {
+  return (
+    <div
+      role="img"
+      aria-label={`${noFilm.label}. ${noFilm.detail}`}
+      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-6 text-center ${
+        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58dvh]"
+      }`}
+    >
+      <p className="text-sm font-semibold uppercase tracking-widest text-zinc-200">{noFilm.label}</p>
+      <p className="text-sm text-zinc-400">{noFilm.detail}</p>
     </div>
   );
 }

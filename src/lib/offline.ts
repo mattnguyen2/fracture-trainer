@@ -26,7 +26,6 @@ export const SHELL_ASSETS = [
  */
 export function precacheUrls(cases: Case[], exists: (publicPath: string) => boolean, extraPages: string[] = []): string[] {
   const films = cases.flatMap((c) => [
-    c.image.src,
     ...filmsFor(c).map((f) => f.src),
     ...(c.reveal?.teachingImage ? [c.reveal.teachingImage.src] : []),
   ]);

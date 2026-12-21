@@ -56,6 +56,34 @@ export interface Source {
   url: string;
 }
 
+/** A case's films: primary image plus optional views. */
+export interface FilmImage {
+  src: string;
+  alt: string;
+  /** Every film in switcher order; empty = just the image above. Must include image.src when non-empty. */
+  views: ImageView[];
+  attributionId: string;
+  noFilm?: never;
+}
+
+/** Text shown in place of a film for a deliberate no-film case. */
+export interface NoFilm {
+  label: string;
+  detail: string;
+}
+
+/**
+ * Deliberate no-film case (e.g. radiographs read as normal): the screens show a text panel.
+ * Allowed at launch only for cases on the launch check's explicit allowlist.
+ */
+export interface NoFilmImage {
+  noFilm: NoFilm;
+  alt: string;
+  views: [];
+  src?: never;
+  attributionId?: never;
+}
+
 export interface Case {
   id: string;
   pack: string;
@@ -63,13 +91,7 @@ export interface Case {
   classificationSystem: string;
   difficulty: 1 | 2 | 3;
   history: string;
-  image: {
-    src: string;
-    alt: string;
-    /** Every film in switcher order; empty = just the image above. Must include image.src when non-empty. */
-    views: ImageView[];
-    attributionId: string;
-  };
+  image: FilmImage | NoFilmImage;
   questions: [Question, Question, Question];
   reveal: {
     annotations: Annotation[];

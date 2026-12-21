@@ -59,19 +59,42 @@
         "difficulty": { "enum": [1, 2, 3] },
         "history": { "$ref": "#/definitions/nonEmpty" },
         "image": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["src", "alt", "views", "attributionId"],
-          "properties": {
-            "src": { "$ref": "#/definitions/imageSrc" },
-            "alt": { "$ref": "#/definitions/nonEmpty" },
-            "views": {
-              "description": "Every film for the case, in switcher order; empty means the single image above. When non-empty the viewer shows these with a view switcher, and image.src must be one of them (the primary film).",
-              "type": "array",
-              "items": { "$ref": "#/definitions/view" }
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["src", "alt", "views", "attributionId"],
+              "properties": {
+                "src": { "$ref": "#/definitions/imageSrc" },
+                "alt": { "$ref": "#/definitions/nonEmpty" },
+                "views": {
+                  "description": "Every film for the case, in switcher order; empty means the single image above. When non-empty the viewer shows these with a view switcher, and image.src must be one of them (the primary film).",
+                  "type": "array",
+                  "items": { "$ref": "#/definitions/view" }
+                },
+                "attributionId": { "$ref": "#/definitions/attributionId" }
+              }
             },
-            "attributionId": { "$ref": "#/definitions/attributionId" }
-          }
+            {
+              "description": "Deliberate no-film case (e.g. radiographs read as normal): the film and question screens show a text panel instead of an image. Must also be listed in the launch check's no-film allowlist.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["noFilm", "alt", "views"],
+              "properties": {
+                "noFilm": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["label", "detail"],
+                  "properties": {
+                    "label": { "$ref": "#/definitions/nonEmpty" },
+                    "detail": { "$ref": "#/definitions/nonEmpty" }
+                  }
+                },
+                "alt": { "$ref": "#/definitions/nonEmpty" },
+                "views": { "type": "array", "maxItems": 0 }
+              }
+            }
+          ]
         },
         "questions": {
           "type": "array",

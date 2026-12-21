@@ -96,3 +96,18 @@ describe("reveal-only teaching image", () => {
     expect(hasPendingFilm(withTeaching())).toBe(true);
   });
 });
+
+describe("deliberate no-film case", () => {
+  const c = makeCase({});
+  (c as any).image = { noFilm: { label: "Radiographs read as normal", detail: "d" }, alt: "none", views: [] };
+  it("gives one text-panel film with no source or credit", () => {
+    expect(filmsFor(c)).toEqual([
+      { label: null, src: "", alt: "none", attributionId: "", pending: false, annotations: [], noFilm: { label: "Radiographs read as normal", detail: "d" } },
+    ]);
+    expect(primaryFilmIndex(c, filmsFor(c))).toBe(0);
+  });
+  it("is not pending and adds nothing to the credits page", () => {
+    expect(hasPendingFilm(c)).toBe(false);
+    expect(shippedAttributionIds([c])).toEqual([]);
+  });
+});

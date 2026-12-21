@@ -63,6 +63,14 @@ like). It is never part of `image.views`, never shown on the film or
 question screens, and appears only in the reveal under its own label and
 caption, with its credit. It needs its own ATTRIBUTION.md row.
 
+A case may deliberately have no film (for example, radiographs read as
+normal and the lesson is clinical reasoning). Its image is
+`{ "noFilm": { "label": "...", "detail": "..." }, "alt": "...", "views": [] }`
+with no src or attributionId, and no annotation pins. The film and
+question screens show the label and detail as a text panel in place of the
+film. The launch check accepts a no-film case only if its id is on the
+reviewed allowlist in tests/launchReadiness.test.ts.
+
 ## 2. Case screen flow (Learn mode, the core loop)
 States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
 1. FILM: X-ray fills width; pinch zoom + pan; brightness/contrast sliders

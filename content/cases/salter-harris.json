@@ -173,17 +173,12 @@
     "difficulty": 2,
     "history": "A 9-year-old boy inverts his ankle at recess and has lateral ankle swelling. Tenderness is maximal directly over the distal fibular physis, not over the anterior talofibular ligament or the tip of the lateral malleolus. He limps but pulses and sensation are intact. Ankle radiographs show soft tissue swelling with no fracture line, no physeal widening, and normal alignment.",
     "image": {
-      "src": "/images/salter-harris-003.webp",
-      "alt": "AP ankle, normal alignment, soft tissue swelling over distal fibula",
-      "views": [
-        {
-          "label": "AP",
-          "src": "/images/salter-harris-003.webp",
-          "alt": "AP ankle, normal alignment, soft tissue swelling over distal fibula",
-          "attributionId": "pending-salter-harris-003"
-        }
-      ],
-      "attributionId": "pending-salter-harris-003"
+      "noFilm": {
+        "label": "Radiographs read as normal",
+        "detail": "No film is shown for this case. The ankle series shows soft tissue swelling only, with no fracture line, no physeal widening, and normal alignment. Reason from the exam."
+      },
+      "alt": "No film shown; ankle radiographs read as normal apart from lateral soft tissue swelling",
+      "views": []
     },
     "questions": [
       {
@@ -242,8 +237,7 @@
       }
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {

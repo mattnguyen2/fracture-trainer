@@ -47,6 +47,9 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
       if (dupe) errors.push(`${where}: duplicate id, also in ${dupe}`);
       seenIds.set(c.id, `${pack.name}.json`);
 
+      if (c.image.noFilm && c.reveal.annotations.length > 0) {
+        errors.push(`${where}: a no-film case cannot have annotations (there is no film to pin them to)`);
+      }
       if (c.image.views.length > 0 && !c.image.views.some((v) => v.src === c.image.src)) {
         errors.push(`${where}: image.src "${c.image.src}" is not one of image.views`);
       }
@@ -59,12 +62,14 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
       }
 
       const t = c.reveal.teachingImage;
-      if (t && [c.image.src, ...c.image.views.map((v) => v.src)].includes(t.src)) {
+      const questionFilms = c.image.noFilm ? [] : [c.image, ...c.image.views];
+      if (t && questionFilms.some((f) => f.src === t.src)) {
         errors.push(`${where}: reveal.teachingImage "${t.src}" is also a question film; it must be reveal-only`);
       }
 
-      // Every film (primary + views + reveal-only teaching image): attribution row and file, unless still pending license check.
-      for (const f of [c.image, ...c.image.views, ...(t ? [t] : [])]) {
+      // Every film (primary + views + reveal-only teaching image): attribution row and file, unless still
+      // pending license check. A deliberate no-film case has no question films to check.
+      for (const f of [...questionFilms, ...(t ? [t] : [])]) {
         if (isPlaceholderAttribution(f.attributionId)) continue;
         const row = attrById.get(f.attributionId);
         if (!row) {
@@ -87,6 +92,11 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
 export function unattributedImages(imageSrcs: string[], attribution: AttributionRow[]): string[] {
   const files = new Set(attribution.flatMap((r) => r.files));
   return imageSrcs.filter((src) => !files.has(src));
+}
+
+/** Case ids that deliberately show no film (image.noFilm). The launch check accepts only an explicit allowlist. */
+export function noFilmCases(packs: PackFile[]): string[] {
+  return packs.flatMap((p) => (Array.isArray(p.data) ? (p.data as Case[]).filter((c) => c.image?.noFilm).map((c) => c.id) : []));
 }
 
 /** Case ids with any film (primary or view) still on the placeholder marker; launch is blocked until empty. */
