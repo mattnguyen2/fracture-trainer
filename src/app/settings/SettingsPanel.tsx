@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FieldToggle } from "@/components/FieldToggle";
+import { DecideModeSelector } from "@/components/DecideModeSelector";
 import { localDay } from "@/lib/dates";
-import { isFieldSettingOn, withFieldSetting } from "@/lib/field";
+import { decideModeOf, DEFAULT_DECIDE_MODE, withDecideMode } from "@/lib/field";
 import { exportFileName, exportProgress, parseImport, readProgress, writeProgress } from "@/lib/storage";
 import type { Progress } from "@/lib/types";
 
@@ -75,14 +75,14 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Learn</h2>
-        <FieldToggle
-          on={current ? isFieldSettingOn(current) : false}
-          onChange={(on) => {
-            const progress = withFieldSetting(readProgress(), on);
+        <DecideModeSelector
+          mode={current ? decideModeOf(current) : DEFAULT_DECIDE_MODE}
+          onChange={(mode) => {
+            const progress = withDecideMode(readProgress(), mode);
             writeProgress(progress);
             setCurrent(progress);
           }}
-          note="Cases with a field version swap the decide question for a resource-limited one and add Field notes to the reveal. Locate and classify do not change."
+          note="Applies to cases with a field version; the others always use the standard questions. Locate and classify never change."
         />
       </section>
 

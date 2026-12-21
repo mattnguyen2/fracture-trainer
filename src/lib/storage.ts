@@ -2,6 +2,7 @@
 // only readProgress/writeProgress touch the browser.
 
 import { APP_NAME } from "./brand";
+import { deriveStandardTrack } from "./field";
 import type { CaseProgress, FieldProgress, Progress } from "./types";
 
 export const STORAGE_KEY = "ft:v1";
@@ -63,14 +64,19 @@ export function migrate(raw: unknown): Progress {
       if (m) base.cases[id] = m;
     }
   }
-  if (r.field && typeof r.field === "object") {
-    const field: Record<string, FieldProgress> = {};
-    for (const [id, f] of Object.entries(r.field as Record<string, unknown>)) {
+  const track = (raw: unknown): Record<string, FieldProgress> | undefined => {
+    if (!raw || typeof raw !== "object") return undefined;
+    const out: Record<string, FieldProgress> = {};
+    for (const [id, f] of Object.entries(raw as Record<string, unknown>)) {
       const m = migrateField(f);
-      if (m) field[id] = m;
+      if (m) out[id] = m;
     }
-    if (Object.keys(field).length > 0) base.field = field;
-  }
+    return out;
+  };
+  const field = track(r.field);
+  if (field && Object.keys(field).length > 0) base.field = field;
+  // Standard track: stored since Paired Decide; older data derives it (all attempts minus field).
+  base.standard = track(r.standard) ?? deriveStandardTrack(base);
   if (r.settings && typeof r.settings === "object") base.settings = r.settings as Record<string, unknown>;
   return base;
 }
@@ -168,6 +174,9 @@ export function parseImport(text: string, knownCaseIds: Set<string>): ImportResu
     const field = Object.fromEntries(Object.entries(migrated.field).filter(([id]) => knownCaseIds.has(id)));
     if (Object.keys(field).length > 0) progress.field = field;
     else delete progress.field;
+  }
+  if (migrated.standard) {
+    progress.standard = Object.fromEntries(Object.entries(migrated.standard).filter(([id]) => knownCaseIds.has(id)));
   }
   return { ok: true, progress, cases: kept, dropped: total - kept };
 }

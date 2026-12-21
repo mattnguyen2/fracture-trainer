@@ -58,7 +58,7 @@ describe("storage migration", () => {
 });
 
 describe("learn flow", () => {
-  const key = (): [number, number, number] => [0, 1, 2];
+  const key = (): number[] => [0, 1, 2];
   const run = (s: FlowState, ...actions: FlowAction[]) => actions.reduce((st, a) => flowReducer(st, a, key), s);
 
   it("walks FILM -> Q1 -> Q2 -> Q3 -> REVEAL -> CONFIDENCE -> next FILM -> SUMMARY", () => {
@@ -80,7 +80,7 @@ describe("learn flow", () => {
       answers: [0, 3, 2],
       correct: [true, false, true],
       confidence: "fairly-sure",
-      field: false,
+      mode: "standard",
     });
     s = run(
       s,

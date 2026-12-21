@@ -2,12 +2,24 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CaseReveal, STEP_LABEL } from "@/components/CaseReveal";
-import { FieldToggle } from "@/components/FieldToggle";
+import { CaseReveal } from "@/components/CaseReveal";
+import { DecideModeSelector } from "@/components/DecideModeSelector";
 import { FilmViewer } from "@/components/FilmViewer";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
-import { answerKey, askedQuestions, isFieldSettingOn, recordFieldAttempt, usesField, withFieldSetting } from "@/lib/field";
+import {
+  answerKey,
+  askedQuestions,
+  caseMode,
+  decideModeOf,
+  isFieldQuestion,
+  orderIndex,
+  recordTracks,
+  schedulerCorrect,
+  stepLabel,
+  withDecideMode,
+  type DecideMode,
+} from "@/lib/field";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
@@ -134,11 +146,11 @@ export function LearnSession({ cases, credits }: Props) {
   }
 
   const { flow } = session;
-  const keyFor = (id: string, field: boolean) => answerKey(byId.get(id)!, field);
-  const fieldOn = isFieldSettingOn(session.progress);
-  const setFieldOn = (on: boolean) => {
+  const keyFor = (id: string, mode: DecideMode) => answerKey(byId.get(id)!, mode);
+  const decideMode = decideModeOf(session.progress);
+  const setDecideMode = (mode: DecideMode) => {
     // Re-read so a write from another tab is not overwritten; only the setting changes.
-    const progress = withFieldSetting(readProgress(), on);
+    const progress = withDecideMode(readProgress(), mode);
     writeProgress(progress);
     setSession((s) => (s ? { ...s, progress } : s));
   };
@@ -152,13 +164,15 @@ export function LearnSession({ cases, credits }: Props) {
     // Persist now, then auto-advance after a beat so the tap registers visually.
     const nextFlow = flowReducer(flow, { type: "confidence", confidence }, keyFor);
     const rec = nextFlow.records[nextFlow.records.length - 1];
-    let progress = recordAttempt(session.progress, rec.caseId, { correct: rec.correct, confidence }, session.today);
-    if (rec.field) progress = recordFieldAttempt(progress, rec.caseId, rec.correct);
+    // Paired: the scheduler sees the weaker of the two decide results, so a field miss resurfaces the case.
+    const correct = schedulerCorrect(rec.mode, rec.correct);
+    let progress = recordAttempt(session.progress, rec.caseId, { correct, confidence }, session.today);
+    progress = recordTracks(progress, rec.caseId, rec.mode, rec.correct);
     if (nextFlow.phase === "summary" && !session.review) progress = { ...progress, streak: updateStreak(progress.streak, session.today) };
     writeProgress(progress);
     setSession({ ...session, progress });
     // Confident and wrong: a facepalm plays during a slightly longer beat (buttons are already locked).
-    const bro = confidenceReaction({ correct: rec.correct, confidence });
+    const bro = confidenceReaction({ correct, confidence });
     setConfidenceBro(bro);
     setTimeout(() => {
       setSession((s) => (s ? { ...s, flow: nextFlow } : s));
@@ -183,7 +197,7 @@ export function LearnSession({ cases, credits }: Props) {
   const total = flow.caseIds.length;
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
-  const asked = askedQuestions(c, flow.field);
+  const asked = askedQuestions(c, flow.mode);
 
   return (
     <main ref={topRef} className="flex flex-col gap-4 px-4 pt-4 pb-6 scroll-mt-0">
@@ -193,7 +207,7 @@ export function LearnSession({ cases, credits }: Props) {
         </Link>
         <span>
           Case {flow.caseIndex + 1} of {total}
-          {flow.phase === "question" && ` · ${STEP_LABEL[flow.qIndex]}`}
+          {flow.phase === "question" && ` · ${stepLabel(flow.mode, flow.qIndex)}`}
         </span>
       </div>
 
@@ -204,15 +218,15 @@ export function LearnSession({ cases, credits }: Props) {
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </section>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
-          <FieldToggle
-            on={fieldOn}
-            onChange={setFieldOn}
-            note={fieldOn && !c.fieldVariant ? "No field version of this case yet. You get the standard questions." : undefined}
+          <DecideModeSelector
+            mode={decideMode}
+            onChange={setDecideMode}
+            note={decideMode !== "standard" && !c.fieldVariant ? "Field version of this case coming. Standard questions for now." : undefined}
           />
           <PrimaryButton
             onClick={() => {
               setAnswerMs([]);
-              dispatch({ type: "begin", field: usesField(c, fieldOn) });
+              dispatch({ type: "begin", mode: caseMode(c, decideMode) });
             }}
           >
             Begin questions
@@ -225,10 +239,10 @@ export function LearnSession({ cases, credits }: Props) {
           key={`${c.id}-${flow.qIndex}`}
           c={c}
           q={asked[flow.qIndex]}
-          setting={flow.field && flow.qIndex === 2 ? c.fieldVariant?.setting : undefined}
-          qIndex={flow.qIndex}
+          setting={isFieldQuestion(flow.mode, flow.qIndex) ? c.fieldVariant?.setting : undefined}
+          last={flow.qIndex === asked.length - 1}
           selected={flow.answers[flow.qIndex]}
-          order={session.order[c.id][flow.field && flow.qIndex === 2 ? 3 : flow.qIndex]}
+          order={session.order[c.id][orderIndex(flow.mode, flow.qIndex)]}
           films={films}
           first={first}
           credits={credits}
@@ -244,11 +258,11 @@ export function LearnSession({ cases, credits }: Props) {
       {flow.phase === "reveal" && (
         <RevealWithBro
           reaction={revealReaction(
-            asked.map((q, i) => flow.answers[i] === q.correctIndex) as [boolean, boolean, boolean],
+            schedulerCorrect(flow.mode, asked.map((q, i) => flow.answers[i] === q.correctIndex)),
             answerTime(answerMs),
           )}
         >
-          <CaseReveal c={c} answers={flow.answers as number[]} field={flow.field} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
+          <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
         </RevealWithBro>
       )}
 
@@ -306,9 +320,10 @@ function QuestionStep(props: {
   c: Case;
   /** The question as asked (Q3 may be the field variant). */
   q: Question;
-  /** Field setting line, shown above a field Q3. */
+  /** Field setting line, shown above a field decide question. */
   setting?: string;
-  qIndex: number;
+  /** Last question of the case: its button opens the reveal. */
+  last: boolean;
   selected: number | null;
   order: number[];
   films: Film[];
@@ -318,7 +333,7 @@ function QuestionStep(props: {
   onAnswer: (authoredIndex: number, ms: number) => void;
   onContinue: () => void;
 }) {
-  const { c, q, setting, qIndex, selected, order, films, first, credits, onAnswer, onContinue } = props;
+  const { c, q, setting, last, selected, order, films, first, credits, onAnswer, onContinue } = props;
   const answered = selected !== null;
   const shownAt = useRef(0);
   useEffect(() => {
@@ -367,7 +382,7 @@ function QuestionStep(props: {
               {right ? "Correct." : "Not quite."}
             </p>
             <p className="text-zinc-300">{q.explanation}</p>
-            <PrimaryButton onClick={onContinue}>{qIndex < 2 ? "Continue" : "See the reveal"}</PrimaryButton>
+            <PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>
           </div>
         )}
       </section>
@@ -405,14 +420,15 @@ function Summary({
     );
   }
 
-  const points = flow.records.reduce((s, r) => s + scoreCase(r.correct).points, 0);
+  const points = flow.records.reduce((s, r) => s + scoreCase(schedulerCorrect(r.mode, r.correct)).points, 0);
   const max = flow.records.length * MAX_CASE_POINTS;
   const byType = new Map<string, { n: number; right: number }>();
   for (const r of flow.records) {
     const t = byId.get(r.caseId)!.fractureType;
     const row = byType.get(t) ?? { n: 0, right: 0 };
     row.n += 1;
-    row.right += r.correct[1] && r.correct[2] ? 1 : 0;
+    const sc = schedulerCorrect(r.mode, r.correct);
+    row.right += sc[1] && sc[2] ? 1 : 0;
     byType.set(t, row);
   }
 

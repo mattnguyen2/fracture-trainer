@@ -178,7 +178,7 @@ export interface Streak {
   lastDay: string | null;
 }
 
-/** Field Setting attempts on one case, kept apart from the standard counts (Q3 was the field variant). */
+/** Attempts on one decide track (standard or field) for a case. */
 export interface FieldProgress {
   attempts: number;
   /** Attempts with classify and the field decide question both right. */
@@ -188,9 +188,11 @@ export interface FieldProgress {
 export interface Progress {
   version: 1;
   streak: Streak;
-  /** Every attempt, standard and field (the scheduler spaces the case on whichever Q3 was asked). */
+  /** Every attempt, any mode. The scheduler uses Q3 as asked; in paired mode, the weaker of the two. */
   cases: Record<string, CaseProgress>;
-  /** Optional, additive: the subset of attempts made with Field setting on. */
+  /** Standard decide track: attempts where the standard Q3 was asked (standard and paired). */
+  standard?: Record<string, FieldProgress>;
+  /** Field decide track: attempts where the field Q3 was asked (field and paired). */
   field?: Record<string, FieldProgress>;
   settings: Record<string, unknown>;
 }

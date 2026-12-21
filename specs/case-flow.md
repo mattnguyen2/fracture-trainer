@@ -100,15 +100,22 @@ States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
    Certain. One tap, then auto-advance.
 5. NEXT: next case or set summary (score, accuracy by type, streak).
 
-Field setting toggle (off by default; on the FILM screen and in Settings,
-stored in progress.settings.fieldSetting). With it off, nothing above
-changes. With it on, a case that has a fieldVariant swaps Q3 for the
-variant, shown under its setting line; Q1 and Q2 are unchanged. The choice
-is fixed when "Begin questions" is tapped, so Q3 never swaps mid-case. The
-REVEAL then adds a Field notes card under the science card (setting, what
-changes, what does not, one evidence line with its citation and grade, and
-a transfer trigger). Cases without a variant keep the standard questions.
-Rounds, Compare and Browse are unchanged.
+Decide mode (specs/paired-decide.md): Standard / Paired / Field, chosen on
+the FILM screen and in Settings, stored in progress.settings.decideMode.
+Default Paired; the old Field setting toggle, if on, maps to Field. Cases
+without a fieldVariant are always standard, with a note that a field
+version is coming. The mode is fixed when "Begin questions" is tapped.
+- Standard: Q1, Q2, Q3 as above.
+- Paired: Q1, Q2, Q3a standard decide, then Q3b field decide under its
+  setting line (fixed order). One confidence tap after Q3b. The REVEAL adds
+  a contrast line (same injury, different setting, different right answer:
+  both keys and why, built from the variant's first "what changes"
+  sentence) and the Field notes card.
+- Field: Q1, Q2, then the field decide question in place of Q3; the REVEAL
+  adds the Field notes card.
+Scheduling uses the weaker of the two decide results in Paired, so a miss on
+either one brings the case back tomorrow. Case points count decide only when
+both are right. Rounds, Compare and Browse are unchanged.
 
 Scoring: per-question correct/incorrect; case score = Q2+Q3 weighted most
 (classify + decide are the skills; Q1 is warm-up). Store per-case history:
@@ -135,11 +142,14 @@ inject today).
 - Due today count; "confident and wrong" list (the danger zone) with
   one-tap review.
 - Pack progress: seen/total per pack.
-- Field setting accuracy, tracked separately: field attempts are counted
-  in progress.field and kept out of the standard accuracy rows, overall
-  accuracy and weakness targeting. Shown per type for types with a field
-  variant, with the same 5-attempt minimum and weakest-type rule. The
-  scheduler still spaces the case on whichever Q3 was asked.
+- Two decide tracks, stored apart: progress.standard counts attempts where
+  the standard Q3 was asked (Standard and Paired), progress.field counts
+  attempts where the field Q3 was asked (Field and Paired), each judged on
+  classify plus its own decide answer. Standard accuracy rows, overall
+  accuracy and weakness targeting read the standard track; the Field
+  setting section reads the field track, per type, with the same 5-attempt
+  minimum and its own weakest type. Data from before the tracks were stored
+  derives the standard track once (all attempts minus field attempts).
 
 ## 5. Modes
 - Learn: flow above, untimed, full teaching reveal.

@@ -1,58 +1,141 @@
-// Field Setting layer (specs/underserved-field-setting.md Phase 1). Pure helpers: the toggle lives
-// in progress.settings, field attempts are counted apart from standard ones, and a case's field
-// variant (when it has one) replaces Q3 only. Q1 and Q2 never change.
+// Field Setting layer (specs/underserved-field-setting.md Phase 1) and Paired Decide
+// (specs/paired-decide.md). Pure helpers. The learner picks a decide mode; a case with a field
+// variant is asked in that mode, every other case in standard mode. Q1 and Q2 never change.
+//   standard: Q3 standard only.
+//   paired:   Q3a standard, then Q3b field (fixed order, so the contrast lands). The default.
+//   field:    Q3 field only.
 
 import type { Case, FieldProgress, Progress, Question } from "./types";
 
-/** progress.settings key for the toggle. Absent or anything but true means off (the default). */
-export const FIELD_SETTING_KEY = "fieldSetting";
+export type DecideMode = "standard" | "paired" | "field";
+export const DECIDE_MODES: DecideMode[] = ["standard", "paired", "field"];
+export const DEFAULT_DECIDE_MODE: DecideMode = "paired";
 
-export function isFieldSettingOn(progress: Progress): boolean {
-  return progress.settings[FIELD_SETTING_KEY] === true;
+/** progress.settings key for the mode. */
+export const DECIDE_MODE_KEY = "decideMode";
+/** Field Setting toggle key from before Paired Decide: true maps to field mode. */
+export const LEGACY_FIELD_SETTING_KEY = "fieldSetting";
+
+/** The learner's mode. Unset means paired; the old Field setting toggle, if on, means field. */
+export function decideModeOf(progress: Progress): DecideMode {
+  const m = progress.settings[DECIDE_MODE_KEY];
+  if (m === "standard" || m === "paired" || m === "field") return m;
+  if (progress.settings[LEGACY_FIELD_SETTING_KEY] === true) return "field";
+  return DEFAULT_DECIDE_MODE;
 }
 
-export function withFieldSetting(progress: Progress, on: boolean): Progress {
-  return { ...progress, settings: { ...progress.settings, [FIELD_SETTING_KEY]: on } };
+export function withDecideMode(progress: Progress, mode: DecideMode): Progress {
+  const settings: Record<string, unknown> = { ...progress.settings, [DECIDE_MODE_KEY]: mode };
+  delete settings[LEGACY_FIELD_SETTING_KEY];
+  return { ...progress, settings };
 }
 
-/** Whether this case is asked in its field version: toggle on and the case has a variant. */
-export function usesField(c: Case, on: boolean): boolean {
-  return on && !!c.fieldVariant;
+/** The mode this case is actually asked in: cases without a field variant are always standard. */
+export function caseMode(c: Case, mode: DecideMode): DecideMode {
+  return c.fieldVariant ? mode : "standard";
 }
 
-/** The decide question to ask: the field variant as a Question, or the standard Q3. */
-export function decideQuestion(c: Case, field: boolean): Question {
-  const v = c.fieldVariant;
-  if (!field || !v) return c.questions[2];
+/** The field variant as a decide Question. Caller checks c.fieldVariant. */
+export function fieldQuestion(c: Case): Question {
+  const v = c.fieldVariant!;
   return { kind: "decide", prompt: v.stem, options: v.options, correctIndex: v.correctIndex, explanation: v.explanation };
 }
 
-/** Q1..Q3 as asked: Q3 is the field variant when `field` is true. */
-export function askedQuestions(c: Case, field: boolean): [Question, Question, Question] {
-  return [c.questions[0], c.questions[1], decideQuestion(c, field)];
+/** Questions in the order asked: 3, or 4 in paired mode (standard Q3 then field Q3). */
+export function askedQuestions(c: Case, mode: DecideMode): Question[] {
+  const m = caseMode(c, mode);
+  const [q1, q2, q3] = c.questions;
+  if (m === "field") return [q1, q2, fieldQuestion(c)];
+  if (m === "paired") return [q1, q2, q3, fieldQuestion(c)];
+  return [q1, q2, q3];
+}
+
+/** Whether question i (in asked order) is the field decide question. */
+export function isFieldQuestion(mode: DecideMode, i: number): boolean {
+  return (mode === "field" && i === 2) || (mode === "paired" && i === 3);
+}
+
+/** Index into a case's per-question option shuffles ([3] is the field variant's). */
+export function orderIndex(mode: DecideMode, i: number): number {
+  return isFieldQuestion(mode, i) ? 3 : i;
+}
+
+/** Step label for question i in asked order. */
+export function stepLabel(mode: DecideMode, i: number): string {
+  if (i === 0) return "Locate";
+  if (i === 1) return "Classify";
+  if (mode === "paired") return i === 2 ? "Decide (standard)" : "Decide (field)";
+  return mode === "field" ? "Decide (field)" : "Decide";
 }
 
 /** Authored correctIndex per asked question. */
-export function answerKey(c: Case, field: boolean): [number, number, number] {
-  return askedQuestions(c, field).map((q) => q.correctIndex) as [number, number, number];
+export function answerKey(c: Case, mode: DecideMode): number[] {
+  return askedQuestions(c, mode).map((q) => q.correctIndex);
 }
 
-/** Count one field attempt (same correctness rule as the scheduler: classify and decide right). */
-export function recordFieldAttempt(progress: Progress, caseId: string, correct: [boolean, boolean, boolean]): Progress {
-  const prev: FieldProgress = progress.field?.[caseId] ?? { attempts: 0, correctCount: 0 };
-  const next: FieldProgress = { attempts: prev.attempts + 1, correctCount: prev.correctCount + (correct[1] && correct[2] ? 1 : 0) };
-  return { ...progress, field: { ...progress.field, [caseId]: next } };
+/**
+ * Q1, Q2, Q3 for the scheduler. In paired mode Q3 is the weaker of the two decide results, so a
+ * miss on either one (standard or field) brings the case back soon.
+ */
+export function schedulerCorrect(mode: DecideMode, correct: boolean[]): [boolean, boolean, boolean] {
+  const q3 = mode === "paired" ? correct[2] && correct[3] : correct[2];
+  return [correct[0], correct[1], q3];
 }
 
-/** Standard-only counts for a case: all attempts minus field attempts. */
+/** Case-level result per track (classify and that track's decide both right); undefined = not asked. */
+export function trackResults(mode: DecideMode, correct: boolean[]): { standard?: boolean; field?: boolean } {
+  if (mode === "paired") return { standard: correct[1] && correct[2], field: correct[1] && correct[3] };
+  if (mode === "field") return { field: correct[1] && correct[2] };
+  return { standard: correct[1] && correct[2] };
+}
+
+const bump = (prev: FieldProgress | undefined, ok: boolean): FieldProgress => ({
+  attempts: (prev?.attempts ?? 0) + 1,
+  correctCount: (prev?.correctCount ?? 0) + (ok ? 1 : 0),
+});
+
+/**
+ * Standard track counts derived from data written before tracks were stored explicitly: then
+ * every attempt was standard or field-only, so standard = all attempts minus field attempts.
+ */
+export function deriveStandardTrack(progress: Progress): Record<string, FieldProgress> {
+  const out: Record<string, FieldProgress> = {};
+  for (const [id, p] of Object.entries(progress.cases)) {
+    const f = progress.field?.[id];
+    const attempts = Math.max(0, p.attempts - (f?.attempts ?? 0));
+    if (attempts === 0) continue;
+    out[id] = { attempts, correctCount: Math.min(attempts, Math.max(0, p.correctCount - (f?.correctCount ?? 0))) };
+  }
+  return out;
+}
+
+/**
+ * Count one attempt on each track that was asked. Call after the scheduler's recordAttempt, on
+ * progress that came through storage migrate (which fills in progress.standard for older data).
+ */
+export function recordTracks(progress: Progress, caseId: string, mode: DecideMode, correct: boolean[]): Progress {
+  const r = trackResults(mode, correct);
+  const next: Progress = { ...progress };
+  if (r.standard !== undefined) next.standard = { ...progress.standard, [caseId]: bump(progress.standard?.[caseId], r.standard) };
+  if (r.field !== undefined) next.field = { ...progress.field, [caseId]: bump(progress.field?.[caseId], r.field) };
+  return next;
+}
+
+/** Standard track counts for a case. */
 export function standardCounts(progress: Progress, caseId: string): FieldProgress {
-  const p = progress.cases[caseId];
-  const f = progress.field?.[caseId];
-  if (!p) return { attempts: 0, correctCount: 0 };
-  return {
-    attempts: Math.max(0, p.attempts - (f?.attempts ?? 0)),
-    correctCount: Math.max(0, p.correctCount - (f?.correctCount ?? 0)),
-  };
+  const track = progress.standard ?? deriveStandardTrack(progress);
+  return track[caseId] ?? { attempts: 0, correctCount: 0 };
+}
+
+/** The contrast line on a paired reveal: same injury, different setting, different right answer because X. */
+export function contrastLine(c: Case): string | null {
+  const v = c.fieldVariant;
+  if (!v) return null;
+  const q = c.questions[2];
+  const changes = v.fieldNotes.changes;
+  const first = (changes.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? changes).replace(/[.!?]$/, "");
+  const because = /^[A-Z][a-z]/.test(first) ? first[0].toLowerCase() + first.slice(1) : first;
+  return `Same injury, different setting, different right answer. Standard: ${q.options[q.correctIndex]}. Field: ${v.options[v.correctIndex]}. Because ${because}.`;
 }
 
 // Cosmetic-variant check (validator). A variant must teach a different decision, not reword Q3.

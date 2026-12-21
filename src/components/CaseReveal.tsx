@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FilmViewer } from "@/components/FilmViewer";
-import { askedQuestions } from "@/lib/field";
+import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import type { Case, FieldVariant, ScienceCard } from "@/lib/types";
@@ -28,12 +28,13 @@ const PRIMARY =
  *
  * answers: authored-order answer per question, null = not asked (locate in Rounds).
  * Omit answers for study mode (Browse): each question's key and explanation are listed instead.
- * field: Q3 was the case's field variant (Learn with Field setting on); adds the Field notes card.
+ * mode: the decide mode the case was asked in (Learn). Field and paired add the Field notes card;
+ * paired also adds the contrast line. Omitted = standard (Rounds, Browse).
  */
 export function CaseReveal({
   c,
   answers,
-  field = false,
+  mode = "standard",
   films,
   first,
   credits,
@@ -43,7 +44,7 @@ export function CaseReveal({
 }: {
   c: Case;
   answers?: (number | null)[];
-  field?: boolean;
+  mode?: DecideMode;
   films: Film[];
   first: number;
   credits: Record<string, string>;
@@ -53,10 +54,11 @@ export function CaseReveal({
   continueLabel?: string;
 }) {
   const teaching = teachingFilmFor(c);
-  const fieldVariant = field ? c.fieldVariant : undefined;
+  const fieldVariant = mode !== "standard" ? c.fieldVariant : undefined;
+  const contrast = mode === "paired" ? contrastLine(c) : null;
   return (
     <>
-      {answers ? <AnswerRows c={c} answers={answers} field={!!fieldVariant} /> : <StudyAnswers c={c} />}
+      {answers ? <AnswerRows c={c} answers={answers} mode={fieldVariant ? mode : "standard"} /> : <StudyAnswers c={c} />}
 
       <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins withCredits />
 
@@ -84,6 +86,10 @@ export function CaseReveal({
           ))}
         </dl>
       </section>
+
+      {contrast && (
+        <p className="rounded-2xl border border-zinc-700 px-4 py-3 leading-snug text-zinc-200">{contrast}</p>
+      )}
 
       {fieldVariant && <FieldNotes v={fieldVariant} />}
 
@@ -113,12 +119,13 @@ export function CaseReveal({
   );
 }
 
-function AnswerRows({ c, answers, field }: { c: Case; answers: (number | null)[]; field: boolean }) {
-  const questions = askedQuestions(c, field);
-  const correct = questions.map((q, i) => answers[i] === q.correctIndex) as [boolean, boolean, boolean];
+function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[]; mode: DecideMode }) {
+  const questions = askedQuestions(c, mode);
+  const right = questions.map((q, i) => answers[i] === q.correctIndex);
   const asked = answers.map((a) => a !== null);
   // Points only mean something for a full Learn attempt; a Rounds review skipped locate.
-  const points = asked.every(Boolean) ? scoreCase(correct).points : null;
+  // Paired: decide earns its points only when both decide answers are right.
+  const points = asked.every(Boolean) ? scoreCase(schedulerCorrect(mode, right)).points : null;
   return (
     <>
       <div className="flex items-baseline justify-between">
@@ -131,18 +138,15 @@ function AnswerRows({ c, answers, field }: { c: Case; answers: (number | null)[]
       </div>
       <ul className="flex flex-col gap-1 text-sm">
         {questions.map((q, i) => (
-          <li key={q.kind} className="flex gap-2">
+          <li key={i} className="flex gap-2">
             {asked[i] ? (
-              <span className={correct[i] ? "text-emerald-400" : "text-rose-400"}>{correct[i] ? "✓" : "✗"}</span>
+              <span className={right[i] ? "text-emerald-400" : "text-rose-400"}>{right[i] ? "✓" : "✗"}</span>
             ) : (
               <span className="text-zinc-500" aria-label="not asked">
                 ·
               </span>
             )}
-            <span className="text-zinc-400">
-              {STEP_LABEL[i]}
-              {field && i === 2 ? " (field)" : ""}:
-            </span>
+            <span className="text-zinc-400">{stepLabel(mode, i)}:</span>
             <span>{q.options[q.correctIndex]}</span>
           </li>
         ))}

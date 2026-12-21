@@ -1,3 +1,4 @@
+import { deriveStandardTrack } from "@/lib/field";
 import { describe, expect, it } from "vitest";
 import { browseHref, browseItems, caseStatus, parsePackFilter, studyHref } from "@/lib/browse";
 import { isPlaceholderAttribution } from "@/lib/attribution";
@@ -78,7 +79,9 @@ describe("browse", () => {
 
 describe("progress export / import", () => {
   const known = new Set(["a", "b"]);
-  const progress: Progress = { version: 1, streak: { count: 4, lastDay: "2026-12-19" }, cases: { a: cp() }, settings: {} };
+  // Current shape: progress as stored since Paired Decide carries the standard decide track.
+  const base: Progress = { version: 1, streak: { count: 4, lastDay: "2026-12-19" }, cases: { a: cp() }, settings: {} };
+  const progress: Progress = { ...base, standard: deriveStandardTrack(base) };
 
   it("export round-trips through import unchanged", () => {
     const text = exportProgress(progress, "2026-12-19T10:00:00.000Z");

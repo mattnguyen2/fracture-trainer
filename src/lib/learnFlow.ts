@@ -1,40 +1,48 @@
-// Learn mode state machine (specs/case-flow.md §2):
-// FILM -> Q1 -> Q2 -> Q3 -> REVEAL -> CONFIDENCE -> NEXT (next case's FILM, or SUMMARY).
+// Learn mode state machine (specs/case-flow.md §2, specs/paired-decide.md):
+// FILM -> Q1 -> Q2 -> Q3 [-> Q3b in paired mode] -> REVEAL -> CONFIDENCE -> NEXT (next case's FILM, or SUMMARY).
 // Pure reducer: no clock, no storage. The component persists results on CONFIDENCE.
 
+import type { DecideMode } from "./field";
 import type { Confidence } from "./types";
 
 export type Phase = "film" | "question" | "reveal" | "confidence" | "summary";
 
 export interface CaseRecord {
   caseId: string;
-  /** Selected option per question, as an index in authored order. */
-  answers: [number, number, number];
-  correct: [boolean, boolean, boolean];
+  /** Selected option per asked question, as an index in authored order (4 in paired mode). */
+  answers: number[];
+  correct: boolean[];
   confidence: Confidence;
-  /** Q3 was the case's field variant (Field setting on). */
-  field: boolean;
+  /** The mode this case was asked in (standard for cases without a field variant). */
+  mode: DecideMode;
 }
 
 export interface FlowState {
   caseIds: string[];
   caseIndex: number;
   phase: Phase;
-  /** 0..2 while phase is "question". */
+  /** 0..answers.length-1 while phase is "question". */
   qIndex: number;
-  /** Authored-order answer per question for the current case; null until answered. */
+  /** Authored-order answer per asked question for the current case; null until answered. */
   answers: (number | null)[];
-  /** The current case is asked in its field version; fixed at "begin" so Q3 never swaps mid-case. */
-  field: boolean;
+  /** The current case's mode; fixed at "begin" so the questions never change mid-case. */
+  mode: DecideMode;
   records: CaseRecord[];
 }
 
 export type FlowAction =
-  /** field: ask this case's field variant as Q3 (toggle on and the case has one). */
-  | { type: "begin"; field?: boolean }
+  /** mode: the mode this case is asked in (caseMode: standard when it has no field variant). */
+  | { type: "begin"; mode?: DecideMode }
   | { type: "answer"; authoredIndex: number }
   | { type: "continue" }
   | { type: "confidence"; confidence: Confidence };
+
+/** Questions asked in a mode: paired adds the field decide question after the standard one. */
+export function questionCount(mode: DecideMode): number {
+  return mode === "paired" ? 4 : 3;
+}
+
+const blank = (mode: DecideMode): (number | null)[] => Array(questionCount(mode)).fill(null);
 
 export function initFlow(caseIds: string[]): FlowState {
   return {
@@ -42,22 +50,24 @@ export function initFlow(caseIds: string[]): FlowState {
     caseIndex: 0,
     phase: caseIds.length === 0 ? "summary" : "film",
     qIndex: 0,
-    answers: [null, null, null],
-    field: false,
+    answers: blank("standard"),
+    mode: "standard",
     records: [],
   };
 }
 
-/** correctIndexes: authored correctIndex for Q1..Q3 of the current case as asked (field Q3 when field). */
+/** correctIndexes: authored correctIndex per question of the current case as asked in `mode`. */
 export function flowReducer(
   state: FlowState,
   action: FlowAction,
-  correctIndexes: (caseId: string, field: boolean) => [number, number, number],
+  correctIndexes: (caseId: string, mode: DecideMode) => number[],
 ): FlowState {
   switch (action.type) {
-    case "begin":
+    case "begin": {
       if (state.phase !== "film") return state;
-      return { ...state, phase: "question", qIndex: 0, field: action.field === true };
+      const mode = action.mode ?? "standard";
+      return { ...state, phase: "question", qIndex: 0, mode, answers: blank(mode) };
+    }
 
     case "answer": {
       // Selecting locks the answer: a second tap on the same question is ignored.
@@ -70,23 +80,24 @@ export function flowReducer(
     case "continue":
       if (state.phase === "question") {
         if (state.answers[state.qIndex] === null) return state; // must answer first; no skipping
-        if (state.qIndex < 2) return { ...state, qIndex: state.qIndex + 1 };
+        if (state.qIndex < state.answers.length - 1) return { ...state, qIndex: state.qIndex + 1 };
         return { ...state, phase: "reveal" };
       }
       if (state.phase === "reveal") return { ...state, phase: "confidence" };
       return state;
 
     case "confidence": {
+      // One confidence tap per case, after the last decide question (paired included).
       if (state.phase !== "confidence") return state;
       const caseId = state.caseIds[state.caseIndex];
-      const key = correctIndexes(caseId, state.field);
-      const answers = state.answers as [number, number, number];
+      const key = correctIndexes(caseId, state.mode);
+      const answers = state.answers as number[];
       const record: CaseRecord = {
         caseId,
         answers,
-        correct: [answers[0] === key[0], answers[1] === key[1], answers[2] === key[2]],
+        correct: answers.map((a, i) => a === key[i]),
         confidence: action.confidence,
-        field: state.field,
+        mode: state.mode,
       };
       const records = [...state.records, record];
       const last = state.caseIndex >= state.caseIds.length - 1;
@@ -96,8 +107,8 @@ export function flowReducer(
         caseIndex: last ? state.caseIndex : state.caseIndex + 1,
         phase: last ? "summary" : "film",
         qIndex: 0,
-        answers: [null, null, null],
-        field: false,
+        answers: blank("standard"),
+        mode: "standard",
       };
     }
   }
