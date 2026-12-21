@@ -66,11 +66,15 @@ export function swStrategy(req: RequestInfo): Strategy {
   const u = new URL(req.url);
   if (u.origin !== req.origin) return "passthrough";
   if (u.pathname === "/sw.js") return "passthrough";
+  // Page-view counting (Vercel Web Analytics). Never saved: offline it should just not load.
+  // Its script can be served from another path, so any script outside the build files counts.
+  const isBuildFile = u.pathname.startsWith("/_next/static/");
+  if (u.pathname.startsWith("/_vercel/") || (u.pathname.endsWith(".js") && !isBuildFile)) return "passthrough";
   // Client-side navigation data. Varies by router-state headers, so never served from a cache;
   // when it fails offline, Next falls back to a full page load, which "page" answers.
   if (req.rsc || u.searchParams.has("_rsc")) return "passthrough";
   if (req.mode === "navigate") return "page";
-  if (u.pathname.startsWith("/_next/static/") || u.pathname.startsWith("/images/")) return "cache-first";
+  if (isBuildFile || u.pathname.startsWith("/images/")) return "cache-first";
   if (u.pathname.startsWith("/_next/")) return "passthrough";
   return "network-first";
 }

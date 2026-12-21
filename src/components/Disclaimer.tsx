@@ -7,6 +7,7 @@ export function Disclaimer() {
       <p>
         Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.
       </p>
+      <p className="mt-1">Page views are counted anonymously, without cookies. Your answers and progress stay on this device.</p>
       <p className="mt-1">
         <Link href="/attribution" className="underline underline-offset-2 hover:text-zinc-200">
           Image credits and licenses

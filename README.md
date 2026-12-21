@@ -12,7 +12,8 @@ and Decide, then get an annotated reveal with a science card and a one-line pear
 - **Browse**: every case by pack; study any case with the full reveal.
 - **Progress** and **Settings**: accuracy by type, the danger zone (confident and wrong), and progress export/import.
 
-No accounts, no ads, no tracking of individuals. Progress stays in your browser. Works offline
+No accounts, no ads, no tracking of individuals. Page views are counted with Vercel Web Analytics
+(no cookies, no custom events, query strings removed). Progress stays in your browser. Works offline
 after the first visit (installable PWA).
 
 ## Images and sources

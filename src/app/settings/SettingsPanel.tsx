@@ -94,8 +94,8 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Your progress</h2>
         <p className="text-zinc-300">
-          Progress lives only in this browser. No account, nothing sent anywhere. Export a copy to back it up or move
-          it to another device.
+          Progress lives only in this browser. No account, and your answers are never sent anywhere. Export a copy to
+          back it up or move it to another device.
         </p>
         <p className="rounded-2xl border border-zinc-800 px-4 py-3 text-zinc-200" aria-live="polite">
           {current
@@ -162,6 +162,16 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
 
         <p aria-live="polite" className="min-h-5 text-sm text-emerald-300">
           {status}
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Privacy</h2>
+        <p className="text-zinc-300">
+          We use Vercel Web Analytics to count which pages are opened. It sets no cookies. It sees the page address,
+          the site that linked here, your device and browser type, and your rough location, down to the city. It tells
+          visits apart with a temporary code that Vercel discards after 24 hours. It never sees your answers, scores or
+          streak.
         </p>
       </section>
     </main>

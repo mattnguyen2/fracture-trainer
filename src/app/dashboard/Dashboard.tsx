@@ -89,7 +89,7 @@ export function Dashboard({ cases, packs }: Props) {
           </section>
 
           <p className="text-sm text-zinc-400">
-            Progress is stored on this device only. Nothing is sent anywhere.
+            Progress is stored on this device only. Your answers and scores are never sent anywhere.
           </p>
         </>
       )}

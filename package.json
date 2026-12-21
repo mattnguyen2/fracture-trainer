@@ -11,6 +11,7 @@
     "check:launch": "LAUNCH_CHECK=1 vitest run tests/launchReadiness.test.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "2.0.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
