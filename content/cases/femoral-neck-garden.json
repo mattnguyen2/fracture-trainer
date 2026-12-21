@@ -135,7 +135,7 @@
           "Cannulated screw fixation"
         ],
         "correctIndex": 0,
-        "explanation": "This is a displaced femoral neck fracture (Garden III, partial contact) in an older adult, where fixation carries high rates of nonunion and avascular necrosis, so arthroplasty is favored. Total hip is preferred over hemiarthroplasty in an active, cognitively intact, independent patient because of better function and lower revision risk. Cannulated screws suit nondisplaced fractures. Nonoperative care in a displaced fracture predicts pain, immobility, and their complications. Surgery should be prompt once medically optimized; anticoagulation is managed perioperatively and does not change the implant choice."
+        "explanation": "This is a displaced femoral neck fracture (Garden III, partial contact) in an older adult, where fixation carries high rates of nonunion and avascular necrosis, so arthroplasty is favored. Total hip is favored for a fit, independently mobile, cognitively intact patient like this one because pain and function are modestly better. The large HEALTH trial found secondary procedures roughly equal between total hip and hemiarthroplasty, with more dislocations after total hip, so hemiarthroplasty fits frail, low-demand, or cognitively impaired patients better. Cannulated screws suit nondisplaced fractures. Nonoperative care in a displaced fracture predicts pain, immobility, and their complications. Surgery should be prompt once medically optimized; anticoagulation is managed perioperatively and does not change the implant choice."
       }
     ],
     "reveal": {
@@ -154,6 +154,10 @@
       {
         "label": "Source 1 for Displaced, age/physiology flips treatment",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6259691/"
+      },
+      {
+        "label": "HEALTH Investigators (Bhandari M et al). Total hip arthroplasty or hemiarthroplasty for hip fracture. N Engl J Med 2019;381:2199-2208",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31557429/"
       }
     ]
   },

@@ -5,7 +5,7 @@
     "fractureType": "distal-radius",
     "classificationSystem": "Colles vs Smith",
     "difficulty": 1,
-    "history": "A 68-year-old woman is evaluated in the emergency department after falling on her outstretched left hand at home. The wrist is swollen and deformed, and she has pain just proximal to the wrist joint. The skin is closed, fingers are pink with brisk capillary refill, and sensation is intact in all digits. She lives independently and has osteoporosis. PA and lateral wrist radiographs are shown.",
+    "history": "A 68-year-old woman is evaluated in the emergency department after falling on her outstretched left hand at home. The wrist is swollen and deformed, and she has pain just proximal to the wrist joint. The skin is closed, fingers are pink with brisk capillary refill, and sensation is intact in all digits. She lives independently and has osteoporosis. PA and lateral wrist radiographs are shown. After closed reduction and splinting, post-reduction films show radial shortening under 3 mm, less than 10 degrees of dorsal tilt, and no articular step-off.",
     "image": {
       "src": "/images/distal-radius-001.webp",
       "alt": "PA and lateral left wrist, distal radius fracture with dorsal displacement and ulnar styloid fracture",
@@ -54,7 +54,7 @@
           "Immediate plate fixation of the distal radius"
         ],
         "correctIndex": 0,
-        "explanation": "Many Colles fractures in older, lower-demand patients do well with closed treatment, elevation, and close radiographic follow-up to detect loss of reduction. Immediate plating is not required for every Colles fracture. Discharge without immobilization risks displacement and pain. Buddy taping does not immobilize the wrist."
+        "explanation": "Post-reduction alignment is acceptable (radial shortening under 3 mm, less than 10 degrees of dorsal tilt, no articular step-off), so closed treatment with elevation and close radiographic follow-up to catch loss of reduction is appropriate. In patients 65 and older, plating does not improve long-term function over casting. Immediate plating is not required for every Colles fracture. Discharge without immobilization risks displacement and pain. Buddy taping does not immobilize the wrist."
       }
     ],
     "reveal": {
@@ -154,6 +154,10 @@
       {
         "label": "Source 1 for Smith with median nerve symptoms",
         "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/29158"
+      },
+      {
+        "label": "Schroeder JD, Varacallo MA. Smith Fracture Review. StatPearls (NBK547714)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31613494/"
       }
     ]
   },

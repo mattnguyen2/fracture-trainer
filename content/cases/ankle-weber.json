@@ -24,7 +24,7 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Distal fibula below the joint line with medial injury",
+          "Distal fibula below the joint line, medial side uninjured",
           "Posterior malleolus",
           "Base of the fifth metatarsal",
           "Medial malleolus"
@@ -154,6 +154,10 @@
       {
         "label": "Source 1 for Weber B, test stability",
         "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      },
+      {
+        "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"
       }
     ]
   },
@@ -255,6 +259,10 @@
       {
         "label": "Source 1 for Maisonneuve trap",
         "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      },
+      {
+        "label": "Stufkens SA et al. Evidence-based treatment of Maisonneuve fractures. J Foot Ankle Surg 2011;50:62-7",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21172642/"
       }
     ]
   }
