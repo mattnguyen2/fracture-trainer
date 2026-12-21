@@ -5,12 +5,15 @@ import {
   parseRevealRequest,
   parseStoredRound,
   revealHref,
+  roundQuestions,
   roundReducer,
   shareText,
   summarizeRound,
   type RoundRecord,
   type RoundState,
 } from "@/lib/rounds";
+import { loadCases } from "@/lib/content";
+import { caseMode, DECIDE_MODES } from "@/lib/field";
 import type { Case } from "@/lib/types";
 
 function makeCase(id: string, fractureType: string, pending = false): Case {
@@ -71,12 +74,12 @@ describe("roundReducer", () => {
   const answer = (s: RoundState, i: number, t = 10) => roundReducer(s, { authoredIndex: i, elapsedSeconds: t }, key);
 
   it("classify then decide per case, records correctness and time, then done", () => {
-    let s = initRound(["x", "y"]);
+    let s = initRound(["x", "y"], ["standard", "standard"]);
     s = answer(s, 1);
-    expect(s).toMatchObject({ step: 1, caseIndex: 0, records: [] });
+    expect(s).toMatchObject({ pending: [1], caseIndex: 0, records: [] });
     s = answer(s, 3, 31.6);
-    expect(s.records[0]).toEqual({ caseId: "x", answers: [1, 3], correct: [true, false], seconds: 32 });
-    expect(s).toMatchObject({ step: 0, caseIndex: 1, done: false });
+    expect(s.records[0]).toEqual({ caseId: "x", mode: "standard", answers: [1, 3], correct: [true, false], seconds: 32 });
+    expect(s).toMatchObject({ pending: [], caseIndex: 1, done: false });
     s = answer(answer(s, 0), 0, 50);
     expect(s.done).toBe(true);
     expect(s.records[1]).toMatchObject({ caseId: "y", correct: [true, true], seconds: 50 });
@@ -84,16 +87,17 @@ describe("roundReducer", () => {
   });
 
   it("the soft timer never locks out: a slow answer still counts", () => {
-    const s = answer(answer(initRound(["x"]), 1), 2, 300);
+    const s = answer(answer(initRound(["x"], ["standard"]), 1), 2, 300);
     expect(s.records[0].correct).toEqual([true, true]);
     expect(s.records[0].seconds).toBe(300);
   });
 
-  it("empty round starts done", () => expect(initRound([]).done).toBe(true));
+  it("empty round starts done", () => expect(initRound([], []).done).toBe(true));
 });
 
 const rec = (caseId: string, c: [boolean, boolean], seconds: number): RoundRecord => ({
   caseId,
+  mode: "standard",
   answers: [0, 1],
   correct: c,
   seconds,
@@ -106,8 +110,9 @@ describe("summary and share card", () => {
     expect(summarizeRound(records)).toEqual({
       cases: 3,
       casesCorrect: 1,
-      classifyCorrect: 2,
-      decideCorrect: 1,
+      classify: { right: 2, asked: 3 },
+      standard: { right: 1, asked: 3 },
+      rural: { right: 0, asked: 0 },
       avgSeconds: 39,
       overLimit: 2,
     });
@@ -129,10 +134,11 @@ describe("review links into the Learn reveal", () => {
   const known = new Set(["ankle-weber-002"]);
 
   it("round-trips the case and answers; locate is not asked", () => {
-    const href = revealHref({ caseId: "ankle-weber-002", answers: [3, 0], correct: [false, true], seconds: 9 });
-    expect(href).toBe("/learn?reveal=ankle-weber-002&a=3,0");
+    const href = revealHref({ caseId: "ankle-weber-002", mode: "standard", answers: [3, 0], correct: [false, true], seconds: 9 });
+    expect(href).toBe("/learn?reveal=ankle-weber-002&m=standard&a=3,0");
     expect(parseRevealRequest(href.slice("/learn".length), known)).toEqual({
       caseId: "ankle-weber-002",
+      mode: "standard",
       answers: [null, 3, 0],
     });
   });
@@ -154,5 +160,61 @@ describe("parseStoredRound", () => {
     expect(parseStoredRound("[]", known)).toBeNull();
     expect(parseStoredRound(JSON.stringify([rec("zzz", [true, true], 1)]), known)).toBeNull();
     expect(parseStoredRound(JSON.stringify([{ ...good[0], answers: [1] }]), known)).toBeNull();
+  });
+});
+
+describe("setting: Standard clinical / Rural / Mixed", () => {
+  const cases = loadCases();
+  const withRural = cases.find((c) => c.fieldVariant)!;
+  const mixed: RoundRecord = { caseId: "a", mode: "paired", answers: [1, 2, 3], correct: [true, true, false], seconds: 40 };
+  const rural: RoundRecord = { caseId: "b", mode: "field", answers: [0, 1], correct: [true, true], seconds: 20 };
+
+  it("asks classify, then the decide question(s) of the setting", () => {
+    const prompts = (m: (typeof DECIDE_MODES)[number]) => roundQuestions(withRural, m).map((q) => q.prompt);
+    const [, classify, decide] = withRural.questions.map((q) => q.prompt);
+    const stem = withRural.fieldVariant!.stem;
+    expect(prompts("standard")).toEqual([classify, decide]);
+    expect(prompts("field")).toEqual([classify, stem]);
+    expect(prompts("paired")).toEqual([classify, decide, stem]);
+  });
+
+  it("every live case is playable in every setting, and one without a rural version asks standard", () => {
+    for (const c of cases) for (const m of DECIDE_MODES) {
+      const mode = caseMode(c, m);
+      const qs = roundQuestions(c, mode);
+      const key = qs.map((q) => q.correctIndex);
+      let s = initRound([c.id], [mode]);
+      for (const k of key) s = roundReducer(s, { authoredIndex: k, elapsedSeconds: 5 }, () => key);
+      expect(s.done, `${c.id} ${m}`).toBe(true);
+      expect(s.records[0]).toMatchObject({ mode, answers: key });
+      expect(s.records[0].correct.every(Boolean)).toBe(true);
+      expect(parseStoredRound(JSON.stringify(s.records), new Set([c.id]))).toEqual(s.records);
+      if (!c.fieldVariant) expect(qs).toEqual(c.questions.slice(1));
+    }
+  });
+
+  it("a mixed case is right only when all three answers are, and the decides are scored apart", () => {
+    const s = summarizeRound([mixed, rural, rec("c", [true, false], 10)]);
+    expect(s).toMatchObject({ casesCorrect: 1, classify: { right: 3, asked: 3 }, standard: { right: 1, asked: 2 }, rural: { right: 1, asked: 2 } });
+    const text = shareText([mixed, rural]);
+    expect(text).toContain("(classify 2/2, standard decide 1/1, rural decide 1/2)");
+    expect(text).toContain("🟨🟩");
+    expect(shareText([rural])).toContain("(classify 1/1, rural decide 1/1)");
+  });
+
+  it("review links carry the mode, so the reveal explains what was asked", () => {
+    const known = new Set(["a"]);
+    const href = revealHref(mixed);
+    expect(href).toBe("/learn?reveal=a&m=paired&a=1,2,3");
+    expect(parseRevealRequest(href.slice("/learn".length), known)).toEqual({ caseId: "a", mode: "paired", answers: [null, 1, 2, 3] });
+    // Links from before the setting applied have no mode.
+    expect(parseRevealRequest("?reveal=a&a=1,2", known)).toEqual({ caseId: "a", mode: "standard", answers: [null, 1, 2] });
+    expect(parseRevealRequest("?reveal=a&m=junk&a=1,2", known)?.mode).toBe("standard");
+  });
+
+  it("a stored round needs a mode and the matching number of answers", () => {
+    const known = new Set(["a"]);
+    const bad = [{ ...mixed, mode: undefined }, { ...mixed, mode: "field" }, { ...mixed, answers: [1, 2] }, { ...mixed, correct: [true, true] }];
+    for (const b of bad) expect(parseStoredRound(JSON.stringify([b]), known)).toBeNull();
   });
 });

@@ -3,7 +3,7 @@ import { SETTING_LABEL, type DecideMode } from "@/lib/field";
 
 /**
  * The learner's setting (Standard clinical / Rural / Mixed), shown in one place on every screen that
- * starts a case: at the top, under the header, before the case. Changed only in Settings.
+ * starts a case or a round: at the top, under the header, before the case. Changed only in Settings.
  */
 export function SettingLine({ mode, note }: { mode: DecideMode; note?: string }) {
   return (
@@ -18,5 +18,15 @@ export function SettingLine({ mode, note }: { mode: DecideMode; note?: string })
       </div>
       {note && <p className="pb-1 leading-snug text-zinc-500">{note}</p>}
     </div>
+  );
+}
+
+/** The rural scenario, shown above a rural decide question. */
+export function RuralSetting({ setting }: { setting: string }) {
+  return (
+    <p className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm leading-snug text-zinc-300">
+      <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Rural setting</span>
+      {setting}
+    </p>
   );
 }

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FilmViewer } from "@/components/FilmViewer";
+import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { teaserOf } from "@/lib/dashboard";
+import { caseMode, decideModeOf, isFieldQuestion, stepLabel, type DecideMode } from "@/lib/field";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
 import {
   buildRound,
@@ -12,15 +14,17 @@ import {
   LAST_ROUND_KEY,
   parseStoredRound,
   revealHref,
-  ROUND_QUESTIONS,
+  roundQuestions,
   roundReducer,
   shareText,
   SOFT_LIMIT_SECONDS,
   summarizeRound,
   type RoundRecord,
   type RoundState,
+  type Tally,
 } from "@/lib/rounds";
 import { permutation } from "@/lib/shuffle";
+import { readProgress } from "@/lib/storage";
 import type { Case } from "@/lib/types";
 
 interface Props {
@@ -29,8 +33,9 @@ interface Props {
 
 type View =
   | { kind: "loading" }
-  | { kind: "intro" }
-  | { kind: "case"; round: RoundState; order: Record<string, [number[], number[]]> }
+  | { kind: "intro"; mode: DecideMode }
+  /** order: caseId -> option shuffle per asked question. */
+  | { kind: "case"; round: RoundState; order: Record<string, number[][]> }
   | { kind: "summary"; records: RoundRecord[] };
 
 /** Brief highlight of the tapped option before moving on, so the tap registers. */
@@ -50,22 +55,21 @@ export function RoundsSession({ cases }: Props) {
       ? parseStoredRound(sessionStorage.getItem(LAST_ROUND_KEY), new Set(byId.keys()))
       : null;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage and the query string are browser-only
-    setView(stored ? { kind: "summary", records: stored } : { kind: "intro" });
+    setView(stored ? { kind: "summary", records: stored } : intro());
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
   }, []);
 
+  // The setting is read when a round starts and holds for the whole round.
   const start = () => {
+    const mode = decideModeOf(readProgress());
     const ids = buildRound(cases, Math.random);
-    const order: Record<string, [number[], number[]]> = {};
-    for (const id of ids) {
-      const c = byId.get(id)!;
-      order[id] = [
-        permutation(c.questions[ROUND_QUESTIONS[0]].options.length, Math.random),
-        permutation(c.questions[ROUND_QUESTIONS[1]].options.length, Math.random),
-      ];
-    }
+    const modes = ids.map((id) => caseMode(byId.get(id)!, mode));
+    const order: Record<string, number[][]> = {};
+    ids.forEach((id, i) => {
+      order[id] = roundQuestions(byId.get(id)!, modes[i]).map((q) => permutation(q.options.length, Math.random));
+    });
     window.history.replaceState(null, "", "/rounds");
-    setView({ kind: "case", round: initRound(ids), order });
+    setView({ kind: "case", round: initRound(ids, modes), order });
   };
 
   const finish = (records: RoundRecord[]) => {
@@ -80,7 +84,10 @@ export function RoundsSession({ cases }: Props) {
   };
 
   if (view.kind === "loading") return <p className="px-4 pt-10 text-zinc-400">Loading Rounds…</p>;
-  if (view.kind === "intro") return <Intro count={buildRound(cases, () => 0).length} onStart={start} />;
+  if (view.kind === "intro") {
+    const ids = buildRound(cases, () => 0);
+    return <Intro count={ids.length} mode={view.mode} someStandardOnly={cases.some((c) => !c.fieldVariant)} onStart={start} />;
+  }
   if (view.kind === "summary") return <Summary records={view.records} byId={byId} onNewRound={start} />;
   return (
     <CaseScreen
@@ -88,15 +95,9 @@ export function RoundsSession({ cases }: Props) {
       round={view.round}
       order={view.order}
       byId={byId}
-      onQuit={() => setView({ kind: "intro" })}
+      onQuit={() => setView(intro())}
       onAnswer={(authoredIndex, elapsedSeconds) => {
-        const keyFor = (id: string) => {
-          const c = byId.get(id)!;
-          return [c.questions[ROUND_QUESTIONS[0]].correctIndex, c.questions[ROUND_QUESTIONS[1]].correctIndex] as [
-            number,
-            number,
-          ];
-        };
+        const keyFor = (id: string, mode: DecideMode) => roundQuestions(byId.get(id)!, mode).map((q) => q.correctIndex);
         const next = roundReducer(view.round, { authoredIndex, elapsedSeconds }, keyFor);
         if (next.done) finish(next.records);
         else setView({ ...view, round: next });
@@ -105,7 +106,15 @@ export function RoundsSession({ cases }: Props) {
   );
 }
 
-function Intro({ count, onStart }: { count: number; onStart: () => void }) {
+const intro = (): View => ({ kind: "intro", mode: decideModeOf(readProgress()) });
+
+const CALLS: Record<DecideMode, string> = {
+  standard: "Two calls per film: classify, then decide.",
+  field: "Two calls per film: classify, then decide in a rural setting.",
+  paired: "Three calls per film: classify, decide in a standard clinical setting, then decide in a rural one.",
+};
+
+function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode: DecideMode; someStandardOnly: boolean; onStart: () => void }) {
   return (
     <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
       <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
@@ -115,9 +124,13 @@ function Intro({ count, onStart }: { count: number; onStart: () => void }) {
         <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Rounds</p>
         <h1 className="mt-1 text-2xl font-semibold leading-tight">Quick fire, like questions on rounds.</h1>
       </div>
+      <SettingLine
+        mode={mode}
+        note={mode !== "standard" && someStandardOnly ? "A few cases have no rural version yet. They ask the standard clinical question." : undefined}
+      />
       <ul className="flex flex-col gap-2 text-zinc-300">
         <li>{count} cases, mixed across fracture types.</li>
-        <li>Two calls per film: classify, then decide.</li>
+        <li>{CALLS[mode]}</li>
         <li>Aim for {SOFT_LIMIT_SECONDS} seconds a case. The clock never locks you out.</li>
         <li>No feedback until the end. Then review any case in full.</li>
       </ul>
@@ -142,14 +155,16 @@ function CaseScreen({
   onQuit,
 }: {
   round: RoundState;
-  order: Record<string, [number[], number[]]>;
+  order: Record<string, number[][]>;
   byId: Map<string, Case>;
   onAnswer: (authoredIndex: number, elapsedSeconds: number) => void;
   onQuit: () => void;
 }) {
   const c = byId.get(round.caseIds[round.caseIndex])!;
   const films = filmsFor(c);
-  const q = c.questions[ROUND_QUESTIONS[round.step]];
+  const mode = round.modes[round.caseIndex];
+  const step = round.pending.length;
+  const q = roundQuestions(c, mode)[step];
   const [chosen, setChosen] = useState<number | null>(null);
   const startedAt = useRef(0);
   const [elapsed, setElapsed] = useState(0);
@@ -163,10 +178,10 @@ function CaseScreen({
     return () => clearInterval(t);
   }, []);
 
-  // Moving from classify to decide keeps the film; bring the new question into view.
+  // Moving on to a decide question keeps the film; bring the new question into view.
   useEffect(() => {
-    if (round.step === 1) questionRef.current?.scrollIntoView({ block: "nearest" });
-  }, [round.step]);
+    if (step > 0) questionRef.current?.scrollIntoView({ block: "nearest" });
+  }, [step]);
 
   /** tappedAt: the click's event.timeStamp, on the same clock as performance.now(). */
   const tap = (authored: number, tappedAt: number) => {
@@ -186,7 +201,7 @@ function CaseScreen({
           Quit
         </button>
         <span>
-          Case {round.caseIndex + 1} of {round.caseIds.length} · {round.step === 0 ? "Classify" : "Decide"}
+          Case {round.caseIndex + 1} of {round.caseIds.length} · {stepLabel(mode, step + 1)}
         </span>
       </div>
       <SoftTimer elapsed={elapsed} />
@@ -195,11 +210,12 @@ function CaseScreen({
       </section>
       <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
       <section ref={questionRef} className="flex scroll-mt-4 flex-col gap-2">
+        {isFieldQuestion(mode, step + 1) && <RuralSetting setting={c.fieldVariant!.setting} />}
         <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
         <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
-          {order[c.id][round.step].map((authored) => (
+          {order[c.id][step].map((authored) => (
             <button
-              key={`${round.step}-${authored}`}
+              key={`${step}-${authored}`}
               type="button"
               disabled={chosen !== null}
               aria-pressed={chosen === authored}
@@ -278,12 +294,13 @@ function Summary({
           {s.casesCorrect}
           <span className="text-xl text-zinc-500">/{s.cases} cases right</span>
         </p>
-        <p className="mt-1 text-sm text-zinc-500">A case is right when classify and decide are both right.</p>
+        <p className="mt-1 text-sm text-zinc-500">A case is right when every answer on it is right.</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 text-center">
-        <Stat label="Classify" value={`${s.classifyCorrect}/${s.cases}`} />
-        <Stat label="Decide" value={`${s.decideCorrect}/${s.cases}`} />
+      <div className={`grid gap-2 text-center ${s.standard.asked && s.rural.asked ? "grid-cols-2" : "grid-cols-3"}`}>
+        <Stat label="Classify" value={score(s.classify)} />
+        {s.standard.asked > 0 && <Stat label={s.rural.asked ? "Standard decide" : "Decide"} value={score(s.standard)} />}
+        {s.rural.asked > 0 && <Stat label="Rural decide" value={score(s.rural)} />}
         <Stat label="Avg time" value={`${s.avgSeconds}s`} sub={s.overLimit ? `${s.overLimit} over ${SOFT_LIMIT_SECONDS}s` : undefined} />
       </div>
 
@@ -330,6 +347,8 @@ function Summary({
   );
 }
 
+const score = (t: Tally) => `${t.right}/${t.asked}`;
+
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-2xl border border-zinc-800 px-2 py-3">
@@ -341,6 +360,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 }
 
 function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Case }) {
+  const questions = roundQuestions(c, r.mode);
   return (
     <li className="rounded-2xl border border-zinc-800 p-4">
       <div className="flex items-baseline justify-between gap-3">
@@ -353,12 +373,11 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
       </div>
       <p className="mt-1 text-sm text-zinc-400">{teaserOf(c.history)}</p>
       <dl className="mt-3 flex flex-col gap-2 text-sm">
-        {ROUND_QUESTIONS.map((qi, k) => {
-          const q = c.questions[qi];
+        {questions.map((q, k) => {
           const right = r.correct[k];
           return (
-            <div key={qi}>
-              <dt className="text-xs uppercase tracking-wider text-zinc-500">{k === 0 ? "Classify" : "Decide"}</dt>
+            <div key={k}>
+              <dt className="text-xs uppercase tracking-wider text-zinc-500">{stepLabel(r.mode, k + 1)}</dt>
               <dd className="mt-0.5 flex gap-2">
                 <span className={right ? "text-emerald-400" : "text-rose-400"}>{right ? "✓" : "✗"}</span>
                 <span>
@@ -374,8 +393,11 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
       <details className="mt-3">
         <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Why</summary>
         <div className="mt-2 flex flex-col gap-2 text-sm text-zinc-300">
-          {ROUND_QUESTIONS.map((qi) => (
-            <p key={qi}>{c.questions[qi].explanation}</p>
+          {questions.map((q, k) => (
+            <p key={k}>
+              <span className="block text-xs uppercase tracking-wider text-zinc-500">{stepLabel(r.mode, k + 1)}</span>
+              {q.explanation}
+            </p>
           ))}
         </div>
       </details>

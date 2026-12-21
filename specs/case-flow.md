@@ -115,7 +115,8 @@ version is coming. The mode is fixed when "Begin questions" is tapped.
   adds the Field notes card.
 Scheduling uses the weaker of the two decide results in Paired, so a miss on
 either one brings the case back tomorrow. Case points count decide only when
-both are right. Rounds, Compare and Browse are unchanged.
+both are right. Rounds follows the same setting (§5). Compare and Browse are
+unchanged.
 
 Scoring: per-question correct/incorrect; case score = Q2+Q3 weighted most
 (classify + decide are the skills; Q1 is warm-up). Store per-case history:
@@ -156,6 +157,11 @@ inject today).
 - Rounds: 10 cases, 45s/case soft timer (visual only, no lockout),
   Q2+Q3 only, no explanations until end summary with per-case review
   links into Learn reveal. Shareable score card (text summary; no account).
+  The setting (Standard clinical / Rural / Mixed) is read when the round
+  starts: Standard clinical asks the standard decide, Rural the rural one,
+  Mixed both (standard first). A case with no rural version asks the
+  standard one. The summary scores the two decides apart, and its
+  explanations and review links match the questions that were asked.
 - Browse: two layers, both bookmarkable and saved for offline use. This is
   the SEO/share surface.
   - Reference pages, one per classification system, at /browse/<slug>

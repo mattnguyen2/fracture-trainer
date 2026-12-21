@@ -29,8 +29,8 @@ const PRIMARY =
  *
  * answers: authored-order answer per question, null = not asked (locate in Rounds).
  * Omit answers for study mode (Browse): each question's key and explanation are listed instead.
- * mode: the decide mode the case was asked in (Learn). Field and paired add the Field notes card;
- * paired also adds the contrast line. Omitted = standard (Rounds, Browse).
+ * mode: the decide mode the case was asked in (Learn, Rounds). Field and paired add the Field notes card;
+ * paired also adds the contrast line. Omitted = standard (Browse).
  */
 export function CaseReveal({
   c,

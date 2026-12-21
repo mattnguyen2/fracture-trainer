@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
-import { SettingLine } from "@/components/SettingLine";
+import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
 import {
@@ -130,6 +130,7 @@ export function LearnSession({ cases, credits }: Props) {
         <CaseReveal
           c={rc}
           answers={revealOnly.answers}
+          mode={revealOnly.mode}
           films={rFilms}
           first={primaryFilmIndex(rc, rFilms)}
           credits={credits}
@@ -339,12 +340,7 @@ function QuestionStep(props: {
     <>
       <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} compact />
       <section className="flex flex-col gap-3">
-        {setting && (
-          <p className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm leading-snug text-zinc-300">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Rural setting</span>
-            {setting}
-          </p>
-        )}
+        {setting && <RuralSetting setting={setting} />}
         <h2 className="pt-1 text-xl font-semibold leading-snug">{q.prompt}</h2>
         <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
           {order.map((authored) => {
