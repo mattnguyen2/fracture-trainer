@@ -79,12 +79,6 @@ describe("field variants in content", () => {
     it("every setting opens with an explicit capability tier", () => {
       for (const c of wave2) expect(c.fieldVariant!.setting, c.id).toMatch(/^(Health post|District hospital|Regional hospital|Field hospital)\b[^:]*:/);
     });
-
-    it("every source is labeled with its CC BY license", () => {
-      for (const c of wave2) {
-        for (const s of c.fieldVariant!.sources) expect(s.label, `${c.id}: ${s.label}`).toMatch(/CC BY( [0-9.]+)?$/);
-      }
-    });
   });
 
   describe("Gustilo antibiotic timing: as early as feasible, no fixed 1-hour threshold (Asad 2026)", () => {

@@ -222,12 +222,17 @@
       "fieldNotes": {
         "changes": "Without CT the step cannot be measured here, so the trip is for imaging and a surgeon, planned in days rather than made as an emergency. Her nearly closed physis takes growth arrest off the top of the worry list.",
         "unchanged": "A displaced Tillaux fracture with an articular step needs anatomic reduction and fixation, and weight-bearing waits until a surgeon has seen the CT.",
-        "evidence": "A prospective physeal fracture study notes that many patients were approaching skeletal maturity, where any growth arrest is likely to matter less clinically.",
+        "evidence": "In a cadaver model of Tillaux fractures, plain radiographs and CT were each within 1 mm of the true displacement only about half the time, and CT was more sensitive for displacement over 2 mm, the usual threshold for reduction.",
         "evidenceSource": 0,
         "transferTrigger": "Rising pain, numb toes or a tense, swollen ankle despite the splint mean she should go today, and so does any wound over the fracture, which makes it an open injury."
       },
       "evidenceGrade": "D",
       "sources": [
+        {
+          "label": "Horn et al 2001, radiographs versus CT for juvenile Tillaux fractures, cadaver study (PMID 11242242)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11242242/",
+          "pmid": "11242242"
+        },
         {
           "label": "Hooper et al 2024, risk factors for growth arrest after pediatric physeal fractures, prospective cohort (PMID 38792486), CC BY 4.0",
           "url": "https://pubmed.ncbi.nlm.nih.gov/38792486/",
@@ -353,16 +358,28 @@
         "No support needed; send him home with no follow-up plan"
       ],
       "correctIndex": 0,
-      "explanation": "He can walk, the tenderness sits only over the distal fibula, and there is no deformity: whatever a film showed, a sprain or a hidden type I injury, the treatment would be the same removable support and walking as able. On MRI after normal ankle films in children, a type I fibular physeal fracture turned up in only 2 of 100. MRI did find other injuries in that series, which is why a child who is not improving at a week does get imaged. A cast with no walking is more burden than either diagnosis needs, and sending him home with no plan leaves the rare child who does not improve without a next step.",
+      "explanation": "He can walk, the tenderness sits only over the distal fibula, and there is no deformity: whatever a film showed, a sprain or a hidden type I injury, the treatment would be the same removable support and walking as able. That exam fits the Low Risk Ankle Rule, which in a six-center trial in children cut ankle films sharply without missing a high-risk fracture. On MRI after normal ankle films in children, a type I fibular physeal fracture turned up in only 2 of 100. MRI did find other injuries in that series, which is why a child who is not improving at a week does get imaged. A cast with no walking is more burden than either diagnosis needs, and sending him home with no plan leaves the rare child who does not improve without a next step.",
       "fieldNotes": {
         "changes": "The film is a paid trip, so the exam decides whether it is needed, and a walking child tender only over the distal fibula can skip it. The review at a week replaces the film as the safety net.",
         "unchanged": "Sprain and occult type I injury get the same care: removable support, walking as able, and review if not improving.",
-        "evidence": "In 100 children and adolescents who had MRI after ankle trauma with negative radiographs, a Salter-Harris type I fracture of the distal fibula was found in 2, and ligament injuries were the most common finding.",
+        "evidence": "In a six-center controlled trial in 2151 children, applying the Low Risk Ankle Rule cut ankle radiography by about 22 percentage points and missed no high-risk fracture (sensitivity 100%, 95% CI 85.4 to 100%).",
         "evidenceSource": 0,
         "transferTrigger": "Make the trip for films if he cannot take four steps, if there is tenderness over the tibia or the inner ankle, if the ankle is deformed, or if he is not clearly better in a week."
       },
-      "evidenceGrade": "D",
+      "evidenceGrade": "B",
       "sources": [
+        {
+          "label": "Boutis et al 2013, Low Risk Ankle Rule implementation in six emergency departments, controlled trial of 2151 children (PMID 23939215)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23939215/",
+          "pmid": "23939215",
+          "doi": "10.1503/cmaj.122050"
+        },
+        {
+          "label": "Dowling et al 2009, Ottawa Ankle Rules in children, meta-analysis of 12 studies (PMID 19187397)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19187397/",
+          "pmid": "19187397",
+          "doi": "10.1111/j.1553-2712.2008.00333.x"
+        },
         {
           "label": "Tumen et al 2025, MRI findings in pediatric ankle trauma with negative radiographs, 100 patients (PMID 40954486), CC BY 4.0",
           "url": "https://pubmed.ncbi.nlm.nih.gov/40954486/",

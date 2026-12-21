@@ -344,16 +344,28 @@
         "Remove the splint early; a small fragment does not need fixing"
       ],
       "correctIndex": 0,
-      "explanation": "This is the one scaphoid fracture where a cast is not a fair trade: a displaced proximal pole depends on blood that enters from the far end of the bone, and it has the highest rates of nonunion and avascular necrosis. The trip is worth its cost, but it is a planned trip for fixation in the coming days, not a night emergency. Casting for 12 weeks first spends the weeks when fixation is most straightforward, and a small proximal fragment is a reason to fix, not to ignore.",
+      "explanation": "This is the one scaphoid fracture where a cast is not a fair trade: a displaced proximal pole depends on blood that enters from the far end of the bone, about a third of proximal fractures fail to unite without surgery in pooled data, and displacement makes a cast fail more often still. The trip is worth its cost, but it is a planned trip for fixation in the coming days, not a night emergency. Casting for 12 weeks first spends the weeks when fixation is most straightforward, and a small proximal fragment is a reason to fix, not to ignore.",
       "fieldNotes": {
         "changes": "The cast that suits a nondisplaced waist fracture is the wrong economy here, so the family's money goes to the trip. It is a planned journey in the coming days, with the wrist splinted until then.",
         "unchanged": "A displaced proximal pole fracture is fixed with a headless compression screw, because its blood supply makes it the scaphoid fracture least likely to heal on its own.",
-        "evidence": "The SWIFFT trial protocol notes that scaphoid nonunion, left untreated, almost invariably leads to arthritis, which is why a fracture at high risk of nonunion is fixed rather than watched.",
+        "evidence": "In pooled data, about 34% of acute proximal scaphoid fractures went on to nonunion without surgery (relative risk 7.5 against more distal fractures), and displaced scaphoid fractures were about 4 times more likely than undisplaced ones to fail in a cast.",
         "evidenceSource": 0,
         "transferTrigger": "If the trip keeps slipping, send the CT images to the hand surgeon by phone so they can set the date: weeks in a cast are not neutral for this fragment."
       },
-      "evidenceGrade": "D",
+      "evidenceGrade": "B",
       "sources": [
+        {
+          "label": "Eastley et al 2013, union rates after proximal scaphoid fractures, meta-analysis (PMID 22736744)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22736744/",
+          "pmid": "22736744",
+          "doi": "10.1177/1753193412451424"
+        },
+        {
+          "label": "Singh et al 2012, displaced scaphoid waist fractures, meta-analyses of comparative studies (PMID 22424701)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22424701/",
+          "pmid": "22424701",
+          "doi": "10.1016/j.injury.2012.02.012"
+        },
         {
           "label": "Dias et al 2016, SWIFFT trial protocol, cast versus fixation for scaphoid waist fractures (PMID 27260639), CC BY 4.0",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27260639/",

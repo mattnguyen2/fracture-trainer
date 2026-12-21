@@ -203,7 +203,7 @@
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: X-ray and a handheld Doppler, no CT, no vascular or orthopedic surgeon, and the trauma center is 3 hours away by road.",
+      "setting": "District hospital: X-ray and a handheld Doppler with a blood pressure cuff, no CT, no vascular or orthopedic surgeon, and the trauma center is 3 hours away by road.",
       "constraints": [
         "imaging-is-a-trip",
         "no-orthopedics",
@@ -217,16 +217,28 @@
         "Reduce and cast here, then recheck the pulse in the morning"
       ],
       "correctIndex": 0,
-      "explanation": "A weak pulse next to a medial plateau fracture is a warning, not reassurance: an artery can be badly injured even when the fracture looks minor on film, and he also has a peroneal nerve deficit. Without CT angiography here, the safe move is to splint the leg, mark where the pulses are felt, and send him now to a center that can image and repair a vessel. Waiting for the pulse to disappear means waiting for ischemia, and time to restoring flow is one of the factors that decides whether the leg is saved. A clinic visit or a cast here leaves a possible arterial injury unmanaged.",
+      "explanation": "A weak pulse next to a medial plateau fracture is a warning, not reassurance: an artery can be badly injured even when the fracture looks minor on film, and he also has a peroneal nerve deficit. Without CT angiography here, the safe move is to splint the leg, mark where the pulses are felt, and send him now to a center that can image and repair a vessel. The Doppler and a cuff give you an ankle-brachial index to send with him: in a prospective knee dislocation series, an index below 0.90 found every arterial injury that needed surgery. Whatever the number, he still leaves now, because nobody here can treat an unstable medial plateau fracture with a nerve deficit. Waiting for the pulse to disappear means waiting for ischemia, and time to restoring flow is one of the factors that decides whether the leg is saved. A clinic visit or a cast here leaves a possible arterial injury unmanaged.",
       "fieldNotes": {
-        "changes": "There is no CT angiography here, so the decision to transfer rests on the exam, and a weak pulse is enough. Marking the pulses gives the receiving team a baseline to compare against.",
+        "changes": "There is no CT angiography here, so the decision to transfer rests on the exam, and a weak pulse is enough. Marking the pulses and measuring an ankle-brachial index give the receiving team a baseline to compare against.",
         "unchanged": "A medial plateau fracture with a weak pulse and a peroneal deficit is a limb threat until a vascular team proves otherwise.",
-        "evidence": "In a decade of civilian vascular trauma, time from injury to restoring flow was among the critical factors for outcome; a case report documents popliteal artery transection with only a minimally displaced plateau fracture.",
+        "evidence": "In a prospective series of 38 knee dislocations, an ankle-brachial index below 0.90 identified all 11 arterial injuries that needed surgery and none were found at 0.90 or above; a systematic review found vascular injury in about 18% of knee dislocations.",
         "evidenceSource": 0,
         "transferTrigger": "A foot that turns pale or cool, a pulse that fades, or growing calf pain on the road mean the leg is losing blood flow or a compartment is filling: call ahead so the vascular team is waiting."
       },
-      "evidenceGrade": "D",
+      "evidenceGrade": "C",
       "sources": [
+        {
+          "label": "Mills et al 2004, ankle-brachial index for arterial injury after knee dislocation, prospective study of 38 (PMID 15211135)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15211135/",
+          "pmid": "15211135",
+          "doi": "10.1097/01.ta.0000068995.63201.0b"
+        },
+        {
+          "label": "Medina et al 2014, vascular and nerve injury after knee dislocation, systematic review (PMID 24554457)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24554457/",
+          "pmid": "24554457",
+          "doi": "10.1007/s11999-014-3511-3"
+        },
         {
           "label": "Jaha et al 2012, a decade of civilian vascular trauma in Kosovo, retrospective series (PMID 22817978), CC BY 2.0",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22817978/",
