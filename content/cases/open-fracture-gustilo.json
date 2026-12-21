@@ -48,13 +48,13 @@
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Cefazolin within 1 hour, saline dressing, splint, tetanus booster, urgent orthopedics",
+          "Cefazolin as early as feasible, saline dressing, splint, tetanus booster, urgent orthopedics",
           "Cefazolin plus gentamicin plus metronidazole",
           "Emergency department irrigation, exploration, and primary closure",
           "No antibiotics because the wound is tiny"
         ],
         "correctIndex": 0,
-        "explanation": "Early gram-positive cover, photograph once, sterile saline dressing, splint, and formal debridement are correct, with a tetanus booster for a tetanus-prone wound over 5 years. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
+        "explanation": "Give gram-positive cover as early as feasible: delay is not known to be safe, but pooled data cannot support an exact time threshold such as 1 hour. Gram-positive cover, photograph once, sterile saline dressing, splint, and formal debridement are correct, with a tetanus booster for a tetanus-prone wound over 5 years. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
       }
     ],
     "reveal": {
@@ -66,7 +66,7 @@
         "healing": "Debridement within 24 hours, fixation as appropriate, low infection risk.",
         "missRisk": "Dismissing a small wound as not open."
       },
-      "pearl": "Small wound still means open fracture. Antibiotics within one hour."
+      "pearl": "Small wound still means open fracture. Antibiotics as early as feasible."
     },
     "tags": [
       "wave2"
@@ -83,6 +83,10 @@
       {
         "label": "Ventura et al 2024 Gustilo I forearm, CC BY 4.0",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456662/"
+      },
+      {
+        "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/"
       }
     ],
     "fieldVariant": {

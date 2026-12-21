@@ -50,6 +50,15 @@ describe("field variants in content", () => {
     expect(fieldVariantCases(packs).sort()).toEqual(["ankle-weber-001", "distal-radius-001", "open-fracture-gustilo-001"]);
   });
 
+  it("gustilo-001 teaches antibiotics as early as feasible, not a fixed 1-hour threshold (Asad 2026)", () => {
+    const g = byId.get("open-fracture-gustilo-001")!;
+    const text = JSON.stringify({ q: g.questions[2].options, pearl: g.reveal.pearl });
+    expect(text).not.toMatch(/within (1|one) hour/i);
+    expect(g.questions[2].options[g.questions[2].correctIndex]).toMatch(/as early as feasible/);
+    expect(g.reveal.pearl).toMatch(/as early as feasible/);
+    expect(g.sources.some((s) => s.url.includes("43066384"))).toBe(true);
+  });
+
   it("every variant source carries a PMID or DOI", () => {
     for (const c of cases.filter((x) => x.fieldVariant)) {
       for (const s of c.fieldVariant!.sources) expect(s.pmid || s.doi, `${c.id}: ${s.label}`).toBeTruthy();
