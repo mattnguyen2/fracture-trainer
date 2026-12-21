@@ -66,6 +66,8 @@ export function swStrategy(req: RequestInfo): Strategy {
   const u = new URL(req.url);
   if (u.origin !== req.origin) return "passthrough";
   if (u.pathname === "/sw.js") return "passthrough";
+  // The private stats page and its data are never saved on a device.
+  if (u.pathname === "/stats" || u.pathname.startsWith("/api/")) return "passthrough";
   // Page-view counting (Vercel Web Analytics). Never saved: offline it should just not load.
   // Its script can be served from another path, so any script outside the build files counts.
   const isBuildFile = u.pathname.startsWith("/_next/static/");

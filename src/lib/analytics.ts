@@ -14,6 +14,7 @@ export function pageViewOnly(event: OutgoingEvent): OutgoingEvent | null {
   if (event.type !== "pageview") return null;
   try {
     const u = new URL(event.url);
+    if (u.pathname === "/stats") return null; // the owner checking the numbers is not traffic
     return { type: "pageview", url: u.origin + u.pathname };
   } catch {
     return null;

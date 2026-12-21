@@ -16,6 +16,10 @@ No accounts, no ads, no tracking of individuals. Page views are counted with Ver
 (no cookies, no custom events, query strings removed). Progress stays in your browser. Works offline
 after the first visit (installable PWA).
 
+## Private stats
+`/stats` shows 30 days of page views, visitors and referrers behind a password. It needs the server
+variables in `.env.example`; without them it stays shut.
+
 ## Images and sources
 Every image is public domain or openly licensed and has a row in [ATTRIBUTION.md](ATTRIBUTION.md).
 Every case carries its sources in `content/cases/*.json`.
