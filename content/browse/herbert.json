@@ -152,20 +152,22 @@
     ]
   },
   "exampleCaseIds": [
+    "scaphoid-001",
+    "scaphoid-002",
     "scaphoid-003"
   ],
   "exampleCases": [
     {
       "id": "scaphoid-001",
       "classification": "Suspected occult fracture (not yet classifiable)",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "Jarraya et al 2013 Fig. 3b negative scaphoid view, CC BY 3.0 (attr-0130)."
     },
     {
       "id": "scaphoid-002",
       "classification": "Herbert B2, nondisplaced",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "James Heilman, Wikimedia Commons, CC BY-SA 4.0 (attr-0131)."
     },
     {
       "id": "scaphoid-003",

@@ -7,7 +7,7 @@
   "overview": "Salter-Harris classifies fractures in children by which parts of the growing bone the line crosses: physis, metaphysis, and epiphysis. Types I and II stay out of the joint; types III and IV enter the epiphysis and the joint; type V is a crush of the physis. Higher types generally carry more risk of growth disturbance and joint incongruity, but risk also depends on the site, displacement, and energy, so the type is a starting point rather than a prognosis.",
   "keyFacts": {
     "mnemonic": "SALTR: Straight across (I), Above (II), Lower (III), Through (IV), Rammed (V).",
-    "occultTypeI": "A nondisplaced type I injury often has normal radiographs. Tenderness over the physis in a child is treated as a fracture until proven otherwise.",
+    "occultTypeI": "Radiograph-negative lateral ankle injuries in children were long presumed to be Salter-Harris I fractures of the distal fibula. MRI studies show these are rare (about 3% in the largest series); most are ligament injuries or bone bruises, and a removable brace with self-paced return works for both.",
     "articularStep": "Intra-articular types (III, IV) usually need anatomic reduction; displacement or step over about 2 mm is a common fixation threshold.",
     "followUp": "Physeal injuries with growth risk need follow-up for at least a year, longer for high-risk sites or displaced injuries."
   },
@@ -40,10 +40,11 @@
         "lineCrosses": "Physis only",
         "jointInvolved": "No",
         "growthRisk": "Generally low",
-        "managementImplication": "Immobilization; often diagnosed clinically when films are normal",
+        "managementImplication": "Immobilization when displaced or clearly physeal; at the distal fibula with normal films, treat as a likely sprain with a removable brace",
         "sourceLabels": [
           "Cepela et al. Classifications In Brief: Salter-Harris Classification (PMC)",
-          "StatPearls: Salter-Harris Fracture (PubMed)"
+          "StatPearls: Salter-Harris Fracture (PubMed)",
+          "Boutis et al 2016, radiograph-negative lateral ankle injuries in children (PubMed)"
         ]
       },
       {
@@ -101,10 +102,10 @@
   "pearls": [
     "Type II exits into metaphysis. The triangular fragment is the tell.",
     "Tillaux is type III. Articular step over 2 mm needs anatomic fixation.",
-    "In a child, physeal tenderness is a fracture until proven otherwise."
+    "Normal films plus physeal tenderness at the distal fibula is usually a sprain, rarely Salter-Harris I. Brace it and let them walk."
   ],
   "pitfalls": [
-    "Calling an ankle sprain in a child without palpating the physis.",
+    "Casting and restricting every radiograph-negative pediatric ankle injury as a presumed Salter-Harris I, when most are sprains.",
     "Repeated forceful reductions of a type II fracture days after injury, which risk physeal damage.",
     "Missing the coronal metaphyseal component that turns a Tillaux into a triplane fracture.",
     "Assuming low type means no growth risk at high-risk sites such as the distal femur."
@@ -120,14 +121,15 @@
     ]
   },
   "exampleCaseIds": [
+    "salter-harris-001",
     "salter-harris-002"
   ],
   "exampleCases": [
     {
       "id": "salter-harris-001",
       "classification": "Salter-Harris II",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "Hellerhoff, Wikimedia Commons, CC BY-SA 4.0 (attr-0132)."
     },
     {
       "id": "salter-harris-002",
@@ -137,15 +139,16 @@
     },
     {
       "id": "salter-harris-003",
-      "classification": "Presumed nondisplaced Salter-Harris I",
+      "classification": "Radiograph-negative lateral ankle injury: sprain or occult Salter-Harris I",
       "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "note": "No licensed film yet. Taught as a radiograph-negative sprain versus occult type I reasoning case."
     }
   ],
   "uncertainties": [
     "Type II is the most common type, but reported proportions vary with the cohort studied, so no single percentage is taught here.",
     "Growth disturbance risk depends on site and displacement as much as type; some sites have higher arrest rates for type II than for type III.",
-    "Recommended follow-up length varies from about 1 year to skeletal maturity depending on risk."
+    "Recommended follow-up length varies from about 1 year to skeletal maturity depending on risk.",
+    "How often a radiograph-negative distal fibular injury is truly physeal depends on the imaging used; older teaching presumed Salter-Harris I, while MRI cohorts find it uncommon."
   ],
   "sources": [
     {
@@ -163,6 +166,10 @@
     {
       "label": "Royal Children's Hospital ankle fracture guideline",
       "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/ankle_emergency/"
+    },
+    {
+      "label": "Boutis et al 2016, radiograph-negative lateral ankle injuries in children (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26747077/"
     }
   ]
 }

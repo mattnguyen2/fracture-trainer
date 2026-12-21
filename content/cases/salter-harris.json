@@ -5,19 +5,19 @@
     "fractureType": "physis",
     "classificationSystem": "Salter-Harris",
     "difficulty": 1,
-    "history": "An 11-year-old boy falls on an outstretched hand skateboarding and has dorsal wrist swelling and deformity. Sensation, pulses, and finger motion are intact and the skin is closed. Radiographs show the distal radial epiphysis displaced dorsally, with the fracture line traversing the physis and exiting the dorsal metaphysis, leaving a triangular metaphyseal fragment attached to the epiphysis. The joint surface is intact.",
+    "history": "A 9-year-old boy falls on an outstretched hand skateboarding and has dorsal wrist swelling and deformity. Sensation, pulses, and finger motion are intact and the skin is closed. Radiographs show the distal radial epiphysis displaced dorsally, with the fracture line traversing the physis and exiting the dorsal metaphysis, leaving a triangular metaphyseal fragment attached to the epiphysis. The joint surface is intact.",
     "image": {
-      "src": "/images/salter-harris-001.webp",
+      "src": "/images/wrist-203.webp",
       "alt": "AP and lateral wrist, distal radius physeal fracture with metaphyseal fragment",
       "views": [
         {
-          "label": "AP",
-          "src": "/images/salter-harris-001.webp",
+          "label": "AP / lateral",
+          "src": "/images/wrist-203.webp",
           "alt": "AP and lateral wrist, distal radius physeal fracture with metaphyseal fragment",
-          "attributionId": "pending-salter-harris-001"
+          "attributionId": "attr-0132"
         }
       ],
-      "attributionId": "pending-salter-harris-001"
+      "attributionId": "attr-0132"
     },
     "questions": [
       {
@@ -69,8 +69,7 @@
       "pearl": "Type II exits into metaphysis. The triangular fragment is the tell."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {
@@ -189,51 +188,51 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which structure is fractured?",
+        "prompt": "Which of the following best describes the injury?",
         "options": [
-          "Anterior talofibular ligament",
-          "Distal fibular physis, clinically localized",
-          "Distal tibial epiphysis",
-          "Base of fifth metatarsal"
+          "Lateral ligaments or distal fibular physis",
+          "Anterolateral distal tibial epiphysis",
+          "Base of the fifth metatarsal",
+          "Proximal fibula"
         ],
-        "correctIndex": 1,
-        "explanation": "Point tenderness exactly over the physis in a skeletally immature child localizes a presumed physeal injury. Ligament, tibial epiphysis, and fifth metatarsal tenderness would be elsewhere."
+        "correctIndex": 0,
+        "explanation": "Lateral swelling with tenderness over the distal fibula and normal films localizes the injury to the lateral ankle, but the exam cannot separate a sprain from an occult physeal injury. A Tillaux fragment of the anterolateral tibial epiphysis shows on film, fifth metatarsal tenderness is on the foot, and the proximal fibula is not tender."
       },
       {
         "kind": "classify",
         "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Presumed nondisplaced Salter-Harris I",
+          "Sprain or occult Salter-Harris I",
           "Salter-Harris II with metaphyseal fragment",
           "Juvenile Tillaux, Salter-Harris III",
-          "Fracture ruled out by normal radiographs"
+          "Definite Salter-Harris I fracture"
         ],
         "correctIndex": 0,
-        "explanation": "A nondisplaced type I injury is often radiographically occult and diagnosed clinically. Type II needs a metaphyseal fragment, Tillaux involves distal tibial epiphysis, and normal films do not rule out physeal injury."
+        "explanation": "With normal films the injury cannot be classified with certainty. In MRI studies of children with this exact presentation, a true Salter-Harris I of the distal fibula was rare (about 3% in one series and 2 of 100 in another), and most had ligament injuries or bone bruises. Type II needs a metaphyseal fragment on film, Tillaux is a distal tibial injury, and calling it a definite Salter-Harris I overstates what the film and exam show."
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Discharge as an ankle sprain without follow-up",
-          "Splint or boot, protected weight-bearing, and recheck in 7 to 10 days",
-          "Stress radiographs to prove physeal injury",
-          "Immediate open reduction and internal fixation"
+          "Removable brace or boot, weight-bearing as tolerated",
+          "Below-knee cast, non-weight-bearing, recheck in 1 week",
+          "MRI of the ankle before discharge",
+          "Discharge without support or return precautions"
         ],
-        "correctIndex": 1,
-        "explanation": "Immobilize, protect weight-bearing, and recheck, with growth follow-up and return precautions. Discharge as a sprain misses physeal injury, stress views can aggravate it, and surgery is not indicated for a nondisplaced occult injury."
+        "correctIndex": 0,
+        "explanation": "Sprain and occult type I injury are managed the same way: a removable brace or boot, weight-bearing as tolerated, and self-paced return, with review if not improving. Children treated this way recover as well as those immobilized. Casting and non-weight-bearing add burden without benefit, MRI does not change management, and discharge without support or precautions leaves the rare child who fails to improve without a plan."
       }
     ],
     "reveal": {
       "annotations": [],
       "scienceCard": {
-        "mechanism": "Inversion injury in a child, physis weaker than ligament.",
-        "stability": "Nondisplaced and extra-articular, stable in a splint or boot.",
-        "bloodSupply": "Low arrest risk at distal fibula, but follow-up still required.",
-        "healing": "Heals in weeks; confirm tenderness resolves and growth stays symmetric.",
-        "missRisk": "Diagnosing sprain in a child with physeal point tenderness."
+        "mechanism": "Inversion injury in a child; both the lateral ligaments and the distal fibular physis are at risk, and MRI shows the ligaments fail far more often.",
+        "stability": "Stable: no displacement and a congruent mortise.",
+        "bloodSupply": "The distal fibular physis is a low growth-arrest site.",
+        "healing": "Most children are back to full activity within about 4 weeks with a brace and self-paced return.",
+        "missRisk": "Overtreating with casts and restrictions, or missing a different injury (Tillaux, fifth metatarsal, proximal fibula) by not examining the whole ankle and foot."
       },
-      "pearl": "In a child, physeal tenderness is a fracture until proven otherwise."
+      "pearl": "Normal films plus physeal tenderness is usually a sprain, rarely Salter-Harris I. Brace it and let them walk."
     },
     "tags": [
       "wave2",
@@ -247,6 +246,18 @@
       {
         "label": "Salter-Harris review",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
+      },
+      {
+        "label": "Boutis et al 2016, radiograph-negative lateral ankle injuries in children, JAMA Pediatr",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26747077/"
+      },
+      {
+        "label": "Boutis et al 2007, removable brace versus cast for low-risk pediatric ankle fractures, Pediatrics",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17545357/"
+      },
+      {
+        "label": "Tumen et al 2025, MRI findings in pediatric ankle trauma with negative radiographs, BMC Musculoskelet Disord",
+        "url": "https://doi.org/10.1186/s12891-025-09155-0"
       }
     ]
   }

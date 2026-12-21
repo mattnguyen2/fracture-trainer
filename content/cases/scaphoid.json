@@ -5,19 +5,19 @@
     "fractureType": "scaphoid",
     "classificationSystem": "Herbert",
     "difficulty": 2,
-    "history": "A 22-year-old man falls on an outstretched hand snowboarding and presents the next day with radial wrist pain and mild swelling. There is tenderness in the anatomical snuffbox and over the scaphoid tubercle, and axial loading of the thumb reproduces pain. Sensation and pulses are intact. Dedicated scaphoid radiographs show no fracture line and normal carpal alignment.",
+    "history": "A 26-year-old man presents the day after being assaulted with radial wrist pain and mild swelling. There is tenderness in the anatomical snuffbox and over the scaphoid tubercle, and axial loading of the thumb reproduces pain. Sensation and pulses are intact. Dedicated scaphoid radiographs show no fracture line and normal carpal alignment.",
     "image": {
-      "src": "/images/scaphoid-001.webp",
-      "alt": "Scaphoid series wrist radiographs, no visible fracture line, normal alignment",
+      "src": "/images/wrist-201.webp",
+      "alt": "Scaphoid view wrist radiograph, no visible fracture line, normal alignment",
       "views": [
         {
-          "label": "AP",
-          "src": "/images/scaphoid-001.webp",
-          "alt": "Scaphoid series wrist radiographs, no visible fracture line, normal alignment",
-          "attributionId": "pending-scaphoid-001"
+          "label": "Scaphoid view",
+          "src": "/images/wrist-201.webp",
+          "alt": "Scaphoid view wrist radiograph, no visible fracture line, normal alignment",
+          "attributionId": "attr-0130"
         }
       ],
-      "attributionId": "pending-scaphoid-001"
+      "attributionId": "attr-0130"
     },
     "questions": [
       {
@@ -69,8 +69,7 @@
       "pearl": "Snuffbox tenderness plus negative films means immobilize and image again."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {
@@ -89,19 +88,19 @@
     "fractureType": "scaphoid",
     "classificationSystem": "Herbert",
     "difficulty": 2,
-    "history": "A 24-year-old collegiate soccer player falls on an outstretched right hand during a match. She has radial wrist pain, snuffbox tenderness, and pain with axial thumb loading. Sensation and pulses are intact. Radiographs and CT show a complete transverse scaphoid waist fracture with less than 1 mm displacement, no comminution, and normal scapholunate alignment. She wants the fastest safe return and accepts surgical risk after counseling.",
+    "history": "A 24-year-old collegiate soccer player falls on an outstretched left hand during a match. She has radial wrist pain, snuffbox tenderness, and pain with axial thumb loading. Sensation and pulses are intact. Radiographs show a complete transverse scaphoid waist fracture without visible displacement, no comminution, and normal scapholunate alignment. She wants the fastest safe return and accepts surgical risk after counseling.",
     "image": {
-      "src": "/images/scaphoid-002.webp",
-      "alt": "PA ulnar deviation wrist, transverse scaphoid waist fracture, minimal displacement",
+      "src": "/images/wrist-202.webp",
+      "alt": "PA wrist, transverse scaphoid waist fracture, minimal displacement",
       "views": [
         {
-          "label": "AP",
-          "src": "/images/scaphoid-002.webp",
-          "alt": "PA ulnar deviation wrist, transverse scaphoid waist fracture, minimal displacement",
-          "attributionId": "pending-scaphoid-002"
+          "label": "PA",
+          "src": "/images/wrist-202.webp",
+          "alt": "PA wrist, transverse scaphoid waist fracture, minimal displacement",
+          "attributionId": "attr-0131"
         }
       ],
-      "attributionId": "pending-scaphoid-002"
+      "attributionId": "attr-0131"
     },
     "questions": [
       {
@@ -153,8 +152,7 @@
       "pearl": "Nondisplaced waist: cast is standard, screw is a shared decision for demand."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {

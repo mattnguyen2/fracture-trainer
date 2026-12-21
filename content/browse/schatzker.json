@@ -168,7 +168,7 @@
       "id": "tibial-plateau-schatzker-003",
       "classification": "Schatzker VI",
       "imageStatus": "licensed",
-      "note": "PlaTiF dataset patient 040 AP knee, CC BY 4.0 (attr-0120); film patient demographics differ from the teaching stem."
+      "note": "PlaTiF dataset patient 040 AP knee, CC BY 4.0 (attr-0120); stem matches the film patient (62-year-old man, right knee)."
     }
   ],
   "uncertainties": [

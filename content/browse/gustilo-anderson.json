@@ -124,7 +124,9 @@
     ]
   },
   "exampleCaseIds": [
-    "open-fracture-gustilo-001"
+    "open-fracture-gustilo-001",
+    "open-fracture-gustilo-002",
+    "open-fracture-gustilo-003"
   ],
   "exampleCases": [
     {
@@ -136,14 +138,14 @@
     {
       "id": "open-fracture-gustilo-002",
       "classification": "Gustilo-Anderson type IIIB",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "Gao et al 2024 Fig. 1a, CC BY 4.0 (attr-0127); the source reports a Gustilo IIIB injury."
     },
     {
       "id": "open-fracture-gustilo-003",
       "classification": "Gustilo-Anderson type IIIC",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "Ali et al 2024 Figs. 1 and 2 (radiograph and CT angiography), CC BY 4.0 (attr-0128, attr-0129); the source reports Gustilo IIIC."
     }
   ],
   "uncertainties": [

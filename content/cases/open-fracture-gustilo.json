@@ -92,32 +92,32 @@
     "fractureType": "open-fracture",
     "classificationSystem": "Gustilo-Anderson",
     "difficulty": 3,
-    "history": "A 38-year-old man is struck by a car while riding a motorcycle. He has a 16 cm anteromedial leg wound with road debris, crushed muscle, exposed tibial cortex, and periosteal stripping. Pedal pulses and sensation are intact and compartments are tense without pain on passive stretch. Radiographs show a comminuted segmental tibial shaft fracture. After operative debridement, viable local tissue cannot cover the exposed bone.",
+    "history": "A 19-year-old man has his right leg caught in industrial machinery. He has a 16 cm anteromedial leg wound with gross contamination, crushed muscle, exposed tibial cortex, and periosteal stripping. Pedal pulses and sensation are intact and compartments are tense without pain on passive stretch. Radiographs show a displaced tibial shaft fracture with a multifragmentary fibular fracture. After operative debridement, viable local tissue cannot cover the exposed bone.",
     "image": {
-      "src": "/images/open-fracture-gustilo-002.webp",
-      "alt": "AP tibia, comminuted segmental shaft fracture with fibular fracture",
+      "src": "/images/leg-201.webp",
+      "alt": "AP tibia and fibula, displaced tibial shaft fracture with multifragmentary fibular fracture",
       "views": [
         {
           "label": "AP",
-          "src": "/images/open-fracture-gustilo-002.webp",
-          "alt": "AP tibia, comminuted segmental shaft fracture with fibular fracture",
-          "attributionId": "pending-open-fracture-gustilo-002"
+          "src": "/images/leg-201.webp",
+          "alt": "AP tibia and fibula, displaced tibial shaft fracture with multifragmentary fibular fracture",
+          "attributionId": "attr-0127"
         }
       ],
-      "attributionId": "pending-open-fracture-gustilo-002"
+      "attributionId": "attr-0127"
     },
     "questions": [
       {
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Comminuted segmental tibial shaft with exposed cortex",
+          "Tibial and fibular shafts, displaced, with exposed cortex",
           "Tibial plateau only",
           "Ankle mortise",
           "Femoral shaft"
         ],
         "correctIndex": 0,
-        "explanation": "The comminuted segmental tibial shaft fracture and exposed anteromedial cortex are the injury and coverage problem. Plateau, ankle, and femur are not primary."
+        "explanation": "The displaced tibial shaft fracture with a multifragmentary fibula and exposed anteromedial cortex is both the bony injury and the coverage problem. The plateau, the ankle, and the femur are not where this film shows the injury."
       },
       {
         "kind": "classify",
@@ -147,8 +147,8 @@
     "reveal": {
       "annotations": [],
       "scienceCard": {
-        "mechanism": "High-energy motorcycle crash with crush and contamination.",
-        "stability": "Segmental comminution, unstable until fixed; compartments monitored serially.",
+        "mechanism": "High-energy machinery crush with heavy contamination.",
+        "stability": "Displaced both-bone shaft fracture, unstable until fixed; compartments monitored serially.",
         "bloodSupply": "Periosteal stripping leaves bone without coverage; pulses intact.",
         "healing": "Fix and flap pathway, infection risk remains high despite care.",
         "missRisk": "Using wound length or intact pulses to downgrade coverage loss."
@@ -156,8 +156,7 @@
       "pearl": "IIIA versus IIIB is coverage after debridement. Exposed bone needs a flap."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {
@@ -176,19 +175,25 @@
     "fractureType": "open-fracture",
     "classificationSystem": "Gustilo-Anderson",
     "difficulty": 3,
-    "history": "A 34-year-old man arrives after a high-speed collision with open wounds over the proximal leg and active bleeding now controlled with pressure. The foot is pale and cool, pedal pulses are absent with no Doppler signal, and sensation is reduced. Radiographs show a comminuted proximal tibial fracture with a segmental fibular fracture. CT angiography in this stable patient shows popliteal artery injury requiring repair.",
+    "history": "A 34-year-old man arrives after a rear-end motor vehicle collision with open wounds over the front of the proximal and middle left leg and active bleeding now controlled with pressure. The foot is pale and cool, pedal pulses are absent with no Doppler signal, and sensation is reduced. Radiographs show a comminuted tibial fracture at the junction of the proximal and middle thirds, extending proximally, with a segmental fibular fracture. CT angiography in this stable patient shows popliteal artery injury requiring repair.",
     "image": {
-      "src": "/images/open-fracture-gustilo-003.webp",
-      "alt": "AP tibia, comminuted proximal fracture, segmental fibular fracture, CTA popliteal injury",
+      "src": "/images/leg-202.webp",
+      "alt": "AP view of the left leg in a splint, tibial fracture at the junction of the proximal and middle thirds",
       "views": [
         {
-          "label": "AP",
-          "src": "/images/open-fracture-gustilo-003.webp",
-          "alt": "AP tibia, comminuted proximal fracture, segmental fibular fracture, CTA popliteal injury",
-          "attributionId": "pending-open-fracture-gustilo-003"
+          "label": "AP left leg",
+          "src": "/images/leg-202.webp",
+          "alt": "AP view of the left leg in a splint, tibial fracture at the junction of the proximal and middle thirds",
+          "attributionId": "attr-0128"
+        },
+        {
+          "label": "CT angiography",
+          "src": "/images/leg-203.webp",
+          "alt": "CT angiography of both legs, abrupt loss of flow in the left popliteal artery",
+          "attributionId": "attr-0129"
         }
       ],
-      "attributionId": "pending-open-fracture-gustilo-003"
+      "attributionId": "attr-0128"
     },
     "questions": [
       {
@@ -231,7 +236,7 @@
     "reveal": {
       "annotations": [],
       "scienceCard": {
-        "mechanism": "High-speed collision, fracture plus arterial disruption.",
+        "mechanism": "Motor vehicle collision, fracture plus arterial disruption.",
         "stability": "Unstable fracture and threatened limb; ischemia time drives urgency.",
         "bloodSupply": "Arterial injury requiring repair defines the class.",
         "healing": "Revascularize, stabilize, debride, then staged fixation and coverage.",
@@ -240,8 +245,7 @@
       "pearl": "Artery requiring repair trumps wound size. That is IIIC."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {

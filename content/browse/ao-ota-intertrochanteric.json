@@ -96,25 +96,29 @@
       "Reverse obliquity"
     ]
   },
-  "exampleCaseIds": [],
+  "exampleCaseIds": [
+    "hip-intertrochanteric-001",
+    "hip-intertrochanteric-002",
+    "hip-intertrochanteric-003"
+  ],
   "exampleCases": [
     {
       "id": "hip-intertrochanteric-001",
       "classification": "31-A1",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "Mavrogenis et al 2017 Fig. 2A, CC BY 4.0 (attr-0124), contrast enhanced; authors classify it 31-A1."
     },
     {
       "id": "hip-intertrochanteric-002",
       "classification": "31-A2",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "Mavrogenis et al 2017 Fig. 1A, CC BY 4.0 (attr-0125); authors classify it 31-A2."
     },
     {
       "id": "hip-intertrochanteric-003",
       "classification": "31-A3",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet."
+      "imageStatus": "licensed",
+      "note": "Mavrogenis et al 2017 Fig. 3A, CC BY 4.0 (attr-0126); authors classify it 31-A3."
     }
   ],
   "uncertainties": [

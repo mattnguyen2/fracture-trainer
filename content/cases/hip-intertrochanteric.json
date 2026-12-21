@@ -5,19 +5,19 @@
     "fractureType": "intertrochanteric-hip",
     "classificationSystem": "AO/OTA 31-A",
     "difficulty": 1,
-    "history": "A 78-year-old woman is brought to the emergency department after falling at home. She has severe right hip pain and cannot bear weight. The leg is shortened and externally rotated, sensation and pulses are intact, and the skin is closed. Radiographs show a two-part fracture between the greater and lesser trochanters with an intact lateral wall and no subtrochanteric extension.",
+    "history": "A 75-year-old man is brought to the emergency department after falling at home. He has severe right hip pain and cannot bear weight. The leg is only slightly externally rotated with little shortening, sensation and pulses are intact, and the skin is closed. Radiographs show a two-part fracture between the greater and lesser trochanters with an intact lateral wall and no subtrochanteric extension.",
     "image": {
-      "src": "/images/hip-intertrochanteric-001.webp",
+      "src": "/images/hip-201.webp",
       "alt": "AP hip, two-part intertrochanteric fracture, intact lateral wall",
       "views": [
         {
           "label": "AP",
-          "src": "/images/hip-intertrochanteric-001.webp",
+          "src": "/images/hip-201.webp",
           "alt": "AP hip, two-part intertrochanteric fracture, intact lateral wall",
-          "attributionId": "pending-hip-intertrochanteric-001"
+          "attributionId": "attr-0124"
         }
       ],
-      "attributionId": "pending-hip-intertrochanteric-001"
+      "attributionId": "attr-0124"
     },
     "questions": [
       {
@@ -69,8 +69,7 @@
       "pearl": "Extracapsular and stable: fix it, either implant, and mobilize early."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {
@@ -89,19 +88,19 @@
     "fractureType": "intertrochanteric-hip",
     "classificationSystem": "AO/OTA 31-A",
     "difficulty": 2,
-    "history": "An 84-year-old man falls at home and cannot bear weight on the left leg, which is shortened and externally rotated. Pulses and sensation are intact and the skin is closed. He takes apixaban for atrial fibrillation. Radiographs show a multifragmentary intertrochanteric fracture with a separate lesser trochanter fragment, posteromedial comminution, and a thin incompetent lateral wall.",
+    "history": "A 65-year-old woman falls at home and cannot bear weight on the right leg, which is shortened and externally rotated. Pulses and sensation are intact and the skin is closed. She takes apixaban for atrial fibrillation. Radiographs show a multifragmentary intertrochanteric fracture with a separate lesser trochanter fragment, posteromedial comminution, and a thin incompetent lateral wall.",
     "image": {
-      "src": "/images/hip-intertrochanteric-002.webp",
+      "src": "/images/hip-202.webp",
       "alt": "AP hip, multifragmentary intertrochanteric fracture, posteromedial comminution, thin lateral wall",
       "views": [
         {
           "label": "AP",
-          "src": "/images/hip-intertrochanteric-002.webp",
+          "src": "/images/hip-202.webp",
           "alt": "AP hip, multifragmentary intertrochanteric fracture, posteromedial comminution, thin lateral wall",
-          "attributionId": "pending-hip-intertrochanteric-002"
+          "attributionId": "attr-0125"
         }
       ],
-      "attributionId": "pending-hip-intertrochanteric-002"
+      "attributionId": "attr-0125"
     },
     "questions": [
       {
@@ -153,8 +152,7 @@
       "pearl": "Ask two questions: is the posteromedial buttress there, and will the lateral wall hold?"
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {
@@ -173,19 +171,19 @@
     "fractureType": "intertrochanteric-hip",
     "classificationSystem": "AO/OTA 31-A",
     "difficulty": 3,
-    "history": "An 87-year-old woman falls in a residential facility and has severe left hip pain with a shortened, externally rotated leg. She cannot bear weight, pulses and sensation are intact, and the skin is closed. Radiographs show a fracture line from the medial cortex near the lesser trochanter running inferolaterally and exiting the lateral cortex below the vastus ridge, with subtrochanteric extension.",
+    "history": "An 81-year-old woman falls in a residential facility and has severe left hip pain with a shortened, externally rotated leg. She cannot bear weight, pulses and sensation are intact, and the skin is closed. Radiographs show a fracture line from the medial cortex near the lesser trochanter running inferolaterally and exiting the lateral cortex below the vastus ridge, with subtrochanteric extension.",
     "image": {
-      "src": "/images/hip-intertrochanteric-003.webp",
+      "src": "/images/hip-203.webp",
       "alt": "AP hip, reverse oblique intertrochanteric fracture exiting lateral cortex",
       "views": [
         {
           "label": "AP",
-          "src": "/images/hip-intertrochanteric-003.webp",
+          "src": "/images/hip-203.webp",
           "alt": "AP hip, reverse oblique intertrochanteric fracture exiting lateral cortex",
-          "attributionId": "pending-hip-intertrochanteric-003"
+          "attributionId": "attr-0126"
         }
       ],
-      "attributionId": "pending-hip-intertrochanteric-003"
+      "attributionId": "attr-0126"
     },
     "questions": [
       {
@@ -237,8 +235,7 @@
       "pearl": "Standard obliquity impacts. Reverse obliquity shears and medializes. Nail it."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {
