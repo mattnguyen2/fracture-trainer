@@ -2,7 +2,7 @@
 // DELETE = sign out. The Vercel token stays in this server route.
 
 import { NextResponse, type NextRequest } from "next/server";
-import { fetchReport, makeSession, passwordOk, readConfig, SESSION_COOKIE, SESSION_SECONDS, sessionOk } from "@/lib/statsServer";
+import { configProblems, fetchReport, makeSession, passwordOk, readConfig, SESSION_COOKIE, SESSION_SECONDS, sessionOk } from "@/lib/statsServer";
 
 const reply = (body: object, status = 200) =>
   NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
@@ -17,7 +17,11 @@ const cookie = (value: string, maxAge: number) => ({
   secure: process.env.NODE_ENV === "production",
 });
 
-const notSetUp = () => reply({ error: "not-set-up" }, 503);
+/** The reason goes to the server log (Vercel, Logs), not to whoever is asking. */
+const notSetUp = () => {
+  console.error(`stats not set up: ${configProblems(process.env).join("; ")}`);
+  return reply({ error: "not-set-up" }, 503);
+};
 
 export async function GET(req: NextRequest) {
   const session = req.cookies.get(SESSION_COOKIE)?.value;

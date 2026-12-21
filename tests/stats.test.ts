@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { pageViewOnly } from "@/lib/analytics";
 import { precacheUrls, swStrategy } from "@/lib/offline";
 import { buildReport, STATS_DAYS, statsRange } from "@/lib/stats";
-import { fetchReport, makeSession, MIN_PASSWORD, passwordOk, readConfig, SESSION_SECONDS, sessionOk, type StatsConfig } from "@/lib/statsServer";
+import { configProblems, fetchReport, makeSession, MIN_PASSWORD, passwordOk, readConfig, SESSION_SECONDS, sessionOk, type StatsConfig } from "@/lib/statsServer";
 
 const ROOT = join(__dirname, "..");
 const SRC = join(ROOT, "src");
@@ -18,6 +18,21 @@ describe("gate", () => {
     expect(readConfig(env)).toMatchObject({ token: "t", projectId: "p" });
     for (const k of Object.keys(env)) expect(readConfig({ ...env, [k]: undefined }), k).toBeNull();
     expect(readConfig({ ...env, STATS_PASSWORD: "x".repeat(MIN_PASSWORD - 1) })).toBeNull();
+  });
+
+  it("logs which variable is wrong and why, never a value or its length", () => {
+    const env = { STATS_VERCEL_TOKEN: "tok_CANARY", STATS_PASSWORD: "CANARY", STATS_VERCEL_PROJECT_ID: "prj_CANARY" };
+    expect(configProblems(env)).toEqual(["STATS_PASSWORD is shorter than 16 characters"]);
+    expect(configProblems({ ...env, STATS_VERCEL_TOKEN: " ", STATS_PASSWORD: undefined, STATS_VERCEL_PROJECT_ID: "" })).toEqual([
+      "STATS_VERCEL_TOKEN is blank", "STATS_PASSWORD is not set", "STATS_VERCEL_PROJECT_ID is blank",
+    ]);
+    expect(configProblems(env).join()).not.toContain("CANARY");
+  });
+
+  it("ignores whitespace pasted around a value, and a blank project ID falls back to Vercel's own", () => {
+    const env = { STATS_VERCEL_TOKEN: "t\n", STATS_PASSWORD: ` ${"x".repeat(MIN_PASSWORD)}\n`, STATS_VERCEL_PROJECT_ID: "", VERCEL_PROJECT_ID: "p" };
+    expect(readConfig(env)).toEqual({ token: "t", password: "x".repeat(MIN_PASSWORD), projectId: "p", teamId: undefined });
+    expect(readConfig({ ...env, STATS_PASSWORD: "x".repeat(MIN_PASSWORD - 1) + " " })).toBeNull();
   });
 
   it("accepts only the exact password", () => {

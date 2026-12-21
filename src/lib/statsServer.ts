@@ -12,13 +12,32 @@ export const MIN_PASSWORD = 16;
 
 export interface StatsConfig { token: string; password: string; projectId: string; teamId?: string }
 
+type Env = Record<string, string | undefined>;
+
+/** Trimmed, because a pasted value often brings a space or line break with it. */
+const value = (env: Env, name: string) => env[name]?.trim() ?? "";
+const projectOf = (env: Env) => value(env, "STATS_VERCEL_PROJECT_ID") || value(env, "VERCEL_PROJECT_ID");
+
+/** Why /stats is shut, for the server log only: variable names and reasons, never a value or its length. */
+export function configProblems(env: Env): string[] {
+  const gone = (name: string) => `${name} is ${env[name] === undefined ? "not set" : "blank"}`;
+  const problems: string[] = [];
+  if (!value(env, "STATS_VERCEL_TOKEN")) problems.push(gone("STATS_VERCEL_TOKEN"));
+  if (!value(env, "STATS_PASSWORD")) problems.push(gone("STATS_PASSWORD"));
+  else if (value(env, "STATS_PASSWORD").length < MIN_PASSWORD) problems.push(`STATS_PASSWORD is shorter than ${MIN_PASSWORD} characters`);
+  if (!projectOf(env)) problems.push(gone("STATS_VERCEL_PROJECT_ID"));
+  return problems;
+}
+
 /** Null (and /stats stays shut) unless everything is set and the password is long enough. */
-export function readConfig(env: Record<string, string | undefined>): StatsConfig | null {
-  const token = env.STATS_VERCEL_TOKEN;
-  const password = env.STATS_PASSWORD;
-  const projectId = env.STATS_VERCEL_PROJECT_ID ?? env.VERCEL_PROJECT_ID;
-  if (!token || !password || password.length < MIN_PASSWORD || !projectId) return null;
-  return { token, password, projectId, teamId: env.STATS_VERCEL_TEAM_ID || undefined };
+export function readConfig(env: Env): StatsConfig | null {
+  if (configProblems(env).length) return null;
+  return {
+    token: value(env, "STATS_VERCEL_TOKEN"),
+    password: value(env, "STATS_PASSWORD"),
+    projectId: projectOf(env),
+    teamId: value(env, "STATS_VERCEL_TEAM_ID") || undefined,
+  };
 }
 
 const sha = (s: string) => createHash("sha256").update(s).digest();
