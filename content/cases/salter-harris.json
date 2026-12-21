@@ -232,7 +232,14 @@
         "healing": "Most children are back to full activity within about 4 weeks with a brace and self-paced return.",
         "missRisk": "Overtreating with casts and restrictions, or missing a different injury (Tillaux, fifth metatarsal, proximal fibula) by not examining the whole ankle and foot."
       },
-      "pearl": "Normal films plus physeal tenderness is usually a sprain, rarely Salter-Harris I. Brace it and let them walk."
+      "pearl": "Normal films plus physeal tenderness is usually a sprain, rarely Salter-Harris I. Brace it and let them walk.",
+      "teachingImage": {
+        "label": "Teaching image, not this patient: MRI",
+        "caption": "MRI of a different child, a 14-year-old girl whose ankle radiographs were read as normal. Left is fluid-sensitive with fat suppression, right is T1-weighted. The authors' arrows mark a true Salter-Harris I of the distal fibula with a subperiosteal hematoma. This is the uncommon answer: in MRI series most children with this exam have a ligament injury or bone bruise instead.",
+        "src": "/images/ankle-mri-101.webp",
+        "alt": "Coronal ankle MRI, fluid-sensitive and T1-weighted, arrows at the distal fibular physis and a subperiosteal hematoma",
+        "attributionId": "attr-0134"
+      }
     },
     "tags": [
       "wave2",

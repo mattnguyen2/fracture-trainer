@@ -171,6 +171,31 @@ describe("validator fails loudly on broken content", () => {
     });
   });
 
+  describe("reveal-only teaching image", () => {
+    const teaching = (c: any) => {
+      c.reveal.teachingImage = {
+        label: "Teaching image, not this patient",
+        caption: "Another patient.",
+        src: "/images/example.webp",
+        alt: "MRI",
+        attributionId: "attr-0001",
+      };
+      c.image.src = "/images/q.webp";
+      c.image.attributionId = "placeholder-do-not-ship";
+    };
+    it("a licensed teaching image is valid", () => expect(errorsFor(teaching)).toBe(""));
+    it("teaching image with no attribution row", () =>
+      expect(errorsFor((c) => (teaching(c), (c.reveal.teachingImage.attributionId = "attr-zz99")))).toMatch(/no row in ATTRIBUTION\.md/));
+    it("teaching image cannot use a placeholder marker", () =>
+      expect(errorsFor((c) => (teaching(c), (c.reveal.teachingImage.attributionId = "placeholder-do-not-ship")))).toMatch(/teachingImage/));
+    it("teaching image without a label", () =>
+      expect(errorsFor((c) => (teaching(c), delete c.reveal.teachingImage.label))).toMatch(/label/));
+    it("teaching image cannot also be a question film", () =>
+      expect(errorsFor((c) => (teaching(c), (c.image.src = "/images/example.webp"), (c.image.attributionId = "attr-0001")))).toMatch(
+        /must be reveal-only/,
+      ));
+  });
+
   it("pack not in content/packs.json", () =>
     expect(validatePacks(packs, { ...ctx, manifestPacks: manifestPacks.slice(1) }).join("\n")).toMatch(
       /not listed in content\/packs\.json/,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filmsFor, hasPendingFilm, primaryFilmIndex, shippedAttributionIds } from "@/lib/films";
+import { filmsFor, hasPendingFilm, primaryFilmIndex, shippedAttributionIds, teachingFilmFor } from "@/lib/films";
 import type { Case } from "@/lib/types";
 
 function makeCase(image: Partial<Case["image"]>, annotations: Case["reveal"]["annotations"] = []): Case {
@@ -73,5 +73,26 @@ describe("shippedAttributionIds (credits page coverage)", () => {
     });
     expect(hasPendingFilm(mixed)).toBe(true);
     expect(hasPendingFilm(makeCase({}))).toBe(false);
+  });
+});
+
+describe("reveal-only teaching image", () => {
+  const withTeaching = (): Case => {
+    const c = makeCase({ attributionId: "pending-x" });
+    c.reveal.teachingImage = { label: "Teaching image", caption: "c", src: "/images/mri.webp", alt: "MRI", attributionId: "attr-0009" };
+    return c;
+  };
+  it("is never among the question-screen films", () => {
+    expect(filmsFor(withTeaching()).map((f) => f.src)).not.toContain("/images/mri.webp");
+  });
+  it("is available to the reveal as its own film", () => {
+    expect(teachingFilmFor(withTeaching())).toMatchObject({ src: "/images/mri.webp", attributionId: "attr-0009", pending: false });
+    expect(teachingFilmFor(makeCase({}))).toBeNull();
+  });
+  it("is credited on the credits page", () => {
+    expect(shippedAttributionIds([withTeaching()])).toContain("attr-0009");
+  });
+  it("does not clear a pending question film", () => {
+    expect(hasPendingFilm(withTeaching())).toBe(true);
   });
 });

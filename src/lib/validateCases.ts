@@ -58,8 +58,13 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
         }
       }
 
-      // Every film (primary + views): attribution row and file, unless still pending license check.
-      for (const f of [c.image, ...c.image.views]) {
+      const t = c.reveal.teachingImage;
+      if (t && [c.image.src, ...c.image.views.map((v) => v.src)].includes(t.src)) {
+        errors.push(`${where}: reveal.teachingImage "${t.src}" is also a question film; it must be reveal-only`);
+      }
+
+      // Every film (primary + views + reveal-only teaching image): attribution row and file, unless still pending license check.
+      for (const f of [c.image, ...c.image.views, ...(t ? [t] : [])]) {
         if (isPlaceholderAttribution(f.attributionId)) continue;
         const row = attrById.get(f.attributionId);
         if (!row) {

@@ -148,6 +148,7 @@
     ]
   },
   "exampleCaseIds": [
+    "tibial-plateau-schatzker-001",
     "tibial-plateau-schatzker-002",
     "tibial-plateau-schatzker-003"
   ],
@@ -155,14 +156,14 @@
     {
       "id": "tibial-plateau-schatzker-001",
       "classification": "Schatzker II",
-      "imageStatus": "placeholder-do-not-ship",
-      "note": "No licensed film yet; case shows the placeholder panel."
+      "imageStatus": "licensed",
+      "note": "PlaTiF dataset patient 120 AP knee (label Type 2), CC BY 4.0 (attr-0133); stem matches the film patient (62-year-old man, right knee)."
     },
     {
       "id": "tibial-plateau-schatzker-002",
       "classification": "Schatzker IV",
       "imageStatus": "licensed",
-      "note": "PlaTiF dataset patient 046 AP knee, CC BY 4.0 (attr-0119)."
+      "note": "PlaTiF dataset patient 046 AP knee, CC BY 4.0 (attr-0119); stem matches the film patient (35-year-old man, left knee)."
     },
     {
       "id": "tibial-plateau-schatzker-003",

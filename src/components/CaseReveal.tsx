@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FilmViewer } from "@/components/FilmViewer";
-import type { Film } from "@/lib/films";
+import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import type { Case, ScienceCard } from "@/lib/types";
 
@@ -21,7 +21,8 @@ const PRIMARY =
 
 /**
  * The teaching reveal (specs/case-flow.md §2.3): annotated film with its credit (credits show
- * here and nowhere earlier), pearl, science card, sources. Shared by Learn, the Rounds case
+ * here and nowhere earlier), the optional teaching image from another patient (shown here and
+ * nowhere earlier), pearl, science card, sources. Shared by Learn, the Rounds case
  * review and Browse.
  *
  * answers: authored-order answer per question, null = not asked (locate in Rounds).
@@ -47,11 +48,20 @@ export function CaseReveal({
   continueHref?: string;
   continueLabel?: string;
 }) {
+  const teaching = teachingFilmFor(c);
   return (
     <>
       {answers ? <AnswerRows c={c} answers={answers} /> : <StudyAnswers c={c} />}
 
       <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins withCredits />
+
+      {teaching && c.reveal.teachingImage && (
+        <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">
+          <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">{c.reveal.teachingImage.label}</h3>
+          <p className="leading-snug text-zinc-300">{c.reveal.teachingImage.caption}</p>
+          <FilmViewer key={`${c.id}-teaching`} films={[teaching]} credits={credits} withCredits />
+        </section>
+      )}
 
       <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>

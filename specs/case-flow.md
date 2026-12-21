@@ -42,7 +42,12 @@ exactly one correct option per question, image attribution present.
       "mechanism": "...", "stability": "...", "bloodSupply": "...",
       "healing": "...", "missRisk": "..."
     },
-    "pearl": "B = at the joint = test stability; always check the medial side."
+    "pearl": "B = at the joint = test stability; always check the medial side.",
+    "teachingImage": {                  // optional; shown only on the reveal, never before answering
+      "label": "Teaching image, not this patient: MRI",
+      "caption": "What the injury looks like on MRI in another patient ...",
+      "src": "/images/ankle-mri-101.webp", "alt": "...", "attributionId": "attr-0134"
+    }
   },
   "tags": ["syndesmosis", "stress-test"],
   "sources": [ { "label": "StatPearls: Ankle Fractures", "url": "https://..." } ]
@@ -52,7 +57,11 @@ Annotation x/y are normalized 0-1 coordinates on the image so overlays
 survive resizing. An annotation may name a `"view"` label; without one it
 sits on the primary film (`image.src`, which must be one of `views` when
 views is non-empty). Each view carries its own attributionId. Options order is shuffled at runtime; correctIndex refers
-to authored order.
+to authored order. `reveal.teachingImage` is an optional image from a
+different patient (for example an MRI showing what an occult injury looks
+like). It is never part of `image.views`, never shown on the film or
+question screens, and appears only in the reveal under its own label and
+caption, with its credit. It needs its own ATTRIBUTION.md row.
 
 ## 2. Case screen flow (Learn mode, the core loop)
 States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
@@ -63,7 +72,8 @@ States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
    half on phone). Four options, large tap targets. Selecting locks the
    answer, shows correct/incorrect + one-line explanation, then Continue.
    No going back (retrieval practice; changing answers teaches guessing).
-3. REVEAL: annotated film (annotation pins toggleable), science card in
+3. REVEAL: annotated film (annotation pins toggleable), then the teaching
+   image when the case has one (labeled as not this patient), science card in
    five labeled rows, pearl highlighted, sources collapsed at bottom.
 4. CONFIDENCE: "How sure were you overall?" Guessed / Fairly sure /
    Certain. One tap, then auto-advance.

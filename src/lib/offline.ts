@@ -25,7 +25,11 @@ export const SHELL_ASSETS = [
  * `exists` takes a public URL path such as "/images/x.webp".
  */
 export function precacheUrls(cases: Case[], exists: (publicPath: string) => boolean, extraPages: string[] = []): string[] {
-  const films = cases.flatMap((c) => [c.image.src, ...filmsFor(c).map((f) => f.src)]);
+  const films = cases.flatMap((c) => [
+    c.image.src,
+    ...filmsFor(c).map((f) => f.src),
+    ...(c.reveal?.teachingImage ? [c.reveal.teachingImage.src] : []),
+  ]);
   const images = [...new Set(films)].filter((src) => src.startsWith("/") && exists(src));
   // Browse study pages are small static HTML; saving them all keeps Browse usable offline.
   const studyPages = cases.map((c) => `/browse/case/${encodeURIComponent(c.id)}`);

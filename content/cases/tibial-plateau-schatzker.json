@@ -5,19 +5,19 @@
     "fractureType": "tibial-plateau",
     "classificationSystem": "Schatzker",
     "difficulty": 2,
-    "history": "A 52-year-old man is evaluated after falling from a ladder onto his right leg with a valgus load at the knee. The knee is swollen with a hemarthrosis and he cannot bear weight. Pulses and peroneal nerve function are intact and compartments are soft. CT shows a lateral plateau split with 8 mm of articular depression and 7 mm of condylar widening.",
+    "history": "A 62-year-old man is evaluated after falling from a ladder onto his right leg with a valgus load at the knee. The knee is swollen with a hemarthrosis and he cannot bear weight. Pulses and peroneal nerve function are intact and compartments are soft. Radiographs show a lateral plateau split with a depressed articular segment and widening of the lateral condyle.",
     "image": {
-      "src": "/images/tibial-plateau-schatzker-001.webp",
-      "alt": "AP knee, lateral tibial plateau split with depressed articular segment, medial plateau intact",
+      "src": "/images/knee-120.webp",
+      "alt": "AP right knee, lateral tibial plateau split with depressed articular segment and condylar widening, medial plateau intact",
       "views": [
         {
           "label": "AP",
-          "src": "/images/tibial-plateau-schatzker-001.webp",
-          "alt": "AP knee, lateral tibial plateau split with depressed articular segment, medial plateau intact",
-          "attributionId": "pending-tibial-plateau-schatzker-001"
+          "src": "/images/knee-120.webp",
+          "alt": "AP right knee, lateral tibial plateau split with depressed articular segment and condylar widening, medial plateau intact",
+          "attributionId": "attr-0133"
         }
       ],
-      "attributionId": "pending-tibial-plateau-schatzker-001"
+      "attributionId": "attr-0133"
     },
     "questions": [
       {
@@ -54,7 +54,7 @@
           "Cast immobilization for 12 weeks"
         ],
         "correctIndex": 2,
-        "explanation": "Eight millimeters of depression with widening and instability exceeds operative thresholds, so the depressed segment is elevated and fixed with raft screws and a lateral plate. Bracing or casting accepts articular incongruity and valgus collapse. Ligament surgery is not the first priority."
+        "explanation": "Articular depression with condylar widening and instability exceeds operative thresholds, so the depressed segment is elevated and fixed with raft screws and a lateral plate. Bracing or casting accepts articular incongruity and valgus collapse. Ligament surgery is not the first priority."
       }
     ],
     "reveal": {
@@ -69,8 +69,7 @@
       "pearl": "Schatzker II is split plus sink. Depression, widening, and instability drive surgery."
     },
     "tags": [
-      "wave2",
-      "image-pending-visual-verify"
+      "wave2"
     ],
     "sources": [
       {
@@ -89,7 +88,7 @@
     "fractureType": "tibial-plateau",
     "classificationSystem": "Schatzker",
     "difficulty": 3,
-    "history": "A 38-year-old man is brought in after a motorcycle crash with a varus axial load to the left knee. The knee is swollen and deformed and he cannot bear weight. Dorsiflexion is weak, dorsal foot sensation is reduced, and the dorsalis pedis pulse is diminished compared with the other side. CT shows a medial plateau fracture with a posteromedial fragment.",
+    "history": "A 35-year-old man is brought in after a motorcycle crash with a varus axial load to the left knee. The knee is swollen and deformed and he cannot bear weight. Dorsiflexion is weak, dorsal foot sensation is reduced, and the dorsalis pedis pulse is diminished compared with the other side. CT shows a medial plateau fracture with a posteromedial fragment.",
     "image": {
       "src": "/images/knee-046.webp",
       "alt": "AP knee, medial tibial plateau fracture, lateral plateau intact",

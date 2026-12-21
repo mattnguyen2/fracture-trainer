@@ -30,6 +30,19 @@ export interface ImageView {
   attributionId: string;
 }
 
+/**
+ * An image from a different patient, shown only on the reveal (never before answering), e.g. an
+ * MRI showing what a radiographically occult injury looks like. Not part of image.views.
+ */
+export interface TeachingImage {
+  /** Heading shown above the image; should make clear it is not this patient. */
+  label: string;
+  caption: string;
+  src: string;
+  alt: string;
+  attributionId: string;
+}
+
 export interface ScienceCard {
   mechanism: string;
   stability: string;
@@ -62,6 +75,8 @@ export interface Case {
     annotations: Annotation[];
     scienceCard: ScienceCard;
     pearl: string;
+    /** Optional reveal-only image from another patient. */
+    teachingImage?: TeachingImage;
   };
   tags: string[];
   sources: Source[];

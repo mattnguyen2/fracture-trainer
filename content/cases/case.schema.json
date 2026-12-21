@@ -118,7 +118,20 @@
                 "missRisk": { "$ref": "#/definitions/nonEmpty" }
               }
             },
-            "pearl": { "$ref": "#/definitions/nonEmpty" }
+            "pearl": { "$ref": "#/definitions/nonEmpty" },
+            "teachingImage": {
+              "description": "Optional image from another patient, shown only on the reveal. Never part of image.views.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "caption", "src", "alt", "attributionId"],
+              "properties": {
+                "label": { "$ref": "#/definitions/nonEmpty" },
+                "caption": { "$ref": "#/definitions/nonEmpty" },
+                "src": { "$ref": "#/definitions/imageSrc" },
+                "alt": { "$ref": "#/definitions/nonEmpty" },
+                "attributionId": { "type": "string", "pattern": "^attr-[a-z0-9]+$" }
+              }
+            }
           }
         },
         "tags": { "type": "array", "items": { "$ref": "#/definitions/slug" } },

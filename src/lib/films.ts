@@ -40,6 +40,17 @@ export function filmsFor(c: Case): Film[] {
   }));
 }
 
+/**
+ * The reveal-only teaching image (another patient), as a single unlabeled film, or null.
+ * Deliberately not part of filmsFor: the film and question screens use filmsFor, so this
+ * image can never appear before the answers.
+ */
+export function teachingFilmFor(c: Case): Film | null {
+  const t = c.reveal?.teachingImage;
+  if (!t) return null;
+  return { label: null, src: t.src, alt: t.alt, attributionId: t.attributionId, pending: false, annotations: [] };
+}
+
 /** Index of the primary film (image.src), shown first. */
 export function primaryFilmIndex(c: Case, films: Film[]): number {
   const i = films.findIndex((f) => f.src === c.image.src);
@@ -47,12 +58,16 @@ export function primaryFilmIndex(c: Case, films: Film[]): number {
 }
 
 /**
- * Every licensed attributionId the app shows, in case order, de-duplicated: the primary image
- * plus every view. Placeholders are left out. The credits page lists exactly these, so a film
+ * Every licensed attributionId the app shows, in case order, de-duplicated: the primary image,
+ * every view, and the reveal-only teaching image. Placeholders are left out. The credits page lists exactly these, so a film
  * that appears anywhere (with its credit hidden until the reveal) is always credited there.
  */
 export function shippedAttributionIds(cases: Case[]): string[] {
-  const ids = cases.flatMap((c) => [c.image.attributionId, ...filmsFor(c).map((f) => f.attributionId)]);
+  const ids = cases.flatMap((c) => [
+    c.image.attributionId,
+    ...filmsFor(c).map((f) => f.attributionId),
+    ...(c.reveal?.teachingImage ? [c.reveal.teachingImage.attributionId] : []),
+  ]);
   return [...new Set(ids)].filter((id) => !isPlaceholderAttribution(id));
 }
 
