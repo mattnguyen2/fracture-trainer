@@ -59,6 +59,38 @@ export function HomeScreen({ cases, packs }: Props) {
       )}
 
       <section>
+        <SectionTitle>Modes</SectionTitle>
+        <ul className="mt-3 grid gap-2">
+          {MODES.map((m) => {
+            const label = (
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium text-zinc-200">{m.name}</span>
+                <span className="block text-sm leading-snug">{m.blurb}</span>
+              </span>
+            );
+            return (
+              <li key={m.name}>
+                {m.href ? (
+                  <Link
+                    href={m.href}
+                    className="flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-700 px-4 py-3 text-zinc-400 active:bg-zinc-900"
+                  >
+                    {label}
+                    <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>
+                  </Link>
+                ) : (
+                  <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-800 px-4 py-3 text-zinc-400">
+                    {label}
+                    <span className="shrink-0 text-xs uppercase tracking-wider">Coming soon</span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section>
         <div className="flex items-baseline justify-between">
           <SectionTitle>Accuracy by type</SectionTitle>
           <Link href="/dashboard" className="py-2 text-sm text-zinc-300 underline underline-offset-2">
@@ -100,37 +132,6 @@ export function HomeScreen({ cases, packs }: Props) {
         </ul>
       </section>
 
-      <section>
-        <SectionTitle>Modes</SectionTitle>
-        <ul className="mt-3 grid gap-2">
-          {MODES.map((m) => {
-            const label = (
-              <span>
-                <span className="font-medium text-zinc-200">{m.name}</span>
-                <span className="block text-sm">{m.blurb}</span>
-              </span>
-            );
-            return (
-              <li key={m.name}>
-                {m.href ? (
-                  <Link
-                    href={m.href}
-                    className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-700 px-4 py-2 text-zinc-400 active:bg-zinc-900"
-                  >
-                    {label}
-                    <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>
-                  </Link>
-                ) : (
-                  <div className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 py-2 text-zinc-400">
-                    {label}
-                    <span className="shrink-0 text-xs uppercase tracking-wider">Coming soon</span>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
 
       <Link
         href="/settings"
