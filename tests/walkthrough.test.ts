@@ -238,6 +238,17 @@ describe("tier honesty", () => {
     }
   });
 
+  it("the correct option is never the longest in the three pilots", () => {
+    for (const id of ["gustilo-health-post", "distal-radius-standard", "ankle-ottawa-mixed"]) {
+      for (const s of byId.get(id)!.steps) {
+        if (!("question" in s)) continue;
+        const { options, correctIndex } = s.question;
+        const others = options.filter((_, i) => i !== correctIndex).map((o) => o.text.length);
+        expect(options[correctIndex].text.length, `${id}: ${options[correctIndex].text}`).toBeLessThan(Math.max(...others));
+      }
+    }
+  });
+
   it("rejects an imaging option at a health post", () => {
     const w = clone(gustilo);
     w.steps[1].question.options[3].text = "Get a CT scan here first";

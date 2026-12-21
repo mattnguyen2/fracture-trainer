@@ -39,7 +39,7 @@
         "prompt": "Before any film: does she need an ankle X-ray?",
         "options": [
           {
-            "text": "Yes: tenderness at the tip of the lateral malleolus makes the Ottawa ankle rule positive",
+            "text": "Yes: a tender malleolar tip makes the Ottawa ankle rule positive",
             "why": "The rule calls for films with malleolar pain plus bone tenderness at the posterior edge (lowest 6 cm) or tip of either malleolus, or inability to take four steps both right after the injury and when examined. One positive item is enough, and her tip tenderness is one.",
             "requires": [
               "xray"
@@ -60,7 +60,7 @@
             ]
           },
           {
-            "text": "Not yet: treat it as a sprain and film only if pain lasts 2 weeks",
+            "text": "Not yet: treat it as a sprain and film only if the pain lasts 2 weeks",
             "why": "A positive rule means film now. Waiting 2 weeks means walking on a fracture nobody has seen.",
             "requires": [
               "splint"
@@ -102,7 +102,7 @@
         "prompt": "Isolated fibular fracture below the joint line, mortise congruent, medial side quiet. What is the plan?",
         "options": [
           {
-            "text": "Walking boot, weight-bearing as tolerated, and fracture clinic follow-up",
+            "text": "Walking boot, weight as tolerated, and clinic follow-up",
             "why": "An isolated fracture with no talar shift is treated without surgery, and a stable injury does not need protection from weight. The boot supports her while she walks, and the follow-up confirms she is walking and the mortise stays congruent.",
             "requires": [
               "splint"
@@ -118,7 +118,7 @@
             ]
           },
           {
-            "text": "Syndesmotic screw fixation",
+            "text": "Syndesmotic screw fixation to hold the mortise",
             "why": "The syndesmosis is intact in a Weber A, so there is nothing to fix.",
             "requires": [
               "operating-room",
@@ -127,7 +127,7 @@
             ]
           },
           {
-            "text": "Non-weight-bearing cast for 12 weeks",
+            "text": "Non-weight-bearing cast for 12 weeks to protect the fracture",
             "why": "Long casting adds stiffness and weeks off her feet without adding stability to a fracture that is already stable.",
             "requires": [
               "plaster"
@@ -162,8 +162,8 @@
         "prompt": "Same film, different story. The district hospital read it as an isolated Weber A with a congruent mortise and sent her home. The next day she is back at the commune health station. What now?",
         "options": [
           {
-            "text": "Treat it here as a stable injury: a splint or brace she can walk in, weight-bearing as tolerated, a topical NSAID, and review at the station",
-            "why": "The film already answered the only question that needed a hospital: stable, no surgery. What is left is support she can walk in, good pain relief, and someone checking she is walking. All of that is here. A topical NSAID is the best first-line choice for acute injury pain.",
+            "text": "Treat it here: a splint she can walk in, a topical NSAID, and local review",
+            "why": "The film already answered the only question that needed a hospital: stable, no surgery. What is left is support she can walk in, with weight as tolerated, good pain relief, and someone checking she is walking. All of that is here. A topical NSAID is the best first-line choice for acute injury pain.",
             "requires": [
               "splint",
               "analgesia"

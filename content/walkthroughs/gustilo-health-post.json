@@ -52,7 +52,7 @@
         "prompt": "Before anything else is decided, what do you give and do here?",
         "options": [
           {
-            "text": "IV cefazolin and a tetanus booster now, photograph the wound once, cover it with a saline dressing, and splint the forearm",
+            "text": "IV cefazolin and a tetanus booster now, one wound photo, saline dressing, splint",
             "why": "A wound over the fracture makes it open until proven otherwise, so gram-positive cover starts here, not 4 hours later on arrival. Treat an open fracture as a tetanus-prone wound: his last booster was 7 years ago, and the US ACIP rule boosts at 5 years or more, so it is due. One photo means nobody lifts the dressing again on the way, and the splint controls pain and protects the soft tissue.",
             "requires": [
               "parenteral-antibiotics",
@@ -109,7 +109,7 @@
         "prompt": "The dressing and splint are on. His parents ask if he can wait for next week's clinic, because the trip costs a week of wages. What is the plan?",
         "options": [
           {
-            "text": "Transfer today to the district hospital for debridement in an operating room, dressing and splint left in place",
+            "text": "Transfer today for debridement in an operating room, splint left on",
             "why": "Debridement needs an operating room and a surgeon this health post does not have, so the trip is the treatment, not an option. Go today, as soon as transport allows, so the receiving team can debride once the right people and equipment are there.",
             "requires": [
               "transfer"
@@ -155,22 +155,22 @@
         "prompt": "Two hours into the drive he says the forearm pain is much worse, and straightening his fingers makes him cry out. The splint feels tight. What now?",
         "options": [
           {
-            "text": "Loosen the dressing and splint down to skin, keep driving to the hospital, and phone ahead: this could be compartment syndrome",
-            "why": "Pain out of proportion and pain on passive finger stretch are the early warning. Taking off every circumferential layer lowers the pressure you can lower, and calling ahead gets theatre ready for a fasciotomy.",
+            "text": "Open the dressing and splint to skin, keep driving, and phone ahead",
+            "why": "Pain out of proportion and pain on passive finger stretch are the early warning of compartment syndrome. Taking off every circumferential layer lowers the pressure you can lower, and calling ahead gets theatre ready for a fasciotomy.",
             "requires": [
               "phone",
               "transfer"
             ]
           },
           {
-            "text": "Give more oral pain relief and carry on as planned",
+            "text": "Give more oral pain relief and carry on to the hospital as planned",
             "why": "Pain is the earliest sign of compartment syndrome. Treating it as a pain problem silences the only alarm you have.",
             "requires": [
               "analgesia"
             ]
           },
           {
-            "text": "Turn back to the health post and watch him overnight",
+            "text": "Turn back to the health post, where he can be watched closely overnight",
             "why": "Nothing at the health post can release a compartment. Turning back spends hours moving away from the only treatment.",
             "requires": [
               "transfer"

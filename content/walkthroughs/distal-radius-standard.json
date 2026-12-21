@@ -43,7 +43,7 @@
         "prompt": "Her deformed wrist needs a closed reduction. How do you manage the pain for it?",
         "options": [
           {
-            "text": "Haematoma block with local anaesthetic, then closed reduction and a splint, with a neurovascular recheck afterwards",
+            "text": "Haematoma block, then closed reduction, a splint and a neurovascular recheck",
             "why": "A haematoma block gives pain relief during reduction comparable to sedation in pooled trials, with better pain relief afterwards and without the sedation side effects. Recheck the hand after reduction, because the splint and the manipulation can both change it.",
             "requires": [
               "local-anesthetic",
@@ -114,8 +114,8 @@
         "prompt": "She asks whether she should have the plate operation to be safe. What do you recommend?",
         "options": [
           {
-            "text": "Closed treatment in the splint, then a cast, with elevation and repeat films over the next weeks to catch any slip",
-            "why": "The reduction is acceptable and her hand is normal. In people 60 and older, plating gave no better wrist pain or function than closed reduction and casting at 12 or 24 months in a randomized trial, so the cast is the right default. Repeat films catch the reduction that settles in the splint.",
+            "text": "Splint, then a cast, with repeat films over the next weeks to catch any slip",
+            "why": "The reduction is acceptable and her hand is normal. In people 60 and older, plating gave no better wrist pain or function than closed reduction and casting at 12 or 24 months in a randomized trial, so the cast is the right default. Repeat films catch the reduction that settles in the splint. Keep the hand elevated while it swells.",
             "requires": [
               "plaster",
               "xray"

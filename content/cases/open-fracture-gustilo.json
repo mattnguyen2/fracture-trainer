@@ -90,7 +90,7 @@
       }
     ],
     "fieldVariant": {
-      "setting": "Rural district health center: IV cefazolin and tetanus vaccine in stock, no operating room or orthopedist, and the nearest orthopedic hospital is 4 hours by road.",
+      "setting": "Rural district health center, unusually well stocked: it has IV cefazolin, which a clinic this size is not expected to carry, and tetanus vaccine. No operating room or orthopedist, and the nearest orthopedic hospital is 4 hours by road.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
@@ -137,6 +137,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/31157749/",
           "pmid": "31157749",
           "doi": "10.1097/PEC.0000000000001855"
+        },
+        {
+          "label": "Mock et al 2026, Guidelines for Essential Trauma Care, 2nd edition, WHO and IATSIC (PMID 42008664)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42008664/",
+          "pmid": "42008664",
+          "doi": "10.1002/wjs.70321"
         }
       ]
     }

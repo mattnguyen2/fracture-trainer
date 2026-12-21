@@ -114,6 +114,16 @@ describe("field variants in content", () => {
     });
   });
 
+  it("gustilo-001 says its cefazolin stock is unusual (specs/capability-tiers.md: not a clinic default)", () => {
+    expect(byId.get("open-fracture-gustilo-001")!.fieldVariant!.setting).toMatch(/unusually well stocked: it has IV cefazolin/);
+  });
+
+  it("hip-002 does not mark a sliding hip screw wrong, since trials of A2 fractures disagree", () => {
+    const decide = byId.get("hip-intertrochanteric-002")!.questions[2];
+    expect(decide.options.join(" ")).not.toMatch(/sliding hip screw/i);
+    expect(decide.explanation).toMatch(/not proven essential/);
+  });
+
   it("every variant source carries a PMID or DOI", () => {
     for (const c of cases.filter((x) => x.fieldVariant)) {
       for (const s of c.fieldVariant!.sources) expect(s.pmid || s.doi, `${c.id}: ${s.label}`).toBeTruthy();

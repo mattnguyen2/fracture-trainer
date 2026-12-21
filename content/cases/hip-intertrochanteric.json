@@ -170,13 +170,13 @@
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Sliding hip screw alone",
+          "Cannulated screws, as for a femoral neck fracture",
           "Hemiarthroplasty",
           "Cephalomedullary nail within 24 to 48 hours after rapid optimization",
           "Delay surgery 5 days for routine cardiac stress testing"
         ],
         "correctIndex": 2,
-        "explanation": "Posteromedial comminution and an incompetent lateral wall make collapse uncontrolled with a sliding hip screw, so a cephalomedullary nail is preferred. Hemiarthroplasty is not standard for a viable head. Anticoagulation is managed in parallel, not by drifting past 48 hours."
+        "explanation": "Fix it promptly. A nail is preferred here, not proven essential: pooled trials of unstable patterns found similar mortality with a nail or a sliding hip screw and disagree on whether nails fail less. What tips this case is the thin lateral wall, which predicts that the wall will break after a sliding hip screw used alone. Cannulated screws and hemiarthroplasty are femoral neck answers. The anticoagulant is managed in parallel, not by drifting past 48 hours."
       }
     ],
     "reveal": {
@@ -185,7 +185,7 @@
         "mechanism": "Ground-level fall with comminution of osteoporotic trochanteric bone.",
         "stability": "Unstable: posteromedial buttress lost and lateral wall incompetent.",
         "bloodSupply": "Extracapsular bleeding can be substantial; head AVN remains uncommon.",
-        "healing": "Nail fixation, early mobilization, weight-bearing as tolerated.",
+        "healing": "Prompt fixation, usually with a nail, then early mobilization and weight-bearing as tolerated.",
         "missRisk": "Judging stability by the lesser trochanter alone instead of the lateral wall."
       },
       "pearl": "Ask two questions: is the posteromedial buttress there, and will the lateral wall hold?"
@@ -201,6 +201,18 @@
       {
         "label": "AO/OTA 2018 summary",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
+      },
+      {
+        "label": "Zhang et al 2026, nail versus sliding hip screw for 31-A2 and A3 fractures, meta-analysis of 18 randomized trials (PMID 42343289)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42343289/"
+      },
+      {
+        "label": "Shin et al 2023, cephalomedullary nail versus sliding hip screw, cumulative meta-analysis of randomized trials (PMID 37008962)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37008962/"
+      },
+      {
+        "label": "Hsu et al 2013, lateral wall thickness and lateral wall fracture after a dynamic hip screw, retrospective study of 208 (PMID 23908432)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23908432/"
       }
     ],
     "fieldVariant": {
@@ -212,27 +224,33 @@
       ],
       "stem": "She takes apixaban, and her hemoglobin has dropped since she arrived. Where does she go?",
       "options": [
-        "The provincial hospital, where she can be transfused and nailed",
+        "The provincial hospital, where she can be transfused and operated on",
         "The nearer clinic, because the shorter trip matters most",
         "Stay here 2 days for the apixaban to wear off, then transfer",
         "Stay here in traction until her hemoglobin recovers by itself"
       ],
       "correctIndex": 0,
-      "explanation": "An unstable intertrochanteric fracture bleeds into the thigh, and most of that loss never shows on a dressing: in one series of fixed intertrochanteric fractures, hidden blood loss averaged about 520 mL, more than twice the loss seen during surgery, and more with unstable patterns and anticoagulants. A falling hemoglobin in a woman on apixaban means she may need blood before or during surgery, so the destination must have it, even if the trip is longer. Holding her here 2 days drifts past the window when early surgery is linked to better survival, and traction treats neither the bleeding nor the fracture.",
+      "explanation": "An intertrochanteric fracture bleeds into the thigh before anyone operates, and none of it shows on a dressing. In one series, hemoglobin fell more before surgery in fractures outside the hip capsule than inside it, and about 1 in 5 of those patients were transfused before the operation. Her hemoglobin is already falling and she takes apixaban, so she may need blood before or during surgery. The destination must have it, even if the trip is longer. Holding her here 2 days drifts past the window when early surgery is linked to better survival, and traction treats neither the bleeding nor the fracture.",
       "fieldNotes": {
         "changes": "The destination is chosen by blood supply, not by distance. Check hemoglobin before she leaves and send the result and the time of her last apixaban dose with her.",
-        "unchanged": "An unstable pattern with an incompetent lateral wall still needs a nail, done promptly, with the anticoagulant managed alongside surgery rather than used as a reason to wait.",
-        "evidence": "In 118 intertrochanteric fractures, hidden blood loss averaged about 518 mL against about 204 mL seen during surgery, and unstable fracture type and anticoagulant use were linked to more hidden loss.",
+        "unchanged": "An unstable pattern still needs prompt fixation, and with a thin lateral wall a nail is preferred. The anticoagulant is managed alongside surgery rather than used as a reason to wait.",
+        "evidence": "Hemoglobin fell by a median 1.1 g/dL before surgery in extracapsular hip fractures against 0.6 in intracapsular ones, and 18.6% against 4.5% were transfused before the operation. The study did not look at apixaban.",
         "evidenceSource": 0,
         "transferTrigger": "A racing pulse, falling blood pressure, fainting or a hemoglobin that keeps dropping mean she is bleeding faster than expected: send her by the fastest transport with fluids running and call ahead for blood."
       },
       "evidenceGrade": "C",
       "sources": [
         {
-          "label": "Cui et al 2021, perioperative hidden blood loss in intertrochanteric fractures, retrospective study of 118 (PMID 33397328), CC BY 4.0",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/33397328/",
-          "pmid": "33397328",
-          "doi": "10.1186/s12891-020-03922-x"
+          "label": "Harper et al 2017, preoperative blood loss in extracapsular versus intracapsular hip fractures, retrospective study (PMID 29318081)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29318081/",
+          "pmid": "29318081",
+          "doi": "10.1177/2151458517729615"
+        },
+        {
+          "label": "Graif et al 2026, preoperative hemoglobin decline in hip fracture, retrospective analysis of 1935 patients (PMID 42267416)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42267416/",
+          "pmid": "42267416",
+          "doi": "10.1177/11207000261453342"
         },
         {
           "label": "Moja et al 2012, timing of hip fracture surgery and mortality, meta-analysis (PMID 23056256), CC BY 4.0",
