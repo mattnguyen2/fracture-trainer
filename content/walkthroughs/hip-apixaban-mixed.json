@@ -1,0 +1,308 @@
+{
+  "id": "hip-apixaban-mixed",
+  "title": "A fall on a blood thinner",
+  "caseId": "hip-intertrochanteric-002",
+  "density": "rich",
+  "steps": [
+    {
+      "type": "presentation",
+      "tier": "district",
+      "tierLine": "District hospital: X-ray, basic blood tests, skin traction and an oxygen concentrator. No blood bank and no orthopedist.",
+      "headline": "A 65-year-old woman tripped in her kitchen 3 hours ago. She cannot stand, and her right leg is short and turned outward.",
+      "facts": [
+        {
+          "label": "Vitals",
+          "text": "Heart rate 88, blood pressure 132/76, oxygen saturation 96% on room air"
+        },
+        {
+          "label": "Head",
+          "text": "Did not hit her head. Alert, no headache, no neck pain."
+        },
+        {
+          "label": "Leg",
+          "text": "Right leg shortened and externally rotated. Thigh a little swollen. Skin closed."
+        },
+        {
+          "label": "Neurovascular",
+          "text": "Foot pulses and sensation intact."
+        },
+        {
+          "label": "Medicines",
+          "text": "Apixaban for atrial fibrillation. Last tablet at 7 this morning."
+        },
+        {
+          "label": "Blood tests",
+          "text": "Hemoglobin 11.4 g/dL. Kidney function normal."
+        },
+        {
+          "label": "Before the fall",
+          "text": "Walked without help, did her own shopping."
+        }
+      ]
+    },
+    {
+      "type": "gate",
+      "tier": "district",
+      "question": {
+        "prompt": "Films are being set up. What is the right first care?",
+        "options": [
+          {
+            "text": "Paracetamol, small opioid doses, and a repeat hemoglobin later",
+            "why": "It treats her pain without adding to the bleeding risk, and it starts tracking the bleed you cannot see. Write down the time of her last apixaban too: the surgical team will ask.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Ibuprofen, because it works well for bone pain",
+            "why": "She is on apixaban with a fresh fracture. In a large trial cohort, starting an NSAID on top of an anticoagulant went with more major bleeding.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Skin traction, to ease the pain and hold the leg out until surgery",
+            "why": "It is an old habit that trials do not support: no measurable pain relief, and a leg tied to a weight.",
+            "requires": [
+              "splint"
+            ]
+          },
+          {
+            "text": "High-flow oxygen, as for any hip fracture",
+            "why": "Her saturation is 96%. A patient at 94% or above does not need oxygen, and a mask would not help her hip.",
+            "requires": [
+              "analgesia"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Three easy reflexes do nothing for her or add risk. What helps is safe pain relief and two numbers: the time of her last apixaban and the trend in her hemoglobin.",
+        "claims": [
+          {
+            "text": "In the ARISTOTLE trial population, starting an NSAID while on apixaban or warfarin was associated with more major bleeding (hazard ratio 1.61). This is an observational comparison within a trial.",
+            "source": 0,
+            "grade": "C"
+          },
+          {
+            "text": "Traction before hip fracture surgery gave no benefit for pain across the available trials.",
+            "source": 1,
+            "grade": "B"
+          },
+          {
+            "text": "The British Thoracic Society guideline: patients with a saturation of 94% or above do not need oxygen, with rare exceptions such as carbon monoxide poisoning.",
+            "source": 2,
+            "grade": "D"
+          }
+        ]
+      }
+    },
+    {
+      "type": "imaging",
+      "mode": "film",
+      "text": "AP view of the right hip."
+    },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
+    {
+      "type": "info",
+      "title": "Repeat hemoglobin",
+      "text": "Four hours after the first test, her hemoglobin has gone from 11.4 to 9.5 g/dL. The thigh is fuller. Heart rate 96, blood pressure 124/70. No bleeding is visible anywhere."
+    },
+    {
+      "type": "manage",
+      "tier": "standard",
+      "track": "standard",
+      "tierLine": "Standard clinical: hospital with a blood bank, orthopedic and anesthesia teams, and nails and screws in stock.",
+      "question": {
+        "prompt": "The pattern is unstable, she is on apixaban, and her hemoglobin is falling. What is the plan?",
+        "options": [
+          {
+            "text": "Nail it within 24 to 48 hours, with blood ready and the apixaban managed alongside",
+            "why": "The fracture is still bleeding and she is losing ground in bed. Blood, anticoagulant planning and surgery run in parallel, not one after another.",
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
+          },
+          {
+            "text": "Wait 5 days for cardiac stress testing and for the apixaban to clear",
+            "why": "Longer waits are linked to more deaths and pressure sores, and to a bigger hemoglobin drop. She has no new cardiac symptoms that a stress test would explain.",
+            "requires": [
+              "orthopedist"
+            ]
+          },
+          {
+            "text": "Hemiarthroplasty, because she is over 60",
+            "why": "That is femoral neck logic. This fracture is outside the capsule, where the blood supply to the head is usually preserved, so it is fixed.",
+            "requires": [
+              "operating-room",
+              "orthopedist"
+            ]
+          },
+          {
+            "text": "Bed rest until her hemoglobin comes back up",
+            "why": "It will not come up while the fracture is loose and bleeding, and bed rest brings its own harm.",
+            "requires": [
+              "analgesia"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Her bleeding is a reason to prepare, not a reason to drift. Fix the source, support the blood count, and get her standing.",
+        "claims": [
+          {
+            "text": "Earlier hip fracture surgery, mostly within 24 to 48 hours, was linked to lower mortality (odds ratio 0.74) and fewer pressure sores. The data are observational.",
+            "source": 3,
+            "grade": "B"
+          },
+          {
+            "text": "In 18 randomized trials of unstable patterns, nails had fewer nonunions and better early function than sliding hip screws, with similar mortality and low certainty for most outcomes.",
+            "source": 4,
+            "grade": "B"
+          },
+          {
+            "text": "Not every analysis agrees: a 2023 meta-analysis found no significant difference in failures between nails and screws in unstable fractures. A nail is preferred here, not proven essential.",
+            "source": 5,
+            "grade": "B"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "district",
+      "track": "field",
+      "tierLine": "District hospital: no blood bank and no orthopedist. A private clinic 1 hour away operates on hips but keeps no blood. The provincial hospital, 4 hours away, has surgeons and a blood bank.",
+      "question": {
+        "prompt": "Her family has a car waiting and prefers the clinic, because it is closer. Where should she go?",
+        "options": [
+          {
+            "text": "The provincial hospital, because it has blood",
+            "why": "Her count fell almost 2 g/dL before anyone made an incision. She needs surgery somewhere that can replace what she loses. Send the results and the time of her last apixaban with her.",
+            "requires": [
+              "transfer"
+            ]
+          },
+          {
+            "text": "The clinic an hour away, because the shorter trip is safer",
+            "why": "Three hours saved on the road mean little if she bleeds in an operating room without blood.",
+            "requires": [
+              "transfer"
+            ]
+          },
+          {
+            "text": "Stay here for 2 days until the apixaban wears off, then go",
+            "why": "The delay costs her two of the days that matter and she would spend them bleeding in a hospital with no blood.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Stay here in traction and repeat the blood test each morning",
+            "why": "Watching a number fall is not treatment. Traction neither stops the bleeding nor fixes the hip.",
+            "requires": [
+              "splint"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Choose the destination by what she will need when she gets there. For this fracture, on this medicine, with this trend, that includes blood.",
+        "claims": [
+          {
+            "text": "Hemoglobin fell more before surgery in extracapsular than intracapsular hip fractures (median 1.1 versus 0.6 g/dL), and 18.6% versus 4.5% were transfused before the operation.",
+            "source": 6,
+            "grade": "C"
+          },
+          {
+            "text": "In 1935 hip fractures, a preoperative drop of 2 g/dL or more was associated with extracapsular fractures, longer waits for surgery and more transfusion.",
+            "source": 7,
+            "grade": "C"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "standard": {
+        "right": "She has blood available, the hip is nailed the next day, and she starts standing with the physiotherapist soon after.",
+        "wrong": "Days in bed with a loose, bleeding fracture bring a lower blood count, pressure sores and a harder operation."
+      },
+      "field": {
+        "right": "She reaches a hospital that can both transfuse and operate, and arrives with her results and medicine times in hand.",
+        "wrong": "Closer or slower both leave her somewhere that cannot replace the blood she is losing."
+      },
+      "followUp": "Check the hemoglobin again after surgery, restart the anticoagulant when the surgical team says so, and treat the bone fragility that let a simple fall break her hip.",
+      "claims": [
+        {
+          "text": "A preoperative hemoglobin drop of 2 g/dL or more went with more transfusion (17.8% versus 8.1%) and longer stays (10.8 versus 8.7 days) after matching.",
+          "source": 7,
+          "grade": "C"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pearl": "An intertrochanteric fracture bleeds where you cannot see it. Repeat the hemoglobin, and send her where the blood is.",
+    "contrastBecause": "the hip needs the same operation in both stories. Where blood and surgeons share a building, the decision is timing. Where they do not, the decision is which road to take.",
+    "fieldNotes": {
+      "changes": "The nearest operating room is not the right one if it has no blood. A repeat hemoglobin, which this hospital can do, is what decides the destination.",
+      "unchanged": "An unstable intertrochanteric fracture is fixed promptly, with the anticoagulant managed alongside surgery.",
+      "transferTrigger": "A racing pulse, falling blood pressure, fainting, or a hemoglobin that keeps dropping: go by the fastest transport and call ahead for blood."
+    }
+  },
+  "sources": [
+    {
+      "label": "Dalgaard et al 2020, NSAIDs with oral anticoagulants in the ARISTOTLE trial, post hoc analysis (PMID 31747786)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31747786/",
+      "pmid": "31747786",
+      "doi": "10.1161/CIRCULATIONAHA.119.041296"
+    },
+    {
+      "label": "Handoll et al 2011, pre-operative traction for hip fractures, Cochrane review (PMID 22161361)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22161361/",
+      "pmid": "22161361",
+      "doi": "10.1002/14651858.CD000168.pub3"
+    },
+    {
+      "label": "O'Driscoll et al 2017, British Thoracic Society oxygen guideline (PMID 28507176)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28507176/",
+      "pmid": "28507176",
+      "doi": "10.1136/thoraxjnl-2016-209729"
+    },
+    {
+      "label": "Moja et al 2012, timing of hip fracture surgery and mortality, meta-analysis (PMID 23056256)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23056256/",
+      "pmid": "23056256",
+      "doi": "10.1371/journal.pone.0046175"
+    },
+    {
+      "label": "Zhang et al 2026, nail versus sliding hip screw for 31-A2 and A3 fractures, meta-analysis of 18 randomized trials (PMID 42343289)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42343289/",
+      "pmid": "42343289",
+      "doi": "10.1186/s12891-026-10102-w"
+    },
+    {
+      "label": "Shin et al 2023, cephalomedullary nail versus sliding hip screw, cumulative meta-analysis of randomized trials (PMID 37008962)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37008962/",
+      "pmid": "37008962",
+      "doi": "10.4055/cios22103"
+    },
+    {
+      "label": "Harper et al 2017, preoperative blood loss in extracapsular versus intracapsular hip fractures, retrospective study (PMID 29318081)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29318081/",
+      "pmid": "29318081",
+      "doi": "10.1177/2151458517729615"
+    },
+    {
+      "label": "Graif et al 2026, preoperative hemoglobin decline in hip fracture, retrospective analysis of 1935 patients (PMID 42267416)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42267416/",
+      "pmid": "42267416",
+      "doi": "10.1177/11207000261453342"
+    }
+  ]
+}

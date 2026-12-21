@@ -1,0 +1,255 @@
+{
+  "id": "salter-harris-skateboard-mixed",
+  "title": "Skateboard wrist, age 9",
+  "caseId": "salter-harris-001",
+  "density": "moderate",
+  "steps": [
+    {
+      "type": "presentation",
+      "tier": "district",
+      "tierLine": "District hospital: X-ray, plaster, splints and oral pain relief for children. No orthopedist, and nobody on site who can sedate a child.",
+      "headline": "A 9-year-old boy fell off his skateboard onto an outstretched hand an hour ago. His wrist is swollen and bent backward, and he will not let anyone touch it.",
+      "facts": [
+        {
+          "label": "Skin",
+          "text": "Closed all the way round, no wound."
+        },
+        {
+          "label": "Hand",
+          "text": "Pink and warm, radial pulse present, normal feeling, moves all fingers."
+        },
+        {
+          "label": "Pain",
+          "text": "Crying. Has had nothing for it."
+        },
+        {
+          "label": "Health",
+          "text": "Well, 30 kg, no allergies, no regular medicines."
+        }
+      ]
+    },
+    {
+      "type": "gate",
+      "tier": "district",
+      "question": {
+        "prompt": "The X-ray room is free in 15 minutes. What do you do first?",
+        "options": [
+          {
+            "text": "Ibuprofen, splint it as it lies, recheck the fingers",
+            "why": "It treats his pain, protects the wrist on the way to the film, and gives you a hand check before and after the splint.",
+            "requires": [
+              "analgesia",
+              "splint"
+            ]
+          },
+          {
+            "text": "Oral morphine, because ibuprofen is too weak for a fracture",
+            "why": "In a randomized trial of children with fractures, morphine by mouth relieved pain no better than ibuprofen and caused more side effects.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Pull it straight now, before the film, to get it over with",
+            "why": "His hand is pink and working, so nothing forces a blind pull. You do not yet know what is broken, and he has had no pain relief.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "No pain relief until the film is done, so the exam stays reliable",
+            "why": "Ibuprofen does not hide a fracture or a cold hand. A calmer child gives you a better exam and a better film.",
+            "requires": [
+              "xray"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Pain relief and a splint come before the picture. Check the hand before the splint goes on, and again after.",
+        "claims": [
+          {
+            "text": "In 134 children with uncomplicated limb fractures, oral morphine was no better than ibuprofen for pain, and adverse effects were more common (56.1% versus 30.9%). The children were treated at home after discharge.",
+            "source": 0,
+            "grade": "C"
+          },
+          {
+            "text": "Pooled data did not show more nonunion with NSAIDs in children, or in patients treated for 14 days or less.",
+            "source": 1,
+            "grade": "B"
+          }
+        ]
+      }
+    },
+    {
+      "type": "imaging",
+      "mode": "film",
+      "text": "AP and lateral views of the wrist."
+    },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
+    {
+      "type": "manage",
+      "tier": "standard",
+      "track": "standard",
+      "tierLine": "Standard clinical: children's emergency department with a sedation team and an orthopedic surgeon on call.",
+      "question": {
+        "prompt": "The epiphysis is displaced backward and the joint is spared. What is the plan?",
+        "options": [
+          {
+            "text": "One gentle reduction under sedation, cast, growth checks",
+            "why": "Sedation lets the reduction be gentle, and gentle is what protects the growth plate. The cast holds it, and the follow-up catches a growth problem early.",
+            "requires": [
+              "procedural-sedation",
+              "plaster"
+            ]
+          },
+          {
+            "text": "Reduce it again every few days until the film looks perfect",
+            "why": "Repeated attempts are a known risk factor for growth arrest. A growing wrist does not need a perfect film.",
+            "requires": [
+              "procedural-sedation",
+              "xray"
+            ]
+          },
+          {
+            "text": "Open surgery with threaded screws across the growth plate",
+            "why": "Threads across an open growth plate can tether it. This pattern usually reduces closed.",
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
+          },
+          {
+            "text": "Removable splint, no follow-up needed",
+            "why": "A displaced fracture can shift further in a loose splint, and nobody would be looking when growth slowed.",
+            "requires": [
+              "splint"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Type II is the common, forgiving pattern, and most of the harm is avoidable. One good attempt, then leave the growth plate alone and watch it.",
+        "claims": [
+          {
+            "text": "Multiple reduction attempts are a known, avoidable risk factor for growth arrest of the distal radius.",
+            "source": 2,
+            "grade": "D"
+          },
+          {
+            "text": "In a prospective study of 332 children with fractures through many growth plates, 30.1% were recorded as having growth arrest. The authors say the true rate may be lower, and older reports go up to 5.5%.",
+            "source": 3,
+            "grade": "C"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "district",
+      "track": "field",
+      "tierLine": "District hospital: X-ray and plaster, no orthopedist, and nobody who can sedate a child. The children's hospital is 4 hours away by road. It is now 9 pm.",
+      "question": {
+        "prompt": "His hand is pink and his fingers move well. His father asks you to just pull it straight here. What do you say?",
+        "options": [
+          {
+            "text": "Keep the splint on tonight and travel in the morning for one careful attempt under sedation",
+            "why": "He gets one good attempt, so it should happen where he can be asleep for it. A warm, working hand makes a night in a splint reasonable.",
+            "requires": [
+              "splint",
+              "transfer"
+            ]
+          },
+          {
+            "text": "Agree, and pull firmly while his father holds him",
+            "why": "A forced pull on a frightened, awake child is rough by definition. If it fails, the next team starts on their second attempt.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Emergency ambulance now, because the growth plate dies within a few hours",
+            "why": "Nothing about a warm hand with normal nerves makes this a night emergency. A cold or numb hand would.",
+            "requires": [
+              "transfer"
+            ]
+          },
+          {
+            "text": "Rest it for 2 weeks until the swelling goes, then refer",
+            "why": "By then a child's fracture is already healing, and moving it takes the force you are trying to avoid.",
+            "requires": [
+              "splint"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "The treatment is the same gentle reduction. The scarce thing is gentleness, so take him to it, and use the hand exam to decide how fast.",
+        "claims": [
+          {
+            "text": "Avoiding multiple reduction attempts lowers the risk of growth arrest at the distal radius, which is why the first attempt belongs with a team that can do it well.",
+            "source": 2,
+            "grade": "D"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "standard": {
+        "right": "The wrist goes back in one attempt while he sleeps. He leaves in a cast with a return date and a plan to check his growth.",
+        "wrong": "Repeated force, metal across the plate, or no follow-up each add a risk the fracture did not bring."
+      },
+      "field": {
+        "right": "He sleeps in his splint and is reduced once, under sedation, the next day. His father knows which signs mean leave tonight instead.",
+        "wrong": "A painful failed pull, a needless night drive, or a two-week wait each make the one good attempt harder to get."
+      },
+      "followUp": "A film within the first week or so to make sure it has not slipped, then growth checks for 6 to 12 months. A wrist that starts to tilt, or an ulna that looks long, needs a specialist.",
+      "claims": [
+        {
+          "text": "Recognizing growth arrest of the distal radius early allows simpler, more predictable surgery than finding it late.",
+          "source": 2,
+          "grade": "D"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pearl": "One gentle reduction. If it cannot be gentle here, splint it and take him where it can.",
+    "contrastBecause": "the growth plate needs the same gentle handling in both stories. Where he can be sedated, that happens today. Where he cannot, a warm hand buys the night to get him there.",
+    "fieldNotes": {
+      "changes": "Sedation is the missing tool, so the reduction moves to the children's hospital in the morning, and the splint does the work overnight.",
+      "unchanged": "Pain relief first, one gentle attempt, a cast and growth follow-up.",
+      "transferTrigger": "A pale or cold hand, numb fingers, or pain that keeps climbing: loosen the splint and leave tonight."
+    }
+  },
+  "sources": [
+    {
+      "label": "Poonai et al 2014, oral morphine versus ibuprofen for fracture pain in children, randomized trial of 134 (PMID 25349008)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25349008/",
+      "pmid": "25349008",
+      "doi": "10.1503/cmaj.140907"
+    },
+    {
+      "label": "Komargodski et al 2026, NSAIDs and fracture nonunion, umbrella review and meta-analysis (PMID 42489592)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42489592/",
+      "pmid": "42489592",
+      "doi": "10.5435/JAAOS-D-25-01579"
+    },
+    {
+      "label": "Abzug et al 2014, physeal arrest of the distal radius, review (PMID 24860134)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24860134/",
+      "pmid": "24860134",
+      "doi": "10.5435/JAAOS-22-06-381"
+    },
+    {
+      "label": "Hooper et al 2024, growth arrest after pediatric physeal fractures, prospective cohort (PMID 38792486)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38792486/",
+      "pmid": "38792486",
+      "doi": "10.3390/jcm13102946"
+    }
+  ]
+}

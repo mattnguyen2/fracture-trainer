@@ -61,16 +61,22 @@ function play(w: Walkthrough, mode: DecideMode, pick: (s: Step, key: number) => 
 const wrongOf = (key: number) => (key === 0 ? 1 : 0);
 
 describe("pilot content", () => {
-  it("ships the 3 pilots, one per density, reusing existing films", () => {
+  it("ships the 3 pilots and the 6 scale-up walkthroughs in order, reusing existing films", () => {
     expect(walks.map((w) => [w.id, w.density, w.caseId])).toEqual([
       ["gustilo-health-post", "sparse", "open-fracture-gustilo-001"],
       ["distal-radius-standard", "rich", "distal-radius-001"],
       ["ankle-ottawa-mixed", "moderate", "ankle-weber-001"],
+      ["garden-walker-mixed", "sparse", "femoral-neck-garden-001"],
+      ["scaphoid-snuffbox-mixed", "moderate", "scaphoid-001"],
+      ["schatzker-height-mixed", "rich", "tibial-plateau-schatzker-003"],
+      ["hip-apixaban-mixed", "rich", "hip-intertrochanteric-002"],
+      ["salter-harris-skateboard-mixed", "moderate", "salter-harris-001"],
+      ["clavicle-handlebars-mixed", "sparse", "clavicle-allman-001"],
     ]);
     for (const w of walks) expect(filmsFor(caseMap.get(w.caseId)!).every((f) => !f.pending && !f.noFilm), w.id).toBe(true);
   });
 
-  it("every pilot passes the validator", () => {
+  it("every walkthrough passes the validator", () => {
     for (const w of walks) expect(validateWalkthrough(w, caseMap), w.id).toEqual([]);
   });
 
@@ -85,6 +91,45 @@ describe("pilot content", () => {
   it("the Gustilo pilot has a compartment syndrome hard stop", () => {
     const hs = gustilo.steps.find((s) => s.type === "hardStop");
     expect(hs?.type === "hardStop" && hs.fail.title).toMatch(/compartment syndrome/i);
+  });
+});
+
+const SCALE_UP = walks.slice(3);
+
+describe("scale-up batch (femoral neck, scaphoid, plateau, intertrochanteric, physeal, clavicle)", () => {
+  it("every one has both tracks, so each setting asks what it says", () => {
+    for (const w of SCALE_UP) {
+      expect(askedTracks(w, "standard"), w.id).toEqual(["standard"]);
+      expect(askedTracks(w, "field"), w.id).toEqual(["field"]);
+      expect(askedTracks(w, "paired"), w.id).toEqual(["standard", "field"]);
+      expect(walkContrastLine(w), w.id).toMatch(/Rural: /);
+    }
+  });
+
+  it("a health post presentation gets its film only after the trip", () => {
+    for (const w of SCALE_UP) {
+      const pres = w.steps[0];
+      if (pres.type !== "presentation" || pres.tier !== "health-post") continue;
+      expect(w.steps.find((s) => s.type === "imaging"), w.id).toMatchObject({ mode: "delayed-film" });
+    }
+  });
+
+  it("no oxygen, traction or immune globulin is offered at a health post (specs/capability-tiers.md)", () => {
+    for (const w of SCALE_UP) {
+      for (const s of w.steps) {
+        if ((s.type !== "gate" && s.type !== "manage" && s.type !== "hardStop") || s.tier !== "health-post") continue;
+        for (const o of s.question.options) expect(o.text, w.id).not.toMatch(/oxygen|traction|immune globulin|cast\b/i);
+      }
+    }
+  });
+
+  it("the plateau walkthrough stops on a missed compartment syndrome, under every setting", () => {
+    const w = byId.get("schatzker-height-mixed")!;
+    for (const mode of MODES) {
+      const end = play(w, mode, (s, k) => (s.type === "hardStop" ? wrongOf(k) : k));
+      expect(end.failed, mode).toBe(true);
+      expect(walkResult(end, caseMap.get(w.caseId)!).manage, mode).not.toMatchObject({ standard: true });
+    }
   });
 });
 

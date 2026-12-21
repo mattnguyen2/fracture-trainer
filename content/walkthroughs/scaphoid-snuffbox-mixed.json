@@ -1,0 +1,252 @@
+{
+  "id": "scaphoid-snuffbox-mixed",
+  "title": "The wrist he landed on",
+  "caseId": "scaphoid-001",
+  "density": "moderate",
+  "steps": [
+    {
+      "type": "presentation",
+      "tier": "standard",
+      "tierLine": "Standard clinical: urgent care clinic with X-ray and splints on site, MRI by booking, hand clinic by referral.",
+      "headline": "A 26-year-old man was pushed over yesterday and landed on his outstretched hand. The base of his thumb hurts and he wants to know if it is just a sprain.",
+      "facts": [
+        {
+          "label": "Mechanism",
+          "text": "Pushed over, fell on an outstretched hand"
+        },
+        {
+          "label": "Exam",
+          "text": "Mild swelling on the thumb side of the wrist. No deformity, skin closed."
+        },
+        {
+          "label": "Tenderness",
+          "text": "In the anatomical snuffbox and over the scaphoid tubercle. Pushing along the thumb brings on the pain."
+        },
+        {
+          "label": "Neurovascular",
+          "text": "Radial pulse and sensation normal, all fingers move."
+        }
+      ]
+    },
+    {
+      "type": "gate",
+      "tier": "standard",
+      "question": {
+        "prompt": "No film yet. What does this exam commit you to?",
+        "options": [
+          {
+            "text": "Scaphoid views now, and a thumb splint today whatever they show",
+            "why": "Three scaphoid signs after a fall on the hand make this a suspected scaphoid fracture. The first film can miss it, so decide on the splint before you see the film, not after.",
+            "requires": [
+              "xray",
+              "splint"
+            ]
+          },
+          {
+            "text": "Routine wrist films, and home without a splint if they are normal",
+            "why": "A normal first film does not exclude a scaphoid fracture. This plan hands the decision to the test that is known to miss it.",
+            "requires": [
+              "xray"
+            ]
+          },
+          {
+            "text": "No film: he has no deformity and can move his wrist",
+            "why": "Scaphoid fractures often come with little swelling and no deformity. The place that hurts matters more than how it looks.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Elastic bandage and ibuprofen, and a review in 6 weeks",
+            "why": "Pain relief is fine. Six weeks without imaging is not, because an untreated scaphoid fracture can go on to nonunion.",
+            "requires": [
+              "analgesia"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Examination here is good for raising suspicion and poor at settling it. Tenderness in the right place means image it, protect it, and plan a second look.",
+        "claims": [
+          {
+            "text": "Across 5 studies, examination for scaphoid fracture ranged from 15 to 100% sensitive and 13 to 98% specific: moderately useful, never a final answer.",
+            "source": 0,
+            "grade": "B"
+          },
+          {
+            "text": "Some scaphoid fractures only show on radiographs weeks after the injury, and untreated ones can lead to nonunion and arthritis. This is background from a trial protocol, not trial results.",
+            "source": 1,
+            "grade": "D"
+          }
+        ]
+      }
+    },
+    {
+      "type": "imaging",
+      "mode": "film",
+      "text": "Dedicated scaphoid view of the injured wrist."
+    },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
+    {
+      "type": "manage",
+      "tier": "standard",
+      "track": "standard",
+      "question": {
+        "prompt": "No fracture line is visible and his snuffbox is still tender. What is the plan?",
+        "options": [
+          {
+            "text": "Thumb spica splint and an MRI within days",
+            "why": "The splint protects a fracture you cannot see, and an early MRI answers the question, so he is not kept in a splint for weeks on a guess.",
+            "requires": [
+              "splint",
+              "mri"
+            ]
+          },
+          {
+            "text": "Discharge as a sprain, since dedicated scaphoid views are normal",
+            "why": "This is the classic miss. The film was never able to rule it out.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Percutaneous screw fixation now",
+            "why": "Most patients with this exam and a normal film have no fracture at all. Surgery needs a confirmed one.",
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
+          },
+          {
+            "text": "Bone scan as the first test",
+            "why": "A bone scan misses very little, but it is also positive in about 1 in 7 wrists that are not broken, involves radiation, and has to wait about 3 days.",
+            "requires": [
+              "ct"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Splint first, then the best second test you can get quickly. MRI and CT both rule a fracture in well; neither is perfect at ruling one out.",
+        "claims": [
+          {
+            "text": "In a Cochrane review of 11 studies, MRI was 88% sensitive and 100% specific, CT 72% and 99%, and bone scan 99% and 86%. The confidence intervals were wide for all three.",
+            "source": 2,
+            "grade": "B"
+          },
+          {
+            "text": "A fracture was really there in a median of 20% of suspected cases in that review.",
+            "source": 2,
+            "grade": "B"
+          },
+          {
+            "text": "The SUSPECT trial protocol puts it lower, at under 10%. Sources disagree, but in both most of these wrists are not broken.",
+            "source": 1,
+            "grade": "D"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "district",
+      "track": "field",
+      "tierLine": "District hospital: X-ray, splints and plaster on site. No CT or MRI. The nearest MRI is 8 hours away and paid up front. He is a construction laborer paid by the day.",
+      "question": {
+        "prompt": "Same normal film, but here the MRI costs more than he earns in a week. What is the plan?",
+        "options": [
+          {
+            "text": "Splint it and repeat the films here in 10 to 14 days",
+            "why": "Time does part of the work of the MRI: some fractures that are invisible today will show on a later film. A splint in the meantime protects him if he is one of the few with a fracture.",
+            "requires": [
+              "splint",
+              "xray"
+            ]
+          },
+          {
+            "text": "Send him for the MRI this week, whatever it costs",
+            "why": "MRI is the better test, but it is not the only safe route. With most of these wrists unbroken, a paid 8-hour trip can wait for a reason.",
+            "requires": [
+              "transfer"
+            ]
+          },
+          {
+            "text": "Call it a sprain so he can get back to work",
+            "why": "Heavy work on an unprotected scaphoid fracture is how it fails to heal, and a nonunion would cost him far more than two weeks.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Plaster for 12 weeks as if it were broken, with no more films",
+            "why": "Most men with this exam and film have no fracture. Twelve weeks in plaster takes his income to treat a break he probably does not have.",
+            "requires": [
+              "plaster"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "The second look is not optional in either setting. What changes is the tool: here it is a calendar and a repeat film instead of a scanner.",
+        "claims": [
+          {
+            "text": "The usual approach to a suspected scaphoid fracture with normal films is about 2 weeks of immobilization, although fewer than 10% turn out to have a fracture. Whether a simple bandage does as well was being tested in the SUSPECT trial.",
+            "source": 1,
+            "grade": "D"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "standard": {
+        "right": "He leaves in a splint with an MRI booked. If it is clear, the splint comes off within days. If it shows a fracture, treatment starts early.",
+        "wrong": "Without protection and a proper second test he is either untreated for a fracture that may not heal, or treated for one he may not have."
+      },
+      "field": {
+        "right": "He wears the splint, does light work, and is filmed again at the same hospital. The long trip is kept for the case that needs it.",
+        "wrong": "Either the family pays for a scan he probably did not need, or a possible fracture goes back to heavy work without protection."
+      },
+      "followUp": "If the second film shows a fracture, treat it by its location and displacement. If the film is normal but the snuffbox still hurts at 2 weeks, that is when CT or MRI earns its cost.",
+      "claims": [
+        {
+          "text": "Untreated scaphoid fractures can lead to nonunion that progresses to osteoarthritis.",
+          "source": 1,
+          "grade": "D"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pearl": "Snuffbox tenderness outranks a normal first film. Splint it and look again.",
+    "contrastBecause": "the wrist and the doubt are identical. Where MRI is close, it settles the question in days. Where it is 8 hours and a week of wages away, a splint and a repeat film do the same job more slowly.",
+    "fieldNotes": {
+      "changes": "The second look is a repeat film at the same hospital in 10 to 14 days, and the long trip is saved for pain or a film that demands it.",
+      "unchanged": "Scaphoid tenderness with a normal film is a suspected fracture. It gets protection and a second look, never a label of sprain by default.",
+      "transferTrigger": "Send him for CT or MRI if the repeat film shows a displaced or proximal pole fracture, or if the snuffbox still hurts at 2 weeks with normal films."
+    }
+  },
+  "sources": [
+    {
+      "label": "Krastman et al 2020, examination and imaging for hand and carpal fractures, systematic review (PMID 31910838)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31910838/",
+      "pmid": "31910838",
+      "doi": "10.1186/s12891-019-2988-z"
+    },
+    {
+      "label": "Cohen et al 2020, SUSPECT trial protocol, suspected scaphoid fracture with normal radiographs (PMID 32994236)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32994236/",
+      "pmid": "32994236",
+      "doi": "10.1136/bmjopen-2020-036998"
+    },
+    {
+      "label": "Mallee et al 2015, CT versus MRI versus bone scintigraphy for suspected scaphoid fracture, Cochrane review (PMID 26045406)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26045406/",
+      "pmid": "26045406",
+      "doi": "10.1002/14651858.CD010023.pub2"
+    }
+  ]
+}

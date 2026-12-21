@@ -1,3 +1,13 @@
 {
-  "walkthroughs": ["gustilo-health-post", "distal-radius-standard", "ankle-ottawa-mixed"]
+  "walkthroughs": [
+    "gustilo-health-post",
+    "distal-radius-standard",
+    "ankle-ottawa-mixed",
+    "garden-walker-mixed",
+    "scaphoid-snuffbox-mixed",
+    "schatzker-height-mixed",
+    "hip-apixaban-mixed",
+    "salter-harris-skateboard-mixed",
+    "clavicle-handlebars-mixed"
+  ]
 }

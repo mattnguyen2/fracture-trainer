@@ -1,0 +1,279 @@
+{
+  "id": "clavicle-handlebars-mixed",
+  "title": "Over the handlebars",
+  "caseId": "clavicle-allman-001",
+  "density": "sparse",
+  "steps": [
+    {
+      "type": "presentation",
+      "tier": "health-post",
+      "tierLine": "Health post: a nurse, slings and bandages, oral pain relief, a pulse oximeter and a phone. No X-ray. The district hospital is 90 minutes away by bus.",
+      "headline": "A 24-year-old carpenter went over his handlebars and landed on his right shoulder. He is holding his arm against his chest, and there is a lump over his collarbone.",
+      "facts": [
+        {
+          "label": "Age",
+          "text": "24, right-handed"
+        },
+        {
+          "label": "Mechanism",
+          "text": "Bicycle crash, landed on the right shoulder"
+        },
+        {
+          "label": "Transfer",
+          "text": "District hospital, 90 minutes by bus"
+        }
+      ],
+      "examine": [
+        {
+          "label": "Look at the skin over the lump",
+          "text": "Bruised but closed. It moves freely and is not stretched white over the bone."
+        },
+        {
+          "label": "Check the arm and hand",
+          "text": "Radial pulse 2+, normal feeling, full hand and wrist movement."
+        },
+        {
+          "label": "Check his breathing",
+          "text": "Comfortable, equal breath sounds, oxygen saturation 98% on room air."
+        },
+        {
+          "label": "Ask about head and neck",
+          "text": "Wore a helmet, did not black out, no neck pain."
+        },
+        {
+          "label": "Ask about work",
+          "text": "Paid by the day, and all of it is overhead or lifting."
+        }
+      ]
+    },
+    {
+      "type": "gate",
+      "tier": "health-post",
+      "question": {
+        "prompt": "The middle of his collarbone is clearly broken. What do you do here?",
+        "options": [
+          {
+            "text": "Sling, ibuprofen, and a trip for a film in the next few days",
+            "why": "With healthy skin, a good pulse and normal breathing, nothing here is urgent. The sling is the treatment that starts now, and the film can be planned around his work.",
+            "requires": [
+              "splint",
+              "analgesia",
+              "transfer"
+            ]
+          },
+          {
+            "text": "Figure-of-eight strap, pulled tight to hold the bone out to length",
+            "why": "It hurt more on the first day than a sling in a randomized trial, was harder to put on, and did not leave the bone any less shortened.",
+            "requires": [
+              "splint"
+            ]
+          },
+          {
+            "text": "Night transfer now, because a displaced collarbone is an emergency",
+            "why": "Threatened skin, a cold or numb arm, or trouble breathing would make it one. He has none of these.",
+            "requires": [
+              "transfer"
+            ]
+          },
+          {
+            "text": "Press the lump down to reduce it, then bandage it flat",
+            "why": "A bandage cannot hold a collarbone in place, so it springs back. You would cause pain and risk the skin for nothing.",
+            "requires": [
+              "dressing"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "At a health post the collarbone itself is the easy part. Check what sits around it: skin, vessels, nerves and lung. If they are fine, a sling and a planned film are good care.",
+        "claims": [
+          {
+            "text": "In a randomized trial of 60 patients, a figure-of-eight bandage caused more pain on the first day than a sling (6.8 versus 5.6 out of 10), with similar shortening (9 versus 7.5 mm).",
+            "source": 0,
+            "grade": "C"
+          },
+          {
+            "text": "A short NSAID course is reasonable for fracture pain: in pooled studies the nonunion signal was not seen with use of 14 days or less.",
+            "source": 1,
+            "grade": "B"
+          }
+        ]
+      }
+    },
+    {
+      "type": "imaging",
+      "mode": "delayed-film",
+      "text": "Two days later he takes the morning bus to the district hospital, arm still in the sling, and has an AP film of the right clavicle. The health post had no X-ray, and nothing in his exam needed one that night."
+    },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
+    {
+      "type": "manage",
+      "tier": "standard",
+      "track": "standard",
+      "tierLine": "Standard clinical: fracture clinic with a shoulder surgeon, where plates are in stock and covered.",
+      "question": {
+        "prompt": "The fragments have lost contact and overlap. He asks what you would do. What is the right next step?",
+        "options": [
+          {
+            "text": "Lay out plate and sling with the odds of each, and decide with him",
+            "why": "Both are reasonable. A plate makes nonunion less likely, and a sling avoids surgical risks for about the same shoulder at a year. Which matters more is his call.",
+            "requires": [
+              "orthopedist",
+              "internal-fixation",
+              "operating-room"
+            ]
+          },
+          {
+            "text": "Plate it, because surgery gives a clearly better shoulder at one year",
+            "why": "The pooled gain was about 2 points on a 100-point shoulder score, too small to notice. The case for a plate is fewer failures to heal, not better function.",
+            "requires": [
+              "orthopedist",
+              "internal-fixation",
+              "operating-room"
+            ]
+          },
+          {
+            "text": "Sling, and tell him surgery has no role",
+            "why": "A sling is a fair choice, but he should know that about 1 in 9 sling patients needed later surgery for a painful nonunion.",
+            "requires": [
+              "splint"
+            ]
+          },
+          {
+            "text": "Figure-of-eight brace until the film shows union",
+            "why": "It adds discomfort without holding the bone any better than a sling.",
+            "requires": [
+              "splint"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Displaced and shortened is a reason for a conversation, not an automatic plate. Know the two numbers to give him: nonunion with a sling, and complications with a plate.",
+        "claims": [
+          {
+            "text": "In a Cochrane review of 14 trials, surgery gave no clinically important gain in function, pain or quality of life at a year (low-quality evidence).",
+            "source": 2,
+            "grade": "B"
+          },
+          {
+            "text": "Symptomatic nonunion led to later surgery in 11.6% treated without surgery. With surgery, 3.4% had a mechanical failure, 3.2% an infection and 10.2% had hardware removed for discomfort.",
+            "source": 2,
+            "grade": "B"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "district",
+      "track": "field",
+      "tierLine": "District hospital: X-ray and slings, no orthopedist. A visiting surgeon could plate it, but the family must buy the plate. He is paid by the day.",
+      "question": {
+        "prompt": "Same film, different story. His father is ready to borrow money for the plate tomorrow. What do you advise?",
+        "options": [
+          {
+            "text": "Stay in the sling, get checked with films, and buy a plate later only if it fails to heal",
+            "why": "Most of these heal in a sling, and the door stays open. Fixing a nonunion later gave similar strength to fixing it early, so the family does not have to gamble on day one.",
+            "requires": [
+              "splint",
+              "xray"
+            ]
+          },
+          {
+            "text": "Borrow for the plate now, because displaced fractures rarely heal in a sling",
+            "why": "They usually do. About 1 in 9 needed later surgery for nonunion, which means most families would have borrowed for nothing.",
+            "requires": [
+              "transfer"
+            ]
+          },
+          {
+            "text": "No sling and no follow-up, since collarbones always heal",
+            "why": "Not always. Without follow-up, nobody finds the one that did not.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Strap the arm to his chest for 12 weeks to be certain",
+            "why": "Three months strapped means three months without wages and a stiff shoulder, with nothing to show it heals better.",
+            "requires": [
+              "splint"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "When a delayed operation works nearly as well, waiting is a strategy. It turns a loan everyone pays into one that only a few will need.",
+        "claims": [
+          {
+            "text": "About 1 in 9 patients treated without surgery (11.6%) needed a later operation for symptomatic nonunion.",
+            "source": 2,
+            "grade": "B"
+          },
+          {
+            "text": "In 30 patients, plating a nonunion or malunion late restored strength similar to immediate plating, with slightly lower endurance and shoulder scores (Constant 89 versus 95).",
+            "source": 3,
+            "grade": "C"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "standard": {
+        "right": "He hears both sets of odds, chooses, and knows what to expect. Either path can end with a good shoulder.",
+        "wrong": "He is steered into one path without knowing what he traded: a higher chance of nonunion, or the risks of an operation."
+      },
+      "field": {
+        "right": "The family keeps its savings. He returns for films, and a plate remains possible if the bone has not healed.",
+        "wrong": "Either the family takes on a debt it probably did not need, or a fracture that fails to heal goes unnoticed."
+      },
+      "followUp": "Movement as pain allows, no heavy lifting until it has healed, and follow-up films. Tell him the lump may stay. Pain and movement at the fracture months later mean a possible nonunion and a surgical opinion.",
+      "claims": [
+        {
+          "text": "Symptomatic malunion was also more common without surgery (11.3% versus 1.2%), so tell him before he chooses.",
+          "source": 2,
+          "grade": "B"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pearl": "For a midshaft collarbone, check skin, pulse, nerves and lung first. Then it is a sling, and an honest talk about plates.",
+    "contrastBecause": "the bone has the same odds of healing in both stories. Where a plate is covered, it is a matter of preference. Where the family has to borrow for it, the option to plate later is worth a great deal.",
+    "fieldNotes": {
+      "changes": "The plate is paid for by the family, so the sling becomes the first choice and surgery is held back for the minority who need it.",
+      "unchanged": "A displaced midshaft fracture has a real nonunion risk. He is told so, and he is followed with films.",
+      "transferTrigger": "Skin stretched white or broken over the bone, a cold or numb arm, or breathlessness: go the same day."
+    }
+  },
+  "sources": [
+    {
+      "label": "Ersen et al 2015, arm sling versus figure-of-eight bandage for midshaft clavicle fractures, randomized trial of 60 (PMID 26530661)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26530661/",
+      "pmid": "26530661",
+      "doi": "10.1302/0301-620X.97B11.35588"
+    },
+    {
+      "label": "Komargodski et al 2026, NSAIDs and fracture nonunion, umbrella review and meta-analysis (PMID 42489592)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42489592/",
+      "pmid": "42489592",
+      "doi": "10.5435/JAAOS-D-25-01579"
+    },
+    {
+      "label": "Lenza et al 2019, surgical versus conservative treatment of midshaft clavicle fractures, Cochrane review (PMID 30666620)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30666620/",
+      "pmid": "30666620",
+      "doi": "10.1002/14651858.CD009363.pub3"
+    },
+    {
+      "label": "Potter et al 2007, immediate fixation versus delayed reconstruction of the clavicle, 30 patients (PMID 17629510)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17629510/",
+      "pmid": "17629510",
+      "doi": "10.1016/j.jse.2007.01.001"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "id": "garden-walker-mixed",
+  "title": "Sore groin, still walking",
+  "caseId": "femoral-neck-garden-001",
+  "density": "sparse",
+  "steps": [
+    {
+      "type": "presentation",
+      "tier": "health-post",
+      "tierLine": "Health post: a nurse, oral pain relief, splints, a wheelchair and a phone. No X-ray. The district hospital has X-ray and is 2 hours by road.",
+      "headline": "A 74-year-old woman comes in slowly on her walker. She fell at home this morning and says it is only a pulled muscle.",
+      "facts": [
+        {
+          "label": "Age",
+          "text": "74, lives on her own"
+        },
+        {
+          "label": "Complaint",
+          "text": "Right groin pain since the fall"
+        },
+        {
+          "label": "Transfer",
+          "text": "District hospital, 2 hours by road"
+        }
+      ],
+      "examine": [
+        {
+          "label": "Watch her walk",
+          "text": "A few short, painful steps with the walker. She avoids putting weight on the right leg."
+        },
+        {
+          "label": "Compare the legs",
+          "text": "Equal length, no obvious rotation, skin closed."
+        },
+        {
+          "label": "Roll the right leg gently",
+          "text": "Groin pain with even small rotation of the hip."
+        },
+        {
+          "label": "Check the foot",
+          "text": "Dorsalis pedis pulse 2+, sensation intact."
+        },
+        {
+          "label": "Ask about the fall and her history",
+          "text": "Tripped on a rug, landed on the right hip, did not hit her head. Known osteoporosis. No blood thinners."
+        }
+      ]
+    },
+    {
+      "type": "gate",
+      "tier": "health-post",
+      "question": {
+        "prompt": "She wants to go home and rest. What do you do here?",
+        "options": [
+          {
+            "text": "Treat it as a hip fracture: paracetamol, no weight on the leg, and transfer today for a film",
+            "why": "Age, osteoporosis, a fall onto the hip and groin pain on rotation are enough to suspect a hip fracture. Straight, equal legs only tell you it has not moved much yet. Nothing here can rule it out, so the film is worth the trip today.",
+            "requires": [
+              "analgesia",
+              "transfer"
+            ]
+          },
+          {
+            "text": "Send her home with her walker, since she can walk on it",
+            "why": "A few painful steps do not clear a hip. If this is an undisplaced fracture, every step loads it.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Ibuprofen and stretches for a groin strain, review in 2 weeks",
+            "why": "A strain is a diagnosis to reach after a fracture has been excluded, not before. Two weeks of stretching loads a possible fracture.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Bed rest at home for a week, then a trip for a film if it still hurts to walk",
+            "why": "It delays the one test that changes her care, and leaves an older woman in bed for a week without a diagnosis.",
+            "requires": [
+              "transfer"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Groin pain after a fall in an older adult is a hip fracture until imaging says otherwise. The health post job is short: pain relief, no weight on the leg, and a film today.",
+        "claims": [
+          {
+            "text": "Reviewing 179 patients with suspected hip fracture and normal first films, the authors advise a high index of suspicion and early imaging for older people with hip pain after a fall. The ultimate diagnosis was a hip fracture in 71 of them.",
+            "source": 0,
+            "grade": "C"
+          },
+          {
+            "text": "Hip fracture surgery within about 24 to 48 hours was linked to fewer deaths (odds ratio 0.74) and fewer pressure sores (0.48) in 35 observational studies, so a week of waiting has a price if this is a fracture.",
+            "source": 1,
+            "grade": "B"
+          }
+        ]
+      }
+    },
+    {
+      "type": "imaging",
+      "mode": "delayed-film",
+      "text": "She travels lying down in a hired van, kept off the leg. The AP hip film is taken on arrival: the health post had no X-ray, so the decision to travel came from her story and her exam."
+    },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
+    {
+      "type": "manage",
+      "tier": "standard",
+      "track": "standard",
+      "tierLine": "Standard clinical: an emergency department with an orthopedic team, implants and an operating room in the same building.",
+      "question": {
+        "prompt": "The fracture is impacted into valgus and has not displaced. She asks if it can heal by itself. What is the plan?",
+        "options": [
+          {
+            "text": "Admit her for screw fixation in place",
+            "why": "It might heal without surgery, but about 1 in 5 of these shift. Screws hold a fracture that is still in a good position, which is a smaller operation than replacing the joint after it moves.",
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
+          },
+          {
+            "text": "Discharge with her walker and repeat the film in a week",
+            "why": "Walking is what can displace it. The repeat film would only tell you after the damage was done.",
+            "requires": [
+              "xray"
+            ]
+          },
+          {
+            "text": "Total hip replacement as the first choice at her age",
+            "why": "Replacement is the usual answer for displaced fractures in older adults. Here her own femoral head is still well placed, so fixing it in place is the smaller step.",
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
+          },
+          {
+            "text": "Six weeks of bed rest, no surgery",
+            "why": "Bed rest adds the harms of immobility and still leaves the fracture unfixed.",
+            "requires": [
+              "analgesia"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Garden I looks stable and often feels stable. The reason to fix it is what it can become, not what it looks like today.",
+        "claims": [
+          {
+            "text": "Pooling 47 studies of valgus-impacted fractures, 22.8% displaced without surgery versus 2.8% after fixation. Further surgery was needed in 23% versus 10%. Mortality, union and avascular necrosis did not differ, so nonoperative care is possible, just riskier.",
+            "source": 2,
+            "grade": "B"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "district",
+      "track": "field",
+      "tierLine": "District hospital: X-ray and skin traction, no orthopedist and no hip implants. The hospital that fixes hips is another 5 hours away, and her family pays for the trip.",
+      "question": {
+        "prompt": "Her son says the trip costs a month of income, and she can still take a few steps. What do you advise?",
+        "options": [
+          {
+            "text": "Make the trip now, before the fracture slips",
+            "why": "Without fixation about 1 in 5 slip, and later surgery made nonoperative care the more expensive path in pooled data. Say this to the family in those words. Keep her off the leg and give paracetamol for the road.",
+            "requires": [
+              "analgesia",
+              "transfer"
+            ]
+          },
+          {
+            "text": "Rest at home with the walker, since she can bear weight",
+            "why": "It saves the fare today and gambles on displacement. If it slips, the trip still happens, for a bigger operation.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Skin traction here for 6 weeks",
+            "why": "Traction before hip fracture surgery showed no benefit in trials, and as the whole treatment it means 6 weeks in bed with nothing holding the fracture.",
+            "requires": [
+              "splint"
+            ]
+          },
+          {
+            "text": "Wait here a week and send her only if a new film shows it has moved",
+            "why": "That is waiting for the complication the trip exists to prevent.",
+            "requires": [
+              "xray"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Cost is a real clinical fact, so put it in the sums. Here the cheaper-looking option was the more expensive one once later surgery was counted.",
+        "claims": [
+          {
+            "text": "Nonoperative care of valgus-impacted fractures was about 60% more costly than fixation once later surgery was counted. The studies come mostly from health systems unlike this one, so the size of the saving may not carry over.",
+            "source": 2,
+            "grade": "B"
+          },
+          {
+            "text": "Across 11 trials of 1654 patients, routine traction before hip fracture surgery showed no benefit for pain or for reduction. Many trials were at risk of bias.",
+            "source": 3,
+            "grade": "B"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "standard": {
+        "right": "She is admitted and the fracture is fixed in place. Her own hip joint is kept, and the risk of it displacing falls from about 1 in 5 to about 1 in 35.",
+        "wrong": "Left unfixed, about 1 in 5 of these displace. Then the choice is no longer a few screws but a hip replacement."
+      },
+      "field": {
+        "right": "The family makes the trip and the hip is fixed while it is still in place. It is one journey and one operation.",
+        "wrong": "If the fracture slips at home, the family pays for the trip anyway, and for a larger operation at the end of it."
+      },
+      "followUp": "Follow-up films to confirm it unites, and treatment for her osteoporosis. New shortening, outward rotation of the leg, or sudden inability to stand means displacement: same-day review.",
+      "claims": [
+        {
+          "text": "Displacement of valgus-impacted fractures: 22.8% without surgery, 2.8% after fixation.",
+          "source": 2,
+          "grade": "B"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pearl": "She walked in, and it was still a hip fracture. Suspect it from the story, prove it with a film, fix it before it moves.",
+    "contrastBecause": "the fracture and its risk are the same in both stories. What changes is the distance and the bill, so the rural decision is whether the trip is worth it, and the displacement risk says yes.",
+    "fieldNotes": {
+      "changes": "There is no film where she first arrives and no implants where she gets one, so she travels twice. Each leg of the trip has to be justified to a family that is paying.",
+      "unchanged": "Groin pain after a fall needs a film, and an impacted femoral neck fracture is fixed rather than watched.",
+      "transferTrigger": "New shortening, outward rotation, or sudden inability to stand means it has displaced. Call ahead, because the operation she needs has changed."
+    }
+  },
+  "sources": [
+    {
+      "label": "Rehman et al 2016, imaging of occult hip fractures, retrospective review of 179 patients (PMID 26993257)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26993257/",
+      "pmid": "26993257",
+      "doi": "10.1016/j.injury.2016.02.020"
+    },
+    {
+      "label": "Moja et al 2012, timing of hip fracture surgery and mortality, meta-analysis (PMID 23056256)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23056256/",
+      "pmid": "23056256",
+      "doi": "10.1371/journal.pone.0046175"
+    },
+    {
+      "label": "Vidakovic et al 2024, valgus-impacted femoral neck fractures, fixation versus nonoperative, meta-analysis (PMID 38116748)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38116748/",
+      "pmid": "38116748",
+      "doi": "10.1177/11207000231210240"
+    },
+    {
+      "label": "Handoll et al 2011, pre-operative traction for hip fractures, Cochrane review (PMID 22161361)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22161361/",
+      "pmid": "22161361",
+      "doi": "10.1002/14651858.CD000168.pub3"
+    }
+  ]
+}

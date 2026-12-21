@@ -1,0 +1,333 @@
+{
+  "id": "schatzker-height-mixed",
+  "title": "Fall from height, swollen knee",
+  "caseId": "tibial-plateau-schatzker-003",
+  "density": "rich",
+  "steps": [
+    {
+      "type": "presentation",
+      "tier": "standard",
+      "tierLine": "Standard clinical: trauma hospital with X-ray, CT, an operating room and an orthopedic surgeon on call tonight.",
+      "headline": "A 62-year-old man fell about 3 meters from scaffolding and landed on both feet. He is brought in by ambulance with a hugely swollen right knee.",
+      "facts": [
+        {
+          "label": "Vitals",
+          "text": "Heart rate 102, blood pressure 138/82, breathing rate 18, oxygen saturation 97% on room air"
+        },
+        {
+          "label": "Head, neck and back",
+          "text": "Did not hit his head. Alert. No neck or back tenderness."
+        },
+        {
+          "label": "Feet and pelvis",
+          "text": "Both heels nontender. Pelvis stable and painless."
+        },
+        {
+          "label": "Knee",
+          "text": "Markedly swollen, cannot bear weight. Blood-filled blisters forming at the front. No open wound."
+        },
+        {
+          "label": "Neurovascular",
+          "text": "Foot pulses strong and equal, sensation intact, toes move."
+        },
+        {
+          "label": "Calf",
+          "text": "Swollen but soft. Moving his toes for him does not hurt the calf."
+        },
+        {
+          "label": "History",
+          "text": "No regular medicines, no allergies. Tetanus up to date."
+        }
+      ]
+    },
+    {
+      "type": "gate",
+      "tier": "standard",
+      "question": {
+        "prompt": "He is stable, and films are 20 minutes away. What do you do for the leg now?",
+        "options": [
+          {
+            "text": "Opioid, a loose padded splint, and repeated calf checks",
+            "why": "The calf is soft now, but this kind of injury is the setting for compartment syndrome. One good exam is a baseline, not a clearance, and the splint has to let you repeat it.",
+            "requires": [
+              "analgesia",
+              "splint"
+            ]
+          },
+          {
+            "text": "A full long-leg plaster cast so nothing moves",
+            "why": "A closed cast cannot expand as the leg swells, and it hides the calf you need to examine again.",
+            "requires": [
+              "plaster"
+            ]
+          },
+          {
+            "text": "Pain relief, then let him sleep and check the leg in the morning",
+            "why": "The dangerous hours are the ones he would sleep through. A leg that is soft at 8 pm can be tense by midnight.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "MRI of the knee first, to look for torn ligaments",
+            "why": "Ligaments and menisci matter later. They do not decide what happens tonight, and an hour in the scanner is an hour without calf checks.",
+            "requires": [
+              "mri"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "He has been checked from head to heels, so the threat now is the leg. Control pain, support it loosely, and examine the calf again and again.",
+        "claims": [
+          {
+            "text": "Compartment syndrome complicated 10.4% of tibial plateau fractures in a cohort of 265 patients, more often in the higher-energy patterns. The authors advise regular examinations even when the first one is reassuring.",
+            "source": 0,
+            "grade": "C"
+          },
+          {
+            "text": "In an animal model, splitting and spreading a cast lowered compartment pressure by about 65%: closed plaster adds pressure.",
+            "source": 1,
+            "grade": "D"
+          }
+        ]
+      }
+    },
+    {
+      "type": "imaging",
+      "mode": "film",
+      "text": "AP view of the right knee."
+    },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
+    {
+      "type": "hardStop",
+      "tier": "standard",
+      "question": {
+        "prompt": "Two hours later he needs more and more opioid. His calf feels tight, and lifting his big toe makes him cry out. The foot pulse is still strong. What now?",
+        "options": [
+          {
+            "text": "Open every layer to skin and call the surgeon for emergency fasciotomy",
+            "why": "Pain that outruns the opioid, a tight calf and pain on passive stretch are compartment syndrome until proven otherwise. The treatment is surgical and it is now.",
+            "requires": [
+              "orthopedist",
+              "operating-room"
+            ]
+          },
+          {
+            "text": "Recheck in 4 hours, because a strong pulse means blood is getting through",
+            "why": "A pulse in the foot does not tell you the muscle is being perfused. Waiting for it to fade means waiting until very late.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Increase the opioid and let him rest",
+            "why": "Rising opioid need is the warning sign. Treating it as a pain problem silences the alarm.",
+            "requires": [
+              "analgesia"
+            ]
+          },
+          {
+            "text": "Send him for CT first, to plan the fixation",
+            "why": "CT is useful for planning plates, days from now. It does nothing for a closed compartment tonight.",
+            "requires": [
+              "ct"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Compartment syndrome is diagnosed by suspicion and treated by release. No single sign rules it out, including a good pulse.",
+        "claims": [
+          {
+            "text": "Acute compartment syndrome shows as pain out of proportion, pain on passive stretch, paresthesia and a tense compartment. Pain is usually first, examination cannot rule it out, and treatment is emergent fasciotomy.",
+            "source": 2,
+            "grade": "D"
+          },
+          {
+            "text": "Higher-grade plateau fractures, Schatzker IV to VI, were associated with compartment syndrome.",
+            "source": 0,
+            "grade": "C"
+          }
+        ]
+      },
+      "fail": {
+        "title": "Hard stop: missed compartment syndrome",
+        "detail": "A tight calf with pain on passive toe stretch after a high-energy plateau fracture is a surgical emergency, even with a strong foot pulse. Delay risks permanent muscle and nerve damage. In a real patient this path ends in harm, so the case stops here."
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "standard",
+      "track": "standard",
+      "question": {
+        "prompt": "The surgeon is releasing the compartments tonight. The skin over the knee is blistered. How is the fracture handled?",
+        "options": [
+          {
+            "text": "External fixator across the knee tonight, plates later",
+            "why": "The frame holds length without cutting through damaged skin, and it leaves the fasciotomy wounds open to view. The joint surface is rebuilt later, through skin that can heal.",
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
+          },
+          {
+            "text": "Plate both sides tonight, since he is already in the operating room",
+            "why": "It means long incisions through blistered, swollen skin. The convenience is real, and so is the risk of wound breakdown and deep infection.",
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
+          },
+          {
+            "text": "Long-leg cast over the fasciotomy wounds for 6 weeks",
+            "why": "A cast cannot hold a joint block that is detached from the shaft, and it buries wounds that must be watched.",
+            "requires": [
+              "plaster"
+            ]
+          },
+          {
+            "text": "Knee brace and early walking",
+            "why": "Nothing connects his joint surface to his shin. Weight would drive the fragments down.",
+            "requires": [
+              "splint"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "Schatzker VI is a bone problem inside a soft tissue problem. The soft tissue sets the schedule: frame first, plates later.",
+        "claims": [
+          {
+            "text": "In a staged protocol for 57 high-energy proximal tibia fractures, 42 of them Schatzker VI, a spanning fixator followed by delayed fixation gave a 5% deep infection rate. There was no comparison group. The authors note the access it gives in compartment syndrome.",
+            "source": 3,
+            "grade": "C"
+          },
+          {
+            "text": "In 159 high-energy plateau and plafond fractures, no difference in infection or compartment syndrome was found between a fixator placed within 12 hours and one placed later. His frame goes on tonight because he is already in the operating room for the release.",
+            "source": 4,
+            "grade": "C"
+          }
+        ]
+      }
+    },
+    {
+      "type": "manage",
+      "tier": "district",
+      "track": "field",
+      "tierLine": "District hospital: X-ray and plaster. At night there is no surgeon on site, and there is no external fixator. The trauma center is 4 hours away by ambulance.",
+      "question": {
+        "prompt": "Same film, different story. It is 10 pm at this hospital, his calf is becoming tight, and nobody here can operate tonight. What do you do?",
+        "options": [
+          {
+            "text": "Open the splint to skin, call ahead, and put him on the road to the trauma center tonight",
+            "why": "The nearest person who can release the calf is 4 hours away, so every hour spent here is added to those four. The call lets the team be ready when he arrives.",
+            "requires": [
+              "splint",
+              "phone",
+              "transfer"
+            ]
+          },
+          {
+            "text": "Hourly calf checks here, and transfer at first light",
+            "why": "Checks only help if someone can act on them. Here a worse calf at 2 am leads to the same drive, four hours later.",
+            "requires": [
+              "splint"
+            ]
+          },
+          {
+            "text": "Plaster the leg so it is safe for the ambulance",
+            "why": "A closed cast around a tightening calf adds pressure and hides it from whoever rides with him.",
+            "requires": [
+              "plaster"
+            ]
+          },
+          {
+            "text": "Keep him here until the blisters settle, then refer him for surgery",
+            "why": "Blisters decide when the plates go in. They do not decide when a tight calf leaves.",
+            "requires": [
+              "dressing"
+            ]
+          }
+        ],
+        "correctIndex": 0,
+        "explanation": "The question is no longer how to fix the bone. It is how fast he can reach someone who can open a compartment.",
+        "claims": [
+          {
+            "text": "Treatment of compartment syndrome is emergent fasciotomy, and examination cannot rule it out, so a tightening calf is enough to move him.",
+            "source": 2,
+            "grade": "D"
+          },
+          {
+            "text": "Loosening a cast and its padding lowered compartment pressure in an animal model. It is first aid for the road, not treatment.",
+            "source": 1,
+            "grade": "D"
+          }
+        ]
+      }
+    },
+    {
+      "type": "outcome",
+      "standard": {
+        "right": "The compartments are released and a frame spans the knee the same night. The plates go in later, through skin that has recovered.",
+        "wrong": "Rushing plates through blistered skin invites wound breakdown and deep infection. Leaving the fracture unheld lets the joint collapse."
+      },
+      "field": {
+        "right": "He leaves within the hour with the splint open and the trauma team warned. They meet him ready to operate.",
+        "wrong": "The hours spent waiting are added to a 4-hour drive, and muscle without blood flow does not wait."
+      },
+      "followUp": "Fasciotomy wounds are reviewed and closed in stages, then the joint is reconstructed when the swelling settles. He should expect a long recovery and possibly more than one operation.",
+      "claims": [
+        {
+          "text": "In the staged protocol, 4% of fractures did not unite, 4% of patients had marked knee stiffness and 16% needed further surgery.",
+          "source": 3,
+          "grade": "C"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pearl": "Read the calf before the film, and read it again after. A strong pulse does not clear a tight compartment.",
+    "contrastBecause": "the leg is in the same danger in both stories. With a surgeon in the building the decision is how to hold the bone after the release. Without one, the decision is to leave now.",
+    "fieldNotes": {
+      "changes": "Nobody on site can release a compartment, so the first tightening of the calf is the signal to go. The frame and the plates are the trauma center's decisions.",
+      "unchanged": "High-energy plateau fractures get repeated calf checks, a splint with room to swell, and plates only when the skin is ready.",
+      "transferTrigger": "Pain that outruns the pain relief, pain when the toes are moved for him, a tight calf or new numbness: open the splint to skin, leave, and call ahead."
+    }
+  },
+  "sources": [
+    {
+      "label": "Gamulin et al 2017, predictors of compartment syndrome in tibial plateau fractures, cohort of 265 (PMID 28720096)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28720096/",
+      "pmid": "28720096",
+      "doi": "10.1186/s12891-017-1680-4"
+    },
+    {
+      "label": "Garfin et al 1981, compartment pressure under plaster casts, animal study (PMID 7204445)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7204445/",
+      "pmid": "7204445"
+    },
+    {
+      "label": "Long et al 2019, acute compartment syndrome in the emergency department, review (PMID 30685220)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30685220/",
+      "pmid": "30685220",
+      "doi": "10.1016/j.jemermed.2018.12.021"
+    },
+    {
+      "label": "Egol et al 2005, staged management of high-energy proximal tibia fractures, prospective protocol, 57 fractures (PMID 16056075)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16056075/",
+      "pmid": "16056075",
+      "doi": "10.1097/01.bot.0000171881.11205.80"
+    },
+    {
+      "label": "Haller et al 2016, early versus delayed spanning external fixation, retrospective comparison (PMID 26481122)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26481122/",
+      "pmid": "26481122",
+      "doi": "10.1007/s11999-015-4583-4"
+    }
+  ]
+}

@@ -79,7 +79,7 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           );
         })}
       </ul>
-      <p className="text-sm text-zinc-500">Pilot set of 3. Walkthrough results are kept apart from Learn stats.</p>
+      <p className="text-sm text-zinc-500">{cards.length} patients. Walkthrough results are kept apart from Learn stats.</p>
     </main>
   );
 }

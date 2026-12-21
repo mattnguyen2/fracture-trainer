@@ -330,7 +330,7 @@ function StepView(props: {
           {step.type === "manage" && tierLine && <TierBanner tier={TIER_LABEL[step.tier]} line={tierLine} />}
           {step.type === "hardStop" && (
             <p className="rounded-xl border border-rose-900 bg-rose-950/40 px-4 py-2 text-sm font-semibold text-rose-200">
-              Something changes on the way.
+              Something changes.
             </p>
           )}
           <h2 className="pt-1 text-xl font-semibold leading-snug">{prompt}</h2>
