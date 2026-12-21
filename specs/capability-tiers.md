@@ -6,14 +6,13 @@ a **health post**, **district hospital** and **regional hospital** can offer for
 tier-honest. Checks the provisional `TIER_CAPABILITIES` in
 `src/lib/walkthrough.ts` (DECISIONS.md 2026-12-20, "provisional").
 
-## Read this first: the treatment reference is not in the repo
+## Read this first: reconciled with the treatment reference
 
-The Dec 20 treatment reference (build-plan-dec20.md line 10: "pasted Dec 20
-8:01 PM") was pasted into chat and never saved to the repo. I could not diff
-against it. Instead every cell below is checked against the published standard
-the reference should agree with, plus field surveys. **Action for Mathew:** save
-the reference as `specs/treatment-reference.md`; any cell where it disagrees
-with this file is a conflict to settle before teaching.
+Reconciled cell by cell on 2026-12-21 in specs/treatment-reference.md section 3, which
+lists every disagreement and verdict. No cell in the matrix below changed. That file adds
+rows this one lacks: standard nailing, plates, arthroplasty and a field hospital column.
+One tightening affects code: `internal-fixation` at regional should be **modeled**, not a
+default, because implant supply limits plates as much as SIGN nails.
 
 ## Primary source and tier mapping
 
@@ -247,7 +246,7 @@ especially at commune health stations" (Son 2007, PMID 17659288,
 | district: procedural-sedation | supported (sedation Co at first-level) | none |
 | district: plaster | supported on field data (EsTC Ex) | none |
 | district: **operating-room** | **modeled** ("may or may not"; 19 of 25 in Malawi) | Stipulate in the tierLine, or accept as a modeled default and log it in DECISIONS |
-| regional: internal-fixation | supported (Co) | none |
+| regional: internal-fixation | **modeled** (Co, but sustainable implants at about 10% of referral hospitals, PMID 27178767); was "supported" until 2026-12-21 | Move to MODELED_CAPABILITIES |
 | regional: **orthopedist** | **modeled** ("may include"; at 2 of 4 Malawi central hospitals) | Same as operating-room |
 | regional: **ct** | **modeled** (CT Ex at second-level, Co only at tertiary) | Move CT to standard, or stipulate per case |
 | (missing) traction, external fixation, fasciotomy, oxygen, TIG, closed reduction | not modeled at all | Add as Capability values so the validator can catch, e.g., TIG keyed at a health post |
@@ -265,7 +264,7 @@ Content:
 
 ## Not verified / gaps
 
-1. The treatment reference itself (not in repo).
+1. Closed 2026-12-21: the treatment reference is in the repo and reconciled.
 2. EsTC correction PMID 42400540: read from a search extract only; open the Wiley page once to confirm.
 3. WHO 2017 tetanus position paper (PMID 28185446): no abstract, not read.
 4. No source places the haematoma block at a named tier; it rests on EsTC's local
