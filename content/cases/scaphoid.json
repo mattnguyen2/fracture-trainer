@@ -1,0 +1,258 @@
+[
+  {
+    "id": "scaphoid-001",
+    "pack": "scaphoid",
+    "fractureType": "scaphoid",
+    "classificationSystem": "Herbert",
+    "difficulty": 2,
+    "history": "A 22-year-old man falls on an outstretched hand snowboarding and presents the next day with radial wrist pain and mild swelling. There is tenderness in the anatomical snuffbox and over the scaphoid tubercle, and axial loading of the thumb reproduces pain. Sensation and pulses are intact. Dedicated scaphoid radiographs show no fracture line and normal carpal alignment.",
+    "image": {
+      "src": "/images/scaphoid-001.webp",
+      "alt": "Scaphoid series wrist radiographs, no visible fracture line, normal alignment",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/scaphoid-001.webp",
+          "alt": "Scaphoid series wrist radiographs, no visible fracture line, normal alignment",
+          "attributionId": "pending-scaphoid-001"
+        }
+      ],
+      "attributionId": "pending-scaphoid-001"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal radius",
+          "Scaphoid, suspected occult fracture",
+          "First metacarpal base",
+          "Lunate"
+        ],
+        "correctIndex": 1,
+        "explanation": "Snuffbox and tubercle tenderness with axial thumb pain localize to the scaphoid. Normal films do not exclude an occult fracture, and the radius, metacarpal base, and lunate do not fit the exam."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Herbert B3 proximal pole fracture",
+          "Suspected occult scaphoid fracture, unclassified until imaging confirms",
+          "Herbert A1 tubercle fracture",
+          "Scapholunate dissociation"
+        ],
+        "correctIndex": 1,
+        "explanation": "With negative films this is a suspected occult fracture and cannot be Herbert-classified yet. A1 and B3 require a visible fracture, and scapholunate dissociation needs widening or malalignment."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Discharge as a wrist sprain with NSAIDs",
+          "Thumb spica immobilization and MRI of the wrist within days",
+          "Immediate percutaneous screw fixation",
+          "Bone scan as the first test"
+        ],
+        "correctIndex": 1,
+        "explanation": "Immobilize and obtain MRI, or CT or repeat films in 10 to 14 days, because a missed scaphoid fracture risks nonunion and avascular necrosis. Discharge as a sprain is the classic miss. Fixation and bone scan are not first steps."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall on outstretched hand with wrist hyperextension.",
+        "stability": "Unknown until imaging; treat as fracture until proven otherwise.",
+        "bloodSupply": "Retrograde supply makes the proximal fragment vulnerable.",
+        "healing": "Immobilize now, definitive imaging within days.",
+        "missRisk": "Normal initial films falsely reassuring the clinician."
+      },
+      "pearl": "Snuffbox tenderness plus negative films means immobilize and image again."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "EFORT scaphoid guideline",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
+      },
+      {
+        "label": "ACR wrist trauma",
+        "url": "https://gravitas.acr.org/ACPortal/TopicNarrativePdf?topicId=77"
+      }
+    ]
+  },
+  {
+    "id": "scaphoid-002",
+    "pack": "scaphoid",
+    "fractureType": "scaphoid",
+    "classificationSystem": "Herbert",
+    "difficulty": 2,
+    "history": "A 24-year-old collegiate soccer player falls on an outstretched right hand during a match. She has radial wrist pain, snuffbox tenderness, and pain with axial thumb loading. Sensation and pulses are intact. Radiographs and CT show a complete transverse scaphoid waist fracture with less than 1 mm displacement, no comminution, and normal scapholunate alignment. She wants the fastest safe return and accepts surgical risk after counseling.",
+    "image": {
+      "src": "/images/scaphoid-002.webp",
+      "alt": "PA ulnar deviation wrist, transverse scaphoid waist fracture, minimal displacement",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/scaphoid-002.webp",
+          "alt": "PA ulnar deviation wrist, transverse scaphoid waist fracture, minimal displacement",
+          "attributionId": "pending-scaphoid-002"
+        }
+      ],
+      "attributionId": "pending-scaphoid-002"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Scaphoid waist",
+          "Scaphoid proximal pole",
+          "Distal pole and tubercle",
+          "Capitate"
+        ],
+        "correctIndex": 0,
+        "explanation": "The transverse line crosses the scaphoid waist. It is not proximal pole, tubercle, or capitate."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Herbert A1 tubercle fracture",
+          "Herbert B3 proximal pole fracture",
+          "Herbert B2 complete waist fracture, nondisplaced",
+          "Herbert B4 trans-scaphoid perilunate dislocation"
+        ],
+        "correctIndex": 2,
+        "explanation": "A complete waist fracture is Herbert B2, here nondisplaced without instability signs. A1 is tubercle, B3 is proximal pole, and B4 includes perilunate dislocation."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "No immobilization and return to play",
+          "Percutaneous headless compression screw after shared decision-making",
+          "Proximal row carpectomy",
+          "Long-arm cast for 6 months without follow-up imaging"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cast treatment is standard, but this athlete explicitly wants fastest safe return and accepts surgical risk, so percutaneous screw fixation is reasonable with CT union surveillance. Playing unprotected risks displacement, carpectomy is salvage, and prolonged casting without surveillance misses nonunion."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall on outstretched hand, waist impacts the dorsal radial rim.",
+        "stability": "Nondisplaced and aligned, so stable by displacement criteria.",
+        "bloodSupply": "Dorsal branch supply enters distally; proximal fragment depends on retrograde flow.",
+        "healing": "Union checked by CT bridging before full loading.",
+        "missRisk": "Promising return in one week without protection or union check."
+      },
+      "pearl": "Nondisplaced waist: cast is standard, screw is a shared decision for demand."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "EFORT scaphoid guideline",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
+      },
+      {
+        "label": "SWIFFT trial",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32771106/"
+      }
+    ]
+  },
+  {
+    "id": "scaphoid-003",
+    "pack": "scaphoid",
+    "fractureType": "scaphoid",
+    "classificationSystem": "Herbert",
+    "difficulty": 3,
+    "history": "A 28-year-old man is evaluated after a motorcycle crash with a fall on an outstretched hand. He has radial wrist pain, snuffbox tenderness, and weak grip. Sensation and pulses are intact. Radiographs are equivocal at the proximal scaphoid. Sagittal-oblique CT shows a displaced fracture of the proximal pole with a stepped dorsal margin, without perilunate dislocation.",
+    "image": {
+      "src": "/images/wrist-ct-101.webp",
+      "alt": "Sagittal-oblique CT wrist, displaced proximal pole scaphoid fracture with stepped dorsal margin",
+      "views": [
+        {
+          "label": "CT",
+          "src": "/images/wrist-ct-101.webp",
+          "alt": "Sagittal-oblique CT wrist, displaced proximal pole scaphoid fracture with stepped dorsal margin",
+          "attributionId": "attr-0121"
+        }
+      ],
+      "attributionId": "attr-0121"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Scaphoid tubercle",
+          "Scaphoid proximal pole",
+          "Triquetrum",
+          "Radial styloid"
+        ],
+        "correctIndex": 1,
+        "explanation": "The displaced fragment on CT is the proximal pole of the scaphoid. Tubercle, triquetrum, and radial styloid injuries do not explain this pattern."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Herbert A2 incomplete waist fracture",
+          "Herbert B3 proximal pole fracture, displaced",
+          "Herbert A1 tubercle fracture",
+          "Herbert B1 distal oblique fracture"
+        ],
+        "correctIndex": 1,
+        "explanation": "Proximal pole fracture is Herbert B3, and displacement on CT makes it unstable. A1 and A2 are stable distal or incomplete patterns, and B1 is distal oblique."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Thumb spica cast for 6 weeks and discharge",
+          "Repeat radiographs in 10 to 14 days as an occult fracture",
+          "Urgent hand surgery referral for headless compression screw fixation",
+          "Observation because the proximal fragment is small"
+        ],
+        "correctIndex": 2,
+        "explanation": "Displaced proximal pole fractures have the highest nonunion and avascular necrosis risk, so fixation, usually dorsal approach screw, is indicated after splinting and CT planning. Casting alone, occult-fracture follow-up, and observation invite humpback deformity and SNAC arthritis."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "High-energy hyperextension injury to the wrist.",
+        "stability": "Displaced proximal pole on CT, unstable.",
+        "bloodSupply": "Proximal pole has only retrograde blood supply.",
+        "healing": "Fixation plus surveillance for union and avascular necrosis.",
+        "missRisk": "Treating proximal pole like a distal tubercle fracture."
+      },
+      "pearl": "Proximal plus displaced equals fix it. Retrograde blood supply is the reason."
+    },
+    "tags": [
+      "wave2",
+      "ct-image"
+    ],
+    "sources": [
+      {
+        "label": "EFORT scaphoid guideline",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
+      },
+      {
+        "label": "SNAC review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3702758/"
+      },
+      {
+        "label": "Dietrich et al 2026 proximal pole CT, CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710594/"
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 // the schema cannot express. Pure: all file access is injected. Used by tests/caseSchema.test.ts.
 
 import Ajv from "ajv";
-import { PLACEHOLDER_ATTRIBUTION, type AttributionRow } from "./attribution";
+import { isPlaceholderAttribution, type AttributionRow } from "./attribution";
 import type { Case } from "./types";
 import { filmsFor } from "./films";
 
@@ -60,7 +60,7 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
 
       // Every film (primary + views): attribution row and file, unless still pending license check.
       for (const f of [c.image, ...c.image.views]) {
-        if (f.attributionId === PLACEHOLDER_ATTRIBUTION) continue;
+        if (isPlaceholderAttribution(f.attributionId)) continue;
         const row = attrById.get(f.attributionId);
         if (!row) {
           errors.push(`${where}: attributionId "${f.attributionId}" (${f.src}) has no row in ATTRIBUTION.md`);

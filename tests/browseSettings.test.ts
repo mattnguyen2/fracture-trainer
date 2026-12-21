@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { browseHref, browseItems, caseStatus, parsePackFilter, studyHref } from "@/lib/browse";
+import { isPlaceholderAttribution } from "@/lib/attribution";
 import { loadCases, loadPacks } from "@/lib/content";
 import {
   emptyProgress,
@@ -49,7 +50,9 @@ describe("browse", () => {
 
   it("flags cases still waiting on a licensed image", () => {
     const pending = browseItems(cases, emptyProgress(), null).filter((i) => i.pendingImage).map((i) => i.id);
-    const placeholders = cases.filter((c) => JSON.stringify(c.image).includes("placeholder-do-not-ship")).map((c) => c.id);
+    const placeholders = cases
+      .filter((c) => [c.image.attributionId, ...c.image.views.map((v) => v.attributionId)].some(isPlaceholderAttribution))
+      .map((c) => c.id);
     expect(pending.sort()).toEqual(placeholders.sort());
   });
 

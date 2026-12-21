@@ -21,6 +21,11 @@ describe("filmsFor", () => {
     expect(filmsFor(makeCase({ attributionId: "placeholder-do-not-ship" }))[0].pending).toBe(true);
   });
 
+  it("per-case pending-<case-id> marker also makes the film pending", () => {
+    expect(filmsFor(makeCase({ attributionId: "pending-scaphoid-001" }))[0].pending).toBe(true);
+    expect(filmsFor(makeCase({ attributionId: "attr-pending" }))[0].pending).toBe(false);
+  });
+
   it("views: films in order, pins routed by view label, view-less pins on the primary film", () => {
     const c = makeCase(
       {

@@ -5,9 +5,10 @@ One file per classification system, consumed by the Browse mode
 links, pearls, sources; bookmarkable route `/browse/<slug>`).
 
 Files: `distal-radius.json`, `weber.json`, `garden.json`, `neer.json`,
-`allman.json`.
+`allman.json`, and wave 2: `schatzker.json`, `ao-ota-intertrochanteric.json`,
+`herbert.json`, `salter-harris.json`, `gustilo-anderson.json`.
 
-## Schema (identical structure in all five files)
+## Schema (identical structure in every file)
 
 ```jsonc
 {

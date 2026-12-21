@@ -1,0 +1,254 @@
+[
+  {
+    "id": "hip-intertrochanteric-001",
+    "pack": "hip-intertrochanteric",
+    "fractureType": "intertrochanteric-hip",
+    "classificationSystem": "AO/OTA 31-A",
+    "difficulty": 1,
+    "history": "A 78-year-old woman is brought to the emergency department after falling at home. She has severe right hip pain and cannot bear weight. The leg is shortened and externally rotated, sensation and pulses are intact, and the skin is closed. Radiographs show a two-part fracture between the greater and lesser trochanters with an intact lateral wall and no subtrochanteric extension.",
+    "image": {
+      "src": "/images/hip-intertrochanteric-001.webp",
+      "alt": "AP hip, two-part intertrochanteric fracture, intact lateral wall",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/hip-intertrochanteric-001.webp",
+          "alt": "AP hip, two-part intertrochanteric fracture, intact lateral wall",
+          "attributionId": "pending-hip-intertrochanteric-001"
+        }
+      ],
+      "attributionId": "pending-hip-intertrochanteric-001"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Femoral neck",
+          "Intertrochanteric femur",
+          "Greater trochanter only",
+          "Pubic ramus"
+        ],
+        "correctIndex": 1,
+        "explanation": "The fracture line runs between the greater and lesser trochanters, distal to the femoral neck. It is not an isolated greater trochanter or pubic ramus fracture."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "AO/OTA 31-A3, reverse oblique",
+          "AO/OTA 31-A2, incompetent lateral wall",
+          "AO/OTA 31-A1, stable pertrochanteric",
+          "Garden III femoral neck fracture"
+        ],
+        "correctIndex": 2,
+        "explanation": "A simple two-part pertrochanteric fracture with a competent lateral wall is AO/OTA 2018 31-A1. A2 has an incompetent lateral wall, A3 is reverse oblique, and Garden classifies femoral neck fractures."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Hemiarthroplasty",
+          "Sliding hip screw or cephalomedullary nail within 24 to 48 hours",
+          "Three cannulated screws",
+          "Nonoperative bed rest with traction"
+        ],
+        "correctIndex": 1,
+        "explanation": "This extracapsular fracture usually heals, so fixation with a sliding hip screw or cephalomedullary nail is appropriate once optimized. Hemiarthroplasty and cannulated screws are femoral neck treatments. Bed rest invites immobility complications."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Ground-level fall onto the hip in osteoporotic bone.",
+        "stability": "Stable after reduction when posteromedial cortex and lateral wall are intact.",
+        "bloodSupply": "Extracapsular cancellous bone, head blood supply usually preserved, AVN uncommon.",
+        "healing": "Fixation, surgery within 24 to 48 hours, weight-bearing as tolerated.",
+        "missRisk": "Importing femoral neck arthroplasty logic into an extracapsular fracture."
+      },
+      "pearl": "Extracapsular and stable: fix it, either implant, and mobilize early."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "AAOS hip fracture guideline",
+        "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+      },
+      {
+        "label": "StatPearls intertrochanteric fracture",
+        "url": "https://www.statpearls.com/articlelibrary/viewarticle/22891/"
+      }
+    ]
+  },
+  {
+    "id": "hip-intertrochanteric-002",
+    "pack": "hip-intertrochanteric",
+    "fractureType": "intertrochanteric-hip",
+    "classificationSystem": "AO/OTA 31-A",
+    "difficulty": 2,
+    "history": "An 84-year-old man falls at home and cannot bear weight on the left leg, which is shortened and externally rotated. Pulses and sensation are intact and the skin is closed. He takes apixaban for atrial fibrillation. Radiographs show a multifragmentary intertrochanteric fracture with a separate lesser trochanter fragment, posteromedial comminution, and a thin incompetent lateral wall.",
+    "image": {
+      "src": "/images/hip-intertrochanteric-002.webp",
+      "alt": "AP hip, multifragmentary intertrochanteric fracture, posteromedial comminution, thin lateral wall",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/hip-intertrochanteric-002.webp",
+          "alt": "AP hip, multifragmentary intertrochanteric fracture, posteromedial comminution, thin lateral wall",
+          "attributionId": "pending-hip-intertrochanteric-002"
+        }
+      ],
+      "attributionId": "pending-hip-intertrochanteric-002"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Femoral neck with displaced head fragment",
+          "Intertrochanteric femur with posteromedial fragment",
+          "Acetabulum",
+          "Femoral shaft"
+        ],
+        "correctIndex": 1,
+        "explanation": "The fracture is intertrochanteric with a separate posteromedial lesser trochanter fragment. The head fragment, acetabulum, and shaft are not the primary injury."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "AO/OTA 31-A1, stable",
+          "AO/OTA 31-A3, reverse oblique",
+          "AO/OTA 31-A2, unstable multifragmentary",
+          "Garden IV femoral neck fracture"
+        ],
+        "correctIndex": 2,
+        "explanation": "Multifragmentary pertrochanteric fracture with an incompetent lateral wall is AO/OTA 2018 31-A2. A1 has a competent lateral wall, A3 is reverse oblique, and Garden is for the femoral neck."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Sliding hip screw alone",
+          "Hemiarthroplasty",
+          "Cephalomedullary nail within 24 to 48 hours after rapid optimization",
+          "Delay surgery 5 days for routine cardiac stress testing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Posteromedial comminution and an incompetent lateral wall make collapse uncontrolled with a sliding hip screw, so a cephalomedullary nail is preferred. Hemiarthroplasty is not standard for a viable head. Anticoagulation is managed in parallel, not by drifting past 48 hours."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Ground-level fall with comminution of osteoporotic trochanteric bone.",
+        "stability": "Unstable: posteromedial buttress lost and lateral wall incompetent.",
+        "bloodSupply": "Extracapsular bleeding can be substantial; head AVN remains uncommon.",
+        "healing": "Nail fixation, early mobilization, weight-bearing as tolerated.",
+        "missRisk": "Judging stability by the lesser trochanter alone instead of the lateral wall."
+      },
+      "pearl": "Ask two questions: is the posteromedial buttress there, and will the lateral wall hold?"
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "AAOS hip fracture guideline",
+        "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+      },
+      {
+        "label": "AO/OTA 2018 summary",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
+      }
+    ]
+  },
+  {
+    "id": "hip-intertrochanteric-003",
+    "pack": "hip-intertrochanteric",
+    "fractureType": "intertrochanteric-hip",
+    "classificationSystem": "AO/OTA 31-A",
+    "difficulty": 3,
+    "history": "An 87-year-old woman falls in a residential facility and has severe left hip pain with a shortened, externally rotated leg. She cannot bear weight, pulses and sensation are intact, and the skin is closed. Radiographs show a fracture line from the medial cortex near the lesser trochanter running inferolaterally and exiting the lateral cortex below the vastus ridge, with subtrochanteric extension.",
+    "image": {
+      "src": "/images/hip-intertrochanteric-003.webp",
+      "alt": "AP hip, reverse oblique intertrochanteric fracture exiting lateral cortex",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/hip-intertrochanteric-003.webp",
+          "alt": "AP hip, reverse oblique intertrochanteric fracture exiting lateral cortex",
+          "attributionId": "pending-hip-intertrochanteric-003"
+        }
+      ],
+      "attributionId": "pending-hip-intertrochanteric-003"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Intertrochanteric femur, reverse oblique line",
+          "Femoral neck, subcapital",
+          "Greater trochanter only",
+          "Iliac wing"
+        ],
+        "correctIndex": 0,
+        "explanation": "The reverse oblique line crosses the intertrochanteric region and exits the lateral cortex. It is not subcapital, isolated greater trochanter, or pelvic."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "AO/OTA 31-A1, stable",
+          "AO/OTA 31-A2, multifragmentary",
+          "Garden II femoral neck fracture",
+          "AO/OTA 31-A3, reverse oblique"
+        ],
+        "correctIndex": 3,
+        "explanation": "Reverse obliquity with lateral cortical exit and subtrochanteric extension is AO/OTA 31-A3. A1 and A2 have standard obliquity, and Garden classifies the femoral neck."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Sliding hip screw",
+          "Cephalomedullary nail spanning the subtrochanteric extension",
+          "Three cannulated screws",
+          "Hemiarthroplasty"
+        ],
+        "correctIndex": 1,
+        "explanation": "A sliding hip screw slides parallel to a reverse oblique fracture and cannot resist shaft medialization, so a cephalomedullary nail, often long, is used. Cannulated screws and hemiarthroplasty are femoral neck answers."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall with fracture geometry reversed from the usual pertrochanteric line.",
+        "stability": "Very unstable: adductors medialize the shaft under load.",
+        "bloodSupply": "Extracapsular, head usually viable; blood loss can be significant.",
+        "healing": "Nail fixation and early weight-bearing as tolerated.",
+        "missRisk": "Choosing a sliding hip screw because it worked for stable patterns."
+      },
+      "pearl": "Standard obliquity impacts. Reverse obliquity shears and medializes. Nail it."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "AAOS hip fracture guideline",
+        "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+      },
+      {
+        "label": "StatPearls intertrochanteric fracture",
+        "url": "https://www.statpearls.com/articlelibrary/viewarticle/22891/"
+      }
+    ]
+  }
+]

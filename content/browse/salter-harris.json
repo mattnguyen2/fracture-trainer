@@ -1,0 +1,168 @@
+{
+  "system": "Salter-Harris (physeal fractures)",
+  "slug": "salter-harris",
+  "title": "Salter-Harris Classification of Physeal Fractures",
+  "fractureType": "physis",
+  "pack": "salter-harris",
+  "overview": "Salter-Harris classifies fractures in children by which parts of the growing bone the line crosses: physis, metaphysis, and epiphysis. Types I and II stay out of the joint; types III and IV enter the epiphysis and the joint; type V is a crush of the physis. Higher types generally carry more risk of growth disturbance and joint incongruity, but risk also depends on the site, displacement, and energy, so the type is a starting point rather than a prognosis.",
+  "keyFacts": {
+    "mnemonic": "SALTR: Straight across (I), Above (II), Lower (III), Through (IV), Rammed (V).",
+    "occultTypeI": "A nondisplaced type I injury often has normal radiographs. Tenderness over the physis in a child is treated as a fracture until proven otherwise.",
+    "articularStep": "Intra-articular types (III, IV) usually need anatomic reduction; displacement or step over about 2 mm is a common fixation threshold.",
+    "followUp": "Physeal injuries with growth risk need follow-up for at least a year, longer for high-risk sites or displaced injuries."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "lineCrosses",
+        "label": "Line crosses"
+      },
+      {
+        "key": "jointInvolved",
+        "label": "Joint involved"
+      },
+      {
+        "key": "growthRisk",
+        "label": "Growth disturbance risk"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Salter-Harris I",
+        "lineCrosses": "Physis only",
+        "jointInvolved": "No",
+        "growthRisk": "Generally low",
+        "managementImplication": "Immobilization; often diagnosed clinically when films are normal",
+        "sourceLabels": [
+          "Cepela et al. Classifications In Brief: Salter-Harris Classification (PMC)",
+          "StatPearls: Salter-Harris Fracture (PubMed)"
+        ]
+      },
+      {
+        "classification": "Salter-Harris II",
+        "lineCrosses": "Physis and metaphysis (metaphyseal corner fragment)",
+        "jointInvolved": "No",
+        "growthRisk": "Generally low, but higher at the distal femur and proximal tibia",
+        "managementImplication": "Gentle closed reduction if displaced, then cast; avoid repeated or late forceful reduction",
+        "sourceLabels": [
+          "Cepela et al. Classifications In Brief: Salter-Harris Classification (PMC)",
+          "StatPearls: Salter-Harris Fracture (PubMed)"
+        ]
+      },
+      {
+        "classification": "Salter-Harris III",
+        "lineCrosses": "Physis and epiphysis",
+        "jointInvolved": "Yes",
+        "growthRisk": "Moderate",
+        "managementImplication": "Anatomic reduction of the joint surface, often fixation if displaced",
+        "sourceLabels": [
+          "Cepela et al. Classifications In Brief: Salter-Harris Classification (PMC)",
+          "StatPearls: Salter-Harris Fracture (PubMed)",
+          "StatPearls: Triplane and Tillaux Ankle Fractures (PubMed)"
+        ]
+      },
+      {
+        "classification": "Salter-Harris IV",
+        "lineCrosses": "Metaphysis, physis, and epiphysis",
+        "jointInvolved": "Yes",
+        "growthRisk": "Higher; bony bar formation can cause angular deformity",
+        "managementImplication": "Anatomic reduction and fixation if displaced",
+        "sourceLabels": [
+          "Cepela et al. Classifications In Brief: Salter-Harris Classification (PMC)",
+          "StatPearls: Salter-Harris Fracture (PubMed)"
+        ]
+      },
+      {
+        "classification": "Salter-Harris V",
+        "lineCrosses": "Crush of the physis, often no visible line",
+        "jointInvolved": "Variable",
+        "growthRisk": "High",
+        "managementImplication": "Usually recognized late from growth arrest; follow-up imaging for limb length and angulation",
+        "sourceLabels": [
+          "Cepela et al. Classifications In Brief: Salter-Harris Classification (PMC)",
+          "StatPearls: Salter-Harris Fracture (PubMed)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Find the physis, then ask what else the line crosses: metaphysis only adds II, epiphysis only adds III, both adds IV.",
+    "The triangular metaphyseal fragment is the tell for type II.",
+    "Juvenile Tillaux is type III of the anterolateral distal tibia; triplane adds a coronal metaphyseal line and behaves like type IV."
+  ],
+  "pearls": [
+    "Type II exits into metaphysis. The triangular fragment is the tell.",
+    "Tillaux is type III. Articular step over 2 mm needs anatomic fixation.",
+    "In a child, physeal tenderness is a fracture until proven otherwise."
+  ],
+  "pitfalls": [
+    "Calling an ankle sprain in a child without palpating the physis.",
+    "Repeated forceful reductions of a type II fracture days after injury, which risk physeal damage.",
+    "Missing the coronal metaphyseal component that turns a Tillaux into a triplane fracture.",
+    "Assuming low type means no growth risk at high-risk sites such as the distal femur."
+  ],
+  "schematic": {
+    "description": "Long bone end in five panels: line through physis only (I), physis exiting metaphysis with corner fragment (II), physis exiting through epiphysis into joint (III), line through metaphysis, physis, and epiphysis (IV), and compressed physis (V).",
+    "labels": [
+      "Physis only",
+      "Metaphyseal fragment",
+      "Epiphysis into joint",
+      "Across all three",
+      "Crush"
+    ]
+  },
+  "exampleCaseIds": [
+    "salter-harris-002"
+  ],
+  "exampleCases": [
+    {
+      "id": "salter-harris-001",
+      "classification": "Salter-Harris II",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    },
+    {
+      "id": "salter-harris-002",
+      "classification": "Juvenile Tillaux, Salter-Harris III",
+      "imageStatus": "licensed",
+      "note": "Tiefenboeck et al 2017 Fig. 2, CC BY 4.0 (attr-0122)."
+    },
+    {
+      "id": "salter-harris-003",
+      "classification": "Presumed nondisplaced Salter-Harris I",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    }
+  ],
+  "uncertainties": [
+    "Type II is the most common type, but reported proportions vary with the cohort studied, so no single percentage is taught here.",
+    "Growth disturbance risk depends on site and displacement as much as type; some sites have higher arrest rates for type II than for type III.",
+    "Recommended follow-up length varies from about 1 year to skeletal maturity depending on risk."
+  ],
+  "sources": [
+    {
+      "label": "Cepela et al. Classifications In Brief: Salter-Harris Classification (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
+    },
+    {
+      "label": "StatPearls: Salter-Harris Fracture (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28613461/"
+    },
+    {
+      "label": "StatPearls: Triplane and Tillaux Ankle Fractures (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31613517/"
+    },
+    {
+      "label": "Royal Children's Hospital ankle fracture guideline",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/ankle_emergency/"
+    }
+  ]
+}

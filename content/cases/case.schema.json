@@ -10,9 +10,9 @@
     "nonEmpty": { "type": "string", "minLength": 1 },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "attributionId": {
-      "description": "An attr-xxxx row in ATTRIBUTION.md, or the marker placeholder-do-not-ship for an image still pending license check (listed by npm run check:launch).",
+      "description": "An attr-xxxx row in ATTRIBUTION.md, or a marker for an image still pending license check (placeholder-do-not-ship, or pending-<case-id>); markers are listed by npm run check:launch.",
       "type": "string",
-      "pattern": "^(attr-[a-z0-9]+|placeholder-do-not-ship)$"
+      "pattern": "^(attr-[a-z0-9]+|placeholder-do-not-ship|pending-[a-z0-9]+(-[a-z0-9]+)*)$"
     },
     "imageSrc": { "type": "string", "pattern": "^/images/.+\\.(webp|jpg|jpeg|png|svg)$" },
     "view": {

@@ -1,0 +1,257 @@
+[
+  {
+    "id": "open-fracture-gustilo-001",
+    "pack": "open-fracture-gustilo",
+    "fractureType": "open-fracture",
+    "classificationSystem": "Gustilo-Anderson",
+    "difficulty": 2,
+    "history": "A 16-year-old boy falls from a skateboard onto concrete and has a 0.7 cm clean puncture wound over the volar distal forearm with minor bleeding. Pulses, sensation, and finger motion are intact and compartments are soft. Radiographs show transverse fractures of the distal third of the radial and ulnar shafts with dorsal displacement and overlap of the fragments, without comminution. His last tetanus booster was 7 years ago.",
+    "image": {
+      "src": "/images/forearm-101.webp",
+      "alt": "PA and lateral forearm, transverse distal-third radial and ulnar shaft fractures with dorsal displacement and overlap",
+      "views": [
+        {
+          "label": "PA / lateral",
+          "src": "/images/forearm-101.webp",
+          "alt": "PA and lateral forearm, transverse distal-third radial and ulnar shaft fractures with dorsal displacement and overlap",
+          "attributionId": "attr-0123"
+        }
+      ],
+      "attributionId": "attr-0123"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal-third radial and ulnar shafts, transverse fractures",
+          "Distal radius only",
+          "Radial head and olecranon",
+          "Ulna only, Monteggia pattern"
+        ],
+        "correctIndex": 0,
+        "explanation": "Both bones break transversely in the distal third of the shaft, with the distal fragments displaced dorsally and overlapping. Distal radius, elbow, and isolated ulna patterns do not match the film or wound location."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Gustilo-Anderson type II",
+          "Gustilo-Anderson type I",
+          "Gustilo-Anderson type IIIA",
+          "Closed fracture with abrasion"
+        ],
+        "correctIndex": 1,
+        "explanation": "A clean wound under 1 cm, low energy, minimal soft tissue damage, and a simple pattern is provisional type I, finalized after operative debridement. Type II and IIIA need greater wound or soft tissue injury, and a communicating wound is open until proven otherwise."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Cefazolin within 1 hour, saline dressing, splint, tetanus booster, urgent orthopedics",
+          "Cefazolin plus gentamicin plus metronidazole",
+          "Emergency department irrigation, exploration, and primary closure",
+          "No antibiotics because the wound is tiny"
+        ],
+        "correctIndex": 0,
+        "explanation": "Early gram-positive cover, photograph once, sterile saline dressing, splint, and formal debridement are correct, with a tetanus booster for a tetanus-prone wound over 5 years. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Low-energy skateboard fall, inside-out puncture from a fracture fragment.",
+        "stability": "Simple pattern but displaced and overlapping; the splint is temporary and reduction with fixation is decided at debridement.",
+        "bloodSupply": "Adequate coverage, no arterial injury.",
+        "healing": "Debridement within 24 hours, fixation as appropriate, low infection risk.",
+        "missRisk": "Dismissing a small wound as not open."
+      },
+      "pearl": "Small wound still means open fracture. Antibiotics within one hour."
+    },
+    "tags": [
+      "wave2"
+    ],
+    "sources": [
+      {
+        "label": "Gustilo classification rationale",
+        "url": "https://www.ovid.com/jnls/otainternational/fulltext/10.1097/oi9.0000000000000318~classification-of-open-tibia-fractures-the-rationale-for-a"
+      },
+      {
+        "label": "NICE open fractures",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+      },
+      {
+        "label": "Ventura et al 2024 Gustilo I forearm, CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11456662/"
+      }
+    ]
+  },
+  {
+    "id": "open-fracture-gustilo-002",
+    "pack": "open-fracture-gustilo",
+    "fractureType": "open-fracture",
+    "classificationSystem": "Gustilo-Anderson",
+    "difficulty": 3,
+    "history": "A 38-year-old man is struck by a car while riding a motorcycle. He has a 16 cm anteromedial leg wound with road debris, crushed muscle, exposed tibial cortex, and periosteal stripping. Pedal pulses and sensation are intact and compartments are tense without pain on passive stretch. Radiographs show a comminuted segmental tibial shaft fracture. After operative debridement, viable local tissue cannot cover the exposed bone.",
+    "image": {
+      "src": "/images/open-fracture-gustilo-002.webp",
+      "alt": "AP tibia, comminuted segmental shaft fracture with fibular fracture",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/open-fracture-gustilo-002.webp",
+          "alt": "AP tibia, comminuted segmental shaft fracture with fibular fracture",
+          "attributionId": "pending-open-fracture-gustilo-002"
+        }
+      ],
+      "attributionId": "pending-open-fracture-gustilo-002"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Comminuted segmental tibial shaft with exposed cortex",
+          "Tibial plateau only",
+          "Ankle mortise",
+          "Femoral shaft"
+        ],
+        "correctIndex": 0,
+        "explanation": "The comminuted segmental tibial shaft fracture and exposed anteromedial cortex are the injury and coverage problem. Plateau, ankle, and femur are not primary."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Gustilo-Anderson type IIIA",
+          "Gustilo-Anderson type IIIC",
+          "Gustilo-Anderson type IIIB",
+          "Gustilo-Anderson type II"
+        ],
+        "correctIndex": 2,
+        "explanation": "Extensive soft tissue loss, periosteal stripping, exposed bone, and inadequate coverage requiring a flap define type IIIB. IIIA retains adequate coverage, IIIC needs arterial injury requiring repair, and type II lacks extensive damage."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Cefazolin alone and delayed debridement in several days",
+          "Cefazolin plus gram-negative cover, urgent orthoplastic debridement, fixation and flap coverage within 72 hours",
+          "Split-thickness skin graft directly on stripped cortical bone",
+          "Primary closure in the emergency department"
+        ],
+        "correctIndex": 1,
+        "explanation": "Type III injury needs gram-negative cover added within 1 hour, urgent debridement, stable fixation, and flap coverage ideally within 72 hours. Cefazolin alone, delay, graft on stripped bone, and ED closure all raise infection and coverage failure risk."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "High-energy motorcycle crash with crush and contamination.",
+        "stability": "Segmental comminution, unstable until fixed; compartments monitored serially.",
+        "bloodSupply": "Periosteal stripping leaves bone without coverage; pulses intact.",
+        "healing": "Fix and flap pathway, infection risk remains high despite care.",
+        "missRisk": "Using wound length or intact pulses to downgrade coverage loss."
+      },
+      "pearl": "IIIA versus IIIB is coverage after debridement. Exposed bone needs a flap."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "NICE open fractures",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+      },
+      {
+        "label": "Open fracture antibiotics review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7243599/"
+      }
+    ]
+  },
+  {
+    "id": "open-fracture-gustilo-003",
+    "pack": "open-fracture-gustilo",
+    "fractureType": "open-fracture",
+    "classificationSystem": "Gustilo-Anderson",
+    "difficulty": 3,
+    "history": "A 34-year-old man arrives after a high-speed collision with open wounds over the proximal leg and active bleeding now controlled with pressure. The foot is pale and cool, pedal pulses are absent with no Doppler signal, and sensation is reduced. Radiographs show a comminuted proximal tibial fracture with a segmental fibular fracture. CT angiography in this stable patient shows popliteal artery injury requiring repair.",
+    "image": {
+      "src": "/images/open-fracture-gustilo-003.webp",
+      "alt": "AP tibia, comminuted proximal fracture, segmental fibular fracture, CTA popliteal injury",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/open-fracture-gustilo-003.webp",
+          "alt": "AP tibia, comminuted proximal fracture, segmental fibular fracture, CTA popliteal injury",
+          "attributionId": "pending-open-fracture-gustilo-003"
+        }
+      ],
+      "attributionId": "pending-open-fracture-gustilo-003"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Proximal tibia fracture with popliteal artery injury",
+          "Distal tibia fracture with intact perfusion",
+          "Knee dislocation without fracture",
+          "Fibular fracture only"
+        ],
+        "correctIndex": 0,
+        "explanation": "The proximal tibial fracture with segmental fibula injury and popliteal artery lesion threatens the limb. Perfusion is not intact and this is not isolated fibula or dislocation alone."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Gustilo-Anderson type IIIB",
+          "Gustilo-Anderson type II",
+          "Gustilo-Anderson type IIIC",
+          "Gustilo-Anderson type IIIA"
+        ],
+        "correctIndex": 2,
+        "explanation": "An open fracture with arterial injury requiring repair for limb viability is type IIIC regardless of wound size. IIIA and IIIB lack that arterial criterion, and type II understates the injury."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Definitive intramedullary nail and flap before restoring perfusion",
+          "Urgent orthopedic and vascular surgery for revascularization coordinated with debridement and stabilization",
+          "Cefazolin alone and observation of the foot",
+          "Automatic primary amputation for every type IIIC injury"
+        ],
+        "correctIndex": 1,
+        "explanation": "Restore perfusion urgently with shunt or repair coordinated with debridement and skeletal stabilization, broad type III antibiotics, and low threshold for fasciotomy. Definitive fixation before perfusion, observation, and automatic amputation are wrong; many limbs are salvageable with rapid revascularization."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "High-speed collision, fracture plus arterial disruption.",
+        "stability": "Unstable fracture and threatened limb; ischemia time drives urgency.",
+        "bloodSupply": "Arterial injury requiring repair defines the class.",
+        "healing": "Revascularize, stabilize, debride, then staged fixation and coverage.",
+        "missRisk": "Letting wound size or soft tissue grade hide the artery."
+      },
+      "pearl": "Artery requiring repair trumps wound size. That is IIIC."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "Gustilo IIIC case, CC BY",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704314/"
+      },
+      {
+        "label": "NICE open fractures",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+      }
+    ]
+  }
+]

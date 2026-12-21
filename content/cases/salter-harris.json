@@ -1,0 +1,253 @@
+[
+  {
+    "id": "salter-harris-001",
+    "pack": "salter-harris",
+    "fractureType": "physis",
+    "classificationSystem": "Salter-Harris",
+    "difficulty": 1,
+    "history": "An 11-year-old boy falls on an outstretched hand skateboarding and has dorsal wrist swelling and deformity. Sensation, pulses, and finger motion are intact and the skin is closed. Radiographs show the distal radial epiphysis displaced dorsally, with the fracture line traversing the physis and exiting the dorsal metaphysis, leaving a triangular metaphyseal fragment attached to the epiphysis. The joint surface is intact.",
+    "image": {
+      "src": "/images/salter-harris-001.webp",
+      "alt": "AP and lateral wrist, distal radius physeal fracture with metaphyseal fragment",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/salter-harris-001.webp",
+          "alt": "AP and lateral wrist, distal radius physeal fracture with metaphyseal fragment",
+          "attributionId": "pending-salter-harris-001"
+        }
+      ],
+      "attributionId": "pending-salter-harris-001"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal radial physis and dorsal metaphysis",
+          "Distal radial epiphysis and joint surface",
+          "Radial shaft",
+          "Scaphoid waist"
+        ],
+        "correctIndex": 0,
+        "explanation": "The line crosses the distal radial physis and exits the metaphysis with a Thurstan-Holland fragment. The epiphysis and joint are spared, and this is not a shaft or scaphoid fracture."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Salter-Harris I",
+          "Salter-Harris III",
+          "Salter-Harris II",
+          "Salter-Harris IV"
+        ],
+        "correctIndex": 2,
+        "explanation": "Physis plus metaphysis, sparing the epiphysis, is Salter-Harris II. Type I is physis only, and types III and IV enter the epiphysis and joint."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Gentle closed reduction today, cast, and close follow-up",
+          "Repeated forceful manipulations over the next 10 days",
+          "Open reduction with transphyseal threaded screws",
+          "Discharge in a removable splint without follow-up"
+        ],
+        "correctIndex": 0,
+        "explanation": "Displaced type II fractures need prompt gentle reduction, casting, post-reduction films, and growth follow-up. Repeated or late forceful manipulation injures the physis. Transphyseal threaded fixation and no follow-up risk arrest and missed displacement."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall on outstretched hand in a skeletally immature child.",
+        "stability": "Extra-articular; stability after reduction and cast molding.",
+        "bloodSupply": "Germinal layer usually spared in type II, arrest risk low at distal radius.",
+        "healing": "Remodeling is substantial in younger children; monitor growth 6 to 12 months.",
+        "missRisk": "Missing the metaphyseal fragment and calling it type I."
+      },
+      "pearl": "Type II exits into metaphysis. The triangular fragment is the tell."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "Salter-Harris review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
+      },
+      {
+        "label": "Distal radius physeal review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920512/"
+      }
+    ]
+  },
+  {
+    "id": "salter-harris-002",
+    "pack": "salter-harris",
+    "fractureType": "physis",
+    "classificationSystem": "Salter-Harris",
+    "difficulty": 3,
+    "history": "A 14-year-old girl twists her ankle externally playing soccer and cannot bear weight. There is anterolateral ankle swelling and tenderness, pulses and sensation are intact, and the skin is closed. Radiographs show a vertical lucency through the anterolateral distal tibial epiphysis into the plafond with lateral physeal widening and no metaphyseal fragment. CT shows a 3 mm articular step.",
+    "image": {
+      "src": "/images/ankle-101.webp",
+      "alt": "AP and lateral ankle, anterolateral distal tibial epiphyseal fragment into plafond",
+      "views": [
+        {
+          "label": "AP / lateral",
+          "src": "/images/ankle-101.webp",
+          "alt": "AP and lateral ankle, anterolateral distal tibial epiphyseal fragment into plafond",
+          "attributionId": "attr-0122"
+        }
+      ],
+      "attributionId": "attr-0122"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal fibular physis",
+          "Anterolateral distal tibial epiphysis and plafond",
+          "Talar dome",
+          "Medial malleolus"
+        ],
+        "correctIndex": 1,
+        "explanation": "The fragment is the anterolateral distal tibial epiphysis splitting into the plafond. Fibular physis, talus, and medial malleolus are not the fractured structures."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Salter-Harris II",
+          "Juvenile Tillaux, Salter-Harris III",
+          "Triplane fracture, Salter-Harris IV pattern",
+          "Salter-Harris I"
+        ],
+        "correctIndex": 1,
+        "explanation": "Physis plus epiphysis into the joint without a metaphyseal fragment is Salter-Harris III, here a juvenile Tillaux fracture. Type II has a metaphyseal fragment, triplane adds a coronal metaphyseal component, and type I is physis only."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Walking boot with weight-bearing as tolerated",
+          "Cast and accept the 3 mm articular step",
+          "Splint non-weight-bearing, urgent orthopedics, anatomic fixation of the epiphyseal fragment",
+          "Closed manipulation repeated until the step improves"
+        ],
+        "correctIndex": 2,
+        "explanation": "Intra-articular displacement over about 2 mm needs anatomic fixation, usually an epiphyseal screw parallel to the physis, with growth surveillance. Weight-bearing or accepting the step risks arthritis and arrest. Repeated manipulation injures the physis."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "External rotation avulses the anterolateral epiphysis via the anterior inferior tibiofibular ligament during asymmetric physeal closure.",
+        "stability": "Intra-articular and displaced, unstable for joint congruity.",
+        "bloodSupply": "Germinal layer violated where the line crosses the physis.",
+        "healing": "Fixation respecting the physis, follow growth 12 to 24 months.",
+        "missRisk": "Calling it an ankle sprain or adult Chaput fracture."
+      },
+      "pearl": "Tillaux is type III. Articular step over 2 mm needs anatomic fixation."
+    },
+    "tags": [
+      "wave2"
+    ],
+    "sources": [
+      {
+        "label": "Royal Childrens ankle guideline",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/ankle_emergency/"
+      },
+      {
+        "label": "Salter-Harris review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
+      }
+    ]
+  },
+  {
+    "id": "salter-harris-003",
+    "pack": "salter-harris",
+    "fractureType": "physis",
+    "classificationSystem": "Salter-Harris",
+    "difficulty": 2,
+    "history": "A 9-year-old boy inverts his ankle at recess and has lateral ankle swelling. Tenderness is maximal directly over the distal fibular physis, not over the anterior talofibular ligament or the tip of the lateral malleolus. He limps but pulses and sensation are intact. Ankle radiographs show soft tissue swelling with no fracture line, no physeal widening, and normal alignment.",
+    "image": {
+      "src": "/images/salter-harris-003.webp",
+      "alt": "AP ankle, normal alignment, soft tissue swelling over distal fibula",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/salter-harris-003.webp",
+          "alt": "AP ankle, normal alignment, soft tissue swelling over distal fibula",
+          "attributionId": "pending-salter-harris-003"
+        }
+      ],
+      "attributionId": "pending-salter-harris-003"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Anterior talofibular ligament",
+          "Distal fibular physis, clinically localized",
+          "Distal tibial epiphysis",
+          "Base of fifth metatarsal"
+        ],
+        "correctIndex": 1,
+        "explanation": "Point tenderness exactly over the physis in a skeletally immature child localizes a presumed physeal injury. Ligament, tibial epiphysis, and fifth metatarsal tenderness would be elsewhere."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Presumed nondisplaced Salter-Harris I",
+          "Salter-Harris II with metaphyseal fragment",
+          "Juvenile Tillaux, Salter-Harris III",
+          "Fracture ruled out by normal radiographs"
+        ],
+        "correctIndex": 0,
+        "explanation": "A nondisplaced type I injury is often radiographically occult and diagnosed clinically. Type II needs a metaphyseal fragment, Tillaux involves distal tibial epiphysis, and normal films do not rule out physeal injury."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Discharge as an ankle sprain without follow-up",
+          "Splint or boot, protected weight-bearing, and recheck in 7 to 10 days",
+          "Stress radiographs to prove physeal injury",
+          "Immediate open reduction and internal fixation"
+        ],
+        "correctIndex": 1,
+        "explanation": "Immobilize, protect weight-bearing, and recheck, with growth follow-up and return precautions. Discharge as a sprain misses physeal injury, stress views can aggravate it, and surgery is not indicated for a nondisplaced occult injury."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Inversion injury in a child, physis weaker than ligament.",
+        "stability": "Nondisplaced and extra-articular, stable in a splint or boot.",
+        "bloodSupply": "Low arrest risk at distal fibula, but follow-up still required.",
+        "healing": "Heals in weeks; confirm tenderness resolves and growth stays symmetric.",
+        "missRisk": "Diagnosing sprain in a child with physeal point tenderness."
+      },
+      "pearl": "In a child, physeal tenderness is a fracture until proven otherwise."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "AO distal fibula Salter-Harris I and II",
+        "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-fibula-epiphyseal-salter-harris-i-and-ii-simple/definition"
+      },
+      {
+        "label": "Salter-Harris review",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
+      }
+    ]
+  }
+]

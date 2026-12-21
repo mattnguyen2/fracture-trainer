@@ -1,0 +1,200 @@
+{
+  "system": "Herbert (scaphoid)",
+  "slug": "herbert",
+  "title": "Herbert Classification of Scaphoid Fractures",
+  "fractureType": "scaphoid",
+  "pack": "scaphoid",
+  "overview": "Herbert sorts scaphoid fractures by expected stability. Type A acute fractures (tubercle, incomplete waist) are stable; type B acute fractures (distal oblique, complete waist, proximal pole, perilunate fracture-dislocation, comminuted) are unstable; types C and D are delayed union and nonunion. Herbert treated every bicortical fracture as unstable, but modern evidence casts most nondisplaced waist fractures, so displacement, location, and instability signs now drive the decision more than the letter alone.",
+  "keyFacts": {
+    "bloodSupply": "Dorsal ridge vessels supply most of the scaphoid and are the only supply to the proximal pole, which is why proximal fractures heal slowly and risk avascular necrosis.",
+    "occultFracture": "Snuffbox or tubercle tenderness with normal films: immobilize and get MRI (or CT) rather than discharge. Radiographs miss up to about a third of fractures.",
+    "displacement": "Classic instability marker is displacement over 1 mm. EFORT recommends fixation of waist fractures displaced 1.5 mm or more; SWIFFT supports cast-first for waist fractures displaced up to 2 mm.",
+    "otherInstabilitySigns": "Intrascaphoid angle over 35 degrees, DISI, comminution, and perilunate injury."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "location",
+        "label": "Location / pattern"
+      },
+      {
+        "key": "herbertStability",
+        "label": "Herbert stability"
+      },
+      {
+        "key": "modernManagement",
+        "label": "Modern management"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "A1",
+        "location": "Tubercle fracture",
+        "herbertStability": "Stable",
+        "modernManagement": "Short immobilization; heals reliably",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "StatPearls: Scaphoid Wrist Fracture (PubMed)"
+        ]
+      },
+      {
+        "classification": "A2",
+        "location": "Incomplete (unicortical) waist fracture",
+        "herbertStability": "Stable",
+        "modernManagement": "Cast or splint; heals reliably",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "StatPearls: Scaphoid Wrist Fracture (PubMed)"
+        ]
+      },
+      {
+        "classification": "B1",
+        "location": "Distal oblique fracture",
+        "herbertStability": "Unstable",
+        "modernManagement": "Most distal fractures heal with immobilization; fix if displaced",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "Clementson et al., Acute scaphoid fractures: guidelines for diagnosis and treatment (EFORT, PMC)"
+        ]
+      },
+      {
+        "classification": "B2",
+        "location": "Complete waist fracture",
+        "herbertStability": "Unstable",
+        "modernManagement": "Nondisplaced: cast-first is standard, screw is a shared decision for high demand. Displaced (about 1.5 to 2 mm or more) or other instability signs: fixation",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "Clementson et al., Acute scaphoid fractures: guidelines for diagnosis and treatment (EFORT, PMC)",
+          "SWIFFT trial (PubMed)"
+        ]
+      },
+      {
+        "classification": "B3",
+        "location": "Proximal pole fracture",
+        "herbertStability": "Unstable",
+        "modernManagement": "Internal fixation favored even when minimally displaced, because of retrograde blood supply and nonunion risk",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "Clementson et al., Acute scaphoid fractures: guidelines for diagnosis and treatment (EFORT, PMC)"
+        ]
+      },
+      {
+        "classification": "B4",
+        "location": "Transscaphoid perilunate fracture-dislocation",
+        "herbertStability": "Unstable",
+        "modernManagement": "Urgent reduction and operative repair of the scaphoid and ligaments",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "StatPearls: Scaphoid Wrist Fracture (PubMed)"
+        ]
+      },
+      {
+        "classification": "B5",
+        "location": "Comminuted fracture",
+        "herbertStability": "Unstable",
+        "modernManagement": "Fixation, sometimes with graft; comminution is an instability sign even without displacement",
+        "sourceLabels": [
+          "StatPearls: Scaphoid Wrist Fracture (PubMed)",
+          "Clementson et al., Acute scaphoid fractures: guidelines for diagnosis and treatment (EFORT, PMC)"
+        ]
+      },
+      {
+        "classification": "C",
+        "location": "Delayed union",
+        "herbertStability": "Not applicable (chronic)",
+        "modernManagement": "Fixation with or without graft is often considered",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "StatPearls: Scaphoid Wrist Fracture (PubMed)"
+        ]
+      },
+      {
+        "classification": "D",
+        "location": "Established nonunion (fibrous or sclerotic)",
+        "herbertStability": "Not applicable (chronic)",
+        "modernManagement": "Fixation with bone graft; untreated nonunion progresses to SNAC arthritis",
+        "sourceLabels": [
+          "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+          "StatPearls: Scaphoid Wrist Fracture (PubMed)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "A versus B: tubercle or incomplete line is stable A; any complete fracture through the body is B.",
+    "Within B: location (distal, waist, proximal pole), then perilunate injury and comminution.",
+    "No visible line yet is not a Herbert type: it is a suspected occult fracture until MRI or CT says otherwise."
+  ],
+  "pearls": [
+    "Snuffbox tenderness plus negative films means immobilize and image again.",
+    "Nondisplaced waist: cast is standard, screw is a shared decision for demand.",
+    "Proximal plus displaced equals fix it. Retrograde blood supply is the reason."
+  ],
+  "pitfalls": [
+    "Discharging a tender snuffbox because the first films are normal.",
+    "Treating every complete waist fracture as operative because Herbert labels it unstable.",
+    "Calling a chronic nonunion or SNAC film an acute fracture."
+  ],
+  "schematic": {
+    "description": "Scaphoid outline in panels: tubercle fracture (A1), incomplete waist line (A2), distal oblique (B1), complete waist (B2), proximal pole (B3), scaphoid fracture with perilunate dislocation (B4), and comminuted body (B5); arrows marking dorsal ridge vessels entering distally.",
+    "labels": [
+      "Tubercle",
+      "Incomplete waist",
+      "Distal oblique",
+      "Complete waist",
+      "Proximal pole",
+      "Perilunate",
+      "Comminuted"
+    ]
+  },
+  "exampleCaseIds": [
+    "scaphoid-003"
+  ],
+  "exampleCases": [
+    {
+      "id": "scaphoid-001",
+      "classification": "Suspected occult fracture (not yet classifiable)",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    },
+    {
+      "id": "scaphoid-002",
+      "classification": "Herbert B2, nondisplaced",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    },
+    {
+      "id": "scaphoid-003",
+      "classification": "Herbert B3, displaced",
+      "imageStatus": "licensed",
+      "note": "Dietrich et al 2026 Fig. 2c sagittal-oblique CT, CC BY 4.0 (attr-0121)."
+    }
+  ],
+  "uncertainties": [
+    "Some sources swap the B4 (perilunate) and B5 (comminuted) labels, and not every version of the system includes B5.",
+    "Displacement thresholds for fixation range from over 1 mm to 2 mm depending on source and trial.",
+    "Proximal pole has no single agreed definition (for example, the proximal fifth versus proximal third)."
+  ],
+  "sources": [
+    {
+      "label": "Herbert and Fisher 1984, Management of the fractured scaphoid using a new bone screw (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6693468/"
+    },
+    {
+      "label": "StatPearls: Scaphoid Wrist Fracture (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30725592/"
+    },
+    {
+      "label": "Clementson et al., Acute scaphoid fractures: guidelines for diagnosis and treatment (EFORT, PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
+    },
+    {
+      "label": "SWIFFT trial (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32771106/"
+    }
+  ]
+}

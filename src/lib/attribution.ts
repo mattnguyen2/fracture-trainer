@@ -7,6 +7,14 @@
  */
 export const PLACEHOLDER_ATTRIBUTION = "placeholder-do-not-ship";
 
+/** Per-case placeholder marker used by content drafts: "pending-<case-id>". Same meaning as PLACEHOLDER_ATTRIBUTION. */
+export const PENDING_ATTRIBUTION_PREFIX = "pending-";
+
+/** True for any image marker that means "not licensed yet, show the pending panel". */
+export function isPlaceholderAttribution(id: string): boolean {
+  return id === PLACEHOLDER_ATTRIBUTION || id.startsWith(PENDING_ATTRIBUTION_PREFIX);
+}
+
 export interface AttributionRow {
   attributionId: string;
   /** The App file cell as written. */

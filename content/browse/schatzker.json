@@ -1,0 +1,197 @@
+{
+  "system": "Schatzker (tibial plateau)",
+  "slug": "schatzker",
+  "title": "Schatzker Classification of Tibial Plateau Fractures",
+  "fractureType": "tibial-plateau",
+  "pack": "tibial-plateau-schatzker",
+  "overview": "Schatzker sorts tibial plateau fractures by which condyle fails and how: types I to III are lateral plateau patterns of rising depression and falling bone quality, type IV is the medial plateau, and types V and VI involve both condyles. Numbers rise roughly with energy and soft tissue risk. The film shows the pattern, but CT defines depression, widening, and fragments, and the decision turns on articular step, condylar widening, alignment, stability, and the soft tissue envelope.",
+  "keyFacts": {
+    "lateralVsMedial": "Lateral plateau fractures (I to III) are common, usually valgus and lower energy. Medial plateau fractures (IV) need more force and behave like a knee dislocation equivalent.",
+    "operativeThresholds": "Commonly taught operative triggers: articular depression or step-off over about 2 to 3 mm, condylar widening over about 5 mm, malalignment, or instability. Exact numbers vary by source and by type.",
+    "imaging": "CT is standard for planning; plain AP films underestimate depression and miss posterior fragments.",
+    "softTissue": "High-energy patterns (IV to VI) carry compartment syndrome, popliteal artery, and peroneal nerve risk. Swelling and fracture blisters often delay definitive fixation."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "condyle",
+        "label": "Condyle"
+      },
+      {
+        "key": "pattern",
+        "label": "Pattern"
+      },
+      {
+        "key": "typicalHost",
+        "label": "Typical patient / energy"
+      },
+      {
+        "key": "keyRisk",
+        "label": "Key risk"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Schatzker I",
+        "condyle": "Lateral",
+        "pattern": "Pure split (wedge) without meaningful depression",
+        "typicalHost": "Younger patient with dense cancellous bone; valgus load",
+        "keyRisk": "Lateral meniscus can be trapped in the split",
+        "managementImplication": "Nondisplaced: nonoperative with protected weight-bearing. Displaced or widened: reduction and screw or buttress fixation",
+        "sourceLabels": [
+          "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
+          "StatPearls: Tibial Plateau Fractures (PubMed)",
+          "Orthobullets: Tibial Plateau Fractures"
+        ]
+      },
+      {
+        "classification": "Schatzker II",
+        "condyle": "Lateral",
+        "pattern": "Split plus depression of the articular surface",
+        "typicalHost": "Middle-aged or older bone; valgus load",
+        "keyRisk": "Joint incongruity and valgus instability",
+        "managementImplication": "Open reduction, elevation of the depressed segment with graft or substitute, and buttress fixation when depression, widening, or instability exceed thresholds",
+        "sourceLabels": [
+          "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
+          "StatPearls: Tibial Plateau Fractures (PubMed)",
+          "Orthobullets: Tibial Plateau Fractures"
+        ]
+      },
+      {
+        "classification": "Schatzker III",
+        "condyle": "Lateral",
+        "pattern": "Pure central depression, lateral cortex intact",
+        "typicalHost": "Older, osteoporotic bone; lower energy",
+        "keyRisk": "Depression underestimated on plain films",
+        "managementImplication": "Elevation and subchondral support, often percutaneous or arthroscopically assisted, when depression or instability is significant",
+        "sourceLabels": [
+          "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
+          "StatPearls: Tibial Plateau Fractures (PubMed)",
+          "Orthobullets: Tibial Plateau Fractures"
+        ]
+      },
+      {
+        "classification": "Schatzker IV",
+        "condyle": "Medial",
+        "pattern": "Medial plateau split or depression, sometimes with a posteromedial fragment",
+        "typicalHost": "Higher energy; varus load",
+        "keyRisk": "Knee dislocation equivalent: popliteal artery, peroneal nerve, and ligament injury",
+        "managementImplication": "Vascular check (pulses, ABI, CT angiography when abnormal) and peroneal exam first; usually fixed with medial or posteromedial buttress",
+        "sourceLabels": [
+          "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
+          "StatPearls: Tibial Plateau Fractures (PubMed)",
+          "Orthobullets: Tibial Plateau Fractures"
+        ]
+      },
+      {
+        "classification": "Schatzker V",
+        "condyle": "Both",
+        "pattern": "Bicondylar fracture; metaphysis still connected to the shaft",
+        "typicalHost": "High energy; axial load",
+        "keyRisk": "Soft tissue injury and compartment syndrome",
+        "managementImplication": "Often staged when soft tissues are poor; definitive fixation of both condyles",
+        "sourceLabels": [
+          "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
+          "StatPearls: Tibial Plateau Fractures (PubMed)",
+          "Staged treatment of bicondylar tibial plateau fracture, Schatzker V or VI (PMC)"
+        ]
+      },
+      {
+        "classification": "Schatzker VI",
+        "condyle": "Both, plus metaphysis",
+        "pattern": "Plateau fracture with metaphyseal to diaphyseal dissociation",
+        "typicalHost": "Highest energy; fall from height or vehicle crash",
+        "keyRisk": "Compartment syndrome, blisters, and wound breakdown after early open surgery",
+        "managementImplication": "Temporary knee-spanning external fixation, then delayed definitive fixation once swelling settles",
+        "sourceLabels": [
+          "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
+          "StatPearls: Tibial Plateau Fractures (PubMed)",
+          "Staged treatment of bicondylar tibial plateau fracture, Schatzker V or VI (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Lateral or medial first: I to III are lateral, IV is medial, V and VI involve both.",
+    "Within lateral patterns: split only is I, split plus sink is II, sink only is III.",
+    "V versus VI is decided below the joint: is the articular block still connected to the shaft?",
+    "Read the CT, not just the AP film, before calling depression or posterior fragments."
+  ],
+  "pearls": [
+    "Schatzker II is split plus sink. Depression, widening, and instability drive surgery.",
+    "Medial plateau means menace. Check vessels, peroneal nerve, and compartments.",
+    "High-energy bicondylar fractures: span, scan, and plan. Definitive fixation waits for the soft tissues."
+  ],
+  "pitfalls": [
+    "Treating a medial plateau fracture as a simple plateau fracture and missing a popliteal artery or peroneal nerve injury.",
+    "Calling a type V when the metaphysis is dissociated from the shaft (type VI).",
+    "Early open fixation through swollen, blistered skin in high-energy patterns.",
+    "Grading depression from the AP film alone when CT shows more."
+  ],
+  "schematic": {
+    "description": "Front view of the proximal tibia in six panels: lateral split (I), lateral split with depressed segment (II), central lateral depression (III), medial plateau fracture (IV), bicondylar fracture with intact metaphysis (V), and bicondylar fracture with a transverse metaphyseal line separating the block from the shaft (VI).",
+    "labels": [
+      "Split",
+      "Split plus depression",
+      "Depression",
+      "Medial plateau",
+      "Bicondylar",
+      "Metaphyseal dissociation"
+    ]
+  },
+  "exampleCaseIds": [
+    "tibial-plateau-schatzker-002",
+    "tibial-plateau-schatzker-003"
+  ],
+  "exampleCases": [
+    {
+      "id": "tibial-plateau-schatzker-001",
+      "classification": "Schatzker II",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet; case shows the placeholder panel."
+    },
+    {
+      "id": "tibial-plateau-schatzker-002",
+      "classification": "Schatzker IV",
+      "imageStatus": "licensed",
+      "note": "PlaTiF dataset patient 046 AP knee, CC BY 4.0 (attr-0119)."
+    },
+    {
+      "id": "tibial-plateau-schatzker-003",
+      "classification": "Schatzker VI",
+      "imageStatus": "licensed",
+      "note": "PlaTiF dataset patient 040 AP knee, CC BY 4.0 (attr-0120); film patient demographics differ from the teaching stem."
+    }
+  ],
+  "uncertainties": [
+    "Operative thresholds for depression and widening vary across sources, and older sources accepted more depression (for example under 4 mm in type I); this page teaches the common modern range, not a single cutoff.",
+    "Relative frequency of each type varies widely between series, so no percentages are taught here.",
+    "Inter-observer agreement for exact Schatzker type is moderate and improves with CT."
+  ],
+  "sources": [
+    {
+      "label": "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/445923/"
+    },
+    {
+      "label": "StatPearls: Tibial Plateau Fractures (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29261932/"
+    },
+    {
+      "label": "Orthobullets: Tibial Plateau Fractures",
+      "url": "https://www.orthobullets.com/trauma/1044/tibial-plateau-fractures"
+    },
+    {
+      "label": "Staged treatment of bicondylar tibial plateau fracture, Schatzker V or VI (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122938/"
+    }
+  ]
+}

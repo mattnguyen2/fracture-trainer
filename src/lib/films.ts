@@ -1,7 +1,7 @@
 // The films the viewer shows for a case, in switcher order. Pure; shared by the Learn flow,
 // the validator and the launch check.
 
-import { PLACEHOLDER_ATTRIBUTION } from "./attribution";
+import { isPlaceholderAttribution } from "./attribution";
 import type { Annotation, Case } from "./types";
 
 export interface Film {
@@ -24,7 +24,7 @@ export function filmsFor(c: Case): Film[] {
         src: c.image.src,
         alt: c.image.alt,
         attributionId: c.image.attributionId,
-        pending: c.image.attributionId === PLACEHOLDER_ATTRIBUTION,
+        pending: isPlaceholderAttribution(c.image.attributionId),
         annotations: pins.filter((a) => a.view === undefined),
       },
     ];
@@ -34,7 +34,7 @@ export function filmsFor(c: Case): Film[] {
     src: v.src,
     alt: v.alt,
     attributionId: v.attributionId,
-    pending: v.attributionId === PLACEHOLDER_ATTRIBUTION,
+    pending: isPlaceholderAttribution(v.attributionId),
     // Pins without a view sit on the primary film (the view whose src is image.src).
     annotations: pins.filter((a) => (a.view === undefined ? v.src === c.image.src : a.view === v.label)),
   }));
@@ -53,10 +53,10 @@ export function primaryFilmIndex(c: Case, films: Film[]): number {
  */
 export function shippedAttributionIds(cases: Case[]): string[] {
   const ids = cases.flatMap((c) => [c.image.attributionId, ...filmsFor(c).map((f) => f.attributionId)]);
-  return [...new Set(ids)].filter((id) => id !== PLACEHOLDER_ATTRIBUTION);
+  return [...new Set(ids)].filter((id) => !isPlaceholderAttribution(id));
 }
 
 /** True when any film of the case is still pending license check. */
 export function hasPendingFilm(c: Case): boolean {
-  return c.image.attributionId === PLACEHOLDER_ATTRIBUTION || filmsFor(c).some((f) => f.pending);
+  return isPlaceholderAttribution(c.image.attributionId) || filmsFor(c).some((f) => f.pending);
 }

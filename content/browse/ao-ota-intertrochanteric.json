@@ -1,0 +1,143 @@
+{
+  "system": "AO/OTA 31-A (trochanteric region)",
+  "slug": "ao-ota-intertrochanteric",
+  "title": "AO/OTA 31-A Classification of Intertrochanteric Hip Fractures",
+  "fractureType": "intertrochanteric-hip",
+  "pack": "hip-intertrochanteric",
+  "overview": "AO/OTA 31-A covers extracapsular fractures of the trochanteric region. In the 2018 edition, A1 is a simple pertrochanteric fracture with a competent lateral wall, A2 is a multifragmentary pertrochanteric fracture with an incompetent lateral wall, and A3 is an intertrochanteric fracture with reverse oblique, transverse, or wedge lines that break the lateral cortex. Because the fracture is outside the capsule, the femoral head blood supply is not the issue: the questions are stability, the posteromedial buttress, and whether the lateral wall can hold a sliding implant.",
+  "keyFacts": {
+    "lateralWall": "The 2018 edition uses lateral wall thickness to separate A1 from A2: about 20.5 mm or less is considered incompetent and predicts sliding hip screw failure.",
+    "extracapsular": "Intertrochanteric fractures are extracapsular, so avascular necrosis is uncommon and fixation, not arthroplasty, is the default.",
+    "timing": "Surgery within 24 to 48 hours of admission is associated with better outcomes; weight-bear as tolerated after fixation.",
+    "implantChoice": "Stable patterns: sliding hip screw or cephalomedullary nail. Unstable and reverse oblique patterns: cephalomedullary nail."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "pattern",
+        "label": "Pattern"
+      },
+      {
+        "key": "lateralWall",
+        "label": "Lateral wall"
+      },
+      {
+        "key": "stability",
+        "label": "Stability"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "31-A1",
+        "pattern": "Simple two-part pertrochanteric fracture, standard obliquity",
+        "lateralWall": "Competent (thickness above about 20.5 mm)",
+        "stability": "Stable",
+        "managementImplication": "Sliding hip screw or cephalomedullary nail within 24 to 48 hours; early weight-bearing",
+        "sourceLabels": [
+          "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)",
+          "AO/OTA 31A classification and lateral wall appraisal (PMC)",
+          "AAOS hip fracture guideline"
+        ]
+      },
+      {
+        "classification": "31-A2",
+        "pattern": "Multifragmentary pertrochanteric fracture, often with a lesser trochanter or posteromedial fragment",
+        "lateralWall": "Incompetent (about 20.5 mm or less)",
+        "stability": "Unstable",
+        "managementImplication": "Cephalomedullary nail; a sliding screw risks lateral wall blowout and collapse",
+        "sourceLabels": [
+          "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)",
+          "AO/OTA 31A classification and lateral wall appraisal (PMC)",
+          "AAOS hip fracture guideline"
+        ]
+      },
+      {
+        "classification": "31-A3",
+        "pattern": "Intertrochanteric line: reverse oblique, transverse, or wedge/multifragmentary",
+        "lateralWall": "Broken by the fracture line itself",
+        "stability": "Unstable; shear drives the shaft medially",
+        "managementImplication": "Cephalomedullary nail, long enough to span any subtrochanteric extension",
+        "sourceLabels": [
+          "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)",
+          "AO/OTA 31A classification and lateral wall appraisal (PMC)",
+          "AAOS hip fracture guideline"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Standard obliquity (lesser trochanter up toward greater trochanter) is A1 or A2; reverse obliquity exiting the lateral cortex below the vastus ridge is A3.",
+    "A1 versus A2 is the lateral wall, not the lesser trochanter alone.",
+    "Inside the capsule is femoral neck (Garden). Between the trochanters is 31-A. Do not cross the systems."
+  ],
+  "pearls": [
+    "Extracapsular and stable: fix it, either implant, and mobilize early.",
+    "Ask two questions: is the posteromedial buttress there, and will the lateral wall hold?",
+    "Standard obliquity impacts. Reverse obliquity shears and medializes. Nail it."
+  ],
+  "pitfalls": [
+    "Using a sliding hip screw for a reverse oblique fracture; the shaft slides medially and fixation fails.",
+    "Choosing hemiarthroplasty or cannulated screws, which are femoral neck treatments.",
+    "Delaying surgery beyond 48 hours for avoidable reasons in an older patient."
+  ],
+  "schematic": {
+    "description": "AP proximal femur in three panels: two-part standard obliquity line with intact lateral wall (A1), multifragmentary standard obliquity with lesser trochanter fragment and thin lateral wall (A2), and reverse oblique line exiting the lateral cortex (A3).",
+    "labels": [
+      "Competent lateral wall",
+      "Incompetent lateral wall",
+      "Reverse obliquity"
+    ]
+  },
+  "exampleCaseIds": [],
+  "exampleCases": [
+    {
+      "id": "hip-intertrochanteric-001",
+      "classification": "31-A1",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    },
+    {
+      "id": "hip-intertrochanteric-002",
+      "classification": "31-A2",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    },
+    {
+      "id": "hip-intertrochanteric-003",
+      "classification": "31-A3",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    }
+  ],
+  "uncertainties": [
+    "Lateral wall thickness is hard to measure reliably on emergency radiographs; CT improves agreement.",
+    "AAOS supports either implant for stable fractures and a nail for unstable ones; NICE leans more toward the sliding hip screw except for reverse oblique and subtrochanteric patterns.",
+    "The 1996/2007 and 2018 editions group A1 and A2 differently, so older papers are not directly comparable."
+  ],
+  "sources": [
+    {
+      "label": "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29256945/"
+    },
+    {
+      "label": "AO/OTA 31A classification and lateral wall appraisal (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
+    },
+    {
+      "label": "StatPearls: Intertrochanteric Femur Fracture (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29630213/"
+    },
+    {
+      "label": "AAOS hip fracture guideline",
+      "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+    }
+  ]
+}

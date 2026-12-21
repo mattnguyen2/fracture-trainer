@@ -4,6 +4,11 @@
     { "id": "ankle-weber", "title": "Ankle", "system": "Danis-Weber" },
     { "id": "femoral-neck-garden", "title": "Femoral neck", "system": "Garden" },
     { "id": "proximal-humerus-neer", "title": "Proximal humerus", "system": "Neer" },
-    { "id": "clavicle-allman", "title": "Clavicle", "system": "Allman" }
+    { "id": "clavicle-allman", "title": "Clavicle", "system": "Allman" },
+    { "id": "tibial-plateau-schatzker", "title": "Tibial plateau", "system": "Schatzker" },
+    { "id": "hip-intertrochanteric", "title": "Intertrochanteric hip", "system": "AO/OTA 31-A" },
+    { "id": "scaphoid", "title": "Scaphoid", "system": "Herbert" },
+    { "id": "salter-harris", "title": "Physeal injuries", "system": "Salter-Harris" },
+    { "id": "open-fracture-gustilo", "title": "Open fractures", "system": "Gustilo-Anderson" }
   ]
 }

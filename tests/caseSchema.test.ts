@@ -42,9 +42,23 @@ describe("content/cases", () => {
     expect(errors, `Content errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  it("every starter type has at least one case", () => {
+  it("every starter and wave 2 type has at least one case", () => {
     const types = packs.flatMap((p) => (p.data as Array<{ fractureType: string }>).map((c) => c.fractureType));
-    expect(new Set(types)).toEqual(new Set(["distal-radius", "ankle", "femoral-neck", "proximal-humerus", "clavicle"]));
+    expect(new Set(types)).toEqual(
+      new Set([
+        // starter pack
+        "distal-radius", "ankle", "femoral-neck", "proximal-humerus", "clavicle",
+        // wave 2
+        "tibial-plateau", "intertrochanteric-hip", "scaphoid", "physis", "open-fracture",
+      ]),
+    );
+  });
+
+  it("one fractureType per pack (dashboard rows and daily-set mixing group by it)", () => {
+    for (const p of packs) {
+      const types = new Set((p.data as Array<{ fractureType: string }>).map((c) => c.fractureType));
+      expect(types.size, p.name).toBe(1);
+    }
   });
 
   it("reports cases whose image is still pending license check (launch blocker, see npm run check:launch)", () => {

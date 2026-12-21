@@ -1,0 +1,172 @@
+{
+  "system": "Gustilo-Anderson (open fractures)",
+  "slug": "gustilo-anderson",
+  "title": "Gustilo-Anderson Classification of Open Fractures",
+  "fractureType": "open-fracture",
+  "pack": "open-fracture-gustilo",
+  "overview": "Gustilo-Anderson grades open fractures by wound size, soft tissue damage, contamination, fracture energy, bone coverage, and arterial injury. Types I and II are lower-energy wounds; type III is high energy and splits into IIIA (coverage adequate), IIIB (bone exposed, flap needed), and IIIC (arterial injury requiring repair). The grade predicts infection and nonunion risk and guides antibiotics, but it is provisional in the emergency department and finalized in the operating room after debridement.",
+  "keyFacts": {
+    "antibiotics": "Give antibiotics as soon as possible, ideally within 1 hour. Cefazolin for types I and II; add gram-negative cover for type III; add anaerobic cover for farm or fecal contamination.",
+    "edCare": "Photograph the wound, cover with a saline dressing, splint, and update tetanus. No probing, irrigation, or closure in the emergency department.",
+    "timing": "Debridement of high-energy injuries within about 12 hours and others within about 24 hours; definitive soft tissue coverage ideally within about 72 hours.",
+    "finalGrade": "The grade is assigned after operative debridement, when the true zone of injury and coverage needs are known."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "wound",
+        "label": "Wound"
+      },
+      {
+        "key": "softTissue",
+        "label": "Soft tissue / energy"
+      },
+      {
+        "key": "coverageOrVessel",
+        "label": "Coverage or vessel"
+      },
+      {
+        "key": "antibiotics",
+        "label": "Antibiotics"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Type I",
+        "wound": "Under 1 cm, clean",
+        "softTissue": "Minimal damage; simple fracture pattern",
+        "coverageOrVessel": "Adequate coverage",
+        "antibiotics": "Cefazolin (gram-positive cover)",
+        "sourceLabels": [
+          "Gustilo and Anderson 1976, Prevention of infection in 1025 open fractures (PubMed)",
+          "StatPearls: Open Fracture Management (PubMed)",
+          "NICE open fractures guideline"
+        ]
+      },
+      {
+        "classification": "Type II",
+        "wound": "Over 1 cm",
+        "softTissue": "Moderate damage without extensive flaps, avulsion, or crush",
+        "coverageOrVessel": "Adequate coverage",
+        "antibiotics": "Cefazolin (gram-positive cover)",
+        "sourceLabels": [
+          "Gustilo and Anderson 1976, Prevention of infection in 1025 open fractures (PubMed)",
+          "StatPearls: Open Fracture Management (PubMed)",
+          "NICE open fractures guideline"
+        ]
+      },
+      {
+        "classification": "Type IIIA",
+        "wound": "Usually large, but any size with high energy",
+        "softTissue": "Extensive laceration or high-energy pattern (segmental, severe comminution)",
+        "coverageOrVessel": "Adequate bone coverage after debridement",
+        "antibiotics": "Cefazolin plus gram-negative cover",
+        "sourceLabels": [
+          "Gustilo, Mendoza and Williams 1984, A new classification of type III open fractures (PubMed)",
+          "StatPearls: Open Fracture Management (PubMed)",
+          "NICE open fractures guideline"
+        ]
+      },
+      {
+        "classification": "Type IIIB",
+        "wound": "Extensive soft tissue loss",
+        "softTissue": "Periosteal stripping and bone exposure, often heavy contamination",
+        "coverageOrVessel": "Inadequate coverage; flap needed",
+        "antibiotics": "Cefazolin plus gram-negative cover",
+        "sourceLabels": [
+          "Gustilo, Mendoza and Williams 1984, A new classification of type III open fractures (PubMed)",
+          "StatPearls: Open Fracture Management (PubMed)",
+          "NICE open fractures guideline"
+        ]
+      },
+      {
+        "classification": "Type IIIC",
+        "wound": "Any size",
+        "softTissue": "Any open fracture with the arterial criterion",
+        "coverageOrVessel": "Arterial injury requiring repair for limb viability",
+        "antibiotics": "Cefazolin plus gram-negative cover",
+        "sourceLabels": [
+          "Gustilo, Mendoza and Williams 1984, A new classification of type III open fractures (PubMed)",
+          "StatPearls: Open Fracture Management (PubMed)",
+          "NICE open fractures guideline"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Energy and contamination override wound length: a small wound over a segmental fracture is type III.",
+    "IIIA versus IIIB is coverage after debridement: exposed bone that local tissue cannot cover is IIIB.",
+    "IIIC needs an artery that requires repair, not just absent pulses that return after reduction."
+  ],
+  "pearls": [
+    "Small wound still means open fracture. Antibiotics within one hour.",
+    "IIIA versus IIIB is coverage after debridement. Exposed bone needs a flap.",
+    "Artery requiring repair trumps wound size. That is IIIC."
+  ],
+  "pitfalls": [
+    "Calling a puncture wound over a fracture a skin abrasion and withholding antibiotics.",
+    "Grading only by wound length and missing high-energy features.",
+    "Probing or closing the wound in the emergency department.",
+    "Treating the provisional emergency department grade as final."
+  ],
+  "schematic": {
+    "description": "Leg cross-section in five panels: small clean puncture (I), larger wound with moderate soft tissue injury (II), extensive laceration with bone covered (IIIA), soft tissue loss with exposed bone (IIIB), and arterial injury with repair (IIIC).",
+    "labels": [
+      "Under 1 cm",
+      "Over 1 cm",
+      "Covered",
+      "Exposed bone",
+      "Arterial repair"
+    ]
+  },
+  "exampleCaseIds": [
+    "open-fracture-gustilo-001"
+  ],
+  "exampleCases": [
+    {
+      "id": "open-fracture-gustilo-001",
+      "classification": "Gustilo-Anderson type I",
+      "imageStatus": "licensed",
+      "note": "Ventura et al 2024 Fig. 1, CC BY 4.0 (attr-0123); the source reports a type 1 open both-bone forearm fracture."
+    },
+    {
+      "id": "open-fracture-gustilo-002",
+      "classification": "Gustilo-Anderson type IIIB",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    },
+    {
+      "id": "open-fracture-gustilo-003",
+      "classification": "Gustilo-Anderson type IIIC",
+      "imageStatus": "placeholder-do-not-ship",
+      "note": "No licensed film yet."
+    }
+  ],
+  "uncertainties": [
+    "Inter-observer agreement for Gustilo grade is only moderate, especially between II and IIIA.",
+    "The old six-hour rule for debridement has no sharp cliff; guidelines now separate high-energy and other injuries by time window.",
+    "Reported infection rates vary widely by grade, site, and era, so ranges rather than single figures are appropriate."
+  ],
+  "sources": [
+    {
+      "label": "Gustilo and Anderson 1976, Prevention of infection in 1025 open fractures (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/773941/"
+    },
+    {
+      "label": "Gustilo, Mendoza and Williams 1984, A new classification of type III open fractures (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/"
+    },
+    {
+      "label": "StatPearls: Open Fracture Management (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28846249/"
+    },
+    {
+      "label": "NICE open fractures guideline",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+    }
+  ]
+}

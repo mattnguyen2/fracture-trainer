@@ -1,0 +1,252 @@
+[
+  {
+    "id": "tibial-plateau-schatzker-001",
+    "pack": "tibial-plateau-schatzker",
+    "fractureType": "tibial-plateau",
+    "classificationSystem": "Schatzker",
+    "difficulty": 2,
+    "history": "A 52-year-old man is evaluated after falling from a ladder onto his right leg with a valgus load at the knee. The knee is swollen with a hemarthrosis and he cannot bear weight. Pulses and peroneal nerve function are intact and compartments are soft. CT shows a lateral plateau split with 8 mm of articular depression and 7 mm of condylar widening.",
+    "image": {
+      "src": "/images/tibial-plateau-schatzker-001.webp",
+      "alt": "AP knee, lateral tibial plateau split with depressed articular segment, medial plateau intact",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/tibial-plateau-schatzker-001.webp",
+          "alt": "AP knee, lateral tibial plateau split with depressed articular segment, medial plateau intact",
+          "attributionId": "pending-tibial-plateau-schatzker-001"
+        }
+      ],
+      "attributionId": "pending-tibial-plateau-schatzker-001"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Medial tibial plateau",
+          "Lateral tibial plateau, split and depressed",
+          "Intercondylar eminence only",
+          "Fibular head"
+        ],
+        "correctIndex": 1,
+        "explanation": "The split fragment and depressed articular segment are in the lateral plateau. The medial plateau and intercondylar eminence are intact, and the fibular head is not the fractured structure."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Schatzker I",
+          "Schatzker III",
+          "Schatzker II",
+          "Schatzker V"
+        ],
+        "correctIndex": 2,
+        "explanation": "A lateral split plus a depressed articular segment is Schatzker II. Type I is split without meaningful depression, type III is depression without a split, and type V involves both condyles."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Hinged brace with weight-bearing as tolerated",
+          "Arthroscopic ACL reconstruction first",
+          "Open reduction and internal fixation with elevation of the depressed segment",
+          "Cast immobilization for 12 weeks"
+        ],
+        "correctIndex": 2,
+        "explanation": "Eight millimeters of depression with widening and instability exceeds operative thresholds, so the depressed segment is elevated and fixed with raft screws and a lateral plate. Bracing or casting accepts articular incongruity and valgus collapse. Ligament surgery is not the first priority."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Valgus plus axial load drives the lateral femoral condyle into the plateau.",
+        "stability": "Articular depression, widening, and instability make this unstable.",
+        "bloodSupply": "Metaphyseal bone with good perfusion; cartilage and meniscus injury drive prognosis.",
+        "healing": "Protected weight-bearing for weeks with early motion after fixation.",
+        "missRisk": "Missing lateral meniscus entrapment or a posterior fragment on CT."
+      },
+      "pearl": "Schatzker II is split plus sink. Depression, widening, and instability drive surgery."
+    },
+    "tags": [
+      "wave2",
+      "image-pending-visual-verify"
+    ],
+    "sources": [
+      {
+        "label": "StatPearls tibial plateau",
+        "url": "https://www.statpearls.com/point-of-care/30177"
+      },
+      {
+        "label": "Orthobullets tibial plateau",
+        "url": "https://www.orthobullets.com/trauma/1044/tibial-plateau-fractures"
+      }
+    ]
+  },
+  {
+    "id": "tibial-plateau-schatzker-002",
+    "pack": "tibial-plateau-schatzker",
+    "fractureType": "tibial-plateau",
+    "classificationSystem": "Schatzker",
+    "difficulty": 3,
+    "history": "A 38-year-old man is brought in after a motorcycle crash with a varus axial load to the left knee. The knee is swollen and deformed and he cannot bear weight. Dorsiflexion is weak, dorsal foot sensation is reduced, and the dorsalis pedis pulse is diminished compared with the other side. CT shows a medial plateau fracture with a posteromedial fragment.",
+    "image": {
+      "src": "/images/knee-046.webp",
+      "alt": "AP knee, medial tibial plateau fracture, lateral plateau intact",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/knee-046.webp",
+          "alt": "AP knee, medial tibial plateau fracture, lateral plateau intact",
+          "attributionId": "attr-0119"
+        }
+      ],
+      "attributionId": "attr-0119"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Lateral tibial plateau",
+          "Patella",
+          "Medial tibial plateau",
+          "Tibial shaft"
+        ],
+        "correctIndex": 2,
+        "explanation": "The fracture involves the medial plateau with a posteromedial fragment. The lateral plateau, patella, and shaft are not the primary injury."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Schatzker II",
+          "Schatzker IV",
+          "Schatzker VI",
+          "Schatzker III"
+        ],
+        "correctIndex": 1,
+        "explanation": "A medial plateau fracture is Schatzker IV. Type II and III are lateral patterns, and type VI requires metaphyseal to diaphyseal dissociation."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Discharge in a hinged brace",
+          "MRI before any vascular assessment",
+          "Urgent orthopedic and vascular assessment with ABI and CT angiography",
+          "Closed reduction and casting in the emergency department"
+        ],
+        "correctIndex": 2,
+        "explanation": "Medial plateau fractures can be fracture-dislocation equivalents, and a diminished pulse with peroneal weakness needs urgent vascular assessment and CT angiography. MRI and discharge delay limb-threatening injury care. Casting does not control this unstable pattern."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "High-energy varus plus axial load crushes or splits the stronger medial plateau.",
+        "stability": "Often unstable, with posteromedial shear and possible dislocation physiology.",
+        "bloodSupply": "Popliteal vessels and common peroneal nerve are at risk around the knee.",
+        "healing": "Buttress fixation after vascular and soft tissue assessment.",
+        "missRisk": "Calling it minor because displacement looks small and missing vascular injury."
+      },
+      "pearl": "Medial plateau means menace. Check vessels, peroneal nerve, and compartments."
+    },
+    "tags": [
+      "wave2"
+    ],
+    "sources": [
+      {
+        "label": "StatPearls tibial plateau",
+        "url": "https://www.statpearls.com/point-of-care/30177"
+      },
+      {
+        "label": "EMDocs tibial plateau",
+        "url": "https://www.emdocs.net/em3am-tibial-plateau-fracture/"
+      }
+    ]
+  },
+  {
+    "id": "tibial-plateau-schatzker-003",
+    "pack": "tibial-plateau-schatzker",
+    "fractureType": "tibial-plateau",
+    "classificationSystem": "Schatzker",
+    "difficulty": 3,
+    "history": "A 45-year-old woman falls from a height and lands on both feet. The right knee is markedly swollen with hemorrhagic fracture blisters and she cannot bear weight. Pulses are present, sensation is intact, and compartments are tense. Radiographs show fractures of both tibial plateaus with a transverse subcondylar fracture separating the articular block from the tibial shaft.",
+    "image": {
+      "src": "/images/knee-040.webp",
+      "alt": "AP knee, bicondylar tibial plateau fracture with metaphyseal diaphyseal dissociation",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/knee-040.webp",
+          "alt": "AP knee, bicondylar tibial plateau fracture with metaphyseal diaphyseal dissociation",
+          "attributionId": "attr-0120"
+        }
+      ],
+      "attributionId": "attr-0120"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Lateral plateau only",
+          "Both plateaus with dissociation from the shaft",
+          "Medial plateau only",
+          "Distal femur"
+        ],
+        "correctIndex": 1,
+        "explanation": "Both condyles are fractured and a transverse subcondylar line disconnects the articular block from the shaft. It is not a single-condyle or distal femur injury."
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best applies to this injury?",
+        "options": [
+          "Schatzker V",
+          "Schatzker IV",
+          "Schatzker VI",
+          "Schatzker II"
+        ],
+        "correctIndex": 2,
+        "explanation": "Plateau fracture with metaphyseal to diaphyseal dissociation is Schatzker VI. Type V is bicondylar but the metaphysis remains connected to the shaft. Types II and IV are single-condyle patterns."
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Immediate dual-plate fixation through the blistered skin",
+          "Temporary knee-spanning external fixation, then delayed definitive fixation",
+          "Cast and non-weight-bearing for 6 weeks",
+          "Arthroscopic washout and early weight-bearing"
+        ],
+        "correctIndex": 1,
+        "explanation": "Blistered, swollen soft tissues need staged care: spanning external fixation restores length and protects skin, then definitive plating follows when the envelope recovers. Immediate dual plating risks wound necrosis and infection. Casting cannot control a dissociated bicondylar injury."
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Highest-energy axial load with varus, valgus, or rotation.",
+        "stability": "Articular block dissociated from shaft; soft tissue envelope is the limiter.",
+        "bloodSupply": "Compartment syndrome and vascular injury must be excluded serially.",
+        "healing": "Staged fixation, early motion once definitive fixation is stable.",
+        "missRisk": "Plating through compromised skin or missing compartment syndrome."
+      },
+      "pearl": "V versus VI is decided below the joint. Is the articular block connected to the shaft?"
+    },
+    "tags": [
+      "wave2"
+    ],
+    "sources": [
+      {
+        "label": "Staged bicondylar fixation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122938/"
+      },
+      {
+        "label": "StatPearls tibial plateau",
+        "url": "https://www.statpearls.com/point-of-care/30177"
+      }
+    ]
+  }
+]
