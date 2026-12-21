@@ -223,16 +223,22 @@
         "Long-arm cast for 6 months, then return to play without films"
       ],
       "correctIndex": 0,
-      "explanation": "Surgery for a nondisplaced waist fracture mainly buys a faster return: about 9 in 10 of these fractures unite in a cast, and casting with prompt fixation of the few that fail to unite is a recognized strategy, the one the SWIFFT trial was designed to test against immediate screws. When the screw means a 6-hour trip and an out-of-pocket bill for her family, the trade tips toward the cast. A brace she can train in risks displacement, and 6 months of cast without films neither checks union nor protects her from a missed nonunion.",
+      "explanation": "In the SWIFFT trial, adults with waist fractures displaced 2 mm or less did no better at one year with early screws than with a cast and prompt fixation of the few that failed to unite, and the surgery group had more serious complications. About 9 in 10 of these fractures unite in a cast. Even where surgery is free and close, cast first is the evidence-based plan; when the screw means a 6-hour trip and an out-of-pocket bill for her family, the case for it is weaker still. A brace she can train in risks displacement, and 6 months of cast without films neither checks union nor protects her from a missed nonunion.",
       "fieldNotes": {
         "changes": "The screw now costs a 6-hour trip and her family's money, so the plan becomes cast first and fix only if it fails to unite. Films at the end of casting decide whether she needs the trip at all.",
         "unchanged": "A complete, nondisplaced waist fracture still needs real immobilization and proof of union before she plays.",
-        "evidence": "The SWIFFT trial protocol reports that 88 to 90% of these fractures unite in a cast, and it compares casting, with fixation of those that fail to unite, against immediate surgery.",
+        "evidence": "In SWIFFT (439 adults, 31 UK hospitals), wrist scores at 52 weeks did not differ between early fixation and cast first (p = 0.27). A potentially serious surgical complication hit 14% of the surgery group against 1% of the cast group, while cast problems hit 18% of the cast group against 2%.",
         "evidenceSource": 0,
         "transferTrigger": "If films at the end of casting show a persistent gap, or the fracture displaces in the cast, send her to the hand surgeon promptly: in the cast-first plan, nonunion is fixed urgently, not watched."
       },
-      "evidenceGrade": "C",
+      "evidenceGrade": "B",
       "sources": [
+        {
+          "label": "Dias et al 2020, SWIFFT trial results, surgery versus cast for scaphoid waist fractures, Lancet 396(10248):390-401, randomized trial of 439 adults (PMID 32771106)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32771106/",
+          "pmid": "32771106",
+          "doi": "10.1016/S0140-6736(20)30931-4"
+        },
         {
           "label": "Dias et al 2016, SWIFFT trial protocol, cast versus fixation for scaphoid waist fractures (PMID 27260639), CC BY 4.0",
           "url": "https://pubmed.ncbi.nlm.nih.gov/27260639/",

@@ -339,16 +339,22 @@
         "Traction at her facility until a nail can be shipped in"
       ],
       "correctIndex": 0,
-      "explanation": "In a reverse oblique fracture the line runs the same way the sliding screw slides, so the screw lets the shaft drift inward instead of compressing the fracture: the operation can fail even when it is done well. A nail inside the canal resists that drift, which is why the implant decides the destination. A 6-hour trip delays surgery by hours, not days, and keeps her inside the window when early surgery is linked to better survival. Cannulated screws are a femoral neck implant, and traction leaves an 81-year-old in bed for weeks.",
+      "explanation": "In a reverse oblique fracture the line runs the same way the sliding screw slides, so the screw lets the shaft drift inward instead of compressing the fracture: in the classic Mayo Clinic series, 9 of 16 sliding hip screws in this pattern failed to heal or lost fixation. A nail inside the canal resists that drift, which is why the implant decides the destination. A 6-hour trip delays surgery by hours, not days, and keeps her inside the window when early surgery is linked to better survival. Cannulated screws are a femoral neck implant, and traction leaves an 81-year-old in bed for weeks.",
       "fieldNotes": {
         "changes": "The right implant is the scarce resource, so it decides where she goes. A few more hours on the road beats an operation built to fail.",
         "unchanged": "A reverse oblique intertrochanteric fracture is nailed, usually with a long nail spanning the subtrochanteric extension.",
-        "evidence": "In 193 AO/OTA 31-A3 fractures treated with intramedullary nails, 86% healed uneventfully, and fixation failed more often when the fracture was left in varus.",
+        "evidence": "In a Mayo Clinic series of reverse oblique fractures, 9 of 16 sliding hip screws failed against 5 of 25 fixed-angle plates. Only 6 were nailed, too few to compare, so the case for the nail rests on later cohorts such as 193 nailed 31-A3 fractures with 86% uneventful healing.",
         "evidenceSource": 0,
         "transferTrigger": "Do not send her without pain control and pressure care. A new pressure sore, confusion or breathlessness on the way means the delay is already harming her: call ahead so theatre is ready when she arrives."
       },
       "evidenceGrade": "C",
       "sources": [
+        {
+          "label": "Haidukewych, Israel and Berry 2001, reverse obliquity fractures of the intertrochanteric region, J Bone Joint Surg Am 83(5):643-50, retrospective series of 47 fixed hips (PMID 11379732)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11379732/",
+          "pmid": "11379732",
+          "doi": "10.2106/00004623-200105000-00001"
+        },
         {
           "label": "Hoffmann et al 2019, intramedullary nailing of AO/OTA 31-A3 intertrochanteric fractures, cohort of 193 (PMID 31718660), CC BY 4.0",
           "url": "https://pubmed.ncbi.nlm.nih.gov/31718660/",
