@@ -64,7 +64,7 @@ describe("report", () => {
   };
 
   it("covers 30 UTC days including today", () => {
-    expect(statsRange(NOW)).toEqual({ since: "2026-11-22T00:00:00.000Z", until: NOW.toISOString() });
+    expect(statsRange(NOW)).toEqual({ since: "2026-11-22T00:00:00.000Z", until: "2026-12-22T00:00:00.000Z" });
     expect(STATS_DAYS).toBe(30);
   });
 

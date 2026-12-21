@@ -12,10 +12,10 @@ export interface StatsReport {
   referrers: ({ label: string } & Count)[];
 }
 
-/** The last STATS_DAYS UTC days including today. */
+/** The last STATS_DAYS UTC days. Ends at the next midnight: the API cuts a long range to whole days, which would drop today. */
 export function statsRange(now: Date): { since: string; until: string } {
-  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - (STATS_DAYS - 1)));
-  return { since: start.toISOString(), until: now.toISOString() };
+  const midnight = (offset: number) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + offset)).toISOString();
+  return { since: midnight(1 - STATS_DAYS), until: midnight(1) };
 }
 
 const num = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : 0);
