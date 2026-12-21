@@ -73,10 +73,6 @@
       {
         "label": "Source 1 for Classic Colles",
         "url": "https://aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.Pdf"
-      },
-      {
-        "label": "Source 2 for Classic Colles",
-        "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/29158"
       }
     ],
     "fieldVariant": {
@@ -180,7 +176,7 @@
           "Urgent orthopedic or hand evaluation for likely volar plate fixation and median nerve monitoring"
         ],
         "correctIndex": 3,
-        "explanation": "Smith fractures are unstable in a cast because volar ligaments pull the fragment volarly, and median-nerve symptoms raise concern for acute carpal tunnel syndrome, so urgent hand evaluation is needed. Routine cast follow-up or a brace risks re-displacement and nerve injury. Reassurance alone ignores a potentially progressive neurologic deficit."
+        "explanation": "Smith fractures are usually unstable after closed reduction, and median-nerve symptoms raise concern for acute carpal tunnel syndrome, so urgent hand evaluation is needed. Routine cast follow-up or a brace risks re-displacement and nerve injury. Reassurance alone ignores a potentially progressive neurologic deficit."
       }
     ],
     "reveal": {
@@ -197,12 +193,12 @@
     "tags": [],
     "sources": [
       {
-        "label": "Source 1 for Smith with median nerve symptoms",
-        "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/29158"
-      },
-      {
         "label": "Schroeder JD, Varacallo MA. Smith Fracture Review. StatPearls (NBK547714)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31613494/"
+      },
+      {
+        "label": "Gillig et al 2016, acute carpal tunnel syndrome review (PMID 27241382)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27241382/"
       }
     ]
   },

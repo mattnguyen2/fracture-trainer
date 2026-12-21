@@ -391,6 +391,7 @@ describe("offline", () => {
 
 describe("validator rejections", () => {
   const pack = packs.find((p) => p.name === "ankle-weber")!;
+  const nSources = (pack.data as any[]).find((x) => x.id === "ankle-weber-001").fieldVariant.sources.length;
   const mutate = (fn: (v: any, c: any) => void): string => {
     const data = structuredClone(pack.data) as any[];
     const c = data.find((x) => x.id === "ankle-weber-001");
@@ -402,11 +403,11 @@ describe("validator rejections", () => {
 
   it("no sources", () => expect(mutate((v) => (v.sources = []))).toMatch(/fieldVariant\/sources/));
   it("source with neither PMID nor DOI", () =>
-    expect(mutate((v) => v.sources.push({ label: "A blog", url: "https://example.com" }))).toMatch(/fieldVariant\/sources\/5/));
+    expect(mutate((v) => v.sources.push({ label: "A blog", url: "https://example.com" }))).toMatch(new RegExp(`fieldVariant/sources/${nSources}:`)));
   it("malformed PMID", () => expect(mutate((v) => (v.sources[0].pmid = "PMID12"))).toMatch(/pmid/));
   it("malformed DOI", () => expect(mutate((v) => (v.sources[0].doi = "doi:10.1/x"))).toMatch(/doi/));
   it("evidenceSource outside the sources list", () =>
-    expect(mutate((v) => (v.fieldNotes.evidenceSource = 9))).toMatch(/evidenceSource 9 is not one of its 5 sources/));
+    expect(mutate((v) => (v.fieldNotes.evidenceSource = 9))).toMatch(new RegExp(`evidenceSource 9 is not one of its ${nSources} sources`)));
   it("em dash in a field note", () =>
     expect(mutate((v) => (v.fieldNotes.changes = "Film costs a trip \u2014 exam decides"))).toMatch(/em dash/));
   it("em dash in an option", () => expect(mutate((v) => (v.options[1] = "No \u2014 walk it off"))).toMatch(/em dash/));

@@ -61,7 +61,7 @@
       "annotations": [],
       "scienceCard": {
         "mechanism": "Supination-adduction, lateral structures fail in tension.",
-        "stability": "Ring broken in one place only, talus centered.",
+        "stability": "Lateral side only: medial side and syndesmosis intact, talus centered.",
         "bloodSupply": "Distal fibula heals reliably.",
         "healing": "About 6 weeks, early motion helps.",
         "missRisk": "Calling it \"just a sprain\" without checking medial side and mortise."
@@ -94,13 +94,13 @@
         "No: treat it as a sprain and film only if pain lasts 2 weeks"
       ],
       "correctIndex": 0,
-      "explanation": "The Ottawa ankle rule calls for films when there is malleolar pain plus bone tenderness at the posterior edge or tip of either malleolus, or inability to take four steps. One positive item is enough, so her tip tenderness justifies the trip even though she can walk. Walking only clears her if she is also nontender. Swelling and deformity are not part of the rule, and waiting 2 weeks on a positive rule means walking on a fracture nobody has seen.",
+      "explanation": "The Ottawa ankle rule calls for films when there is malleolar pain plus bone tenderness at the posterior edge (lowest 6 cm) or tip of either malleolus, or inability to take four steps both right after the injury and when examined. One positive item is enough, so her tip tenderness justifies the trip even though she can walk. Walking only clears her if she is also nontender. Swelling and deformity are not part of the rule, and waiting 2 weeks on a positive rule means walking on a fracture nobody has seen.",
       "fieldNotes": {
         "changes": "The film costs a trip and a day of wages, so the exam decides who goes. A negative rule means sprain care at the station with no trip, with a topical NSAID as first-line pain relief.",
         "unchanged": "A positive rule still means a film. Once the film shows an isolated Weber A with a congruent mortise, she needs a boot or splint and weight-bearing as tolerated, not a surgeon.",
         "evidence": "Across 66 studies the Ottawa ankle rule was about 99% sensitive, so a negative rule nearly excludes fracture, but specificity was only about 35%, so a positive rule is a reason to film, not a diagnosis.",
         "evidenceSource": 0,
-        "transferTrigger": "Same-day film and review if she cannot take four steps or is tender over the medial malleolus or the proximal fibula: proximal fibular pain can mean a Maisonneuve injury with an unstable mortise."
+        "transferTrigger": "Same-day films that include the whole fibula, knee to ankle, if she cannot take four steps or is tender over the medial malleolus or the proximal fibula: proximal fibular pain can mean a Maisonneuve injury with an unstable mortise."
       },
       "evidenceGrade": "A",
       "sources": [
@@ -129,10 +129,21 @@
           "doi": "10.7326/M19-3601"
         },
         {
-          "label": "Stufkens et al 2011, evidence-based treatment of Maisonneuve fractures (PMID 21172642)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/21172642/",
-          "pmid": "21172642",
-          "doi": "10.1053/j.jfas.2010.08.017"
+          "label": "Bessen et al 2009, Ottawa ankle rule criteria stated in full text (PMID 19675080)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19675080/",
+          "pmid": "19675080",
+          "doi": "10.1136/bmj.b3056"
+        },
+        {
+          "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324): Ottawa criteria and proximal fibula exam (PMID 31194464)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/",
+          "pmid": "31194464"
+        },
+        {
+          "label": "Taweel et al 2013, examine the proximal fibula in all ankle injuries: missed Maisonneuve fractures, case series (PMID 23079149)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23079149/",
+          "pmid": "23079149",
+          "doi": "10.1016/j.jemermed.2012.09.016"
         }
       ]
     }
@@ -192,7 +203,7 @@
           "Discharge in a boot without further imaging or follow-up"
         ],
         "correctIndex": 1,
-        "explanation": "A Weber B fracture sits at syndesmosis level, so stability depends on the medial side. Medial bruising raises concern for deltoid injury, but a congruent resting mortise does not prove instability, so stress/weight-bearing views come before any operative decision. ORIF is for demonstrated instability or medial injury, not every Weber B. Syndesmotic fixation requires syndesmotic disruption, not shown here. Discharge without stability assessment risks a missed unstable mortise."
+        "explanation": "A Weber B fracture sits at syndesmosis level, so stability depends on the medial side. Medial bruising raises concern for deltoid injury but does not prove instability, and a congruent resting mortise does not prove stability, so stress or weight-bearing views come before any operative decision. ORIF is for demonstrated instability or medial injury, not every Weber B. Syndesmotic fixation requires syndesmotic disruption, not shown here. Discharge without stability assessment risks a missed unstable mortise."
       }
     ],
     "reveal": {
@@ -215,6 +226,10 @@
       {
         "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"
+      },
+      {
+        "label": "Kortekangas et al 2019, 3 versus 6 weeks of immobilization for stable Weber B ankle fractures, RCT (PMID 30674451)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30674451/"
       }
     ]
   },
