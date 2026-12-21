@@ -10,11 +10,26 @@
       "tierLine": "Standard clinical: urgent care clinic with X-ray on site, walking boots in stock, fracture clinic follow-up by referral.",
       "headline": "A 26-year-old woman rolled her left ankle inward while running 4 hours ago. She limps in with lateral ankle pain and swelling.",
       "facts": [
-        { "label": "Mechanism", "text": "Inversion while running on uneven ground" },
-        { "label": "Exam", "text": "Lateral swelling. Tender at the tip of the lateral malleolus. Medial ankle nontender, no bruising. Skin closed." },
-        { "label": "Weight-bearing", "text": "Took four steps with a limp at the scene and again in the room." },
-        { "label": "Neurovascular", "text": "Dorsalis pedis pulse 2+, sensation intact." },
-        { "label": "Proximal fibula", "text": "Not tender." }
+        {
+          "label": "Mechanism",
+          "text": "Inversion while running on uneven ground"
+        },
+        {
+          "label": "Exam",
+          "text": "Lateral swelling. Tender at the tip of the lateral malleolus. Medial ankle nontender, no bruising. Skin closed."
+        },
+        {
+          "label": "Weight-bearing",
+          "text": "Took four steps with a limp at the scene and again in the room."
+        },
+        {
+          "label": "Neurovascular",
+          "text": "Dorsalis pedis pulse 2+, sensation intact."
+        },
+        {
+          "label": "Proximal fibula",
+          "text": "Not tender."
+        }
       ]
     },
     {
@@ -26,29 +41,45 @@
           {
             "text": "Yes: tenderness at the tip of the lateral malleolus makes the Ottawa ankle rule positive",
             "why": "The rule calls for films with malleolar pain plus bone tenderness at the posterior edge (lowest 6 cm) or tip of either malleolus, or inability to take four steps both right after the injury and when examined. One positive item is enough, and her tip tenderness is one.",
-            "requires": ["xray"]
+            "requires": [
+              "xray"
+            ]
           },
           {
             "text": "No: she took four steps, so the rule is negative",
             "why": "Walking only clears her if she is also nontender over the malleoli. Bone tenderness alone makes the rule positive.",
-            "requires": ["analgesia"]
+            "requires": [
+              "analgesia"
+            ]
           },
           {
             "text": "No: there is no deformity, so there is no fracture",
             "why": "Deformity and swelling are not part of the rule. Plenty of fractures, Weber A included, come without deformity.",
-            "requires": ["analgesia"]
+            "requires": [
+              "analgesia"
+            ]
           },
           {
             "text": "Not yet: treat it as a sprain and film only if pain lasts 2 weeks",
             "why": "A positive rule means film now. Waiting 2 weeks means walking on a fracture nobody has seen.",
-            "requires": ["splint"]
+            "requires": [
+              "splint"
+            ]
           }
         ],
         "correctIndex": 0,
         "explanation": "The Ottawa ankle rule is a rule-out tool: negative almost excludes a fracture, positive is a reason to film, not a diagnosis. Read each item, and remember that walking does not cancel bone tenderness.",
         "claims": [
-          { "text": "Ottawa ankle rule: film for malleolar pain plus bone tenderness at the posterior edge (lowest 6 cm) or tip of either malleolus, or inability to bear weight for four steps both immediately and in the emergency department.", "source": 0, "grade": "D" },
-          { "text": "Across 66 studies the rule was about 99% sensitive, so a negative rule nearly excludes fracture, but only about 35% specific, so a positive rule is a reason to film.", "source": 1, "grade": "A" }
+          {
+            "text": "Ottawa ankle rule: film for malleolar pain plus bone tenderness at the posterior edge (lowest 6 cm) or tip of either malleolus, or inability to bear weight for four steps both immediately and in the emergency department.",
+            "source": 0,
+            "grade": "D"
+          },
+          {
+            "text": "Across 66 studies the rule was about 99% sensitive, so a negative rule nearly excludes fracture, but only about 35% specific, so a positive rule is a reason to film.",
+            "source": 1,
+            "grade": "A"
+          }
         ]
       }
     },
@@ -57,8 +88,12 @@
       "mode": "film",
       "text": "AP mortise view of the left ankle."
     },
-    { "type": "locate" },
-    { "type": "classify" },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
     {
       "type": "manage",
       "tier": "standard",
@@ -69,29 +104,49 @@
           {
             "text": "Walking boot, weight-bearing as tolerated, and fracture clinic follow-up",
             "why": "An isolated fracture with no talar shift is treated without surgery, and a stable injury does not need protection from weight. The boot supports her while she walks, and the follow-up confirms she is walking and the mortise stays congruent.",
-            "requires": ["splint"]
+            "requires": [
+              "splint"
+            ]
           },
           {
             "text": "Open reduction and internal fixation of the fibula",
             "why": "Fixation treats instability she does not have: the medial side and syndesmosis are intact and the talus is centered.",
-            "requires": ["operating-room", "orthopedist", "internal-fixation"]
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
           },
           {
             "text": "Syndesmotic screw fixation",
             "why": "The syndesmosis is intact in a Weber A, so there is nothing to fix.",
-            "requires": ["operating-room", "orthopedist", "internal-fixation"]
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
           },
           {
             "text": "Non-weight-bearing cast for 12 weeks",
             "why": "Long casting adds stiffness and weeks off her feet without adding stability to a fracture that is already stable.",
-            "requires": ["plaster"]
+            "requires": [
+              "plaster"
+            ]
           }
         ],
         "correctIndex": 0,
         "explanation": "Weber A below the syndesmosis with a quiet medial side behaves like a bad sprain. Stability decides treatment, and here everything says stable.",
         "claims": [
-          { "text": "Nonoperative treatment for an isolated unimalleolar ankle fracture with no talar shift; operative fixation for talar shift on weight-bearing films.", "source": 2, "grade": "D" },
-          { "text": "In a randomized trial of 247 adults with stable Weber B fractures, 3 weeks in a cast or an orthosis was non-inferior to 6 weeks in a cast. Weber A is more stable still, so long immobilization buys nothing.", "source": 3, "grade": "B" }
+          {
+            "text": "Nonoperative treatment for an isolated unimalleolar ankle fracture with no talar shift; operative fixation for talar shift on weight-bearing films.",
+            "source": 2,
+            "grade": "D"
+          },
+          {
+            "text": "In a randomized trial of 247 adults with stable Weber B fractures, 3 weeks in a cast or an orthosis was non-inferior to 6 weeks in a cast. Weber A is more stable still, so long immobilization buys nothing.",
+            "source": 3,
+            "grade": "B"
+          }
         ]
       }
     },
@@ -106,29 +161,51 @@
           {
             "text": "Treat it here as a stable injury: a splint or brace she can walk in, weight-bearing as tolerated, a topical NSAID, and review at the station",
             "why": "The film already answered the only question that needed a hospital: stable, no surgery. What is left is support she can walk in, good pain relief, and someone checking she is walking. All of that is here. A topical NSAID is the best first-line choice for acute injury pain.",
-            "requires": ["splint", "analgesia"]
+            "requires": [
+              "splint",
+              "analgesia"
+            ]
           },
           {
             "text": "Send her back to the district hospital for a walking boot and a fracture clinic visit",
             "why": "A second trip costs another day of wages and changes nothing: the treatment is nonoperative either way, and support she can walk in is already here.",
-            "requires": ["transfer"]
+            "requires": [
+              "transfer"
+            ]
           },
           {
             "text": "An oral opioid so she can keep working on the farm",
             "why": "No opioid relieved acute injury pain better than NSAIDs in pooled trials, and opioids caused the most harm. Start with a topical NSAID.",
-            "requires": ["analgesia"]
+            "requires": [
+              "analgesia"
+            ]
           },
           {
             "text": "Crutches and a rigid splint, no weight on the foot for 6 weeks, to be safe",
             "why": "Nothing here needs protecting from weight. Six weeks off her feet costs her work and adds stiffness without adding stability.",
-            "requires": ["splint"]
+            "requires": [
+              "splint"
+            ]
           }
         ],
         "correctIndex": 0,
         "explanation": "Once the film has ruled out instability, a stable ankle fracture is a health post problem. The rural answer keeps her working and close to home: walkable support, topical NSAID, local review, and clear reasons to come back.",
         "claims": [
-          { "text": "Topical NSAIDs had the best benefit-harm ratio for acute musculoskeletal injury pain; no opioid beat NSAIDs, and opioids caused the most harms (network meta-analysis of 207 trials, moderate certainty for opioid harms).", "source": 4, "grade": "A" },
-          { "text": "Stable Weber B fractures did as well with 3 weeks in an orthosis as with 6 weeks in a cast in a randomized trial of 247 adults. Applied to a walkable splint for Weber A by extension.", "source": 3, "grade": "B" }
+          {
+            "text": "Topical NSAIDs had the best benefit-harm ratio for acute musculoskeletal injury pain (207 trials, including nonsurgical fractures); no opioid beat NSAIDs, and opioids caused the most harms (moderate certainty).",
+            "source": 4,
+            "grade": "A"
+          },
+          {
+            "text": "Stable Weber B fractures did as well with 3 weeks in an orthosis as with 6 weeks in a cast in a randomized trial of 247 adults. Applied to a walkable splint for Weber A by extension.",
+            "source": 3,
+            "grade": "B"
+          },
+          {
+            "text": "A short NSAID course for fracture pain is reasonable: in pooled studies the nonunion signal appears with longer, higher-dose use in adult long bones, not with use of 14 days or less.",
+            "source": 7,
+            "grade": "B"
+          }
         ]
       }
     },
@@ -144,8 +221,16 @@
       },
       "followUp": "Review in a week. Same-day films that include the whole fibula, knee to ankle, if she cannot take four steps or becomes tender over the medial malleolus or proximal fibula: proximal fibular pain can mean a Maisonneuve injury with an unstable mortise, and ankle films alone can miss it.",
       "claims": [
-        { "text": "Stable ankle fractures treated nonoperatively return to baseline in approximately 6 to 8 weeks.", "source": 2, "grade": "D" },
-        { "text": "Missed Maisonneuve fractures: ankle films alone missed every proximal fibular fracture in this series, so examine the proximal fibula in all ankle injuries.", "source": 5, "grade": "D" }
+        {
+          "text": "Stable ankle fractures treated nonoperatively return to baseline in approximately 6 to 8 weeks.",
+          "source": 2,
+          "grade": "D"
+        },
+        {
+          "text": "Missed Maisonneuve fractures: ankle films alone missed every proximal fibular fracture in this series, so examine the proximal fibula in all ankle injuries.",
+          "source": 5,
+          "grade": "D"
+        }
       ]
     }
   ],
@@ -159,12 +244,52 @@
     }
   },
   "sources": [
-    { "label": "Bessen et al 2009, Ottawa ankle rule criteria stated in full text (PMID 19675080)", "url": "https://pubmed.ncbi.nlm.nih.gov/19675080/", "pmid": "19675080", "doi": "10.1136/bmj.b3056" },
-    { "label": "Beckenkamp et al 2017, Ottawa ankle and midfoot rules, meta-analysis of 66 studies (PMID 27884861)", "url": "https://pubmed.ncbi.nlm.nih.gov/27884861/", "pmid": "27884861", "doi": "10.1136/bjsports-2016-096858" },
-    { "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324, PMID 31194464)", "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/", "pmid": "31194464" },
-    { "label": "Kortekangas et al 2019, 3 versus 6 weeks immobilisation for stable Weber B fractures, randomized trial (PMID 30674451)", "url": "https://pubmed.ncbi.nlm.nih.gov/30674451/", "pmid": "30674451", "doi": "10.1136/bmj.k5432" },
-    { "label": "Busse et al 2020, acute musculoskeletal injury pain, network meta-analysis (PMID 32805127)", "url": "https://pubmed.ncbi.nlm.nih.gov/32805127/", "pmid": "32805127", "doi": "10.7326/M19-3601" },
-    { "label": "Taweel et al 2013, missed Maisonneuve fractures, case series (PMID 23079149)", "url": "https://pubmed.ncbi.nlm.nih.gov/23079149/", "pmid": "23079149", "doi": "10.1016/j.jemermed.2012.09.016" },
-    { "label": "Stiell et al 1993, Ottawa ankle rules refinement and prospective validation (PMID 8433468)", "url": "https://pubmed.ncbi.nlm.nih.gov/8433468/", "pmid": "8433468", "doi": "10.1001/jama.269.9.1127" }
+    {
+      "label": "Bessen et al 2009, Ottawa ankle rule criteria stated in full text (PMID 19675080)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19675080/",
+      "pmid": "19675080",
+      "doi": "10.1136/bmj.b3056"
+    },
+    {
+      "label": "Beckenkamp et al 2017, Ottawa ankle and midfoot rules, meta-analysis of 66 studies (PMID 27884861)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27884861/",
+      "pmid": "27884861",
+      "doi": "10.1136/bjsports-2016-096858"
+    },
+    {
+      "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324, PMID 31194464)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/",
+      "pmid": "31194464"
+    },
+    {
+      "label": "Kortekangas et al 2019, 3 versus 6 weeks immobilisation for stable Weber B fractures, randomized trial (PMID 30674451)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30674451/",
+      "pmid": "30674451",
+      "doi": "10.1136/bmj.k5432"
+    },
+    {
+      "label": "Busse et al 2020, acute musculoskeletal injury pain, network meta-analysis (PMID 32805127)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32805127/",
+      "pmid": "32805127",
+      "doi": "10.7326/M19-3601"
+    },
+    {
+      "label": "Taweel et al 2013, missed Maisonneuve fractures, case series (PMID 23079149)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23079149/",
+      "pmid": "23079149",
+      "doi": "10.1016/j.jemermed.2012.09.016"
+    },
+    {
+      "label": "Stiell et al 1993, Ottawa ankle rules refinement and prospective validation (PMID 8433468)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8433468/",
+      "pmid": "8433468",
+      "doi": "10.1001/jama.269.9.1127"
+    },
+    {
+      "label": "Komargodski et al 2026, NSAIDs and fracture nonunion, umbrella review and meta-analysis (PMID 42489592)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42489592/",
+      "pmid": "42489592",
+      "doi": "10.5435/JAAOS-D-25-01579"
+    }
   ]
 }

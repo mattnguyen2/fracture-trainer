@@ -10,12 +10,30 @@
       "tierLine": "Standard clinical: emergency department with X-ray on site, local anaesthetic, procedural sedation, plaster, and orthopedics on call for theatre.",
       "headline": "A 68-year-old woman tripped on a rug at home and landed on her outstretched left hand. She is holding the wrist against her chest.",
       "facts": [
-        { "label": "Mechanism", "text": "Fall from standing onto the outstretched left hand, wrist extended. No head strike, no loss of consciousness." },
-        { "label": "Vitals", "text": "Heart rate 88, blood pressure 142/84, respiratory rate 16, oxygen saturation 98% on air, alert." },
-        { "label": "Exam", "text": "Swollen wrist with a dinner-fork profile and pain just proximal to the wrist joint. Skin closed. Elbow and shoulder nontender." },
-        { "label": "Neurovascular", "text": "Fingers pink with brisk capillary refill, radial pulse present, sensation intact in all digits including the thumb, index and middle fingers." },
-        { "label": "History", "text": "Osteoporosis. Lives alone and independently, right-hand dominant, drives." },
-        { "label": "Medications and allergies", "text": "Vitamin D and calcium. No known drug allergies." }
+        {
+          "label": "Mechanism",
+          "text": "Fall from standing onto the outstretched left hand, wrist extended. No head strike, no loss of consciousness."
+        },
+        {
+          "label": "Vitals",
+          "text": "Heart rate 88, blood pressure 142/84, respiratory rate 16, oxygen saturation 98% on air, alert."
+        },
+        {
+          "label": "Exam",
+          "text": "Swollen wrist with a dinner-fork profile and pain just proximal to the wrist joint. Skin closed. Elbow and shoulder nontender."
+        },
+        {
+          "label": "Neurovascular",
+          "text": "Fingers pink with brisk capillary refill, radial pulse present, sensation intact in all digits including the thumb, index and middle fingers."
+        },
+        {
+          "label": "History",
+          "text": "Osteoporosis. Lives alone and independently, right-hand dominant, drives."
+        },
+        {
+          "label": "Medications and allergies",
+          "text": "Vitamin D and calcium. No known drug allergies."
+        }
       ]
     },
     {
@@ -27,28 +45,48 @@
           {
             "text": "Haematoma block with local anaesthetic, then closed reduction and a splint, with a neurovascular recheck afterwards",
             "why": "A haematoma block gives pain relief during reduction comparable to sedation in pooled trials, with better pain relief afterwards and without the sedation side effects. Recheck the hand after reduction, because the splint and the manipulation can both change it.",
-            "requires": ["local-anesthetic", "splint"]
+            "requires": [
+              "local-anesthetic",
+              "splint"
+            ]
           },
           {
             "text": "Reduce without anaesthesia, because it is over in seconds",
             "why": "Reduction hurts, and a cheap, quick block exists that relieves pain during reduction as well as sedation in pooled trials. There is no reason to skip it.",
-            "requires": ["splint"]
+            "requires": [
+              "splint"
+            ]
           },
           {
             "text": "Procedural sedation as the first choice for every wrist reduction",
             "why": "Sedation works, but in adults the pooled trials found the block no worse for pain during reduction and better after it, and most reported side effects (nausea, vomiting, breathing problems) came from sedation. Keep it for when a block is not enough.",
-            "requires": ["procedural-sedation"]
+            "requires": [
+              "procedural-sedation"
+            ]
           },
           {
             "text": "Skip the reduction and book plate fixation, because she will need an operation anyway",
             "why": "Nothing yet says she needs an operation. The accept or operate decision is made on the post-reduction films, so reduce first.",
-            "requires": ["operating-room", "orthopedist", "internal-fixation"]
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
           }
         ],
         "correctIndex": 0,
-        "explanation": "Analgesia is part of the reduction, not an extra. The haematoma block is the simple default: local anaesthetic into the fracture haematoma, wait for it to work, reduce, splint, recheck the hand.",
+        "explanation": "Analgesia is part of the reduction, not an extra. The haematoma block is the simple, low-resource default: local anaesthetic into the fracture haematoma, wait for it to work, reduce, splint, recheck the hand. Where the skills and kit exist, a Bier block or an ultrasound-guided nerve block can give better analgesia and an easier reduction.",
         "claims": [
-          { "text": "In a meta-analysis of 4 randomized trials and 1 non-randomized trial, haematoma block was no worse than procedural sedation for pain during distal radius reduction, better for pain afterwards in adults, with most adverse effects in the sedation groups and no difference in reduction failure.", "source": 0, "grade": "B" }
+          {
+            "text": "In a meta-analysis of 4 randomized trials and 1 non-randomized trial, haematoma block was no worse than procedural sedation for pain during distal radius reduction, better for pain afterwards in adults, with most adverse effects in the sedation groups and no difference in reduction failure.",
+            "source": 0,
+            "grade": "B"
+          },
+          {
+            "text": "Cochrane review (18 trials): haematoma block was quicker, easier and less resource intensive, but IV regional anaesthesia (Bier block) gave better analgesia during manipulation and an easier reduction. All trials had serious methodological limitations.",
+            "source": 5,
+            "grade": "B"
+          }
         ]
       }
     },
@@ -57,8 +95,12 @@
       "mode": "film",
       "text": "PA and lateral films of the left wrist, taken before the reduction."
     },
-    { "type": "locate" },
-    { "type": "classify" },
+    {
+      "type": "locate"
+    },
+    {
+      "type": "classify"
+    },
     {
       "type": "info",
       "title": "After the reduction",
@@ -74,30 +116,53 @@
           {
             "text": "Closed treatment in the splint, then a cast, with elevation and repeat films over the next weeks to catch any slip",
             "why": "The reduction is acceptable and her hand is normal. In people 60 and older, plating gave no better wrist pain or function than closed reduction and casting at 12 or 24 months in a randomized trial, so the cast is the right default. Repeat films catch the reduction that settles in the splint.",
-            "requires": ["plaster", "xray"]
+            "requires": [
+              "plaster",
+              "xray"
+            ]
           },
           {
             "text": "Volar plate fixation, because an operation guarantees the alignment",
             "why": "In the same trial, plating did not beat casting on pain or function at 12 or 24 months in people 60 and older. Plated patients did rate their treatment as successful more often, so it is a fair conversation, but not the default for an acceptable reduction.",
-            "requires": ["operating-room", "orthopedist", "internal-fixation"]
+            "requires": [
+              "operating-room",
+              "orthopedist",
+              "internal-fixation"
+            ]
           },
           {
             "text": "A removable brace and no more films, since the reduction is already acceptable",
             "why": "An acceptable reduction can still settle in the first weeks. Without repeat films nobody sees the slip until it has healed crooked.",
-            "requires": ["splint"]
+            "requires": [
+              "splint"
+            ]
           },
           {
             "text": "Buddy tape the fingers and start free wrist movement now",
             "why": "Buddy taping does not immobilize the wrist, so nothing holds the reduction.",
-            "requires": ["splint"]
+            "requires": [
+              "splint"
+            ]
           }
         ],
         "correctIndex": 0,
         "explanation": "Accept or operate is decided on the post-reduction films and on who the patient is. Acceptable numbers in a 68-year-old point to closed treatment with close radiographic follow-up. Offering the plate honestly means saying what it does and does not buy.",
         "claims": [
-          { "text": "CROSSFIRE (166 randomized patients aged 60 and older, displaced distal radius fractures): no clinically important difference in patient-rated wrist pain and function between volar plate fixation and closed reduction with casting at 12 months (mean difference 1.7 points, 95% CI -5.4 to 8.8).", "source": 1, "grade": "B" },
-          { "text": "At 24 months the trial still found no clinically important difference in function; patient-reported treatment success favored plating (75% against 45% very successful).", "source": 2, "grade": "B" },
-          { "text": "AAOS guidance relayed by StatPearls: weekly radiographs for the first 3 weeks after reduction, and stable fractures immobilized for 4 to 8 weeks.", "source": 3, "grade": "D" }
+          {
+            "text": "CROSSFIRE (166 randomized patients aged 60 and older, displaced distal radius fractures): no clinically important difference in patient-rated wrist pain and function between volar plate fixation and closed reduction with casting at 12 months (mean difference 1.7 points, 95% CI -5.4 to 8.8).",
+            "source": 1,
+            "grade": "B"
+          },
+          {
+            "text": "At 24 months the trial still found no clinically important difference in function; patient-reported treatment success favored plating (75% against 45% very successful).",
+            "source": 2,
+            "grade": "B"
+          },
+          {
+            "text": "AAOS guidance relayed by StatPearls: weekly radiographs for the first 3 weeks after reduction, and stable fractures immobilized for 4 to 8 weeks.",
+            "source": 3,
+            "grade": "D"
+          }
         ]
       }
     },
@@ -109,7 +174,11 @@
       },
       "followUp": "Elevate, move the fingers, repeat films weekly for the first 3 weeks, cast to about 4 to 8 weeks, then hand therapy as needed. Return the same day for growing numbness in the thumb, index or middle finger: progressive median nerve compression after a wrist fracture is acute carpal tunnel syndrome and needs emergent release.",
       "claims": [
-        { "text": "Progressive median nerve symptoms after a distal radius fracture are acute carpal tunnel syndrome, which needs urgent decompression.", "source": 4, "grade": "D" }
+        {
+          "text": "Progressive median nerve symptoms after a distal radius fracture are acute carpal tunnel syndrome, which needs urgent decompression.",
+          "source": 4,
+          "grade": "D"
+        }
       ]
     }
   ],
@@ -117,10 +186,40 @@
     "pearl": "Block, reduce, recheck, then decide on the post-reduction film. Over 60 with acceptable numbers, the cast is the default and the plate is a conversation."
   },
   "sources": [
-    { "label": "Tseng et al 2018, haematoma block versus procedural sedation for distal radius reduction, meta-analysis (PMID 29580286)", "url": "https://pubmed.ncbi.nlm.nih.gov/29580286/", "pmid": "29580286", "doi": "10.1186/s13018-018-0772-7" },
-    { "label": "CROSSFIRE: Lawson et al 2021, plating versus closed reduction in patients 60 and older, randomized trial (PMID 33439250)", "url": "https://pubmed.ncbi.nlm.nih.gov/33439250/", "pmid": "33439250", "doi": "10.1001/jamasurg.2020.5672" },
-    { "label": "CROSSFIRE: Lawson et al 2022, 24-month outcomes (PMID 35476128)", "url": "https://pubmed.ncbi.nlm.nih.gov/35476128/", "pmid": "35476128", "doi": "10.1001/jamasurg.2022.0809" },
-    { "label": "Schroeder JD, Varacallo MA. Smith Fracture Review. StatPearls (NBK547714, PMID 31613494)", "url": "https://pubmed.ncbi.nlm.nih.gov/31613494/", "pmid": "31613494" },
-    { "label": "Gillig et al 2016, acute carpal tunnel syndrome review (PMID 27241382)", "url": "https://pubmed.ncbi.nlm.nih.gov/27241382/", "pmid": "27241382", "doi": "10.1016/j.ocl.2016.03.005" }
+    {
+      "label": "Tseng et al 2018, haematoma block versus procedural sedation for distal radius reduction, meta-analysis (PMID 29580286)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29580286/",
+      "pmid": "29580286",
+      "doi": "10.1186/s13018-018-0772-7"
+    },
+    {
+      "label": "CROSSFIRE: Lawson et al 2021, plating versus closed reduction in patients 60 and older, randomized trial (PMID 33439250)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33439250/",
+      "pmid": "33439250",
+      "doi": "10.1001/jamasurg.2020.5672"
+    },
+    {
+      "label": "CROSSFIRE: Lawson et al 2022, 24-month outcomes (PMID 35476128)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35476128/",
+      "pmid": "35476128",
+      "doi": "10.1001/jamasurg.2022.0809"
+    },
+    {
+      "label": "Schroeder JD, Varacallo MA. Smith Fracture Review. StatPearls (NBK547714, PMID 31613494)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31613494/",
+      "pmid": "31613494"
+    },
+    {
+      "label": "Gillig et al 2016, acute carpal tunnel syndrome review (PMID 27241382)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27241382/",
+      "pmid": "27241382",
+      "doi": "10.1016/j.ocl.2016.03.005"
+    },
+    {
+      "label": "Handoll et al 2002, anaesthesia for treating distal radial fracture in adults, Cochrane review (PMID 12137688)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12137688/",
+      "pmid": "12137688",
+      "doi": "10.1002/14651858.CD003320"
+    }
   ]
 }
