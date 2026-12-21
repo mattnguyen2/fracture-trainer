@@ -170,7 +170,7 @@ describe("modes and question order", () => {
     expect(q[3].prompt).toBe(ankle.fieldVariant!.stem);
     expect(q[3].options).toBe(ankle.fieldVariant!.options);
     expect([isFieldQuestion("paired", 2), isFieldQuestion("paired", 3)]).toEqual([false, true]);
-    expect([stepLabel("paired", 2), stepLabel("paired", 3)]).toEqual(["Decide (standard)", "Decide (field)"]);
+    expect([stepLabel("paired", 2), stepLabel("paired", 3)]).toEqual(["Decide (standard clinical)", "Decide (rural)"]);
     expect([orderIndex("paired", 2), orderIndex("paired", 3)]).toEqual([2, 3]);
   });
 
@@ -178,7 +178,7 @@ describe("modes and question order", () => {
     const q = askedQuestions(ankle, "field");
     expect(q).toHaveLength(3);
     expect(q[2].prompt).toBe(ankle.fieldVariant!.stem);
-    expect([isFieldQuestion("field", 2), orderIndex("field", 2), stepLabel("field", 2)]).toEqual([true, 3, "Decide (field)"]);
+    expect([isFieldQuestion("field", 2), orderIndex("field", 2), stepLabel("field", 2)]).toEqual([true, 3, "Decide (rural)"]);
   });
 
   it("a case without a variant is standard in every mode", () => {
@@ -236,8 +236,8 @@ describe("paired reveal contrast line", () => {
       const q = c.questions[2];
       const v = c.fieldVariant!;
       expect(line).toMatch(/^Same injury, different setting, different right answer\./);
-      expect(line).toContain(`Standard: ${q.options[q.correctIndex]}.`);
-      expect(line).toContain(`Field: ${v.options[v.correctIndex]}.`);
+      expect(line).toContain(`Standard clinical: ${q.options[q.correctIndex]}.`);
+      expect(line).toContain(`Rural: ${v.options[v.correctIndex]}.`);
       expect(line).toMatch(/ Because [a-z]/);
       expect(line).not.toContain("\u2014");
       expect(line).not.toMatch(/\.\.$/);

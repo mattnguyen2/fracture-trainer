@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
-import { DecideModeSelector } from "@/components/DecideModeSelector";
 import { FilmViewer } from "@/components/FilmViewer";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
@@ -16,8 +15,8 @@ import {
   orderIndex,
   recordTracks,
   schedulerCorrect,
+  SETTING_LABEL,
   stepLabel,
-  withDecideMode,
   type DecideMode,
 } from "@/lib/field";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
@@ -147,13 +146,8 @@ export function LearnSession({ cases, credits }: Props) {
 
   const { flow } = session;
   const keyFor = (id: string, mode: DecideMode) => answerKey(byId.get(id)!, mode);
+  // The setting is chosen in Settings before a case (specs/walkthrough.md), never mid-case.
   const decideMode = decideModeOf(session.progress);
-  const setDecideMode = (mode: DecideMode) => {
-    // Re-read so a write from another tab is not overwritten; only the setting changes.
-    const progress = withDecideMode(readProgress(), mode);
-    writeProgress(progress);
-    setSession((s) => (s ? { ...s, progress } : s));
-  };
 
   const dispatch = (action: FlowAction) =>
     setSession((s) => (s ? { ...s, flow: flowReducer(s.flow, action, keyFor) } : s));
@@ -218,11 +212,14 @@ export function LearnSession({ cases, credits }: Props) {
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </section>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
-          <DecideModeSelector
-            mode={decideMode}
-            onChange={setDecideMode}
-            note={decideMode !== "standard" && !c.fieldVariant ? "Field version of this case coming. Standard questions for now." : undefined}
-          />
+          <p className="px-1 text-sm text-zinc-400">
+            Setting: <span className="font-medium text-zinc-200">{SETTING_LABEL[decideMode]}</span>
+            {decideMode !== "standard" && !c.fieldVariant && " (rural version of this case coming, standard clinical questions for now)"}
+            {" · "}
+            <Link href="/settings" className="underline underline-offset-2">
+              Change in Settings
+            </Link>
+          </p>
           <PrimaryButton
             onClick={() => {
               setAnswerMs([]);
@@ -320,7 +317,7 @@ function QuestionStep(props: {
   c: Case;
   /** The question as asked (Q3 may be the field variant). */
   q: Question;
-  /** Field setting line, shown above a field decide question. */
+  /** Rural setting line, shown above a field (rural) decide question. */
   setting?: string;
   /** Last question of the case: its button opens the reveal. */
   last: boolean;
@@ -347,7 +344,7 @@ function QuestionStep(props: {
       <section className="flex flex-col gap-3">
         {setting && (
           <p className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm leading-snug text-zinc-300">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Field setting</span>
+            <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Rural setting</span>
             {setting}
           </p>
         )}

@@ -1,15 +1,17 @@
 "use client";
 
-import { DECIDE_MODES, type DecideMode } from "@/lib/field";
+import { SETTING_LABEL, SETTING_ORDER, type DecideMode } from "@/lib/field";
 
-const LABEL: Record<DecideMode, string> = { standard: "Standard", paired: "Paired", field: "Field" };
 const HELP: Record<DecideMode, string> = {
   standard: "Decide as in a fully equipped hospital.",
-  paired: "Decide twice: standard, then with limited resources. Same injury, compare the answers.",
-  field: "Decide with limited resources only: no CT, no orthopedist nearby, transfer hours away.",
+  field: "Decide with the resources a rural tier actually has: no CT, often no X-ray, transfer hours away.",
+  paired: "Decide twice: standard clinical, then rural. Same injury, compare the answers.",
 };
 
-/** Decide mode choice (specs/paired-decide.md): Standard / Paired / Field. Paired is the default. */
+/**
+ * Setting choice (specs/walkthrough.md): Standard clinical / Rural / Mixed, chosen in Settings
+ * before a case. Maps onto the Paired Decide modes (standard / field / paired). Mixed is the default.
+ */
 export function DecideModeSelector({
   mode,
   onChange,
@@ -21,19 +23,19 @@ export function DecideModeSelector({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <div role="radiogroup" aria-label="Decide mode" className="grid grid-cols-3 gap-1 rounded-2xl border border-zinc-800 p-1">
-        {DECIDE_MODES.map((m) => (
+      <div role="radiogroup" aria-label="Setting" className="grid grid-cols-3 gap-1 rounded-2xl border border-zinc-800 p-1">
+        {SETTING_ORDER.map((m) => (
           <button
             key={m}
             type="button"
             role="radio"
             aria-checked={mode === m}
             onClick={() => onChange(m)}
-            className={`min-h-12 rounded-xl text-base font-medium ${
+            className={`min-h-12 rounded-xl px-1 text-base font-medium leading-tight ${
               mode === m ? "bg-amber-500 text-zinc-950" : "text-zinc-300 active:bg-zinc-900"
             }`}
           >
-            {LABEL[m]}
+            {SETTING_LABEL[m]}
           </button>
         ))}
       </div>

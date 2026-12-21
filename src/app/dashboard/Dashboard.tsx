@@ -151,14 +151,14 @@ function FieldAccuracy({ s }: { s: Summary }) {
   const w = f.weakest;
   return (
     <section>
-      <SectionTitle>Field setting accuracy</SectionTitle>
+      <SectionTitle>Rural setting accuracy</SectionTitle>
       <p className="mt-1 text-sm text-zinc-400">
-        Attempts with Field setting on, counted separately. {f.variants} case{f.variants === 1 ? " has" : "s have"} a
-        field version so far.
+        Rural decide attempts (Rural or Mixed setting), counted separately. {f.variants} case{f.variants === 1 ? " has" : "s have"} a
+        rural version so far.
       </p>
       {f.attempts === 0 ? (
         <p className="mt-3 rounded-2xl border border-dashed border-zinc-700 p-4 text-zinc-400">
-          No field attempts yet. Turn on Field setting in Learn or Settings.
+          No rural attempts yet. Choose Rural or Mixed in Settings.
         </p>
       ) : (
         <>

@@ -74,7 +74,7 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
       <h1 className="text-2xl font-semibold">Settings</h1>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Learn</h2>
+        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Setting</h2>
         <DecideModeSelector
           mode={current ? decideModeOf(current) : DEFAULT_DECIDE_MODE}
           onChange={(mode) => {
@@ -82,7 +82,7 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
             writeProgress(progress);
             setCurrent(progress);
           }}
-          note="Applies to cases with a field version; the others always use the standard questions. Locate and classify never change."
+          note="Choose before a case. Applies to Learn, daily sets and Walkthrough management questions, for cases with a rural version; the others use standard clinical questions. Locate and classify never change."
         />
       </section>
 

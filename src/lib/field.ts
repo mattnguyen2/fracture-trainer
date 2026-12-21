@@ -11,6 +11,15 @@ export type DecideMode = "standard" | "paired" | "field";
 export const DECIDE_MODES: DecideMode[] = ["standard", "paired", "field"];
 export const DEFAULT_DECIDE_MODE: DecideMode = "paired";
 
+/**
+ * User-facing setting names (specs/walkthrough.md "Naming gap"): labels only, the logic keys stay.
+ * Standard clinical = standard, Rural = field, Mixed = paired. Chosen in Settings before a case,
+ * read by Learn, daily sets and Walkthrough.
+ */
+export const SETTING_LABEL: Record<DecideMode, string> = { standard: "Standard clinical", field: "Rural", paired: "Mixed" };
+/** Display order in Settings. */
+export const SETTING_ORDER: DecideMode[] = ["standard", "field", "paired"];
+
 /** progress.settings key for the mode. */
 export const DECIDE_MODE_KEY = "decideMode";
 /** Field Setting toggle key from before Paired Decide: true maps to field mode. */
@@ -64,8 +73,8 @@ export function orderIndex(mode: DecideMode, i: number): number {
 export function stepLabel(mode: DecideMode, i: number): string {
   if (i === 0) return "Locate";
   if (i === 1) return "Classify";
-  if (mode === "paired") return i === 2 ? "Decide (standard)" : "Decide (field)";
-  return mode === "field" ? "Decide (field)" : "Decide";
+  if (mode === "paired") return i === 2 ? "Decide (standard clinical)" : "Decide (rural)";
+  return mode === "field" ? "Decide (rural)" : "Decide";
 }
 
 /** Authored correctIndex per asked question. */
@@ -135,7 +144,7 @@ export function contrastLine(c: Case): string | null {
   const changes = v.fieldNotes.changes;
   const first = (changes.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? changes).replace(/[.!?]$/, "");
   const because = /^[A-Z][a-z]/.test(first) ? first[0].toLowerCase() + first.slice(1) : first;
-  return `Same injury, different setting, different right answer. Standard: ${q.options[q.correctIndex]}. Field: ${v.options[v.correctIndex]}. Because ${because}.`;
+  return `Same injury, different setting, different right answer. Standard clinical: ${q.options[q.correctIndex]}. Rural: ${v.options[v.correctIndex]}. Because ${because}.`;
 }
 
 // Cosmetic-variant check (validator). A variant must teach a different decision, not reword Q3.
