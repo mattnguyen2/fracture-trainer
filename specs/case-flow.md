@@ -199,9 +199,9 @@ Fits one phone screen: top bar with the menu button, Today card ("Start
 Today's Cases" primary button with due count, plus one streak pill that
 opens Progress), mode entries (Walkthrough/Rounds/Browse/Compare/3D Identifier), footer
 disclaimer + attribution link. Accuracy by type and pack progress live on
-Progress (/dashboard). The menu is a left drawer with Home, Progress,
-Settings and Credits; the button is on those four screens and on the 3D
-Identifier page. The other mode screens keep their own back links.
+Progress (/dashboard). The menu is a left drawer with Home, 3D
+Identifier, Progress, Settings and Credits; the button is on those five
+screens. The other mode screens keep their own back links.
 
 ## 7. Persistence (localStorage v1)
 Key `ft:v1`: { streak: {count, lastDay}, cases: { [id]: {attempts,

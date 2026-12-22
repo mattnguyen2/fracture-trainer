@@ -5,7 +5,7 @@ import { SHELL_PAGES } from "@/lib/offline";
 
 describe("menu", () => {
   it("links to screens that exist and work offline", () => {
-    expect(NAV_LINKS.map((l) => l.label)).toEqual(["Home", "Progress", "Settings", "Credits"]);
+    expect(NAV_LINKS.map((l) => l.label)).toEqual(["Home", "3D Identifier", "Progress", "Settings", "Credits"]);
     for (const { href } of NAV_LINKS) {
       expect(existsSync(`src/app${href === "/" ? "" : href}/page.tsx`), href).toBe(true);
       expect(SHELL_PAGES).toContain(href);
@@ -13,9 +13,26 @@ describe("menu", () => {
   });
 
   it("has its button on every screen it links to", () => {
-    for (const f of ["HomeScreen", "dashboard/Dashboard", "settings/SettingsPanel", "attribution/page"]) {
+    for (const f of ["HomeScreen", "dashboard/Dashboard", "settings/SettingsPanel", "attribution/page", "anatomy/page"]) {
       expect(readFileSync(`src/app/${f}.tsx`, "utf8"), f).toContain("<TopBar>");
     }
+  });
+});
+
+describe("app icon", () => {
+  const svg = readFileSync("public/icons/icon.svg", "utf8");
+  it("uses the app's own colors only", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    const token = (name: string) => css.match(new RegExp(`--color-${name}: (#[0-9a-f]{6});`))![1];
+    expect(new Set(svg.match(/#[0-9a-f]{3,8}\b/gi))).toEqual(new Set(["canvas", "primary", "accent"].map(token)));
+    expect(svg).not.toContain("<text");
+  });
+
+  it("ships at every promised size", () => {
+    const width = (f: string) => readFileSync(`public/icons/${f}.png`).readUInt32BE(16);
+    expect(["icon-192", "icon-512", "icon-maskable-512", "apple-touch-icon"].map(width)).toEqual([192, 512, 512, 180]);
+    const ico = readFileSync("src/app/favicon.ico");
+    expect([0, 1, 2].map((i) => ico.readUInt8(6 + 16 * i))).toEqual([48, 32, 16]);
   });
 });
 

@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Fracture Trainer mark: a long bone with a transverse break. Original drawing. -->
-  <rect width="512" height="512" rx="112" fill="#09090b"/>
-  <g transform="translate(256 256) rotate(-45) scale(1.25) translate(-256 -256)">
-    <g fill="#f59e0b">
+  <!-- Fracturely mark: a long bone with a transverse break. Original drawing. Every app icon is rendered from this file: node tools/icons/build.mjs -->
+  <rect id="tile" width="512" height="512" rx="112" fill="#0e1b1e"/>
+  <g id="mark" transform="translate(256 256) rotate(-45) scale(1.25) translate(-256 -256)">
+    <g fill="#4ade80">
       <rect x="136" y="234" width="240" height="44" rx="6"/>
       <circle cx="132" cy="226" r="32"/><circle cx="132" cy="286" r="32"/>
       <circle cx="380" cy="226" r="32"/><circle cx="380" cy="286" r="32"/>
     </g>
-    <polyline points="244,226 270,246 242,266 268,286" fill="none" stroke="#09090b" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <polyline points="244,218 272,244 240,268 268,294" stroke="#0e1b1e" stroke-width="40"/>
+      <polyline points="244,218 272,244 240,268 268,294" stroke="#ff8a70" stroke-width="17"/>
+    </g>
   </g>
 </svg>

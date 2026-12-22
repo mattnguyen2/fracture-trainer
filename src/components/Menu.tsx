@@ -100,9 +100,9 @@ export function MenuProvider({ children }: { children: React.ReactNode }) {
                         close();
                       }}
                       aria-current={here ? "page" : undefined}
-                      className={`press flex min-h-12 items-center rounded-xl px-3 text-lg font-medium active:bg-raised ${
-                        here ? "bg-raised text-primary" : "text-ink"
-                      }`}
+                      className={`press relative flex min-h-12 items-center rounded-xl px-3 text-lg font-medium active:bg-raised ${
+                        here ? `bg-raised ${l.gold ? "text-gold" : "text-primary"}` : "text-ink"
+                      } ${l.gold ? "before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:bg-gold" : ""}`}
                     >
                       {l.label}
                     </Link>
