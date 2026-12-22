@@ -1,5 +1,7 @@
 # Our own 3D anatomy model: research and plan (2026-12-21)
 
+**Update 2026-12-21:** decisions made (DECISIONS.md) and the section 8 experiment run. Results: `tools/own-model/README.md`.
+
 Research only. No app code, model, dependency or ATTRIBUTION.md row was added. Not legal advice.
 Goal (Mathew, 2026-12-21): meshes we own, usable commercially, with no share-alike. Bones first, then soft tissue. Replace the
 CC BY-SA Open3DModel base region by region without breaking the shipped 3D Identifier.

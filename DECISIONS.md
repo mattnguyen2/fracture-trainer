@@ -154,3 +154,11 @@ Dated one-line decision log. Newest at the bottom.
 - 2026-12-21: The menu drawer gains 3D Identifier, second after Home, with its gold accent (approved by Mathew). The other modes stay on home only.
 - 2026-12-21: App icon recolored to Deep Teal Slate: same broken bone, mint on canvas, with the break now a coral line. public/icons/icon.svg is the one source; `node tools/icons/build.mjs` renders every size, favicon included.
 - 2026-12-21: Lateral malleolus dot stays on the fibula tip (confirmed by Mathew). Expert question 26 remains the check.
+- 2026-12-21: Own 3D model (specs/own-3d-model.md), decided by Mathew:
+  - The credit "Courtesy of the U.S. National Library of Medicine" is permanent and accepted.
+  - Base body is the Visible Human Female, with the male for the spine. The evidence for each bone names its donor.
+  - The first experiment (tibia, fibula, talus) is capped in Claude session effort, not Mathew's hours; he only spot-checks on a phone. Over 4 hours of separation and cleanup on the talus fails it. Replaces the 10-hour hands-on time box in section 8 of the spec.
+  - Our meshes are all rights reserved for now.
+  - After a pass, two separate views (our bones, and the interim CC BY-SA full model) until our own ligaments and nerves exist. CC BY-SA geometry is never bent to fit our bones.
+- 2026-12-21: CLAUDE.md rules 3 and 4 amended for that goal: meshes we build ourselves must stay usable commercially and may be all rights reserved. The app stays free, app code MIT, teaching content CC BY 4.0.
+- 2026-12-21: Own-model experiment run on branch preview-own-ankle (tools/own-model/README.md). Talus time gate passed: 12 minutes for all three bones. Mesh checks pass; three talus sizes are above the female range and need a reviewer. Nothing ships.

@@ -1,0 +1,226 @@
+{
+ "file": "own-ankle.4d3cf895fa.glb",
+ "sha256": "4d3cf895faa685479349c32df69fb5083ce8cd632d72427ea3ba0da698397b2b",
+ "bytes": 218776,
+ "frozen": "2026-12-21",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf2440-2644.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "d54b7cb0ebbcb1f79e500464ff7d153d670abcf6d5901c44074994135b946ec5",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "fa9f3642d0f56378be1f8a4c9e39d8bd2b801744295c64592a7d67129222c62f",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 24,
+  "cuts": [
+   "talus/navicular: plantar-medial contact in the talonavicular joint"
+  ]
+ },
+ "pose": [
+  "all bones: tilted 8.5 deg together so the tibial shaft is vertical",
+  "all bones: turned 30.5 deg together about the vertical so the ankle hinge faces front",
+  "talus alone: rotated 13.6 deg up about its dome axis (neck axis below horizontal 34.6 -> 21 deg); dome axis radius 22.2 mm, fit 0.69 mm rms",
+  "talus alone: shifted 1.0 mm (x 0.4, y -0.8, z 0.4); closest approach 0.01 -> 0.55 mm"
+ ],
+ "bones": [
+  {
+   "id": "tibia",
+   "side": "right",
+   "node": "own_tibia_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "7aa6b9314a701040",
+   "repairs": [
+    "dropped 49 loose pieces, 0.18 ml in all, largest 0.15 ml",
+    "marrow canal capped flat at the top of the crop",
+    "closing 1.2 mm added 4.56 ml",
+    "filled 15.11 ml of enclosed marrow space",
+    "thin cortex: 0.01 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.114 ml",
+    "smoothing moved the surface by 0.009 mm on average, 0.04 mm at the 99th percentile, 0.10 mm at most; volume 85.02 -> 84.99 ml",
+    "simplified 242108 -> 4000 triangles; error 0.021 mm mean, 0.27 mm max"
+   ]
+  },
+  {
+   "id": "fibula",
+   "side": "right",
+   "node": "own_fibula_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "65bb083cb9fe0476",
+   "repairs": [
+    "dropped 5 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "marrow canal capped flat at the top of the crop",
+    "closing 1.2 mm added 1.61 ml",
+    "filled 0.44 ml of enclosed marrow space",
+    "thin cortex: 1.76 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.130 ml",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.11 mm at most; volume 25.33 -> 25.32 ml",
+    "simplified 122400 -> 3000 triangles; error 0.022 mm mean, 0.17 mm max"
+   ]
+  },
+  {
+   "id": "talus",
+   "side": "right",
+   "node": "own_talus_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "1c4a5fa6945d324c",
+   "repairs": [
+    "dropped 19 loose pieces, 0.01 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 2.45 ml",
+    "filled 0.54 ml of enclosed marrow space",
+    "thin cortex: 1.22 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.177 ml",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.12 mm at most; volume 35.65 -> 35.64 ml",
+    "simplified 128724 -> 5000 triangles; error 0.016 mm mean, 0.13 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "tibia": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 84.92,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.271
+   },
+   "fibula": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 25.26,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.175
+   },
+   "talus": {
+    "triangles": 5000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 35.62,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.128
+   }
+  },
+  "pairs": {
+   "talus-tibia": {
+    "closestMm": 0.55,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus-fibula": {
+    "closestMm": 0.55,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula-tibia": {
+    "closestMm": 0.04,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "side": {
+   "fibulaLateral": true,
+   "medialMalleolusMedial": true,
+   "talarHeadFrontAndMedial": true,
+   "fibulaBehindTibia": true
+  },
+  "size": {
+   "talus length": {
+    "mm": 57.3,
+    "published": "49.2 ± 2.3",
+    "sd": 3.5,
+    "source": "Gualdi-Russo 2007, right, 50 women, doi 10.1016/j.forsciint.2006.10.014"
+   },
+   "talus longest, with back process": {
+    "mm": 60.9,
+    "published": null,
+    "sd": null,
+    "source": "no reference used"
+   },
+   "talus width": {
+    "mm": 43.7,
+    "published": "38.3 ± 2.2",
+    "sd": 2.5,
+    "source": "Gualdi-Russo 2007, right, 47 women"
+   },
+   "talus height": {
+    "mm": 34.6,
+    "published": "29.0 ± 1.4",
+    "sd": 4.0,
+    "source": "Gualdi-Russo 2007, right, 48 women"
+   },
+   "trochlea width, middle": {
+    "mm": 25.2,
+    "published": "27.4 ± 2.5",
+    "sd": -0.9,
+    "source": "Claassen 2019, 98 cadaver legs, both sexes, doi 10.1016/j.fas.2018.08.002"
+   },
+   "trochlea radius": {
+    "mm": 22.2,
+    "published": "20.7 ± 2.6",
+    "sd": 0.6,
+    "source": "Hayes 2006, 21 ankles, both sexes, PMID 16789441 (Claassen 2019 gives 44.6)"
+   },
+   "tibial width, middle": {
+    "mm": 28.1,
+    "published": "27.4 ± 2.5",
+    "sd": 0.3,
+    "source": "Claassen 2019"
+   },
+   "joint line above medial malleolus tip": {
+    "mm": 12.7,
+    "published": "10.0 ± 2.0",
+    "sd": 1.4,
+    "source": "specs/anatomy-expert-dossier.md item 27"
+   },
+   "tibiotalar joint space": {
+    "mm": 2.2,
+    "published": "2.04 ± 0.29",
+    "sd": 0.7,
+    "source": "J Foot Ankle Res 2015, doi 10.1186/s13047-015-0086-5, plafond, neutral, CT (search summary)"
+   },
+   "fibula tip below medial malleolus tip": {
+    "mm": 13.9,
+    "published": null,
+    "sd": null,
+    "source": "no reference used"
+   }
+  },
+  "fails": []
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "region": "own-ankle",
+ "side": "right",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "slices": [
+   2350,
+   2734
+  ],
+  "termsUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "credit": "Courtesy of the U.S. National Library of Medicine",
+  "headerBytes": 3416,
+  "huOffset": -1024,
+  "pixelMm": 0.722656,
+  "sliceMm": 1.0,
+  "originLeftMm": -185.0,
+  "originPosteriorMm": -185.0
+ },
+ "crop": {
+  "slices": [
+   2440,
+   2645
+  ],
+  "rows": [
+   215,
+   395
+  ],
+  "cols": [
+   120,
+   260
+  ]
+ },
+ "upsample": 2,
+ "sweepHu": [
+  150,
+  200,
+  250,
+  300,
+  350,
+  400,
+  500
+ ],
+ "thresholdHu": 250,
+ "separation": {
+  "coreHu": 150,
+  "valleySigmaMm": 0.9,
+  "valleyMax": 40,
+  "erodeMm": 1.6,
+  "domainHu": 100
+ },
+ "seedSearchMm": 1.0,
+ "seeds": {
+  "tibia": [
+   [
+    2558,
+    296,
+    195
+   ],
+   [
+    2570,
+    296,
+    195
+   ]
+  ],
+  "fibula": [
+   [
+    2582,
+    323,
+    174
+   ]
+  ],
+  "talus": [
+   [
+    2588,
+    305,
+    200
+   ]
+  ],
+  "calcaneus": [
+   [
+    2606,
+    335,
+    211
+   ]
+  ],
+  "navicular": [
+   [
+    2618,
+    253,
+    201
+   ],
+   [
+    2621,
+    256,
+    213
+   ],
+   [
+    2621,
+    258,
+    217
+   ],
+   [
+    2621,
+    258,
+    221
+   ],
+   [
+    2616,
+    252,
+    197
+   ],
+   [
+    2616,
+    251,
+    189
+   ],
+   [
+    2625,
+    265,
+    203
+   ],
+   [
+    2621,
+    255,
+    203
+   ],
+   [
+    2625,
+    265,
+    208
+   ],
+   [
+    2621,
+    265,
+    213
+   ],
+   [
+    2621,
+    263,
+    218
+   ],
+   [
+    2626,
+    267,
+    198
+   ],
+   [
+    2624,
+    268,
+    193
+   ],
+   [
+    2623,
+    270,
+    188
+   ]
+  ],
+  "midfoot": [
+   [
+    2634,
+    242,
+    213
+   ],
+   [
+    2631,
+    235,
+    197
+   ],
+   [
+    2633,
+    239,
+    189
+   ],
+   [
+    2634,
+    277,
+    189
+   ],
+   [
+    2635,
+    280,
+    173
+   ]
+  ]
+ },
+ "cuts": [
+  {
+   "between": [
+    "talus",
+    "navicular"
+   ],
+   "why": "plantar-medial contact in the talonavicular joint",
+   "kind": "sphere",
+   "shellMm": 0.9,
+   "reachMm": 9,
+   "snapMm": 1.2,
+   "points": [
+    [
+     2610.0,
+     255.0,
+     193.0
+    ],
+    [
+     2616.25,
+     261.25,
+     193.0
+    ],
+    [
+     2620.0,
+     270.0,
+     193.0
+    ],
+    [
+     2619.5,
+     277.5,
+     193.0
+    ],
+    [
+     2608.5,
+     257.0,
+     183.0
+    ],
+    [
+     2615.5,
+     263.5,
+     183.0
+    ],
+    [
+     2618.0,
+     272.5,
+     183.0
+    ],
+    [
+     2610.0,
+     255.0,
+     188.0
+    ],
+    [
+     2617.0,
+     262.5,
+     188.0
+    ],
+    [
+     2620.5,
+     273.75,
+     188.0
+    ],
+    [
+     2610.5,
+     255.5,
+     198.0
+    ],
+    [
+     2617.5,
+     261.25,
+     198.0
+    ],
+    [
+     2622.0,
+     270.0,
+     198.0
+    ],
+    [
+     2611.0,
+     255.5,
+     203.0
+    ],
+    [
+     2616.75,
+     261.25,
+     203.0
+    ],
+    [
+     2620.0,
+     267.5,
+     203.0
+    ],
+    [
+     2614.25,
+     260.0,
+     208.0
+    ],
+    [
+     2618.5,
+     265.0,
+     208.0
+    ],
+    [
+     2620.5,
+     272.5,
+     208.0
+    ],
+    [
+     2613.5,
+     263.0,
+     213.0
+    ],
+    [
+     2616.75,
+     267.5,
+     213.0
+    ]
+   ]
+  }
+ ],
+ "bones": {
+  "tibia": {
+   "node": "own_tibia_right",
+   "triangles": 4000
+  },
+  "fibula": {
+   "node": "own_fibula_right",
+   "triangles": 3000
+  },
+  "talus": {
+   "node": "own_talus_right",
+   "triangles": 5000
+  }
+ },
+ "closeMm": 1.2,
+ "smooth": {
+  "iterations": 30,
+  "passBand": 0.12
+ },
+ "seedBallMm": 1.0,
+ "fieldSigmaMm": 0.25,
+ "fillHu": 160,
+ "fillInsetMm": 0.4,
+ "repose": {
+  "talarDeclinationDeg": 21,
+  "why": "foot was scanned pointing down; neck axis about 21 degrees below horizontal is the usual standing value (talar declination angle, Radiopaedia, seen in a search summary)"
+ }
+}

@@ -46,3 +46,6 @@ review/
 
 # model build tool (tools/anatomy)
 /tools/anatomy/node_modules
+
+# own-model scripts (tools/own-model): Python bytecode
+__pycache__/

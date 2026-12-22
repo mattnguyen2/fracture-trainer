@@ -24,10 +24,17 @@ are the builder: code, tests, commits. Mathew makes product decisions.
    aggregate, privacy-respecting analytics.
 3. FREE and non-commercial. No ads, no paywall, no in-app purchases.
    (Some image licenses require non-commercial use.)
+   Exception, the own-model goal (specs/own-3d-model.md): bone and soft tissue meshes we build
+   ourselves must stay usable commercially, so no NC, ND or share-alike source or tool may touch
+   them. This does not make the app commercial. App code stays MIT, teaching content CC BY 4.0.
 4. IMAGES AND 3D MODELS: only public-domain / openly licensed ones, each with a line in
    ATTRIBUTION.md (file, source URL, license, author, attribution text).
    No image or model ships without that line. 3D models carry no textures
    (some source textures are non-commercial). Never use rotation/hospital images.
+   Exception: meshes we make ourselves from NLM Visible Human data may be all rights reserved.
+   They still need an ATTRIBUTION.md line, a provenance manifest, and the credit "Courtesy of the
+   U.S. National Library of Medicine". Never trace, fit or measure them against Open3DModel or
+   Z-Anatomy; compare pictures only after they are frozen.
 5. CONTENT IS DATA. Cases live in JSON under `content/` (schema in
    specs/case-flow.md). Never hardcode case text in components.
    Content edits must not require code edits.
