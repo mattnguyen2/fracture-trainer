@@ -1,7 +1,8 @@
 # Own bone models from NLM Visible Human data
 
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
-(`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`).
+(`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`),
+then the whole tibia and fibula (`leg`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -22,7 +23,11 @@ to have been run once, because the six bones follow the frozen talus.
 For the forefoot, set `OWN_MODEL_REGION=forefoot` and run `forefoot.py` in place of `segment.py`, `mesh.py` and `qa.py`: it does all three. It needs the
 frozen ankle and hindfoot files. `render-sheet.py` takes optional sheet numbers (`01 01b 02 ... 99`), so a region with many bones can be drawn in parts.
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json` and `forefoot.json`.
+For the leg, set `OWN_MODEL_REGION=leg` and run `ingest.py`, `segment.py`, then `leg.py` in place of `mesh.py` and `qa.py`. It needs the frozen ankle and hindfoot files.
+- `"code": "leg"` in a region's JSON tells `export.py` and `render-sheet.py` which module to use.
+- `source.pin` names a region's own hash list, for slices the first list does not cover. Shared slices must match every list. Never add to an old list: frozen files record its hash.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json` and `leg.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -94,4 +99,21 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Fifth metatarsal head: a small nodule underneath is part of the mesh. It may be a separate sesamoid.
 - Lateral sesamoid: a small knob at its front may be a separate fragment. Loose pieces beside it are left out.
 - The toes are bent up and the foot was unloaded. This is not a standing foot.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: leg, 2026-12-22
+- **Bones:** 2, the whole right tibia and fibula. They replace the ankle's two short pieces, whose frozen file is unchanged. Do not show both at once.
+- **Time:** 17 minutes by the clock for both, scripting and machine time included. Only the total was timed. Estimated shares: tibia 11, fibula 6.
+- **Separation:** the ankle's settings, with new seeds at the knee. Every joint gap shows, so neither bone needed a cut of its own.
+- **Thin wall:** the tibial plateau leaks at 160 HU. A 110 HU copy seals it but also holds cartilage, ligament and tendon. Mesh checks passed with a strip of tendon
+  on the fibula: only CT overlays showed it. So that copy is used for deep marrow only, 3 mm in, or 1.5 mm in two hand-set boxes at the back outer plateau.
+- **Mesh checks:** all pass, also against the frozen talus and hindfoot. Closest gap 0.54 mm, tibia to fibula. 15,000 triangles, 65 KB compressed.
+- **Repeat check:** the lower ends match the frozen ankle pieces to 0.03 to 0.05 mm on average, 0.53 mm at most. Same scan and same method, so this shows consistency, not accuracy.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.10 to 0.14 mm on average, 0.99 mm at most.
+- **Size:** tibia 349.7 mm and fibula 343.8 mm long, no reference used: the repo has no sourced lengths. The three ankle sizes with a published value pass.
+
+## Known limits: leg
+- Lateral plateau, back outer corner: the wall is thinner than the scan can show, so that surface depends partly on the two boxes.
+- Fibular head: a small hook about 3 mm long on the back inner side is kept as scanned. It may be a spur or calcified tendon.
+- The upright pose still comes from the lower shaft, so the bones stay on the frozen talus. The whole tibia was not aligned again.
 - Nobody with anatomy training has looked at these bones yet.

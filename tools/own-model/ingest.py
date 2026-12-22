@@ -1,5 +1,6 @@
-"""Download the CT slices once, record SHA-256 in the cache, refuse a file that later changes."""
-import json, os, subprocess, sys
+"""Download the CT slices once, record SHA-256 in the cache, refuse a file that later changes.
+A region that needs more slices names its own pin file (source.pin), so the pins earlier regions were frozen with never change."""
+import glob, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from common import CACHE, CFG, sha_file
 
@@ -22,11 +23,11 @@ def get(i):
 
 with ThreadPoolExecutor(8) as ex:
     found = dict(ex.map(get, range(S["slices"][0], S["slices"][1] + 1)))
-pin = os.path.join(CACHE, "raw", "ct-sha256.json")
-if os.path.exists(pin):
-    bad = [n for n, h in json.load(open(pin)).items() if found.get(n) != h]
+pin = os.path.join(CACHE, "raw", S.get("pin", "ct-sha256.json"))
+for old in glob.glob(os.path.join(CACHE, "raw", "ct-sha256*.json")):  # every earlier pin must agree on the slices it shares with this one
+    bad = [n for n, h in json.load(open(old)).items() if (n in found or old == pin) and found.get(n) != h]
     if bad:
-        sys.exit(f"changed since first download: {bad[:5]}")
-else:
+        sys.exit(f"changed since first download ({os.path.basename(old)}): {bad[:5]}")
+if not os.path.exists(pin):
     json.dump(found, open(pin, "w"), indent=0, sort_keys=True)
 print(len(found), "slices, manifest sha256", sha_file(pin))

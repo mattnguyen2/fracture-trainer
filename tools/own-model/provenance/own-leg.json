@@ -1,0 +1,234 @@
+{
+ "file": "own-leg.d1edc9ff15.glb",
+ "sha256": "d1edc9ff157fb54838f185d8b99c25cdf5cb526c0f1a70d604433334bce3d817",
+ "bytes": 271976,
+ "frozen": "2026-12-22",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf2230-2644.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "6d9ee7553e9b3e6df3097fbbdf9b8e69c03a15d2bc5ca63c8e49647151892f73",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "3b5e71557bbfbf12ece37546dda767d08c3eebaefd2e2c4676992d1c918dbeb3",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 30,
+  "cuts": [
+   "talus/navicular: copied from the ankle, only to keep these two neighbours apart; it touches neither tibia nor fibula"
+  ]
+ },
+ "follow": {
+  "region": "own-ankle",
+  "why": "both bones take the frozen tibia's rigid move, so they stand on the frozen talus; they replace the ankle's short tibia and fibula"
+ },
+ "neighbours": "own-hindfoot",
+ "time": {
+  "totalMinutes": 17,
+  "how": "clock time from first look at the CT (01:31) to the last mesh fix (01:48), both bones together, with scripting and machine time. Both were worked in the same passes, so only the total was timed; shares are estimates",
+  "estimatedSharePerBone": {
+   "tibia": 11,
+   "fibula": 6
+  }
+ },
+ "notes": [
+  "These whole bones replace the short tibia and fibula of own-ankle. The frozen ankle file is unchanged. Do not show both at once.",
+  "Lateral tibial plateau, outer and back corner: the bone wall is thinner than the scan can show at 250 HU. The surface there is sealed from a lower-threshold copy, checked on CT overlays.",
+  "Fibular head, back inner side (slices 2270 to 2274): a small hook about 3 mm long is in the scan and kept. Bone spur or calcified tendon: ask a reviewer.",
+  "Small hard spots beside the upper fibula (near slice 2300) look like calcium in an artery. They are left out.",
+  "The upright pose comes from the lower shaft only, as in the ankle file, so the whole tibia was not aligned again."
+ ],
+ "pose": [
+  "tibia and fibula: moved as one rigid block with the frozen tibia of own-ankle.4d3cf895fa.glb, next to own-hindfoot.6563c8a852.glb; the joints between them stay as scanned"
+ ],
+ "bones": [
+  {
+   "id": "tibia",
+   "side": "right",
+   "node": "own_tibia_full_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "2b1420eaed733b38",
+   "repairs": [
+    "deep marrow: 116.11 ml made solid, more than 3 mm inside the 110 HU copy (1.5 mm in the thin-wall boxes at the lateral plateau)",
+    "dropped 47 loose pieces, 0.40 ml in all, largest 0.15 ml",
+    "closing 1.2 mm added 4.75 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.41 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.399 ml",
+    "clearance beside touching neighbours: 0.03 ml taken off",
+    "smoothing moved the surface by 0.010 mm on average, 0.04 mm at the 99th percentile, 0.11 mm at most; volume 281.94 -> 281.84 ml",
+    "simplified 667080 -> 9000 triangles; error 0.028 mm mean, 0.30 mm max"
+   ]
+  },
+  {
+   "id": "fibula",
+   "side": "right",
+   "node": "own_fibula_full_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "2b5d4c3db13f7587",
+   "repairs": [
+    "deep marrow: 8.53 ml made solid, more than 3 mm inside the 110 HU copy (1.5 mm in the thin-wall boxes at the lateral plateau)",
+    "dropped 6 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 1.93 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.06 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.316 ml",
+    "clearance beside touching neighbours: 0.03 ml taken off",
+    "smoothing moved the surface by 0.012 mm on average, 0.05 mm at the 99th percentile, 0.11 mm at most; volume 49.46 -> 49.43 ml",
+    "simplified 254052 -> 6000 triangles; error 0.024 mm mean, 0.23 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "tibia": {
+    "triangles": 9000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 281.64,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.298
+   },
+   "fibula": {
+    "triangles": 6000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 49.31,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.228
+   }
+  },
+  "pairs": {
+   "tibia/fibula": {
+    "closestMm": 0.54,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/talus": {
+    "closestMm": 0.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/talus": {
+    "closestMm": 0.58,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/calcaneus": {
+    "closestMm": 7.68,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "15 pairs were tested; the 4 that come within 10 mm are listed",
+  "againstShortAnklePieces": {
+   "tibia": {
+    "meanMm": 0.045,
+    "maxMm": 0.45
+   },
+   "fibula": {
+    "meanMm": 0.032,
+    "maxMm": 0.53
+   }
+  },
+  "side": {
+   "fibulaLateral": true,
+   "medialMalleolusMedial": true,
+   "talarHeadFrontAndMedial": true,
+   "fibulaBehindTibia": true,
+   "fibulaHeadBelowPlateau": true,
+   "fibulaHeadBehindAndLateral": true,
+   "tibialTuberosityInFrontAndLateral": true,
+   "talusBelowTibia": true
+  },
+  "size": {
+   "tibia greatest length": {
+    "mm": 349.7,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "fibula greatest length": {
+    "mm": 343.8,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "tibia upper end, widest": {
+    "mm": 78.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "fibula tip below top of tibia": {
+    "mm": 19.9,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "tibial width, middle": {
+    "mm": 27.8,
+    "published": "27.4 ± 2.5",
+    "sd": 0.2,
+    "verdict": "pass",
+    "source": "Claassen 2019"
+   },
+   "joint line above medial malleolus tip": {
+    "mm": 12.8,
+    "published": "10.0 ± 2.0",
+    "sd": 1.4,
+    "verdict": "pass",
+    "source": "specs/anatomy-expert-dossier.md item 27"
+   },
+   "tibiotalar joint space": {
+    "mm": 2.3,
+    "published": "2.04 ± 0.29",
+    "sd": 0.8,
+    "verdict": "pass",
+    "source": "J Foot Ankle Res 2015, doi 10.1186/s13047-015-0086-5, plafond, neutral, CT (search summary)"
+   },
+   "fibula tip below medial malleolus tip": {
+    "mm": 13.9,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}

@@ -6,7 +6,9 @@ from render import COLOR, sheet, shot
 
 man = json.load(open(os.path.join(HERE, "provenance", CFG["region"] + ".json")))
 assert os.path.exists(os.path.join(CACHE, "frozen", man["file"])), "freeze first"
-if "neighbours" in CFG:
+if "code" in CFG:  # the region names its own module
+    P, F = __import__(CFG["code"]).pose()[:2]
+elif "neighbours" in CFG:
     import forefoot
     P, F = forefoot.pose()[:2]
 elif "follow" in CFG:
@@ -35,7 +37,7 @@ q2 = os.path.join(CACHE, "comparison-only", CFG["region"] + "-pilot-bones.json")
 if F and os.path.exists(q2) and want("99"):
     old = {b: (np.array(d["v"]), np.array(d["f"]).reshape(-1, 3), COLOR[b]) for b, d in json.load(open(q2)).items()}
     views = ("medial", "lateral", "top", "bottom")
-    sheet([[shot(list(m.values()), v, (480, 400), f"{n} {v}", heightMm=130) for v in views] for n, m in (("OURS", own), ("PILOT", old))], f"{out}/{'09' if len(own) < 8 else '99'}-ours-vs-pilot.png")
+    sheet([[shot(list(m.values()), v, (480, 400), f"{n} {v}", heightMm=CFG.get("compareHeightMm", 130)) for v in views] for n, m in (("OURS", own), ("PILOT", old))], f"{out}/{'09' if len(own) < 8 else '99'}-ours-vs-pilot.png")
 if not F and os.path.exists(q):
     old = {b: (np.array(d["v"]), np.array(d["f"]).reshape(-1, 3), COLOR[b]) for b, d in json.load(open(q)).items()}
     cut = old["talus"][0][:, 1].max() + 125  # show the same length of shaft

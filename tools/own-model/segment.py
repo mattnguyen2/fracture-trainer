@@ -154,7 +154,7 @@ def sweep(hu):
 
 
 def load():
-    pin = sha_file(f"{CACHE}/raw/ct-sha256.json")
+    pin = sha_file(f"{CACHE}/raw/{S.get('pin', 'ct-sha256.json')}")
     a, k = stage("crop", crop, [C, CFG["upsample"], S], pin)
     return a["hu"], k
 

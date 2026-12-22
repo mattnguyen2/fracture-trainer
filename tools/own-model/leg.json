@@ -1,0 +1,88 @@
+{
+ "region": "own-leg",
+ "side": "right",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "slices": [2190, 2734],
+  "pin": "ct-sha256-2190.json",
+  "termsUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "credit": "Courtesy of the U.S. National Library of Medicine",
+  "headerBytes": 3416,
+  "huOffset": -1024,
+  "pixelMm": 0.722656,
+  "sliceMm": 1.0,
+  "originLeftMm": -185.0,
+  "originPosteriorMm": -185.0
+ },
+ "code": "leg",
+ "follow": {
+  "region": "own-ankle",
+  "why": "both bones take the frozen tibia's rigid move, so they stand on the frozen talus; they replace the ankle's short tibia and fibula"
+ },
+ "neighbours": "own-hindfoot",
+ "crop": { "slices": [2230, 2645], "rows": [215, 395], "cols": [85, 260] },
+ "upsample": 2,
+ "sweepHu": [150, 250, 350],
+ "thresholdHu": 250,
+ "separation": { "coreHu": 150, "valleySigmaMm": 0.9, "valleyMax": 40, "erodeMm": 1.6, "domainHu": 100 },
+ "seedSearchMm": 1.0,
+ "seedBallMm": 1.0,
+ "seeds": {
+  "tibia": [[2558, 296, 195], [2570, 296, 195], [2254, 267, 180], [2262, 283, 120]],
+  "fibula": [[2582, 323, 174], [2272, 323, 115], [2290, 328, 113]],
+  "femur": [[2234, 265, 110], [2234, 245, 185]],
+  "talus": [[2588, 305, 200]],
+  "calcaneus": [[2606, 335, 211]],
+  "navicular": [[2618, 253, 201], [2621, 256, 213], [2621, 258, 217], [2621, 258, 221], [2616, 252, 197], [2616, 251, 189], [2625, 265, 203],
+   [2621, 255, 203], [2625, 265, 208], [2621, 265, 213], [2621, 263, 218], [2626, 267, 198], [2624, 268, 193], [2623, 270, 188]],
+  "midfoot": [[2634, 242, 213], [2631, 235, 197], [2633, 239, 189], [2634, 277, 189], [2635, 280, 173]]
+ },
+ "cuts": [
+  {
+   "between": ["talus", "navicular"],
+   "why": "copied from the ankle, only to keep these two neighbours apart; it touches neither tibia nor fibula",
+   "kind": "sphere", "shellMm": 0.9, "reachMm": 9, "snapMm": 1.2,
+   "points": [[2610.0, 255.0, 193.0], [2616.25, 261.25, 193.0], [2620.0, 270.0, 193.0], [2619.5, 277.5, 193.0], [2608.5, 257.0, 183.0], [2615.5, 263.5, 183.0],
+    [2618.0, 272.5, 183.0], [2610.0, 255.0, 188.0], [2617.0, 262.5, 188.0], [2620.5, 273.75, 188.0], [2610.5, 255.5, 198.0], [2617.5, 261.25, 198.0],
+    [2622.0, 270.0, 198.0], [2611.0, 255.5, 203.0], [2616.75, 261.25, 203.0], [2620.0, 267.5, 203.0], [2614.25, 260.0, 208.0], [2618.5, 265.0, 208.0],
+    [2620.5, 272.5, 208.0], [2613.5, 263.0, 213.0], [2616.75, 267.5, 213.0]]
+  }
+ ],
+ "bones": {
+  "tibia": { "node": "own_tibia_full_right", "triangles": 9000, "marrowOpenMm": 5 },
+  "fibula": { "node": "own_fibula_full_right", "triangles": 6000, "marrowOpenMm": 4 }
+ },
+ "closeMm": 1.2,
+ "smooth": { "iterations": 30, "passBand": 0.12 },
+ "compareHeightMm": 400,
+ "time": {
+  "totalMinutes": 17,
+  "how": "clock time from first look at the CT (01:31) to the last mesh fix (01:48), both bones together, with scripting and machine time. Both were worked in the same passes, so only the total was timed; shares are estimates",
+  "estimatedSharePerBone": { "tibia": 11, "fibula": 6 }
+ },
+ "notes": [
+  "These whole bones replace the short tibia and fibula of own-ankle. The frozen ankle file is unchanged. Do not show both at once.",
+  "Lateral tibial plateau, outer and back corner: the bone wall is thinner than the scan can show at 250 HU. The surface there is sealed from a lower-threshold copy, checked on CT overlays.",
+  "Fibular head, back inner side (slices 2270 to 2274): a small hook about 3 mm long is in the scan and kept. Bone spur or calcified tendon: ask a reviewer.",
+  "Small hard spots beside the upper fibula (near slice 2300) look like calcium in an artery. They are left out.",
+  "The upright pose comes from the lower shaft only, as in the ankle file, so the whole tibia was not aligned again."
+ ],
+ "fieldSigmaMm": 0.25,
+ "fillHu": 160,
+ "marrow": {
+  "hu": 110, "insetMm": 3,
+  "why": "the wall of the tibial plateau leaks at 160 HU. A 110 HU copy seals it but also holds ligament and cartilage, so only marrow deeper than the inset is taken from it",
+  "thinWall": {
+   "insetMm": 1.5, "openMm": 4,
+   "boxes": [
+    { "slices": [2252, 2276], "rows": [255, 335], "cols": [88, 150] },
+    { "slices": [2244, 2252], "rows": [300, 335], "cols": [88, 150] }
+   ],
+   "why": "outer and back corner of the lateral plateau: the wall is so thin that the usual inset left a false pit. No ligament or cartilage is picked up inside these boxes (checked on CT overlays)"
+  }
+ },
+ "contactGapVoxels": 1,
+ "fillInsetMm": 0.4
+}
