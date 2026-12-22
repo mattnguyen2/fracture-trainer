@@ -5,6 +5,25 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Palette: deep teal slate. Screens use these names only; tests/palette.test.ts checks contrast and that no other
+   colors creep in. Mint means go or correct, coral is streak, highlight and warning, danger red is wrong.
+   True black is for the film viewer alone. */
+@theme {
+  --color-canvas: #0e1b1e;
+  --color-surface: #173036;
+  --color-raised: #1e3d44;
+  --color-line: #2a4f57;
+  --color-ink: #eaf4f1;
+  --color-muted: #9db8b4;
+  --color-primary: #4ade80;
+  --color-primary-press: #86efac;
+  --color-on-primary: #06281a;
+  --color-accent: #ff8a70;
+  --color-danger: #ff6b6b;
+  --color-sky: #7dd3fc;
+  --color-violet: #c4b5fd;
+}
+
 html {
   color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
@@ -25,7 +44,7 @@ body::before {
   position: fixed;
   inset: 0 0 auto;
   height: env(safe-area-inset-top);
-  background: #09090b;
+  background: var(--color-canvas);
   z-index: 50;
 }
 /* No double-tap wait on controls. */
@@ -52,7 +71,7 @@ label {
 /* Hover is for a mouse only: on a phone it would stick after a tap. */
 @media (hover: hover) and (pointer: fine) {
   :is(a[class*="rounded"], button:not(:disabled)):hover {
-    box-shadow: 0 0 0 1px rgb(245 158 11 / 0.45);
+    box-shadow: 0 0 0 1px rgb(74 222 128 / 0.45);
   }
   .film-frame[data-zoomed] {
     cursor: grab;
@@ -60,7 +79,7 @@ label {
 }
 
 input[type="range"] {
-  accent-color: #f59e0b;
+  accent-color: var(--color-primary);
 }
 
 /* Tap feedback. Uses the scale property, so it never fights a GSAP transform on the same element. */
@@ -73,6 +92,15 @@ input[type="range"] {
     scale: 0.975 !important;
     transition-duration: 0.04s;
   }
+}
+
+/* Menu drawer (src/components/Menu.tsx) at rest; useDrawer in motion.ts moves it between the two. */
+.drawer-panel:not([data-open]) {
+  transform: translateX(-100%);
+}
+.drawer-backdrop:not([data-open]) {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Mascot (src/components/Bro.tsx): each pose loops while on screen.

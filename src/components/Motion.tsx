@@ -68,7 +68,7 @@ export function CountUp({ value }: { value: number }) {
   );
 }
 
-const PIECES = ["bg-amber-500", "bg-zinc-100", "bg-emerald-500", "bg-amber-300"];
+const PIECES = ["bg-primary", "bg-ink", "bg-accent", "bg-sky"];
 
 /** One small toss of confetti. Put it in a relative parent. Decorative, and invisible under reduced motion. */
 export function Celebration() {

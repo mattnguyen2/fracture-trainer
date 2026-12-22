@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Disclaimer } from "@/components/Disclaimer";
+import { MenuProvider } from "@/components/Menu";
 import { PageMotion } from "@/components/Motion";
 import { PageViews } from "@/components/PageViews";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
@@ -31,15 +32,17 @@ export const viewport: Viewport = {
   initialScale: 1,
   // Draw to the screen edges; globals.css keeps content clear of the notch and home bar.
   viewportFit: "cover",
-  themeColor: "#09090b",
+  themeColor: "#0e1b1e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100">
-        <PageMotion>{children}</PageMotion>
-        <Disclaimer />
+      <body className="flex min-h-dvh flex-col bg-canvas text-ink">
+        <MenuProvider>
+          <PageMotion>{children}</PageMotion>
+          <Disclaimer />
+        </MenuProvider>
         <ServiceWorkerRegister />
         <PageViews />
       </body>

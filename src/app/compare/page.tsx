@@ -13,15 +13,15 @@ export default function ComparePage() {
   const packOf = (caseId: string) => cases.find((c) => c.id === caseId)?.pack;
   return (
     <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
+      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         Home
       </Link>
       <div>
-        <SharedTarget path="/compare" className="w-fit text-sm font-medium uppercase tracking-widest text-amber-500">
+        <SharedTarget path="/compare" className="w-fit text-sm font-medium uppercase tracking-widest text-primary">
           Compare
         </SharedTarget>
         <h1 className="mt-1 text-2xl font-semibold leading-tight">Two films, one question.</h1>
-        <p className="mt-2 text-zinc-400">
+        <p className="mt-2 text-muted">
           Look at both, pick one, then see the feature that separates them. Practice only; nothing is recorded.
         </p>
       </div>
@@ -29,7 +29,7 @@ export default function ComparePage() {
         <Link
           href={compareHref(pairs[0].id)}
           prefetch
-          className="press flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+          className="press flex min-h-14 items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
         >
           Start with pair 1
         </Link>
@@ -39,15 +39,15 @@ export default function ComparePage() {
           <li key={p.id}>
             <Link
               href={compareHref(p.id)}
-              className="press flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-zinc-800 px-4 py-3 active:bg-zinc-900"
+              className="press flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-3 active:bg-raised"
             >
               <span>
-                <span className="text-xs uppercase tracking-wider text-zinc-500">
+                <span className="text-xs uppercase tracking-wider text-muted">
                   {i + 1}. {packs.find((x) => x.id === packOf(p.caseIds[0]))?.title}
                 </span>
                 <span className="block leading-snug">{p.title}</span>
               </span>
-              <span aria-hidden className="text-xl text-amber-500">
+              <span aria-hidden className="text-xl text-primary">
                 ›
               </span>
             </Link>

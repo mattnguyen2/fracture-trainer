@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TopBar } from "@/components/Menu";
 import { useEffect, useRef, useState } from "react";
 import { DecideModeSelector } from "@/components/DecideModeSelector";
 import { localDay } from "@/lib/dates";
@@ -68,17 +69,19 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
 
   return (
     <main className="flex flex-col gap-6 px-4 pt-6 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
-        Home
-      </Link>
+      <TopBar>
+        <Link href="/" className="min-h-11 py-3 text-sm text-ink underline underline-offset-2">
+          Home
+        </Link>
+      </TopBar>
       <h1 className="text-2xl font-semibold">Settings</h1>
 
-      <section aria-labelledby="setting-title" className="flex flex-col gap-3 rounded-2xl border border-zinc-800 p-4">
+      <section aria-labelledby="setting-title" className="flex flex-col gap-3 rounded-2xl border border-line p-4">
         <div>
-          <h2 id="setting-title" className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+          <h2 id="setting-title" className="text-sm font-medium uppercase tracking-wider text-muted">
             Setting
           </h2>
-          <p className="mt-1 text-sm leading-snug text-zinc-400">Choose before a case.</p>
+          <p className="mt-1 text-sm leading-snug text-muted">Choose before a case.</p>
         </div>
         <DecideModeSelector
           mode={current ? decideModeOf(current) : DEFAULT_DECIDE_MODE}
@@ -92,12 +95,12 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Your progress</h2>
-        <p className="text-zinc-300">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Your progress</h2>
+        <p className="text-ink">
           Progress lives only in this browser. No account, and your answers are never sent anywhere. Export a copy to
           back it up or move it to another device.
         </p>
-        <p className="rounded-2xl border border-zinc-800 px-4 py-3 text-zinc-200" aria-live="polite">
+        <p className="rounded-2xl border border-line px-4 py-3 text-ink" aria-live="polite">
           {current
             ? `${plural(attempted(current), "case")} attempted · streak ${plural(current.streak.count, "day")}`
             : "\u00a0"}
@@ -105,12 +108,12 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
         <button
           type="button"
           onClick={doExport}
-          className="min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+          className="min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
         >
           Export progress
         </button>
 
-        <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-2xl border border-zinc-700 text-lg font-medium active:bg-zinc-900 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-amber-500">
+        <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary">
           Import progress
           <input
             ref={fileRef}
@@ -122,22 +125,22 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
         </label>
 
         {error && (
-          <p role="alert" className="rounded-2xl border border-rose-900 bg-rose-950/40 px-4 py-3 text-rose-200">
+          <p role="alert" className="rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 text-danger">
             {error}
           </p>
         )}
 
         {pending && current && (
-          <div role="alertdialog" aria-labelledby="import-title" className="flex flex-col gap-3 rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
+          <div role="alertdialog" aria-labelledby="import-title" className="flex flex-col gap-3 rounded-2xl border border-accent/60 bg-accent/10 p-4">
             <p id="import-title" className="font-semibold">
               Replace progress in this browser?
             </p>
-            <p className="text-sm text-zinc-300 [overflow-wrap:anywhere]">
+            <p className="text-sm text-ink [overflow-wrap:anywhere]">
               {pending.fileName}: {plural(attempted(pending.progress), "case")} attempted, streak{" "}
               {plural(pending.progress.streak.count, "day")}.
               {pending.dropped > 0 && ` ${plural(pending.dropped, "entry")} will be skipped (not in this version).`}
             </p>
-            <p className="text-sm text-zinc-300">
+            <p className="text-sm text-ink">
               This replaces what is here now ({plural(attempted(current), "case")}, streak{" "}
               {plural(current.streak.count, "day")}). Export first if you want to keep it.
             </p>
@@ -145,14 +148,14 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
               <button
                 type="button"
                 onClick={() => setPending(null)}
-                className="min-h-12 rounded-xl border border-zinc-700 font-medium active:bg-zinc-900"
+                className="min-h-12 rounded-xl border border-line font-medium active:bg-raised"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={confirmImport}
-                className="min-h-12 rounded-xl bg-amber-500 font-semibold text-zinc-950 active:bg-amber-400"
+                className="min-h-12 rounded-xl bg-primary font-semibold text-on-primary active:bg-primary-press"
               >
                 Replace
               </button>
@@ -160,14 +163,14 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
           </div>
         )}
 
-        <p aria-live="polite" className="min-h-5 text-sm text-emerald-300">
+        <p aria-live="polite" className="min-h-5 text-sm text-primary">
           {status}
         </p>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Privacy</h2>
-        <p className="text-zinc-300">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Privacy</h2>
+        <p className="text-ink">
           We use Vercel Web Analytics to count which pages are opened. It sets no cookies. It sees the page address,
           the site that linked here, your device and browser type, and your rough location, down to the city. It tells
           visits apart with a temporary code that Vercel discards after 24 hours. It never sees your answers, scores or

@@ -19,7 +19,7 @@ export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
 export const STEP_LABEL = ["Locate", "Classify", "Decide"];
 
 const PRIMARY =
-  "press flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400";
+  "press flex min-h-14 items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
 
 /**
  * The teaching reveal (specs/case-flow.md §2.3): annotated film with its credit (credits show
@@ -65,26 +65,26 @@ export function CaseReveal({
 
       {teaching && c.reveal.teachingImage && (
         <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">
-          <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">{c.reveal.teachingImage.label}</h3>
-          <p className="leading-snug text-zinc-300">{c.reveal.teachingImage.caption}</p>
+          <h3 className="text-sm font-medium uppercase tracking-wider text-muted">{c.reveal.teachingImage.label}</h3>
+          <p className="leading-snug text-ink">{c.reveal.teachingImage.caption}</p>
           <FilmViewer key={`${c.id}-teaching`} films={[teaching]} credits={credits} withCredits />
         </section>
       )}
 
-      <section data-flip className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
+      <section data-flip className="rounded-2xl border border-accent/60 bg-accent/10 p-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Pearl</p>
         <p className="mt-1 text-lg font-medium leading-snug">{c.reveal.pearl}</p>
       </section>
 
       {contrast && <ContrastCard line={contrast} />}
 
       <section>
-        <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Science card</h3>
-        <dl className="mt-2 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
+        <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Science card</h3>
+        <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
           {SCIENCE_ROWS.map((r) => (
             <div key={r.key} className="px-4 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{r.label}</dt>
-              <dd className="mt-1 leading-snug text-zinc-200">{c.reveal.scienceCard[r.key]}</dd>
+              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</dt>
+              <dd className="mt-1 leading-snug text-ink">{c.reveal.scienceCard[r.key]}</dd>
             </div>
           ))}
         </dl>
@@ -92,12 +92,12 @@ export function CaseReveal({
 
       {fieldVariant && <FieldNotes v={fieldVariant} />}
 
-      <details className="rounded-2xl border border-zinc-800 px-4 py-3">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Sources ({c.sources.length})</summary>
+      <details className="rounded-2xl border border-line px-4 py-3">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Sources ({c.sources.length})</summary>
         <ul className="mt-2 flex flex-col gap-2 text-sm">
           {c.sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
                 {s.label}
               </a>
             </li>
@@ -121,9 +121,9 @@ export function CaseReveal({
 /** Mixed (paired) contrast line, labeled so it reads as its own lesson next to the pearl. */
 export function ContrastCard({ line }: { line: string }) {
   return (
-    <section aria-label="Setting contrast" className="rounded-2xl border border-zinc-700 bg-zinc-900 px-4 py-3">
-      <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Standard clinical vs rural</p>
-      <p className="mt-1 leading-snug text-zinc-200">{line}</p>
+    <section aria-label="Setting contrast" className="rounded-2xl border border-line bg-surface px-4 py-3">
+      <p className="text-xs font-semibold uppercase tracking-wider text-muted">Standard clinical vs rural</p>
+      <p className="mt-1 leading-snug text-ink">{line}</p>
     </section>
   );
 }
@@ -140,7 +140,7 @@ function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[];
       <div className="flex items-baseline justify-between">
         <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
         {points !== null && (
-          <span className="text-zinc-400">
+          <span className="text-muted">
             {points}/{MAX_CASE_POINTS} pts
           </span>
         )}
@@ -162,11 +162,11 @@ function StudyAnswers({ c }: { c: Case }) {
       <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
       <ol className="flex flex-col gap-3">
         {c.questions.map((q, i) => (
-          <li key={q.kind} className="rounded-2xl border border-zinc-800 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{STEP_LABEL[i]}</p>
-            <p className="mt-1 text-sm text-zinc-400">{q.prompt}</p>
-            <p className="mt-2 font-semibold text-emerald-300">{q.options[q.correctIndex]}</p>
-            <p className="mt-2 leading-snug text-zinc-300">{q.explanation}</p>
+          <li key={q.kind} className="rounded-2xl border border-line p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted">{STEP_LABEL[i]}</p>
+            <p className="mt-1 text-sm text-muted">{q.prompt}</p>
+            <p className="mt-2 font-semibold text-primary">{q.options[q.correctIndex]}</p>
+            <p className="mt-2 leading-snug text-ink">{q.explanation}</p>
           </li>
         ))}
       </ol>
@@ -186,43 +186,43 @@ function FieldNotes({ v }: { v: FieldVariant }) {
   const cite = v.sources[n.evidenceSource];
   return (
     <section aria-label="Field notes">
-      <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Field notes</h3>
-      <dl className="mt-2 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
+      <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Field notes</h3>
+      <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
         <div className="px-4 py-3">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Setting</dt>
-          <dd className="mt-1 leading-snug text-zinc-200">{v.setting}</dd>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Setting</dt>
+          <dd className="mt-1 leading-snug text-ink">{v.setting}</dd>
         </div>
         {FIELD_ROWS.slice(0, 2).map((r) => (
           <div key={r.key} className="px-4 py-3">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">{r.label}</dt>
-            <dd className="mt-1 leading-snug text-zinc-200">{n[r.key]}</dd>
+            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</dt>
+            <dd className="mt-1 leading-snug text-ink">{n[r.key]}</dd>
           </div>
         ))}
         <div className="px-4 py-3">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            Evidence <span className="normal-case tracking-normal text-zinc-500">· grade {v.evidenceGrade}</span>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
+            Evidence <span className="normal-case tracking-normal text-muted">· grade {v.evidenceGrade}</span>
           </dt>
-          <dd className="mt-1 leading-snug text-zinc-200">
+          <dd className="mt-1 leading-snug text-ink">
             {n.evidence}{" "}
             {cite && (
-              <a href={cite.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+              <a href={cite.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
                 {cite.label}
               </a>
             )}
           </dd>
         </div>
         <div className="px-4 py-3">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-rose-400">{FIELD_ROWS[2].label}</dt>
-          <dd className="mt-1 leading-snug text-zinc-200">{n.transferTrigger}</dd>
+          <dt className="text-xs font-semibold uppercase tracking-wider text-danger">{FIELD_ROWS[2].label}</dt>
+          <dd className="mt-1 leading-snug text-ink">{n.transferTrigger}</dd>
         </div>
       </dl>
       {v.sources.length > 1 && (
-        <details className="mt-2 rounded-2xl border border-zinc-800 px-4 py-3">
-          <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Field sources ({v.sources.length})</summary>
+        <details className="mt-2 rounded-2xl border border-line px-4 py-3">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Field sources ({v.sources.length})</summary>
           <ul className="mt-2 flex flex-col gap-2 text-sm">
             {v.sources.map((src) => (
               <li key={src.url}>
-                <a href={src.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
                   {src.label}
                 </a>
               </li>

@@ -46,14 +46,14 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
 
   return (
     <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
+      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         Home
       </Link>
       <header>
         <SharedTarget path="/walkthrough" className="w-fit">
           <h1 className="text-2xl font-semibold">Walkthrough</h1>
         </SharedTarget>
-        <p className="mt-1 text-zinc-400">
+        <p className="mt-1 text-muted">
           One patient from first look to outcome. Stabilize first, then the film, then the orthopaedic call, with only
           what the setting actually has.
         </p>
@@ -64,16 +64,16 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           const p = done[c.id];
           return (
             <li key={c.id}>
-              <Link href={c.href} prefetch className="press flex min-h-20 flex-col gap-1 rounded-2xl border border-zinc-700 px-4 py-3 active:bg-zinc-900">
+              <Link href={c.href} prefetch className="press flex min-h-20 flex-col gap-1 rounded-2xl border border-line px-4 py-3 active:bg-raised">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-lg font-medium leading-snug">{c.title}</span>
-                  <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>
+                  <span aria-hidden className="shrink-0 text-xl text-primary">›</span>
                 </span>
-                <span className="text-sm text-zinc-400">
+                <span className="text-sm text-muted">
                   {c.tier} · {DENSITY[c.density]} · {trackNote(c.tracks, mode)}
                 </span>
                 {p && (
-                  <span className={`text-sm ${p.lastCorrect ? "text-emerald-400" : "text-rose-400"}`}>
+                  <span className={`text-sm ${p.lastCorrect ? "text-primary" : "text-danger"}`}>
                     Last time: {p.lastCorrect ? "all calls right" : "review due"} · {p.attempts} attempt{p.attempts === 1 ? "" : "s"}
                   </span>
                 )}
@@ -82,7 +82,7 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           );
         })}
       </ul>
-      <p className="text-sm text-zinc-500">{cards.length} patients. Walkthrough results are kept apart from Learn stats.</p>
+      <p className="text-sm text-muted">{cards.length} patients. Walkthrough results are kept apart from Learn stats.</p>
     </main>
   );
 }

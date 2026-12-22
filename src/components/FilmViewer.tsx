@@ -55,7 +55,7 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
               aria-selected={i === index}
               onClick={() => setIndex(i)}
               className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm ${
-                i === index ? "border-amber-500 bg-amber-500 font-semibold text-zinc-950" : "border-zinc-700 bg-zinc-900 text-zinc-200"
+                i === index ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
               }`}
             >
               {f.label}
@@ -88,12 +88,12 @@ function NoFilmPanel({ noFilm, compact }: { noFilm: NoFilm; compact: boolean }) 
     <div
       role="img"
       aria-label={`${noFilm.label}. ${noFilm.detail}`}
-      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-6 text-center ${
+      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-line bg-surface px-6 text-center ${
         compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58svh]"
       }`}
     >
-      <p className="text-sm font-semibold uppercase tracking-widest text-zinc-200">{noFilm.label}</p>
-      <p className="text-sm text-zinc-400">{noFilm.detail}</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-ink">{noFilm.label}</p>
+      <p className="text-sm text-muted">{noFilm.detail}</p>
     </div>
   );
 }
@@ -103,12 +103,12 @@ function PendingImage({ alt, compact }: { alt: string; compact: boolean }) {
     <div
       role="img"
       aria-label={`Image pending license check. Intended image: ${alt}`}
-      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-900 px-6 text-center ${
+      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface px-6 text-center ${
         compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58svh]"
       }`}
     >
-      <p className="text-sm font-semibold uppercase tracking-widest text-amber-500">Image pending license check</p>
-      {!compact && <p className="text-sm text-zinc-400">Intended film: {alt}</p>}
+      <p className="text-sm font-semibold uppercase tracking-widest text-accent">Image pending license check</p>
+      {!compact && <p className="text-sm text-muted">Intended film: {alt}</p>}
     </div>
   );
 }
@@ -198,7 +198,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
   const adjusted = brightness !== 100 || contrast !== 100;
 
   const btn =
-    "min-h-11 min-w-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-sm text-zinc-200 active:bg-zinc-800";
+    "min-h-11 min-w-11 rounded-lg border border-line bg-surface px-3 text-sm text-ink active:bg-raised";
 
   return (
     <figure className="flex flex-col gap-2">
@@ -241,7 +241,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
                 className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
                 style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, scale: "calc(1 / var(--film-scale, 1))" }}
               >
-                <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-500 text-xs font-bold text-zinc-950 shadow">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-canvas bg-accent text-xs font-bold text-canvas shadow">
                   {i + 1}
                 </span>
               </button>
@@ -277,7 +277,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
       </div>
 
       {showAdjust && (
-        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 rounded-xl border border-zinc-800 p-3 text-sm">
+        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 rounded-xl border border-line p-3 text-sm">
           <label htmlFor="brightness">Brightness</label>
           <input
             id="brightness"
@@ -305,14 +305,14 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
         <ol className="flex flex-col gap-1 text-sm">
           {annotations.map((a, i) => (
             <li key={i} className={`flex gap-2 ${activePin === null || activePin === i ? "" : "opacity-50"}`}>
-              <span className="font-bold text-amber-500">{i + 1}</span>
+              <span className="font-bold text-accent">{i + 1}</span>
               <span>{a.label}</span>
             </li>
           ))}
         </ol>
       )}
 
-      {credit && <figcaption className="text-[11px] leading-snug text-zinc-500 [overflow-wrap:anywhere]">{credit}</figcaption>}
+      {credit && <figcaption className="text-[11px] leading-snug text-muted [overflow-wrap:anywhere]">{credit}</figcaption>}
     </figure>
   );
 }

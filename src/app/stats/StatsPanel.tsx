@@ -60,11 +60,11 @@ export function StatsPanel() {
   return (
     <main className="flex flex-col gap-7 px-4 pt-6 pb-6">
       <h1 className="text-2xl font-semibold">Stats</h1>
-      {view.at === "loading" && <p className="text-zinc-400">Loading…</p>}
+      {view.at === "loading" && <p className="text-muted">Loading…</p>}
       {view.at === "error" && (
         <>
-          <p role="alert" className="text-zinc-300">{view.message}</p>
-          <button type="button" onClick={async () => setView(await load())} className="min-h-12 rounded-2xl border border-zinc-700 font-medium active:bg-zinc-900">
+          <p role="alert" className="text-ink">{view.message}</p>
+          <button type="button" onClick={async () => setView(await load())} className="min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
             Try again
           </button>
         </>
@@ -77,19 +77,19 @@ export function StatsPanel() {
           }}
           className="flex flex-col gap-3"
         >
-          <label htmlFor="stats-password" className="text-zinc-300">Password</label>
+          <label htmlFor="stats-password" className="text-ink">Password</label>
           <input
             id="stats-password"
             name="password"
             type="password"
             autoComplete="current-password"
             required
-            className="min-h-14 rounded-2xl border border-zinc-700 bg-zinc-900 px-4 text-lg"
+            className="min-h-14 rounded-2xl border border-line bg-surface px-4 text-lg"
           />
-          <button type="submit" disabled={busy} className="min-h-14 rounded-2xl bg-amber-500 text-lg font-semibold text-zinc-950 active:bg-amber-400 disabled:opacity-60">
+          <button type="submit" disabled={busy} className="min-h-14 rounded-2xl bg-primary text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-60">
             {busy ? "Checking…" : "Open stats"}
           </button>
-          {view.message && <p role="alert" className="text-rose-300">{view.message}</p>}
+          {view.message && <p role="alert" className="text-danger">{view.message}</p>}
         </form>
       )}
       {view.at === "ready" && <Report report={view.report} onSignOut={signOut} />}
@@ -104,19 +104,19 @@ function Report({ report, onSignOut }: { report: StatsReport; onSignOut: () => v
   return (
     <>
       <div>
-        <p className="text-sm text-zinc-400">Last {STATS_DAYS} days</p>
+        <p className="text-sm text-muted">Last {STATS_DAYS} days</p>
         <div className="mt-2 grid grid-cols-2 gap-3">
           <Tile label="Page views" value={report.totals.pageviews} />
           <Tile label="Visitors" value={report.totals.visitors} />
         </div>
-        <p className="mt-2 text-sm text-zinc-400">
+        <p className="mt-2 text-sm text-muted">
           Vercel forgets visitors after 24 hours, so someone who returns on another day may count again.
         </p>
       </div>
       <DailyViews days={report.days} />
       <Ranking title="Top pages" rows={report.pages} empty="No page views yet." />
       <Ranking title="Referrers" rows={report.referrers} empty="No referrers yet." />
-      <button type="button" onClick={onSignOut} className="min-h-12 rounded-2xl border border-zinc-700 font-medium active:bg-zinc-900">
+      <button type="button" onClick={onSignOut} className="min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
         Sign out
       </button>
     </>
@@ -125,8 +125,8 @@ function Report({ report, onSignOut }: { report: StatsReport; onSignOut: () => v
 
 function Tile({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-zinc-800 px-4 py-3">
-      <p className="text-xs uppercase tracking-wider text-zinc-400">{label}</p>
+    <div className="rounded-2xl border border-line px-4 py-3">
+      <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
       <p className="mt-1 text-2xl font-semibold">{n(value)}</p>
     </div>
   );
@@ -140,10 +140,10 @@ function DailyViews({ days }: { days: StatsReport["days"] }) {
   return (
     <section>
       <SectionTitle>Page views by day</SectionTitle>
-      <p className="mt-1 text-zinc-200" aria-live="polite">
+      <p className="mt-1 text-ink" aria-live="polite">
         {dayLabel(sel.day)}: {n(sel.pageviews)} views, {n(sel.visitors)} visitors
       </p>
-      <div className="mt-3 flex h-32 border-b border-zinc-700" role="group" aria-label="Page views by day. Pick a day to read it.">
+      <div className="mt-3 flex h-32 border-b border-line" role="group" aria-label="Page views by day. Pick a day to read it.">
         {days.map((d, i) => (
           <button
             key={d.day}
@@ -155,19 +155,19 @@ function DailyViews({ days }: { days: StatsReport["days"] }) {
             className="flex h-full min-w-0 flex-1 items-end px-px"
           >
             <span
-              className={`w-full rounded-t ${d === sel ? "bg-amber-300" : "bg-amber-500"}`}
+              className={`w-full rounded-t ${d === sel ? "bg-ink" : "bg-primary"}`}
               style={{ height: d.pageviews ? `max(3px, ${(d.pageviews / max) * 100}%)` : 0 }}
             />
           </button>
         ))}
       </div>
-      <div className="mt-1 flex justify-between text-xs text-zinc-400">
+      <div className="mt-1 flex justify-between text-xs text-muted">
         <span>{dayLabel(days[0].day)}</span>
         <span>Busiest day: {n(Math.max(...days.map((d) => d.pageviews)))}</span>
         <span>{dayLabel(days[days.length - 1].day)}</span>
       </div>
       <details className="mt-3 text-sm">
-        <summary className="min-h-11 cursor-pointer py-3 text-zinc-300">Show as a table (UTC days)</summary>
+        <summary className="min-h-11 cursor-pointer py-3 text-ink">Show as a table (UTC days)</summary>
         <Table head="Day" rows={[...days].reverse().map((d) => ({ ...d, label: dayLabel(d.day) }))} />
       </details>
     </section>
@@ -178,7 +178,7 @@ function Ranking({ title, rows, empty }: { title: string; rows: StatsReport["pag
   return (
     <section>
       <SectionTitle>{title}</SectionTitle>
-      {rows.length ? <Table head={title === "Referrers" ? "Site" : "Page"} rows={rows} /> : <p className="mt-2 text-zinc-400">{empty}</p>}
+      {rows.length ? <Table head={title === "Referrers" ? "Site" : "Page"} rows={rows} /> : <p className="mt-2 text-muted">{empty}</p>}
     </section>
   );
 }
@@ -186,7 +186,7 @@ function Ranking({ title, rows, empty }: { title: string; rows: StatsReport["pag
 function Table({ head, rows }: { head: string; rows: StatsReport["pages"] }) {
   return (
     <table className="mt-2 w-full text-left text-sm">
-      <thead className="text-xs text-zinc-400">
+      <thead className="text-xs text-muted">
         <tr>
           <th scope="col" className="py-2 font-medium">{head}</th>
           <th scope="col" className="py-2 pl-3 text-right font-medium">Views</th>
@@ -195,7 +195,7 @@ function Table({ head, rows }: { head: string; rows: StatsReport["pages"] }) {
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.label} className="border-t border-zinc-800">
+          <tr key={r.label} className="border-t border-line">
             <th scope="row" className="py-2 font-normal [overflow-wrap:anywhere]">{r.label}</th>
             <td className="py-2 pl-3 text-right tabular-nums">{n(r.pageviews)}</td>
             <td className="py-2 pl-3 text-right tabular-nums">{n(r.visitors)}</td>

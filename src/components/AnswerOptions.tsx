@@ -26,11 +26,12 @@ export function AnswerOptions({ options, selected, correct, onAnswer, label = "A
         const chosen = id === selected;
         const isKey = graded && id === correct;
         const isMiss = graded && chosen && !isKey;
-        let style = "border-zinc-700 bg-zinc-900 active:bg-zinc-800";
-        if (isKey) style = "border-emerald-500 bg-emerald-950 text-emerald-100";
-        else if (isMiss) style = "border-rose-500 bg-rose-950 text-rose-100";
-        else if (graded) style = "border-zinc-800 bg-zinc-900 text-zinc-500";
-        else if (chosen) style = "border-amber-500 bg-amber-500/20 text-amber-100";
+        let style = "border-line bg-surface active:bg-raised";
+        if (isKey) style = "border-primary bg-primary/15 text-ink";
+        else if (isMiss) style = "border-danger bg-danger/15 text-ink";
+        else if (graded) style = "border-line bg-surface text-muted";
+        // Ungraded (Rounds): neither mint nor red, which would read as a verdict.
+        else if (chosen) style = "border-ink bg-raised text-ink";
         return (
           <button
             key={id}
@@ -44,12 +45,12 @@ export function AnswerOptions({ options, selected, correct, onAnswer, label = "A
             {text}
             {isKey && <span className="sr-only"> (correct answer)</span>}
             {isMiss && <span className="sr-only"> (your answer, incorrect)</span>}
-            {isKey && <span data-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-xl border-2 border-emerald-400 opacity-0" />}
+            {isKey && <span data-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-xl border-2 border-primary opacity-0" />}
             {(isKey || isMiss) && (
               <span
                 data-badge
                 aria-hidden
-                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold text-zinc-950 ${isKey ? "bg-emerald-400" : "bg-rose-400"}`}
+                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold text-on-primary ${isKey ? "bg-primary" : "bg-danger"}`}
               >
                 {isKey ? "✓" : "✗"}
               </span>

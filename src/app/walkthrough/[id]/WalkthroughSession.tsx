@@ -48,8 +48,8 @@ interface Props {
 }
 
 const PRIMARY =
-  "press flex min-h-14 w-full items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400";
-const LABEL = "text-xs font-semibold uppercase tracking-wider text-zinc-500";
+  "press flex min-h-14 w-full items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
+const LABEL = "text-xs font-semibold uppercase tracking-wider text-muted";
 
 const CONFIDENCE: { value: Confidence; label: string }[] = [
   { value: "guessed", label: "Guessed" },
@@ -119,7 +119,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
 
   return (
     <main ref={topRef} className="relative flex scroll-mt-0 flex-col gap-4 px-4 pt-4 pb-6">
-      <div className="flex items-center justify-between gap-3 text-sm text-zinc-400">
+      <div className="flex items-center justify-between gap-3 text-sm text-muted">
         <Link href="/walkthrough" className="min-h-11 py-3 underline underline-offset-2">
           Walkthroughs
         </Link>
@@ -159,14 +159,14 @@ export function WalkthroughSession({ w, c, credits }: Props) {
         {flow.phase === "confidence" && (
           <section className="flex flex-col gap-3 pt-6">
             <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
-            <p className="text-zinc-400">Be honest. Confident and wrong comes back soonest.</p>
+            <p className="text-muted">Be honest. Confident and wrong comes back soonest.</p>
             <div className="mt-2 flex flex-col gap-3">
               {CONFIDENCE.map((o) => (
                 <button
                   key={o.value}
                   type="button"
                   onClick={() => chooseConfidence(o.value)}
-                  className="press min-h-16 rounded-2xl border border-zinc-700 bg-zinc-900 px-4 text-lg font-medium active:bg-zinc-800"
+                  className="press min-h-16 rounded-2xl border border-line bg-surface px-4 text-lg font-medium active:bg-raised"
                 >
                   {o.label}
                 </button>
@@ -208,8 +208,8 @@ function StepView(props: {
     <FilmViewer key={`${c.id}-q`} films={films} initialIndex={first} credits={credits} compact />
   );
   const patientCard = patient && patient.length > 0 && (
-    <details className="rounded-2xl border border-zinc-800 px-4 py-2">
-      <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Patient so far</summary>
+    <details className="rounded-2xl border border-line px-4 py-2">
+      <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Patient so far</summary>
       <FactList facts={patient} />
     </details>
   );
@@ -227,7 +227,7 @@ function StepView(props: {
             }
           />
           <TierBanner tier={TIER_LABEL[step.tier]} line={step.tierLine} />
-          <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
+          <section className="rounded-2xl border border-line bg-surface p-4">
             <p className={LABEL}>Presentation</p>
             <p className="mt-1 text-lg leading-snug">{step.headline}</p>
             <FactList facts={step.facts} />
@@ -235,7 +235,7 @@ function StepView(props: {
           {step.examine && (
             <section className="flex flex-col gap-2">
               <h2 className="text-lg font-semibold">What do you ask or examine?</h2>
-              <p className="text-sm text-zinc-400">Tap in the order you would do it. What you skip stays unknown.</p>
+              <p className="text-sm text-muted">Tap in the order you would do it. What you skip stays unknown.</p>
               {step.examine.map((f, i) => {
                 const open = props.examined.includes(i);
                 return (
@@ -245,14 +245,14 @@ function StepView(props: {
                     aria-expanded={open}
                     onClick={() => props.onExamine(i)}
                     className={`min-h-14 rounded-xl border px-4 py-3 text-left leading-snug ${
-                      open ? "border-zinc-700 bg-zinc-900" : "border-zinc-700 active:bg-zinc-900"
+                      open ? "border-line bg-surface" : "border-line active:bg-raised"
                     }`}
                   >
                     <span className="font-medium">
-                      {open && <span className="mr-2 text-zinc-500">{props.examined.indexOf(i) + 1}.</span>}
+                      {open && <span className="mr-2 text-muted">{props.examined.indexOf(i) + 1}.</span>}
                       {f.label}
                     </span>
-                    {open && <span className="mt-1 block text-zinc-300">{f.text}</span>}
+                    {open && <span className="mt-1 block text-ink">{f.text}</span>}
                   </button>
                 );
               })}
@@ -268,9 +268,9 @@ function StepView(props: {
       return (
         <>
           {patientCard}
-          <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
+          <section className="rounded-2xl border border-line bg-surface p-4">
             <p className={LABEL}>{step.mode === "delayed-film" ? "Imaging, after transfer" : "Imaging"}</p>
-            <p className="mt-1 leading-snug text-zinc-200">{step.text}</p>
+            <p className="mt-1 leading-snug text-ink">{step.text}</p>
           </section>
           <FilmViewer key={`${c.id}-img`} films={films} initialIndex={first} credits={credits} />
           <button type="button" onClick={props.onContinue} className={PRIMARY}>
@@ -283,9 +283,9 @@ function StepView(props: {
       return (
         <>
           {compactFilm}
-          <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
+          <section className="rounded-2xl border border-line bg-surface p-4">
             <p className={LABEL}>{step.title}</p>
-            <p className="mt-1 leading-snug text-zinc-200">{step.text}</p>
+            <p className="mt-1 leading-snug text-ink">{step.text}</p>
           </section>
           <button type="button" onClick={props.onContinue} className={PRIMARY}>
             Continue
@@ -303,19 +303,19 @@ function StepView(props: {
             if (!o || r.manage[t] === undefined) return null;
             const ok = r.manage[t];
             return (
-              <section key={t} className={`rounded-2xl border p-4 ${ok ? "border-emerald-800" : "border-rose-900"}`}>
+              <section key={t} className={`rounded-2xl border p-4 ${ok ? "border-primary/50" : "border-danger/50"}`}>
                 <p className={LABEL}>{t === "standard" ? "Standard clinical path" : "Rural path"}</p>
-                <p className={`mt-1 text-sm font-semibold ${ok ? "text-emerald-400" : "text-rose-400"}`}>
+                <p className={`mt-1 text-sm font-semibold ${ok ? "text-primary" : "text-danger"}`}>
                   {ok ? "The path you chose" : "The path you chose was not the key"}
                 </p>
-                <p className="mt-1 leading-snug text-zinc-200">{ok ? o.right : o.wrong}</p>
-                {!ok && <p className="mt-2 text-sm leading-snug text-zinc-400">The key path: {o.right}</p>}
+                <p className="mt-1 leading-snug text-ink">{ok ? o.right : o.wrong}</p>
+                {!ok && <p className="mt-2 text-sm leading-snug text-muted">The key path: {o.right}</p>}
               </section>
             );
           })}
-          <section className="rounded-2xl border border-zinc-800 p-4">
+          <section className="rounded-2xl border border-line p-4">
             <p className={LABEL}>Follow-up</p>
-            <p className="mt-1 leading-snug text-zinc-200">{step.followUp}</p>
+            <p className="mt-1 leading-snug text-ink">{step.followUp}</p>
           </section>
           <Claims claims={step.claims} sources={w.sources} />
           <button type="button" onClick={props.onContinue} className={PRIMARY}>
@@ -341,7 +341,7 @@ function StepView(props: {
           {step.type !== "locate" && step.type !== "classify" && patientCard}
           {step.type === "manage" && tierLine && <TierBanner tier={TIER_LABEL[step.tier]} line={tierLine} />}
           {step.type === "hardStop" && (
-            <p className="rounded-xl border border-rose-900 bg-rose-950/40 px-4 py-2 text-sm font-semibold text-rose-200">
+            <p className="rounded-xl border border-danger/50 bg-danger/15 px-4 py-2 text-sm font-semibold text-danger">
               Something changes.
             </p>
           )}
@@ -352,14 +352,14 @@ function StepView(props: {
             <div aria-live="polite" className="mt-1">
             <RiseIn>
               {step.type === "hardStop" && !right && (
-                <section className="rounded-2xl border border-rose-700 bg-rose-950/60 p-4">
-                  <p className="font-semibold text-rose-200">{step.fail.title}</p>
-                  <p className="mt-1 leading-snug text-rose-100">{step.fail.detail}</p>
+                <section className="rounded-2xl border border-danger/50 bg-danger/15 p-4">
+                  <p className="font-semibold text-danger">{step.fail.title}</p>
+                  <p className="mt-1 leading-snug text-ink">{step.fail.detail}</p>
                 </section>
               )}
-              <div className={`rounded-2xl border-l-4 bg-zinc-900 px-4 py-3 ${right ? "border-emerald-500" : "border-rose-500"}`}>
-                <p className={`font-semibold ${right ? "text-emerald-400" : "text-rose-400"}`}>{right ? "Correct." : "Not quite."}</p>
-                <p className="mt-1 leading-snug text-zinc-200">{cq ? cq.explanation : authored!.explanation}</p>
+              <div className={`rounded-2xl border-l-4 bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
+                <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
+                <p className="mt-1 leading-snug text-ink">{cq ? cq.explanation : authored!.explanation}</p>
               </div>
               {authored && (
                 <ul aria-label="Why each option" className="flex flex-col gap-2">
@@ -369,13 +369,13 @@ function StepView(props: {
                     return (
                       <li
                         key={i}
-                        className={`rounded-xl border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-emerald-800 bg-emerald-950/30" : "border-zinc-800"}`}
+                        className={`rounded-xl border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-primary/50 bg-primary/15" : "border-line"}`}
                       >
-                        <p className={isKey ? "font-semibold text-emerald-300" : i === props.selected ? "font-semibold text-rose-300" : "text-zinc-400"}>
+                        <p className={isKey ? "font-semibold text-primary" : i === props.selected ? "font-semibold text-danger" : "text-muted"}>
                           {isKey ? "✓ " : "✗ "}
                           {o.text}
                         </p>
-                        <p className="mt-1 text-zinc-300">{o.why}</p>
+                        <p className="mt-1 text-ink">{o.why}</p>
                       </li>
                     );
                   })}
@@ -396,8 +396,8 @@ function StepView(props: {
 
 function TierBanner({ tier, line }: { tier: string; line: string }) {
   return (
-    <p className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm leading-snug text-zinc-300">
-      <span className="block text-xs font-semibold uppercase tracking-wider text-amber-500">{tier}</span>
+    <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-snug text-ink">
+      <span className="block text-xs font-semibold uppercase tracking-wider text-accent">{tier}</span>
       {capitalize(line.replace(/^[^:]*:\s*/, ""))}
     </p>
   );
@@ -411,7 +411,7 @@ function FactList({ facts }: { facts: Fact[] }) {
       {facts.map((f) => (
         <div key={f.label}>
           <dt className={LABEL}>{f.label}</dt>
-          <dd className="leading-snug text-zinc-200">{f.text}</dd>
+          <dd className="leading-snug text-ink">{f.text}</dd>
         </div>
       ))}
     </dl>
@@ -422,19 +422,19 @@ function FactList({ facts }: { facts: Fact[] }) {
 function Claims({ claims, sources }: { claims: Claim[]; sources: FieldSource[] }) {
   if (claims.length === 0) return null;
   return (
-    <section aria-label="Evidence" className="rounded-2xl border border-zinc-800 px-4 py-3">
+    <section aria-label="Evidence" className="rounded-2xl border border-line px-4 py-3">
       <p className={LABEL}>Evidence</p>
       <ul className="mt-2 flex flex-col gap-3 text-sm leading-snug">
         {claims.map((cl) => {
           const s = sources[cl.source];
           return (
             <li key={cl.text}>
-              <span className="mr-2 inline-block rounded-md border border-zinc-600 px-1.5 text-xs font-semibold text-zinc-300">
+              <span className="mr-2 inline-block rounded-md border border-line px-1.5 text-xs font-semibold text-ink">
                 Grade {cl.grade}
               </span>
-              <span className="text-zinc-200">{cl.text}</span>{" "}
+              <span className="text-ink">{cl.text}</span>{" "}
               {s && (
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
                   {s.label}
                 </a>
               )}
@@ -472,9 +472,9 @@ function Summary(props: {
     <>
       <h1 className="text-2xl font-semibold">{result.failed ? "Case stopped" : "Walkthrough complete"}</h1>
       {result.failed && hardStop?.type === "hardStop" && (
-        <section className="rounded-2xl border border-rose-700 bg-rose-950/60 p-4">
-          <p className="font-semibold text-rose-200">{hardStop.fail.title}</p>
-          <p className="mt-1 leading-snug text-rose-100">{hardStop.fail.detail}</p>
+        <section className="rounded-2xl border border-danger/50 bg-danger/15 p-4">
+          <p className="font-semibold text-danger">{hardStop.fail.title}</p>
+          <p className="mt-1 leading-snug text-ink">{hardStop.fail.detail}</p>
         </section>
       )}
 
@@ -494,26 +494,26 @@ function Summary(props: {
       <FilmViewer key={`${c.id}-summary`} films={films} initialIndex={first} credits={credits} withPins withCredits />
       {teaching && c.reveal.teachingImage && (
         <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">
-          <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">{c.reveal.teachingImage.label}</h3>
-          <p className="leading-snug text-zinc-300">{c.reveal.teachingImage.caption}</p>
+          <h3 className="text-sm font-medium uppercase tracking-wider text-muted">{c.reveal.teachingImage.label}</h3>
+          <p className="leading-snug text-ink">{c.reveal.teachingImage.caption}</p>
           <FilmViewer key={`${c.id}-teaching`} films={[teaching]} credits={credits} withCredits />
         </section>
       )}
 
-      <section data-flip className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
+      <section data-flip className="rounded-2xl border border-accent/60 bg-accent/10 p-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Pearl</p>
         <p className="mt-1 text-lg font-medium leading-snug">{w.summary.pearl}</p>
       </section>
 
       {contrast && <ContrastCard line={contrast} />}
 
       <section>
-        <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Science card</h3>
-        <dl className="mt-2 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
+        <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Science card</h3>
+        <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
           {SCIENCE_ROWS.map((r) => (
             <div key={r.key} className="px-4 py-3">
               <dt className={LABEL}>{r.label}</dt>
-              <dd className="mt-1 leading-snug text-zinc-200">{c.reveal.scienceCard[r.key]}</dd>
+              <dd className="mt-1 leading-snug text-ink">{c.reveal.scienceCard[r.key]}</dd>
             </div>
           ))}
         </dl>
@@ -521,30 +521,30 @@ function Summary(props: {
 
       {fieldAsked && w.summary.fieldNotes && (
         <section aria-label="Field notes">
-          <h3 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Field notes</h3>
-          <dl className="mt-2 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
+          <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Field notes</h3>
+          <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
             <div className="px-4 py-3">
               <dt className={LABEL}>What changes</dt>
-              <dd className="mt-1 leading-snug text-zinc-200">{w.summary.fieldNotes.changes}</dd>
+              <dd className="mt-1 leading-snug text-ink">{w.summary.fieldNotes.changes}</dd>
             </div>
             <div className="px-4 py-3">
               <dt className={LABEL}>What does not</dt>
-              <dd className="mt-1 leading-snug text-zinc-200">{w.summary.fieldNotes.unchanged}</dd>
+              <dd className="mt-1 leading-snug text-ink">{w.summary.fieldNotes.unchanged}</dd>
             </div>
             <div className="px-4 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-rose-400">Transfer trigger</dt>
-              <dd className="mt-1 leading-snug text-zinc-200">{w.summary.fieldNotes.transferTrigger}</dd>
+              <dt className="text-xs font-semibold uppercase tracking-wider text-danger">Transfer trigger</dt>
+              <dd className="mt-1 leading-snug text-ink">{w.summary.fieldNotes.transferTrigger}</dd>
             </div>
           </dl>
         </section>
       )}
 
-      <details className="rounded-2xl border border-zinc-800 px-4 py-3">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Sources ({sources.length})</summary>
+      <details className="rounded-2xl border border-line px-4 py-3">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Sources ({sources.length})</summary>
         <ul className="mt-2 flex flex-col gap-2 text-sm">
           {sources.map((s) => (
             <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
                 {s.label}
               </a>
             </li>
@@ -557,7 +557,7 @@ function Summary(props: {
       </button>
       <Link
         href="/walkthrough"
-        className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-700 text-lg font-medium active:bg-zinc-900"
+        className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
       >
         All walkthroughs
       </Link>

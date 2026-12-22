@@ -125,7 +125,7 @@ export function useSharedArrival(scope: Scope, path: string) {
 function openSurface(from: DOMRect, column: DOMRect): HTMLElement {
   const ghost = document.createElement("div");
   ghost.setAttribute("aria-hidden", "true");
-  ghost.className = "pointer-events-none fixed top-0 -z-10 rounded-3xl bg-zinc-800";
+  ghost.className = "pointer-events-none fixed top-0 -z-10 rounded-3xl bg-raised";
   Object.assign(ghost.style, { left: `${column.left}px`, width: `${column.width}px`, height: `${window.innerHeight}px` });
   document.body.append(ghost);
   gsap.set(ghost, { transformOrigin: "0 0" });
@@ -188,6 +188,35 @@ export function usePageEnter(scope: Scope, pathname: string) {
       });
     },
     { scope, dependencies: [pathname], revertOnUpdate: true },
+  );
+}
+
+// ---------- Menu drawer ----------
+
+/**
+ * The menu slides over the page and its backdrop fades. globals.css holds both resting places ([data-open]), so this only
+ * covers the way between them. It sets off from wherever the drawer is, so a tap halfway simply turns it around.
+ */
+export function useDrawer(panel: Scope, backdrop: Scope, open: boolean) {
+  /** How far out the drawer is: 0 closed, 1 open. */
+  const out = useRef({ at: 0 });
+  useGSAP(
+    () => {
+      const from = out.current.at;
+      const to = open ? 1 : 0;
+      if (from === to || !panel.current || !backdrop.current) return;
+      // Where it ends if nothing moves (reduced motion).
+      out.current.at = to;
+      gsap.matchMedia().add(MOTION_OK, () => {
+        const move = { duration: open ? BASE : FAST, ease: OUT, overwrite: true };
+        // The place itself moves with them: reading it back from the panel fails once its styles are cleared.
+        gsap.fromTo(out.current, { at: from }, { at: to, ...move });
+        gsap.fromTo(panel.current, { x: 0, xPercent: (from - 1) * 100 }, { x: 0, xPercent: (to - 1) * 100, ...move, clearProps: CLEAR });
+        gsap.fromTo(backdrop.current, { opacity: from }, { opacity: to, ...move, clearProps: CLEAR });
+      });
+    },
+    // No revertOnUpdate: undoing the last slide would lose its place. The new one overwrites it instead.
+    { dependencies: [open] },
   );
 }
 

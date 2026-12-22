@@ -16,10 +16,10 @@ export interface ServiceWorkerOptions {
 const OFFLINE_HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Offline · ${APP_NAME}</title>
-<style>body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#09090b;color:#f4f4f5;font-family:system-ui,sans-serif}
-main{flex:1;padding:40px 16px;max-width:36rem;margin:0 auto}h1{font-size:1.5rem;margin:0 0 12px}p{color:#a1a1aa;line-height:1.5}
-a.btn{display:flex;min-height:56px;align-items:center;justify-content:center;border-radius:16px;background:#f59e0b;color:#09090b;font-weight:600;text-decoration:none;margin-top:24px}
-footer{border-top:1px solid #27272a;padding:16px;text-align:center;font-size:12px;color:#a1a1aa}</style></head>
+<style>body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#0e1b1e;color:#eaf4f1;font-family:system-ui,sans-serif}
+main{flex:1;padding:40px 16px;max-width:36rem;margin:0 auto}h1{font-size:1.5rem;margin:0 0 12px}p{color:#9db8b4;line-height:1.5}
+a.btn{display:flex;min-height:56px;align-items:center;justify-content:center;border-radius:16px;background:#4ade80;color:#06281a;font-weight:600;text-decoration:none;margin-top:24px}
+footer{border-top:1px solid #2a4f57;padding:16px;text-align:center;font-size:12px;color:#9db8b4}</style></head>
 <body><main><h1>You are offline</h1><p>This page was not saved on this device yet. Today's cases are saved after your first visit, so you can keep going.</p>
 <a class="btn" href="/learn">Go to today's cases</a></main>
 <footer>Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.</footer></body></html>`;

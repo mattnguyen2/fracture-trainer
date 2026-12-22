@@ -195,9 +195,13 @@ inject today).
   - Both cases must have licensed films. Practice only: nothing recorded.
 
 ## 6. Home screen
-"Start Today's Cases" primary button (shows due count), streak flame,
-accuracy-by-type mini bars, pack list with progress, mode entries
-(Rounds/Browse/Compare), footer disclaimer + attribution link.
+Fits one phone screen: top bar with the menu button, Today card ("Start
+Today's Cases" primary button with due count, plus one streak pill that
+opens Progress), mode entries (Walkthrough/Rounds/Browse/Compare), footer
+disclaimer + attribution link. Accuracy by type and pack progress live on
+Progress (/dashboard). The menu is a left drawer with Home, Progress,
+Settings and Credits; the button is on those four screens. Mode screens
+keep their own back links.
 
 ## 7. Persistence (localStorage v1)
 Key `ft:v1`: { streak: {count, lastDay}, cases: { [id]: {attempts,

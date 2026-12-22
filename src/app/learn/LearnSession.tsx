@@ -136,7 +136,7 @@ export function LearnSession({ cases, credits }: Props) {
     const rFilms = filmsFor(rc);
     return (
       <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
-        <div className="flex items-center justify-between text-sm text-zinc-400">
+        <div className="flex items-center justify-between text-sm text-muted">
           <Link href="/rounds?done=1" className="min-h-11 py-3 underline underline-offset-2">
             Back to Rounds summary
           </Link>
@@ -213,7 +213,7 @@ export function LearnSession({ cases, credits }: Props) {
 
   return (
     <main ref={topRef} className="flex flex-col gap-4 px-4 pt-4 pb-6 scroll-mt-0">
-      <div className="flex items-center justify-between text-sm text-zinc-400">
+      <div className="flex items-center justify-between text-sm text-muted">
         <Link href="/" className="min-h-11 py-3 underline underline-offset-2">
           Home
         </Link>
@@ -230,8 +230,8 @@ export function LearnSession({ cases, credits }: Props) {
             mode={decideMode}
             note={decideMode !== "standard" && !c.fieldVariant ? "Rural version of this case coming. Standard clinical questions for now." : undefined}
           />
-          <SharedTarget path="/learn" className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
-            <p className="text-xs uppercase tracking-wider text-zinc-500">History</p>
+          <SharedTarget path="/learn" className="rounded-xl border border-line bg-surface p-4">
+            <p className="text-xs uppercase tracking-wider text-muted">History</p>
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </SharedTarget>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
@@ -282,7 +282,7 @@ export function LearnSession({ cases, credits }: Props) {
       {flow.phase === "confidence" && (
         <RiseIn className="flex flex-col gap-3 pt-6">
           <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
-          <p className="text-zinc-400">Be honest. Confident and wrong comes back tomorrow.</p>
+          <p className="text-muted">Be honest. Confident and wrong comes back tomorrow.</p>
           <div className="mt-2 flex flex-col gap-3">
             {CONFIDENCE.map((o) => (
               <button
@@ -292,8 +292,8 @@ export function LearnSession({ cases, credits }: Props) {
                 onClick={() => chooseConfidence(o.value)}
                 className={`press min-h-16 rounded-2xl border px-4 text-lg font-medium ${
                   pendingConfidence === o.value
-                    ? "border-amber-500 bg-amber-500 text-zinc-950"
-                    : "border-zinc-700 bg-zinc-900 active:bg-zinc-800"
+                    ? "border-primary bg-primary text-on-primary"
+                    : "border-line bg-surface active:bg-raised"
                 }`}
               >
                 {o.label}
@@ -322,7 +322,7 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
     <button
       type="button"
       onClick={onClick}
-      className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+      className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
     >
       {children}
     </button>
@@ -363,9 +363,9 @@ function QuestionStep(props: {
         {answered && (
           <div aria-live="polite" className="mt-1">
           <RiseIn>
-            <div className={`rounded-2xl border-l-4 bg-zinc-900 px-4 py-3 ${right ? "border-emerald-500" : "border-rose-500"}`}>
-              <p className={`font-semibold ${right ? "text-emerald-400" : "text-rose-400"}`}>{right ? "Correct." : "Not quite."}</p>
-              <p className="mt-1 leading-snug text-zinc-200">{q.explanation}</p>
+            <div className={`rounded-2xl border-l-4 bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
+              <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
+              <p className="mt-1 leading-snug text-ink">{q.explanation}</p>
             </div>
             <PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>
           </RiseIn>
@@ -391,14 +391,14 @@ function Summary({
     return (
       <main className="flex flex-col gap-4 px-4 pt-10 pb-6">
         <h1 className="text-2xl font-semibold">{doneToday ? "Today\u2019s set is done" : "Nothing due today"}</h1>
-        <p className="text-zinc-400">Come back tomorrow for your reviews.</p>
+        <p className="text-muted">Come back tomorrow for your reviews.</p>
         {streak > 0 && <p className="text-lg">Streak: {streak} day{streak === 1 ? "" : "s"}</p>}
         {extra.length > 0 && (
           <PrimaryButton onClick={onPracticeMore}>
             Practice {extra.length} more
           </PrimaryButton>
         )}
-        <Link href="/" className="text-zinc-300 underline underline-offset-2">
+        <Link href="/" className="text-ink underline underline-offset-2">
           Home
         </Link>
       </main>
@@ -423,30 +423,30 @@ function Summary({
       <Bro reaction={BRO_SET_COMPLETE} size={96} />
       <h1 className="text-2xl font-semibold">{session.review ? "Review complete" : "Set complete"}</h1>
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-zinc-800 p-4">
-          <p className="text-xs uppercase tracking-wider text-zinc-500">Score</p>
+        <div className="rounded-2xl border border-line p-4">
+          <p className="text-xs uppercase tracking-wider text-muted">Score</p>
           <p className="mt-1 text-3xl font-semibold">
             <CountUp value={points} />
-            <span className="text-lg text-zinc-500">/{max}</span>
+            <span className="text-lg text-muted">/{max}</span>
           </p>
         </div>
-        <div className="rounded-2xl border border-zinc-800 p-4">
-          <p className="text-xs uppercase tracking-wider text-zinc-500">Streak</p>
+        <div className="rounded-2xl border border-line p-4">
+          <p className="text-xs uppercase tracking-wider text-muted">Streak</p>
           <p className="mt-1 text-3xl font-semibold">
             <CountUp value={streak} />
-            <span className="text-lg text-zinc-500"> day{streak === 1 ? "" : "s"}</span>
+            <span className="text-lg text-muted"> day{streak === 1 ? "" : "s"}</span>
           </p>
         </div>
       </div>
       <section>
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Accuracy by type</h2>
-        <p className="mt-1 text-xs text-zinc-500">A case counts as correct when classify and decide are both right.</p>
+        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Accuracy by type</h2>
+        <p className="mt-1 text-xs text-muted">A case counts as correct when classify and decide are both right.</p>
         <ul className="mt-3 flex flex-col gap-3">
           {[...byType.entries()].map(([type, row]) => (
             <li key={type}>
               <div className="flex justify-between text-sm">
                 <span className="capitalize">{type.replace(/-/g, " ")}</span>
-                <span className="text-zinc-400">
+                <span className="text-muted">
                   {row.right}/{row.n}
                 </span>
               </div>
@@ -459,7 +459,7 @@ function Summary({
       </section>
       <Link
         href="/"
-        className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-700 text-lg font-medium active:bg-zinc-900"
+        className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
       >
         Done
       </Link>

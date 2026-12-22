@@ -15,10 +15,10 @@ interface Props {
 }
 
 const STATUS: Record<CaseStatus, { label: string; className: string }> = {
-  new: { label: "New", className: "border-zinc-700 text-zinc-400" },
-  right: { label: "Last: right", className: "border-emerald-800 text-emerald-300" },
-  wrong: { label: "Last: wrong", className: "border-rose-900 text-rose-300" },
-  danger: { label: "Confident and wrong", className: "border-red-800 bg-red-950/50 text-red-300" },
+  new: { label: "New", className: "border-line text-muted" },
+  right: { label: "Last: right", className: "border-primary/50 text-primary" },
+  wrong: { label: "Last: wrong", className: "border-danger/50 text-danger" },
+  danger: { label: "Confident and wrong", className: "border-danger/50 bg-danger/15 text-danger" },
 };
 
 /** Browse case library: filter by pack, tap a case to study it. Static list; progress fills in after mount. */
@@ -44,18 +44,18 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
 
   return (
     <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
+      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         Home
       </Link>
       <div>
-        <SharedTarget path="/browse" className="w-fit text-sm font-medium uppercase tracking-widest text-amber-500">
+        <SharedTarget path="/browse" className="w-fit text-sm font-medium uppercase tracking-widest text-primary">
           Browse
         </SharedTarget>
         <h1 className="mt-1 text-2xl font-semibold leading-tight">References and every case.</h1>
       </div>
 
       <section aria-labelledby="references">
-        <h2 id="references" className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+        <h2 id="references" className="text-sm font-medium uppercase tracking-wider text-muted">
           Classification references
         </h2>
         <ul className="mt-2 grid gap-2">
@@ -63,13 +63,13 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
             <li key={r.slug}>
               <Link
                 href={referenceHref(r.slug)}
-                className="press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-zinc-700 px-4 py-2 active:bg-zinc-900"
+                className="press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2 active:bg-raised"
               >
                 <span>
                   <span className="font-medium">{r.system}</span>
-                  <span className="block text-sm text-zinc-400">Criteria, pearls, pitfalls, sources</span>
+                  <span className="block text-sm text-muted">Criteria, pearls, pitfalls, sources</span>
                 </span>
-                <span aria-hidden className="text-xl text-amber-500">›</span>
+                <span aria-hidden className="text-xl text-primary">›</span>
               </Link>
             </li>
           ))}
@@ -77,8 +77,8 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
       </section>
 
       <div>
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Cases</h2>
-        <p className="mt-1 text-zinc-400">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Cases</h2>
+        <p className="mt-1 text-muted">
           Tap a case to study the film, then reveal the answers, science card and pearl. Studying here does not
           count as an attempt.
         </p>
@@ -95,10 +95,10 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
               aria-pressed={on}
               onClick={() => choose(id)}
               className={`min-h-11 shrink-0 rounded-full border px-4 text-sm ${
-                on ? "border-amber-500 bg-amber-500 font-semibold text-zinc-950" : "border-zinc-700 bg-zinc-900 text-zinc-200"
+                on ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
               }`}
             >
-              {p ? p.title : "All"} <span className={on ? "text-zinc-800" : "text-zinc-500"}>{count(id)}</span>
+              {p ? p.title : "All"} <span className={on ? "text-on-primary" : "text-muted"}>{count(id)}</span>
             </button>
           );
         })}
@@ -109,8 +109,8 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
         if (list.length === 0) return null;
         return (
           <section key={p.id} aria-labelledby={`pack-${p.id}`}>
-            <h2 id={`pack-${p.id}`} className="text-sm font-medium uppercase tracking-wider text-zinc-500">
-              {p.title} <span className="normal-case tracking-normal text-zinc-600">· {p.system}</span>
+            <h2 id={`pack-${p.id}`} className="text-sm font-medium uppercase tracking-wider text-muted">
+              {p.title} <span className="normal-case tracking-normal text-muted">· {p.system}</span>
             </h2>
             <ul className="mt-2 flex flex-col gap-2">
               {list.map((item) => (
@@ -130,14 +130,14 @@ function CaseRow({ item, showStatus }: { item: BrowseItem; showStatus: boolean }
     <li>
       <Link
         href={studyHref(item.id)}
-        className="press flex min-h-16 flex-col gap-2 rounded-2xl border border-zinc-800 px-4 py-3 active:bg-zinc-900"
+        className="press flex min-h-16 flex-col gap-2 rounded-2xl border border-line px-4 py-3 active:bg-raised"
       >
-        <span className="leading-snug text-zinc-100">{item.teaser}</span>
+        <span className="leading-snug text-ink">{item.teaser}</span>
         <span className="flex flex-wrap items-center gap-2 text-xs">
           <Difficulty level={item.difficulty} />
           {showStatus && <span className={`rounded-full border px-2 py-0.5 ${s.className}`}>{s.label}</span>}
           {item.pendingImage && (
-            <span className="rounded-full border border-dashed border-zinc-700 px-2 py-0.5 text-zinc-500">Image pending</span>
+            <span className="rounded-full border border-dashed border-line px-2 py-0.5 text-muted">Image pending</span>
           )}
         </span>
       </Link>
@@ -149,9 +149,9 @@ const DIFFICULTY = ["", "Obvious", "Standard", "Subtle"];
 
 function Difficulty({ level }: { level: 1 | 2 | 3 }) {
   return (
-    <span className="flex items-center gap-1 text-zinc-400" aria-label={`Difficulty: ${DIFFICULTY[level]}`}>
+    <span className="flex items-center gap-1 text-muted" aria-label={`Difficulty: ${DIFFICULTY[level]}`}>
       {[1, 2, 3].map((n) => (
-        <span key={n} aria-hidden className={`h-1.5 w-3 rounded-full ${n <= level ? "bg-amber-500" : "bg-zinc-700"}`} />
+        <span key={n} aria-hidden className={`h-1.5 w-3 rounded-full ${n <= level ? "bg-accent" : "bg-line"}`} />
       ))}
       <span aria-hidden className="ml-1">{DIFFICULTY[level]}</span>
     </span>

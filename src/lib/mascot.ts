@@ -14,7 +14,7 @@ export interface BroReaction {
   screenShake?: boolean;
 }
 
-/** Home screen idle: shoulder press with a bone overhead. */
+/** Idle: shoulder press with a bone overhead. Not on screen since Home was cut to one phone screen. */
 export const BRO_IDLE: BroReaction = { pose: "press", line: "Ready?" };
 
 /**

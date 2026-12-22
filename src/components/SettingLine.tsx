@@ -7,16 +7,16 @@ import { SETTING_LABEL, type DecideMode } from "@/lib/field";
  */
 export function SettingLine({ mode, note }: { mode: DecideMode; note?: string }) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-zinc-800 px-4 py-1 text-sm">
+    <div className="flex flex-col gap-1 rounded-xl border border-line px-4 py-1 text-sm">
       <div className="flex min-h-11 items-center justify-between gap-3">
-        <span className="text-zinc-400">
-          Setting <span className="font-medium text-zinc-100">{SETTING_LABEL[mode]}</span>
+        <span className="text-muted">
+          Setting <span className="font-medium text-ink">{SETTING_LABEL[mode]}</span>
         </span>
-        <Link href="/settings" className="shrink-0 py-3 text-zinc-300 underline underline-offset-2">
+        <Link href="/settings" className="shrink-0 py-3 text-ink underline underline-offset-2">
           Change in Settings
         </Link>
       </div>
-      {note && <p className="pb-1 leading-snug text-zinc-500">{note}</p>}
+      {note && <p className="pb-1 leading-snug text-muted">{note}</p>}
     </div>
   );
 }
@@ -24,8 +24,8 @@ export function SettingLine({ mode, note }: { mode: DecideMode; note?: string })
 /** The rural scenario, shown above a rural decide question. */
 export function RuralSetting({ setting }: { setting: string }) {
   return (
-    <p className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm leading-snug text-zinc-300">
-      <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-500">Rural setting</span>
+    <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-snug text-ink">
+      <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Rural setting</span>
       {setting}
     </p>
   );

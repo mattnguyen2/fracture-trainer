@@ -127,29 +127,29 @@ function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode
   return (
     <main className="px-4 pt-6 pb-6">
       <RiseIn className="flex flex-col gap-5">
-        <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
+        <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
           Home
         </Link>
         <div>
-          <SharedTarget path="/rounds" className="w-fit text-sm font-medium uppercase tracking-widest text-amber-500">Rounds</SharedTarget>
+          <SharedTarget path="/rounds" className="w-fit text-sm font-medium uppercase tracking-widest text-primary">Rounds</SharedTarget>
           <h1 className="mt-1 text-2xl font-semibold leading-tight">Quick fire, like questions on rounds.</h1>
         </div>
         <SettingLine
           mode={mode}
           note={mode !== "standard" && someStandardOnly ? "A few cases have no rural version yet. They ask the standard clinical question." : undefined}
         />
-        <ul className="flex flex-col gap-2 text-zinc-300">
+        <ul className="flex flex-col gap-2 text-ink">
           <li>{count} cases, mixed across fracture types.</li>
           <li>{CALLS[mode]}</li>
           <li>Aim for {SOFT_LIMIT_SECONDS} seconds a case. The clock never locks you out.</li>
           <li>No feedback until the end. Then review any case in full.</li>
         </ul>
-        <p className="text-sm text-zinc-500">Rounds is practice only. It does not change your daily set or streak.</p>
+        <p className="text-sm text-muted">Rounds is practice only. It does not change your daily set or streak.</p>
         <button
           type="button"
           onClick={onStart}
           disabled={count === 0}
-          className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400 disabled:opacity-40"
+          className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-40"
         >
           Start Rounds
         </button>
@@ -208,7 +208,7 @@ function CaseScreen({
 
   return (
     <main className="flex flex-col gap-3 px-4 pt-4 pb-6">
-      <div className="flex items-center justify-between text-sm text-zinc-400">
+      <div className="flex items-center justify-between text-sm text-muted">
         <button type="button" onClick={onQuit} className="min-h-11 py-3 underline underline-offset-2">
           Quit
         </button>
@@ -217,7 +217,7 @@ function CaseScreen({
         </span>
       </div>
       <SoftTimer />
-      <section className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3">
+      <section className="rounded-xl border border-line bg-surface px-4 py-3">
         <p className="leading-snug">{c.history}</p>
       </section>
       <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
@@ -246,13 +246,13 @@ function SoftTimer() {
   const frac = Math.max(0, left / SOFT_LIMIT_SECONDS);
   return (
     <div className="flex items-center gap-3" role="timer" aria-label="Soft timer, 45 seconds per case">
-      <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-800">
+      <div className="h-2 flex-1 overflow-hidden rounded-full bg-raised">
         <div
-          className={`h-2 rounded-full transition-transform duration-250 ease-linear motion-reduce:transition-none ${over ? "bg-rose-500" : left < 10 ? "bg-amber-400" : "bg-amber-500"}`}
+          className={`h-2 rounded-full transition-transform duration-250 ease-linear motion-reduce:transition-none ${over ? "bg-danger" : left < 10 ? "bg-accent" : "bg-primary"}`}
           style={{ transform: over ? "none" : `translateX(${(frac - 1) * 100}%)` }}
         />
       </div>
-      <span className={`w-20 text-right text-sm tabular-nums ${over ? "text-rose-400" : "text-zinc-400"}`}>
+      <span className={`w-20 text-right text-sm tabular-nums ${over ? "text-danger" : "text-muted"}`}>
         {over ? `+${Math.floor(-left)}s over` : `${Math.ceil(left)}s`}
       </span>
     </div>
@@ -297,12 +297,12 @@ function Summary({
       {fresh && s.casesCorrect * 2 >= s.cases && <Celebration />}
       <RiseIn className="flex flex-col gap-5">
         <div>
-          <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Rounds complete</p>
+          <p className="text-sm font-medium uppercase tracking-widest text-primary">Rounds complete</p>
           <p className="mt-1 text-4xl font-semibold tabular-nums">
             <CountUp value={s.casesCorrect} />
-            <span className="text-xl text-zinc-500">/{s.cases} cases right</span>
+            <span className="text-xl text-muted">/{s.cases} cases right</span>
           </p>
-          <p className="mt-1 text-sm text-zinc-500">A case is right when every answer on it is right.</p>
+          <p className="mt-1 text-sm text-muted">A case is right when every answer on it is right.</p>
         </div>
 
         <div className={`grid gap-2 text-center ${s.standard.asked && s.rural.asked ? "grid-cols-2" : "grid-cols-3"}`}>
@@ -313,24 +313,24 @@ function Summary({
         </div>
 
         <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Score card</h2>
-          <pre className="whitespace-pre-wrap rounded-2xl border border-zinc-800 bg-zinc-900 p-4 font-sans text-sm leading-relaxed text-zinc-200 [overflow-wrap:anywhere]">
+          <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Score card</h2>
+          <pre className="whitespace-pre-wrap rounded-2xl border border-line bg-surface p-4 font-sans text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">
             {text}
           </pre>
           <button
             type="button"
             onClick={share}
-            className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+            className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
           >
             Share score
           </button>
-          <p aria-live="polite" className="min-h-5 text-center text-sm text-zinc-400">
+          <p aria-live="polite" className="min-h-5 text-center text-sm text-muted">
             {status}
           </p>
         </section>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Review</h2>
+          <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Review</h2>
           <ol className="flex flex-col gap-3">
             {records.map((r, i) => (
               <CaseResultCard key={r.caseId} index={i} r={r} c={byId.get(r.caseId)!} />
@@ -341,13 +341,13 @@ function Summary({
         <button
           type="button"
           onClick={onNewRound}
-          className="min-h-14 rounded-2xl border border-zinc-700 px-6 text-lg font-medium active:bg-zinc-900"
+          className="min-h-14 rounded-2xl border border-line px-6 text-lg font-medium active:bg-raised"
         >
           New round
         </button>
         <Link
           href="/"
-          className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-800 text-zinc-300 active:bg-zinc-900"
+          className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-ink active:bg-raised"
         >
           Home
         </Link>
@@ -360,10 +360,10 @@ const score = (t: Tally) => `${t.right}/${t.asked}`;
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-2xl border border-zinc-800 px-2 py-3">
-      <p className="text-xs uppercase tracking-wider text-zinc-500">{label}</p>
+    <div className="rounded-2xl border border-line px-2 py-3">
+      <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
       <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
-      {sub && <p className="text-xs text-rose-400">{sub}</p>}
+      {sub && <p className="text-xs text-danger">{sub}</p>}
     </div>
   );
 }
@@ -371,28 +371,28 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Case }) {
   const questions = roundQuestions(c, r.mode);
   return (
-    <li className="rounded-2xl border border-zinc-800 p-4">
+    <li className="rounded-2xl border border-line p-4">
       <div className="flex items-baseline justify-between gap-3">
         <span className="font-semibold">
           {index + 1}. {c.classificationSystem} <span aria-hidden>{caseGlyph(r)}</span>
         </span>
-        <span className={`shrink-0 text-sm tabular-nums ${r.seconds > SOFT_LIMIT_SECONDS ? "text-rose-400" : "text-zinc-400"}`}>
+        <span className={`shrink-0 text-sm tabular-nums ${r.seconds > SOFT_LIMIT_SECONDS ? "text-danger" : "text-muted"}`}>
           {r.seconds}s
         </span>
       </div>
-      <p className="mt-1 text-sm text-zinc-400">{teaserOf(c.history)}</p>
+      <p className="mt-1 text-sm text-muted">{teaserOf(c.history)}</p>
       <dl className="mt-3 flex flex-col gap-2 text-sm">
         {questions.map((q, k) => {
           const right = r.correct[k];
           return (
             <div key={k}>
-              <dt className="text-xs uppercase tracking-wider text-zinc-500">{stepLabel(r.mode, k + 1)}</dt>
+              <dt className="text-xs uppercase tracking-wider text-muted">{stepLabel(r.mode, k + 1)}</dt>
               <dd className="mt-0.5 flex gap-2">
-                <span className={right ? "text-emerald-400" : "text-rose-400"}>{right ? "✓" : "✗"}</span>
+                <span className={right ? "text-primary" : "text-danger"}>{right ? "✓" : "✗"}</span>
                 <span>
-                  <span className={right ? "" : "text-zinc-400 line-through"}>{q.options[r.answers[k]]}</span>
+                  <span className={right ? "" : "text-muted line-through"}>{q.options[r.answers[k]]}</span>
                   <span className="sr-only">{right ? " (correct)" : " (your answer, incorrect)"}</span>
-                  {!right && <span className="block text-zinc-100">{q.options[q.correctIndex]}</span>}
+                  {!right && <span className="block text-ink">{q.options[q.correctIndex]}</span>}
                 </span>
               </dd>
             </div>
@@ -400,11 +400,11 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
         })}
       </dl>
       <details className="mt-3">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Why</summary>
-        <div className="mt-2 flex flex-col gap-2 text-sm text-zinc-300">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Why</summary>
+        <div className="mt-2 flex flex-col gap-2 text-sm text-ink">
           {questions.map((q, k) => (
             <p key={k}>
-              <span className="block text-xs uppercase tracking-wider text-zinc-500">{stepLabel(r.mode, k + 1)}</span>
+              <span className="block text-xs uppercase tracking-wider text-muted">{stepLabel(r.mode, k + 1)}</span>
               {q.explanation}
             </p>
           ))}
@@ -412,7 +412,7 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
       </details>
       <Link
         href={revealHref(r)}
-        className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-zinc-700 text-sm font-medium active:bg-zinc-900"
+        className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
       >
         Review case: film, science card, pearl
       </Link>

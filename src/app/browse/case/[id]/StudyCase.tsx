@@ -36,7 +36,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
 
   return (
     <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
-      <div className="flex items-center justify-between gap-3 text-sm text-zinc-400">
+      <div className="flex items-center justify-between gap-3 text-sm text-muted">
         <Link href={browseHref(c.pack)} className="min-h-11 py-3 underline underline-offset-2">
           {pack.title} cases
         </Link>
@@ -45,8 +45,8 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         </span>
       </div>
 
-      <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
-        <p className="text-xs uppercase tracking-wider text-zinc-500">History</p>
+      <section className="rounded-xl border border-line bg-surface p-4">
+        <p className="text-xs uppercase tracking-wider text-muted">History</p>
         <p className="mt-1 text-lg leading-snug">{c.history}</p>
       </section>
 
@@ -57,7 +57,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           {reference && (
             <Link
               href={reference.href}
-              className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-700 px-4 text-center font-medium active:bg-zinc-900"
+              className="flex min-h-14 items-center justify-center rounded-2xl border border-line px-4 text-center font-medium active:bg-raised"
             >
               {reference.system} reference: criteria, pearls, pitfalls
             </Link>
@@ -67,17 +67,17 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
       ) : (
         <>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
-          <p className="text-sm text-zinc-400">Make your read first: where is it, what class, what next?</p>
+          <p className="text-sm text-muted">Make your read first: where is it, what class, what next?</p>
           <button
             type="button"
             onClick={reveal}
-            className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+            className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
           >
             Show answers and reveal
           </button>
           <Link
             href={`/learn?review=${encodeURIComponent(c.id)}`}
-            className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-700 text-lg font-medium active:bg-zinc-900"
+            className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
           >
             Quiz me on this case
           </Link>
@@ -89,7 +89,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           <Link
             href={studyHref(position.prev)}
             prefetch
-            className="press flex min-h-12 items-center justify-center rounded-xl border border-zinc-800 text-sm active:bg-zinc-900"
+            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
           >
             ‹ Previous case
           </Link>
@@ -100,7 +100,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           <Link
             href={studyHref(position.next)}
             prefetch
-            className="press flex min-h-12 items-center justify-center rounded-xl border border-zinc-800 text-sm active:bg-zinc-900"
+            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
           >
             Next case ›
           </Link>

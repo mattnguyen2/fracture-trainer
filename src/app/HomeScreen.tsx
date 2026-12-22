@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { Bro } from "@/components/Bro";
+import { TopBar } from "@/components/Menu";
 import { APP_NAME } from "@/lib/brand";
-import { BRO_IDLE } from "@/lib/mascot";
 import { departFrom, useCardEntrance, useSwapIn } from "@/lib/motion";
 import type { CaseSummary, PackSummary, Summary } from "@/lib/dashboard";
-import { Bar, Flame, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
+import { streakPill } from "@/lib/nav";
+import { Flame, SectionTitle } from "@/components/ProgressParts";
 import { Skeleton } from "@/components/Skeleton";
 import { useSummary } from "@/components/useSummary";
 
@@ -16,11 +16,11 @@ interface Props {
   packs: PackSummary[];
 }
 
-const MODES: { name: string; blurb: string; href?: string }[] = [
-  { name: "Walkthrough", blurb: "One patient from first look to outcome, setting by setting", href: "/walkthrough" },
-  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds" },
-  { name: "Browse", blurb: "Classification references and every case", href: "/browse" },
-  { name: "Compare", blurb: "Two films, one question", href: "/compare" },
+const MODES: { name: string; blurb: string; href: string; edge: string; tint: string }[] = [
+  { name: "Walkthrough", blurb: "One patient from first look to outcome, setting by setting", href: "/walkthrough", edge: "border-l-primary", tint: "text-primary" },
+  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds", edge: "border-l-accent", tint: "text-accent" },
+  { name: "Browse", blurb: "Classification references and every case", href: "/browse", edge: "border-l-sky", tint: "text-sky" },
+  { name: "Compare", blurb: "Two films, one question", href: "/compare", edge: "border-l-violet", tint: "text-violet" },
 ];
 
 /** Home screen (specs/case-flow.md §6). Static shell; progress fills in after mount. */
@@ -33,129 +33,36 @@ export function HomeScreen({ cases, packs }: Props) {
   const labelOf = (type: string) => s?.byType.find((r) => r.fractureType === type)?.label ?? type;
 
   return (
-    <main ref={mainRef} className="flex flex-1 flex-col gap-7 px-4 pt-6 pb-6">
-      <header className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium uppercase tracking-widest text-amber-500">{APP_NAME}</p>
-          <h1 className="mt-1 text-2xl font-semibold leading-tight">Read the film. Name the pattern. Make the call.</h1>
-        </div>
-        <Link
-          href="/dashboard"
-          aria-label={s ? `Streak ${s.streak} days. Open progress` : "Open progress"}
-          className="flex min-h-12 min-w-12 shrink-0 items-center gap-1 rounded-2xl border border-zinc-800 px-3 active:bg-zinc-900"
-        >
-          <Flame lit={!!s && s.streak > 0} />
-          <span className="text-lg font-semibold tabular-nums">{s ? s.streak : "\u00a0"}</span>
-        </Link>
+    <main ref={mainRef} className="flex flex-1 flex-col gap-5 px-4 pt-2 pb-4">
+      <header>
+        <TopBar>
+          <p className="text-sm font-medium uppercase tracking-widest text-primary">{APP_NAME}</p>
+        </TopBar>
+        <h1 className="mt-1 text-2xl font-semibold leading-tight">Read the film. Name the pattern. Make the call.</h1>
       </header>
-
-      <Bro reaction={BRO_IDLE} size={84} className="-mb-2" />
 
       <TodayCard s={s} labelOf={labelOf} />
 
-      {s && s.dangerZone.length > 0 && (
-        <Link
-          href="/dashboard#danger-zone"
-          className="flex min-h-14 items-center justify-between rounded-2xl border border-red-900/70 bg-red-950/40 px-4 active:bg-red-950/70"
-        >
-          <span>
-            <span className="font-semibold text-red-300">{s.dangerZone.length}</span> confident and wrong
-          </span>
-          <span className="text-sm text-red-300">Review</span>
-        </Link>
-      )}
-
       <section>
         <SectionTitle>Modes</SectionTitle>
-        <ul ref={modesRef} className="mt-3 grid gap-2">
-          {MODES.map((m) => {
-            const label = (
-              <span className="min-w-0 flex-1">
-                <span data-shared-title className="block w-fit font-medium text-zinc-200">{m.name}</span>
-                <span className="block text-sm leading-snug">{m.blurb}</span>
-              </span>
-            );
-            return (
+        <ul ref={modesRef} className="mt-2 grid grid-cols-2 gap-2">
+          {MODES.map((m) => (
               <li key={m.name}>
-                {m.href ? (
-                  <Link
-                    href={m.href}
-                    onClick={(e) => departFrom(e.currentTarget, m.href!)}
-                    className="press flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-700 px-4 py-3 text-zinc-400 active:bg-zinc-900"
-                  >
-                    {label}
-                    <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>
-                  </Link>
-                ) : (
-                  <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-800 px-4 py-3 text-zinc-400">
-                    {label}
-                    <span className="shrink-0 text-xs uppercase tracking-wider">Coming soon</span>
-                  </div>
-                )}
+                <Link
+                  href={m.href}
+                  onClick={(e) => departFrom(e.currentTarget, m.href)}
+                  className={`press block h-full rounded-2xl border border-l-4 border-line bg-surface px-3 py-2.5 text-muted active:bg-raised ${m.edge}`}
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    <span data-shared-title className="block w-fit font-medium text-ink">{m.name}</span>
+                    <span aria-hidden className={`shrink-0 text-xl leading-none ${m.tint}`}>›</span>
+                  </span>
+                  <span className="mt-0.5 block text-sm leading-snug">{m.blurb}</span>
+                </Link>
               </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section>
-        <div className="flex items-baseline justify-between">
-          <SectionTitle>Accuracy by type</SectionTitle>
-          <Link href="/dashboard" className="-my-1 min-h-11 py-3 text-sm text-zinc-300 underline underline-offset-2">
-            Progress
-          </Link>
-        </div>
-        <ul data-swap className="mt-2 flex flex-col gap-3">
-          {(s?.byType ?? []).map((row) => (
-            <TypeAccuracy key={row.fractureType} row={row} compact />
           ))}
         </ul>
-        {!s && (
-          <div className="mt-2 flex flex-col gap-3" aria-hidden>
-            {packs.map((p) => (
-              <Skeleton key={p.id} className="h-[34px]" />
-            ))}
-          </div>
-        )}
       </section>
-
-      <section>
-        <SectionTitle>Packs</SectionTitle>
-        <ul className="mt-3 divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
-          {packs.map((p) => {
-            const row = s?.packs.find((x) => x.id === p.id);
-            const total = row?.total ?? cases.filter((c) => c.pack === p.id).length;
-            return (
-              <li key={p.id} className="px-4 py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <span>
-                    {p.title} <span className="text-zinc-400">· {p.system}</span>
-                  </span>
-                  <span className="shrink-0 text-sm tabular-nums text-zinc-400">
-                    {row ? `${row.seen}/${total}` : `${total}`} seen
-                  </span>
-                </div>
-                {row && row.seen > 0 && (
-                  <div className="mt-2">
-                    <Bar value={row.seen / total} label={`${p.title} cases seen`} />
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-
-      <Link
-        href="/settings"
-        className="press flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 text-zinc-300 active:bg-zinc-900"
-      >
-        <span>
-          Settings <span className="block text-sm text-zinc-500">Setting, export or import your progress</span>
-        </span>
-        <span aria-hidden className="text-xl text-zinc-500">›</span>
-      </Link>
     </main>
   );
 }
@@ -189,25 +96,46 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
     }
   }
   return (
-    <section className="rounded-3xl border border-zinc-800 bg-zinc-900 p-4">
-      <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">Today</p>
+    <section className="rounded-3xl border border-line bg-surface p-4">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs font-medium uppercase tracking-wider text-muted">Today</p>
+        <StreakPill s={s} />
+      </div>
       <p className="mt-1 text-xl font-semibold" aria-live="polite">
-        {s ? <span data-swap className="block">{status}</span> : <Skeleton className="h-7 w-40 bg-zinc-800" />}
+        {s ? <span data-swap className="block">{status}</span> : <Skeleton className="h-7 w-40 bg-raised" />}
       </p>
-      <p className="mt-1 min-h-12 text-zinc-300">
-        {s ? <span data-swap className="block">{detail}</span> : <Skeleton className="h-5 w-3/4 bg-zinc-800" />}
+      <p className="mt-1 min-h-12 text-ink">
+        {s ? <span data-swap className="block">{detail}</span> : <Skeleton className="h-5 w-3/4 bg-raised" />}
       </p>
       <Link
         href="/learn"
         onClick={(e) => departFrom(e.currentTarget.closest("section")!, "/learn")}
         className={`press mt-3 flex min-h-14 items-center justify-center rounded-2xl px-6 text-lg font-semibold ${
           t?.done
-            ? "border border-zinc-700 text-zinc-100 active:bg-zinc-800"
-            : "bg-amber-500 text-zinc-950 active:bg-amber-400"
+            ? "border border-line text-ink active:bg-raised"
+            : "bg-primary text-on-primary active:bg-primary-press"
         }`}
       >
         {cta}
       </Link>
     </section>
+  );
+}
+
+/** The one streak element on home. 36px tall to look at, 44px to tap. */
+function StreakPill({ s }: { s: Summary | null }) {
+  if (!s) return <Skeleton className="h-9 w-36 rounded-full bg-raised" />;
+  const { label, cue } = streakPill(s.streak, s.today.done);
+  return (
+    <Link
+      href="/dashboard"
+      data-swap
+      className="press relative flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-raised pr-3 pl-2 after:absolute after:-inset-1 active:bg-line"
+    >
+      <Flame lit={s.streak > 0} />
+      <span className="font-bold tabular-nums text-ink">{label}</span>
+      {cue && <span className="text-xs text-muted">{cue}</span>}
+      <span className="sr-only">Open progress</span>
+    </Link>
   );
 }

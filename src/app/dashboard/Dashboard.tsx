@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TopBar } from "@/components/Menu";
 import { reviewHref, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
 import { daysBetween } from "@/lib/dates";
 import { Bar, Flame, pct, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
@@ -19,9 +20,11 @@ export function Dashboard({ cases, packs }: Props) {
 
   return (
     <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-300 underline underline-offset-2">
-        Home
-      </Link>
+      <TopBar>
+        <Link href="/" className="min-h-11 py-3 text-sm text-ink underline underline-offset-2">
+          Home
+        </Link>
+      </TopBar>
       <h1 className="-mt-4 text-2xl font-semibold">Progress</h1>
 
       {!s ? (
@@ -42,18 +45,18 @@ export function Dashboard({ cases, packs }: Props) {
               <span className="flex items-center gap-1">
                 <Flame lit={s.streak > 0} />
                 {s.streak}
-                <span className="text-base font-normal text-zinc-400">day{s.streak === 1 ? "" : "s"}</span>
+                <span className="text-base font-normal text-muted">day{s.streak === 1 ? "" : "s"}</span>
               </span>
             </Stat>
             <Stat label="Due today">{s.dueToday}</Stat>
             <Stat label="Cases seen">
               {s.casesSeen}
-              <span className="text-base font-normal text-zinc-400">/{s.totalCases}</span>
+              <span className="text-base font-normal text-muted">/{s.totalCases}</span>
             </Stat>
             <Stat label="Accuracy">
-              {s.overallAccuracy === null ? <span className="text-zinc-500">–</span> : pct(s.overallAccuracy)}
+              {s.overallAccuracy === null ? <span className="text-muted">–</span> : pct(s.overallAccuracy)}
               {s.totalAttempts > 0 && (
-                <span className="block text-xs font-normal text-zinc-400">
+                <span className="block text-xs font-normal text-muted">
                   over {s.totalAttempts} attempt{s.totalAttempts === 1 ? "" : "s"}
                 </span>
               )}
@@ -64,7 +67,7 @@ export function Dashboard({ cases, packs }: Props) {
 
           <section>
             <SectionTitle>Accuracy by type</SectionTitle>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-sm text-muted">
               A case counts as correct when classify and decide are both right. Percentages show after 5 attempts.
             </p>
             <ul className="mt-3 flex flex-col gap-4">
@@ -85,9 +88,9 @@ export function Dashboard({ cases, packs }: Props) {
                 <li key={p.id}>
                   <div className="flex justify-between">
                     <span>
-                      {p.title} <span className="text-zinc-400">· {p.system}</span>
+                      {p.title} <span className="text-muted">· {p.system}</span>
                     </span>
-                    <span className="tabular-nums text-zinc-300">
+                    <span className="tabular-nums text-ink">
                       {p.seen}/{p.total}
                     </span>
                   </div>
@@ -99,19 +102,19 @@ export function Dashboard({ cases, packs }: Props) {
             </ul>
           </section>
 
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-muted">
             Progress is stored on this device only. Your answers and scores are never sent anywhere.
           </p>
         </RiseIn>
       )}
       <Link
         href="/settings"
-        className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 text-zinc-300 active:bg-zinc-900"
+        className="flex min-h-14 items-center justify-between rounded-2xl border border-line px-4 text-ink active:bg-raised"
       >
         <span>
-          Settings <span className="block text-sm text-zinc-500">Export or import your progress</span>
+          Settings <span className="block text-sm text-muted">Export or import your progress</span>
         </span>
-        <span aria-hidden className="text-xl text-zinc-500">›</span>
+        <span aria-hidden className="text-xl text-muted">›</span>
       </Link>
     </main>
   );
@@ -119,8 +122,8 @@ export function Dashboard({ cases, packs }: Props) {
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-zinc-800 p-4">
-      <p className="text-xs uppercase tracking-wider text-zinc-400">{label}</p>
+    <div className="rounded-2xl border border-line p-4">
+      <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
       <div className="mt-1 text-3xl font-semibold tabular-nums">{children}</div>
     </div>
   );
@@ -137,7 +140,7 @@ function Targeting({ s }: { s: Summary }) {
     const leading = s.today.leadType === w.fractureType;
     body = (
       <>
-        <span className="font-semibold text-zinc-100">{w.label}</span> is your weakest type ({score}
+        <span className="font-semibold text-ink">{w.label}</span> is your weakest type ({score}
         {w.accuracy === null ? " so far" : ""}).{" "}
         {leading
           ? "New cases in your next set lead with it."
@@ -148,9 +151,9 @@ function Targeting({ s }: { s: Summary }) {
     );
   }
   return (
-    <section className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4">
+    <section className="rounded-2xl border border-accent/40 bg-accent/5 p-4">
       <SectionTitle>Weakness targeting</SectionTitle>
-      <p className="mt-2 text-zinc-300">{body}</p>
+      <p className="mt-2 text-ink">{body}</p>
     </section>
   );
 }
@@ -163,22 +166,22 @@ function FieldAccuracy({ s }: { s: Summary }) {
   return (
     <section>
       <SectionTitle>Rural setting accuracy</SectionTitle>
-      <p className="mt-1 text-sm text-zinc-400">
+      <p className="mt-1 text-sm text-muted">
         Rural decide attempts (Rural or Mixed setting), counted separately. {f.variants} case{f.variants === 1 ? " has" : "s have"} a
         rural version so far.
       </p>
       {f.attempts === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-zinc-700 p-4 text-zinc-400">
+        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">
           No rural attempts yet. Choose Rural or Mixed in Settings.
         </p>
       ) : (
         <>
-          <p className="mt-3 text-zinc-300">
+          <p className="mt-3 text-ink">
             {f.accuracy === null ? `${f.correct} of ${f.attempts} correct` : pct(f.accuracy)} overall
             {w && (
               <>
                 {" "}
-                · weakest: <span className="font-semibold text-zinc-100">{w.label}</span>
+                · weakest: <span className="font-semibold text-ink">{w.label}</span>
               </>
             )}
           </p>
@@ -205,11 +208,11 @@ function DangerZone({ s }: { s: Summary }) {
   return (
     <section id="danger-zone" className="scroll-mt-4">
       <SectionTitle>Confident and wrong</SectionTitle>
-      <p className="mt-1 text-sm text-zinc-400">
+      <p className="mt-1 text-sm text-muted">
         Cases you missed while fairly sure or certain. These come back soonest. Tap one to review it now.
       </p>
       {s.dangerZone.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-zinc-700 p-4 text-zinc-400">
+        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">
           None right now.
         </p>
       ) : (
@@ -219,14 +222,14 @@ function DangerZone({ s }: { s: Summary }) {
               <li key={d.caseId}>
                 <Link
                   href={reviewHref([d.caseId])}
-                  className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-red-900/70 bg-red-950/30 px-4 py-3 active:bg-red-950/60"
+                  className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
                 >
                   <span className="min-w-0">
                     <span className="block font-medium">{d.packTitle}</span>
-                    <span className="block text-sm text-zinc-300">{d.teaser}</span>
-                    <span className="mt-0.5 block text-xs text-red-300">{dueLabel(d.dueDate, s.day)}</span>
+                    <span className="block text-sm text-ink">{d.teaser}</span>
+                    <span className="mt-0.5 block text-xs text-danger">{dueLabel(d.dueDate, s.day)}</span>
                   </span>
-                  <span className="shrink-0 text-sm font-medium text-red-300">Review</span>
+                  <span className="shrink-0 text-sm font-medium text-danger">Review</span>
                 </Link>
               </li>
             ))}
@@ -234,7 +237,7 @@ function DangerZone({ s }: { s: Summary }) {
           {s.dangerZone.length > 1 && (
             <Link
               href={reviewHref(s.dangerZone.map((d) => d.caseId))}
-              className="mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-zinc-700 text-lg font-medium active:bg-zinc-900"
+              className="mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
             >
               Review all {s.dangerZone.length}
             </Link>

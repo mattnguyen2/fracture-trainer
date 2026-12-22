@@ -16,7 +16,7 @@ describe("motion", () => {
 
   it("starts every tween inside the reduced-motion check", () => {
     const hooks = src.split("useGSAP(\n").slice(1).map((h) => h.split("\nexport function")[0]);
-    expect(hooks.length).toBe(11);
+    expect(hooks.length).toBe(12);
     for (const h of hooks) {
       const guard = h.indexOf("matchMedia().add(MOTION_OK");
       const tween = h.search(/\.(from|to|fromTo)\(|\.timeline\(|\brise\(/);
