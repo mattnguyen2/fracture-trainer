@@ -1,7 +1,7 @@
 # 3D anatomy identifier: research and spec (2026-12-21)
 
 Research only. No app code, dependency, model file or ATTRIBUTION.md row was added.
-Status: **proposed**, needs Mathew's answers in section 9 before a build session.
+Status: **approved for an ankle pilot build** (decisions in section 9).
 
 ## 1. Recommendation
 
@@ -39,7 +39,7 @@ adult male.
   Whether Open3DModel will follow is unknown.
 - **ShareAlike.** Our edited GLBs must be published under CC BY-SA 4.0. Z-Anatomy's FAQ goes
   further and says an app that integrates the model must share its code. That is their
-  reading, not settled here. The GitHub repo is public but has no LICENSE file.
+  reading, not settled here. The GitHub repo is public and the code is MIT (section 9).
 - **NC parts.** Z-Anatomy credits an inner ear (CC BY-NC-SA) and a kidney (CC BY-NC). Our
   limb regions contain neither.
 - **Attribution.** One ATTRIBUTION.md row per GLB, crediting all three projects, with changes
@@ -83,7 +83,7 @@ teaching point for Garden and are missing, so draw them and label them "drawn fo
 **Growth plates.** A CC BY paper built a shape model from children aged 4 to 18
 ([10.1038/s41598-022-07267-4](https://doi.org/10.1038/s41598-022-07267-4)). It covers pelvis,
 femur and tibia/fibula, has no distal radius, and I found no license stated for the model on
-its [SimTK page](https://simtk.org/projects/paed_ssm). Instead, draw an original distal
+its [SimTK page](https://simtk.org/projects/paed_ssm). Instead, draw an original 2D distal
 radius: epiphysis, physis and metaphysis, with a fracture line for each Salter-Harris type.
 Mark it "schematic, not to scale". Teach no closure ages until sourced. Physeal zones and
 vessels: StatPearls, PMID 32809381 (abstract read only).
@@ -185,8 +185,9 @@ separate decoder files, and our service worker skips .js files outside the build
 
 ## 8. Accuracy, access and pilot acceptance
 
-- AnatomyTOOL marks the upper limb and median nerve models "to be reviewed". An anatomist or
-  faculty reviewer should check each pack's nerve and artery paths before release.
+- AnatomyTOOL marks the upper limb and median nerve models "to be reviewed". A med
+  student reviewer (section 9) checks each pack against a named atlas before release. An
+  anatomist or faculty check is still worth getting for nerve and artery paths.
 - Every "why it matters" line follows the usual 2/3-pass source check. Leg compartments:
   StatPearls lateral compartment, PMID 31335074, is a start; the other three need sources.
 - Show the standard disclaimer. Note that anatomy varies and one model shows one version.
@@ -200,14 +201,15 @@ live; a reviewer has checked the anatomy.
 **Out of scope for v1:** spine, skull, organs, full hand and foot, fracture simulation,
 surgical approaches, AR, left/right anatomical variants, uploads.
 
-## 9. Decisions for Mathew
+## 9. Decisions (Mathew, 2026-12-21)
 
-1. **Accept CC BY-SA 4.0 for the model files?** Recommended: yes. Also choose a license for
-   the app code, given Z-Anatomy's reading in section 2.
-2. ~~Archive the source files and license pages before 2027-01-01?~~ Done 2026-12-21.
-3. **Who reviews the anatomy?** Needed before the pilot ships, not before it is built.
-4. **Growth plate: original drawing in 2D or 3D?** Recommended: 2D first, since the physis is
-   learned on a flat film.
+1. **Model files: CC BY-SA 4.0 accepted.** Our edited GLBs are published under it.
+2. **App code: MIT** (`LICENSE`, scope in `LICENSE-SCOPE.md`). CC BY-SA still applies to the
+   models themselves. Z-Anatomy asks that the app's code be shared; the repo is public.
+3. **Growth plate: original 2D drawing.**
+4. **Reviewer: a med student, to be named later.** Does not block building the pilot. Does
+   block releasing it (section 8).
+5. **Archive:** saved on Mathew's Desktop. Google Drive backup still to do, by Mathew, later.
 
 ## 10. Conflicts with existing files
 
