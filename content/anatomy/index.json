@@ -1,3 +1,39 @@
 {
-  "ankle-weber": "ankle"
+  "packs": {
+    "ankle-weber": "ankle"
+  },
+  "hub": [
+    {
+      "title": "Ankle & foot",
+      "region": "ankle",
+      "blurb": "Every bone from the lower leg to the toes, the main ankle ligaments, and the nerves and vessels around them."
+    },
+    {
+      "title": "Wrist & hand"
+    },
+    {
+      "title": "Hip"
+    },
+    {
+      "title": "Shoulder"
+    },
+    {
+      "title": "Knee"
+    },
+    {
+      "title": "Elbow & forearm"
+    },
+    {
+      "title": "Arm"
+    },
+    {
+      "title": "Thigh"
+    },
+    {
+      "title": "Pelvis"
+    },
+    {
+      "title": "Spine"
+    }
+  ]
 }

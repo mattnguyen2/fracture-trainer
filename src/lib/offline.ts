@@ -6,7 +6,7 @@ import { filmsFor } from "./films";
 import type { Case } from "./types";
 
 /** Pages that make up the app shell. Case content is rendered into these at build time. */
-export const SHELL_PAGES = ["/", "/learn", "/walkthrough", "/rounds", "/browse", "/compare", "/dashboard", "/settings", "/attribution"] as const;
+export const SHELL_PAGES = ["/", "/learn", "/walkthrough", "/rounds", "/browse", "/compare", "/anatomy", "/dashboard", "/settings", "/attribution"] as const;
 
 /** The app cache for one deploy. */
 export const cacheName = (version: string) => `ft-${version}`;

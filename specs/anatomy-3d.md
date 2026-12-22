@@ -1,9 +1,11 @@
 # 3D anatomy identifier: research and spec (2026-12-21)
 
 Research only. No app code, dependency, model file or ATTRIBUTION.md row was added.
-Status: **ankle pilot built 2026-12-21, not ready to release** (decisions in section 9). Still open: the
-measurements on one iPhone and one Android (section 6) and the anatomy review (section 8). The
-compartments layer is not in the pilot, because the ankle pack has no muscles.
+Status: **in the app as the fifth mode, 3D Identifier (/anatomy), on branch anatomy-ankle-pilot.** Release is bones-first
+(Mathew, 2026-12-21): bones and large named ligaments are taught and quizzed. Nerves, vessels and syndesmosis ligaments show in
+Explore only, marked "Unreviewed". No review has been recorded. `npm run check:launch` enforces this and replaces the
+review-before-release rule in sections 8 and 9. Still open: the reviews, and measurements on one iPhone and one Android
+(section 6). No compartments layer: the ankle pack has no muscles.
 Corrected 2026-12-21 after a mesh-by-mesh check. Whole-body scope and evidence: `specs/anatomy-3d-accuracy.md`.
 
 ## 1. Recommendation
@@ -73,7 +75,7 @@ Both are right side only. Mirror them for a left-sided case.
 Z-Anatomy lists a main axillary nerve, a backup if review finds the Open3DModel one incomplete.
 
 **Small bones.** Every phalanx, metacarpal, metatarsal, carpal and tarsal is its own named mesh. Only the sesamoids are merged,
-one mesh per hand and one per foot. The pilot's toes are unnamed because its JSON lists them as `context`.
+one mesh per hand and one per foot. The build script splits them (`build.split`), so all 28 foot bones in the ankle pack are named and tappable.
 
 **Points on a bone** (tuberosities, trochanters, scaphoid waist, Weber level) are pins placed
 in JSON, not meshes.
@@ -166,7 +168,7 @@ three.js. Log it in DECISIONS.md when added.
 **Budgets**
 - Region pack: 400 KB or less. All regions: about 5 MB or less (approved 2026-12-21, was 3 MB).
 - No 3D code or model in the first load of any page. Import it on tap.
-- 40,000 triangles or fewer visible by default; pixel ratio capped at 2.
+- 40,000 triangles or fewer visible by default, 80,000 with every layer on; pixel ratio capped at 2.
 - Draw only on change (no constant animation loop). Free GPU memory on close.
 - Target, to be measured on a mid-range Android and an iPhone: 30 fps while rotating.
 

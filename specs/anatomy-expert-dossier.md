@@ -318,7 +318,7 @@ Ready to send, with a screenshot of each item. Numbers match section 3. Distance
 
 **Landmark dots**
 
-26. Lateral malleolus: our dot is 15 mm above the tip of the fibula. Where would you put it?
+26. Lateral malleolus: our dot is now on the tip of the fibula (it was 15 mm above it until 2026-12-21). Is the tip right, or would you put it higher?
 27. Medial malleolus: our dot is 11 mm above the tip, level with the joint. Should it move down to the middle of the malleolus?
 28. Posterior malleolus: our dot is on the rearmost point of the distal tibia, 12 mm above its lower rim. Where would you put it?
 29. Fibular neck: our dot is 32 mm below the top of the fibula, but the model's common fibular nerve divides higher, 12 mm below the top. Is the dot right, and is the nerve too high?

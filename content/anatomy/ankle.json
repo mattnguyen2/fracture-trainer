@@ -1,28 +1,35 @@
 {
   "region": "ankle",
-  "title": "Ankle in 3D",
+  "title": "Ankle & foot in 3D",
   "packs": [
     "ankle-weber"
   ],
   "note": "Right leg of one adult male reference model. Real anatomy varies.",
   "reviewStatus": "pending",
   "model": {
-    "src": "/models/ankle.fd10bdb790.glb",
+    "src": "/models/ankle.5be8caf65a.glb",
     "attributionId": "attr-3d-01",
-    "bytes": 263572,
-    "triangles": 39937
+    "bytes": 323724,
+    "triangles": 51954
   },
   "fallbackImage": {
     "src": "/images/anatomy/ankle.webp",
-    "alt": "Right ankle model from the front: tibia, fibula and foot bones with ligaments in green, nerves in yellow and arteries in red."
+    "alt": "Right ankle and foot model from the front: tibia, fibula, foot and toe bones, with ligaments in green."
   },
   "build": {
     "source": "Open3DModel lower-limb.glb",
     "sourceSha256": "5ecb1ef4c07a2f6aa17021ee6f6d0bb0587595821467ec8c6a14f24ee1091173",
     "clipAboveY": 0.43,
-    "maxTriangles": 40000,
+    "maxTriangles": 52000,
     "simplifyError": 0.03,
-    "copyright": "Adapted from Open3DModel (AnatomyTOOL, LUMC), based on Z-Anatomy and BodyParts3D. CC BY-SA 4.0."
+    "copyright": "Adapted from Open3DModel (AnatomyTOOL, LUMC), based on Z-Anatomy and BodyParts3D. CC BY-SA 4.0.",
+    "keepDetail": "phalanx of|Sesamoid bones",
+    "split": {
+      "Sesamoid bones of foot.r": [
+        "lateral",
+        "medial"
+      ]
+    }
   },
   "views": [
     {
@@ -94,34 +101,54 @@
         0.215,
         -0.03
       ]
+    },
+    {
+      "id": "foot",
+      "label": "Top of foot",
+      "position": [
+        -0.098,
+        0.34,
+        0.25
+      ],
+      "target": [
+        -0.098,
+        0.035,
+        0.055
+      ],
+      "closeUp": true
+    },
+    {
+      "id": "toes",
+      "label": "Toes",
+      "position": [
+        -0.106,
+        0.145,
+        0.196
+      ],
+      "target": [
+        -0.106,
+        0.013,
+        0.099
+      ],
+      "closeUp": true
+    },
+    {
+      "id": "sole",
+      "label": "Sole",
+      "position": [
+        -0.098,
+        -0.32,
+        0.13
+      ],
+      "target": [
+        -0.098,
+        0.02,
+        0.045
+      ],
+      "closeUp": true
     }
   ],
-  "context": [
-    "Navicular bone.r",
-    "Cuboid bone.r",
-    "Medial cuneiform bone.r",
-    "Intermediate cuneiform bone.r",
-    "Lateral cuneiform bone.r",
-    "First metatarsal bone.r",
-    "Second metatarsal bone.r",
-    "Third metatarsal bone.r",
-    "Fourth metatarsal bone.r",
-    "Fifth metatarsal bone.r",
-    "Proximal phalanx of first finger of foot.r",
-    "Proximal phalanx of second finger of foot.r",
-    "Proximal phalanx of third finger of foot.r",
-    "Proximal phalanx of fourth finger of foot.r",
-    "Proximal phalanx of fifth finger of foot.r",
-    "Middle phalanx of second finger of foot.r",
-    "Middle phalanx of third finger of foot.r",
-    "Middle phalanx of fourth finger of foot.r",
-    "Middle phalanx of fifth finger of foot.r",
-    "Distal phalanx of first finger of foot.r",
-    "Distal phalanx of second finger of foot.r",
-    "Distal phalanx of third finger of foot.r",
-    "Distal phalanx of fourth finger of foot.r",
-    "Distal phalanx of fifth finger of foot.r"
-  ],
+  "context": [],
   "structures": [
     {
       "id": "tibia",
@@ -178,20 +205,343 @@
       ]
     },
     {
+      "id": "navicular",
+      "name": "Navicular",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Navicular bone.r"
+      ],
+      "whyItMatters": "The deltoid ligament on the inner ankle reaches forward to this bone, as well as to the talus and calcaneus.",
+      "sources": [
+        "Golanó 2010, Anatomy of the ankle ligaments"
+      ]
+    },
+    {
+      "id": "cuboid",
+      "name": "Cuboid",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Cuboid bone.r"
+      ],
+      "whyItMatters": "The outermost of the four tarsal bones that meet the metatarsals at the Lisfranc joint.",
+      "sources": [
+        "Suzuki 2020, Morphology of the Lisfranc ligament"
+      ]
+    },
+    {
+      "id": "medial-cuneiform",
+      "name": "Medial cuneiform",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Medial cuneiform bone.r"
+      ],
+      "whyItMatters": "The Lisfranc ligament runs from here to the base of the second metatarsal.",
+      "sources": [
+        "Suzuki 2020, Morphology of the Lisfranc ligament"
+      ]
+    },
+    {
+      "id": "intermediate-cuneiform",
+      "name": "Intermediate cuneiform",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Intermediate cuneiform bone.r"
+      ],
+      "whyItMatters": "It should line up with the second metatarsal on the film. A step between them points to a Lisfranc injury.",
+      "sources": [
+        "Seow 2023, Radiographic criteria for Lisfranc injuries"
+      ]
+    },
+    {
+      "id": "lateral-cuneiform",
+      "name": "Lateral cuneiform",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Lateral cuneiform bone.r"
+      ],
+      "whyItMatters": "One of the four tarsal bones (three cuneiforms and the cuboid) that meet the metatarsals at the Lisfranc joint.",
+      "sources": [
+        "Suzuki 2020, Morphology of the Lisfranc ligament"
+      ]
+    },
+    {
+      "id": "first-metatarsal",
+      "name": "First metatarsal",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "First metatarsal bone.r"
+      ],
+      "whyItMatters": "No ligament ties its base to the second metatarsal, so the midfoot depends on the Lisfranc ligament.",
+      "sources": [
+        "Suzuki 2020, Morphology of the Lisfranc ligament"
+      ]
+    },
+    {
+      "id": "second-metatarsal",
+      "name": "Second metatarsal",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Second metatarsal bone.r"
+      ],
+      "whyItMatters": "Its base is set back between its neighbors and works as the keystone that keeps the midfoot rigid.",
+      "sources": [
+        "Suzuki 2020, Morphology of the Lisfranc ligament"
+      ]
+    },
+    {
+      "id": "third-metatarsal",
+      "name": "Third metatarsal",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Third metatarsal bone.r"
+      ],
+      "whyItMatters": "A ligament under the foot usually runs from the medial cuneiform to the second and third metatarsals, and helps hold the Lisfranc joint.",
+      "sources": [
+        "Suzuki 2020, Morphology of the Lisfranc ligament"
+      ]
+    },
+    {
+      "id": "fourth-metatarsal",
+      "name": "Fourth metatarsal",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Fourth metatarsal bone.r"
+      ],
+      "whyItMatters": "Its joint with the fifth metatarsal is the landmark that sorts fifth metatarsal base fractures into three zones.",
+      "sources": [
+        "Herterich 2021, Fractures of the fifth metatarsal base"
+      ]
+    },
+    {
+      "id": "fifth-metatarsal",
+      "name": "Fifth metatarsal",
+      "layer": "bone",
+      "view": "foot",
+      "nodes": [
+        "Fifth metatarsal bone.r"
+      ],
+      "whyItMatters": "About 30% of metatarsal fractures are at its base. Zone 1 is before its joint with the fourth, zone 2 at that joint, zone 3 just beyond.",
+      "sources": [
+        "Herterich 2021, Fractures of the fifth metatarsal base"
+      ]
+    },
+    {
+      "id": "big-toe-proximal-phalanx",
+      "name": "Proximal phalanx of the big toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Proximal phalanx of first finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "big-toe-distal-phalanx",
+      "name": "Distal phalanx of the big toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Distal phalanx of first finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "second-toe-proximal-phalanx",
+      "name": "Proximal phalanx of the second toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Proximal phalanx of second finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "second-toe-middle-phalanx",
+      "name": "Middle phalanx of the second toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Middle phalanx of second finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "second-toe-distal-phalanx",
+      "name": "Distal phalanx of the second toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Distal phalanx of second finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "third-toe-proximal-phalanx",
+      "name": "Proximal phalanx of the third toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Proximal phalanx of third finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "third-toe-middle-phalanx",
+      "name": "Middle phalanx of the third toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Middle phalanx of third finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "third-toe-distal-phalanx",
+      "name": "Distal phalanx of the third toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Distal phalanx of third finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "fourth-toe-proximal-phalanx",
+      "name": "Proximal phalanx of the fourth toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Proximal phalanx of fourth finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "fourth-toe-middle-phalanx",
+      "name": "Middle phalanx of the fourth toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Middle phalanx of fourth finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "fourth-toe-distal-phalanx",
+      "name": "Distal phalanx of the fourth toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Distal phalanx of fourth finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "little-toe-proximal-phalanx",
+      "name": "Proximal phalanx of the little toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Proximal phalanx of fifth finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "little-toe-middle-phalanx",
+      "name": "Middle phalanx of the little toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Middle phalanx of fifth finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "little-toe-distal-phalanx",
+      "name": "Distal phalanx of the little toe",
+      "layer": "bone",
+      "view": "toes",
+      "nodes": [
+        "Distal phalanx of fifth finger of foot.r"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "medial-sesamoid",
+      "name": "Medial sesamoid of the big toe",
+      "layer": "bone",
+      "view": "sole",
+      "nodes": [
+        "Sesamoid bones of foot.r#medial"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
+      "id": "lateral-sesamoid",
+      "name": "Lateral sesamoid of the big toe",
+      "layer": "bone",
+      "view": "sole",
+      "nodes": [
+        "Sesamoid bones of foot.r#lateral"
+      ],
+      "sources": [
+        "Open3DModel lower limb (name of this part in the model)"
+      ]
+    },
+    {
       "id": "lateral-malleolus",
       "name": "Lateral malleolus",
       "layer": "landmark",
       "view": "outer",
       "position": [
-        -0.105,
-        0.07,
-        -0.047
+        -0.1033,
+        0.057,
+        -0.0535
       ],
       "whyItMatters": "The lower end of the fibula and the outer wall of the mortise. A Weber A fracture is here, below the syndesmosis.",
       "sources": [
         "StatPearls: Ankle Joint anatomy (Manganaro 2023)",
         "StatPearls: Ankle Fracture (Hermena 2025)"
-      ]
+      ],
+      "rule": "Most distal point of the fibula: the lowest point of the Fibula.r mesh."
     },
     {
       "id": "medial-malleolus",
@@ -293,7 +643,8 @@
       "sources": [
         "Hermans 2010, Anatomy of the distal tibiofibular syndesmosis",
         "StatPearls: Ankle Fracture (Hermena 2025)"
-      ]
+      ],
+      "expertGate": true
     },
     {
       "id": "pitfl",
@@ -308,7 +659,8 @@
       "sources": [
         "Golanó 2010, Anatomy of the ankle ligaments",
         "Hermans 2010, Anatomy of the distal tibiofibular syndesmosis"
-      ]
+      ],
+      "expertGate": true
     },
     {
       "id": "interosseous-membrane",
@@ -321,7 +673,8 @@
       "whyItMatters": "Joins the tibia and fibula along the leg. Its lowest part helps steady the syndesmosis.",
       "sources": [
         "Golanó 2010, Anatomy of the ankle ligaments"
-      ]
+      ],
+      "expertGate": true
     },
     {
       "id": "deltoid",
@@ -497,27 +850,19 @@
     },
     {
       "type": "find",
-      "target": "superficial-fibular-nerve"
-    },
-    {
-      "type": "name",
-      "target": "aitfl"
-    },
-    {
-      "type": "find",
       "target": "medial-malleolus"
     },
     {
       "type": "name",
-      "target": "posterior-tibial-artery"
+      "target": "talus"
     },
     {
       "type": "find",
-      "target": "fibular-neck"
+      "target": "navicular"
     },
     {
       "type": "name",
-      "target": "common-fibular-nerve"
+      "target": "cuboid"
     },
     {
       "type": "find",
@@ -529,19 +874,91 @@
     },
     {
       "type": "find",
-      "target": "sural-nerve"
+      "target": "fifth-metatarsal"
     },
     {
       "type": "name",
-      "target": "talus"
+      "target": "fourth-metatarsal"
     },
     {
       "type": "find",
-      "target": "dorsalis-pedis-artery"
+      "target": "big-toe-proximal-phalanx"
     },
     {
       "type": "name",
       "target": "cfl"
+    },
+    {
+      "type": "find",
+      "target": "fibular-neck"
+    },
+    {
+      "type": "name",
+      "target": "big-toe-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "second-metatarsal"
+    },
+    {
+      "type": "name",
+      "target": "intermediate-cuneiform"
+    },
+    {
+      "type": "find",
+      "target": "deltoid"
+    },
+    {
+      "type": "name",
+      "target": "lateral-malleolus"
+    },
+    {
+      "type": "find",
+      "target": "medial-cuneiform"
+    },
+    {
+      "type": "name",
+      "target": "third-toe-middle-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "little-toe-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "ptfl"
+    },
+    {
+      "type": "find",
+      "target": "calcaneus"
+    },
+    {
+      "type": "name",
+      "target": "first-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "second-toe-middle-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "little-toe-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "medial-sesamoid"
+    },
+    {
+      "type": "name",
+      "target": "lateral-cuneiform"
+    },
+    {
+      "type": "find",
+      "target": "lateral-malleolus"
+    },
+    {
+      "type": "name",
+      "target": "lateral-sesamoid"
     }
   ],
   "sources": [
@@ -616,6 +1033,22 @@
     {
       "label": "StatPearls: Talus Fracture (2023)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30969509/"
+    },
+    {
+      "label": "Suzuki 2020, Morphology of the Lisfranc ligament",
+      "url": "https://doi.org/10.1186/s13047-020-00412-0"
+    },
+    {
+      "label": "Seow 2023, Radiographic criteria for Lisfranc injuries",
+      "url": "https://doi.org/10.1186/s12891-023-07043-z"
+    },
+    {
+      "label": "Herterich 2021, Fractures of the fifth metatarsal base",
+      "url": "https://doi.org/10.3238/arztebl.m2021.0231"
+    },
+    {
+      "label": "Open3DModel lower limb (name of this part in the model)",
+      "url": "https://anatomytool.org/open3dmodel-create"
     }
   ]
 }

@@ -22,12 +22,12 @@ import type { AnatomyLayer, AnatomyRegion, Tap } from "./anatomy";
 
 const COLOR: Record<AnatomyLayer | "context" | "selected", number> = {
   bone: 0xe8dcc0,
-  landmark: 0xf59e0b,
+  landmark: 0xff8a70,
   ligament: 0x4fd1b5,
   nerve: 0xfacc15,
   artery: 0xe5383b,
   context: 0x8f8876,
-  selected: 0x38bdf8,
+  selected: 0x7dd3fc,
 };
 const PIN_RADIUS_M = 0.0035;
 const MAX_PIXEL_RATIO = 2;
@@ -37,7 +37,8 @@ const TAP_MOVE_PX = 8;
 
 export interface AnatomyScene {
   setView(id: string): void;
-  setLayers(visible: ReadonlySet<AnatomyLayer>): void;
+  /** Show these structures and hide the rest. Unnamed context parts follow the bones. */
+  setShown(ids: ReadonlySet<string>): void;
   /** Color one structure. `solo` also fades the rest, so it shows through whatever is in front. */
   highlight(id: string | null, solo?: boolean): void;
   setOnTap(fn: (tap: Tap) => void): void;
@@ -159,8 +160,9 @@ export async function createAnatomyScene(
       controls.update();
       draw();
     },
-    setLayers(visible) {
-      for (const p of parts) p.mesh.visible = p.id ? visible.has(layerOf.get(p.id)!) : visible.has("bone");
+    setShown(ids) {
+      const bones = [...ids].some((id) => layerOf.get(id) === "bone");
+      for (const p of parts) p.mesh.visible = p.id ? ids.has(p.id) : bones;
       draw();
     },
     highlight(id, solo = false) {

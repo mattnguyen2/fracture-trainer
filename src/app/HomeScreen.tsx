@@ -21,6 +21,7 @@ const MODES: { name: string; blurb: string; href: string; edge: string; tint: st
   { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds", edge: "border-l-accent", tint: "text-accent" },
   { name: "Browse", blurb: "Classification references and every case", href: "/browse", edge: "border-l-sky", tint: "text-sky" },
   { name: "Compare", blurb: "Two films, one question", href: "/compare", edge: "border-l-violet", tint: "text-violet" },
+  { name: "3D Identifier", blurb: "Turn the ankle and foot, and name every bone", href: "/anatomy", edge: "border-l-gold", tint: "text-gold" },
 ];
 
 /** Home screen (specs/case-flow.md §6). Static shell; progress fills in after mount. */
@@ -36,9 +37,8 @@ export function HomeScreen({ cases, packs }: Props) {
     <main ref={mainRef} className="flex flex-1 flex-col gap-5 px-4 pt-2 pb-4">
       <header>
         <TopBar>
-          <p className="text-sm font-medium uppercase tracking-widest text-primary">{APP_NAME}</p>
+          <h1 className="whitespace-nowrap text-[1.3125rem] font-bold uppercase leading-none tracking-widest text-primary">{APP_NAME}</h1>
         </TopBar>
-        <h1 className="mt-1 text-2xl font-semibold leading-tight">Read the film. Name the pattern. Make the call.</h1>
       </header>
 
       <TodayCard s={s} labelOf={labelOf} />
@@ -47,7 +47,7 @@ export function HomeScreen({ cases, packs }: Props) {
         <SectionTitle>Modes</SectionTitle>
         <ul ref={modesRef} className="mt-2 grid grid-cols-2 gap-2">
           {MODES.map((m) => (
-              <li key={m.name}>
+              <li key={m.name} className="last:odd:col-span-2">
                 <Link
                   href={m.href}
                   onClick={(e) => departFrom(e.currentTarget, m.href)}

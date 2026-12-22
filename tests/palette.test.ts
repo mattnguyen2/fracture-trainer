@@ -17,7 +17,7 @@ const contrast = (a: number[], b: number[]) => {
 
 describe("palette", () => {
   it("passes WCAG AA for every text color on every surface", () => {
-    for (const text of ["ink", "muted", "primary", "accent", "danger", "sky", "violet"]) {
+    for (const text of ["ink", "muted", "primary", "accent", "danger", "sky", "violet", "gold"]) {
       for (const under of ["canvas", "surface", "raised"]) {
         // Danger is not used as text on raised surfaces.
         if (text === "danger" && under === "raised") continue;
@@ -33,6 +33,7 @@ describe("palette", () => {
     expect(on("danger", "danger", 0.15)).toBeGreaterThanOrEqual(4.5);
     expect(on("ink", "danger", 0.25)).toBeGreaterThanOrEqual(4.5);
     expect(on("accent", "accent", 0.1)).toBeGreaterThanOrEqual(4.5);
+    expect(on("gold", "gold", 0.1)).toBeGreaterThanOrEqual(4.5);
     expect(on("primary", "primary", 0.15)).toBeGreaterThanOrEqual(4.5);
   });
 
