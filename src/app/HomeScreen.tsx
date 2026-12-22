@@ -5,9 +5,10 @@ import { useRef } from "react";
 import { Bro } from "@/components/Bro";
 import { APP_NAME } from "@/lib/brand";
 import { BRO_IDLE } from "@/lib/mascot";
-import { useCardEntrance } from "@/lib/motion";
+import { departFrom, useCardEntrance, useSwapIn } from "@/lib/motion";
 import type { CaseSummary, PackSummary, Summary } from "@/lib/dashboard";
 import { Bar, Flame, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
+import { Skeleton } from "@/components/Skeleton";
 import { useSummary } from "@/components/useSummary";
 
 interface Props {
@@ -27,10 +28,12 @@ export function HomeScreen({ cases, packs }: Props) {
   const s = useSummary(cases, packs);
   const modesRef = useRef<HTMLUListElement>(null);
   useCardEntrance(modesRef);
+  const mainRef = useRef<HTMLElement>(null);
+  useSwapIn(mainRef, s !== null);
   const labelOf = (type: string) => s?.byType.find((r) => r.fractureType === type)?.label ?? type;
 
   return (
-    <main className="flex flex-1 flex-col gap-7 px-4 pt-6 pb-6">
+    <main ref={mainRef} className="flex flex-1 flex-col gap-7 px-4 pt-6 pb-6">
       <header className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium uppercase tracking-widest text-amber-500">{APP_NAME}</p>
@@ -68,7 +71,7 @@ export function HomeScreen({ cases, packs }: Props) {
           {MODES.map((m) => {
             const label = (
               <span className="min-w-0 flex-1">
-                <span className="block font-medium text-zinc-200">{m.name}</span>
+                <span data-shared-title className="block w-fit font-medium text-zinc-200">{m.name}</span>
                 <span className="block text-sm leading-snug">{m.blurb}</span>
               </span>
             );
@@ -77,7 +80,8 @@ export function HomeScreen({ cases, packs }: Props) {
                 {m.href ? (
                   <Link
                     href={m.href}
-                    className="flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-700 px-4 py-3 text-zinc-400 active:bg-zinc-900"
+                    onClick={(e) => departFrom(e.currentTarget, m.href!)}
+                    className="press flex min-h-16 items-center gap-3 rounded-2xl border border-zinc-700 px-4 py-3 text-zinc-400 active:bg-zinc-900"
                   >
                     {label}
                     <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>
@@ -101,12 +105,18 @@ export function HomeScreen({ cases, packs }: Props) {
             Progress
           </Link>
         </div>
-        <ul className="mt-2 flex flex-col gap-3">
+        <ul data-swap className="mt-2 flex flex-col gap-3">
           {(s?.byType ?? []).map((row) => (
             <TypeAccuracy key={row.fractureType} row={row} compact />
           ))}
         </ul>
-        {!s && <div className="mt-2 h-40 rounded-2xl bg-zinc-900/50" aria-hidden />}
+        {!s && (
+          <div className="mt-2 flex h-40 flex-col justify-between" aria-hidden>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="h-5" />
+            ))}
+          </div>
+        )}
       </section>
 
       <section>
@@ -152,8 +162,8 @@ export function HomeScreen({ cases, packs }: Props) {
 
 function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) => string }) {
   const t = s?.today;
-  let status = "\u00a0";
-  let detail = "\u00a0";
+  let status = "";
+  let detail = "";
   let cta = "Start Today\u2019s Cases";
   if (s && t) {
     if (t.done) {
@@ -182,12 +192,15 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
     <section className="rounded-3xl border border-zinc-800 bg-zinc-900 p-4">
       <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">Today</p>
       <p className="mt-1 text-xl font-semibold" aria-live="polite">
-        {status}
+        {s ? <span data-swap className="block">{status}</span> : <Skeleton className="h-7 w-40 bg-zinc-800" />}
       </p>
-      <p className="mt-1 min-h-12 text-zinc-300">{detail}</p>
+      <p className="mt-1 min-h-12 text-zinc-300">
+        {s ? <span data-swap className="block">{detail}</span> : <Skeleton className="h-5 w-3/4 bg-zinc-800" />}
+      </p>
       <Link
         href="/learn"
-        className={`mt-3 flex min-h-14 items-center justify-center rounded-2xl px-6 text-lg font-semibold ${
+        onClick={(e) => departFrom(e.currentTarget.closest("section")!, "/learn")}
+        className={`press mt-3 flex min-h-14 items-center justify-center rounded-2xl px-6 text-lg font-semibold ${
           t?.done
             ? "border border-zinc-700 text-zinc-100 active:bg-zinc-800"
             : "bg-amber-500 text-zinc-950 active:bg-amber-400"

@@ -19,7 +19,7 @@ export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
 export const STEP_LABEL = ["Locate", "Classify", "Decide"];
 
 const PRIMARY =
-  "flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400";
+  "press flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400";
 
 /**
  * The teaching reveal (specs/case-flow.md §2.3): annotated film with its credit (credits show
@@ -71,7 +71,7 @@ export function CaseReveal({
         </section>
       )}
 
-      <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
+      <section data-flip className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
         <p className="mt-1 text-lg font-medium leading-snug">{c.reveal.pearl}</p>
       </section>

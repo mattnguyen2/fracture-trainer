@@ -2,6 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import type { Film } from "@/lib/films";
+import { useFilmZoom } from "@/lib/motion";
 import type { Annotation, NoFilm } from "@/lib/types";
 
 interface Props {
@@ -30,12 +31,8 @@ interface FilmProps {
   credit?: string;
 }
 
-const MIN_SCALE = 1;
-const MAX_SCALE = 5;
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-
 /**
- * X-ray viewer: pinch zoom + pan (pointer events), +/- buttons as a fallback,
+ * X-ray viewer: pinch zoom (around the fingers) + pan, +/- buttons that ease to the next step,
  * brightness/contrast via CSS filters, optional toggleable annotation pins.
  * Pins are positioned in % of the image box, so normalized 0-1 coordinates survive resizing and zoom.
  */
@@ -113,59 +110,40 @@ function PendingImage({ alt, compact }: { alt: string; compact: boolean }) {
 }
 
 function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
-  const [scale, setScale] = useState(1);
-  const [tx, setTx] = useState(0);
-  const [ty, setTy] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
   const [showAdjust, setShowAdjust] = useState(false);
   const [showPins, setShowPins] = useState(true);
   const [activePin, setActivePin] = useState<number | null>(null);
 
+  const box = useRef<HTMLDivElement>(null);
+  const zoom = useFilmZoom(box, setZoomed);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const pinchStart = useRef<{ dist: number; scale: number } | null>(null);
 
-  const reset = () => {
-    setScale(1);
-    setTx(0);
-    setTy(0);
-  };
-
-  const zoomTo = (s: number) => {
-    const next = clamp(s, MIN_SCALE, MAX_SCALE);
-    setScale(next);
-    if (next === 1) {
-      setTx(0);
-      setTy(0);
-    }
-  };
-
-  const distance = () => {
-    const [a, b] = [...pointers.current.values()];
-    return Math.hypot(a.x - b.x, a.y - b.y);
+  /** Center of the fingers on the film, and the distance between them (0 for one finger). */
+  const grip = () => {
+    const [a, b = a] = [...pointers.current.values()];
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, dist: Math.hypot(a.x - b.x, a.y - b.y) };
   };
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 2) pinchStart.current = { dist: distance(), scale };
+    zoom.grab();
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    const prev = pointers.current.get(e.pointerId);
-    if (!prev) return;
+    if (!pointers.current.has(e.pointerId)) return;
+    const before = grip();
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 2 && pinchStart.current) {
-      zoomTo((pinchStart.current.scale * distance()) / pinchStart.current.dist);
-    } else if (pointers.current.size === 1 && scale > 1) {
-      setTx((v) => v + (e.clientX - prev.x) / scale);
-      setTy((v) => v + (e.clientY - prev.y) / scale);
-    }
+    const now = grip();
+    if (before.dist > 0 && now.dist > 0) zoom.zoomBy(now.dist / before.dist, false, before);
+    zoom.panBy(now.x - before.x, now.y - before.y);
   };
 
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
     pointers.current.delete(e.pointerId);
-    if (pointers.current.size < 2) pinchStart.current = null;
   };
 
   const btn =
@@ -179,11 +157,11 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        onDoubleClick={reset}
+        onDoubleClick={zoom.reset}
       >
         <div
-          className="relative inline-block origin-center transition-transform duration-75"
-          style={{ transform: `scale(${scale}) translate(${tx}px, ${ty}px)` }}
+          ref={box}
+          className="relative inline-block origin-center"
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- local licensed files; next/image adds nothing for SVG placeholders and complicates the zoom box */}
           <img
@@ -202,7 +180,7 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => setActivePin(activePin === i ? null : i)}
                 className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-500 text-xs font-bold text-zinc-950 shadow"
-                style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, scale: `${1 / scale}` }}
+                style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, scale: "calc(1 / var(--film-scale, 1))" }}
               >
                 {i + 1}
               </button>
@@ -211,14 +189,14 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={btn} onClick={() => zoomTo(scale * 1.5)} aria-label="Zoom in">
+        <button type="button" className={btn} onClick={() => zoom.zoomBy(1.5, true)} aria-label="Zoom in">
           +
         </button>
-        <button type="button" className={btn} onClick={() => zoomTo(scale / 1.5)} aria-label="Zoom out">
+        <button type="button" className={btn} onClick={() => zoom.zoomBy(1 / 1.5, true)} aria-label="Zoom out">
           −
         </button>
-        {scale > 1 && (
-          <button type="button" className={btn} onClick={reset}>
+        {zoomed && (
+          <button type="button" className={btn} onClick={zoom.reset}>
             Reset
           </button>
         )}

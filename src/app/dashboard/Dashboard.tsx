@@ -4,6 +4,8 @@ import Link from "next/link";
 import { reviewHref, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
 import { daysBetween } from "@/lib/dates";
 import { Bar, Flame, pct, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
+import { RiseIn } from "@/components/Motion";
+import { Skeleton } from "@/components/Skeleton";
 import { useSummary } from "@/components/useSummary";
 
 interface Props {
@@ -23,9 +25,18 @@ export function Dashboard({ cases, packs }: Props) {
       <h1 className="-mt-4 text-2xl font-semibold">Progress</h1>
 
       {!s ? (
-        <p className="text-zinc-400">Loading your progress…</p>
+        <div className="grid grid-cols-2 gap-3">
+          <p role="status" className="sr-only">
+            Loading your progress
+          </p>
+          {[0, 1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-24 rounded-2xl" />
+          ))}
+          <Skeleton className="col-span-2 h-28 rounded-2xl" />
+          <Skeleton className="col-span-2 h-56 rounded-2xl" />
+        </div>
       ) : (
-        <>
+        <RiseIn className="flex flex-col gap-7">
           <div className="grid grid-cols-2 gap-3">
             <Stat label="Streak">
               <span className="flex items-center gap-1">
@@ -91,7 +102,7 @@ export function Dashboard({ cases, packs }: Props) {
           <p className="text-sm text-zinc-400">
             Progress is stored on this device only. Your answers and scores are never sent anywhere.
           </p>
-        </>
+        </RiseIn>
       )}
       <Link
         href="/settings"

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SharedTarget } from "@/components/Motion";
 import { browseHref, browseItems, parsePackFilter, studyHref, type BrowseItem, type CaseStatus, type PackRef } from "@/lib/browse";
 import { referenceHref } from "@/lib/reference";
 import { emptyProgress, readProgress } from "@/lib/storage";
@@ -47,7 +48,9 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
         Home
       </Link>
       <div>
-        <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Browse</p>
+        <SharedTarget path="/browse" className="w-fit text-sm font-medium uppercase tracking-widest text-amber-500">
+          Browse
+        </SharedTarget>
         <h1 className="mt-1 text-2xl font-semibold leading-tight">References and every case.</h1>
       </div>
 

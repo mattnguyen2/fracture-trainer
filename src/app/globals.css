@@ -18,6 +18,16 @@ input[type="range"] {
   accent-color: #f59e0b;
 }
 
+/* Tap feedback. Uses the scale property, so it never fights a GSAP transform on the same element. */
+@media (prefers-reduced-motion: no-preference) {
+  .press {
+    transition: scale 0.12s ease-out;
+  }
+  .press:active {
+    scale: 0.975;
+  }
+}
+
 /* Mascot (src/components/Bro.tsx): each pose loops while on screen; the reveal shake plays once.
    All of it stops under prefers-reduced-motion. */
 .bro-bubble::before {

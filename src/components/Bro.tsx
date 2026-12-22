@@ -8,7 +8,7 @@ import { useBroEntrance } from "@/lib/motion";
  * The Fracturely mascot: a blocky ortho bro drawn as inline SVG (no image file,
  * works offline). Decorative: hidden from screen readers and never takes taps, so it can sit
  * next to anything without blocking an answer. Animations are CSS (globals.css, "bro-"): each
- * pose loops while on screen. A change of state pops in with GSAP (src/lib/motion.ts). Everything
+ * pose loops while on screen. A change of state drops in and bounces with GSAP (src/lib/motion.ts). Everything
  * switches off under prefers-reduced-motion.
  */
 
@@ -239,7 +239,7 @@ export function BroFigure({
 export function Bro({ reaction, size = 88, className = "" }: { reaction: BroReaction; size?: number; className?: string }) {
   const state = reaction.pose + reaction.line;
   const ref = useRef<HTMLDivElement>(null);
-  useBroEntrance(ref, state);
+  useBroEntrance(ref, state, reaction.pose);
   return (
     <div ref={ref} className={`pointer-events-none flex select-none items-center gap-3 ${className}`} aria-hidden data-bro={reaction.pose}>
       <div data-bro-figure className="shrink-0">

@@ -1,23 +1,31 @@
-// Small presentational pieces shared by the home screen and dashboard.
+"use client";
 
+// Small presentational pieces shared by the home screen, dashboard and sessions.
+
+import { useRef } from "react";
 import type { TypeRow } from "@/lib/dashboard";
 import { MIN_ATTEMPTS_FOR_PERCENT } from "@/lib/dashboard";
+import { useBarGrow } from "@/lib/motion";
 
 export function pct(x: number): string {
   return `${Math.round(x * 100)}%`;
 }
 
-export function Bar({ value, label }: { value: number; label: string }) {
+/** Grows from its last value. `slim`: the session progress line under a header. */
+export function Bar({ value, label, slim = false }: { value: number; label: string; slim?: boolean }) {
+  const fill = useRef<HTMLDivElement>(null);
+  const shown = Math.min(1, value);
+  useBarGrow(fill, shown);
   return (
     <div
-      className="h-2 rounded-full bg-zinc-800"
+      className={`overflow-hidden rounded-full bg-zinc-800 ${slim ? "h-1" : "h-2"}`}
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(value * 100)}
     >
-      <div className="h-2 rounded-full bg-amber-500" style={{ width: `${Math.min(1, value) * 100}%` }} />
+      <div ref={fill} className="h-full rounded-full bg-amber-500" style={{ width: `${shown * 100}%` }} />
     </div>
   );
 }

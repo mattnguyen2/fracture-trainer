@@ -2,14 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AnswerOptions } from "@/components/AnswerOptions";
 import { ContrastCard, SCIENCE_ROWS } from "@/components/CaseReveal";
 import { ResultRows } from "@/components/ResultRows";
 import { FilmViewer } from "@/components/FilmViewer";
+import { Celebration, RevealStage, RiseIn } from "@/components/Motion";
+import { Bar } from "@/components/ProgressParts";
 import { SettingLine } from "@/components/SettingLine";
+import { PageSkeleton } from "@/components/Skeleton";
 import { localDay } from "@/lib/dates";
 import { decideModeOf, type DecideMode } from "@/lib/field";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
-import { useRiseIn } from "@/lib/motion";
 import { permutation } from "@/lib/shuffle";
 import { readProgress, writeProgress } from "@/lib/storage";
 import type { Case, Confidence, FieldSource } from "@/lib/types";
@@ -44,7 +47,7 @@ interface Props {
 }
 
 const PRIMARY =
-  "flex min-h-14 w-full items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400";
+  "press flex min-h-14 w-full items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400";
 const LABEL = "text-xs font-semibold uppercase tracking-wider text-zinc-500";
 
 const CONFIDENCE: { value: Confidence; label: string }[] = [
@@ -92,9 +95,11 @@ export function WalkthroughSession({ w, c, credits }: Props) {
     topRef.current?.scrollIntoView({ block: "start" });
   }, [key]);
 
-  if (!session) return <p className="px-4 pt-10 text-zinc-400">Loading the patient…</p>;
+  if (!session) return <PageSkeleton label="Loading the patient" blocks={["h-11", "h-14", "h-16", "h-56", "h-14"]} />;
 
   const { flow } = session;
+  // One step's content, remounted per step so each new question rises in. The summary turns over like the Learn reveal.
+  const Stage = flow.phase === "summary" ? RevealStage : RiseIn;
   const dispatch = (a: WAction) => setSession((s) => (s ? { ...s, flow: walkReducer(s.flow, a) } : s));
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
@@ -111,7 +116,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   };
 
   return (
-    <main ref={topRef} className="flex scroll-mt-0 flex-col gap-4 px-4 pt-4 pb-6">
+    <main ref={topRef} className="relative flex scroll-mt-0 flex-col gap-4 px-4 pt-4 pb-6">
       <div className="flex items-center justify-between gap-3 text-sm text-zinc-400">
         <Link href="/walkthrough" className="min-h-11 py-3 underline underline-offset-2">
           Walkthroughs
@@ -125,7 +130,9 @@ export function WalkthroughSession({ w, c, credits }: Props) {
         </span>
       </div>
 
-      <StepEnter key={key}>
+      <Bar slim value={flow.phase === "step" ? flow.pos / flow.steps.length : 1} label="Progress through this walkthrough" />
+
+      <Stage key={key}>
         {flow.phase === "step" && (
           <StepView
             w={w}
@@ -157,7 +164,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
                   key={o.value}
                   type="button"
                   onClick={() => chooseConfidence(o.value)}
-                  className="min-h-16 rounded-2xl border border-zinc-700 bg-zinc-900 px-4 text-lg font-medium active:bg-zinc-800"
+                  className="press min-h-16 rounded-2xl border border-zinc-700 bg-zinc-900 px-4 text-lg font-medium active:bg-zinc-800"
                 >
                   {o.label}
                 </button>
@@ -169,19 +176,9 @@ export function WalkthroughSession({ w, c, credits }: Props) {
         {flow.phase === "summary" && session.result && (
           <Summary w={w} c={c} flow={flow} result={session.result} mode={mode} films={films} first={first} credits={credits} onRestart={start} />
         )}
-      </StepEnter>
+      </Stage>
+      {flow.phase === "summary" && session.result && !session.result.failed && <Celebration />}
     </main>
-  );
-}
-
-/** One step's content, remounted per step so each new question rises in. Films stay still (data-steady). */
-function StepEnter({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useRiseIn(ref, { y: 12, duration: 0.3, spread: 0.12 });
-  return (
-    <div ref={ref} className="flex flex-col gap-4">
-      {children}
-    </div>
   );
 }
 
@@ -347,33 +344,11 @@ function StepView(props: {
             </p>
           )}
           <h2 className="pt-1 text-xl font-semibold leading-snug">{prompt}</h2>
-          <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
-            {props.order.map((i) => {
-              const isKey = i === key;
-              const chosen = i === props.selected;
-              let style = "border-zinc-700 bg-zinc-900 active:bg-zinc-800";
-              if (answered && isKey) style = "border-emerald-500 bg-emerald-950 text-emerald-100";
-              else if (answered && chosen) style = "border-rose-500 bg-rose-950 text-rose-100";
-              else if (answered) style = "border-zinc-800 bg-zinc-900 text-zinc-500";
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  disabled={answered}
-                  aria-pressed={chosen}
-                  onClick={() => props.onAnswer(i)}
-                  className={`min-h-14 rounded-xl border px-4 py-3 text-left text-base leading-snug ${style}`}
-                >
-                  {texts[i]}
-                  {answered && isKey && <span className="sr-only"> (correct answer)</span>}
-                  {answered && chosen && !isKey && <span className="sr-only"> (your answer, incorrect)</span>}
-                </button>
-              );
-            })}
-          </div>
+          <AnswerOptions options={props.order.map((id) => ({ id, text: texts[id] }))} selected={props.selected} correct={key} onAnswer={props.onAnswer} />
 
           {answered && (
-            <div aria-live="polite" className="mt-1 flex flex-col gap-4">
+            <div aria-live="polite" className="mt-1">
+            <RiseIn>
               {step.type === "hardStop" && !right && (
                 <section className="rounded-2xl border border-rose-700 bg-rose-950/60 p-4">
                   <p className="font-semibold text-rose-200">{step.fail.title}</p>
@@ -408,6 +383,7 @@ function StepView(props: {
               <button type="button" onClick={props.onContinue} className={PRIMARY}>
                 {step.type === "hardStop" && !right ? "Case stopped: see summary" : "Continue"}
               </button>
+            </RiseIn>
             </div>
           )}
         </>
@@ -522,7 +498,7 @@ function Summary(props: {
         </section>
       )}
 
-      <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
+      <section data-flip className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
         <p className="mt-1 text-lg font-medium leading-snug">{w.summary.pearl}</p>
       </section>

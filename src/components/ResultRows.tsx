@@ -13,10 +13,11 @@ export interface ResultRow {
  */
 export function ResultRows({ rows }: { rows: ResultRow[] }) {
   return (
-    <ul className="divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
+    <ul data-flip className="divide-y divide-zinc-800 rounded-2xl border border-zinc-800">
       {rows.map((r, i) => (
         <li key={i} className="flex gap-3 px-4 py-2.5">
           <span
+            data-mark
             className={`w-4 shrink-0 pt-0.5 text-center ${r.right === null ? "text-zinc-500" : r.right ? "text-emerald-400" : "text-rose-400"}`}
             aria-label={r.right === null ? "not asked" : r.right ? "right" : "wrong"}
           >

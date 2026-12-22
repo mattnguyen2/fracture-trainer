@@ -1,0 +1,62 @@
+"use client";
+
+import { useRef } from "react";
+import { useAnswerFeedback } from "@/lib/motion";
+
+interface Props {
+  /** In display order; id is the authored index. */
+  options: { id: number; text: string }[];
+  selected: number | null;
+  /** Authored index of the key. Null = not graded here (Rounds): the tap is only marked, never judged. */
+  correct: number | null;
+  /** tappedAt: the click's event.timeStamp, on the same clock as performance.now(). */
+  onAnswer: (id: number, tappedAt: number) => void;
+  label?: string;
+}
+
+/** Answer buttons for every mode. Selecting locks them. The badge sits on the corner so the text never reflows. */
+export function AnswerOptions({ options, selected, correct, onAnswer, label = "Answer options" }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  useAnswerFeedback(ref, selected, correct);
+  const answered = selected !== null;
+  const graded = answered && correct !== null;
+  return (
+    <div ref={ref} className="flex flex-col gap-2" role="group" aria-label={label}>
+      {options.map(({ id, text }) => {
+        const chosen = id === selected;
+        const isKey = graded && id === correct;
+        const isMiss = graded && chosen && !isKey;
+        let style = "border-zinc-700 bg-zinc-900 active:bg-zinc-800";
+        if (isKey) style = "border-emerald-500 bg-emerald-950 text-emerald-100";
+        else if (isMiss) style = "border-rose-500 bg-rose-950 text-rose-100";
+        else if (graded) style = "border-zinc-800 bg-zinc-900 text-zinc-500";
+        else if (chosen) style = "border-amber-500 bg-amber-500/20 text-amber-100";
+        return (
+          <button
+            key={id}
+            type="button"
+            data-option={id}
+            disabled={answered}
+            aria-pressed={chosen}
+            onClick={(e) => onAnswer(id, e.timeStamp)}
+            className={`press relative min-h-14 rounded-xl border px-4 py-3 text-left text-base leading-snug ${style}`}
+          >
+            {text}
+            {isKey && <span className="sr-only"> (correct answer)</span>}
+            {isMiss && <span className="sr-only"> (your answer, incorrect)</span>}
+            {isKey && <span data-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-xl border-2 border-emerald-400 opacity-0" />}
+            {(isKey || isMiss) && (
+              <span
+                data-badge
+                aria-hidden
+                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold text-zinc-950 ${isKey ? "bg-emerald-400" : "bg-rose-400"}`}
+              >
+                {isKey ? "✓" : "✗"}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

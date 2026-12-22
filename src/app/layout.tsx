@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Disclaimer } from "@/components/Disclaimer";
+import { PageMotion } from "@/components/Motion";
 import { PageViews } from "@/components/PageViews";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100">
-        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col">{children}</div>
+        <PageMotion>{children}</PageMotion>
         <Disclaimer />
         <ServiceWorkerRegister />
         <PageViews />

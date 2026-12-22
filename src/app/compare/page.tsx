@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SharedTarget } from "@/components/Motion";
 import { loadCases, loadComparePairs, loadPacks } from "@/lib/content";
 import { compareHref } from "@/lib/reference";
 
@@ -16,7 +17,9 @@ export default function ComparePage() {
         Home
       </Link>
       <div>
-        <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Compare</p>
+        <SharedTarget path="/compare" className="w-fit text-sm font-medium uppercase tracking-widest text-amber-500">
+          Compare
+        </SharedTarget>
         <h1 className="mt-1 text-2xl font-semibold leading-tight">Two films, one question.</h1>
         <p className="mt-2 text-zinc-400">
           Look at both, pick one, then see the feature that separates them. Practice only; nothing is recorded.

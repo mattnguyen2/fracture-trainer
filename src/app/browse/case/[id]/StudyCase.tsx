@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
+import { RevealStage } from "@/components/Motion";
 import { browseHref, studyHref, type PackRef } from "@/lib/browse";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
 import type { Case } from "@/lib/types";
@@ -44,7 +45,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
       </section>
 
       {revealed ? (
-        <>
+        <RevealStage>
           <CaseReveal c={c} films={films} first={first} credits={credits} />
           {reference && (
             <Link
@@ -54,7 +55,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
               {reference.system} reference: criteria, pearls, pitfalls
             </Link>
           )}
-        </>
+        </RevealStage>
       ) : (
         <>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />

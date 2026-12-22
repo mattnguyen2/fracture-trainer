@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
+import { Celebration, CountUp, RiseIn, SharedTarget } from "@/components/Motion";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
+import { PageSkeleton } from "@/components/Skeleton";
 import { teaserOf } from "@/lib/dashboard";
 import { caseMode, decideModeOf, isFieldQuestion, stepLabel, type DecideMode } from "@/lib/field";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
@@ -36,7 +39,8 @@ type View =
   | { kind: "intro"; mode: DecideMode }
   /** order: caseId -> option shuffle per asked question. */
   | { kind: "case"; round: RoundState; order: Record<string, number[][]> }
-  | { kind: "summary"; records: RoundRecord[] };
+  /** fresh: just finished, not reopened from a case review, so it may celebrate. */
+  | { kind: "summary"; records: RoundRecord[]; fresh: boolean };
 
 /** Brief highlight of the tapped option before moving on, so the tap registers. */
 const ADVANCE_MS = 180;
@@ -55,7 +59,7 @@ export function RoundsSession({ cases }: Props) {
       ? parseStoredRound(sessionStorage.getItem(LAST_ROUND_KEY), new Set(byId.keys()))
       : null;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage and the query string are browser-only
-    setView(stored ? { kind: "summary", records: stored } : intro());
+    setView(stored ? { kind: "summary", records: stored, fresh: false } : intro());
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
   }, []);
 
@@ -79,16 +83,16 @@ export function RoundsSession({ cases }: Props) {
       /* private mode: review links just will not come back to this summary */
     }
     window.history.replaceState(null, "", "/rounds?done=1");
-    setView({ kind: "summary", records });
+    setView({ kind: "summary", records, fresh: true });
     window.scrollTo({ top: 0 });
   };
 
-  if (view.kind === "loading") return <p className="px-4 pt-10 text-zinc-400">Loading Rounds…</p>;
+  if (view.kind === "loading") return <PageSkeleton label="Loading Rounds" blocks={["h-11 w-16", "h-20", "h-14", "h-40", "h-14"]} />;
   if (view.kind === "intro") {
     const ids = buildRound(cases, () => 0);
     return <Intro count={ids.length} mode={view.mode} someStandardOnly={cases.some((c) => !c.fieldVariant)} onStart={start} />;
   }
-  if (view.kind === "summary") return <Summary records={view.records} byId={byId} onNewRound={start} />;
+  if (view.kind === "summary") return <Summary records={view.records} fresh={view.fresh} byId={byId} onNewRound={start} />;
   return (
     <CaseScreen
       key={view.round.caseIds[view.round.caseIndex]}
@@ -116,33 +120,35 @@ const CALLS: Record<DecideMode, string> = {
 
 function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode: DecideMode; someStandardOnly: boolean; onStart: () => void }) {
   return (
-    <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
-        Home
-      </Link>
-      <div>
-        <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Rounds</p>
-        <h1 className="mt-1 text-2xl font-semibold leading-tight">Quick fire, like questions on rounds.</h1>
-      </div>
-      <SettingLine
-        mode={mode}
-        note={mode !== "standard" && someStandardOnly ? "A few cases have no rural version yet. They ask the standard clinical question." : undefined}
-      />
-      <ul className="flex flex-col gap-2 text-zinc-300">
-        <li>{count} cases, mixed across fracture types.</li>
-        <li>{CALLS[mode]}</li>
-        <li>Aim for {SOFT_LIMIT_SECONDS} seconds a case. The clock never locks you out.</li>
-        <li>No feedback until the end. Then review any case in full.</li>
-      </ul>
-      <p className="text-sm text-zinc-500">Rounds is practice only. It does not change your daily set or streak.</p>
-      <button
-        type="button"
-        onClick={onStart}
-        disabled={count === 0}
-        className="min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400 disabled:opacity-40"
-      >
-        Start Rounds
-      </button>
+    <main className="px-4 pt-6 pb-6">
+      <RiseIn className="flex flex-col gap-5">
+        <Link href="/" className="min-h-11 self-start py-3 text-sm text-zinc-400 underline underline-offset-2">
+          Home
+        </Link>
+        <div>
+          <SharedTarget path="/rounds" className="w-fit text-sm font-medium uppercase tracking-widest text-amber-500">Rounds</SharedTarget>
+          <h1 className="mt-1 text-2xl font-semibold leading-tight">Quick fire, like questions on rounds.</h1>
+        </div>
+        <SettingLine
+          mode={mode}
+          note={mode !== "standard" && someStandardOnly ? "A few cases have no rural version yet. They ask the standard clinical question." : undefined}
+        />
+        <ul className="flex flex-col gap-2 text-zinc-300">
+          <li>{count} cases, mixed across fracture types.</li>
+          <li>{CALLS[mode]}</li>
+          <li>Aim for {SOFT_LIMIT_SECONDS} seconds a case. The clock never locks you out.</li>
+          <li>No feedback until the end. Then review any case in full.</li>
+        </ul>
+        <p className="text-sm text-zinc-500">Rounds is practice only. It does not change your daily set or streak.</p>
+        <button
+          type="button"
+          onClick={onStart}
+          disabled={count === 0}
+          className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400 disabled:opacity-40"
+        >
+          Start Rounds
+        </button>
+      </RiseIn>
     </main>
   );
 }
@@ -211,25 +217,10 @@ function CaseScreen({
       <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
       <section ref={questionRef} className="flex scroll-mt-4 flex-col gap-2">
         {isFieldQuestion(mode, step + 1) && <RuralSetting setting={c.fieldVariant!.setting} />}
-        <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
-        <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
-          {order[c.id][step].map((authored) => (
-            <button
-              key={`${step}-${authored}`}
-              type="button"
-              disabled={chosen !== null}
-              aria-pressed={chosen === authored}
-              onClick={(e) => tap(authored, e.timeStamp)}
-              className={`min-h-14 rounded-xl border px-4 py-3 text-left text-base leading-snug ${
-                chosen === authored
-                  ? "border-amber-500 bg-amber-500/20 text-amber-100"
-                  : "border-zinc-700 bg-zinc-900 active:bg-zinc-800"
-              }`}
-            >
-              {q.options[authored]}
-            </button>
-          ))}
-        </div>
+        <RiseIn key={step} className="flex flex-col gap-2">
+          <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
+          <AnswerOptions options={order[c.id][step].map((id) => ({ id, text: q.options[id] }))} selected={chosen} correct={null} onAnswer={tap} />
+        </RiseIn>
       </section>
     </main>
   );
@@ -257,10 +248,12 @@ function SoftTimer({ elapsed }: { elapsed: number }) {
 
 function Summary({
   records,
+  fresh,
   byId,
   onNewRound,
 }: {
   records: RoundRecord[];
+  fresh: boolean;
   byId: Map<string, Case>;
   onNewRound: () => void;
 }) {
@@ -287,62 +280,65 @@ function Summary({
   };
 
   return (
-    <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
-      <div>
-        <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Rounds complete</p>
-        <p className="mt-1 text-4xl font-semibold tabular-nums">
-          {s.casesCorrect}
-          <span className="text-xl text-zinc-500">/{s.cases} cases right</span>
-        </p>
-        <p className="mt-1 text-sm text-zinc-500">A case is right when every answer on it is right.</p>
-      </div>
+    <main className="relative px-4 pt-6 pb-6">
+      {fresh && s.casesCorrect * 2 >= s.cases && <Celebration />}
+      <RiseIn className="flex flex-col gap-5">
+        <div>
+          <p className="text-sm font-medium uppercase tracking-widest text-amber-500">Rounds complete</p>
+          <p className="mt-1 text-4xl font-semibold tabular-nums">
+            <CountUp value={s.casesCorrect} />
+            <span className="text-xl text-zinc-500">/{s.cases} cases right</span>
+          </p>
+          <p className="mt-1 text-sm text-zinc-500">A case is right when every answer on it is right.</p>
+        </div>
 
-      <div className={`grid gap-2 text-center ${s.standard.asked && s.rural.asked ? "grid-cols-2" : "grid-cols-3"}`}>
-        <Stat label="Classify" value={score(s.classify)} />
-        {s.standard.asked > 0 && <Stat label={s.rural.asked ? "Standard decide" : "Decide"} value={score(s.standard)} />}
-        {s.rural.asked > 0 && <Stat label="Rural decide" value={score(s.rural)} />}
-        <Stat label="Avg time" value={`${s.avgSeconds}s`} sub={s.overLimit ? `${s.overLimit} over ${SOFT_LIMIT_SECONDS}s` : undefined} />
-      </div>
+        <div className={`grid gap-2 text-center ${s.standard.asked && s.rural.asked ? "grid-cols-2" : "grid-cols-3"}`}>
+          <Stat label="Classify" value={score(s.classify)} />
+          {s.standard.asked > 0 && <Stat label={s.rural.asked ? "Standard decide" : "Decide"} value={score(s.standard)} />}
+          {s.rural.asked > 0 && <Stat label="Rural decide" value={score(s.rural)} />}
+          <Stat label="Avg time" value={`${s.avgSeconds}s`} sub={s.overLimit ? `${s.overLimit} over ${SOFT_LIMIT_SECONDS}s` : undefined} />
+        </div>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Score card</h2>
-        <pre className="whitespace-pre-wrap rounded-2xl border border-zinc-800 bg-zinc-900 p-4 font-sans text-sm leading-relaxed text-zinc-200 [overflow-wrap:anywhere]">
-          {text}
-        </pre>
+        <section className="flex flex-col gap-2">
+          <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Score card</h2>
+          <pre className="whitespace-pre-wrap rounded-2xl border border-zinc-800 bg-zinc-900 p-4 font-sans text-sm leading-relaxed text-zinc-200 [overflow-wrap:anywhere]">
+            {text}
+          </pre>
+          <button
+            type="button"
+            onClick={share}
+            className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+          >
+            Share score
+          </button>
+          <p aria-live="polite" className="min-h-5 text-center text-sm text-zinc-400">
+            {status}
+          </p>
+        </section>
+
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Review</h2>
+          <ol className="flex flex-col gap-3">
+            {records.map((r, i) => (
+              <CaseResultCard key={r.caseId} index={i} r={r} c={byId.get(r.caseId)!} />
+            ))}
+          </ol>
+        </section>
+
         <button
           type="button"
-          onClick={share}
-          className="min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+          onClick={onNewRound}
+          className="min-h-14 rounded-2xl border border-zinc-700 px-6 text-lg font-medium active:bg-zinc-900"
         >
-          Share score
+          New round
         </button>
-        <p aria-live="polite" className="min-h-5 text-center text-sm text-zinc-400">
-          {status}
-        </p>
-      </section>
-
-      <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-zinc-500">Review</h2>
-        <ol className="flex flex-col gap-3">
-          {records.map((r, i) => (
-            <CaseResultCard key={r.caseId} index={i} r={r} c={byId.get(r.caseId)!} />
-          ))}
-        </ol>
-      </section>
-
-      <button
-        type="button"
-        onClick={onNewRound}
-        className="min-h-14 rounded-2xl border border-zinc-700 px-6 text-lg font-medium active:bg-zinc-900"
-      >
-        New round
-      </button>
-      <Link
-        href="/"
-        className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-800 text-zinc-300 active:bg-zinc-900"
-      >
-        Home
-      </Link>
+        <Link
+          href="/"
+          className="flex min-h-14 items-center justify-center rounded-2xl border border-zinc-800 text-zinc-300 active:bg-zinc-900"
+        >
+          Home
+        </Link>
+      </RiseIn>
     </main>
   );
 }

@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
+import { RiseIn } from "@/components/Motion";
 import { studyHref } from "@/lib/browse";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
+import { motionOK } from "@/lib/motion";
 import { compareHref, correctIndex, type ComparePair } from "@/lib/reference";
 import type { Case } from "@/lib/types";
 
@@ -37,7 +40,7 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
   const choose = (i: number) => {
     if (answered) return;
     setChoice(i);
-    requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" }));
   };
 
   return (
@@ -84,94 +87,75 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
         );
       })}
 
-      <div className="flex flex-col gap-2" role="group" aria-label="Which film?">
-        {pair.options.map((label, i) => {
-          let style = "border-zinc-700 bg-zinc-900 active:bg-zinc-800";
-          if (answered && i === answer) style = "border-emerald-500 bg-emerald-950 text-emerald-100";
-          else if (answered && i === choice) style = "border-rose-500 bg-rose-950 text-rose-100";
-          else if (answered) style = "border-zinc-800 bg-zinc-900 text-zinc-500";
-          return (
-            <button
-              key={label}
-              type="button"
-              disabled={answered}
-              aria-pressed={choice === i}
-              onClick={() => choose(i)}
-              className={`min-h-14 rounded-xl border px-4 py-3 text-left text-base font-medium ${style}`}
-            >
-              {label}
-              {answered && i === answer && <span className="sr-only"> (correct answer)</span>}
-              {answered && i === choice && i !== answer && <span className="sr-only"> (your answer, incorrect)</span>}
-            </button>
-          );
-        })}
-      </div>
+      <AnswerOptions label="Which film?" options={pair.options.map((text, id) => ({ id, text }))} selected={choice} correct={answer} onAnswer={choose} />
 
       {answered && (
-        <div ref={resultRef} className="flex scroll-mt-4 flex-col gap-4" aria-live="polite">
-          <div>
-            <p className={`text-lg font-semibold ${choice === answer ? "text-emerald-400" : "text-rose-400"}`}>
-              {choice === answer ? "Correct." : "Not quite."}
-            </p>
-            <p className="mt-1 text-sm text-zinc-500">{pair.title}</p>
-            <p className="mt-2 leading-relaxed text-zinc-200">{pair.explanation}</p>
-          </div>
-
-          <section aria-labelledby="discriminators">
-            <h2 id="discriminators" className="text-sm font-medium uppercase tracking-wider text-zinc-500">
-              What separates them
-            </h2>
-            <div className="mt-2 flex flex-col gap-3">
-              {pair.discriminatingFeatures.map((f) => (
-                <article key={f.feature} className="rounded-2xl border border-zinc-800 p-4">
-                  <h3 className="font-semibold">{f.feature}</h3>
-                  <dl className="mt-2 flex flex-col gap-2 text-sm">
-                    {[f.caseA, f.caseB].map((v, i) => (
-                      <div key={i}>
-                        <dt className={`text-xs font-semibold uppercase tracking-wider ${i === answer ? "text-emerald-400" : "text-zinc-500"}`}>
-                          {POSITION[i]}
-                        </dt>
-                        <dd className="mt-0.5 leading-snug text-zinc-200">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
-              ))}
+        <div ref={resultRef} className="scroll-mt-4" aria-live="polite">
+          <RiseIn>
+            <div>
+              <p className={`text-lg font-semibold ${choice === answer ? "text-emerald-400" : "text-rose-400"}`}>
+                {choice === answer ? "Correct." : "Not quite."}
+              </p>
+              <p className="mt-1 text-sm text-zinc-500">{pair.title}</p>
+              <p className="mt-2 leading-relaxed text-zinc-200">{pair.explanation}</p>
             </div>
-          </section>
 
-          <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
-            <p className="mt-1 text-lg font-medium leading-snug">{pair.pearl}</p>
-          </section>
+            <section aria-labelledby="discriminators">
+              <h2 id="discriminators" className="text-sm font-medium uppercase tracking-wider text-zinc-500">
+                What separates them
+              </h2>
+              <div className="mt-2 flex flex-col gap-3">
+                {pair.discriminatingFeatures.map((f) => (
+                  <article key={f.feature} className="rounded-2xl border border-zinc-800 p-4">
+                    <h3 className="font-semibold">{f.feature}</h3>
+                    <dl className="mt-2 flex flex-col gap-2 text-sm">
+                      {[f.caseA, f.caseB].map((v, i) => (
+                        <div key={i}>
+                          <dt className={`text-xs font-semibold uppercase tracking-wider ${i === answer ? "text-emerald-400" : "text-zinc-500"}`}>
+                            {POSITION[i]}
+                          </dt>
+                          <dd className="mt-0.5 leading-snug text-zinc-200">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </section>
 
-          <details className="rounded-2xl border border-zinc-800 px-4 py-3">
-            <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Sources ({pair.sources.length})</summary>
-            <ul className="mt-2 flex flex-col gap-2 text-sm">
-              {pair.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
+            <section className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">Pearl</p>
+              <p className="mt-1 text-lg font-medium leading-snug">{pair.pearl}</p>
+            </section>
 
-          {reference && (
+            <details className="rounded-2xl border border-zinc-800 px-4 py-3">
+              <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Sources ({pair.sources.length})</summary>
+              <ul className="mt-2 flex flex-col gap-2 text-sm">
+                {pair.sources.map((s) => (
+                  <li key={s.url}>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky-400 underline">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+
+            {reference && (
+              <Link
+                href={reference.href}
+                className="flex min-h-12 items-center justify-center rounded-xl border border-zinc-700 px-3 text-center text-sm font-medium active:bg-zinc-900"
+              >
+                {reference.system} reference
+              </Link>
+            )}
             <Link
-              href={reference.href}
-              className="flex min-h-12 items-center justify-center rounded-xl border border-zinc-700 px-3 text-center text-sm font-medium active:bg-zinc-900"
+              href={position.next ? compareHref(position.next) : "/compare"}
+              className="flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
             >
-              {reference.system} reference
+              {position.next ? "Next pair" : "All pairs"}
             </Link>
-          )}
-          <Link
-            href={position.next ? compareHref(position.next) : "/compare"}
-            className="flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
-          >
-            {position.next ? "Next pair" : "All pairs"}
-          </Link>
+          </RiseIn>
         </div>
       )}
     </main>

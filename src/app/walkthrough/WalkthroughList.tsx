@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SharedTarget } from "@/components/Motion";
 import { SettingLine } from "@/components/SettingLine";
 import { DEFAULT_DECIDE_MODE, decideModeOf, type DecideMode } from "@/lib/field";
 import { readProgress } from "@/lib/storage";
@@ -49,7 +50,9 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
         Home
       </Link>
       <header>
-        <h1 className="text-2xl font-semibold">Walkthrough</h1>
+        <SharedTarget path="/walkthrough" className="w-fit">
+          <h1 className="text-2xl font-semibold">Walkthrough</h1>
+        </SharedTarget>
         <p className="mt-1 text-zinc-400">
           One patient from first look to outcome. Stabilize first, then the film, then the orthopaedic call, with only
           what the setting actually has.
@@ -61,7 +64,7 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           const p = done[c.id];
           return (
             <li key={c.id}>
-              <Link href={c.href} className="flex min-h-20 flex-col gap-1 rounded-2xl border border-zinc-700 px-4 py-3 active:bg-zinc-900">
+              <Link href={c.href} className="press flex min-h-20 flex-col gap-1 rounded-2xl border border-zinc-700 px-4 py-3 active:bg-zinc-900">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-lg font-medium leading-snug">{c.title}</span>
                   <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>

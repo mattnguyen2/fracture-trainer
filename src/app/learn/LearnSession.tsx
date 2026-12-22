@@ -2,9 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AnswerOptions } from "@/components/AnswerOptions";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
+import { Celebration, CountUp, RevealStage, RiseIn, SharedTarget } from "@/components/Motion";
+import { Bar } from "@/components/ProgressParts";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
+import { PageSkeleton } from "@/components/Skeleton";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
 import {
@@ -20,7 +24,7 @@ import {
   type DecideMode,
 } from "@/lib/field";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
-import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
+import { flowProgress, flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
 import { Bro } from "@/components/Bro";
 import {
@@ -32,7 +36,6 @@ import {
   revealReaction,
   type BroReaction,
 } from "@/lib/mascot";
-import { useRiseIn } from "@/lib/motion";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
@@ -128,22 +131,24 @@ export function LearnSession({ cases, credits }: Props) {
           </Link>
           <span>Case review</span>
         </div>
-        <CaseReveal
-          c={rc}
-          answers={revealOnly.answers}
-          mode={revealOnly.mode}
-          films={rFilms}
-          first={primaryFilmIndex(rc, rFilms)}
-          credits={credits}
-          continueHref="/rounds?done=1"
-          continueLabel="Back to Rounds summary"
-        />
+        <RevealStage>
+          <CaseReveal
+            c={rc}
+            answers={revealOnly.answers}
+            mode={revealOnly.mode}
+            films={rFilms}
+            first={primaryFilmIndex(rc, rFilms)}
+            credits={credits}
+            continueHref="/rounds?done=1"
+            continueLabel="Back to Rounds summary"
+          />
+        </RevealStage>
       </main>
     );
   }
 
   if (!session) {
-    return <p className="px-4 pt-10 text-zinc-400">Loading today&apos;s cases…</p>;
+    return <PageSkeleton label="Loading today\u2019s cases" blocks={["h-11", "h-14", "h-28", "aspect-[4/3]", "h-14"]} />;
   }
 
   const { flow } = session;
@@ -206,17 +211,18 @@ export function LearnSession({ cases, credits }: Props) {
           {flow.phase === "question" && ` · ${stepLabel(flow.mode, flow.qIndex)}`}
         </span>
       </div>
+      <Bar slim value={flowProgress(flow)} label="Progress through this set" />
 
       {flow.phase === "film" && (
-        <>
+        <RiseIn key={c.id}>
           <SettingLine
             mode={decideMode}
             note={decideMode !== "standard" && !c.fieldVariant ? "Rural version of this case coming. Standard clinical questions for now." : undefined}
           />
-          <section className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+          <SharedTarget path="/learn" className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
             <p className="text-xs uppercase tracking-wider text-zinc-500">History</p>
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
-          </section>
+          </SharedTarget>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
           <PrimaryButton
             onClick={() => {
@@ -226,7 +232,7 @@ export function LearnSession({ cases, credits }: Props) {
           >
             Begin questions
           </PrimaryButton>
-        </>
+        </RiseIn>
       )}
 
       {flow.phase === "question" && (
@@ -263,7 +269,7 @@ export function LearnSession({ cases, credits }: Props) {
       )}
 
       {flow.phase === "confidence" && (
-        <section className="flex flex-col gap-3 pt-6">
+        <RiseIn className="flex flex-col gap-3 pt-6">
           <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
           <p className="text-zinc-400">Be honest. Confident and wrong comes back tomorrow.</p>
           <div className="mt-2 flex flex-col gap-3">
@@ -273,7 +279,7 @@ export function LearnSession({ cases, credits }: Props) {
                 type="button"
                 disabled={pendingConfidence !== null}
                 onClick={() => chooseConfidence(o.value)}
-                className={`min-h-16 rounded-2xl border px-4 text-lg font-medium transition-colors ${
+                className={`press min-h-16 rounded-2xl border px-4 text-lg font-medium transition-colors ${
                   pendingConfidence === o.value
                     ? "border-amber-500 bg-amber-500 text-zinc-950"
                     : "border-zinc-700 bg-zinc-900 active:bg-zinc-800"
@@ -284,21 +290,19 @@ export function LearnSession({ cases, credits }: Props) {
             ))}
           </div>
           {confidenceBro && <Bro reaction={confidenceBro} size={80} className="mt-2" />}
-        </section>
+        </RiseIn>
       )}
     </main>
   );
 }
 
-/** Mascot above the reveal, whose cards rise in one after another; a fast correct case gives the whole reveal one small shake. */
+/** Mascot above the reveal, whose cards turn over and rise in one after another; a fast correct case gives the whole reveal one small shake. */
 function RevealWithBro({ reaction, children }: { reaction: BroReaction; children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useRiseIn(ref, { y: 16, duration: 0.4, spread: 0.45 });
   return (
-    <div ref={ref} className={`flex flex-col gap-4 ${reaction.screenShake ? "bro-screen-shake" : ""}`}>
+    <RevealStage className={reaction.screenShake ? "bro-screen-shake" : ""}>
       <Bro reaction={reaction} size={72} />
       {children}
-    </div>
+    </RevealStage>
   );
 }
 
@@ -307,7 +311,7 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
     <button
       type="button"
       onClick={onClick}
-      className="min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+      className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
     >
       {children}
     </button>
@@ -342,43 +346,27 @@ function QuestionStep(props: {
   return (
     <>
       <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} compact />
-      <section className="flex flex-col gap-3">
+      <RiseIn className="flex flex-col gap-3">
         {setting && <RuralSetting setting={setting} />}
         <h2 className="pt-1 text-xl font-semibold leading-snug">{q.prompt}</h2>
-        <div className="flex flex-col gap-2" role="group" aria-label="Answer options">
-          {order.map((authored) => {
-            const isCorrect = authored === q.correctIndex;
-            const isChosen = authored === selected;
-            let style = "border-zinc-700 bg-zinc-900 active:bg-zinc-800";
-            if (answered && isCorrect) style = "border-emerald-500 bg-emerald-950 text-emerald-100";
-            else if (answered && isChosen) style = "border-rose-500 bg-rose-950 text-rose-100";
-            else if (answered) style = "border-zinc-800 bg-zinc-900 text-zinc-500";
-            return (
-              <button
-                key={authored}
-                type="button"
-                disabled={answered}
-                aria-pressed={isChosen}
-                onClick={(e) => onAnswer(authored, e.timeStamp - shownAt.current)}
-                className={`min-h-14 rounded-xl border px-4 py-3 text-left text-base leading-snug ${style}`}
-              >
-                {q.options[authored]}
-                {answered && isCorrect && <span className="sr-only"> (correct answer)</span>}
-                {answered && isChosen && !isCorrect && <span className="sr-only"> (your answer, incorrect)</span>}
-              </button>
-            );
-          })}
-        </div>
+        <AnswerOptions
+          options={order.map((id) => ({ id, text: q.options[id] }))}
+          selected={selected}
+          correct={q.correctIndex}
+          onAnswer={(id, tappedAt) => onAnswer(id, tappedAt - shownAt.current)}
+        />
         {answered && (
-          <div aria-live="polite" className="mt-1 flex flex-col gap-4">
+          <div aria-live="polite" className="mt-1">
+          <RiseIn>
             <div className={`rounded-2xl border-l-4 bg-zinc-900 px-4 py-3 ${right ? "border-emerald-500" : "border-rose-500"}`}>
               <p className={`font-semibold ${right ? "text-emerald-400" : "text-rose-400"}`}>{right ? "Correct." : "Not quite."}</p>
               <p className="mt-1 leading-snug text-zinc-200">{q.explanation}</p>
             </div>
             <PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>
+          </RiseIn>
           </div>
         )}
-      </section>
+      </RiseIn>
     </>
   );
 }
@@ -426,21 +414,22 @@ function Summary({
   }
 
   return (
-    <main className="flex flex-col gap-5 px-4 pt-8 pb-6">
+    <main className="relative flex flex-col gap-5 px-4 pt-8 pb-6">
+      {points * 2 >= max && <Celebration />}
       <Bro reaction={BRO_SET_COMPLETE} size={96} />
       <h1 className="text-2xl font-semibold">{session.review ? "Review complete" : "Set complete"}</h1>
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-zinc-800 p-4">
           <p className="text-xs uppercase tracking-wider text-zinc-500">Score</p>
           <p className="mt-1 text-3xl font-semibold">
-            {points}
+            <CountUp value={points} />
             <span className="text-lg text-zinc-500">/{max}</span>
           </p>
         </div>
         <div className="rounded-2xl border border-zinc-800 p-4">
           <p className="text-xs uppercase tracking-wider text-zinc-500">Streak</p>
           <p className="mt-1 text-3xl font-semibold">
-            {streak}
+            <CountUp value={streak} />
             <span className="text-lg text-zinc-500"> day{streak === 1 ? "" : "s"}</span>
           </p>
         </div>
@@ -457,8 +446,8 @@ function Summary({
                   {row.right}/{row.n}
                 </span>
               </div>
-              <div className="mt-1 h-2 rounded-full bg-zinc-800">
-                <div className="h-2 rounded-full bg-amber-500" style={{ width: `${(row.right / row.n) * 100}%` }} />
+              <div className="mt-1">
+                <Bar value={row.right / row.n} label={`${type.replace(/-/g, " ")} correct`} />
               </div>
             </li>
           ))}

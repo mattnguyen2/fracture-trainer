@@ -113,3 +113,13 @@ export function flowReducer(
     }
   }
 }
+
+/** How far through the set, 0 to 1: every answer, reveal and confidence tap moves it, and only the summary is 1. */
+export function flowProgress(s: FlowState): number {
+  if (s.phase === "summary") return 1;
+  const questions = s.answers.length;
+  // Screens in a case: the questions, the reveal, the confidence tap.
+  const done =
+    s.phase === "film" ? 0 : s.phase === "question" ? s.qIndex + (s.answers[s.qIndex] === null ? 0 : 1) : s.phase === "reveal" ? questions : questions + 1;
+  return (s.caseIndex + done / (questions + 2)) / s.caseIds.length;
+}
