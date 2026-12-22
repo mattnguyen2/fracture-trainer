@@ -25,6 +25,15 @@ to have been run once, because the six bones follow the frozen talus.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
 - **Clean room:** nothing before `after-freeze.mjs` opens an Open3DModel or Z-Anatomy file. Do not change a mesh to match the comparison picture.
 
+## Overnight loop
+`run-regions.sh` builds the pending regions in `queue.md`, one fresh headless Claude session each. It commits and never pushes.
+- `--dry-run` prints every command. `--smoke` runs one read-only session. No argument starts or resumes the queue.
+- **Session limits:** a permission list for commands, plus Claude Code's macOS sandbox, which blocks every host except NLM's and all writes outside the repo and cache.
+  All Python and Node goes through `step.sh <region> <script>`.
+- **Halts** with `reports/HALT.md` on any failed check: QA, a bone at 1 hour, a blocker, an error or usage limit, no commit, a dirty tree, a timeout (150 minutes).
+  The script checks provenance, mesh hash, renders and tests itself instead of trusting the report.
+- **Gated:** `wrist-hand` and `skull` never run unattended.
+
 ## How separation works
 Joint gaps are thin dark sheets, so a Hessian filter finds and removes them. What is left is eroded to one core per bone, each core is
 named by a seed point, and a watershed grows it back to its joint line. Where two bones truly touch, a cut surface is placed by hand:

@@ -1,0 +1,22 @@
+# Own-model region queue
+
+Read and updated by `run-regions.sh`. Runs top to bottom, one fresh session per `pending` row. Only the script changes a status, and only after its checks pass.
+Status is `done`, `pending` or `gated`. The loop stops at the first gated row. `wrist-hand` and `skull` are also refused by name in the script, so
+changing their status here does not let them run unattended.
+
+| # | Region | Status | Scope | Commit |
+|---|---|---|---|---|
+| 0 | ankle | done | Right distal tibia, distal fibula, talus | d141c21 |
+| 0 | hindfoot | done | Right calcaneus, navicular, cuboid, three cuneiforms | 5841b0a |
+| 1 | forefoot | pending | Right metatarsals, toe phalanges and sesamoids. Completes the foot | |
+| 2 | leg | pending | Right tibia and fibula, full shafts | |
+| 3 | thigh-knee | pending | Right femur, with the proximal tibia plateau region | |
+| 4 | pelvis-hip | pending | Pelvis, sacrum and proximal femur | |
+| 5 | shoulder-arm | pending | Right clavicle, scapula and humerus | |
+| 6 | elbow-forearm | pending | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | |
+| 7 | spine | pending | Use the Visible Human MALE: the female donor has six lumbar vertebrae | |
+| 8 | ribs-sternum | pending | Ribs and sternum | |
+| 9 | wrist-hand | gated | Coarse CT, photograph work, elbows cut off. Needs Mathew awake | |
+| 10 | skull | gated | Suture cuts are drawn, not segmented. Needs Mathew awake | |
+
+Already recorded, not redone: content license and own-model defaults (9ebcece), size variants in games (ddd7849).

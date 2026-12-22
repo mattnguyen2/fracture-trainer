@@ -49,3 +49,6 @@ review/
 
 # own-model scripts (tools/own-model): Python bytecode
 __pycache__/
+
+# own-model region loop: local halt note
+/reports/HALT.md
