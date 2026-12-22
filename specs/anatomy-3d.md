@@ -2,6 +2,7 @@
 
 Research only. No app code, dependency, model file or ATTRIBUTION.md row was added.
 Status: **approved for an ankle pilot build** (decisions in section 9).
+Corrected 2026-12-21 after a mesh-by-mesh check. Whole-body scope and evidence: `specs/anatomy-3d-accuracy.md`.
 
 ## 1. Recommendation
 
@@ -60,14 +61,17 @@ Both are right side only. Mirror them for a left-sided case.
 |---|---|---|---|
 | Ankle (pilot) | ankle-weber | Tibia, fibula, talus, calcaneus; anterior, posterior and transverse tibiofibular; ATFL, PTFL, CFL; deltoid parts; interosseous membrane; tibial, sural, saphenous, deep and superficial fibular nerves; anterior and posterior tibial, fibular, dorsalis pedis arteries | No separate interosseous tibiofibular ligament |
 | Wrist | distal-radius, scaphoid | Radius, ulna, 8 carpals; scapholunate, lunotriquetral, radiocarpal ligaments; TFC disc; flexor retinaculum; median, ulnar, superficial radial nerves; radial and ulnar arteries | No separate scaphoid branches of the radial artery seen |
-| Hip | femoral-neck-garden, hip-intertrochanteric | Femur, hip bone, capsule, iliofemoral and pubofemoral ligaments, ligament of the head; medial and lateral circumflex femoral arteries; sciatic, femoral, obturator nerves | **No retinacular arteries.** No ischiofemoral ligament. Trochanters are not separate meshes |
-| Shoulder | proximal-humerus-neer | Humerus, rotator cuff, glenohumeral ligaments, both circumflex humeral arteries | **No mesh for the main axillary nerve**, only its cutaneous branch. Tuberosities are not separate meshes |
+| Hip | femoral-neck-garden, hip-intertrochanteric | Femur, hip bone, capsule, iliofemoral and pubofemoral ligaments, ligament of the head; medial and lateral circumflex femoral arteries; sciatic, femoral, obturator nerves | Ischiofemoral ligament is present, spelled `Ishciofemoral ligament.r`. **Retinacular arteries are not named**, but `Femoral neck vessels.r` lies along the neck; an expert must say what it shows. Trochanters are not separate meshes |
+| Shoulder | proximal-humerus-neer | Humerus, rotator cuff, glenohumeral ligaments, both circumflex humeral arteries | Axillary nerve is one mesh, `Axillary nerve - superior lateral br cutaneous nerve.r`. It starts by the plexus and passes the humerus, so it seems to include the main nerve; needs review. Tuberosities are not separate meshes |
 | Clavicle | clavicle-allman | Clavicle; conoid, trapezoid, AC, costoclavicular, SC ligaments; subclavian vessels; brachial plexus | No supraclavicular nerves |
-| Knee | tibial-plateau-schatzker | Menisci, cruciates, fibular collateral, popliteal artery, common fibular and tibial nerves | **No tibial (medial) collateral ligament found by name** |
+| Knee | tibial-plateau-schatzker | Menisci, cruciates, fibular collateral, popliteal artery, common fibular and tibial nerves | Tibial (medial) collateral ligament is present, spelled `Medial collatertal ligament.r` |
 | Leg | open-fracture-gustilo, compartment teaching | Muscles, 3 intermuscular septa, crural fascia, nerves, arteries | Compartments are not meshes, see below |
 | Growth plate | salter-harris | None | See below |
 
-Z-Anatomy lists a main axillary nerve and an ischiofemoral ligament, so it can fill those two.
+Z-Anatomy lists a main axillary nerve, a backup if review finds the Open3DModel one incomplete.
+
+**Small bones.** Every phalanx, metacarpal, metatarsal, carpal and tarsal is its own named mesh. Only the sesamoids are merged,
+one mesh per hand and one per foot. The pilot's toes are unnamed because its JSON lists them as `context`.
 
 **Points on a bone** (tuberosities, trochanters, scaphoid waist, Weber level) are pins placed
 in JSON, not meshes.
@@ -78,7 +82,8 @@ Start with the four leg compartments. Never show pressures or a decision tool.
 **Blood supply to the femoral head.** The deep branch of the medial femoral circumflex artery
 is the primary supply and ends in 2 to 4 retinacular vessels (24 cadaver hips, Gautier 2000,
 PMID 10963165, [DOI](https://doi.org/10.1302/0301-620x.82b5.10426)). Those vessels are the
-teaching point for Garden and are missing, so draw them and label them "drawn for teaching".
+teaching point for Garden. Have an expert check `Femoral neck vessels.r` first. If it does not show them, draw them and
+label them "drawn for teaching".
 
 **Growth plates.** A CC BY paper built a shape model from children aged 4 to 18
 ([10.1038/s41598-022-07267-4](https://doi.org/10.1038/s41598-022-07267-4)). It covers pelvis,
@@ -157,7 +162,7 @@ controls and decoder **172 KB**; the same with react-three-fiber 9.8 **280 KB**.
 three.js. Log it in DECISIONS.md when added.
 
 **Budgets**
-- Region pack: 400 KB or less. All regions: 3 MB or less.
+- Region pack: 400 KB or less. All regions: about 5 MB or less (was 3 MB; proposed, Mathew to confirm).
 - No 3D code or model in the first load of any page. Import it on tap.
 - 40,000 triangles or fewer visible by default; pixel ratio capped at 2.
 - Draw only on change (no constant animation loop). Free GPU memory on close.
@@ -198,7 +203,9 @@ separate decoder files, and our service worker skips .js files outside the build
 budgets pass in tests; it has been measured on one iPhone and one Android; attribution is
 live; a reviewer has checked the anatomy.
 
-**Out of scope for v1:** spine, skull, organs, full hand and foot, fracture simulation,
+**Out of scope for the ankle pilot:** spine, skull, full hand and foot. The whole-body rollout in
+`specs/anatomy-3d-accuracy.md` now covers spine, hand and foot.
+**Out of scope for v1:** organs, fracture simulation,
 surgical approaches, AR, left/right anatomical variants, uploads.
 
 ## 9. Decisions (Mathew, 2026-12-21)

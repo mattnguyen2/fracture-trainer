@@ -6,6 +6,7 @@ ankle pilot (branch `anatomy-ankle-pilot`) to the whole body. Where the two diff
 **How each claim is backed**
 - **[file]** measured in the archived model files this session.
 - **[page]** read on the source's own page or paper.
+- **[abstract]** read in the paper's own abstract on PubMed. The full text was not opened.
 - **[search]** taken from a search summary. The paper was not opened. Open it before quoting it in the app.
 - **[design]** our judgement, not evidence.
 
@@ -78,7 +79,38 @@ BodyParts3D is read from its parts lists, Z-Anatomy from object names in its Ble
 | Foot | Every bone, tarsometatarsal ligaments, plantar nerves and arteries | **Lisfranc ligament is not separate.** It would sit in a grouped cuneometatarsal mesh | Also grouped | Bones | BoneHub: toes fused. Denver: metatarsals and toes in one piece |
 | Pelvis | Hip bones, sacrum, sacroiliac, sacrospinous and sacrotuberous ligaments, sacral plexus | **No iliac or gluteal arteries**, which are the bleeding lesson | Has them | Bones, internal iliac arteries | Bones |
 | Spine | C1 to L5, sacrum, coccyx, discs, facet cartilage, limb nerve roots | **No ligamenta flava or longitudinal ligaments** in these files | Has them | Vertebrae, discs | Vertebrae |
-| Skull | Not in the limb files. A separate skull file exists | Not downloaded | Yes | Yes | Cranium in one piece |
+| Skull | Not in the limb files. Separate skull files, now downloaded: 14 named bone types plus teeth | No hyoid, and no upper or lower third molars | Yes | Yes | Cranium in one piece |
+
+### Small bones: is each one its own mesh? [file]
+
+**Yes, except the sesamoids.** Checked by name and by counting connected pieces in each mesh.
+
+| Group | Meshes | Separate and named? |
+|---|---|---|
+| Finger phalanges | 14 (5 proximal, 4 middle, 5 distal) | Yes, one bone each |
+| Toe phalanges | 14 (5 proximal, 4 middle, 5 distal) | Yes, one bone each |
+| Metacarpals, metatarsals | 5 and 5 | Yes |
+| Carpals | 8 | Yes |
+| Tarsals | 7 | Yes |
+| Hand sesamoids | 1 mesh holding 4 bones | **Merged.** By position: 2 at the thumb base knuckle, 1 index, 1 little finger |
+| Foot sesamoids | 1 mesh holding 2 bones | **Merged.** Both under the first metatarsal head |
+
+**Why the pilot's toes are not identified.** The model is not the cause. `content/anatomy/ankle.json` lists 24 foot bones under
+`context`, so the build tags them with an empty structure id and the viewer treats them as unnamed scenery. They are still
+24 separate meshes in the shipped GLB. The pilot leaves out the foot sesamoids entirely.
+
+**To make every bone tappable**
+1. **Foot:** move the 24 bones from `context` to `structures` in the JSON, each with an id, name, view, "why it matters" line and
+   source, then rebuild so the ids are written into the GLB. No modelling. The writing and review are the real work.
+2. **Hand:** same step when the wrist and hand pack is built. All 27 bones are ready.
+3. **Sesamoids:** split each mesh into its connected pieces in the build script, and name the pieces by position. They share no vertices, so
+   the split is clean. The hand ones are only 2 to 4 mm across.
+4. **Names:** the files say "Distal phalanx of 2d finger" and "Proximal phalanx of first finger of foot". Show our own names:
+   index finger, big toe. Match on the exact source name, because spelling varies ("2d", "3d", "3rd").
+5. **Tap size:** the smallest toe bones are about 7 to 10 mm long, so they need a close-up foot view. The pilot forgives near misses on nerves
+   and ligaments but not on bones. In the game, zoom in first or accept the nearest bone.
+6. **Draw calls:** each tappable bone is one draw call. A foot has 26 plus sesamoids, a hand 27 plus sesamoids. Both fit under the 100 limit.
+7. **Simplification:** the pilot cut the smallest toe bones to about 100 triangles. Check their shape close up and keep more if needed.
 
 **Missing everywhere:** a growth plate. No openly licensed 3D one was found, so keep the original 2D
 drawing. Tuberosities, trochanters and malleoli are not separate meshes, so they stay as landmarks.
@@ -117,14 +149,49 @@ impossible anatomy. It cannot prove that a path is right.
 | Radial nerve | Humerus | 1.3 mm | 5% |
 
   The axillary artery and radial nerve matter most, because clavicle and humeral shaft cases teach them.
-- **Radial nerve course needs a reviewer.** In the model it stays within 3 mm of the humerus from about 56 to 203 mm above
-  the bone's lowest point. Cadaver studies put its exit from the spiral groove about 11 cm above the lateral
-  epicondyle, range 6 to 16 cm [search]. The landmarks differ, so this is a flag, not a verdict.
-- **Superficial fibular nerve needs a reviewer.** The main mesh ends 60 mm above the fibular tip. Cadaver means for
-  where it pierces the fascia are about 10 to 11 cm above the lateral malleolus, range about 4.6 to 16 cm [search]. Measure
-  where it crosses the crural fascia mesh.
+- **Radial nerve: the earlier flag was wrong.** The 56 mm figure came from a thin branch in the same mesh, not the trunk. Measured again,
+  the trunk touches the humerus from about 90 to 160 mm above the lateral epicondyle, and passes from back to front at about 90 to 100 mm.
+  In 27 cadaver arms the contact ran from 10.9 ± 1.5 to 17.1 ± 1.6 cm, and the nerve stayed against the side of the bone below that (Carlan 2007) [abstract].
+  The model sits about 1 cm low, within normal spread. The 1.3 mm dip into bone still needs fixing, and the course still needs an expert.
+- **Superficial fibular nerve: passes this one check.** In the model it meets the crural fascia about 100 to 110 mm above the fibular tip.
+  Cadaver means are mostly 9 to 12 cm (table below). It still needs an expert for its course and branches.
 - **Pilot landmark dots.** All four sit 0 to 2.5 mm from the bone surface, so none floats. That does not make them right:
   the lateral malleolus dot is about 15 mm from the fibula's lowest point. Define each landmark before placing it (section 5).
+
+### Cadaver distances, checked against the papers
+
+According to PubMed records, except the 2023 conference abstract, which was read on the university's page.
+
+**Superficial fibular nerve, where it pierces the fascia**
+
+| Study | Limbs | Distance above the lateral malleolus | Read |
+|---|---|---|---|
+| Belgaid 2022 [DOI](https://doi.org/10.1007/s00276-022-02909-8) | 18 | 111 ± 26 mm in the usual pattern. Range 46 to 161 mm, all patterns | Abstract |
+| Goral 2023, conference | 12 of 14 | 11.35 ± 2.97 cm | Abstract |
+| Relvas-Silva 2021 [DOI](https://doi.org/10.1016/j.morpho.2020.09.004) | 23 | 113.6 ± 43.9 mm | Abstract |
+| Lee 2026 [DOI](https://doi.org/10.1002/ca.24275) | 34 | 89.6 ± 30.8 mm. Range 26.5 to 153.8 mm | Full text. Its discussion gives a different mean, 84.75 mm |
+| Hohenberger 2026 [DOI](https://doi.org/10.1016/j.aanat.2025.152757) | 101 | **17.1 ± 4.5 cm.** Range 7 to 23.7 cm | Abstract |
+
+The largest study disagrees with the rest. Teach "usually about 9 to 12 cm, but it varies widely", never a single safe distance.
+
+**Radial nerve, distance above the lateral epicondyle.** The papers do not all measure the same point.
+
+| Study | Arms | Point measured | Distance | Read |
+|---|---|---|---|---|
+| Philippines 2021 [DOI](https://doi.org/10.5704/MOJ.2111.007) | 60 | Lateral intermuscular septum | 10.6 ± 1.1 cm | Full text |
+| Sapage 2021 [DOI](https://doi.org/10.1007/s00590-021-02916-2) | 19 | Lateral intermuscular septum | 107.2 mm | Abstract |
+| Jain 2019 [DOI](https://doi.org/10.1016/j.jcot.2018.02.006) | 36 | Exit from spiral groove | 11.34 ± 0.41 cm | Abstract |
+| Carlan 2007 [DOI](https://doi.org/10.1016/j.jhsa.2006.07.001) | 27 | Lower end of contact with the back of the bone | 10.9 ± 1.5 cm | Abstract |
+| Guse 1995, PMID 7586819 | 24 | Leaves the back of the shaft | 126 mm, never under 100 mm | Abstract |
+| Gerwin 1996 [DOI](https://doi.org/10.2106/00004623-199611000-00008) | 10 | Leaves the back of the bone | 14.2 ± 0.6 cm | Abstract |
+
+**Corrected or removed**
+- "Range 6 to 16 cm" for the radial nerve: **removed.** The Philippine paper only repeats it from two other studies, which were not opened.
+- "About 11 cm" for the radial nerve: **replaced** by study means of 10.6 to 14.2 cm.
+- "About 10 to 11 cm" for the superficial fibular nerve: **replaced** by the table. "4.6 to 16 cm" is confirmed, but belongs to Belgaid's 18 ankles only.
+- "24 hips, 2 to 4 retinacular vessels" in `anatomy-3d.md`: **confirmed** in the abstract (Gautier 2000, [DOI](https://doi.org/10.1302/0301-620x.82b5.10426)).
+
+Before any of these appears in the app, open the full text of the paper cited.
 
 ## 5. Proving it is accurate enough to teach from
 
@@ -315,7 +382,7 @@ Order: conditions already in the app first, then wave 3, then review risk. Wave 
 | 5 | **Knee** | Schatzker, Gustilo (popliteal case) | | Good coverage already |
 | 6 | **Elbow and forearm** | Gustilo (forearm case) | Supracondylar, Monteggia, Galeazzi | Patch anterior interosseous nerve. Forearm compartments |
 | 7 | **Foot** | | Lisfranc, Jones | Draw the Lisfranc ligament. Expert check |
-| 8 | **Arm** | | Humeral shaft | Fix the radial nerve |
+| 8 | **Arm** | | Humeral shaft | Fix the radial nerve's 1.3 mm dip into bone. Expert check |
 | 9 | **Thigh** | | Femoral shaft | Mostly bone and artery. Reuses hip and knee |
 | 10 | **Pelvis** | None | None | Add iliac and gluteal arteries. Wait for cases |
 | 11 | **Spine** | None | None | Add ligaments and nerve detail. Wait for cases |
@@ -326,7 +393,7 @@ After region 5, all 10 current conditions have 3D. After region 9, all 19 do. Pe
 
 ## 9. Corrections to `specs/anatomy-3d.md`
 
-That file was not edited. These entries are wrong or out of date [file]:
+**Applied to that file on 2026-12-21.** What was wrong or out of date [file]:
 - "No ischiofemoral ligament": present, spelled "Ishciofemoral ligament".
 - "No tibial (medial) collateral ligament": present, spelled "Medial collatertal ligament".
 - "No retinacular arteries": a "Femoral neck vessels" mesh lies along the femoral neck. An expert must confirm what it shows before it is labeled or replaced by a drawing.
@@ -345,10 +412,17 @@ That file was not edited. These entries are wrong or out of date [file]:
 
 ## 11. Not done
 - No model was viewed on a phone, and no trial pack was looked at on screen.
-- The live AnatomyTOOL site was down for maintenance. Its pages were read from the 2026-12-21 archive.
-  **Skeleton, hand and skull files could not be downloaded.** Get them, and check for newer versions, when it returns.
+- **AnatomyTOOL retry, 2026-12-21:** the website still returns 503, so its pages, licenses and any newer versions could not be checked.
+  Its file host, caskanatomy.info, works, and every file asked for downloaded (GLB versions):
+  - **Skeleton** (`overview-skeleton`): the right limbs, spine, ribs, sternum and skull, bones and rib cartilage only. Same small-bone names and same merged sesamoids.
+    Its phalanges sit at the same coordinates as in the limb files, so it can be the overview model, skull included.
+  - **Hand** (`hand`): the hand bones match the upper limb file. No finer split, sesamoids still merged.
+  - **Skull** (`overview-colored-skull`, `colored-skull-base`, `exploded-view-skull`) and `vertebrae` (C4, T7, L3).
+    In the skull base and exploded files, paired bones such as the temporals share one mesh.
+  - The limb files on the host are identical to our archived copies (same SHA-256).
+  - **Not archived.** The new files sit in a temporary folder only. Copy them to the Desktop archive before relying on them.
 - The Open3D team planned head, neck and internal structures for late 2025 to mid 2026. Whether they shipped is unknown.
-- PubMed was not searched successfully. Every cadaver distance above needs its paper opened and a second source.
+- Most cadaver distances were read in abstracts, not full text (section 4 says which).
 - Human Reference Atlas limb coverage was not confirmed.
 
 ## Sources
@@ -361,13 +435,13 @@ That file was not edited. These entries are wrong or out of date [file]:
 [Visible Human models, Denver](https://digitalcommons.du.edu/visiblehuman/) and [paper](https://www.nature.com/articles/s41597-022-01905-2) ·
 [BoneHub Visible Human](https://huggingface.co/datasets/BoneHub/visible-human-3d-models)
 
+**Cadaver studies:** linked in section 4. Goral 2023: [abstract page](https://avesis.iuc.edu.tr/yayin/0400e991-6566-48c5-95d1-75b2b3481eb8/nervus-peroneus-superficialisin-fascia-crurisi-deldigi-noktanin-anatomik-ozellikleri)
+
 **Search summary only, open before citing:**
 [TARO, NICT](https://emc.nict.go.jp/bio/model/model01_1_e.html) ·
 [BoneHub feet](https://huggingface.co/datasets/BoneHub/vsd-feet-seg) and [lower limbs](https://huggingface.co/datasets/BoneHub/vsd-lower-extremities-seg) ·
 [Human Reference Atlas library](https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html) ·
 [App accuracy review](https://link.springer.com/article/10.1186/s40561-023-00285-3) ·
-[Superficial fibular nerve 2022](https://link.springer.com/article/10.1007/s00276-022-02909-8), [2023 abstract](https://avesis.iuc.edu.tr/yayin/0400e991-6566-48c5-95d1-75b2b3481eb8/nervus-peroneus-superficialisin-fascia-crurisi-deldigi-noktanin-anatomik-ozellikleri) ·
-Radial nerve: [PMC8667237](https://pmc.ncbi.nlm.nih.gov/articles/PMC8667237), [PMC6492309](https://pmc.ncbi.nlm.nih.gov/articles/PMC6492309) (from the same search; which paper holds which figure was not checked) ·
 [Content validity, Polit 2007](https://pubmed.ncbi.nlm.nih.gov/17654487/) and [2006](https://pubmed.ncbi.nlm.nih.gov/16977646/) ·
 Rotation and key views: [Norman keynote](https://library.med.utah.edu/publishing/slice/2005/documents/Normann_keynote.pdf), [McMaster record](https://experts.mcmaster.ca/scholarly-works/840984) ·
 [Anatomy repetition study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7383800) (link not matched to the 180-student study; check) ·
