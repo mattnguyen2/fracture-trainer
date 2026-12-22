@@ -3,7 +3,9 @@ import datetime, json, os, struct, subprocess, sys
 import numpy as np
 from common import CACHE, CFG, CFG_FILE, HERE, sha_file
 from pose import normals
-if "follow" in CFG:
+if "neighbours" in CFG:
+    from forefoot import report
+elif "follow" in CFG:
     from hindfoot import report
 else:
     from qa import report
@@ -63,7 +65,7 @@ man = {
     "automation": "classical image processing only; no trained model",
     "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
     "handPlaced": {"seedPoints": sum(map(len, CFG["seeds"].values())), "cuts": [f"{'/'.join(c['between'])}: {c['why']}" for c in CFG["cuts"]]},
-    **{k: CFG[k] for k in ("follow", "dispositions", "time", "notes") if k in CFG},
+    **{k: CFG[k] for k in ("follow", "neighbours", "dispositions", "tierC", "time", "notes") if k in CFG},
     "pose": poseLog,
     "bones": [{"id": b, "side": CFG["side"], "node": CFG["bones"][b]["node"], "variant": S["donor"], "stageKey": keys[b], "repairs": [str(x) for x in M[b]["log"]]} for b in P],
     "qa": r,

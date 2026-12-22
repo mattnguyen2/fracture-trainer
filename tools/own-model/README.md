@@ -1,7 +1,7 @@
 # Own bone models from NLM Visible Human data
 
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
-(`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`).
+(`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -19,7 +19,10 @@ node after-freeze.mjs               # compressed size; unpacks the pilot for pic
 For the hindfoot, set `OWN_MODEL_REGION=hindfoot` for every step and run `hindfoot.py` in place of `qa.py`. It needs the ankle's `mesh.py`
 to have been run once, because the six bones follow the frozen talus.
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json` and `hindfoot.json`.
+For the forefoot, set `OWN_MODEL_REGION=forefoot` and run `forefoot.py` in place of `segment.py`, `mesh.py` and `qa.py`: it does all three. It needs the
+frozen ankle and hindfoot files. `render-sheet.py` takes optional sheet numbers (`01 01b 02 ... 99`), so a region with many bones can be drawn in parts.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json` and `forefoot.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -69,4 +72,24 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Navicular and lateral cuneiform: the joint line fades underneath, so that edge follows a fitted surface.
 - The arch is not a standing arch. The foot was scanned unloaded and pointing down, and only the ankle hinge was corrected.
 - A small separate ossicle behind the navicular is left out. It may be an accessory navicular.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: forefoot, 2026-12-22
+- **Bones:** 21. Five metatarsals, fourteen toe phalanges, two big toe sesamoids.
+- **Time:** 28 minutes by the clock for all bones together, about 10 of them waiting for renders. Only the total was timed. Estimated shares: second metatarsal 4,
+  third metatarsal 1.5, every other bone 1 or less.
+- **Separation:** long thin bones get a marker line along the marrow instead of one core. Nine joints needed a hand-placed cut, eight in the small toes and one at the big toe.
+- **Frozen neighbours:** ankle and hindfoot bones are put back into the scan and walled in. Without the wall they flooded into the second and third metatarsal bases.
+  Mesh checks passed anyway: only the renders and CT overlay showed it. That first freeze (`e1defa73d6`) is superseded, do not use it.
+- **Mesh checks:** all pass, also against the frozen ankle and hindfoot. Closest joint gap 0.19 mm. 27,598 triangles, 161 KB compressed.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.09 to 0.25 mm on average, 1.13 mm at most (tip of the little toe).
+- **Size:** lengths are in the provenance file. No reference used: the repo has no sourced values for these bones, so no size was judged.
+
+## Known limits: forefoot
+- Third and fourth toes: no gap shows between middle and end bone, only one dense plate. They may be fused. The cut is drawn, not seen. Tier C is proposed for those four bones and waits for Mathew.
+- Second metatarsal: the underside of its base has a small split where the bone fades in the scan. It may not be a real cleft.
+- First metatarsal head: spurs and a round pit about 5 mm wide on top are kept as scanned.
+- Fifth metatarsal head: a small nodule underneath is part of the mesh. It may be a separate sesamoid.
+- Lateral sesamoid: a small knob at its front may be a separate fragment. Loose pieces beside it are left out.
+- The toes are bent up and the foot was unloaded. This is not a standing foot.
 - Nobody with anatomy training has looked at these bones yet.

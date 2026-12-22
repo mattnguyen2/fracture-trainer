@@ -1,0 +1,1073 @@
+{
+ "file": "own-forefoot.d5a3b8d725.glb",
+ "sha256": "d5a3b8d72572cd50f21d0cba260c8c1ded184f8dd9e6ecbdba301aa9082b02cd",
+ "bytes": 515184,
+ "frozen": "2026-12-22",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf2630-2733.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "d54b7cb0ebbcb1f79e500464ff7d153d670abcf6d5901c44074994135b946ec5",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "2030c6bd855aaf505a20cf44561e4d9a1ca09c9ab275f7b2b9fedd09867e54a1",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 91,
+  "cuts": [
+   "second-toe-proximal-phalanx/second-toe-middle-phalanx: narrow joint; seeds alone leaked across it. The line is visible in the scan",
+   "second-toe-middle-phalanx/second-toe-distal-phalanx: narrow joint; seeds alone leaked across it. The line is visible in the scan",
+   "third-toe-proximal-phalanx/third-toe-middle-phalanx: narrow joint; seeds alone leaked across it. The line is visible in the scan",
+   "third-toe-middle-phalanx/third-toe-distal-phalanx: no gap can be seen here, only one dense plate: the surface runs down the middle of it. The bones may be fused",
+   "fourth-toe-proximal-phalanx/fourth-toe-middle-phalanx: narrow joint; seeds alone leaked across it. The line is visible in the scan",
+   "fourth-toe-middle-phalanx/fourth-toe-distal-phalanx: no gap can be seen here, only one dense plate: the surface runs down the middle of it. The bones may be fused",
+   "little-toe-proximal-phalanx/little-toe-middle-phalanx: narrow joint; seeds alone leaked across it. The line is visible in the scan",
+   "little-toe-middle-phalanx/little-toe-distal-phalanx: narrow joint; seeds alone leaked across it. The line is visible in the scan",
+   "first-metatarsal/big-toe-proximal-phalanx: narrow joint; seeds alone leaked across it. The line is visible in the scan"
+  ]
+ },
+ "follow": {
+  "region": "own-ankle",
+  "why": "every joint of the foot keeps its scanned position; only the ankle hinge was moved"
+ },
+ "neighbours": "own-hindfoot",
+ "tierC": {
+  "third-toe-middle-phalanx, third-toe-distal-phalanx": "Proposed, waits for Mathew. Uncertain topology: the scan shows one dense plate and no gap between them. They may be fused, or the joint may be too narrow for 1 mm slices.",
+  "fourth-toe-middle-phalanx, fourth-toe-distal-phalanx": "Proposed, waits for Mathew. Same finding as the third toe."
+ },
+ "time": {
+  "totalMinutes": 28,
+  "how": "clock time from first look at the CT (00:11) to the last mesh fix (00:39), all 21 bones together. Includes scripting and about 10 minutes waiting for renders. Bones were worked in one pass, so only the total was timed; shares are estimates of the hands-on part, about 17 minutes",
+  "estimatedSharePerBone": {
+   "first-metatarsal": 1,
+   "second-metatarsal": 4,
+   "third-metatarsal": 1.5,
+   "fourth-metatarsal": 1,
+   "fifth-metatarsal": 0.25,
+   "big-toe-proximal-phalanx": 1,
+   "big-toe-distal-phalanx": 0.25,
+   "second-toe-proximal-phalanx": 0.5,
+   "second-toe-middle-phalanx": 0.75,
+   "second-toe-distal-phalanx": 0.5,
+   "third-toe-proximal-phalanx": 0.5,
+   "third-toe-middle-phalanx": 0.75,
+   "third-toe-distal-phalanx": 0.5,
+   "fourth-toe-proximal-phalanx": 0.5,
+   "fourth-toe-middle-phalanx": 0.75,
+   "fourth-toe-distal-phalanx": 0.5,
+   "little-toe-proximal-phalanx": 0.5,
+   "little-toe-middle-phalanx": 0.75,
+   "little-toe-distal-phalanx": 1,
+   "medial-sesamoid": 0.125,
+   "lateral-sesamoid": 0.125
+  }
+ },
+ "notes": [
+  "Third and fourth toes: the cut between middle and distal phalanx runs down the middle of one dense plate. It is a drawn surface, not a visible joint.",
+  "First metatarsal head: bone spurs on the top and outer side are in the scan and kept. They look like wear of the big toe joint: ask a reviewer.",
+  "Fifth metatarsal head: a small dense nodule on the plantar side (slices 2704 to 2708) touches the bone and is part of its mesh. It may be a separate small sesamoid: ask a reviewer.",
+  "Lateral sesamoid: its front end is irregular, with small dense pieces beside it (slice 2700). Pieces not joined to it are left out.",
+  "The toes are bent up at their base and the foot was unloaded, as scanned. This is not a standing foot.",
+  "First metatarsal: a round pit about 5 mm wide on top of the head lies between spurs and is in the mesh. Real hollow or low-density bone: ask a reviewer.",
+  "Lateral sesamoid: a small knob at its front inner corner is joined to it at 250 HU. It may be a separate fragment.",
+  "A thin cord tied round the toes is in the scan. It is left out of every mesh."
+ ],
+ "pose": [
+  "all 21 bones: moved as one rigid block with the frozen talus of own-ankle.4d3cf895fa.glb, next to own-hindfoot.6563c8a852.glb; every joint stays as scanned"
+ ],
+ "bones": [
+  {
+   "id": "first-metatarsal",
+   "side": "right",
+   "node": "own_metatarsal_1_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "1987c9e16d61bc5a",
+   "repairs": [
+    "dropped 2 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 1.27 ml",
+    "filled 1.30 ml of enclosed marrow space",
+    "thin cortex: 0.45 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.163 ml",
+    "clearance beside touching neighbours: 0.22 ml taken off",
+    "smoothing moved the surface by 0.012 mm on average, 0.06 mm at the 99th percentile, 0.13 mm at most; volume 16.50 -> 16.49 ml",
+    "simplified 89524 -> 3000 triangles; error 0.022 mm mean, 0.16 mm max"
+   ]
+  },
+  {
+   "id": "second-metatarsal",
+   "side": "right",
+   "node": "own_metatarsal_2_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "a8096713920c0311",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.64 ml",
+    "filled 0.08 ml of enclosed marrow space",
+    "thin cortex: 0.08 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.110 ml",
+    "clearance beside touching neighbours: 0.10 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.13 mm at most; volume 7.13 -> 7.13 ml",
+    "simplified 55448 -> 2500 triangles; error 0.018 mm mean, 0.11 mm max"
+   ]
+  },
+  {
+   "id": "third-metatarsal",
+   "side": "right",
+   "node": "own_metatarsal_3_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8c3d1999bc82f640",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.68 ml",
+    "filled 0.26 ml of enclosed marrow space",
+    "thin cortex: 0.04 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.091 ml",
+    "clearance beside touching neighbours: 0.12 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.13 mm at most; volume 6.74 -> 6.73 ml",
+    "simplified 51864 -> 2200 triangles; error 0.018 mm mean, 0.15 mm max"
+   ]
+  },
+  {
+   "id": "fourth-metatarsal",
+   "side": "right",
+   "node": "own_metatarsal_4_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "024c81168c847db6",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.51 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.65 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.095 ml",
+    "clearance beside touching neighbours: 0.09 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.10 mm at most; volume 6.36 -> 6.35 ml",
+    "simplified 49052 -> 2200 triangles; error 0.018 mm mean, 0.13 mm max"
+   ]
+  },
+  {
+   "id": "fifth-metatarsal",
+   "side": "right",
+   "node": "own_metatarsal_5_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "2f2a4581d8ec695f",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.50 ml",
+    "filled 0.54 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.097 ml",
+    "clearance beside touching neighbours: 0.09 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.11 mm at most; volume 7.38 -> 7.38 ml",
+    "simplified 52384 -> 2200 triangles; error 0.018 mm mean, 0.14 mm max"
+   ]
+  },
+  {
+   "id": "big-toe-proximal-phalanx",
+   "side": "right",
+   "node": "own_toe_1_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "3ae3d108b9e6c2b6",
+   "repairs": [
+    "dropped 1 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.21 ml",
+    "filled 0.24 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.101 ml",
+    "clearance beside touching neighbours: 0.08 ml taken off",
+    "smoothing moved the surface by 0.012 mm on average, 0.05 mm at the 99th percentile, 0.10 mm at most; volume 5.51 -> 5.51 ml",
+    "simplified 41212 -> 1600 triangles; error 0.023 mm mean, 0.16 mm max"
+   ]
+  },
+  {
+   "id": "big-toe-distal-phalanx",
+   "side": "right",
+   "node": "own_toe_1_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "5cc7284d05b67636",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.28 ml",
+    "filled 0.11 ml of enclosed marrow space",
+    "thin cortex: 0.06 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.071 ml",
+    "clearance beside touching neighbours: 0.01 ml taken off",
+    "smoothing moved the surface by 0.013 mm on average, 0.05 mm at the 99th percentile, 0.12 mm at most; volume 2.51 -> 2.51 ml",
+    "simplified 23188 -> 1400 triangles; error 0.019 mm mean, 0.11 mm max"
+   ]
+  },
+  {
+   "id": "second-toe-proximal-phalanx",
+   "side": "right",
+   "node": "own_toe_2_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "bbac9d9b89a29e2f",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.11 ml",
+    "filled 0.07 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.046 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.09 mm at most; volume 1.84 -> 1.84 ml",
+    "simplified 19540 -> 1100 triangles; error 0.019 mm mean, 0.13 mm max"
+   ]
+  },
+  {
+   "id": "second-toe-middle-phalanx",
+   "side": "right",
+   "node": "own_toe_2_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "7ef23cf62889e49c",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.05 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.030 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.014 mm on average, 0.05 mm at the 99th percentile, 0.09 mm at most; volume 0.68 -> 0.68 ml",
+    "simplified 9072 -> 800 triangles; error 0.015 mm mean, 0.09 mm max"
+   ]
+  },
+  {
+   "id": "second-toe-distal-phalanx",
+   "side": "right",
+   "node": "own_toe_2_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "0952d8f07ee7d883",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.03 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.032 ml",
+    "clearance beside touching neighbours: 0.01 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.06 mm at the 99th percentile, 0.10 mm at most; volume 0.33 -> 0.33 ml",
+    "simplified 5232 -> 800 triangles; error 0.011 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "third-toe-proximal-phalanx",
+   "side": "right",
+   "node": "own_toe_3_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "a01cf6fdc573fb97",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.12 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.044 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.012 mm on average, 0.05 mm at the 99th percentile, 0.08 mm at most; volume 1.47 -> 1.47 ml",
+    "simplified 17000 -> 1100 triangles; error 0.018 mm mean, 0.10 mm max"
+   ]
+  },
+  {
+   "id": "third-toe-middle-phalanx",
+   "side": "right",
+   "node": "own_toe_3_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "972bd3af678265b0",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.02 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.035 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.06 mm at the 99th percentile, 0.11 mm at most; volume 0.48 -> 0.48 ml",
+    "simplified 7008 -> 798 triangles; error 0.015 mm mean, 0.08 mm max"
+   ]
+  },
+  {
+   "id": "third-toe-distal-phalanx",
+   "side": "right",
+   "node": "own_toe_3_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "1ee6ec67c27177cf",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.02 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.026 ml",
+    "clearance beside touching neighbours: 0.01 ml taken off",
+    "smoothing moved the surface by 0.014 mm on average, 0.05 mm at the 99th percentile, 0.08 mm at most; volume 0.36 -> 0.36 ml",
+    "simplified 5568 -> 800 triangles; error 0.012 mm mean, 0.05 mm max"
+   ]
+  },
+  {
+   "id": "fourth-toe-proximal-phalanx",
+   "side": "right",
+   "node": "own_toe_4_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "95463dd5594a73c9",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.13 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.046 ml",
+    "clearance beside touching neighbours: 0.01 ml taken off",
+    "smoothing moved the surface by 0.012 mm on average, 0.05 mm at the 99th percentile, 0.09 mm at most; volume 1.28 -> 1.28 ml",
+    "simplified 15448 -> 1100 triangles; error 0.018 mm mean, 0.10 mm max"
+   ]
+  },
+  {
+   "id": "fourth-toe-middle-phalanx",
+   "side": "right",
+   "node": "own_toe_4_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "e5728fb85da217d6",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.01 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.035 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.017 mm on average, 0.06 mm at the 99th percentile, 0.08 mm at most; volume 0.35 -> 0.34 ml",
+    "simplified 5576 -> 800 triangles; error 0.014 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "fourth-toe-distal-phalanx",
+   "side": "right",
+   "node": "own_toe_4_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "77a8e6130c4c6fda",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.03 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.032 ml",
+    "clearance beside touching neighbours: 0.01 ml taken off",
+    "smoothing moved the surface by 0.018 mm on average, 0.06 mm at the 99th percentile, 0.10 mm at most; volume 0.22 -> 0.22 ml",
+    "simplified 4024 -> 800 triangles; error 0.011 mm mean, 0.05 mm max"
+   ]
+  },
+  {
+   "id": "little-toe-proximal-phalanx",
+   "side": "right",
+   "node": "own_toe_5_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "849916cd6f5d5f29",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.07 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.045 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.04 mm at the 99th percentile, 0.08 mm at most; volume 1.38 -> 1.38 ml",
+    "simplified 15348 -> 1100 triangles; error 0.016 mm mean, 0.09 mm max"
+   ]
+  },
+  {
+   "id": "little-toe-middle-phalanx",
+   "side": "right",
+   "node": "own_toe_5_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "40e6d007ac717cd2",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.00 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.020 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.016 mm on average, 0.06 mm at the 99th percentile, 0.08 mm at most; volume 0.33 -> 0.33 ml",
+    "simplified 4912 -> 800 triangles; error 0.012 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "little-toe-distal-phalanx",
+   "side": "right",
+   "node": "own_toe_5_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "e02aff8a93eb6203",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.02 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.023 ml",
+    "clearance beside touching neighbours: 0.01 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.05 mm at the 99th percentile, 0.08 mm at most; volume 0.24 -> 0.24 ml",
+    "simplified 4172 -> 800 triangles; error 0.011 mm mean, 0.05 mm max"
+   ]
+  },
+  {
+   "id": "medial-sesamoid",
+   "side": "right",
+   "node": "own_hallux_medial_sesamoid_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "0f0176be0da1a429",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.00 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.034 ml",
+    "clearance beside touching neighbours: 0.02 ml taken off",
+    "smoothing moved the surface by 0.014 mm on average, 0.05 mm at the 99th percentile, 0.10 mm at most; volume 0.60 -> 0.60 ml",
+    "simplified 7788 -> 800 triangles; error 0.014 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "lateral-sesamoid",
+   "side": "right",
+   "node": "own_hallux_lateral_sesamoid_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "77166614bc1ea3ff",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.03 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.045 ml",
+    "clearance beside touching neighbours: 0.03 ml taken off",
+    "smoothing moved the surface by 0.014 mm on average, 0.06 mm at the 99th percentile, 0.09 mm at most; volume 1.04 -> 1.03 ml",
+    "simplified 11392 -> 900 triangles; error 0.017 mm mean, 0.09 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "first-metatarsal": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 16.47,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.164
+   },
+   "second-metatarsal": {
+    "triangles": 2500,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 7.11,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.113
+   },
+   "third-metatarsal": {
+    "triangles": 2200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 6.72,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.151
+   },
+   "fourth-metatarsal": {
+    "triangles": 2200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 6.34,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.125
+   },
+   "fifth-metatarsal": {
+    "triangles": 2200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 7.36,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.145
+   },
+   "big-toe-proximal-phalanx": {
+    "triangles": 1600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 5.49,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.163
+   },
+   "big-toe-distal-phalanx": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.5,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.108
+   },
+   "second-toe-proximal-phalanx": {
+    "triangles": 1100,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.83,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.132
+   },
+   "second-toe-middle-phalanx": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.68,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.086
+   },
+   "second-toe-distal-phalanx": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.33,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.066
+   },
+   "third-toe-proximal-phalanx": {
+    "triangles": 1100,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.46,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.104
+   },
+   "third-toe-middle-phalanx": {
+    "triangles": 798,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.48,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.084
+   },
+   "third-toe-distal-phalanx": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.35,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.054
+   },
+   "fourth-toe-proximal-phalanx": {
+    "triangles": 1100,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.27,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.097
+   },
+   "fourth-toe-middle-phalanx": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.34,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.071
+   },
+   "fourth-toe-distal-phalanx": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.21,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.055
+   },
+   "little-toe-proximal-phalanx": {
+    "triangles": 1100,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.37,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.094
+   },
+   "little-toe-middle-phalanx": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.33,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.068
+   },
+   "little-toe-distal-phalanx": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.24,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.05
+   },
+   "medial-sesamoid": {
+    "triangles": 800,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.59,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.067
+   },
+   "lateral-sesamoid": {
+    "triangles": 900,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.03,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.09
+   }
+  },
+  "pairs": {
+   "first-metatarsal/second-metatarsal": {
+    "closestMm": 0.84,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/big-toe-proximal-phalanx": {
+    "closestMm": 0.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/medial-sesamoid": {
+    "closestMm": 0.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/lateral-sesamoid": {
+    "closestMm": 0.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/medial-cuneiform": {
+    "closestMm": 0.19,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/third-metatarsal": {
+    "closestMm": 0.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/second-toe-proximal-phalanx": {
+    "closestMm": 0.68,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/third-toe-proximal-phalanx": {
+    "closestMm": 2.06,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/lateral-sesamoid": {
+    "closestMm": 1.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/medial-cuneiform": {
+    "closestMm": 0.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/intermediate-cuneiform": {
+    "closestMm": 0.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/lateral-cuneiform": {
+    "closestMm": 0.61,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/fourth-metatarsal": {
+    "closestMm": 0.37,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/third-toe-proximal-phalanx": {
+    "closestMm": 0.65,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/fourth-toe-proximal-phalanx": {
+    "closestMm": 1.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/lateral-cuneiform": {
+    "closestMm": 0.47,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-metatarsal/fifth-metatarsal": {
+    "closestMm": 0.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-metatarsal/fourth-toe-proximal-phalanx": {
+    "closestMm": 0.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-metatarsal/little-toe-proximal-phalanx": {
+    "closestMm": 2.14,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-metatarsal/cuboid": {
+    "closestMm": 0.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-metatarsal/lateral-cuneiform": {
+    "closestMm": 2.12,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fifth-metatarsal/little-toe-proximal-phalanx": {
+    "closestMm": 0.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fifth-metatarsal/cuboid": {
+    "closestMm": 0.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "big-toe-proximal-phalanx/big-toe-distal-phalanx": {
+    "closestMm": 0.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "big-toe-proximal-phalanx/medial-sesamoid": {
+    "closestMm": 1.76,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "big-toe-proximal-phalanx/lateral-sesamoid": {
+    "closestMm": 2.2,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-toe-proximal-phalanx/second-toe-middle-phalanx": {
+    "closestMm": 0.5,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-toe-proximal-phalanx/third-toe-proximal-phalanx": {
+    "closestMm": 0.74,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-toe-middle-phalanx/second-toe-distal-phalanx": {
+    "closestMm": 0.48,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-toe-proximal-phalanx/third-toe-middle-phalanx": {
+    "closestMm": 0.5,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-toe-proximal-phalanx/fourth-toe-proximal-phalanx": {
+    "closestMm": 2.5,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-toe-proximal-phalanx/fourth-toe-middle-phalanx": {
+    "closestMm": 2.98,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-toe-middle-phalanx/third-toe-distal-phalanx": {
+    "closestMm": 0.55,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-toe-proximal-phalanx/fourth-toe-middle-phalanx": {
+    "closestMm": 0.44,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-toe-proximal-phalanx/little-toe-proximal-phalanx": {
+    "closestMm": 2.73,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-toe-middle-phalanx/fourth-toe-distal-phalanx": {
+    "closestMm": 0.47,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "little-toe-proximal-phalanx/little-toe-middle-phalanx": {
+    "closestMm": 0.47,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "little-toe-middle-phalanx/little-toe-distal-phalanx": {
+    "closestMm": 0.45,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "medial-sesamoid/lateral-sesamoid": {
+    "closestMm": 0.79,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "70 pairs with boxes within 3 mm were tested, 39 come within 3 mm and are listed; all other pairs are further apart",
+  "side": {
+   "metatarsalsMedialToLateral": true,
+   "toesMedialToLateral": true,
+   "eachToeInOrderFrontward": true,
+   "eachToeOnItsOwnMetatarsal": true,
+   "firstMetatarsalInFrontOfMedialCuneiform": true,
+   "fifthMetatarsalLateralToCuboid": true,
+   "sesamoidsUnderFirstMetatarsalHead": true,
+   "medialSesamoidMedialToLateral": true
+  },
+  "size": {
+   "first-metatarsal length": {
+    "mm": 67.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "second-metatarsal length": {
+    "mm": 74.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "third-metatarsal length": {
+    "mm": 70.9,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "fourth-metatarsal length": {
+    "mm": 71.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "fifth-metatarsal length": {
+    "mm": 73.3,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "big-toe-proximal-phalanx length": {
+    "mm": 36.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "big-toe-distal-phalanx length": {
+    "mm": 30.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "second-toe-proximal-phalanx length": {
+    "mm": 32.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "second-toe-middle-phalanx length": {
+    "mm": 16.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "second-toe-distal-phalanx length": {
+    "mm": 11.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "third-toe-proximal-phalanx length": {
+    "mm": 30.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "third-toe-middle-phalanx length": {
+    "mm": 13.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "third-toe-distal-phalanx length": {
+    "mm": 13.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "fourth-toe-proximal-phalanx length": {
+    "mm": 28.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "fourth-toe-middle-phalanx length": {
+    "mm": 12.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "fourth-toe-distal-phalanx length": {
+    "mm": 11.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "little-toe-proximal-phalanx length": {
+    "mm": 28.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "little-toe-middle-phalanx length": {
+    "mm": 11.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "little-toe-distal-phalanx length": {
+    "mm": 10.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "medial-sesamoid length": {
+    "mm": 15.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "lateral-sesamoid length": {
+    "mm": 19.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}

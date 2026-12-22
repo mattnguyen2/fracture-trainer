@@ -5,6 +5,12 @@ from mesh import poly
 
 COLOR = {"tibia": (0.93, 0.88, 0.78), "fibula": (0.80, 0.86, 0.92), "talus": (0.95, 0.78, 0.62), "calcaneus": (0.93, 0.86, 0.75), "navicular": (0.72, 0.88, 0.78),
          "cuboid": (0.78, 0.80, 0.95), "medial-cuneiform": (0.96, 0.85, 0.55), "intermediate-cuneiform": (0.93, 0.70, 0.78), "lateral-cuneiform": (0.62, 0.86, 0.90)}
+_SIX = ((0.93, 0.86, 0.75), (0.72, 0.88, 0.78), (0.78, 0.80, 0.95), (0.96, 0.85, 0.55), (0.93, 0.70, 0.78), (0.62, 0.86, 0.90))
+for _i, _toe in enumerate(("big", "second", "third", "fourth", "little")):  # neighbours always differ
+    COLOR[("first", "second", "third", "fourth", "fifth")[_i] + "-metatarsal"] = _SIX[_i]
+    for _j, _part in enumerate(("proximal", "middle", "distal"), 2):
+        COLOR[f"{_toe}-toe-{_part}-phalanx"] = _SIX[(_i + _j) % 6]
+COLOR["medial-sesamoid"], COLOR["lateral-sesamoid"] = _SIX[4], _SIX[3]
 # view name -> (direction from the bone to the camera, up). Right side: medial is +x (the donor's left).
 VIEWS = {"front": ((0, 0, 1), (0, 1, 0)), "back": ((0, 0, -1), (0, 1, 0)), "medial": ((1, 0, 0), (0, 1, 0)),
          "lateral": ((-1, 0, 0), (0, 1, 0)), "top": ((0, 1, 0), (0, 0, 1)), "bottom": ((0, -1, 0), (0, 0, 1))}
