@@ -30,11 +30,11 @@ if F and want("01b"):
 for i, b in enumerate(own, 2):
     if not want(f"{i:02d}"):
         continue
-    s = (560, 460) if b not in ("tibia", "fibula") else (560, 620)
+    s = (560, 460) if b not in ("tibia", "fibula", "femur") else (560, 620)
     sheet([[shot([own[b]], v, s, f"{b} {v}") for v in four[:3]], [shot([own[b]], v, s, f"{b} {v}") for v in ("lateral", "top", "bottom")]], f"{out}/{i:02d}-{b}.png")
 q = os.path.join(CACHE, "comparison-only", "pilot-bones.json")
 q2 = os.path.join(CACHE, "comparison-only", CFG["region"] + "-pilot-bones.json")
-if F and os.path.exists(q2) and want("99"):
+if F and os.path.exists(q2) and want("99") and json.load(open(q2)):  # the live pilot may have none of this region's bones
     old = {b: (np.array(d["v"]), np.array(d["f"]).reshape(-1, 3), COLOR[b]) for b, d in json.load(open(q2)).items()}
     views = ("medial", "lateral", "top", "bottom")
     sheet([[shot(list(m.values()), v, (480, 400), f"{n} {v}", heightMm=CFG.get("compareHeightMm", 130)) for v in views] for n, m in (("OURS", own), ("PILOT", old))], f"{out}/{'09' if len(own) < 8 else '99'}-ours-vs-pilot.png")

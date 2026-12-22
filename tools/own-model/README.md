@@ -2,7 +2,7 @@
 
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
 (`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`),
-then the whole tibia and fibula (`leg`).
+then the whole tibia and fibula (`leg`), then the whole femur with the upper end of the tibia (`thigh-knee`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -27,7 +27,10 @@ For the leg, set `OWN_MODEL_REGION=leg` and run `ingest.py`, `segment.py`, then 
 - `"code": "leg"` in a region's JSON tells `export.py` and `render-sheet.py` which module to use.
 - `source.pin` names a region's own hash list, for slices the first list does not cover. Shared slices must match every list. Never add to an old list: frozen files record its hash.
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json` and `leg.json`.
+For the thigh and knee, set `OWN_MODEL_REGION=thigh-knee` and run `ingest.py`, then `thigh.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen leg file and the
+leg's cached tibia (`leg.py`). The hip end of the scan is a separate series: `seam` in `thigh-knee.json` holds the rigid move that joins it, and any region above slice 1986 needs the same care.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json` and `thigh-knee.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -116,4 +119,27 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Lateral plateau, back outer corner: the wall is thinner than the scan can show, so that surface depends partly on the two boxes.
 - Fibular head: a small hook about 3 mm long on the back inner side is kept as scanned. It may be a spur or calcified tendon.
 - The upright pose still comes from the lower shaft, so the bones stay on the frozen talus. The whole tibia was not aligned again.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: thigh and knee, 2026-12-22
+- **Bones:** 2. The whole right femur, and the upper 90 mm of the tibia. The tibia piece is cut from our own frozen leg, not built again. Do not show it together with the whole tibia.
+- **Time:** 13 minutes by the clock for both, scripting and machine time included. Only the total was timed. Estimated shares: femur 12, proximal tibia 1.
+- **Two scan series:** they meet between slices 1985 and 1986, and the body lay about 7 mm further over in the upper one. The upper part is slid and rolled 0.5 degrees as one rigid piece.
+  CT overlays show no step in the shaft.
+- **Separation:** the hip and knee joint gaps both show, so no cut was needed.
+- **Fixed before the freeze:** a false pit about 2 mm deep at the top of the head-neck junction (sealed with a thin-wall box), a piece of tendon calcium stuck to the greater trochanter
+  (now left out), and one dangling triangle left by the simplification. Only the last one failed a mesh check: CT overlays and renders showed the other two.
+- **Mesh checks:** all pass, also against the frozen tibia and fibula. Closest gaps 1.28 mm, femur to tibia, and 0.57 mm, tibia to fibula, as in the frozen leg. 17,998 triangles, 80 KB compressed.
+- **Threshold:** 200 or 300 HU instead of 250 moves the femur surface 0.12 to 0.14 mm on average, 0.5 mm or less for 99 in 100 points. Measured along rays through the scan, not by building the bone
+  again. About 1 point in 20 has no 250 HU edge within 2 mm.
+- **Size:** femur 425.6 mm long, head 47.2 mm across, 82.1 mm across the epicondyles, neck-shaft angle 121.6 degrees, neck turned forward 9.9 degrees. No reference used: the repo has no sourced values.
+
+## Known limits: thigh and knee
+- Up to about 1 mm of femur length may be missing at the seam. The slice spacing given by NLM was kept.
+- No tilt was corrected at the seam. Soft tissue suggests about 0.3 degrees. A curve fit through the femurs gave 1.5 to 3, but is a weaker test. One degree would move the head about 2.5 mm.
+- Head-neck junction, top and back: the wall is thinner than the scan can show, so that surface depends on the box and is uncertain by 1 to 2 mm.
+- The hip end has coarser pixels (0.94 mm) than the knee end (0.72 mm).
+- Rough edges on the trochanters are kept as scanned. The knee is as it lay in the scanner, unloaded.
+- The patella is in no region of the queue so far.
+- The live pilot has no femur, so there is no side-by-side picture.
 - Nobody with anatomy training has looked at these bones yet.

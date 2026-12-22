@@ -1,0 +1,215 @@
+{
+ "file": "own-thigh-knee.804d8005bb.glb",
+ "sha256": "804d8005bbca3a35c66e24e898b56429a02ed7226380b0f2acefa7892bc359e4",
+ "bytes": 325940,
+ "frozen": "2026-12-22",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1800-2299.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "b26ea79e26f67c38ca192a5e910e157fa497e9cc5d6972b9ee43ce2bec6e5593",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "15b6103fcf262a8f39a09e1f2dc21ac016e846bf0832956cd14adf496dfa218d",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 16,
+  "cuts": []
+ },
+ "follow": {
+  "region": "own-leg",
+  "why": "the femur takes the frozen tibia's rigid move, so the knee stays as scanned. The proximal tibia is the upper end of that same frozen bone, for a knee view that does not need the whole leg"
+ },
+ "time": {
+  "totalMinutes": 13,
+  "how": "clock time from the slice download (01:54) to the last mesh fix (02:07), with scripting and machine time. The proximal tibia is a cut from the frozen leg, made in the same pass, so its share is an estimate",
+  "estimatedSharePerBone": {
+   "femur": 12,
+   "proximal-tibia": 1
+  }
+ },
+ "notes": [
+  "The femur crosses two scan series that meet between slices 1985 and 1986. The body lay about 7 mm further over in the upper one. The upper part was slid 6.0 mm sideways and 3.1 mm front to back, and rolled 0.5 degrees, as one rigid piece. No tilt was applied: soft tissue shows about 0.3 degrees, and a curve fit through the femurs gave 1.5 to 3 but is a weaker test.",
+  "Up to about 1 mm of femur length may be missing at that seam. The slice spacing given by NLM was kept.",
+  "Above the seam, and in slices 2111 to 2117, the CT pixels are 0.94 mm instead of 0.72, so the hip end is less fine than the knee end.",
+  "The proximal tibia is the upper 90 mm of the frozen own-leg tibia (its slices and hashes are in own-leg.json). Do not show it together with that whole tibia.",
+  "Top and back of the head-neck junction: the bone wall is thinner than the scan can show at 250 HU. That surface is held by a hand-set box and is uncertain by 1 to 2 mm.",
+  "A piece of calcium in the tendon above the greater trochanter is left out. Rough edges on the trochanters are kept as scanned.",
+  "The knee is as scanned, lying down and unloaded. The femur was not aligned to a standing hip.",
+  "The patella is not in this region's scope and is not built. It is only marked as a neighbour."
+ ],
+ "pose": [
+  "femur: moved with the frozen tibia of own-leg.d1edc9ff15.glb as one rigid block, so the knee stays as scanned",
+  "proximal tibia: already in the frozen place"
+ ],
+ "bones": [
+  {
+   "id": "femur",
+   "side": "right",
+   "node": "own_femur_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8c6f85a947f4c0ff",
+   "repairs": [
+    "deep marrow: 196.36 ml made solid, more than 3 mm inside the 110 HU copy (1.5 mm in the thin-wall box at the head-neck junction)",
+    "dropped 86 loose pieces, 0.03 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 11.02 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 1.47 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.624 ml",
+    "clearance beside touching neighbours: 0.00 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.12 mm at most; volume 490.67 -> 490.53 ml",
+    "simplified 1028558 -> 11999 triangles; error 0.041 mm mean, 0.40 mm max",
+    "removed 1 dangling triangle(s) left by the simplification"
+   ]
+  },
+  {
+   "id": "proximal-tibia",
+   "side": "right",
+   "node": "own_tibia_proximal_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "bfabfbfa61940ee5",
+   "repairs": [
+    "cut from our own frozen tibia 90 mm below its highest point and closed with a flat cap; the bone surface is not changed",
+    "simplified 293280 -> 6000 triangles; error 0.025 mm mean, 0.22 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "femur": {
+    "triangles": 11998,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 490.2,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.398
+   },
+   "proximal-tibia": {
+    "triangles": 6000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 144.24,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.224
+   }
+  },
+  "pairs": {
+   "femur/proximal-tibia": {
+    "closestMm": 1.29,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/tibia": {
+    "closestMm": 1.28,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/fibula": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "proximal-tibia/fibula": {
+    "closestMm": 0.57,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "tibia and fibula are the frozen leg. The proximal tibia is a copy of the frozen tibia's upper end, so that pair is not an overlap test. 99 means further apart than 10 mm",
+  "againstFrozenTibia": {
+   "meanMm": 0.031,
+   "maxMm": 0.28
+  },
+  "side": {
+   "femurAboveTibia": true,
+   "headMedial": true,
+   "greaterTrochanterLateral": true,
+   "headInFrontOfTrochanters": true,
+   "shaftBowsForward": true,
+   "shaftSlantsInwardGoingDown": true,
+   "fibulaLateralToTibia": true
+  },
+  "size": {
+   "femur greatest length": {
+    "mm": 425.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "femoral head diameter": {
+    "mm": 47.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "femoral head sphere fit, rms": {
+    "mm": 0.3,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "femur width across the epicondyles": {
+    "mm": 82.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "neck-shaft angle (deg)": {
+    "mm": 121.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "neck anteversion (deg)": {
+    "mm": 9.9,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "tibia upper end, widest": {
+    "mm": 78.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}

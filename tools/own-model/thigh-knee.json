@@ -1,0 +1,79 @@
+{
+ "region": "own-thigh-knee",
+ "side": "right",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "slices": [1780, 2400],
+  "pin": "ct-sha256-1780.json",
+  "termsUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "credit": "Courtesy of the U.S. National Library of Medicine",
+  "headerBytes": 3416,
+  "huOffset": -1024,
+  "pixelMm": 0.722656,
+  "sliceMm": 1.0,
+  "originLeftMm": -185.0,
+  "originPosteriorMm": -185.0
+ },
+ "code": "thigh",
+ "follow": {
+  "region": "own-leg",
+  "why": "the femur takes the frozen tibia's rigid move, so the knee stays as scanned. The proximal tibia is the upper end of that same frozen bone, for a knee view that does not need the whole leg"
+ },
+ "crop": { "slices": [1800, 2300], "rows": [180, 335], "cols": [15, 235] },
+ "upsample": 2,
+ "seam": {
+  "firstSliceBelow": 1986,
+  "femurBelowMm": [-119.66, -4.96],
+  "femurAboveMm": [-125.70, -1.86],
+  "rollRad": -0.0088,
+  "why": "slices up to 1985 and from 1986 on are two scan series, and the body was moved between them. The upper series is slid and rolled as one rigid piece so the right femur runs on. Slide from the femur's centre on both sides of the seam, roll from both thighs together. No tilt was found beyond about half a degree, so none is applied",
+  "lostLengthMm": "0.7 to 1 mm more change across the seam than one slice explains; not added back"
+ },
+ "thresholdHu": 250,
+ "separation": { "coreHu": 150, "valleySigmaMm": 0.9, "valleyMax": 40, "erodeMm": 1.6, "domainHu": 100 },
+ "seedSearchMm": 1.0,
+ "seedBallMm": 1.0,
+ "seeds": {
+  "femur": [[1850, 232, 116], [2000, 247, 108], [2234, 265, 110], [2234, 245, 185], [2225, 285, 120], [2235, 285, 190]],
+  "hip-bone": [[1850, 202, 172], [1850, 275, 152], [1880, 285, 152]],
+  "tendon-calcium": [[1842, 261, 48.5]],
+  "patella": [[2220, 205, 125]],
+  "tibia": [[2254, 267, 180], [2262, 283, 120], [2262, 270, 185]],
+  "fibula": [[2272, 323, 115], [2290, 328, 113]]
+ },
+ "cuts": [],
+ "bones": {
+  "femur": { "node": "own_femur_right", "triangles": 12000, "marrowOpenMm": 5 },
+  "proximal-tibia": { "node": "own_tibia_proximal_right", "triangles": 6000, "keepMm": 90 }
+ },
+ "time": {
+  "totalMinutes": 13,
+  "how": "clock time from the slice download (01:54) to the last mesh fix (02:07), with scripting and machine time. The proximal tibia is a cut from the frozen leg, made in the same pass, so its share is an estimate",
+  "estimatedSharePerBone": { "femur": 12, "proximal-tibia": 1 }
+ },
+ "notes": [
+  "The femur crosses two scan series that meet between slices 1985 and 1986. The body lay about 7 mm further over in the upper one. The upper part was slid 6.0 mm sideways and 3.1 mm front to back, and rolled 0.5 degrees, as one rigid piece. No tilt was applied: soft tissue shows about 0.3 degrees, and a curve fit through the femurs gave 1.5 to 3 but is a weaker test.",
+  "Up to about 1 mm of femur length may be missing at that seam. The slice spacing given by NLM was kept.",
+  "Above the seam, and in slices 2111 to 2117, the CT pixels are 0.94 mm instead of 0.72, so the hip end is less fine than the knee end.",
+  "The proximal tibia is the upper 90 mm of the frozen own-leg tibia (its slices and hashes are in own-leg.json). Do not show it together with that whole tibia.",
+  "Top and back of the head-neck junction: the bone wall is thinner than the scan can show at 250 HU. That surface is held by a hand-set box and is uncertain by 1 to 2 mm.",
+  "A piece of calcium in the tendon above the greater trochanter is left out. Rough edges on the trochanters are kept as scanned.",
+  "The knee is as scanned, lying down and unloaded. The femur was not aligned to a standing hip.",
+  "The patella is not in this region's scope and is not built. It is only marked as a neighbour."
+ ],
+ "closeMm": 1.2,
+ "smooth": { "iterations": 30, "passBand": 0.12 },
+ "fieldSigmaMm": 0.25,
+ "fillHu": 160,
+ "fillInsetMm": 0.4,
+ "contactGapVoxels": 1,
+ "marrow": {
+  "hu": 110, "insetMm": 3,
+  "why": "thin walls at the femoral head, trochanters and condyles leak at 160 HU. A 110 HU copy seals them but also holds cartilage and ligament, so only marrow deeper than the inset is taken from it",
+  "thinWall": { "insetMm": 1.5, "openMm": 4,
+   "boxes": [{ "slices": [1828, 1850], "rows": [236, 268], "cols": [82, 112] }],
+   "why": "top and back of the head-neck junction: the wall is so thin that the usual inset left a false pit about 2 mm deep" }
+ }
+}
