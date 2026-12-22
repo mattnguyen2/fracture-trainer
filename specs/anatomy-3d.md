@@ -7,7 +7,7 @@ Status: **proposed**, needs Mathew's answers in section 9 before a build session
 
 1. **Model: Open3DModel** (AnatomyTOOL / Leiden UMC), upper and lower limb GLB files.
    Limb bones, nerves, arteries, ligaments, muscles and septa are already separate,
-   named meshes. License CC BY-SA 4.0 (one check open, section 2).
+   named meshes. License CC BY-SA 4.0, but strip the textures (section 2).
 2. **Scope: fracture anatomy only.** One small region per pack, not a whole-body atlas.
 3. **Growth plates: draw our own.** No openly licensed model with a labeled physis was found.
 4. **Viewer: plain three.js**, loaded only when a learner opens a model.
@@ -17,7 +17,7 @@ Status: **proposed**, needs Mathew's answers in section 9 before a build session
 
 | Source | License | Limb nerves | Limb arteries | Ligaments | Verdict |
 |---|---|---|---|---|---|
-| **Open3DModel** upper-limb.glb, lower-limb.glb | CC BY-SA 4.0 on the upper limb and median nerve pages | Yes | Yes | Yes | **Use** |
+| **Open3DModel** upper-limb.glb, lower-limb.glb | CC BY-SA 4.0, linked beside both GLB downloads | Yes | Yes | Yes | **Use** |
 | **Z-Anatomy** (Blender file) | CC BY-SA 4.0 now; **CC BY-NC-SA 4.0 for material shared from 2027** | Yes | Yes | Yes | Backup. Needs Blender to export |
 | **BodyParts3D 4.0** (DBCLS) | CC BY 4.0 since 2025-02-27 | **None** (cranial and orbital only) | Most; no fibular or medial circumflex femoral artery | Very few | Fallback for bones if ShareAlike is refused |
 | Imperial College femur/tibia meshes (Zenodo 167808) | CC BY 4.0 | No | No | No | Not needed |
@@ -29,10 +29,13 @@ taken from descriptions. Lineage: BodyParts3D -> Z-Anatomy -> Open3DModel, all f
 adult male.
 
 **License points**
-- **Lower limb page not confirmed.** AnatomyTOOL returned 503 all session. A search listing
-  gives the lower limb as CC BY-SA without a version. Read the live page before shipping.
+- **Strip every texture (required).** The download page credits several muscle textures to
+  a CC BY-NC-SA 4.0 source, and the GLBs include textures. We use plain colors instead.
+- License read from an Internet Archive copy of the download page (live site returned 503).
+  Recheck the live page before shipping.
 - **2027 change.** Z-Anatomy's license document splits its terms at 2027. CC licenses cannot
-  be revoked for copies already received, but keep a dated copy of the files and license pages.
+  be revoked for copies already received. Dated copies of the files and license pages were
+  saved outside the repo on 2026-12-21 (Mathew's Desktop, fracturely-3d-model-archive-2026-12-21).
   Whether Open3DModel will follow is unknown.
 - **ShareAlike.** Our edited GLBs must be published under CC BY-SA 4.0. Z-Anatomy's FAQ goes
   further and says an app that integrates the model must share its code. That is their
@@ -131,7 +134,7 @@ the learner answers. The pilot does not touch scoring, spaced repetition or stre
 ```
 
 Tests: every node exists in the GLB, every structure has a source, every model has an
-attribution row, file size is under budget, quiz distractors share the target's layer.
+attribution row, no GLB contains a texture, file size is under budget, quiz distractors share the target's layer.
 
 ## 6. Performance
 
@@ -201,7 +204,7 @@ surgical approaches, AR, left/right anatomical variants, uploads.
 
 1. **Accept CC BY-SA 4.0 for the model files?** Recommended: yes. Also choose a license for
    the app code, given Z-Anatomy's reading in section 2.
-2. **Archive the source files and license pages before 2027-01-01?** Recommended: yes.
+2. ~~Archive the source files and license pages before 2027-01-01?~~ Done 2026-12-21.
 3. **Who reviews the anatomy?** Needed before the pilot ships, not before it is built.
 4. **Growth plate: original drawing in 2D or 3D?** Recommended: 2D first, since the physis is
    learned on a flat film.
