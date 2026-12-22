@@ -32,6 +32,7 @@ import {
   revealReaction,
   type BroReaction,
 } from "@/lib/mascot";
+import { useRiseIn } from "@/lib/motion";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
@@ -289,10 +290,12 @@ export function LearnSession({ cases, credits }: Props) {
   );
 }
 
-/** Mascot above the reveal; a fast correct case gives the whole reveal one small shake. */
+/** Mascot above the reveal, whose cards rise in one after another; a fast correct case gives the whole reveal one small shake. */
 function RevealWithBro({ reaction, children }: { reaction: BroReaction; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useRiseIn(ref, { y: 16, duration: 0.4, spread: 0.45 });
   return (
-    <div className={`flex flex-col gap-4 ${reaction.screenShake ? "bro-screen-shake" : ""}`}>
+    <div ref={ref} className={`flex flex-col gap-4 ${reaction.screenShake ? "bro-screen-shake" : ""}`}>
       <Bro reaction={reaction} size={72} />
       {children}
     </div>

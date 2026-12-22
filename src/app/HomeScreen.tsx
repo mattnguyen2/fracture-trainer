@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
 import { Bro } from "@/components/Bro";
 import { APP_NAME } from "@/lib/brand";
 import { BRO_IDLE } from "@/lib/mascot";
+import { useCardEntrance } from "@/lib/motion";
 import type { CaseSummary, PackSummary, Summary } from "@/lib/dashboard";
 import { Bar, Flame, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
 import { useSummary } from "@/components/useSummary";
@@ -23,6 +25,8 @@ const MODES: { name: string; blurb: string; href?: string }[] = [
 /** Home screen (specs/case-flow.md §6). Static shell; progress fills in after mount. */
 export function HomeScreen({ cases, packs }: Props) {
   const s = useSummary(cases, packs);
+  const modesRef = useRef<HTMLUListElement>(null);
+  useCardEntrance(modesRef);
   const labelOf = (type: string) => s?.byType.find((r) => r.fractureType === type)?.label ?? type;
 
   return (
@@ -60,7 +64,7 @@ export function HomeScreen({ cases, packs }: Props) {
 
       <section>
         <SectionTitle>Modes</SectionTitle>
-        <ul className="mt-3 grid gap-2">
+        <ul ref={modesRef} className="mt-3 grid gap-2">
           {MODES.map((m) => {
             const label = (
               <span className="min-w-0 flex-1">

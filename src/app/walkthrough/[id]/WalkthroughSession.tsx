@@ -9,6 +9,7 @@ import { SettingLine } from "@/components/SettingLine";
 import { localDay } from "@/lib/dates";
 import { decideModeOf, type DecideMode } from "@/lib/field";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
+import { useRiseIn } from "@/lib/motion";
 import { permutation } from "@/lib/shuffle";
 import { readProgress, writeProgress } from "@/lib/storage";
 import type { Case, Confidence, FieldSource } from "@/lib/types";
@@ -124,51 +125,63 @@ export function WalkthroughSession({ w, c, credits }: Props) {
         </span>
       </div>
 
-      {flow.phase === "step" && (
-        <StepView
-          key={flow.pos}
-          w={w}
-          c={c}
-          step={flow.steps[flow.pos]}
-          showFilm={filmsVisibleAt(flow.steps, flow.pos)}
-          selected={flow.answers[flow.pos]}
-          order={session.order[flow.pos]}
-          examined={examined}
-          onExamine={(i) => setExamined((e) => (e.includes(i) ? e : [...e, i]))}
-          patient={flow.pos > 0 && pres ? [...pres.facts, ...examined.map((i) => pres.examine![i])] : null}
-          setting={session.setting}
-          films={films}
-          first={first}
-          credits={credits}
-          result={flow.steps[flow.pos].type === "outcome" ? walkResult(flow, c) : null}
-          onAnswer={(i) => dispatch({ type: "answer", authoredIndex: i })}
-          onContinue={() => dispatch({ type: "continue" })}
-        />
-      )}
+      <StepEnter key={key}>
+        {flow.phase === "step" && (
+          <StepView
+            w={w}
+            c={c}
+            step={flow.steps[flow.pos]}
+            showFilm={filmsVisibleAt(flow.steps, flow.pos)}
+            selected={flow.answers[flow.pos]}
+            order={session.order[flow.pos]}
+            examined={examined}
+            onExamine={(i) => setExamined((e) => (e.includes(i) ? e : [...e, i]))}
+            patient={flow.pos > 0 && pres ? [...pres.facts, ...examined.map((i) => pres.examine![i])] : null}
+            setting={session.setting}
+            films={films}
+            first={first}
+            credits={credits}
+            result={flow.steps[flow.pos].type === "outcome" ? walkResult(flow, c) : null}
+            onAnswer={(i) => dispatch({ type: "answer", authoredIndex: i })}
+            onContinue={() => dispatch({ type: "continue" })}
+          />
+        )}
 
-      {flow.phase === "confidence" && (
-        <section className="flex flex-col gap-3 pt-6">
-          <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
-          <p className="text-zinc-400">Be honest. Confident and wrong comes back soonest.</p>
-          <div className="mt-2 flex flex-col gap-3">
-            {CONFIDENCE.map((o) => (
-              <button
-                key={o.value}
-                type="button"
-                onClick={() => chooseConfidence(o.value)}
-                className="min-h-16 rounded-2xl border border-zinc-700 bg-zinc-900 px-4 text-lg font-medium active:bg-zinc-800"
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
+        {flow.phase === "confidence" && (
+          <section className="flex flex-col gap-3 pt-6">
+            <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
+            <p className="text-zinc-400">Be honest. Confident and wrong comes back soonest.</p>
+            <div className="mt-2 flex flex-col gap-3">
+              {CONFIDENCE.map((o) => (
+                <button
+                  key={o.value}
+                  type="button"
+                  onClick={() => chooseConfidence(o.value)}
+                  className="min-h-16 rounded-2xl border border-zinc-700 bg-zinc-900 px-4 text-lg font-medium active:bg-zinc-800"
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
-      {flow.phase === "summary" && session.result && (
-        <Summary w={w} c={c} flow={flow} result={session.result} mode={mode} films={films} first={first} credits={credits} onRestart={start} />
-      )}
+        {flow.phase === "summary" && session.result && (
+          <Summary w={w} c={c} flow={flow} result={session.result} mode={mode} films={films} first={first} credits={credits} onRestart={start} />
+        )}
+      </StepEnter>
     </main>
+  );
+}
+
+/** One step's content, remounted per step so each new question rises in. Films stay still (data-steady). */
+function StepEnter({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useRiseIn(ref, { y: 12, duration: 0.3, spread: 0.12 });
+  return (
+    <div ref={ref} className="flex flex-col gap-4">
+      {children}
+    </div>
   );
 }
 

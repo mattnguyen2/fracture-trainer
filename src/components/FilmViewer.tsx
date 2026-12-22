@@ -43,7 +43,8 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
   const [index, setIndex] = useState(initialIndex);
   const film = films[Math.min(index, films.length - 1)];
   return (
-    <div className="flex flex-col gap-2">
+    // The question-screen film never moves between steps (src/lib/motion.ts).
+    <div className="flex flex-col gap-2" data-steady={compact || undefined}>
       {films.length > 1 && (
         <div role="tablist" aria-label="Views" className="flex gap-2 overflow-x-auto">
           {films.map((f, i) => (

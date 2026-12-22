@@ -1,10 +1,15 @@
+"use client";
+
+import { useRef } from "react";
 import type { BroPose, BroReaction } from "@/lib/mascot";
+import { useBroEntrance } from "@/lib/motion";
 
 /**
- * The Fracturely mascot: a blocky ortho bro drawn as inline SVG (no image file, no dependency,
+ * The Fracturely mascot: a blocky ortho bro drawn as inline SVG (no image file,
  * works offline). Decorative: hidden from screen readers and never takes taps, so it can sit
  * next to anything without blocking an answer. Animations are CSS (globals.css, "bro-"): each
- * pose loops while on screen and everything switches off under prefers-reduced-motion.
+ * pose loops while on screen. A change of state pops in with GSAP (src/lib/motion.ts). Everything
+ * switches off under prefers-reduced-motion.
  */
 
 const SKIN = "#f0c08f";
@@ -232,10 +237,15 @@ export function BroFigure({
 
 /** Mascot with a speech bubble. `size` is the figure height in px. */
 export function Bro({ reaction, size = 88, className = "" }: { reaction: BroReaction; size?: number; className?: string }) {
+  const state = reaction.pose + reaction.line;
+  const ref = useRef<HTMLDivElement>(null);
+  useBroEntrance(ref, state);
   return (
-    <div className={`pointer-events-none flex select-none items-center gap-3 ${className}`} aria-hidden data-bro={reaction.pose}>
-      <BroFigure key={reaction.pose + reaction.line} pose={reaction.pose} hard={reaction.hard} height={size} className="shrink-0" />
-      <p className="bro-bubble relative rounded-2xl border-2 border-zinc-950 bg-white px-3 py-1.5 text-base font-extrabold leading-tight text-zinc-950">
+    <div ref={ref} className={`pointer-events-none flex select-none items-center gap-3 ${className}`} aria-hidden data-bro={reaction.pose}>
+      <div data-bro-figure className="shrink-0">
+        <BroFigure key={state} pose={reaction.pose} hard={reaction.hard} height={size} />
+      </div>
+      <p data-bro-bubble className="bro-bubble relative rounded-2xl border-2 border-zinc-950 bg-white px-3 py-1.5 text-base font-extrabold leading-tight text-zinc-950">
         {reaction.line}
       </p>
     </div>
