@@ -162,7 +162,7 @@ controls and decoder **172 KB**; the same with react-three-fiber 9.8 **280 KB**.
 three.js. Log it in DECISIONS.md when added.
 
 **Budgets**
-- Region pack: 400 KB or less. All regions: about 5 MB or less (was 3 MB; proposed, Mathew to confirm).
+- Region pack: 400 KB or less. All regions: about 5 MB or less (approved 2026-12-21, was 3 MB).
 - No 3D code or model in the first load of any page. Import it on tap.
 - 40,000 triangles or fewer visible by default; pixel ratio capped at 2.
 - Draw only on change (no constant animation loop). Free GPU memory on close.
@@ -191,8 +191,9 @@ separate decoder files, and our service worker skips .js files outside the build
 ## 8. Accuracy, access and pilot acceptance
 
 - AnatomyTOOL marks the upper limb and median nerve models "to be reviewed". A med
-  student reviewer (section 9) checks each pack against a named atlas before release. An
-  anatomist or faculty check is still worth getting for nerve and artery paths.
+  student reviewer (section 9) checks the bones and ligaments of each pack against a named atlas before release.
+  **Nerves and vessels have their own gate:** hidden or clearly marked "unreviewed" until an expert certifies them.
+  A med student may flag problems there but does not certify. Ask the Open3D team first.
 - Every "why it matters" line follows the usual 2/3-pass source check. Leg compartments:
   StatPearls lateral compartment, PMID 31335074, is a start; the other three need sources.
 - Show the standard disclaimer. Note that anatomy varies and one model shows one version.
@@ -201,7 +202,7 @@ separate decoder files, and our service worker skips .js files outside the build
 
 **Pilot (ankle) is done when:** all three modes work at 390 px and offline after one open; size
 budgets pass in tests; it has been measured on one iPhone and one Android; attribution is
-live; a reviewer has checked the anatomy.
+live; a reviewer has checked the bones and ligaments; every nerve and vessel is expert-certified, hidden or marked "unreviewed".
 
 **Out of scope for the ankle pilot:** spine, skull, full hand and foot. The whole-body rollout in
 `specs/anatomy-3d-accuracy.md` now covers spine, hand and foot.
@@ -215,7 +216,7 @@ surgical approaches, AR, left/right anatomical variants, uploads.
    models themselves. Z-Anatomy asks that the app's code be shared; the repo is public.
 3. **Growth plate: original 2D drawing.**
 4. **Reviewer: a med student, to be named later.** Does not block building the pilot. Does
-   block releasing it (section 8).
+   block releasing it (section 8). Covers bones and ligaments only; an expert certifies nerves and vessels.
 5. **Archive:** saved on Mathew's Desktop. Google Drive backup still to do, by Mathew, later.
 
 ## 10. Conflicts with existing files

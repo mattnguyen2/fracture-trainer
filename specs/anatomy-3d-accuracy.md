@@ -16,7 +16,7 @@ ankle pilot (branch `anatomy-ankle-pilot`) to the whole body. Where the two diff
    source found that is openly licensed, covers bones, ligaments, nerves and arteries in the limbs, and was
    checked structure by structure by anatomists. Its two limb files share one coordinate system and
    together hold the whole skeleton except the skull.
-2. **Fill named gaps only, from Z-Anatomy** (copy archived before its 2027 license change), one structure at a time, each reviewed.
+2. **Fill named gaps only, from Z-Anatomy** (approved, section 10; copy archived before its 2027 license change), one structure at a time, each reviewed.
    Same ancestry and same license. This is a patch, not a second base.
 3. **Use the Visible Human bones as an outside check, not as app content.** Real CT, CC BY 4.0,
    different person. It can show that a bone is oddly shaped.
@@ -24,7 +24,7 @@ ankle pilot (branch `anatomy-ankle-pilot`) to the whole body. Where the two diff
 5. **Do not build a mixed-source body.** Section 3 lists what breaks.
 
 **The main tradeoff.** Open3DModel is an expert-corrected teaching model, not a scan. We can say
-"reviewed teaching model of one adult". We cannot say "from a real CT" or "anatomically exact".
+"reviewed teaching model" (approved wording, section 10). We never say "anatomically exact" or "from a real CT".
 If Mathew wants scan-true shapes, bones can come from the Visible Human, but the nerves,
 arteries and most ligaments would then have to be drawn onto it from scratch.
 
@@ -240,10 +240,11 @@ fewer, and 0.78 agreement for larger panels [search]. Two med students do not me
 | Risk | Structures | Gates |
 |---|---|---|
 | **Green** | Long bones, clavicle, scapula, patella, ribs, large tarsals, single vertebrae | 1, 4 by one reviewer |
-| **Amber** | Carpals, tarsal joints, large ligaments, menisci, main artery trunks, landmarks | 1 to 4, two reviewers |
-| **Red** | Every nerve near a fracture, femoral head supply, scaphoid supply, elbow vessels, Lisfranc ligament, syndesmosis, anything drawn or patched by us | 1 to 5 |
+| **Amber** | Carpals, tarsal joints, large ligaments, menisci, landmarks | 1 to 4, two reviewers |
+| **Red** | Every nerve, artery and other vessel, including the main trunks; Lisfranc ligament, syndesmosis, anything drawn or patched by us | 1 to 5 |
 
-- Ship by structure, not by region. Green and amber parts can go live while red ones stay hidden.
+- Ship by structure, not by region. Green and amber parts can go live first. Red nerves and vessels stay hidden or clearly marked
+  "unreviewed" until an expert certifies them (section 10). Other red parts stay hidden.
 - Ask an anatomist for one batch of red items per region, as screenshots with yes or no questions.
 - Send errors to the Open3D team. They ask for reports and credit people. They are also the best place to ask for an expert reviewer.
 - Show "Report a problem with this structure" on every card.
@@ -273,7 +274,7 @@ Textures removed, simplified, compressed. Bones, ligaments, nerves and arteries 
 | Spine | 59 | 95,268 | 520 KB | 381 KB |
 
 These took every matching structure, at finer quality than the pilot (40,000 triangles, 264 KB, 25 structures). They are the upper end.
-Choosing structures per fracture, as the pilot did, brings them down. The ten regions total about 4.5 MB, above the current 3 MB cap.
+Choosing structures per fracture, as the pilot did, brings them down. The ten regions total about 4.5 MB, within the approved cap of about 5 MB.
 
 ### Budgets [design]
 
@@ -283,7 +284,7 @@ Choosing structures per fracture, as the pilot did, brings them down. The ten re
 | Region pack | 400 KB. 600 KB for hand and foot if needed |
 | Visible triangles in a region | 40,000 by default, 80,000 with all layers on |
 | Draw calls | Under 100. Published rules of thumb say 100 to 200 on weak phones [search] |
-| All regions saved offline | 5 MB, replacing 3 MB |
+| All regions saved offline | About 5 MB, replacing 3 MB (approved 2026-12-21) |
 | Speed target | 30 fps while turning, on one iPhone and one mid-range Android |
 
 - **Draw calls are the likely limit, not triangles.** Merge context bones that cannot be tapped. Keep tappable parts separate.
@@ -399,16 +400,24 @@ After region 5, all 10 current conditions have 3D. After region 9, all 19 do. Pe
 - "No retinacular arteries": a "Femoral neck vessels" mesh lies along the femoral neck. An expert must confirm what it shows before it is labeled or replaced by a drawing.
 - "No mesh for the main axillary nerve": the mesh named for its skin branch starts by the plexus and passes the humerus, so it seems to include the main nerve. Needs review.
 - "Out of scope for v1: spine, full hand and foot": replaced by this whole-body scope.
-- The 3 MB total cap needs to become about 5 MB.
+- The 3 MB total cap is now about 5 MB (approved).
 
 `main` has no viewer code now. CLAUDE.md on `main` again covers images only, so the 3D rules return with the pilot branch.
 
-## 10. Decisions for Mathew
+## 10. Decisions (Mathew, 2026-12-21)
 
-1. Accept "reviewed teaching model" as the accuracy claim? Recommended: yes.
-2. Who is the expert for red structures? Without one, nerves and small vessels stay hidden. Ask the Open3D team first.
-3. Allow single Z-Anatomy patches? Recommended: yes, from the archived copy only.
-4. Raise the offline cap to about 5 MB? Recommended: yes.
+1. **Accuracy claim: "reviewed teaching model".** Never "anatomically exact". Why: the shapes trace back to one man's MRI at 2 mm
+   voxels, the nerves and vessels are modelled by hand, and trust comes from expert review of each structure, not from a scan.
+2. **Release gate for the nerve and vessel layer: an expert certifies each structure.** Until then it is hidden or clearly marked
+   "unreviewed". A med student may flag problems but does not certify. This gate is separate from the med-student review of bones and
+   ligaments: passing one does not pass the other. Ask the Open3D team first. No expert is named yet.
+3. **Z-Anatomy patches: approved, one structure at a time,** only from the archived copy that predates the 2027 license change. Each patch must document:
+   - **Provenance:** archive file and SHA-256, exact object name, what was changed.
+   - **License:** CC BY-SA 4.0, with its ATTRIBUTION.md row.
+   - **Alignment check:** how it was fitted to Open3DModel, the measured fit, and the inside-bone test.
+
+   A patched nerve or vessel still needs gate 2.
+4. **Offline cap: about 5 MB for all regions.** Replaces 3 MB.
 
 ## 11. Not done
 - No model was viewed on a phone, and no trial pack was looked at on screen.
