@@ -11,7 +11,7 @@ changing their status here does not let them run unattended.
 | 1 | forefoot | done | Right metatarsals, toe phalanges and sesamoids. Completes the foot | 8dc6df7 |
 | 2 | leg | done | Right tibia and fibula, full shafts | 190758f |
 | 3 | thigh-knee | done | Right femur, with the proximal tibia plateau region | e9fb75b |
-| 4 | pelvis-hip | pending | Pelvis, sacrum and proximal femur | |
+| 4 | pelvis-hip | done | Pelvis, sacrum and proximal femur | 2fcb778 |
 | 5 | shoulder-arm | pending | Right clavicle, scapula and humerus | |
 | 6 | elbow-forearm | pending | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | |
 | 7 | spine | pending | Use the Visible Human MALE: the female donor has six lumbar vertebrae | |
