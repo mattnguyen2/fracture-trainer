@@ -1,6 +1,7 @@
 # Own bone models from NLM Visible Human data
 
-Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Experiment: right distal tibia, distal fibula and talus.
+Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
+(`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -15,7 +16,10 @@ node after-freeze.mjs               # compressed size; unpacks the pilot for pic
 ./slicer-python.sh render-sheet.py  # review sheets
 ```
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`.
+For the hindfoot, set `OWN_MODEL_REGION=hindfoot` for every step and run `hindfoot.py` in place of `qa.py`. It needs the ankle's `mesh.py`
+to have been run once, because the six bones follow the frozen talus.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json` and `hindfoot.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -26,7 +30,7 @@ Joint gaps are thin dark sheets, so a Hessian filter finds and removes them. Wha
 named by a seed point, and a watershed grows it back to its joint line. Where two bones truly touch, a cut surface is placed by hand:
 one was needed, a sphere through 21 joint-line points between talus and navicular.
 
-## Result, 2026-12-21
+## Result: ankle, 2026-12-21
 - **Time, separation and cleanup:** 12 minutes for all three bones together, about 2 of them unattended machine time. By share of the
   problems met, roughly 9 for the talus and 1 to 2 each for tibia and fibula (split estimated, only the total was timed).
 - **Mesh checks:** all pass. Closed, one piece, no self-crossing, no overlap, right side. 12,000 triangles, 57 KB compressed.
@@ -34,8 +38,26 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
   (56.1, 43.3, 32.3; Gualdi-Russo 2007). Scale is not the cause: CT outlines match NLM's photographs, and her heel bone is large too.
 - **Threshold:** 200 or 300 HU instead of 250 moves the talus surface 0.13 to 0.19 mm on average, 0.9 mm at most.
 
-## Known limits
+## Known limits: ankle
 - Under the talar head the bones touch and CT shows no gap. That edge follows the fitted sphere, not a visible surface.
 - Tibia and fibula come within 0.04 mm in the notch, as scanned.
 - Standing pose rests on one figure (neck 21 degrees below horizontal) known only from a search summary. Get a second source.
 - Not done from section 8 of the spec: a second talus from the photographs, the tap test, and a look by a med student.
+
+## Result: hindfoot and midfoot, 2026-12-21
+- **Time:** about 12 minutes for all six bones together. Estimated shares: cuboid 3, calcaneus 2, navicular 2.5, each cuneiform 1.5. No bone came near 1 hour.
+- **Cuts:** six fitted surfaces. The talonavicular one is reused from the ankle. The saddle-shaped joints use a curved patch, because a sphere missed by 2.8 mm.
+- **Mesh checks:** all pass, also against the frozen ankle bones. Closest joint gap 0.28 mm. 19,000 triangles, 96 KB compressed. The ankle file still rebuilds bit for bit.
+- **Thin walls:** the outer wall of the cuboid peaks at only 110 to 220 HU, so cuboid, navicular and intermediate cuneiform are filled from an 85 HU copy.
+- **Clearance:** where two labels touched, each surface was stepped back by one voxel (0.36 to 0.5 mm) so bones never cross.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.08 to 0.18 mm on average, 0.85 mm at most.
+- **Size: 3 of 17 fail, 3 warn.** Fail: calcaneus axis length 83.3 mm (7.4 SD over a female mean, near the male mean of 80.0), cuboid height 30.0 mm
+  (3.5 SD), medial cuneiform height 38.5 mm (3.1 SD). Warn: calcaneus facet height, Bohler angle, cuboid breadth.
+  Proposed dispositions are in `hindfoot.json`. They need Mathew's decision.
+
+## Known limits: hindfoot
+- The cuboid and cuneiform references are for both or unknown sexes, give no range, and may measure along slightly different axes. Harris and Case 2012 has female values for every tarsal, but the full text was not open.
+- Navicular and lateral cuneiform: the joint line fades underneath, so that edge follows a fitted surface.
+- The arch is not a standing arch. The foot was scanned unloaded and pointing down, and only the ankle hinge was corrected.
+- A small separate ossicle behind the navicular is left out. It may be an accessory navicular.
+- Nobody with anatomy training has looked at these bones yet.

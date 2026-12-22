@@ -1,9 +1,12 @@
 """Runs QA, then writes the frozen GLB, the QA report and the provenance manifest. Refuses to export if a mesh check fails."""
 import datetime, json, os, struct, subprocess, sys
 import numpy as np
-from common import CACHE, CFG, HERE, sha_file
+from common import CACHE, CFG, CFG_FILE, HERE, sha_file
 from pose import normals
-from qa import report
+if "follow" in CFG:
+    from hindfoot import report
+else:
+    from qa import report
 
 
 def glb(P, path):
@@ -37,7 +40,10 @@ def glb(P, path):
 r, P, poseLog, M, keys = report()
 if r["fails"]:
     sys.exit(f"not exported, failed: {r['fails']}")
-tmp = os.path.join(CACHE, "work", "tmp.glb")
+open_ = [k for k in r.get("sizeNeedsDisposition", []) if k not in CFG.get("dispositions", {})]
+if open_:
+    sys.exit(f"not exported, size out of range with no recorded disposition: {open_}")
+tmp = os.path.join(CACHE, "work", CFG["region"] + ".tmp.glb")
 glb(P, tmp)
 sha = sha_file(tmp)
 out = os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.glb")
@@ -53,10 +59,11 @@ man = {
     "source": {"dataset": S["dataset"], "donor": S["donor"], "files": f"c_vf{CFG['crop']['slices'][0]}-{CFG['crop']['slices'][1] - 1}.fre.Z", "from": S["baseUrl"],
                "manifestSha256": sha_file(f"{CACHE}/raw/ct-sha256.json"), "terms": S["termsUrl"], "termsCopySha256": sha_file(f"{CACHE}/licences/nlm-terms.html")},
     "tools": [{"name": "3D Slicer", "version": "5.12.4", "use": "its bundled Python, VTK, SimpleITK and scipy", "licence": "3D Slicer licence (BSD-style)"},
-              {"name": "tools/own-model", "configSha256": sha_file(os.path.join(HERE, "ankle.json")), "licence": "MIT"}],
+              {"name": "tools/own-model", "configSha256": sha_file(CFG_FILE), "licence": "MIT"}],
     "automation": "classical image processing only; no trained model",
     "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
     "handPlaced": {"seedPoints": sum(map(len, CFG["seeds"].values())), "cuts": [f"{'/'.join(c['between'])}: {c['why']}" for c in CFG["cuts"]]},
+    **{k: CFG[k] for k in ("follow", "dispositions", "time", "notes") if k in CFG},
     "pose": poseLog,
     "bones": [{"id": b, "side": CFG["side"], "node": CFG["bones"][b]["node"], "variant": S["donor"], "stageKey": keys[b], "repairs": [str(x) for x in M[b]["log"]]} for b in P],
     "qa": r,

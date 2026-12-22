@@ -1,0 +1,473 @@
+{
+ "file": "own-hindfoot.6563c8a852.glb",
+ "sha256": "6563c8a85227c6b902a93c30ef33af976a9b721619a5f6fad96d33c978392598",
+ "bytes": 347384,
+ "frozen": "2026-12-21",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf2560-2689.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "d54b7cb0ebbcb1f79e500464ff7d153d670abcf6d5901c44074994135b946ec5",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "e1d08b97aab77f176e7975e531476a530912d7d7f7446883e82c68ddd63e05ae",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 151,
+  "cuts": [
+   "talus/navicular: plantar-medial contact in the talonavicular joint",
+   "calcaneus/cuboid: the plantar end of the calcaneocuboid joint is wide and faint, so the filter missed it",
+   "cuboid/met4 and met5: narrow joint, bright cortex on both sides; seeds alone leaked across it",
+   "navicular/intermediate and lateral cuneiform: plantar-lateral contact, joint line fades",
+   "medial-cuneiform/met1: plantar end of the joint fades",
+   "lateral-cuneiform/met3: plantar end of the joint fades"
+  ]
+ },
+ "follow": {
+  "region": "own-ankle",
+  "why": "the subtalar and midfoot joints keep their scanned position; only the ankle hinge was moved"
+ },
+ "dispositions": {
+  "calcaneus axis length": "Proposed Tier C (Explore only, donor variant), waiting for Mathew. Not rescaled: the outline follows the CT. 82 to 84 mm is close to the male mean in the same paper (80.0, range 71.3 to 85.9), like the talus. The women in that paper averaged 161 cm and vary little (SD 1.9).",
+  "cuboid height": "Proposed Tier C (Explore only, donor variant), waiting for Mathew. Not rescaled: the outline follows the CT. The paper measured by caliper on dry bones of unknown sex and gives no range; our axes come from the joint facets, so the definitions may differ by a few mm.",
+  "medial-cuneiform height": "Proposed Tier C (Explore only, donor variant), waiting for Mathew. Not rescaled: the outline follows the CT. Only the abstract was read, so its measuring direction is unknown. Ours is the longest direction across the bone, which reads high."
+ },
+ "time": {
+  "totalMinutes": 12,
+  "how": "clock time from first look at the CT to clean separate meshes, all six bones together; machine time included; reading papers and writing scripts excluded",
+  "estimatedSharePerBone": {
+   "calcaneus": 2,
+   "navicular": 2.5,
+   "cuboid": 3,
+   "medial-cuneiform": 1.5,
+   "intermediate-cuneiform": 1.5,
+   "lateral-cuneiform": 1.5
+  }
+ },
+ "notes": [
+  "A separate small ossicle lies behind the navicular on the inner side (slice 2619, row 273, column 221). It is left out of the meshes. Possible accessory navicular: ask a reviewer.",
+  "Navicular and lateral cuneiform: the joint line fades at the plantar side. The cut there follows a fitted surface, not a visible gap.",
+  "Pits on the plantar side of the medial and intermediate cuneiforms are in the scan. Normal or age change: ask a reviewer.",
+  "Calcaneal pitch in this pose is about 11 degrees. The foot was scanned pointing down and unloaded; only the ankle hinge was corrected, so the arch is not a standing arch."
+ ],
+ "pose": [
+  "all six bones: moved as one rigid block with the frozen talus of own-ankle.4d3cf895fa.glb; joints between them stay as scanned"
+ ],
+ "bones": [
+  {
+   "id": "calcaneus",
+   "side": "right",
+   "node": "own_calcaneus_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "5f8b28a026eaa24f",
+   "repairs": [
+    "dropped 144 loose pieces, 0.95 ml in all, largest 0.45 ml",
+    "closing 1.2 mm added 4.23 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 26.07 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.193 ml",
+    "clearance beside touching neighbours: 0.14 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.11 mm at most; volume 67.73 -> 67.72 ml",
+    "simplified 201084 -> 6000 triangles; error 0.020 mm mean, 0.18 mm max"
+   ]
+  },
+  {
+   "id": "navicular",
+   "side": "right",
+   "node": "own_navicular_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "602f0d2f2241c375",
+   "repairs": [
+    "dropped 49 loose pieces, 0.01 ml in all, largest 0.01 ml",
+    "closing 1.2 mm added 0.40 ml",
+    "filled 0.55 ml of enclosed marrow space",
+    "thin cortex: 0.33 ml filled from the 85 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.092 ml",
+    "clearance beside touching neighbours: 0.28 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.06 mm at the 99th percentile, 0.11 mm at most; volume 9.22 -> 9.22 ml",
+    "simplified 52068 -> 3000 triangles; error 0.014 mm mean, 0.14 mm max"
+   ]
+  },
+  {
+   "id": "cuboid",
+   "side": "right",
+   "node": "own_cuboid_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "af728d1f0e216c00",
+   "repairs": [
+    "dropped 16 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.78 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 4.44 ml filled from the 85 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.173 ml",
+    "clearance beside touching neighbours: 0.18 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.06 mm at the 99th percentile, 0.11 mm at most; volume 12.15 -> 12.15 ml",
+    "simplified 57028 -> 3000 triangles; error 0.017 mm mean, 0.13 mm max"
+   ]
+  },
+  {
+   "id": "medial-cuneiform",
+   "side": "right",
+   "node": "own_medial_cuneiform_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "222c8e94683ebc36",
+   "repairs": [
+    "dropped 12 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.63 ml",
+    "filled 0.71 ml of enclosed marrow space",
+    "thin cortex: 0.00 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.079 ml",
+    "clearance beside touching neighbours: 0.23 ml taken off",
+    "smoothing moved the surface by 0.013 mm on average, 0.06 mm at the 99th percentile, 0.11 mm at most; volume 8.74 -> 8.74 ml",
+    "simplified 47312 -> 2500 triangles; error 0.015 mm mean, 0.10 mm max"
+   ]
+  },
+  {
+   "id": "intermediate-cuneiform",
+   "side": "right",
+   "node": "own_intermediate_cuneiform_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8afa6789c23a00f2",
+   "repairs": [
+    "dropped 7 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.11 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.12 ml filled from the 85 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.086 ml",
+    "clearance beside touching neighbours: 0.18 ml taken off",
+    "smoothing moved the surface by 0.016 mm on average, 0.06 mm at the 99th percentile, 0.11 mm at most; volume 3.42 -> 3.42 ml",
+    "simplified 26944 -> 2000 triangles; error 0.014 mm mean, 0.10 mm max"
+   ]
+  },
+  {
+   "id": "lateral-cuneiform",
+   "side": "right",
+   "node": "own_lateral_cuneiform_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "70a80f923bd7ede3",
+   "repairs": [
+    "dropped 1 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 0.34 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.41 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.084 ml",
+    "clearance beside touching neighbours: 0.16 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.06 mm at the 99th percentile, 0.10 mm at most; volume 5.03 -> 5.03 ml",
+    "simplified 32024 -> 2500 triangles; error 0.013 mm mean, 0.09 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "calcaneus": {
+    "triangles": 6000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 67.68,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.179
+   },
+   "navicular": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 9.21,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.142
+   },
+   "cuboid": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 12.14,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.126
+   },
+   "medial-cuneiform": {
+    "triangles": 2500,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 8.74,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.103
+   },
+   "intermediate-cuneiform": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 3.41,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.105
+   },
+   "lateral-cuneiform": {
+    "triangles": 2500,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 5.02,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.092
+   }
+  },
+  "pairs": {
+   "calcaneus/talus": {
+    "closestMm": 0.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/fibula": {
+    "closestMm": 7.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/tibia": {
+    "closestMm": 18.02,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/talus": {
+    "closestMm": 0.28,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/navicular": {
+    "closestMm": 1.19,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/cuboid": {
+    "closestMm": 0.68,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/cuboid": {
+    "closestMm": 0.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/medial-cuneiform": {
+    "closestMm": 0.77,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/intermediate-cuneiform": {
+    "closestMm": 0.78,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/lateral-cuneiform": {
+    "closestMm": 0.82,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "medial-cuneiform/intermediate-cuneiform": {
+    "closestMm": 0.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "intermediate-cuneiform/lateral-cuneiform": {
+    "closestMm": 0.51,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lateral-cuneiform/cuboid": {
+    "closestMm": 0.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "side": {
+   "calcaneusBelowTalus": true,
+   "navicularInFrontOfTalus": true,
+   "cuboidLateralToNavicular": true,
+   "cuneiformsInFrontOfNavicular": true,
+   "cuneiformsMedialToLateral": true,
+   "sustentaculumMedial": true
+  },
+  "size": {
+   "calcaneus axis length": {
+    "mm": 83.3,
+    "published": "69.2 ± 1.9 (range 64.2 to 74.3)",
+    "sd": 7.4,
+    "verdict": "fail",
+    "source": "Qiang 2014, CT, 96 women, doi 10.1186/1757-1146-7-19"
+   },
+   "calcaneus longest": {
+    "mm": 86.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "calcaneus posterior facet height": {
+    "mm": 28.7,
+    "published": "25.9 ± 1.1 (range 23.8 to 28.2)",
+    "sd": 2.6,
+    "verdict": "warn",
+    "source": "Qiang 2014, CT, 96 women, doi 10.1186/1757-1146-7-19"
+   },
+   "calcaneus anterior process height": {
+    "mm": 22.1,
+    "published": "24.4 ± 1.7 (range 22.4 to 29.8)",
+    "sd": -1.4,
+    "verdict": "pass",
+    "source": "Qiang 2014, CT, 96 women, doi 10.1186/1757-1146-7-19"
+   },
+   "calcaneus Bohler angle (deg)": {
+    "mm": 38.5,
+    "published": "30.7 ± 3.2 (range 23 to 39)",
+    "sd": 2.4,
+    "verdict": "warn",
+    "source": "Qiang 2014, CT, 96 women, doi 10.1186/1757-1146-7-19"
+   },
+   "calcaneal pitch (deg)": {
+    "mm": 11.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "navicular width": {
+    "mm": 40.2,
+    "published": "37.69 ± 3.54 (range 30.77 to 45.78)",
+    "sd": 0.7,
+    "verdict": "pass",
+    "source": "2026, 55 dry bones, sex unknown, doi 10.1007/s00264-026-06889-x"
+   },
+   "cuboid length": {
+    "mm": 32.6,
+    "published": "33.72 ± 2.57",
+    "sd": -0.4,
+    "verdict": "pass",
+    "source": "2024, 50 right dry bones, sex unknown, doi 10.7759/cureus.51622"
+   },
+   "cuboid breadth": {
+    "mm": 31.7,
+    "published": "25.24 ± 2.67",
+    "sd": 2.4,
+    "verdict": "warn",
+    "source": "2024, 50 right dry bones, sex unknown, doi 10.7759/cureus.51622"
+   },
+   "cuboid height": {
+    "mm": 30.0,
+    "published": "22.36 ± 2.15",
+    "sd": 3.5,
+    "verdict": "fail",
+    "source": "2024, 50 right dry bones, sex unknown, doi 10.7759/cureus.51622"
+   },
+   "medial-cuneiform length": {
+    "mm": 27.9,
+    "published": "24.0 ± 2.4",
+    "sd": 1.6,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "medial-cuneiform width": {
+    "mm": 20.6,
+    "published": "17.3 ± 2.8",
+    "sd": 1.2,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "medial-cuneiform height": {
+    "mm": 38.5,
+    "published": "28.0 ± 3.4",
+    "sd": 3.1,
+    "verdict": "fail",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "intermediate-cuneiform length": {
+    "mm": 19.6,
+    "published": "18.2 ± 2.1",
+    "sd": 0.7,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "intermediate-cuneiform width": {
+    "mm": 16.3,
+    "published": "15.8 ± 2.1",
+    "sd": 0.2,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "intermediate-cuneiform height": {
+    "mm": 23.4,
+    "published": "22.5 ± 2.2",
+    "sd": 0.4,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "lateral-cuneiform length": {
+    "mm": 24.8,
+    "published": "26.4 ± 2.7",
+    "sd": -0.6,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "lateral-cuneiform width": {
+    "mm": 22.1,
+    "published": "17.2 ± 2.9",
+    "sd": 1.7,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   },
+   "lateral-cuneiform height": {
+    "mm": 26.3,
+    "published": "22.8 ± 2.9",
+    "sd": 1.2,
+    "verdict": "pass",
+    "source": "2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract)"
+   }
+  },
+  "sizeNeedsDisposition": [
+   "calcaneus axis length",
+   "cuboid height",
+   "medial-cuneiform height"
+  ],
+  "fails": []
+ }
+}

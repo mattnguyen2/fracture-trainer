@@ -1,23 +1,35 @@
 """Review sheets from the FROZEN meshes, then a side-by-side with the live pilot. Run after export.py and after-freeze.mjs."""
 import json, os
 import numpy as np
-from common import CACHE, HERE
-from pose import pose
+from common import CACHE, CFG, HERE
 from render import COLOR, sheet, shot
 
-man = json.load(open(os.path.join(HERE, "provenance", "own-ankle.json")))
+man = json.load(open(os.path.join(HERE, "provenance", CFG["region"] + ".json")))
 assert os.path.exists(os.path.join(CACHE, "frozen", man["file"])), "freeze first"
-P = pose()[0]
+if "follow" in CFG:
+    import hindfoot
+    P, F = hindfoot.pose()[:2]
+else:
+    import pose
+    P, F = pose.pose()[0], {}
 out = os.path.join(CACHE, "renders", man["sha256"][:10])
 os.makedirs(out, exist_ok=True)
 own = {b: (p["v"], p["f"], COLOR[b]) for b, p in P.items()}
 four = ("front", "back", "medial", "lateral")
-sheet([[shot(list(own.values()), v, (500, 620), v) for v in four]], f"{out}/01-ankle.png")
+frozen = [(v, f, COLOR[b]) for b, (v, f) in F.items()]  # already frozen neighbours, for context
+sheet([[shot(list(own.values()) + frozen, v, (500, 620), v) for v in four]], f"{out}/01-together.png")
+if F:
+    sheet([[shot(list(own.values()), v, (620, 480), v) for v in ("front", "back", "medial")], [shot(list(own.values()), v, (620, 480), v) for v in ("lateral", "top", "bottom")]], f"{out}/01b-six-bones.png")
 for i, b in enumerate(own, 2):
-    s = (560, 460) if b == "talus" else (560, 620)
+    s = (560, 460) if b not in ("tibia", "fibula") else (560, 620)
     sheet([[shot([own[b]], v, s, f"{b} {v}") for v in four[:3]], [shot([own[b]], v, s, f"{b} {v}") for v in ("lateral", "top", "bottom")]], f"{out}/0{i}-{b}.png")
 q = os.path.join(CACHE, "comparison-only", "pilot-bones.json")
-if os.path.exists(q):
+q2 = os.path.join(CACHE, "comparison-only", CFG["region"] + "-pilot-bones.json")
+if F and os.path.exists(q2):
+    old = {b: (np.array(d["v"]), np.array(d["f"]).reshape(-1, 3), COLOR[b]) for b, d in json.load(open(q2)).items()}
+    views = ("medial", "lateral", "top", "bottom")
+    sheet([[shot(list(m.values()), v, (480, 400), f"{n} {v}", heightMm=130) for v in views] for n, m in (("OURS", own), ("PILOT", old))], f"{out}/09-ours-vs-pilot.png")
+if not F and os.path.exists(q):
     old = {b: (np.array(d["v"]), np.array(d["f"]).reshape(-1, 3), COLOR[b]) for b, d in json.load(open(q)).items()}
     cut = old["talus"][0][:, 1].max() + 125  # show the same length of shaft
     clip = {b: (v, f[(v[f][:, :, 1] < cut).all(1)], c) for b, (v, f, c) in old.items()}

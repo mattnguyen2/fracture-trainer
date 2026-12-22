@@ -88,12 +88,39 @@ def cut_shell(hu, cut):
     return out
 
 
+def cut_patch(hu, cut):
+    """Hand-placed cut for a saddle-shaped joint: a quadratic height surface over the points' own plane, snapped like cut_shell."""
+    pts = np.array([[(s - o) * CFG["upsample"] for s, o in zip(p, (C["slices"][0], C["rows"][0], C["cols"][0]))] for p in cut["points"]]) * SP
+    mid = pts.mean(0)
+    ax = np.linalg.svd(pts - mid)[2]
+    terms = lambda q: np.c_[np.ones(len(q)), q[:, 0], q[:, 1], q[:, 0] ** 2, q[:, 0] * q[:, 1], q[:, 1] ** 2]
+    fit = lambda q: np.linalg.lstsq(terms(q), q[:, 2], rcond=None)[0]
+    step = np.arange(-cut["snapMm"], cut["snapMm"] + 0.01, 0.1)
+    ray = pts[:, None] + step[None, :, None] * ax[2]
+    val = nd.map_coordinates(hu, (ray / SP).reshape(-1, 3).T, order=1).reshape(len(pts), -1)
+    snapped = ray[np.arange(len(pts)), val.argmin(1)]
+    q = (snapped - mid) @ ax.T
+    k = fit(q)
+    res = q[:, 2] - terms(q) @ k
+    print(f"  cut {'/'.join(cut['between'])}: curved patch, fit error rms {np.sqrt((res**2).mean()):.2f} mm")
+    lo = np.maximum(((snapped.min(0) - cut["reachMm"]) / SP).astype(int), 0)
+    hi = np.minimum(((snapped.max(0) + cut["reachMm"]) / SP).astype(int) + 1, hu.shape)
+    vox = np.argwhere(np.ones(hi - lo, bool)) + lo
+    w = (vox * SP - mid) @ ax.T
+    slope = np.sqrt(1 + (k[1] + 2 * k[3] * w[:, 0] + k[4] * w[:, 1]) ** 2 + (k[2] + k[4] * w[:, 0] + 2 * k[5] * w[:, 1]) ** 2)
+    vox = vox[np.abs(w[:, 2] - terms(w) @ k) / slope < cut["shellMm"] / 2]
+    vox = vox[cKDTree(snapped).query(vox * SP)[0] < cut["reachMm"]]
+    out = np.zeros(hu.shape, bool)
+    out[tuple(vox.T)] = True
+    return out
+
+
 def separate(hu):
     """1. Bone minus the joint sheets, eroded, leaves one core per bone. 2. Watershed grows each core back to its joint line."""
     P = CFG["separation"]
     L = valley(hu)
     for x in CFG["cuts"]:
-        L[cut_shell(hu, x)] = 1000
+        L[{"sphere": cut_shell, "patch": cut_patch}[x["kind"]](hu, x)] = 1000
     m = (hu > P["coreHu"]) & (L < P["valleyMax"])
     h, _ = nd.label(~m)
     m |= (np.bincount(h.ravel()) < 500 / SP.prod())[h]  # pores in cancellous bone, never a joint
@@ -134,7 +161,7 @@ def load():
 
 def labels():
     hu, k = load()
-    b, kb = stage("separate", separate, [CFG[x] for x in ("separation", "seeds", "seedSearchMm", "seedBallMm", "cuts")] + [inspect.getsource(valley), inspect.getsource(dist_in), inspect.getsource(cut_shell)], k, args=(hu,))
+    b, kb = stage("separate", separate, [CFG[x] for x in ("separation", "seeds", "seedSearchMm", "seedBallMm", "cuts")] + [inspect.getsource(valley), inspect.getsource(dist_in), inspect.getsource(cut_shell), inspect.getsource(cut_patch)], k, args=(hu,))
     return hu, b["lab"], list(b["names"]), kb
 
 

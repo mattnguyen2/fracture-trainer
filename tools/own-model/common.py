@@ -5,7 +5,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get("OWN_MODEL_CACHE", os.path.expanduser("~/Desktop/fracturely-own-model-cache"))
-CFG = json.load(open(os.path.join(HERE, "ankle.json")))
+CFG_FILE = os.path.join(HERE, os.environ.get("OWN_MODEL_REGION", "ankle") + ".json")
+CFG = json.load(open(CFG_FILE))
 
 
 def sha_file(p):

@@ -45,7 +45,7 @@ def volume(p):
     return m.GetVolume() / 1000
 
 
-def solid(hu, lab, i):
+def solid(hu, lab, i, fillHu):
     """Filled bone. Returns (mask, repair log)."""
     T, log = CFG["thresholdHu"], []
     m = (lab == i) & (hu > T)
@@ -69,7 +69,7 @@ def solid(hu, lab, i):
     log.append(f"filled {(full & ~closed).sum() * ML:.2f} ml of enclosed marrow space")
     # Cortex thinner than a voxel reads below the threshold and leaves holes. Close them from a lower-threshold copy, set in
     # slightly so it never moves the surface where the cortex is well seen.
-    low, _ = nd.label((lab == i) & (hu > CFG["fillHu"]) | full)
+    low, _ = nd.label((lab == i) & (hu > fillHu) | full)
     low = low == np.bincount(low[full]).argmax()
     low = dist_in(dist_in(~low) < CFG["closeMm"]) > CFG["closeMm"]
     low &= ~((lab > 0) & (lab != i))
@@ -77,23 +77,27 @@ def solid(hu, lab, i):
         low[:rim] |= full[:rim]
     low = nd.binary_fill_holes(low | full)
     inner = dist_in(nd.binary_opening(low, iterations=2)) > CFG["fillInsetMm"]
-    log.append(f"thin cortex: {(inner & ~full).sum() * ML:.2f} ml filled from the {CFG['fillHu']} HU copy, set in {CFG['fillInsetMm']} mm")
+    log.append(f"thin cortex: {(inner & ~full).sum() * ML:.2f} ml filled from the {fillHu} HU copy, set in {CFG['fillInsetMm']} mm")
     full |= inner
     op = nd.binary_opening(np.pad(full, ((3, 0), (0, 0), (0, 0)), mode="edge"), iterations=3)[3:]
     log.append(f"thin flaps under about 2 mm removed: {(full & ~op).sum() * ML:.3f} ml")
     return op, log
 
 
-def surface(hu, lab, i, triangles):
+def surface(hu, lab, i, triangles, fillHu, gap=0):
     """Threshold surface of the CT itself, with the inside filled and the neighbours removed."""
     T = CFG["thresholdHu"]
-    m, log = solid(hu, lab, i)
+    m, log = solid(hu, lab, i, fillHu)
     w = np.argwhere(m)
     lo, hi = np.maximum(w.min(0) - 6, 0), np.minimum(w.max(0) + 7, m.shape)
     s = tuple(slice(a, b) for a, b in zip(lo, hi))
     m, h, l = m[s], hu[s], lab[s]
     f = np.where(m, np.maximum(h, T + 150), np.minimum(h, T - 5))
-    f[(l > 0) & (l != i)] = T - 300
+    other = (l > 0) & (l != i)
+    if gap:  # where two labels touch, step back so the finished surfaces never cross; a real joint gap is already wider
+        other = nd.binary_dilation(other, iterations=gap)
+        log.append(f"clearance beside touching neighbours: {(m & other).sum() * ML:.2f} ml taken off")
+    f[other] = T - 300
     f = np.clip(f, T - 400, T + 400)
     f = np.pad(nd.gaussian_filter(np.pad(f, 3, mode="edge"), CFG["fieldSigmaMm"] / SP), ((1, 1),) * 3, constant_values=T - 400)
     lo = lo - 4
@@ -136,9 +140,11 @@ def meshes():
     hu, lab, names, k = labels()
     out, keys = {}, {}
     src = [inspect.getsource(f) for f in (solid, volume_sign, deviation)]
+    gap = CFG.get("contactGapVoxels", 0)
     for b, spec in CFG["bones"].items():
-        p = [CFG[x] for x in ("thresholdHu", "closeMm", "fillHu", "fillInsetMm", "fieldSigmaMm", "smooth")] + [spec["triangles"], b] + src
-        out[b], keys[b] = stage(f"mesh-{b}", surface, p, k, args=(hu, lab, names.index(b) + 1, spec["triangles"]))
+        fill = spec.get("fillHu", CFG["fillHu"])  # lower for a bone whose cortex is too thin to reach the usual value
+        p = [CFG[x] for x in ("thresholdHu", "closeMm", "fillInsetMm", "fieldSigmaMm", "smooth")] + [fill, spec["triangles"], b, gap] + src
+        out[b], keys[b] = stage(f"mesh-{b}", surface, p, k, args=(hu, lab, names.index(b) + 1, spec["triangles"], fill, gap))
     return out, keys
 
 
