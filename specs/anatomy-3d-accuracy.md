@@ -76,7 +76,7 @@ BodyParts3D is read from its parts lists, Z-Anatomy from object names in its Ble
 | Thigh | Femoral and deep femoral arteries, perforators, sciatic nerve, septa | No nutrient artery | No nutrient artery by name | Bones, arteries | Bones, muscles |
 | Knee | Menisci, cruciates, both collaterals, popliteal and genicular arteries, tibial and common fibular nerves | None found for Schatzker teaching | Collaterals in parts | Bones; no knee ligaments by name | Bones, cartilage, 4 ligaments a side |
 | Leg, ankle | Everything in the pilot, muscles, 3 septa, crural fascia | No separate interosseous tibiofibular ligament | "Interosseous ligament", region not checked | Bones, membrane, arteries | Bones, muscles |
-| Foot | Every bone, tarsometatarsal ligaments, plantar nerves and arteries | **Lisfranc ligament is not separate.** It would sit in a grouped cuneometatarsal mesh | Also grouped | Bones | BoneHub: toes fused. Denver: metatarsals and toes in one piece |
+| Foot | Every bone, tarsometatarsal ligaments, plantar nerves and arteries | **The Lisfranc ligament is missing.** The grouped cuneometatarsal mesh has three pieces and none runs from the medial cuneiform to the second metatarsal (measured 2026-12-21). Only the dorsal band is there | Also grouped | Bones | BoneHub: toes fused. Denver: metatarsals and toes in one piece |
 | Pelvis | Hip bones, sacrum, sacroiliac, sacrospinous and sacrotuberous ligaments, sacral plexus | **No iliac or gluteal arteries**, which are the bleeding lesson | Has them | Bones, internal iliac arteries | Bones |
 | Spine | C1 to L5, sacrum, coccyx, discs, facet cartilage, limb nerve roots | **No ligamenta flava or longitudinal ligaments** in these files | Has them | Vertebrae, discs | Vertebrae |
 | Skull | Not in the limb files. Separate skull files, now downloaded: 14 named bone types plus teeth | No hyoid, and no upper or lower third molars | Yes | Yes | Cranium in one piece |
@@ -229,10 +229,10 @@ fewer, and 0.78 agreement for larger panels [search]. Two med students do not me
 |---|---|---|
 | Names, side, layer, spelling | Yes | |
 | Large bones and obvious features | Yes, with an atlas | |
-| Large ligaments between clear landmarks | Yes, two reviewers | Disputes |
+| Large named ligaments between clear landmarks | Yes, two reviewers | Disputes |
 | Landmarks with a written rule | Yes, two reviewers | Disputes |
 | Nerve and artery courses, danger zones | Can flag, cannot certify | **Yes** |
-| Small ligaments, carpal and Lisfranc attachments | Can flag | **Yes** |
+| Small ligaments: Lisfranc, syndesmosis, carpal attachments | Can flag | **Yes** |
 | "This is within normal variation" | No | **Yes** |
 
 ### Scaling without an anatomist for every structure
@@ -243,7 +243,7 @@ fewer, and 0.78 agreement for larger panels [search]. Two med students do not me
 | **Amber** | Carpals, tarsal joints, large ligaments, menisci, landmarks | 1 to 4, two reviewers |
 | **Red** | Every nerve, artery and other vessel, including the main trunks; Lisfranc ligament, syndesmosis, anything drawn or patched by us | 1 to 5 |
 
-- Ship by structure, not by region. Green and amber parts can go live first. Red nerves and vessels stay hidden or clearly marked
+- Ship by structure, not by region. Green and amber parts can go live first. Red nerves, vessels and small ligaments stay hidden or clearly marked
   "unreviewed" until an expert certifies them (section 10). Other red parts stay hidden.
 - Ask an anatomist for one batch of red items per region, as screenshots with yes or no questions.
 - Send errors to the Open3D team. They ask for reports and credit people. They are also the best place to ask for an expert reviewer.
@@ -251,7 +251,7 @@ fewer, and 0.78 agreement for larger panels [search]. Two med students do not me
 
 **Highest-risk regions:** hip (blood supply is the lesson, and the vessels are one unlabeled bundle), elbow (nerve and
 artery are the lesson, one nerve is missing, and the outside check fails there), wrist (small bones from a 2 mm scan), foot
-(Lisfranc ligament not separate), then pelvis and spine.
+(Lisfranc ligament missing), then pelvis and spine.
 
 ## 6. Whole-body model on a phone
 
@@ -410,7 +410,7 @@ After region 5, all 10 current conditions have 3D. After region 9, all 19 do. Pe
    voxels, the nerves and vessels are modelled by hand, and trust comes from expert review of each structure, not from a scan.
 2. **Release gate for the nerve and vessel layer: an expert certifies each structure.** Until then it is hidden or clearly marked
    "unreviewed". A med student may flag problems but does not certify. This gate is separate from the med-student review of bones and
-   ligaments: passing one does not pass the other. Ask the Open3D team first. No expert is named yet.
+   large named ligaments: passing one does not pass the other. Ask the Open3D team first. No expert is named yet.
 3. **Z-Anatomy patches: approved, one structure at a time,** only from the archived copy that predates the 2027 license change. Each patch must document:
    - **Provenance:** archive file and SHA-256, exact object name, what was changed.
    - **License:** CC BY-SA 4.0, with its ATTRIBUTION.md row.
@@ -418,6 +418,9 @@ After region 5, all 10 current conditions have 3D. After region 9, all 19 do. Pe
 
    A patched nerve or vessel still needs gate 2.
 4. **Offline cap: about 5 MB for all regions.** Replaces 3 MB.
+5. **Ligaments are split by size.** Small ligaments (Lisfranc, syndesmosis) need an expert, under the same rule as gate 2: hidden or
+   marked "unreviewed" until certified. Large named ligaments stay reviewable by med students. The expert works from
+   `specs/anatomy-expert-dossier.md`.
 
 ## 11. Not done
 - No model was viewed on a phone, and no trial pack was looked at on screen.
@@ -429,7 +432,8 @@ After region 5, all 10 current conditions have 3D. After region 9, all 19 do. Pe
   - **Skull** (`overview-colored-skull`, `colored-skull-base`, `exploded-view-skull`) and `vertebrae` (C4, T7, L3).
     In the skull base and exploded files, paired bones such as the temporals share one mesh.
   - The limb files on the host are identical to our archived copies (same SHA-256).
-  - **Not archived.** The new files sit in a temporary folder only. Copy them to the Desktop archive before relying on them.
+  - Archived on Mathew's Desktop, with checksums (`fracturely-3d-model-archive-2026-12-21`).
+  - **License not confirmed live.** Details in `specs/anatomy-expert-dossier.md`, section 6.
 - The Open3D team planned head, neck and internal structures for late 2025 to mid 2026. Whether they shipped is unknown.
 - Most cadaver distances were read in abstracts, not full text (section 4 says which).
 - Human Reference Atlas limb coverage was not confirmed.

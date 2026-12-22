@@ -191,8 +191,9 @@ separate decoder files, and our service worker skips .js files outside the build
 ## 8. Accuracy, access and pilot acceptance
 
 - AnatomyTOOL marks the upper limb and median nerve models "to be reviewed". A med
-  student reviewer (section 9) checks the bones and ligaments of each pack against a named atlas before release.
-  **Nerves and vessels have their own gate:** hidden or clearly marked "unreviewed" until an expert certifies them.
+  student reviewer (section 9) checks the bones and large named ligaments of each pack against a named atlas before release.
+  **Nerves, vessels and small ligaments (Lisfranc, syndesmosis) have their own gate:** hidden or clearly marked "unreviewed" until an expert certifies them.
+  In this pilot that covers the anterior, posterior and transverse tibiofibular ligaments and the interosseous membrane where it forms the syndesmosis.
   A med student may flag problems there but does not certify. Ask the Open3D team first.
 - Every "why it matters" line follows the usual 2/3-pass source check. Leg compartments:
   StatPearls lateral compartment, PMID 31335074, is a start; the other three need sources.
@@ -202,7 +203,7 @@ separate decoder files, and our service worker skips .js files outside the build
 
 **Pilot (ankle) is done when:** all three modes work at 390 px and offline after one open; size
 budgets pass in tests; it has been measured on one iPhone and one Android; attribution is
-live; a reviewer has checked the bones and ligaments; every nerve and vessel is expert-certified, hidden or marked "unreviewed".
+live; a reviewer has checked the bones and large named ligaments; every nerve, vessel and syndesmosis ligament is expert-certified, hidden or marked "unreviewed".
 
 **Out of scope for the ankle pilot:** spine, skull, full hand and foot. The whole-body rollout in
 `specs/anatomy-3d-accuracy.md` now covers spine, hand and foot.
@@ -216,7 +217,7 @@ surgical approaches, AR, left/right anatomical variants, uploads.
    models themselves. Z-Anatomy asks that the app's code be shared; the repo is public.
 3. **Growth plate: original 2D drawing.**
 4. **Reviewer: a med student, to be named later.** Does not block building the pilot. Does
-   block releasing it (section 8). Covers bones and ligaments only; an expert certifies nerves and vessels.
+   block releasing it (section 8). Covers bones and large named ligaments only; an expert certifies nerves, vessels and small ligaments (Lisfranc, syndesmosis).
 5. **Archive:** saved on Mathew's Desktop. Google Drive backup still to do, by Mathew, later.
 
 ## 10. Conflicts with existing files
