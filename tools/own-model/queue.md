@@ -10,7 +10,7 @@ changing their status here does not let them run unattended.
 | 0 | hindfoot | done | Right calcaneus, navicular, cuboid, three cuneiforms | 5841b0a |
 | 1 | forefoot | done | Right metatarsals, toe phalanges and sesamoids. Completes the foot | 8dc6df7 |
 | 2 | leg | done | Right tibia and fibula, full shafts | 190758f |
-| 3 | thigh-knee | pending | Right femur, with the proximal tibia plateau region | |
+| 3 | thigh-knee | done | Right femur, with the proximal tibia plateau region | e9fb75b |
 | 4 | pelvis-hip | pending | Pelvis, sacrum and proximal femur | |
 | 5 | shoulder-arm | pending | Right clavicle, scapula and humerus | |
 | 6 | elbow-forearm | pending | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | |
