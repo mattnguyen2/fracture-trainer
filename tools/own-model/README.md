@@ -30,9 +30,11 @@ frozen ankle and hindfoot files. `render-sheet.py` takes optional sheet numbers 
 
 ## Overnight loop
 `run-regions.sh` builds the pending regions in `queue.md`, one fresh headless Claude session each. It commits and never pushes.
-- `--dry-run` prints every command. `--smoke` runs one read-only session. No argument starts or resumes the queue.
+- `--dry-run` prints every command. `--smoke` runs one short session that changes nothing. No argument starts or resumes the queue.
 - **Session limits:** a permission list for commands, plus Claude Code's macOS sandbox, which blocks every host except NLM's and all writes outside the repo and cache.
   All Python and Node goes through `step.sh <region> <script>`.
+- **Scratch scripts:** a session must commit or delete each script it adds before it reports. `step.sh <region> drop <scripts>` deletes them and refuses tracked files.
+  Any left over are listed in `reports/HALT.md` with the cleanup commands.
 - **Halts** with `reports/HALT.md` on any failed check: QA, a bone at 1 hour, a blocker, an error or usage limit, no commit, a dirty tree, a timeout (150 minutes).
   The script checks provenance, mesh hash, renders and tests itself instead of trusting the report.
 - **Gated:** `wrist-hand` and `skull` never run unattended.

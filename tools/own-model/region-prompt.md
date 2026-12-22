@@ -16,8 +16,11 @@ tools/own-model/README.md and queue.md, then the hindfoot files (hindfoot.json, 
 ## How to run things
 - Pipeline: `tools/own-model/step.sh {{REGION}} <script> [args]` from the repo root. Order: ingest.py, segment.py, mesh.py, QA, export.py, after-freeze.mjs,
   render-sheet.py. Settings go in tools/own-model/{{REGION}}.json with `"region": "own-{{REGION}}"`. Region code goes in its own .py file.
-- Raw python, node, curl and rm are blocked. For an experiment, write a script in tools/own-model and run it with step.sh. Commit it only if it is
-  part of the pipeline; if not, move it to {{CACHE}}/work/ with mv. Scratch files belong there too, never in the repo.
+- Raw python, node, curl and rm are blocked. For an experiment, write a script in tools/own-model and run it with step.sh. Pictures and data
+  it makes go to {{CACHE}}/work/, never in the repo.
+- **Clean up before you report.** Every script you added must be committed or deleted before you write reports/{{REGION}}.md. Commit it if the pipeline or
+  the README uses it. Delete the rest by name: `tools/own-model/step.sh {{REGION}} drop <script> [script ...]`. rm, and mv to the cache, are refused.
+  Copy any result worth keeping into {{REGION}}.json, the README or the report first. One script left behind halts the whole night.
 - Run in the foreground. Use a long Bash timeout for slow steps. Work on one cropped area at a time.
 - ingest.py pins one slice range. If you need new slices or the male donor, extend it so old hashes still hold and new ones are added.
 - Shared scripts: add, do not change behaviour. Frozen ankle and hindfoot files must stay byte for byte the same.
@@ -36,7 +39,8 @@ tools/own-model/README.md and queue.md, then the hindfoot files (hindfoot.json, 
    `QA: PASS` or `QA: FAIL`
    `Slowest bone: <name>, <minutes> min`
    `Blocker: none` or `Blocker: <licence or tool problem>`
-8. One commit holding all of it, with a plain-English message. `git status` must then show only what it showed at the start.
+8. One commit holding all of it, with a plain-English message. Then run `git status --short`: it must show only what it showed at the start. If a script of
+   yours is still listed, drop or commit it before you finish. This also holds for a WIP commit.
 
 Be honest. The script checks the provenance file, frozen mesh, tests and commit itself, and a false PASS wastes the night. If QA fails, a bone runs
 over an hour, or you are blocked: write the report saying so, commit what is safe with a message starting "WIP:", and stop. That is a good outcome.

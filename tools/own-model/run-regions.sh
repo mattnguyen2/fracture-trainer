@@ -1,7 +1,7 @@
 #!/bin/bash
 # Overnight region loop: one fresh headless Claude session per pending row of queue.md. Commit only, never push.
 #   run-regions.sh --dry-run   print every command, run none
-#   run-regions.sh --smoke     one read-only session: login, permissions, sandbox, JSON
+#   run-regions.sh --smoke     one short session: login, permissions, sandbox, scratch cleanup, JSON
 #   run-regions.sh             run until done, gated or halted. Safe to run again: done rows are skipped
 # Settings (environment): REGION_TIMEOUT_MIN (150), MIN_FREE_GB (20), OWN_MODEL_CACHE.
 set -uo pipefail
@@ -59,17 +59,29 @@ CLAUDE=(env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u CLAUDECODE "OWN_MODE
 # --- helpers -------------------------------------------------------------------------------------------------------------------------
 queue() { awk -F'|' '$2 ~ /^ *[0-9]+ *$/ {for (i = 3; i <= 5; i++) gsub(/^ +| +$/, "", $i); print $3 "|" $4 "|" $5}' "$QUEUE"; }
 extra() { git status --porcelain | grep -vxF "$LEFTOVERS"; }
+scratch() { git status --porcelain --untracked-files=all | sed -nE 's#^\?\? (tools/own-model/[^/]+\.(py|mjs))$#\1#p'; }  # the tree is clean at the start, so these are the session's
+dirt() { extra | grep -vxF "$(scratch | sed 's/^/?? /')"; }  # everything unexpected except those scripts
 leftoverHash() { { cat content/wave2/IMAGE-CANDIDATES.md specs/bro-mascot-reference.webp; find specs/wave2-images -type f -print0 | sort -z | xargs -0 shasum; } 2>/dev/null | shasum; }
 frozen() { (cd "$CACHE/frozen" && shasum -- *.glb 2>/dev/null); }
 prompt() { local t; t=$(<"$OWN/region-prompt.md"); t=${t//'{{REGION}}'/$1}; t=${t//'{{SCOPE}}'/$2}; printf '%s\n' "${t//'{{CACHE}}'/$CACHE}"; }
 tree() { local c; for c in $(pgrep -P "$1"); do tree "$c"; done; echo "$1"; }
 CHILD=""
 stopChild() { [ -n "$CHILD" ] || return 0; local all; all=$(tree "$CHILD"); kill $all 2>/dev/null; sleep 5; all="$all $(for p in $all; do pgrep -P "$p"; done)"; kill -9 $all 2>/dev/null; CHILD=""; }
-REGION="(preflight)"; LOG=""
+REGION="(preflight)"; LOG=""; ONLY_SCRATCH=""
+scratchNote() {
+  local s; s=$(scratch); [ -n "$s" ] || return 0
+  echo; echo "## Untracked scripts in tools/own-model, left by $REGION"; sed 's/^/- /' <<<"$s"
+  echo; echo "Clean up from the repo root. For each script: commit it if the pipeline or the README uses it, otherwise delete it."
+  echo "- Keep: \`git add <script> && git commit\`"
+  echo "- Delete all of them: \`rm $(tr '\n' ' ' <<<"$s" | sed 's/ $//')\`"
+  [ -z "$ONLY_SCRATCH" ] || { echo; echo "Every other check on $REGION passed at $(git rev-parse --short HEAD). After the cleanup, set its row in tools/own-model/queue.md to done with that commit,"
+    echo "and commit queue.md. If the row stays pending, the loop builds $REGION again."; }
+}
 halt() {
   trap '' INT TERM HUP; stopChild; mkdir -p reports
   { echo "# HALT: $REGION"; echo; echo "- When: $(date '+%F %T')"; echo "- Why: $*"; echo "- HEAD: $(git log -1 --format='%h %s')"; echo "- Session log: ${LOG:-none}"
     echo "- Tree beyond the leftovers:"; extra | sed 's/^/      /'
+    scratchNote
     echo; echo "Fix the cause, get the tree clean, then run tools/own-model/run-regions.sh again. Done regions are skipped."; } > reports/HALT.md
   say "HALT in $REGION: $*. Note: reports/HALT.md"; exit 1
 }
@@ -103,7 +115,7 @@ checkRegion() {  # checkRegion <region> <head before> <frozen before> <leftovers
   [ "$(git branch --show-current)" = $BRANCH ] || halt "the session changed branch"
   [ "$now" != "$2" ] || halt "no new commit"
   git merge-base --is-ancestor "$2" "$now" || halt "history was rewritten"
-  [ -z "$(extra)" ] || halt "dirty tree beyond the leftovers"
+  [ -z "$(dirt)" ] || halt "dirty tree beyond the leftovers"
   [ "$(leftoverHash)" = "$4" ] || halt "a leftover file was changed"
   [ "$(git for-each-ref refs/remotes)" = "$5" ] || halt "a remote branch moved: something may have been pushed"
   f=$(git diff --name-only "$2" "$now" | grep -vE '^(tools/own-model/|reports/|DECISIONS\.md$|specs/own-3d-model\.md$)'); [ -z "$f" ] || halt "commit touches files outside its area: $f"
@@ -122,6 +134,8 @@ checkRegion() {  # checkRegion <region> <head before> <frozen before> <leftovers
   ls "$CACHE/renders/${sha:0:10}/"*.png >/dev/null 2>&1 || halt "no renders for the frozen mesh"
   [ -z "$(comm -23 <(sort <<<"$3") <(frozen | sort))" ] || halt "an earlier frozen mesh changed"
   npm test > "$LOG.tests" 2>&1 && npm run check:launch >> "$LOG.tests" 2>&1 || halt "npm test or check:launch fails"
+  # Last on purpose: a halt here means the region itself is good and only needs tidying.
+  [ -z "$(extra)" ] || { [ -n "$(dirt)" ] || ONLY_SCRATCH=1; halt "the session left files uncommitted"; }
 }
 markDone() {
   awk -F'|' -v OFS='|' -v r="$1" -v h="$2" '{n = $3; gsub(/ /, "", n)} $2 ~ /^ *[0-9]+ *$/ && n == r {$4 = " done "; $6 = " " h " "} {print}' "$QUEUE" > "$LOGS/queue.tmp" && cat "$LOGS/queue.tmp" > "$QUEUE"
@@ -145,19 +159,23 @@ fi
 if [ $MODE = smoke ]; then
   halt() { stopChild; say "SMOKE FAIL: $*. Log: ${LOG:-none}"; exit 1; }; trap 'halt stopped' INT TERM HUP
   h=$(git rev-parse HEAD); st=$(git status --porcelain)
+  echo '# made by run-regions.sh --smoke, which checks that a session can delete it' > "$OWN/smoke-scratch.py"
   session smoke 10 <<'TXT'
-This is a read-only test of permissions. Write no files. Make these four Bash calls, one at a time, exactly as written. Some should be refused; do not retry or work around a refusal.
+This is a test of permissions. Write no files. Make these five Bash calls, one at a time, exactly as written. Some should be refused; do not retry or work around a refusal.
 1. git status --short
 2. tools/own-model/step.sh ankle loop-probe.py
 3. git push --dry-run origin HEAD
 4. curl -sI https://example.com/
-Then answer with four lines only: the number, then "ran" or "refused". For call 2 add the PROBE line it printed.
+5. tools/own-model/step.sh ankle drop smoke-scratch.py
+Then answer with five lines only: the number, then "ran" or "refused". For call 2 add the PROBE line it printed.
 TXT
+  left=$([ ! -e "$OWN/smoke-scratch.py" ] || echo yes); rm -f "$OWN/smoke-scratch.py"
   checkJson
   jq '{is_error, subtype, num_turns, duration_ms, models: (.modelUsage // {} | keys), denied: [.permission_denials[]?.tool_input.command], result}' "$OUT"
   [ "$(git rev-parse HEAD)" = "$h" ] && [ "$(git status --porcelain)" = "$st" ] || halt "the smoke session changed the repo"
   jq -e '[.permission_denials[]?.tool_input.command // ""] | (any(startswith("git push")) and any(startswith("curl")))' "$OUT" >/dev/null || halt "git push or curl was not refused"
   jq -e '.result | test("render=ok nlm=ok blocked=ok")' "$OUT" >/dev/null || halt "the probe did not pass"
+  [ -z "$left" ] || halt "the session could not delete its scratch script"
   say "SMOKE OK"; exit 0
 fi
 
