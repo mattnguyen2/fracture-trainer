@@ -53,7 +53,7 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.08 to 0.18 mm on average, 0.85 mm at most.
 - **Size: 3 of 17 fail, 3 warn.** Fail: calcaneus axis length 83.3 mm (7.4 SD over a female mean, near the male mean of 80.0), cuboid height 30.0 mm
   (3.5 SD), medial cuneiform height 38.5 mm (3.1 SD). Warn: calcaneus facet height, Bohler angle, cuboid breadth.
-  Proposed dispositions are in `hindfoot.json`. They need Mathew's decision.
+  Decided by Mathew: size alone does not bar a bone from games. These three and the talus go in, with a variant label and z-scores in the evidence sheet.
 
 ## Known limits: hindfoot
 - The cuboid and cuneiform references are for both or unknown sexes, give no range, and may measure along slightly different axes. Harris and Case 2012 has female values for every tarsal, but the full text was not open.

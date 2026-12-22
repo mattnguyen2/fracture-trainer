@@ -27,7 +27,7 @@
   },
   {
    "name": "tools/own-model",
-   "configSha256": "e1d08b97aab77f176e7975e531476a530912d7d7f7446883e82c68ddd63e05ae",
+   "configSha256": "da872a975e36f836b7a08099d143e3d709fed5c495a0b1bde5bed4f657b9ac62",
    "licence": "MIT"
   }
  ],
@@ -49,9 +49,9 @@
   "why": "the subtalar and midfoot joints keep their scanned position; only the ankle hinge was moved"
  },
  "dispositions": {
-  "calcaneus axis length": "Proposed Tier C (Explore only, donor variant), waiting for Mathew. Not rescaled: the outline follows the CT. 82 to 84 mm is close to the male mean in the same paper (80.0, range 71.3 to 85.9), like the talus. The women in that paper averaged 161 cm and vary little (SD 1.9).",
-  "cuboid height": "Proposed Tier C (Explore only, donor variant), waiting for Mathew. Not rescaled: the outline follows the CT. The paper measured by caliper on dry bones of unknown sex and gives no range; our axes come from the joint facets, so the definitions may differ by a few mm.",
-  "medial-cuneiform height": "Proposed Tier C (Explore only, donor variant), waiting for Mathew. Not rescaled: the outline follows the CT. Only the abstract was read, so its measuring direction is unknown. Ours is the longest direction across the bone, which reads high."
+  "calcaneus axis length": "Donor size variant, included in games with a variant label and its z-score in the evidence sheet (Mathew, 2026-12-21). Not rescaled: the outline follows the CT. 82 to 84 mm is close to the male mean in the same paper (80.0, range 71.3 to 85.9), like the talus. The women in that paper averaged 161 cm and vary little (SD 1.9).",
+  "cuboid height": "Donor size variant, included in games with a variant label and its z-score in the evidence sheet (Mathew, 2026-12-21). Not rescaled: the outline follows the CT. The paper measured by caliper on dry bones of unknown sex and gives no range; our axes come from the joint facets, so the definitions may differ by a few mm.",
+  "medial-cuneiform height": "Donor size variant, included in games with a variant label and its z-score in the evidence sheet (Mathew, 2026-12-21). Not rescaled: the outline follows the CT. Only the abstract was read, so its measuring direction is unknown. Ours is the longest direction across the bone, which reads high."
  },
  "time": {
   "totalMinutes": 12,
