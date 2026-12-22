@@ -2,7 +2,8 @@
 
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
 (`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`),
-then the whole tibia and fibula (`leg`), then the whole femur with the upper end of the tibia (`thigh-knee`).
+then the whole tibia and fibula (`leg`), then the whole femur with the upper end of the tibia (`thigh-knee`),
+then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -30,7 +31,10 @@ For the leg, set `OWN_MODEL_REGION=leg` and run `ingest.py`, `segment.py`, then 
 For the thigh and knee, set `OWN_MODEL_REGION=thigh-knee` and run `ingest.py`, then `thigh.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen leg file and the
 leg's cached tibia (`leg.py`). The hip end of the scan is a separate series: `seam` in `thigh-knee.json` holds the rigid move that joins it, and any region above slice 1986 needs the same care.
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json` and `thigh-knee.json`.
+For the pelvis and hip, set `OWN_MODEL_REGION=pelvis-hip` and run `ingest.py`, then `pelvis.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh and knee file and
+the thigh's cached femur (`thigh.py`).
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json` and `pelvis-hip.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -142,4 +146,28 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Rough edges on the trochanters are kept as scanned. The knee is as it lay in the scanner, unloaded.
 - The patella is in no region of the queue so far.
 - The live pilot has no femur, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: pelvis and hip, 2026-12-22
+- **Bones:** 5. Right and left hip bones, sacrum, coccyx, and the upper 140 mm of the right femur. Both hip bones come from the scan, neither is mirrored. The femur piece is cut from our own
+  frozen femur. Do not show it together with the whole femur.
+- **Time:** 40 minutes by the clock for all five, scripting and machine time included. Only the total was timed. Estimated shares: sacrum 27, right hip bone 5, left hip bone 4, coccyx 2, proximal femur 2.
+- **Separation:** seeds sit in the hard outer bone, because marrow seeds leaked through the thin walls. The frozen femur is walled in. No cut surface was needed. All slices are in the upper scan series.
+- **Sacrum wall:** thinner than the scan can show, with marrow as dark as muscle, so no threshold closes it. Hand-set inside and outside marks flood towards each other and meet on the faint wall
+  (`wallFill` in `pelvis-hip.json`). The canal and nerve holes are marked as outside, so they stay open.
+- **Fixed before the freeze:** a hollow sacrum, and a false bridge of bone in the canal at the left third nerve hole. The mesh checks did not catch the bridge.
+- **Mesh checks:** all pass, also against the frozen femur and tibia. Closest gap 0.15 mm, right hip bone to sacrum. Hip joint 0.91 mm. 52,998 triangles, 236 KB compressed.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.11 to 0.19 mm on average, 0.7 mm or less for 99 in 100 points, measured along rays. No 250 HU edge within 2 mm:
+  2.5% of points on the right hip bone, 2.1% left, 21% sacrum, 30% coccyx.
+- **Size:** hip bones 223.5 mm (right) and 225.1 mm (left) tall, socket 52.0 mm across, pelvis 266.5 mm wide, sacrum 123.3 mm wide and 129.5 mm long. No reference used: the repo has no sourced values.
+
+## Known limits: pelvis and hip
+- Sacrum and coccyx: where the wall is too thin to see, the surface is a best estimate. On the sacrum it may sit about 0.5 mm too deep.
+- Left sacroiliac joint, back lower corner: a bony spur touches the sacrum. It is given to the hip bone, and the line between them fades for about 4 mm.
+- Right sacroiliac joint, back upper part: a small extra joint surface is kept as scanned.
+- Left fourth sacral nerve hole: an open notch in this scan. The bone there may be too thin to show.
+- Pose: the pelvis follows the frozen right leg, so it is turned about 30 degrees and tilted. It is not a level standing pelvis. `viewTurnDeg` turns the camera for the pictures, never the bones.
+- A small nodule at the left pubic symphysis is kept. Calcium in nearby arteries is left out. The coccyx is one piece.
+- The left femur and the last lumbar vertebra are only marked as neighbours, not built. She has six lumbar vertebrae.
+- The live pilot has none of these bones, so there is no side-by-side picture.
 - Nobody with anatomy training has looked at these bones yet.

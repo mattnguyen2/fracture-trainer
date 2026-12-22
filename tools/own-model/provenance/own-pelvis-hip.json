@@ -1,0 +1,922 @@
+{
+ "file": "own-pelvis-hip.48c58511a6.glb",
+ "sha256": "48c58511a6c00e94a90a3700dd0aacf682681898a6d0878353c5419799a6eaeb",
+ "bytes": 957520,
+ "frozen": "2026-12-22",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1690-1929.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "0130a79cdd352b82bfb281837592e0cef42b56d956c9ef75119b1ad8377cbb38",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "51fadb6465a2241da72df44f4b2f11288be6c65febac4ab0606b94b7a4b4259d",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 104,
+  "cuts": []
+ },
+ "follow": {
+  "region": "own-thigh-knee",
+  "config": "thigh-knee.json",
+  "why": "every bone takes the frozen femur's rigid move, so the hip joint stays as scanned. The proximal femur is the upper end of that same frozen bone, for a hip view that does not need the whole thigh"
+ },
+ "wallFill": {
+  "bone": "sacrum",
+  "why": "the outer wall of the sacrum is thinner than the scan can show, and its marrow is as dark as muscle, so no threshold closes it. Marks inside and outside flood towards each other and meet on the crest of the faint bright wall. The canal and the nerve holes are marked as outside, so they stay open",
+  "crop": {
+   "slices": [
+    1722,
+    1826
+   ],
+   "rows": [
+    255,
+    368
+   ],
+   "cols": [
+    180,
+    316
+   ]
+  },
+  "keepOpen": {
+   "slices": [
+    1776,
+    1787
+   ],
+   "rows": [
+    333,
+    346
+   ],
+   "cols": [
+    250,
+    264
+   ]
+  },
+  "ridgeSigmaMm": 0.8,
+  "markMm": 1.2,
+  "farMm": 20,
+  "fatHu": -40,
+  "fatSigmaMm": 1.0,
+  "inside": [
+   [
+    1752,
+    285,
+    205
+   ],
+   [
+    1752,
+    285,
+    295
+   ],
+   [
+    1748,
+    278,
+    248
+   ],
+   [
+    1735,
+    293,
+    204
+   ],
+   [
+    1735,
+    295,
+    293
+   ],
+   [
+    1762,
+    290,
+    205
+   ],
+   [
+    1762,
+    290,
+    295
+   ],
+   [
+    1762,
+    318,
+    212
+   ],
+   [
+    1762,
+    318,
+    283
+   ],
+   [
+    1768,
+    309,
+    249
+   ],
+   [
+    1774,
+    321,
+    205
+   ],
+   [
+    1774,
+    321,
+    289
+   ],
+   [
+    1774,
+    292,
+    198
+   ],
+   [
+    1774,
+    292,
+    294
+   ],
+   [
+    1780,
+    329,
+    205
+   ],
+   [
+    1780,
+    329,
+    290
+   ],
+   [
+    1780,
+    331.6,
+    247
+   ],
+   [
+    1786,
+    330,
+    209
+   ],
+   [
+    1786,
+    335,
+    287
+   ],
+   [
+    1790,
+    341,
+    248
+   ],
+   [
+    1794,
+    341,
+    213.5
+   ],
+   [
+    1794,
+    343,
+    222
+   ],
+   [
+    1794,
+    343,
+    279
+   ],
+   [
+    1797,
+    346,
+    248
+   ],
+   [
+    1804,
+    351,
+    240
+   ],
+   [
+    1810,
+    354,
+    248
+   ],
+   [
+    1746,
+    285,
+    290
+   ],
+   [
+    1746,
+    295,
+    285
+   ],
+   [
+    1746,
+    295,
+    210
+   ],
+   [
+    1750,
+    285,
+    197
+   ],
+   [
+    1750,
+    285,
+    297
+   ],
+   [
+    1750,
+    300,
+    212
+   ],
+   [
+    1750,
+    298,
+    283
+   ],
+   [
+    1750,
+    290,
+    222
+   ],
+   [
+    1750,
+    290,
+    272
+   ],
+   [
+    1754,
+    300,
+    248
+   ],
+   [
+    1758,
+    290,
+    195
+   ],
+   [
+    1758,
+    290,
+    210
+   ],
+   [
+    1758,
+    290,
+    285
+   ],
+   [
+    1758,
+    290,
+    300
+   ],
+   [
+    1758,
+    308,
+    205
+   ],
+   [
+    1758,
+    308,
+    291
+   ],
+   [
+    1766,
+    284,
+    200
+   ],
+   [
+    1766,
+    310,
+    205
+   ],
+   [
+    1766,
+    284,
+    296
+   ],
+   [
+    1766,
+    310,
+    292
+   ],
+   [
+    1766,
+    322,
+    289
+   ],
+   [
+    1766,
+    305,
+    248
+   ],
+   [
+    1770,
+    283,
+    195
+   ],
+   [
+    1770,
+    283,
+    300
+   ],
+   [
+    1770,
+    308,
+    205
+   ],
+   [
+    1770,
+    308,
+    290
+   ],
+   [
+    1770,
+    325,
+    288
+   ],
+   [
+    1770,
+    314,
+    248
+   ],
+   [
+    1770,
+    307,
+    220
+   ],
+   [
+    1770,
+    307,
+    277
+   ],
+   [
+    1774,
+    305,
+    205
+   ],
+   [
+    1774,
+    305,
+    292
+   ],
+   [
+    1774,
+    330,
+    285
+   ],
+   [
+    1778,
+    290,
+    197
+   ],
+   [
+    1778,
+    292,
+    297
+   ],
+   [
+    1778,
+    301,
+    199
+   ],
+   [
+    1778,
+    308,
+    292
+   ],
+   [
+    1778,
+    330,
+    288
+   ],
+   [
+    1782,
+    319,
+    291
+   ],
+   [
+    1782,
+    330,
+    286
+   ],
+   [
+    1782,
+    337,
+    276
+   ],
+   [
+    1765,
+    313,
+    232
+   ],
+   [
+    1762,
+    312,
+    248
+   ],
+   [
+    1766,
+    315,
+    248
+   ],
+   [
+    1770,
+    322,
+    248
+   ],
+   [
+    1774,
+    326,
+    248
+   ],
+   [
+    1786,
+    339,
+    248
+   ]
+  ],
+  "outside": [
+   [
+    1740,
+    298,
+    248
+   ],
+   [
+    1748,
+    304,
+    232
+   ],
+   [
+    1748,
+    304,
+    266
+   ],
+   [
+    1754,
+    314,
+    248
+   ],
+   [
+    1758,
+    318,
+    248
+   ],
+   [
+    1762,
+    321,
+    247.6
+   ],
+   [
+    1768,
+    329,
+    239
+   ],
+   [
+    1768,
+    329,
+    258
+   ],
+   [
+    1774,
+    335,
+    244.5
+   ],
+   [
+    1780,
+    339.5,
+    247.6
+   ],
+   [
+    1786,
+    343.5,
+    246
+   ],
+   [
+    1794,
+    351,
+    249
+   ],
+   [
+    1804,
+    358.5,
+    246
+   ],
+   [
+    1754,
+    299,
+    226
+   ],
+   [
+    1754,
+    299,
+    270
+   ],
+   [
+    1758,
+    302,
+    225
+   ],
+   [
+    1758,
+    300.5,
+    271
+   ],
+   [
+    1762,
+    299.5,
+    224
+   ],
+   [
+    1762,
+    299,
+    271
+   ],
+   [
+    1772,
+    324,
+    225
+   ],
+   [
+    1774,
+    324.5,
+    221
+   ],
+   [
+    1772,
+    324,
+    271
+   ],
+   [
+    1774,
+    324.5,
+    274
+   ],
+   [
+    1777,
+    336,
+    261
+   ],
+   [
+    1783,
+    341.7,
+    256.7
+   ],
+   [
+    1787,
+    345.5,
+    257
+   ],
+   [
+    1787,
+    345,
+    238.5
+   ],
+   [
+    1752,
+    335,
+    215
+   ],
+   [
+    1752,
+    335,
+    280
+   ],
+   [
+    1768,
+    345,
+    225
+   ],
+   [
+    1768,
+    345,
+    270
+   ],
+   [
+    1786,
+    354,
+    215
+   ],
+   [
+    1786,
+    354,
+    280
+   ]
+  ]
+ },
+ "time": {
+  "totalMinutes": 40,
+  "how": "clock time from the slice download (02:14) to the last mesh check (02:54), all five bones together, with scripting, machine time and waiting for renders. They were worked in the same passes, so only the total was timed; shares are estimates",
+  "estimatedSharePerBone": {
+   "sacrum": 27,
+   "hip-bone": 5,
+   "left-hip-bone": 4,
+   "coccyx": 2,
+   "proximal-femur": 2
+  }
+ },
+ "notes": [
+  "Both hip bones come from the scan. Neither is a mirror copy. The left femur and the last lumbar vertebra are only marked as neighbours and are not built.",
+  "The proximal femur is the upper 140 mm of the frozen own-thigh-knee femur. Do not show it together with that whole femur.",
+  "All slices here belong to the upper scan series, so no seam crosses these bones. They take the same slide, roll and rigid move as the frozen femur.",
+  "The pelvis follows the frozen right leg, so in this pose it is turned about 30 degrees and tilted sideways. It is not a level standing pelvis. The review pictures turn the camera, not the bones.",
+  "Sacrum: the outer wall is thinner than the scan can show, and the marrow is as dark as muscle. About 1 in 5 surface points has no 250 HU edge within 2 mm. There the surface follows the crest of the faint wall between hand-set inside and outside marks, which can sit about half a millimetre too deep.",
+  "Left sacroiliac joint, back lower corner (slices 1769 to 1782): a dense bony spur runs from the hip bone over the sacrum and touches it. It is given to the left hip bone, because it is continuous with it at slice 1769. The line between spur and sacrum fades at slices 1775 to 1778.",
+  "Right sacroiliac joint, back upper part (slices 1746 to 1761): a small extra joint surface between hip bone and sacrum, with a visible gap at most levels. Kept as scanned.",
+  "Left fourth sacral nerve hole: open to the side as a notch in this scan. The bone there may be too thin to show.",
+  "The coccyx is one piece. Its segments look joined in the scan. A few of its walls are also too thin to show at 250 HU.",
+  "Pubic symphysis: a small nodule at the top back edge of the left side (slices 1866 to 1868) is kept.",
+  "Calcium in arteries beside the sacrum and right hip bone is left out.",
+  "She has six lumbar vertebrae. The sacrum here has the usual five segments."
+ ],
+ "pose": [
+  "hip bones, sacrum and coccyx: moved with the frozen femur of own-thigh-knee.804d8005bb.glb as one rigid block, so every joint stays as scanned",
+  "proximal femur: already in the frozen place"
+ ],
+ "bones": [
+  {
+   "id": "hip-bone",
+   "side": "right",
+   "node": "own_hip_bone_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "4908fba52c74c848",
+   "repairs": [
+    "deep marrow, more than 2 mm inside the 110 HU copy: 166.20 ml made solid",
+    "dropped 82 loose pieces, 0.08 ml in all, largest 0.02 ml",
+    "closing 1.2 mm added 7.59 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 1.18 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 1.447 ml",
+    "clearance beside touching neighbours: 0.03 ml taken off",
+    "smoothing moved the surface by 0.018 mm on average, 0.07 mm at the 99th percentile, 0.18 mm at most; volume 342.82 -> 342.62 ml",
+    "simplified 807678 -> 15999 triangles; error 0.044 mm mean, 0.41 mm max",
+    "removed 1 dangling triangle(s) left by the simplification"
+   ]
+  },
+  {
+   "id": "left-hip-bone",
+   "side": "left",
+   "node": "own_hip_bone_left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "9af568ca971a8d1f",
+   "repairs": [
+    "deep marrow, more than 2 mm inside the 110 HU copy: 161.73 ml made solid",
+    "dropped 84 loose pieces, 0.13 ml in all, largest 0.03 ml",
+    "closing 1.2 mm added 7.34 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.71 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 1.506 ml",
+    "clearance beside touching neighbours: 0.06 ml taken off",
+    "smoothing moved the surface by 0.017 mm on average, 0.07 mm at the 99th percentile, 0.17 mm at most; volume 346.86 -> 346.66 ml",
+    "simplified 819400 -> 16000 triangles; error 0.043 mm mean, 0.44 mm max"
+   ]
+  },
+  {
+   "id": "sacrum",
+   "side": "midline",
+   "node": "own_sacrum",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "703198a0e7a8af85",
+   "repairs": [
+    "deep marrow, more than 2 mm inside the 110 HU copy, and the inside found by marks on both sides of the wall: 125.95 ml made solid",
+    "dropped 18 loose pieces, 0.01 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 3.54 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.54 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 1.852 ml",
+    "clearance beside touching neighbours: 0.26 ml taken off",
+    "smoothing moved the surface by 0.021 mm on average, 0.08 mm at the 99th percentile, 0.18 mm at most; volume 198.53 -> 198.42 ml",
+    "simplified 548162 -> 12000 triangles; error 0.055 mm mean, 0.48 mm max"
+   ]
+  },
+  {
+   "id": "coccyx",
+   "side": "midline",
+   "node": "own_coccyx",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "784740f7bf125f97",
+   "repairs": [
+    "deep marrow, more than 1.5 mm inside the 110 HU copy: 0.86 ml made solid",
+    "dropped 14 loose pieces, 0.03 ml in all, largest 0.02 ml",
+    "closing 1.2 mm added 0.31 ml",
+    "filled 0.00 ml of enclosed marrow space",
+    "thin cortex: 0.19 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.214 ml",
+    "clearance beside touching neighbours: 0.00 ml taken off",
+    "smoothing moved the surface by 0.025 mm on average, 0.10 mm at the 99th percentile, 0.15 mm at most; volume 2.33 -> 2.33 ml",
+    "simplified 18180 -> 2000 triangles; error 0.019 mm mean, 0.15 mm max"
+   ]
+  },
+  {
+   "id": "proximal-femur",
+   "side": "right",
+   "node": "own_femur_proximal_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "b3694d1b6f9fda17",
+   "repairs": [
+    "cut from our own frozen femur 140 mm below its highest point and closed with a flat cap; the bone surface is not changed",
+    "simplified 407754 -> 7000 triangles; error 0.040 mm mean, 0.41 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "hip-bone": {
+    "triangles": 15998,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 342.41,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.41,
+    "eulerExpected": 0,
+    "why": "one real hole, the obturator foramen"
+   },
+   "left-hip-bone": {
+    "triangles": 16000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 346.44,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.436,
+    "eulerExpected": 0,
+    "why": "one real hole, the obturator foramen"
+   },
+   "sacrum": {
+    "triangles": 12000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -30,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 198.33,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.482,
+    "eulerExpected": -30,
+    "why": "the canal is one branching tunnel with 17 openings, each matched to a real one: top, lower end, front and back nerve holes of S1 to S3 on both sides (12), front and back of S4 on the right (2), and the left S4 hole, which is a single open notch in this scan. 17 openings make 16 handles, and 2 - 2 x 16 = -30"
+   },
+   "coccyx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.32,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.146
+   },
+   "proximal-femur": {
+    "triangles": 7000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 184.94,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.405
+   }
+  },
+  "pairs": {
+   "hip-bone/left-hip-bone": {
+    "closestMm": 1.5,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/sacrum": {
+    "closestMm": 0.15,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/proximal-femur": {
+    "closestMm": 0.91,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "left-hip-bone/sacrum": {
+    "closestMm": 0.54,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "sacrum/coccyx": {
+    "closestMm": 1.06,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/femur": {
+    "closestMm": 0.91,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "18 pairs were tested, also against the frozen femur and proximal tibia; the 6 that come within 10 mm are listed. The proximal femur is a copy of the frozen femur's upper end, so that pair is not an overlap test",
+  "againstFrozenFemur": {
+   "meanMm": 0.031,
+   "maxMm": 0.37
+  },
+  "side": {
+   "rightHipBoneOnRight": true,
+   "leftHipBoneOnLeft": true,
+   "femurInRightSocket": true,
+   "femurLateralToHipBone": true,
+   "sacrumBehindPubis": true,
+   "coccyxBelowSacrum": true,
+   "ischiumBelowAcetabulum": true,
+   "iliacCrestAboveSacrum": true
+  },
+  "size": {
+   "hip bone greatest length, right": {
+    "mm": 223.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "hip bone greatest length, left": {
+    "mm": 225.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "acetabulum diameter, right": {
+    "mm": 52.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "acetabulum sphere fit, rms": {
+    "mm": 0.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "socket centre to head centre": {
+    "mm": 0.7,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "femoral head diameter": {
+    "mm": 47.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "pelvis greatest width, both iliac crests": {
+    "mm": 266.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "sacrum greatest width": {
+    "mm": 123.3,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "sacrum greatest length": {
+    "mm": 129.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "coccyx greatest length": {
+    "mm": 43.7,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}

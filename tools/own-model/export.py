@@ -31,7 +31,7 @@ def glb(P, path):
         k = add(f.astype("<u2").reshape(-1, 1), 34963, 5123, "SCALAR")
         name = CFG["bones"][b]["node"]
         meshes.append({"name": name, "primitives": [{"attributes": {"POSITION": i, "NORMAL": n}, "indices": k}]})
-        nodes.append({"name": name, "mesh": len(meshes) - 1, "extras": {"structure": b, "side": CFG["side"], "donor": CFG["source"]["donor"]}})
+        nodes.append({"name": name, "mesh": len(meshes) - 1, "extras": {"structure": b, "side": CFG["bones"][b].get("side", CFG["side"]), "donor": CFG["source"]["donor"]}})
     doc = {"asset": {"version": "2.0", "generator": "fracturely tools/own-model", "copyright": f"(c) 2026 Mathew Nguyen. All rights reserved. {CFG['source']['credit']}."},
            "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": meshes, "accessors": acc, "bufferViews": views, "buffers": [{"byteLength": len(bin_)}]}
     j = json.dumps(doc, separators=(",", ":")).encode()
@@ -67,9 +67,9 @@ man = {
     "automation": "classical image processing only; no trained model",
     "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
     "handPlaced": {"seedPoints": sum(map(len, CFG["seeds"].values())), "cuts": [f"{'/'.join(c['between'])}: {c['why']}" for c in CFG["cuts"]]},
-    **{k: CFG[k] for k in ("follow", "neighbours", "dispositions", "tierC", "time", "notes") if k in CFG},
+    **{k: CFG[k] for k in ("follow", "neighbours", "wallFill", "dispositions", "tierC", "time", "notes") if k in CFG},
     "pose": poseLog,
-    "bones": [{"id": b, "side": CFG["side"], "node": CFG["bones"][b]["node"], "variant": S["donor"], "stageKey": keys[b], "repairs": [str(x) for x in M[b]["log"]]} for b in P],
+    "bones": [{"id": b, "side": CFG["bones"][b].get("side", CFG["side"]), "node": CFG["bones"][b]["node"], "variant": S["donor"], "stageKey": keys[b], "repairs": [str(x) for x in M[b]["log"]]} for b in P],
     "qa": r,
 }
 for p in (os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.json"), os.path.join(HERE, "provenance", f"{CFG['region']}.json")):
