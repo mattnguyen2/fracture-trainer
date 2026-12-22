@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AnatomyButton } from "@/components/AnatomyButton";
 import { FilmViewer } from "@/components/FilmViewer";
 import { ResultRows } from "@/components/ResultRows";
 import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
@@ -77,6 +78,8 @@ export function CaseReveal({
       </section>
 
       {contrast && <ContrastCard line={contrast} />}
+
+      <AnatomyButton pack={c.pack} credits={credits} />
 
       <section>
         <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Science card</h3>

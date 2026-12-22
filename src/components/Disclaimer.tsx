@@ -10,7 +10,7 @@ export function Disclaimer() {
       <p className="mt-1">Page views are counted anonymously, without cookies. Your answers and progress stay on this device.</p>
       <p>
         <Link href="/attribution" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-ink">
-          Image credits and licenses
+          Image and 3D model credits
         </Link>
       </p>
     </footer>

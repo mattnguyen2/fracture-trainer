@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { TopBar } from "@/components/Menu";
 import { useEffect, useRef, useState } from "react";
+import { AnatomyOffline } from "@/components/AnatomyOffline";
 import { DecideModeSelector } from "@/components/DecideModeSelector";
 import { localDay } from "@/lib/dates";
 import { decideModeOf, DEFAULT_DECIDE_MODE, withDecideMode } from "@/lib/field";
@@ -15,7 +16,7 @@ const attempted = (p: Progress) => Object.values(p.cases).filter((c) => c.attemp
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** Settings (specs/case-flow.md §7): export / import progress. Progress never leaves the device unless exported. */
-export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
+export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: { src: string; bytes: number }[] }) {
   const [current, setCurrent] = useState<Progress | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -167,6 +168,8 @@ export function SettingsPanel({ caseIds }: { caseIds: string[] }) {
           {status}
         </p>
       </section>
+
+      <AnatomyOffline models={models} />
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Privacy</h2>

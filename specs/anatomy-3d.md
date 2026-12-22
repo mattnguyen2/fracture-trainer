@@ -1,7 +1,9 @@
 # 3D anatomy identifier: research and spec (2026-12-21)
 
 Research only. No app code, dependency, model file or ATTRIBUTION.md row was added.
-Status: **approved for an ankle pilot build** (decisions in section 9).
+Status: **ankle pilot built 2026-12-21, not ready to release** (decisions in section 9). Still open: the
+measurements on one iPhone and one Android (section 6) and the anatomy review (section 8). The
+compartments layer is not in the pilot, because the ankle pack has no muscles.
 Corrected 2026-12-21 after a mesh-by-mesh check. Whole-body scope and evidence: `specs/anatomy-3d-accuracy.md`.
 
 ## 1. Recommendation

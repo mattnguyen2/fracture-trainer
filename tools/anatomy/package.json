@@ -1,0 +1,14 @@
+{
+  "name": "anatomy-model-tools",
+  "private": true,
+  "type": "module",
+  "description": "Builds public/models/*.glb from the archived Open3DModel files. Not part of the app.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "draco3dgltf": "1.5.7",
+    "meshoptimizer": "1.3.0"
+  }
+}

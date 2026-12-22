@@ -8,6 +8,15 @@ import type { Case } from "./types";
 /** Pages that make up the app shell. Case content is rendered into these at build time. */
 export const SHELL_PAGES = ["/", "/learn", "/walkthrough", "/rounds", "/browse", "/compare", "/dashboard", "/settings", "/attribution"] as const;
 
+/** The app cache for one deploy. */
+export const cacheName = (version: string) => `ft-${version}`;
+
+/**
+ * 3D models. Kept outside the "ft-" prefix so a deploy does not delete them: filenames carry a content
+ * hash, so a saved model never goes stale. Models are saved when opened, never on install.
+ */
+export const MODEL_CACHE = "models-v1";
+
 /** Install and home-screen assets, served from public/ (plus the generated manifest). */
 export const SHELL_ASSETS = [
   "/manifest.webmanifest",
@@ -42,6 +51,8 @@ export type Strategy =
   | "page"
   /** Fingerprinted build files and films: saved copy first, network only on a miss. */
   | "cache-first"
+  /** 3D models: like cache-first, in their own cache that outlives deploys. */
+  | "model"
   /** Other same-origin files (manifest, icons): network first, saved copy when offline. */
   | "network-first";
 
@@ -76,6 +87,7 @@ export function swStrategy(req: RequestInfo): Strategy {
   // when it fails offline, Next falls back to a full page load, which "page" answers.
   if (req.rsc || u.searchParams.has("_rsc")) return "passthrough";
   if (req.mode === "navigate") return "page";
+  if (u.pathname.startsWith("/models/")) return "model";
   if (isBuildFile || u.pathname.startsWith("/images/")) return "cache-first";
   if (u.pathname.startsWith("/_next/")) return "passthrough";
   return "network-first";

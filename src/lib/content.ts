@@ -3,6 +3,7 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { allRegions, type AnatomyRegion } from "./anatomy";
 import { creditLine, parseAttribution, type AttributionRow } from "./attribution";
 import { teaserOf, type CaseSummary } from "./dashboard";
 import type { ComparePair, ReferenceSystem } from "./reference";
@@ -87,6 +88,11 @@ export function loadReferences(): ReferenceSystem[] {
 
 export function loadComparePairs(): ComparePair[] {
   return JSON.parse(readFileSync(join(ROOT, "content/compare-pairs.json"), "utf8")) as ComparePair[];
+}
+
+/** 3D anatomy regions (specs/anatomy-3d.md), as listed in content/anatomy/index.json. */
+export function loadAnatomy(): AnatomyRegion[] {
+  return allRegions().map((r) => JSON.parse(readFileSync(join(ROOT, "content/anatomy", `${r}.json`), "utf8")) as AnatomyRegion);
 }
 
 /** Walkthroughs (specs/walkthrough.md), in content/walkthroughs/index.json order. */

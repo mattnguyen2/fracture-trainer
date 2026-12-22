@@ -1,0 +1,621 @@
+{
+  "region": "ankle",
+  "title": "Ankle in 3D",
+  "packs": [
+    "ankle-weber"
+  ],
+  "note": "Right leg of one adult male reference model. Real anatomy varies.",
+  "reviewStatus": "pending",
+  "model": {
+    "src": "/models/ankle.fd10bdb790.glb",
+    "attributionId": "attr-3d-01",
+    "bytes": 263572,
+    "triangles": 39937
+  },
+  "fallbackImage": {
+    "src": "/images/anatomy/ankle.webp",
+    "alt": "Right ankle model from the front: tibia, fibula and foot bones with ligaments in green, nerves in yellow and arteries in red."
+  },
+  "build": {
+    "source": "Open3DModel lower-limb.glb",
+    "sourceSha256": "5ecb1ef4c07a2f6aa17021ee6f6d0bb0587595821467ec8c6a14f24ee1091173",
+    "clipAboveY": 0.43,
+    "maxTriangles": 40000,
+    "simplifyError": 0.03,
+    "copyright": "Adapted from Open3DModel (AnatomyTOOL, LUMC), based on Z-Anatomy and BodyParts3D. CC BY-SA 4.0."
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.1637,
+        0.1536,
+        0.3129
+      ],
+      "target": [
+        -0.078,
+        0.085,
+        -0.03
+      ]
+    },
+    {
+      "id": "outer",
+      "label": "Outer side",
+      "position": [
+        -0.4236,
+        0.1368,
+        0.0564
+      ],
+      "target": [
+        -0.078,
+        0.085,
+        -0.03
+      ]
+    },
+    {
+      "id": "inner",
+      "label": "Inner side",
+      "position": [
+        0.2713,
+        0.1374,
+        0.0399
+      ],
+      "target": [
+        -0.078,
+        0.085,
+        -0.03
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.1804,
+        0.1362,
+        -0.3713
+      ],
+      "target": [
+        -0.078,
+        0.085,
+        -0.03
+      ]
+    },
+    {
+      "id": "leg",
+      "label": "Whole leg",
+      "position": [
+        -0.8378,
+        0.2526,
+        0.3841
+      ],
+      "target": [
+        -0.085,
+        0.215,
+        -0.03
+      ]
+    }
+  ],
+  "context": [
+    "Navicular bone.r",
+    "Cuboid bone.r",
+    "Medial cuneiform bone.r",
+    "Intermediate cuneiform bone.r",
+    "Lateral cuneiform bone.r",
+    "First metatarsal bone.r",
+    "Second metatarsal bone.r",
+    "Third metatarsal bone.r",
+    "Fourth metatarsal bone.r",
+    "Fifth metatarsal bone.r",
+    "Proximal phalanx of first finger of foot.r",
+    "Proximal phalanx of second finger of foot.r",
+    "Proximal phalanx of third finger of foot.r",
+    "Proximal phalanx of fourth finger of foot.r",
+    "Proximal phalanx of fifth finger of foot.r",
+    "Middle phalanx of second finger of foot.r",
+    "Middle phalanx of third finger of foot.r",
+    "Middle phalanx of fourth finger of foot.r",
+    "Middle phalanx of fifth finger of foot.r",
+    "Distal phalanx of first finger of foot.r",
+    "Distal phalanx of second finger of foot.r",
+    "Distal phalanx of third finger of foot.r",
+    "Distal phalanx of fourth finger of foot.r",
+    "Distal phalanx of fifth finger of foot.r"
+  ],
+  "structures": [
+    {
+      "id": "tibia",
+      "name": "Tibia",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "Tibia.r"
+      ],
+      "whyItMatters": "Its lower end forms the roof and inner wall of the ankle mortise.",
+      "sources": [
+        "StatPearls: Ankle Joint anatomy (Manganaro 2023)"
+      ]
+    },
+    {
+      "id": "fibula",
+      "name": "Fibula",
+      "layer": "bone",
+      "view": "outer",
+      "nodes": [
+        "Fibula.r"
+      ],
+      "whyItMatters": "Weber letters come from where this bone breaks: below (A), at (B) or above (C) the syndesmosis.",
+      "sources": [
+        "StatPearls: Ankle Fracture (Hermena 2025)",
+        "Hermans 2010, Anatomy of the distal tibiofibular syndesmosis"
+      ]
+    },
+    {
+      "id": "talus",
+      "name": "Talus",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "Talus.r"
+      ],
+      "whyItMatters": "Sits inside the mortise. If the mortise widens even slightly, the talus loses contact with the tibia, which can lead to early arthritis.",
+      "sources": [
+        "StatPearls: Ankle Joint anatomy (Manganaro 2023)",
+        "Hermans 2010, Anatomy of the distal tibiofibular syndesmosis"
+      ]
+    },
+    {
+      "id": "calcaneus",
+      "name": "Calcaneus",
+      "layer": "bone",
+      "view": "outer",
+      "nodes": [
+        "Calcaneus.r"
+      ],
+      "whyItMatters": "The heel bone, under the talus. The calcaneofibular ligament runs down to it from the fibula.",
+      "sources": [
+        "StatPearls: Ankle Joint anatomy (Manganaro 2023)"
+      ]
+    },
+    {
+      "id": "lateral-malleolus",
+      "name": "Lateral malleolus",
+      "layer": "landmark",
+      "view": "outer",
+      "position": [
+        -0.105,
+        0.07,
+        -0.047
+      ],
+      "whyItMatters": "The lower end of the fibula and the outer wall of the mortise. A Weber A fracture is here, below the syndesmosis.",
+      "sources": [
+        "StatPearls: Ankle Joint anatomy (Manganaro 2023)",
+        "StatPearls: Ankle Fracture (Hermena 2025)"
+      ]
+    },
+    {
+      "id": "medial-malleolus",
+      "name": "Medial malleolus",
+      "layer": "landmark",
+      "view": "inner",
+      "position": [
+        -0.05,
+        0.085,
+        -0.03
+      ],
+      "whyItMatters": "The inner wall of the mortise, part of the tibia. The deltoid ligament starts here, so check it in every fibular fracture.",
+      "sources": [
+        "StatPearls: Ankle Fracture (Hermena 2025)",
+        "StatPearls: Ankle Joint anatomy (Manganaro 2023)"
+      ]
+    },
+    {
+      "id": "posterior-malleolus",
+      "name": "Posterior malleolus",
+      "layer": "landmark",
+      "view": "back",
+      "position": [
+        -0.0815,
+        0.0922,
+        -0.0598
+      ],
+      "whyItMatters": "The back edge of the lower tibia. It was also broken in 74 of 100 Maisonneuve injuries in one CT study, so look for it on the lateral film.",
+      "sources": [
+        "Tuček 2024, Posterior malleolus in Maisonneuve fractures",
+        "StatPearls: Ankle Fracture (Hermena 2025)"
+      ]
+    },
+    {
+      "id": "fibular-neck",
+      "name": "Fibular neck",
+      "layer": "landmark",
+      "view": "leg",
+      "position": [
+        -0.12,
+        0.385,
+        -0.045
+      ],
+      "whyItMatters": "Press up here in every ankle injury. A Maisonneuve fracture breaks the top quarter of the fibula, and ankle films can miss it.",
+      "sources": [
+        "Tuček 2024, Posterior malleolus in Maisonneuve fractures",
+        "StatPearls: Peroneal Nerve Injury (Lezak 2024)"
+      ]
+    },
+    {
+      "id": "atfl",
+      "name": "Anterior talofibular ligament",
+      "layer": "ligament",
+      "view": "outer",
+      "nodes": [
+        "Anterior talofibular ligament.r"
+      ],
+      "whyItMatters": "The weakest of the three outer ligaments and the one sprains injure most often.",
+      "sources": [
+        "StatPearls: Ankle Joint anatomy (Manganaro 2023)",
+        "Golanó 2010, Anatomy of the ankle ligaments"
+      ]
+    },
+    {
+      "id": "cfl",
+      "name": "Calcaneofibular ligament",
+      "layer": "ligament",
+      "view": "outer",
+      "nodes": [
+        "Calcaneofibular ligament.r"
+      ],
+      "whyItMatters": "The only outer ligament that crosses both the ankle joint and the subtalar joint below it.",
+      "sources": [
+        "Golanó 2010, Anatomy of the ankle ligaments"
+      ]
+    },
+    {
+      "id": "ptfl",
+      "name": "Posterior talofibular ligament",
+      "layer": "ligament",
+      "view": "back",
+      "nodes": [
+        "Posterior talofibular ligament.r"
+      ],
+      "whyItMatters": "Usually spared unless the ankle dislocates.",
+      "sources": [
+        "Golanó 2010, Anatomy of the ankle ligaments"
+      ]
+    },
+    {
+      "id": "aitfl",
+      "name": "Anterior tibiofibular ligament",
+      "layer": "ligament",
+      "view": "front",
+      "nodes": [
+        "Anterior tibiofibular ligament.r"
+      ],
+      "whyItMatters": "The front of the syndesmosis, which holds the tibia and fibula together. The syndesmosis is injured in about half of Weber B fractures and is expected in Weber C.",
+      "sources": [
+        "Hermans 2010, Anatomy of the distal tibiofibular syndesmosis",
+        "StatPearls: Ankle Fracture (Hermena 2025)"
+      ]
+    },
+    {
+      "id": "pitfl",
+      "name": "Posterior tibiofibular ligament",
+      "layer": "ligament",
+      "view": "back",
+      "nodes": [
+        "Posterior tibiofibular ligament.r",
+        "Transverse tibiofibular ligament.r"
+      ],
+      "whyItMatters": "The strong back part of the syndesmosis. Its deep part is also called the transverse ligament.",
+      "sources": [
+        "Golanó 2010, Anatomy of the ankle ligaments",
+        "Hermans 2010, Anatomy of the distal tibiofibular syndesmosis"
+      ]
+    },
+    {
+      "id": "interosseous-membrane",
+      "name": "Interosseous membrane",
+      "layer": "ligament",
+      "view": "leg",
+      "nodes": [
+        "Interosseous membrane of leg.r"
+      ],
+      "whyItMatters": "Joins the tibia and fibula along the leg. Its lowest part helps steady the syndesmosis.",
+      "sources": [
+        "Golanó 2010, Anatomy of the ankle ligaments"
+      ]
+    },
+    {
+      "id": "deltoid",
+      "name": "Deltoid ligament",
+      "layer": "ligament",
+      "view": "inner",
+      "nodes": [
+        "Anterior tibiotalar ligament (Tibiospring lig.).r",
+        "Posterior tibiotalar ligament.r",
+        "Tibiocalcaneal ligament.r",
+        "Tibionavicular ligament.r"
+      ],
+      "whyItMatters": "The main inner stabilizer. In a Weber B fracture, whether this side is intact helps decide if the ankle is stable.",
+      "sources": [
+        "StatPearls: Ankle Joint anatomy (Manganaro 2023)",
+        "StatPearls: Ankle Fracture (Hermena 2025)"
+      ]
+    },
+    {
+      "id": "common-fibular-nerve",
+      "name": "Common fibular nerve",
+      "layer": "nerve",
+      "view": "leg",
+      "nodes": [
+        "Common fibular nerve.r"
+      ],
+      "whyItMatters": "Wraps around the fibular neck. Injury here causes foot drop, so test ankle and toe lift when the upper fibula is broken.",
+      "sources": [
+        "StatPearls: Peroneal Nerve Injury (Lezak 2024)"
+      ]
+    },
+    {
+      "id": "superficial-fibular-nerve",
+      "name": "Superficial fibular nerve",
+      "layer": "nerve",
+      "view": "outer",
+      "nodes": [
+        "Superficial fibular nerve.r",
+        "Dorsal digital branches of superficial fibular nerve.r"
+      ],
+      "whyItMatters": "Feeling to most of the top of the foot. At risk from the injury and from surgery on the outer ankle.",
+      "sources": [
+        "StatPearls: Superficial Peroneal Nerve (Garrett 2023)",
+        "Redfern 2003, Superficial peroneal nerve injury after ankle fracture"
+      ]
+    },
+    {
+      "id": "deep-fibular-nerve",
+      "name": "Deep fibular nerve",
+      "layer": "nerve",
+      "view": "front",
+      "nodes": [
+        "Deep fibular nerve.r",
+        "Medial branch of deep fibular nerve.r",
+        "Lateral branch of deep fibular nerve.r"
+      ],
+      "whyItMatters": "Lifts the foot and toes. Test feeling in the web space between the first and second toes.",
+      "sources": [
+        "StatPearls: Deep Peroneal Nerve (Palmisano 2025)",
+        "StatPearls: Peroneal Nerve Injury (Lezak 2024)"
+      ]
+    },
+    {
+      "id": "sural-nerve",
+      "name": "Sural nerve",
+      "layer": "nerve",
+      "view": "back",
+      "nodes": [
+        "Sural nerve.r",
+        "Sural nerve, Lateral dorsal cutaneous nerve.r"
+      ],
+      "whyItMatters": "Feeling to the outer foot and heel. It crosses the surgical path used to reach the posterior malleolus.",
+      "sources": [
+        "StatPearls: Sural Nerve (Miniato 2023)",
+        "Ghani 2023, Sural nerve in the posterolateral approach"
+      ]
+    },
+    {
+      "id": "tibial-nerve",
+      "name": "Tibial nerve",
+      "layer": "nerve",
+      "view": "inner",
+      "nodes": [
+        "Tibial nerve.r",
+        "Medial calcaneal branches of Tibial nerve.r"
+      ],
+      "whyItMatters": "Passes behind the medial malleolus. Test feeling on the sole and toe curl.",
+      "sources": [
+        "StatPearls: Tibial Nerve (Desai 2026)",
+        "StatPearls: Posterior Tibial Nerve (2023)"
+      ]
+    },
+    {
+      "id": "saphenous-nerve",
+      "name": "Saphenous nerve",
+      "layer": "nerve",
+      "view": "inner",
+      "nodes": [
+        "Saphenous nerve (Medial crural cutaneous branches).r"
+      ],
+      "whyItMatters": "Feeling only, along the inner leg. It moves no muscles.",
+      "sources": [
+        "StatPearls: Saphenous Nerve, Artery, and Vein (Mathew 2023)"
+      ]
+    },
+    {
+      "id": "anterior-tibial-artery",
+      "name": "Anterior tibial artery",
+      "layer": "artery",
+      "view": "leg",
+      "nodes": [
+        "Anterior tibial artery.r"
+      ],
+      "whyItMatters": "Supplies the front compartment of the leg, then continues over the ankle as the dorsalis pedis.",
+      "sources": [
+        "StatPearls: Tibial Artery (Azam 2023)",
+        "StatPearls: Dorsalis Pedis Artery (Robinson 2023)"
+      ]
+    },
+    {
+      "id": "dorsalis-pedis-artery",
+      "name": "Dorsalis pedis artery",
+      "layer": "artery",
+      "view": "front",
+      "nodes": [
+        "Dorsal pedis artery.r"
+      ],
+      "whyItMatters": "The pulse on top of the foot. It is one of three arteries that feed the talus.",
+      "sources": [
+        "StatPearls: Dorsalis Pedis Artery (Robinson 2023)",
+        "StatPearls: Talus Fracture (2023)"
+      ]
+    },
+    {
+      "id": "posterior-tibial-artery",
+      "name": "Posterior tibial artery",
+      "layer": "artery",
+      "view": "inner",
+      "nodes": [
+        "Posterior tibial artery.r"
+      ],
+      "whyItMatters": "Supplies the back of the leg with the tibial nerve beside it, and helps feed the talus and sole.",
+      "sources": [
+        "StatPearls: Posterior Tibial Artery (Lezak 2026)",
+        "StatPearls: Talus Fracture (2023)"
+      ]
+    },
+    {
+      "id": "fibular-artery",
+      "name": "Fibular artery",
+      "layer": "artery",
+      "view": "back",
+      "nodes": [
+        "Fibular artery.r",
+        "Perforating branches of fibular artery.r"
+      ],
+      "whyItMatters": "Runs down the back of the leg near the fibula. Its perforating branch comes forward near the syndesmosis and helps feed the talus.",
+      "sources": [
+        "StatPearls: Posterior Tibial Artery (Lezak 2026)",
+        "Golanó 2010, Anatomy of the ankle ligaments",
+        "StatPearls: Talus Fracture (2023)"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "type": "find",
+      "target": "fibula"
+    },
+    {
+      "type": "name",
+      "target": "deltoid"
+    },
+    {
+      "type": "find",
+      "target": "superficial-fibular-nerve"
+    },
+    {
+      "type": "name",
+      "target": "aitfl"
+    },
+    {
+      "type": "find",
+      "target": "medial-malleolus"
+    },
+    {
+      "type": "name",
+      "target": "posterior-tibial-artery"
+    },
+    {
+      "type": "find",
+      "target": "fibular-neck"
+    },
+    {
+      "type": "name",
+      "target": "common-fibular-nerve"
+    },
+    {
+      "type": "find",
+      "target": "atfl"
+    },
+    {
+      "type": "name",
+      "target": "posterior-malleolus"
+    },
+    {
+      "type": "find",
+      "target": "sural-nerve"
+    },
+    {
+      "type": "name",
+      "target": "talus"
+    },
+    {
+      "type": "find",
+      "target": "dorsalis-pedis-artery"
+    },
+    {
+      "type": "name",
+      "target": "cfl"
+    }
+  ],
+  "sources": [
+    {
+      "label": "StatPearls: Ankle Fracture (Hermena 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"
+    },
+    {
+      "label": "StatPearls: Ankle Joint anatomy (Manganaro 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31424742/"
+    },
+    {
+      "label": "Golanó 2010, Anatomy of the ankle ligaments",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2855022/"
+    },
+    {
+      "label": "Hermans 2010, Anatomy of the distal tibiofibular syndesmosis",
+      "url": "https://doi.org/10.1111/j.1469-7580.2010.01302.x"
+    },
+    {
+      "label": "Tuček 2024, Posterior malleolus in Maisonneuve fractures",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11249719/"
+    },
+    {
+      "label": "StatPearls: Peroneal Nerve Injury (Lezak 2024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31751049/"
+    },
+    {
+      "label": "StatPearls: Superficial Peroneal Nerve (Garrett 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30521214/"
+    },
+    {
+      "label": "Redfern 2003, Superficial peroneal nerve injury after ankle fracture",
+      "url": "https://doi.org/10.1177/107110070302401006"
+    },
+    {
+      "label": "Ghani 2023, Sural nerve in the posterolateral approach",
+      "url": "https://doi.org/10.1053/j.jfas.2022.08.001"
+    },
+    {
+      "label": "StatPearls: Sural Nerve (Miniato 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31536245/"
+    },
+    {
+      "label": "StatPearls: Deep Peroneal Nerve (Palmisano 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30252289/"
+    },
+    {
+      "label": "StatPearls: Tibial Nerve (Desai 2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30725713/"
+    },
+    {
+      "label": "StatPearls: Posterior Tibial Nerve (2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31536230/"
+    },
+    {
+      "label": "StatPearls: Saphenous Nerve, Artery, and Vein (Mathew 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31082089/"
+    },
+    {
+      "label": "StatPearls: Tibial Artery (Azam 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30422466/"
+    },
+    {
+      "label": "StatPearls: Posterior Tibial Artery (Lezak 2026)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30725666/"
+    },
+    {
+      "label": "StatPearls: Dorsalis Pedis Artery (Robinson 2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30570993/"
+    },
+    {
+      "label": "StatPearls: Talus Fracture (2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30969509/"
+    }
+  ]
+}

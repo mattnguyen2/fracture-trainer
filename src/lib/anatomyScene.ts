@@ -1,0 +1,199 @@
+// The three.js scene behind the 3D anatomy viewer. Only ever loaded with the viewer itself.
+// Draws when something changes, never on a loop, so an open viewer costs no battery.
+
+import {
+  AmbientLight,
+  Color,
+  DirectionalLight,
+  Mesh,
+  MeshStandardMaterial,
+  PerspectiveCamera,
+  Raycaster,
+  Scene,
+  SphereGeometry,
+  Vector2,
+  WebGLRenderer,
+  type Object3D,
+} from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { AnatomyLayer, AnatomyRegion, Tap } from "./anatomy";
+
+const COLOR: Record<AnatomyLayer | "context" | "selected", number> = {
+  bone: 0xe8dcc0,
+  landmark: 0xf59e0b,
+  ligament: 0x4fd1b5,
+  nerve: 0xfacc15,
+  artery: 0xe5383b,
+  context: 0x8f8876,
+  selected: 0x38bdf8,
+};
+const PIN_RADIUS_M = 0.0035;
+const MAX_PIXEL_RATIO = 2;
+/** Tap samples in CSS pixels: about a fingertip. */
+const TAP_RINGS_PX = [8, 16, 22];
+const TAP_MOVE_PX = 8;
+
+export interface AnatomyScene {
+  setView(id: string): void;
+  setLayers(visible: ReadonlySet<AnatomyLayer>): void;
+  /** Color one structure. `solo` also fades the rest, so it shows through whatever is in front. */
+  highlight(id: string | null, solo?: boolean): void;
+  setOnTap(fn: (tap: Tap) => void): void;
+  dispose(): void;
+}
+
+/** Throws when WebGL is unavailable. */
+export function createRenderer(): WebGLRenderer {
+  return new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+}
+
+export async function createAnatomyScene(
+  renderer: WebGLRenderer,
+  box: HTMLElement,
+  region: AnatomyRegion,
+  model: ArrayBuffer,
+  onLost: () => void,
+): Promise<AnatomyScene> {
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model, "");
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(35, 1, 0.01, 10);
+  scene.add(new AmbientLight(0xffffff, 1.4));
+  const key = new DirectionalLight(0xffffff, 2.2);
+  key.position.set(-0.4, 0.8, 1);
+  camera.add(key); // light follows the viewer, so no side is ever black
+  scene.add(camera, gltf.scene);
+
+  const layerOf = new Map(region.structures.map((s) => [s.id, s.layer]));
+  const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial }[] = [];
+  const addPart = (mesh: Mesh, id: string) => {
+    const material = new MeshStandardMaterial({ color: COLOR[id ? layerOf.get(id)! : "context"], roughness: 0.75 });
+    mesh.material = material;
+    parts.push({ mesh, id, material });
+  };
+  gltf.scene.traverse((o) => {
+    if (!(o instanceof Mesh)) return;
+    // A mesh with several primitives becomes a group; the structure id is then on the parent.
+    let holder: Object3D | null = o;
+    while (holder && holder.userData.structure === undefined) holder = holder.parent;
+    addPart(o, (holder?.userData.structure as string) ?? "");
+  });
+  const pin = new SphereGeometry(PIN_RADIUS_M, 20, 14);
+  for (const s of region.structures) {
+    if (!s.position) continue;
+    const mesh = new Mesh(pin);
+    mesh.position.set(...s.position);
+    scene.add(mesh);
+    addPart(mesh, s.id);
+  }
+
+  let frame = 0;
+  const draw = () => {
+    if (!frame) {
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        renderer.render(scene, camera);
+      });
+    }
+  };
+
+  const canvas = renderer.domElement;
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = false;
+  controls.minDistance = 0.08;
+  controls.maxDistance = 1.4;
+  controls.addEventListener("change", draw);
+
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = box;
+    if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    draw();
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(box);
+
+  const raycaster = new Raycaster();
+  const firstHit = (x: number, y: number): string | null => {
+    const rect = canvas.getBoundingClientRect();
+    raycaster.setFromCamera(new Vector2(((x - rect.left) / rect.width) * 2 - 1, 1 - ((y - rect.top) / rect.height) * 2), camera);
+    // Raycaster ignores `visible`, so hidden layers are left out here.
+    const hit = raycaster.intersectObjects(parts.filter((p) => p.mesh.visible).map((p) => p.mesh), false)[0];
+    return (hit && parts.find((p) => p.mesh === hit.object)?.id) || null;
+  };
+  let onTap: (tap: Tap) => void = () => {};
+  let down: { x: number; y: number; id: number } | null = null;
+  const pointerDown = (e: PointerEvent) => {
+    down = e.isPrimary ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null; // a second finger is a pinch, not a tap
+  };
+  const pointerUp = (e: PointerEvent) => {
+    const d = down;
+    down = null;
+    if (!d || d.id !== e.pointerId || Math.hypot(e.clientX - d.x, e.clientY - d.y) > TAP_MOVE_PX) return;
+    const tap = new Map<string, number>(); // id -> nearest distance; rings go outward, so the first one stands
+    const probe = (px: number, angle: number) => {
+      const id = firstHit(e.clientX + Math.cos(angle) * px, e.clientY + Math.sin(angle) * px);
+      if (id && !tap.has(id)) tap.set(id, px);
+    };
+    probe(0, 0);
+    for (const px of TAP_RINGS_PX) for (let i = 0; i < 8; i++) probe(px, (i / 8) * Math.PI * 2);
+    onTap([...tap].map(([id, px]) => ({ id, px })));
+  };
+  const lost = (e: Event) => {
+    e.preventDefault();
+    onLost();
+  };
+  canvas.addEventListener("pointerdown", pointerDown);
+  canvas.addEventListener("pointerup", pointerUp);
+  canvas.addEventListener("webglcontextlost", lost);
+
+  const api: AnatomyScene = {
+    setView(id) {
+      const v = region.views.find((x) => x.id === id) ?? region.views[0];
+      camera.position.set(...v.position);
+      controls.target.set(...v.target);
+      controls.update();
+      draw();
+    },
+    setLayers(visible) {
+      for (const p of parts) p.mesh.visible = p.id ? visible.has(layerOf.get(p.id)!) : visible.has("bone");
+      draw();
+    },
+    highlight(id, solo = false) {
+      for (const p of parts) {
+        const on = id !== null && p.id === id;
+        const fade = solo && id !== null && !on;
+        p.material.color.set(on ? COLOR.selected : COLOR[p.id ? layerOf.get(p.id)! : "context"]);
+        p.material.emissive = new Color(on ? COLOR.selected : 0x000000);
+        p.material.emissiveIntensity = on ? 0.45 : 0;
+        p.material.transparent = fade;
+        p.material.opacity = fade ? 0.22 : 1;
+        p.material.depthWrite = !fade;
+        p.material.needsUpdate = true;
+      }
+      draw();
+    },
+    setOnTap(fn) {
+      onTap = fn;
+    },
+    dispose() {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      controls.dispose();
+      canvas.removeEventListener("pointerdown", pointerDown);
+      canvas.removeEventListener("pointerup", pointerUp);
+      canvas.removeEventListener("webglcontextlost", lost);
+      for (const p of parts) {
+        p.mesh.geometry.dispose();
+        p.material.dispose();
+      }
+    },
+  };
+  resize();
+  api.setView(region.views[0].id);
+  return api;
+}

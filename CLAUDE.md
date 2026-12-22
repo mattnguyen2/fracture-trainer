@@ -24,9 +24,10 @@ are the builder: code, tests, commits. Mathew makes product decisions.
    aggregate, privacy-respecting analytics.
 3. FREE and non-commercial. No ads, no paywall, no in-app purchases.
    (Some image licenses require non-commercial use.)
-4. IMAGES: only public-domain / openly licensed images, each with a line in
+4. IMAGES AND 3D MODELS: only public-domain / openly licensed ones, each with a line in
    ATTRIBUTION.md (file, source URL, license, author, attribution text).
-   No image ships without that line. Never use rotation/hospital images.
+   No image or model ships without that line. 3D models carry no textures
+   (some source textures are non-commercial). Never use rotation/hospital images.
 5. CONTENT IS DATA. Cases live in JSON under `content/` (schema in
    specs/case-flow.md). Never hardcode case text in components.
    Content edits must not require code edits.
@@ -37,6 +38,7 @@ are the builder: code, tests, commits. Mathew makes product decisions.
 
 ## Stack (settled — do not re-litigate; log changes in DECISIONS.md)
 - Next.js (App Router) + TypeScript + Tailwind CSS
+- 3D anatomy: plain three.js, loaded only when the viewer opens
 - PWA: installable, offline caching of downloaded packs
 - Hosting: Vercel free tier, auto-deploy from GitHub main
 - Data: JSON files in repo; images compressed WebP/JPG in repo (or free CDN)
@@ -48,11 +50,14 @@ are the builder: code, tests, commits. Mathew makes product decisions.
 ```
 CLAUDE.md            <- this file
 DECISIONS.md         <- dated one-line decision log
-ATTRIBUTION.md       <- every image: source, license, author
+ATTRIBUTION.md       <- every image and 3D model: source, license, author
 specs/               <- one spec file per feature; build from specs, not chat
 content/cases/*.json <- case data (one file per pack)
 content/browse/*.json<- reference pages
+content/anatomy/*.json <- 3D anatomy regions (specs/anatomy-3d.md)
 public/images/       <- licensed X-rays + original schematics
+public/models/       <- 3D region packs, built by tools/anatomy
+tools/               <- build tools that never ship
 src/                 <- app code
 ```
 

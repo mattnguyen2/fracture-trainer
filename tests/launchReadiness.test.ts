@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { loadAnatomy } from "@/lib/content";
 import { noFilmCases, pendingImageCases, type PackFile } from "@/lib/validateCases";
 
 /** Reviewed no-film cases: the question screen shows a text panel instead of a film. */
@@ -20,6 +21,11 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
   it("no case ships with a placeholder image", () => {
     const pending = pendingImageCases(packs);
     expect(pending, `Images pending license check:\n  ${pending.join("\n  ")}`).toEqual([]);
+  });
+
+  it("every 3D model has been checked by an anatomy reviewer", () => {
+    const pending = loadAnatomy().filter((r) => r.reviewStatus !== "reviewed").map((r) => r.region);
+    expect(pending, `3D regions waiting for a reviewer (specs/anatomy-3d.md section 8):\n  ${pending.join("\n  ")}`).toEqual([]);
   });
 
   it("every no-film case is on the reviewed allowlist", () => {

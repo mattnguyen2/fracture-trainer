@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AnatomyButton } from "@/components/AnatomyButton";
 import { studyHref } from "@/lib/browse";
-import { loadCases, loadComparePairs, loadReferences } from "@/lib/content";
+import { loadAnatomy, loadCases, loadCredits, loadComparePairs, loadReferences } from "@/lib/content";
 import { compareHref, humanizeKey, sourceNumbers, type ReferenceSystem } from "@/lib/reference";
 
 /** Every system is prerendered: bookmarkable, shareable, and saved for offline use. */
@@ -43,6 +44,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
     position: cases.filter((c) => c.pack === r.pack).findIndex((c) => c.id === id) + 1,
   }));
   const pairs = loadComparePairs().filter((p) => p.caseIds.every((id) => cases.find((c) => c.id === id)?.pack === r.pack));
+  const model = loadAnatomy().find((a) => a.packs.includes(r.pack))?.model;
   const [, ...cols] = r.criteriaTable.columns; // first column is the row name
 
   return (
@@ -68,6 +70,8 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
           </a>
         ))}
       </nav>
+
+      {model && <AnatomyButton pack={r.pack} credits={{ [model.attributionId]: loadCredits()[model.attributionId] }} />}
 
       <section aria-labelledby="key-facts">
         <h2 id="key-facts" className={H2}>

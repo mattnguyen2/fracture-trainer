@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Local review screenshots (before/after passes); not shipped
 review/
+
+# model build tool (tools/anatomy)
+/tools/anatomy/node_modules
