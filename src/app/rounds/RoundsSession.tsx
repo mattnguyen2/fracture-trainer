@@ -235,8 +235,8 @@ function SoftTimer({ elapsed }: { elapsed: number }) {
     <div className="flex items-center gap-3" role="timer" aria-label="Soft timer, 45 seconds per case">
       <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-800">
         <div
-          className={`h-2 rounded-full ${over ? "bg-rose-500" : left < 10 ? "bg-amber-400" : "bg-amber-500"}`}
-          style={{ width: over ? "100%" : `${frac * 100}%`, transition: "width 250ms linear" }}
+          className={`h-2 rounded-full transition-transform duration-250 ease-linear motion-reduce:transition-none ${over ? "bg-rose-500" : left < 10 ? "bg-amber-400" : "bg-amber-500"}`}
+          style={{ transform: over ? "none" : `translateX(${(frac - 1) * 100}%)` }}
         />
       </div>
       <span className={`w-20 text-right text-sm tabular-nums ${over ? "text-rose-400" : "text-zinc-400"}`}>
@@ -387,7 +387,7 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
         })}
       </dl>
       <details className="mt-3">
-        <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Why</summary>
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Why</summary>
         <div className="mt-2 flex flex-col gap-2 text-sm text-zinc-300">
           {questions.map((q, k) => (
             <p key={k}>

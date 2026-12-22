@@ -29,6 +29,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Draw to the screen edges; globals.css keeps content clear of the notch and home bar.
+  viewportFit: "cover",
   themeColor: "#09090b",
 };
 

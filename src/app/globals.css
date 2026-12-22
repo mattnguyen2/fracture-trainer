@@ -8,10 +8,51 @@
 html {
   color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
+  /* Jumps to a step stop below the status bar, not under it. */
+  scroll-padding-top: env(safe-area-inset-top);
 }
 
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  /* Safe areas (viewport-fit=cover). The bottom one is on the footer. */
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+/* Installed on an iPhone the status bar is see-through: keep scrolled text from showing behind it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: #09090b;
+  z-index: 50;
+}
+/* No double-tap wait on controls. */
+a,
+button,
+summary,
+label {
+  touch-action: manipulation;
+}
+
+/* Film (FilmViewer.tsx): at rest a vertical swipe scrolls the page; zoomed in, the film takes the finger. */
+.film-frame {
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+}
+.film-frame[data-zoomed] {
+  touch-action: none;
+}
+
+/* Hover is for a mouse only: on a phone it would stick after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  :is(a[class*="rounded"], button:not(:disabled)):hover {
+    box-shadow: 0 0 0 1px rgb(245 158 11 / 0.45);
+  }
+  .film-frame[data-zoomed] {
+    cursor: grab;
+  }
 }
 
 input[type="range"] {

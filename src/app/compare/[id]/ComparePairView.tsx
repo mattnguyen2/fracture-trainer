@@ -129,7 +129,7 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
             </section>
 
             <details className="rounded-2xl border border-zinc-800 px-4 py-3">
-              <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Sources ({pair.sources.length})</summary>
+              <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Sources ({pair.sources.length})</summary>
               <ul className="mt-2 flex flex-col gap-2 text-sm">
                 {pair.sources.map((s) => (
                   <li key={s.url}>

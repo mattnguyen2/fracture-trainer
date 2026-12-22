@@ -84,7 +84,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
         </p>
       </div>
 
-      <div role="group" aria-label="Filter by pack" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <div role="group" aria-label="Filter by pack" className="-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1">
         {[null, ...packs.map((p) => p.id)].map((id) => {
           const p = packs.find((x) => x.id === id);
           const on = pack === id;

@@ -57,7 +57,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
         <p className="mt-3 leading-relaxed text-zinc-300">{r.overview}</p>
       </header>
 
-      <nav aria-label="On this page" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+      <nav aria-label="On this page" className="-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1">
         {SECTIONS.map((s) => (
           <a
             key={s.id}

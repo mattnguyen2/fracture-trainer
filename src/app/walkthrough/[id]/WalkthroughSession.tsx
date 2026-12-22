@@ -207,7 +207,7 @@ function StepView(props: {
   );
   const patientCard = patient && patient.length > 0 && (
     <details className="rounded-2xl border border-zinc-800 px-4 py-2">
-      <summary className="min-h-10 cursor-pointer py-2 text-sm text-zinc-400">Patient so far</summary>
+      <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Patient so far</summary>
       <FactList facts={patient} />
     </details>
   );
@@ -538,7 +538,7 @@ function Summary(props: {
       )}
 
       <details className="rounded-2xl border border-zinc-800 px-4 py-3">
-        <summary className="min-h-8 cursor-pointer text-sm text-zinc-400">Sources ({sources.length})</summary>
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-zinc-400">Sources ({sources.length})</summary>
         <ul className="mt-2 flex flex-col gap-2 text-sm">
           {sources.map((s) => (
             <li key={s.url}>

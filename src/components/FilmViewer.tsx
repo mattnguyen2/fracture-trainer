@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { isDoubleTap, throwSpeed, type Tap } from "@/lib/filmZoom";
 import type { Film } from "@/lib/films";
 import { useFilmZoom } from "@/lib/motion";
 import type { Annotation, NoFilm } from "@/lib/types";
@@ -43,7 +44,7 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
     // The question-screen film never moves between steps (src/lib/motion.ts).
     <div className="flex flex-col gap-2" data-steady={compact || undefined}>
       {films.length > 1 && (
-        <div role="tablist" aria-label="Views" className="flex gap-2 overflow-x-auto">
+        <div role="tablist" aria-label="Views" className="flex gap-2 overflow-x-auto overscroll-x-contain">
           {films.map((f, i) => (
             <button
               key={f.src}
@@ -85,7 +86,7 @@ function NoFilmPanel({ noFilm, compact }: { noFilm: NoFilm; compact: boolean }) 
       role="img"
       aria-label={`${noFilm.label}. ${noFilm.detail}`}
       className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-6 text-center ${
-        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58dvh]"
+        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58svh]"
       }`}
     >
       <p className="text-sm font-semibold uppercase tracking-widest text-zinc-200">{noFilm.label}</p>
@@ -100,7 +101,7 @@ function PendingImage({ alt, compact }: { alt: string; compact: boolean }) {
       role="img"
       aria-label={`Image pending license check. Intended image: ${alt}`}
       className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-700 bg-zinc-900 px-6 text-center ${
-        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58dvh]"
+        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58svh]"
       }`}
     >
       <p className="text-sm font-semibold uppercase tracking-widest text-amber-500">Image pending license check</p>
@@ -127,9 +128,32 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
     return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, dist: Math.hypot(a.x - b.x, a.y - b.y) };
   };
 
+  /** The current one-finger drag: recent moves, and whether it went far enough not to be a tap. */
+  const drag = useRef<{ trail: Tap[]; moved: boolean }>({ trail: [], moved: false });
+  const lastTap = useRef<Tap | null>(null);
+  const frame = useRef<HTMLDivElement>(null);
+
+  // Two fingers always belong to the film, never to a page scroll. React's touch handlers are passive, so listen directly.
+  useEffect(() => {
+    const el = frame.current!;
+    const hold = (e: TouchEvent) => {
+      if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+    };
+    el.addEventListener("touchstart", hold, { passive: false });
+    el.addEventListener("touchmove", hold, { passive: false });
+    return () => {
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("touchmove", hold);
+    };
+  }, []);
+
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    drag.current =
+      pointers.current.size === 1
+        ? { trail: [{ x: e.clientX, y: e.clientY, t: e.timeStamp }], moved: false }
+        : { trail: [], moved: true };
     zoom.grab();
   };
 
@@ -138,13 +162,32 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
     const before = grip();
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const now = grip();
+    const d = drag.current;
+    if (pointers.current.size === 1 && d.trail.length > 0) {
+      const start = d.trail[0];
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) d.moved = true;
+      d.trail = [...d.trail.filter((p) => e.timeStamp - p.t < 100), { x: e.clientX, y: e.clientY, t: e.timeStamp }];
+    }
     if (before.dist > 0 && now.dist > 0) zoom.zoomBy(now.dist / before.dist, false, before);
     zoom.panBy(now.x - before.x, now.y - before.y);
   };
 
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    pointers.current.delete(e.pointerId);
+    if (!pointers.current.delete(e.pointerId) || pointers.current.size > 0) return;
+    const { trail, moved } = drag.current;
+    // Cancelled means the browser took the finger to scroll the page: neither a tap nor a throw.
+    const tap = !moved && e.type === "pointerup" ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
+    if (tap && isDoubleTap(lastTap.current, tap)) {
+      lastTap.current = null;
+      zoom.toggle(tap);
+      return;
+    }
+    lastTap.current = tap;
+    zoom.release(moved && e.type === "pointerup" ? throwSpeed(trail, e.timeStamp) : { x: 0, y: 0 });
   };
+
+  // No filter at the defaults: it would cost the GPU a pass on every frame of a zoom.
+  const adjusted = brightness !== 100 || contrast !== 100;
 
   const btn =
     "min-h-11 min-w-11 rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-sm text-zinc-200 active:bg-zinc-800";
@@ -152,12 +195,13 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
   return (
     <figure className="flex flex-col gap-2">
       <div
-        className="relative flex touch-none select-none justify-center overflow-hidden rounded-xl bg-black"
+        ref={frame}
+        data-zoomed={zoomed || undefined}
+        className="film-frame relative flex select-none justify-center overflow-hidden rounded-xl bg-black"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        onDoubleClick={zoom.reset}
       >
         <div
           ref={box}
@@ -168,8 +212,8 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
             src={src}
             alt={alt}
             draggable={false}
-            className={`block h-auto w-auto max-w-full ${compact ? "max-h-[36dvh]" : "max-h-[58dvh]"}`}
-            style={{ filter: `brightness(${brightness}%) contrast(${contrast}%)` }}
+            className={`block h-auto w-auto max-w-full ${compact ? "max-h-[36svh]" : "max-h-[58svh]"}`}
+            style={adjusted ? { filter: `brightness(${brightness}%) contrast(${contrast}%)` } : undefined}
           />
           {showPins &&
             annotations?.map((a, i) => (
@@ -179,10 +223,12 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
                 aria-label={`Annotation ${i + 1}: ${a.label}`}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => setActivePin(activePin === i ? null : i)}
-                className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-500 text-xs font-bold text-zinc-950 shadow"
+                className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
                 style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, scale: "calc(1 / var(--film-scale, 1))" }}
               >
-                {i + 1}
+                <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-zinc-950 bg-amber-500 text-xs font-bold text-zinc-950 shadow">
+                  {i + 1}
+                </span>
               </button>
             ))}
         </div>
@@ -225,7 +271,7 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
             max={200}
             value={brightness}
             onChange={(e) => setBrightness(Number(e.target.value))}
-            className="h-8"
+            className="h-11"
           />
           <label htmlFor="contrast">Contrast</label>
           <input
@@ -235,7 +281,7 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
             max={250}
             value={contrast}
             onChange={(e) => setContrast(Number(e.target.value))}
-            className="h-8"
+            className="h-11"
           />
         </div>
       )}

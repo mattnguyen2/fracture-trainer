@@ -17,6 +17,8 @@ export interface Point {
 
 export const MIN_SCALE = 1;
 export const MAX_SCALE = 5;
+/** Double-tap zoom level. */
+export const TAP_SCALE = 2.5;
 export const FIT: FilmView = { scale: 1, x: 0, y: 0 };
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -27,6 +29,23 @@ export function clampView(v: FilmView, film: Size, frame: Size): FilmView {
   const maxX = Math.max(0, (film.w * scale - frame.w) / 2);
   const maxY = Math.max(0, (film.h * scale - frame.h) / 2);
   return { scale, x: clamp(v.x, -maxX, maxX), y: clamp(v.y, -maxY, maxY) };
+}
+
+export interface Tap extends Point {
+  t: number;
+}
+
+/** Two quick taps on about the same spot. */
+export function isDoubleTap(prev: Tap | null, next: Tap): boolean {
+  return prev !== null && next.t - prev.t <= 300 && Math.hypot(next.x - prev.x, next.y - prev.y) <= 30;
+}
+
+/** Finger speed in px per ms over the last moves; zero if it had stopped before lifting. */
+export function throwSpeed(trail: Tap[], liftedAt: number): Point {
+  const a = trail[0];
+  const b = trail[trail.length - 1];
+  if (!a || b.t <= a.t || liftedAt - b.t > 60) return { x: 0, y: 0 };
+  return { x: (b.x - a.x) / (b.t - a.t), y: (b.y - a.y) / (b.t - a.t) };
 }
 
 /** Zoom by `factor`, holding the part of the film under `at` still (at = offset from the frame's center). */

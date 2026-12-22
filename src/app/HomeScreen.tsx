@@ -101,7 +101,7 @@ export function HomeScreen({ cases, packs }: Props) {
       <section>
         <div className="flex items-baseline justify-between">
           <SectionTitle>Accuracy by type</SectionTitle>
-          <Link href="/dashboard" className="py-2 text-sm text-zinc-300 underline underline-offset-2">
+          <Link href="/dashboard" className="-my-1 min-h-11 py-3 text-sm text-zinc-300 underline underline-offset-2">
             Progress
           </Link>
         </div>

@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef, useSyncExternalStore, type RefObject } from "react";
-import { clampView, FIT, zoomAbout, type FilmView, type Point } from "./filmZoom";
+import { clampView, FIT, TAP_SCALE, zoomAbout, type FilmView, type Point } from "./filmZoom";
 import type { BroPose } from "./mascot";
 
 gsap.registerPlugin(useGSAP);
@@ -394,16 +394,20 @@ export function useFilmZoom(box: Scope, onZoomed: (zoomed: boolean) => void) {
     ] as const;
   };
 
-  const go = (next: FilmView, smooth: boolean) => {
+  /** Off the GPU once still: a kept layer holds the unzoomed resolution, and Safari would show a soft film. */
+  const settle = () => gsap.set(box.current, { force3D: false });
+
+  const go = (next: FilmView, smooth: boolean, duration = 0.35) => {
     const el = box.current!;
     target.current = next;
     onZoomed(next.scale > 1);
     const pins = () => el.style.setProperty("--film-scale", String(gsap.getProperty(el, "scaleX")));
     gsap.killTweensOf(el);
     if (smooth && motionOK()) {
-      gsap.to(el, { ...next, duration: 0.35, ease: "power3.out", onUpdate: pins });
+      gsap.to(el, { ...next, duration, ease: "power3.out", onUpdate: pins, onComplete: settle });
     } else {
-      gsap.set(el, { ...next });
+      // On the GPU while fingers move it; settle() ends that.
+      gsap.set(el, { ...next, force3D: !smooth });
       pins();
     }
   };
@@ -425,6 +429,20 @@ export function useFilmZoom(box: Scope, onZoomed: (zoomed: boolean) => void) {
     panBy(dx: number, dy: number) {
       const t = target.current;
       go(clampView({ ...t, x: t.x + dx, y: t.y + dy }, ...sizes()), false);
+    },
+    /** Fingers lifted: glide on from `speed` (px per ms), or just stop. */
+    release(speed: Point) {
+      const t = target.current;
+      if (t.scale > 1 && Math.hypot(speed.x, speed.y) > 0.1 && motionOK()) {
+        go(clampView({ ...t, x: t.x + speed.x * 220, y: t.y + speed.y * 220 }, ...sizes()), true, 0.7);
+      } else {
+        settle();
+      }
+    },
+    /** Double tap: in on that spot, or back out. */
+    toggle(at: Point) {
+      if (target.current.scale > 1) go(FIT, true);
+      else this.zoomBy(TAP_SCALE, true, at);
     },
     reset() {
       go(FIT, true);
