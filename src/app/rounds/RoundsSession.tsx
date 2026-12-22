@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
 import { Celebration, CountUp, RiseIn, SharedTarget } from "@/components/Motion";
@@ -28,6 +28,7 @@ import {
 } from "@/lib/rounds";
 import { permutation } from "@/lib/shuffle";
 import { readProgress } from "@/lib/storage";
+import { usePreloadFilm } from "@/lib/filmPreload";
 import type { Case } from "@/lib/types";
 
 interface Props {
@@ -43,7 +44,7 @@ type View =
   | { kind: "summary"; records: RoundRecord[]; fresh: boolean };
 
 /** Brief highlight of the tapped option before moving on, so the tap registers. */
-const ADVANCE_MS = 180;
+const ADVANCE_MS = 140;
 
 /**
  * Rounds mode (specs/case-flow.md §5). Separate from the Learn scheduler: a round never
@@ -53,8 +54,9 @@ export function RoundsSession({ cases }: Props) {
   const byId = new Map(cases.map((c) => [c.id, c]));
   const [view, setView] = useState<View>({ kind: "loading" });
 
-  // ?done=1 comes back from a case review: show the last finished round from this tab.
-  useEffect(() => {
+  // ?done=1 comes back from a case review: show the last finished round from this tab. Before the first paint,
+  // so a navigation never shows the skeleton or an old round.
+  useLayoutEffect(() => {
     const stored = new URLSearchParams(window.location.search).has("done")
       ? parseStoredRound(sessionStorage.getItem(LAST_ROUND_KEY), new Set(byId.keys()))
       : null;
@@ -87,7 +89,10 @@ export function RoundsSession({ cases }: Props) {
     window.scrollTo({ top: 0 });
   };
 
-  if (view.kind === "loading") return <PageSkeleton label="Loading Rounds" blocks={["h-11 w-16", "h-20", "h-14", "h-40", "h-14"]} />;
+  const nextId = view.kind === "case" ? view.round.caseIds[view.round.caseIndex + 1] : undefined;
+  usePreloadFilm(byId.get(nextId ?? "")?.image.src ?? null);
+
+  if (view.kind === "loading") return <PageSkeleton label="Loading Rounds" blocks={["h-11 w-16", "h-[84px]", "h-[101px]", "h-48", "h-10", "h-14"]} />;
   if (view.kind === "intro") {
     const ids = buildRound(cases, () => 0);
     return <Intro count={ids.length} mode={view.mode} someStandardOnly={cases.some((c) => !c.fieldVariant)} onStart={start} />;
@@ -173,19 +178,20 @@ function CaseScreen({
   const q = roundQuestions(c, mode)[step];
   const [chosen, setChosen] = useState<number | null>(null);
   const startedAt = useRef(0);
-  const [elapsed, setElapsed] = useState(0);
+  /** The short pause after a tap. */
+  const beat = useRef<ReturnType<typeof setTimeout>>(undefined);
   const questionRef = useRef<HTMLElement>(null);
 
   // The case clock starts when the film appears (this component remounts per case).
-  useEffect(() => {
+  useLayoutEffect(() => {
     startedAt.current = performance.now();
     window.scrollTo({ top: 0 });
-    const t = setInterval(() => setElapsed((performance.now() - startedAt.current) / 1000), 250);
-    return () => clearInterval(t);
+    // Quit during the pause: the answer must not bring the round back.
+    return () => clearTimeout(beat.current);
   }, []);
 
   // Moving on to a decide question keeps the film; bring the new question into view.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (step > 0) questionRef.current?.scrollIntoView({ block: "nearest" });
   }, [step]);
 
@@ -194,7 +200,7 @@ function CaseScreen({
     if (chosen !== null) return;
     setChosen(authored);
     const seconds = (tappedAt - startedAt.current) / 1000;
-    setTimeout(() => {
+    beat.current = setTimeout(() => {
       setChosen(null);
       onAnswer(authored, seconds);
     }, ADVANCE_MS);
@@ -210,7 +216,7 @@ function CaseScreen({
           Case {round.caseIndex + 1} of {round.caseIds.length} · {stepLabel(mode, step + 1)}
         </span>
       </div>
-      <SoftTimer elapsed={elapsed} />
+      <SoftTimer />
       <section className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3">
         <p className="leading-snug">{c.history}</p>
       </section>
@@ -227,7 +233,14 @@ function CaseScreen({
 }
 
 /** Visual only (spec §5): drains over 45 s, then shows time over. Never blocks an answer. */
-function SoftTimer({ elapsed }: { elapsed: number }) {
+function SoftTimer() {
+  // Its own state: a tick re-renders this line only, not the film and the answers.
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    const from = performance.now();
+    const t = setInterval(() => setElapsed((performance.now() - from) / 1000), 250);
+    return () => clearInterval(t);
+  }, []);
   const left = SOFT_LIMIT_SECONDS - elapsed;
   const over = left < 0;
   const frac = Math.max(0, left / SOFT_LIMIT_SECONDS);

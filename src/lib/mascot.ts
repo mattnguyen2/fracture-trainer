@@ -49,8 +49,8 @@ export function confidenceReaction(result: CaseResult): BroReaction | null {
 }
 
 /** Normal pause after a confidence tap, and the longer one that lets the facepalm play. */
-export const CONFIDENCE_BEAT_MS = 350;
-export const CONFIDENT_WRONG_BEAT_MS = 900;
+export const CONFIDENCE_BEAT_MS = 160;
+export const CONFIDENT_WRONG_BEAT_MS = 650;
 
 /** Set or review complete, which is also when a streak milestone is reached. */
 export const BRO_SET_COMPLETE: BroReaction = { pose: "deadlift", line: "Gains secured." };

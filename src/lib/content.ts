@@ -1,13 +1,14 @@
 // Server-only content loading. Reads content/packs.json, every listed pack in content/cases,
 // and ATTRIBUTION.md at build time. Adding a pack or case needs no code change.
 
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { creditLine, parseAttribution, type AttributionRow } from "./attribution";
 import { teaserOf, type CaseSummary } from "./dashboard";
 import type { ComparePair, ReferenceSystem } from "./reference";
-import type { Case } from "./types";
+import type { Case, ImageSize } from "./types";
 import type { Walkthrough } from "./walkthrough";
+import { webpSize } from "./webpSize";
 
 const ROOT = process.cwd();
 
@@ -21,11 +22,32 @@ export function loadPacks(): PackInfo[] {
   return JSON.parse(readFileSync(join(ROOT, "content/packs.json"), "utf8")).packs;
 }
 
-/** All cases, in pack order then file order. */
+/** All cases, in pack order then file order. Each film carries its pixel size, so screens can hold its space. */
 export function loadCases(): Case[] {
-  return loadPacks().flatMap(
-    (p) => JSON.parse(readFileSync(join(ROOT, "content/cases", `${p.id}.json`), "utf8")) as Case[],
-  );
+  return loadPacks()
+    .flatMap((p) => JSON.parse(readFileSync(join(ROOT, "content/cases", `${p.id}.json`), "utf8")) as Case[])
+    .map(withFilmSizes);
+}
+
+function withFilmSizes(c: Case): Case {
+  const films = [...(c.image.noFilm ? [] : [c.image]), ...c.image.views, ...(c.reveal.teachingImage ? [c.reveal.teachingImage] : [])];
+  for (const f of films) {
+    const size = filmSize(f.src);
+    if (size) f.size = size;
+  }
+  return c;
+}
+
+const sizes = new Map<string, ImageSize | null>();
+
+/** Null for a film with no file yet (placeholder), or one that is not WebP. */
+function filmSize(src: string): ImageSize | null {
+  const known = sizes.get(src);
+  if (known !== undefined) return known;
+  const file = join(ROOT, "public", src);
+  const size = src.endsWith(".webp") && existsSync(file) ? webpSize(readFileSync(file)) : null;
+  sizes.set(src, size);
+  return size;
 }
 
 export function loadAttribution(): AttributionRow[] {

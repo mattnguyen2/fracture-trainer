@@ -38,7 +38,7 @@ export function SharedTarget({ path, children, className }: Wrap & { path: strin
 /** Children rise in one after another. Films on question screens stay still (data-steady). */
 export function RiseIn({ children, className = "flex flex-col gap-4" }: Wrap) {
   const ref = useRef<HTMLDivElement>(null);
-  useRiseIn(ref, { y: 12, duration: 0.3, spread: 0.12 });
+  useRiseIn(ref);
   return (
     <div ref={ref} className={className}>
       {children}
@@ -47,11 +47,11 @@ export function RiseIn({ children, className = "flex flex-col gap-4" }: Wrap) {
 }
 
 /** The teaching reveal: cards marked data-flip turn over, the rest rises in. */
-export function RevealStage({ children, className = "" }: Wrap) {
+export function RevealStage({ children, shake = false }: { children: React.ReactNode; shake?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  useReveal(ref);
+  useReveal(ref, shake);
   return (
-    <div ref={ref} className={`flex flex-col gap-4 ${className}`}>
+    <div ref={ref} className="flex flex-col gap-4">
       {children}
     </div>
   );
@@ -61,7 +61,8 @@ export function CountUp({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   useCountUp(ref, value);
   return (
-    <span ref={ref} className="tabular-nums">
+    // As wide as the final number from the start, so what follows it does not shuffle along.
+    <span ref={ref} className="inline-block text-right tabular-nums" style={{ minWidth: `${String(value).length}ch` }}>
       {value}
     </span>
   );

@@ -111,9 +111,9 @@ export function HomeScreen({ cases, packs }: Props) {
           ))}
         </ul>
         {!s && (
-          <div className="mt-2 flex h-40 flex-col justify-between" aria-hidden>
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-5" />
+          <div className="mt-2 flex flex-col gap-3" aria-hidden>
+            {packs.map((p) => (
+              <Skeleton key={p.id} className="h-[34px]" />
             ))}
           </div>
         )}
@@ -149,7 +149,7 @@ export function HomeScreen({ cases, packs }: Props) {
 
       <Link
         href="/settings"
-        className="flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 text-zinc-300 active:bg-zinc-900"
+        className="press flex min-h-14 items-center justify-between rounded-2xl border border-zinc-800 px-4 text-zinc-300 active:bg-zinc-900"
       >
         <span>
           Settings <span className="block text-sm text-zinc-500">Setting, export or import your progress</span>

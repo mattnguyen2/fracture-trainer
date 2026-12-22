@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
 import { RevealStage } from "@/components/Motion";
@@ -25,6 +25,12 @@ interface Props {
  */
 export function StudyCase({ c, pack, position, credits, reference }: Props) {
   const [revealed, setRevealed] = useState(false);
+  const revealRef = useRef<HTMLDivElement>(null);
+  const reveal = () => {
+    setRevealed(true);
+    // Before the next paint. Otherwise the browser keeps the links under the button in place and shows the reveal's end.
+    requestAnimationFrame(() => revealRef.current?.scrollIntoView({ block: "start" }));
+  };
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
 
@@ -45,6 +51,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
       </section>
 
       {revealed ? (
+        <div ref={revealRef} className="scroll-mt-4">
         <RevealStage>
           <CaseReveal c={c} films={films} first={first} credits={credits} />
           {reference && (
@@ -56,14 +63,15 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
             </Link>
           )}
         </RevealStage>
+        </div>
       ) : (
         <>
           <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
           <p className="text-sm text-zinc-400">Make your read first: where is it, what class, what next?</p>
           <button
             type="button"
-            onClick={() => setRevealed(true)}
-            className="min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+            onClick={reveal}
+            className="press min-h-14 rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
           >
             Show answers and reveal
           </button>
@@ -80,7 +88,8 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         {position.prev ? (
           <Link
             href={studyHref(position.prev)}
-            className="flex min-h-12 items-center justify-center rounded-xl border border-zinc-800 text-sm active:bg-zinc-900"
+            prefetch
+            className="press flex min-h-12 items-center justify-center rounded-xl border border-zinc-800 text-sm active:bg-zinc-900"
           >
             ‹ Previous case
           </Link>
@@ -90,7 +99,8 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         {position.next ? (
           <Link
             href={studyHref(position.next)}
-            className="flex min-h-12 items-center justify-center rounded-xl border border-zinc-800 text-sm active:bg-zinc-900"
+            prefetch
+            className="press flex min-h-12 items-center justify-center rounded-xl border border-zinc-800 text-sm active:bg-zinc-900"
           >
             Next case ›
           </Link>

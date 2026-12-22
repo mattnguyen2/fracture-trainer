@@ -1,4 +1,6 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { loadCases } from "@/lib/content";
 import { filmsFor, hasPendingFilm, primaryFilmIndex, shippedAttributionIds, teachingFilmFor } from "@/lib/films";
 import type { Case } from "@/lib/types";
 
@@ -99,7 +101,7 @@ describe("reveal-only teaching image", () => {
 
 describe("deliberate no-film case", () => {
   const c = makeCase({});
-  (c as any).image = { noFilm: { label: "Radiographs read as normal", detail: "d" }, alt: "none", views: [] };
+  Object.assign(c, { image: { noFilm: { label: "Radiographs read as normal", detail: "d" }, alt: "none", views: [] } });
   it("gives one text-panel film with no source or credit", () => {
     expect(filmsFor(c)).toEqual([
       { label: null, src: "", alt: "none", attributionId: "", pending: false, annotations: [], noFilm: { label: "Radiographs read as normal", detail: "d" } },
@@ -109,5 +111,18 @@ describe("deliberate no-film case", () => {
   it("is not pending and adds nothing to the credits page", () => {
     expect(hasPendingFilm(c)).toBe(false);
     expect(shippedAttributionIds([c])).toEqual([]);
+  });
+});
+
+describe("film sizes", () => {
+  it("every film with a file carries its pixel size, so the screen holds its space while it loads", () => {
+    for (const c of loadCases()) {
+      const t = teachingFilmFor(c);
+      for (const f of [...filmsFor(c), ...(t ? [t] : [])]) {
+        if (!f.src || !existsSync(`public${f.src}`)) continue;
+        expect(f.size?.w, f.src).toBeGreaterThan(100);
+        expect(f.size?.h, f.src).toBeGreaterThan(100);
+      }
+    }
   });
 });

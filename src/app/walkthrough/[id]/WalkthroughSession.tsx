@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { ContrastCard, SCIENCE_ROWS } from "@/components/CaseReveal";
 import { ResultRows } from "@/components/ResultRows";
@@ -12,6 +12,7 @@ import { SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
 import { localDay } from "@/lib/dates";
 import { decideModeOf, type DecideMode } from "@/lib/field";
+import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
 import { permutation } from "@/lib/shuffle";
 import { readProgress, writeProgress } from "@/lib/storage";
@@ -70,6 +71,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   /** Examine items the learner has opened (sparse presentation), in the order they opened them. */
   const [examined, setExamined] = useState<number[]>([]);
   const topRef = useRef<HTMLDivElement>(null);
+  usePreloadFilm(c.image.src ?? null);
 
   const start = () => {
     // The setting is read from Settings before the case starts, never changed mid-case.
@@ -84,18 +86,18 @@ export function WalkthroughSession({ w, c, credits }: Props) {
     setExamined([]);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage and Math.random exist only in the browser
     start();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
   }, []);
 
   const key = session ? `${session.flow.phase}-${session.flow.pos}` : "";
-  useEffect(() => {
+  useLayoutEffect(() => {
     topRef.current?.scrollIntoView({ block: "start" });
   }, [key]);
 
-  if (!session) return <PageSkeleton label="Loading the patient" blocks={["h-11", "h-14", "h-16", "h-56", "h-14"]} />;
+  if (!session) return <PageSkeleton label="Loading the patient" blocks={["h-11", "h-1", "h-[101px]", "h-48", "h-80", "h-80"]} />;
 
   const { flow } = session;
   // One step's content, remounted per step so each new question rises in. The summary turns over like the Learn reveal.

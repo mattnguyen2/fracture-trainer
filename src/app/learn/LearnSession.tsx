@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
@@ -23,7 +23,8 @@ import {
   stepLabel,
   type DecideMode,
 } from "@/lib/field";
-import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
+import { usePreloadFilm } from "@/lib/filmPreload";
+import { filmsFor, primaryFilmIndex } from "@/lib/films";
 import { flowProgress, flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
 import { Bro } from "@/components/Bro";
@@ -87,9 +88,12 @@ export function LearnSession({ cases, credits }: Props) {
   /** ?reveal=<id>&a=..: review one case's reveal (from the Rounds summary). Records nothing. */
   const [revealOnly, setRevealOnly] = useState<RevealRequest | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  /** The short pause after a confidence tap. */
+  const beat = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // Today, stored progress and option shuffles are browser-only values: read them after mount.
-  useEffect(() => {
+  // Today, stored progress and option shuffles are browser-only values: read them after mount, before the
+  // screen is painted, so a navigation never shows the skeleton or the case this screen was left on.
+  useLayoutEffect(() => {
     const today = localDay(new Date());
     const progress = readProgress();
     const revealReq = parseRevealRequest(window.location.search, new Set(byId.keys()));
@@ -97,6 +101,8 @@ export function LearnSession({ cases, credits }: Props) {
     // re-runs this effect when shown again, possibly under a different query string.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage, the query string, the local date and Math.random exist only in the browser; reading them after hydration avoids a server/client mismatch
     setRevealOnly(revealReq);
+    setPendingConfidence(null);
+    setConfidenceBro(null);
     if (revealReq) return;
     const reviewIds = parseReviewIds(window.location.search, new Set(byId.keys()));
     const review = reviewIds.length > 0;
@@ -114,11 +120,16 @@ export function LearnSession({ cases, credits }: Props) {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- build the set once per visit
   }, []);
+  // Left during the pause: its timer must not move the next visit's set along.
+  useEffect(() => () => clearTimeout(beat.current), []);
 
   const phaseKey = session ? `${session.flow.caseIndex}-${session.flow.phase}-${session.flow.qIndex}` : "";
-  useEffect(() => {
+  useLayoutEffect(() => {
     topRef.current?.scrollIntoView({ block: "start" });
   }, [phaseKey]);
+
+  const nextCase = session && byId.get(session.flow.caseIds[session.flow.caseIndex + 1]);
+  usePreloadFilm(nextCase?.image.src ?? null);
 
   if (revealOnly) {
     const rc = byId.get(revealOnly.caseId)!;
@@ -148,7 +159,7 @@ export function LearnSession({ cases, credits }: Props) {
   }
 
   if (!session) {
-    return <PageSkeleton label="Loading today\u2019s cases" blocks={["h-11", "h-14", "h-28", "aspect-[4/3]", "h-14"]} />;
+    return <PageSkeleton label="Loading today’s cases" blocks={["h-11", "h-1", "h-[54px]", "h-80", "h-[34rem]"]} />;
   }
 
   const { flow } = session;
@@ -175,7 +186,7 @@ export function LearnSession({ cases, credits }: Props) {
     // Confident and wrong: a facepalm plays during a slightly longer beat (buttons are already locked).
     const bro = confidenceReaction({ correct, confidence });
     setConfidenceBro(bro);
-    setTimeout(() => {
+    beat.current = setTimeout(() => {
       setSession((s) => (s ? { ...s, flow: nextFlow } : s));
       setPendingConfidence(null);
       setConfidenceBro(null);
@@ -236,17 +247,16 @@ export function LearnSession({ cases, credits }: Props) {
       )}
 
       {flow.phase === "question" && (
+        <>
+        {/* One film for all of the case's questions, so it never reloads or loses its zoom between them. */}
+        <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} compact />
         <QuestionStep
           key={`${c.id}-${flow.qIndex}`}
-          c={c}
           q={asked[flow.qIndex]}
           setting={isFieldQuestion(flow.mode, flow.qIndex) ? c.fieldVariant?.setting : undefined}
           last={flow.qIndex === asked.length - 1}
           selected={flow.answers[flow.qIndex]}
           order={session.order[c.id][orderIndex(flow.mode, flow.qIndex)]}
-          films={films}
-          first={first}
-          credits={credits}
           onAnswer={(i, ms) => {
             const qi = flow.qIndex;
             setAnswerMs((prev) => Object.assign([...prev], { [qi]: ms }));
@@ -254,6 +264,7 @@ export function LearnSession({ cases, credits }: Props) {
           }}
           onContinue={() => dispatch({ type: "continue" })}
         />
+        </>
       )}
 
       {flow.phase === "reveal" && (
@@ -279,7 +290,7 @@ export function LearnSession({ cases, credits }: Props) {
                 type="button"
                 disabled={pendingConfidence !== null}
                 onClick={() => chooseConfidence(o.value)}
-                className={`press min-h-16 rounded-2xl border px-4 text-lg font-medium transition-colors ${
+                className={`press min-h-16 rounded-2xl border px-4 text-lg font-medium ${
                   pendingConfidence === o.value
                     ? "border-amber-500 bg-amber-500 text-zinc-950"
                     : "border-zinc-700 bg-zinc-900 active:bg-zinc-800"
@@ -299,7 +310,7 @@ export function LearnSession({ cases, credits }: Props) {
 /** Mascot above the reveal, whose cards turn over and rise in one after another; a fast correct case gives the whole reveal one small shake. */
 function RevealWithBro({ reaction, children }: { reaction: BroReaction; children: React.ReactNode }) {
   return (
-    <RevealStage className={reaction.screenShake ? "bro-screen-shake" : ""}>
+    <RevealStage shake={reaction.screenShake}>
       <Bro reaction={reaction} size={72} />
       {children}
     </RevealStage>
@@ -319,7 +330,6 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
 }
 
 function QuestionStep(props: {
-  c: Case;
   /** The question as asked (Q3 may be the field variant). */
   q: Question;
   /** Rural setting line, shown above a field (rural) decide question. */
@@ -328,14 +338,11 @@ function QuestionStep(props: {
   last: boolean;
   selected: number | null;
   order: number[];
-  films: Film[];
-  first: number;
-  credits: Record<string, string>;
   /** ms: time from this question appearing to the tap. */
   onAnswer: (authoredIndex: number, ms: number) => void;
   onContinue: () => void;
 }) {
-  const { c, q, setting, last, selected, order, films, first, credits, onAnswer, onContinue } = props;
+  const { q, setting, last, selected, order, onAnswer, onContinue } = props;
   const answered = selected !== null;
   const shownAt = useRef(0);
   useEffect(() => {
@@ -344,8 +351,6 @@ function QuestionStep(props: {
   const right = selected === q.correctIndex;
 
   return (
-    <>
-      <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} compact />
       <RiseIn className="flex flex-col gap-3">
         {setting && <RuralSetting setting={setting} />}
         <h2 className="pt-1 text-xl font-semibold leading-snug">{q.prompt}</h2>
@@ -367,7 +372,6 @@ function QuestionStep(props: {
           </div>
         )}
       </RiseIn>
-    </>
   );
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { SharedTarget } from "@/components/Motion";
 import { browseHref, browseItems, parsePackFilter, studyHref, type BrowseItem, type CaseStatus, type PackRef } from "@/lib/browse";
 import { referenceHref } from "@/lib/reference";
@@ -26,7 +26,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
   const [pack, setPack] = useState<string | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the query string and localStorage are browser-only
     setPack(parsePackFilter(window.location.search, packs.map((p) => p.id)));
     setProgress(readProgress());
@@ -63,7 +63,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
             <li key={r.slug}>
               <Link
                 href={referenceHref(r.slug)}
-                className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-zinc-700 px-4 py-2 active:bg-zinc-900"
+                className="press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-zinc-700 px-4 py-2 active:bg-zinc-900"
               >
                 <span>
                   <span className="font-medium">{r.system}</span>
@@ -130,7 +130,7 @@ function CaseRow({ item, showStatus }: { item: BrowseItem; showStatus: boolean }
     <li>
       <Link
         href={studyHref(item.id)}
-        className="flex min-h-16 flex-col gap-2 rounded-2xl border border-zinc-800 px-4 py-3 active:bg-zinc-900"
+        className="press flex min-h-16 flex-col gap-2 rounded-2xl border border-zinc-800 px-4 py-3 active:bg-zinc-900"
       >
         <span className="leading-snug text-zinc-100">{item.teaser}</span>
         <span className="flex flex-wrap items-center gap-2 text-xs">

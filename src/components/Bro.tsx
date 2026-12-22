@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import type { BroPose, BroReaction } from "@/lib/mascot";
-import { useBroEntrance } from "@/lib/motion";
+import { useBroEntrance, useRestOffscreen } from "@/lib/motion";
 
 /**
  * The Fracturely mascot: a blocky ortho bro drawn as inline SVG (no image file,
@@ -240,6 +240,7 @@ export function Bro({ reaction, size = 88, className = "" }: { reaction: BroReac
   const state = reaction.pose + reaction.line;
   const ref = useRef<HTMLDivElement>(null);
   useBroEntrance(ref, state, reaction.pose);
+  useRestOffscreen(ref);
   return (
     <div ref={ref} className={`pointer-events-none flex select-none items-center gap-3 ${className}`} aria-hidden data-bro={reaction.pose}>
       <div data-bro-figure className="shrink-0">

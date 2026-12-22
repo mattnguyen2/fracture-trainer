@@ -28,7 +28,8 @@ export default function ComparePage() {
       {pairs.length > 0 && (
         <Link
           href={compareHref(pairs[0].id)}
-          className="flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+          prefetch
+          className="press flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
         >
           Start with pair 1
         </Link>
@@ -38,7 +39,7 @@ export default function ComparePage() {
           <li key={p.id}>
             <Link
               href={compareHref(p.id)}
-              className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-zinc-800 px-4 py-3 active:bg-zinc-900"
+              className="press flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-zinc-800 px-4 py-3 active:bg-zinc-900"
             >
               <span>
                 <span className="text-xs uppercase tracking-wider text-zinc-500">

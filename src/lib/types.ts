@@ -22,12 +22,19 @@ export interface Annotation {
   view?: string;
 }
 
+/** Pixel size of a film. Read from the file by loadCases(), never written in the JSON. */
+export interface ImageSize {
+  w: number;
+  h: number;
+}
+
 /** One film in the view switcher. */
 export interface ImageView {
   label: string;
   src: string;
   alt: string;
   attributionId: string;
+  size?: ImageSize;
 }
 
 /**
@@ -41,6 +48,7 @@ export interface TeachingImage {
   src: string;
   alt: string;
   attributionId: string;
+  size?: ImageSize;
 }
 
 export interface ScienceCard {
@@ -63,6 +71,7 @@ export interface FilmImage {
   /** Every film in switcher order; empty = just the image above. Must include image.src when non-empty. */
   views: ImageView[];
   attributionId: string;
+  size?: ImageSize;
   noFilm?: never;
 }
 

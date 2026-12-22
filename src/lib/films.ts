@@ -2,7 +2,7 @@
 // the validator and the launch check.
 
 import { isPlaceholderAttribution } from "./attribution";
-import type { Annotation, Case, NoFilm } from "./types";
+import type { Annotation, Case, ImageSize, NoFilm } from "./types";
 
 export interface Film {
   /** View label, or null for a case with a single unlabeled image. */
@@ -12,6 +12,8 @@ export interface Film {
   attributionId: string;
   pending: boolean;
   annotations: Annotation[];
+  /** Reserves the film's space while it loads. */
+  size?: ImageSize;
   /** Set for a deliberate no-film case: the viewer shows this text panel, and src is "". */
   noFilm?: NoFilm;
 }
@@ -31,6 +33,7 @@ export function filmsFor(c: Case): Film[] {
         attributionId: c.image.attributionId,
         pending: isPlaceholderAttribution(c.image.attributionId),
         annotations: pins.filter((a) => a.view === undefined),
+        size: c.image.size,
       },
     ];
   }
@@ -42,6 +45,7 @@ export function filmsFor(c: Case): Film[] {
     pending: isPlaceholderAttribution(v.attributionId),
     // Pins without a view sit on the primary film (the view whose src is image.src).
     annotations: pins.filter((a) => (a.view === undefined ? v.src === c.image.src : a.view === v.label)),
+    size: v.size,
   }));
 }
 
@@ -53,7 +57,7 @@ export function filmsFor(c: Case): Film[] {
 export function teachingFilmFor(c: Case): Film | null {
   const t = c.reveal?.teachingImage;
   if (!t) return null;
-  return { label: null, src: t.src, alt: t.alt, attributionId: t.attributionId, pending: false, annotations: [] };
+  return { label: null, src: t.src, alt: t.alt, attributionId: t.attributionId, pending: false, annotations: [], size: t.size };
 }
 
 /** Index of the primary film (image.src), shown first. */

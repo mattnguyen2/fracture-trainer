@@ -19,18 +19,35 @@ describe("motion", () => {
     expect(hooks.length).toBe(11);
     for (const h of hooks) {
       const guard = h.indexOf("matchMedia().add(MOTION_OK");
-      const tween = h.search(/\.(from|to|fromTo)\(|\.timeline\(/);
+      const tween = h.search(/\.(from|to|fromTo)\(|\.timeline\(|\brise\(/);
       expect(guard).toBeGreaterThan(-1);
       expect(tween).toBeGreaterThan(guard);
     }
     expect(src).toContain('MOTION_OK = "(prefers-reduced-motion: no-preference)"');
     // Film zoom starts from a tap, not a render, so it checks for itself.
-    expect(src).toMatch(/if \(smooth && motionOK\(\)\) \{\s*gsap\.to\(/);
+    expect(src).toMatch(/if \(motionOK\(\)\) \{\s*gsap\.to\(/);
   });
 
   it("animates opacity and transforms only, so layout never moves", () => {
     const tweens = src.replace(/Object\.assign\(ghost\.style, \{.*\}\);/, ""); // the ghost's fixed box, set once
     expect(tweens).not.toMatch(/\b(height|width|margin|padding|top|left|autoAlpha|visibility): /);
+  });
+
+  it("states both ends of every entrance, so an interrupted one cannot end half faded", () => {
+    expect(src).not.toMatch(/\b(gsap|tl)\.from\(|^\s*\.from\(/m);
+  });
+
+  it("animates nothing in CSS but transforms and opacity", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    for (const m of css.matchAll(/transition: ([a-z-]+)/g)) expect(m[1]).toBe("scale");
+    for (const k of css.matchAll(/@keyframes [\w-]+ \{([\s\S]*?)\n\}/g)) {
+      for (const d of k[1].matchAll(/([a-z-]+):/g)) expect(["transform", "translate", "opacity"]).toContain(d[1]);
+    }
+    for (const f of files) expect(read(f), f).not.toMatch(/\btransition-(colors|all|shadow)\b|"transition /);
+  });
+
+  it("clears the pause timers when a screen is left, so an old tap cannot move it later", () => {
+    for (const f of ["app/learn/LearnSession.tsx", "app/rounds/RoundsSession.tsx"]) expect(read(f), f).toContain("clearTimeout(beat.current)");
   });
 
   it("never tweens perspective, which would warp a flipping card and then drop its transform", () => {

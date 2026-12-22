@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { isDoubleTap, throwSpeed, type Tap } from "@/lib/filmZoom";
 import type { Film } from "@/lib/films";
+import { isDecoded, markDecoded } from "@/lib/filmPreload";
 import { useFilmZoom } from "@/lib/motion";
-import type { Annotation, NoFilm } from "@/lib/types";
+import type { Annotation, ImageSize, NoFilm } from "@/lib/types";
 
 interface Props {
   /** Films in switcher order (from filmsFor). One film = no switcher. */
@@ -27,6 +28,7 @@ interface Props {
 interface FilmProps {
   src: string;
   alt: string;
+  size?: ImageSize;
   compact: boolean;
   annotations?: Annotation[];
   credit?: string;
@@ -70,6 +72,7 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
           key={film.src}
           src={film.src}
           alt={film.alt}
+          size={film.size}
           compact={compact}
           annotations={withPins ? film.annotations : undefined}
           credit={withCredits ? credits[film.attributionId] : undefined}
@@ -110,7 +113,7 @@ function PendingImage({ alt, compact }: { alt: string; compact: boolean }) {
   );
 }
 
-function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
+function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProps) {
   const [zoomed, setZoomed] = useState(false);
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
@@ -168,12 +171,17 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
       if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) d.moved = true;
       d.trail = [...d.trail.filter((p) => e.timeStamp - p.t < 100), { x: e.clientX, y: e.clientY, t: e.timeStamp }];
     }
-    if (before.dist > 0 && now.dist > 0) zoom.zoomBy(now.dist / before.dist, false, before);
-    zoom.panBy(now.x - before.x, now.y - before.y);
+    const spread = before.dist > 0 && now.dist > 0 ? now.dist / before.dist : 1;
+    zoom.move(now.x - before.x, now.y - before.y, spread, before);
   };
 
   const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
-    if (!pointers.current.delete(e.pointerId) || pointers.current.size > 0) return;
+    if (!pointers.current.delete(e.pointerId)) return;
+    if (pointers.current.size > 0) {
+      // Down to one finger after a pinch: it drags from here, and can throw.
+      drag.current = { trail: [{ ...grip(), t: e.timeStamp }], moved: true };
+      return;
+    }
     const { trail, moved } = drag.current;
     // Cancelled means the browser took the finger to scroll the page: neither a tap nor a throw.
     const tap = !moved && e.type === "pointerup" ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
@@ -206,13 +214,20 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
         <div
           ref={box}
           className="relative inline-block origin-center"
+          // The film's final size before it has loaded, so nothing below it jumps.
+          style={size && { width: `min(100%, ${size.w}px, ${((compact ? 36 : 58) * size.w) / size.h}svh)` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- local licensed files; next/image adds nothing for SVG placeholders and complicates the zoom box */}
           <img
             src={src}
             alt={alt}
+            width={size?.w}
+            height={size?.h}
+            // Off the main thread the first time; at once when it is already decoded, so a film seen before never blinks.
+            decoding={isDecoded(src) ? "sync" : "async"}
+            onLoad={() => markDecoded(src)}
             draggable={false}
-            className={`block h-auto w-auto max-w-full ${compact ? "max-h-[36svh]" : "max-h-[58svh]"}`}
+            className={size ? "block h-auto w-full" : `block h-auto w-auto max-w-full ${compact ? "max-h-[36svh]" : "max-h-[58svh]"}`}
             style={adjusted ? { filter: `brightness(${brightness}%) contrast(${contrast}%)` } : undefined}
           />
           {showPins &&
@@ -235,10 +250,10 @@ function ZoomableFilm({ src, alt, compact, annotations, credit }: FilmProps) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={btn} onClick={() => zoom.zoomBy(1.5, true)} aria-label="Zoom in">
+        <button type="button" className={btn} onClick={() => zoom.zoomBy(1.5)} aria-label="Zoom in">
           +
         </button>
-        <button type="button" className={btn} onClick={() => zoom.zoomBy(1 / 1.5, true)} aria-label="Zoom out">
+        <button type="button" className={btn} onClick={() => zoom.zoomBy(1 / 1.5)} aria-label="Zoom out">
           −
         </button>
         {zoomed && (

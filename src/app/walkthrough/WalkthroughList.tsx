@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { SharedTarget } from "@/components/Motion";
 import { SettingLine } from "@/components/SettingLine";
 import { DEFAULT_DECIDE_MODE, decideModeOf, type DecideMode } from "@/lib/field";
@@ -37,7 +37,7 @@ function trackNote(tracks: Track[], mode: DecideMode): string {
 export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
   const [mode, setMode] = useState<DecideMode>(DEFAULT_DECIDE_MODE);
   const [done, setDone] = useState<Record<string, CaseProgress>>({});
-  useEffect(() => {
+  useLayoutEffect(() => {
     const p = readProgress();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is browser-only
     setMode(decideModeOf(p));
@@ -64,7 +64,7 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           const p = done[c.id];
           return (
             <li key={c.id}>
-              <Link href={c.href} className="press flex min-h-20 flex-col gap-1 rounded-2xl border border-zinc-700 px-4 py-3 active:bg-zinc-900">
+              <Link href={c.href} prefetch className="press flex min-h-20 flex-col gap-1 rounded-2xl border border-zinc-700 px-4 py-3 active:bg-zinc-900">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-lg font-medium leading-snug">{c.title}</span>
                   <span aria-hidden className="shrink-0 text-xl text-amber-500">›</span>

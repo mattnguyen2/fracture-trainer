@@ -30,10 +30,10 @@ export function Dashboard({ cases, packs }: Props) {
             Loading your progress
           </p>
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-24 rounded-2xl" />
+            <Skeleton key={i} className="h-[90px] rounded-2xl" />
           ))}
-          <Skeleton className="col-span-2 h-28 rounded-2xl" />
-          <Skeleton className="col-span-2 h-56 rounded-2xl" />
+          <Skeleton className="col-span-2 mt-4 h-[134px] rounded-2xl" />
+          <Skeleton className="col-span-2 mt-4 h-[600px] rounded-2xl" />
         </div>
       ) : (
         <RiseIn className="flex flex-col gap-7">

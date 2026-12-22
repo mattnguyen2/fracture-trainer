@@ -67,7 +67,8 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
               )}
             </div>
             <FilmViewer
-              key={`${c.id}-${answered ? "reveal" : "film"}`}
+              // Same film before and after the answer: it gains pins and a credit without reloading.
+              key={c.id}
               films={answered ? films : neutral(films, POSITION[i])}
               initialIndex={primaryFilmIndex(c, films)}
               credits={credits}
@@ -151,7 +152,8 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
             )}
             <Link
               href={position.next ? compareHref(position.next) : "/compare"}
-              className="flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
+              prefetch
+              className="press flex min-h-14 items-center justify-center rounded-2xl bg-amber-500 px-6 text-lg font-semibold text-zinc-950 active:bg-amber-400"
             >
               {position.next ? "Next pair" : "All pairs"}
             </Link>
