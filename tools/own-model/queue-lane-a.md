@@ -6,4 +6,4 @@ unchanged until both lanes are merged. A region is in one lane only. `wrist-hand
 | # | Region | Status | Scope | Commit |
 |---|---|---|---|---|
 | 5 | shoulder-arm | done | Right clavicle, scapula and humerus | c46efbc |
-| 6 | elbow-forearm | pending | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | |
+| 6 | elbow-forearm | done | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | e784895 |
