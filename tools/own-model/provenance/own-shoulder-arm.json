@@ -1,0 +1,287 @@
+{
+ "file": "own-shoulder-arm.c317abb76e.glb",
+ "sha256": "c317abb76e5031e351ba93d4bd0f47df20c5ac6689b0e2fe3c10410e73c2f0f9",
+ "bytes": 650776,
+ "frozen": "2026-12-23",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the lower humerus",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1238-1561.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "7b04d7c4caba040eeba753cf97e854d89b98b0589291e8ca34ae4be1f5eb6863",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3",
+  "photographs": {
+   "files": "avf1440-1560, letters a, .raw.Z",
+   "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "manifestSha256": "95af23d5f4a12ad157b7292632892091ec2f2178ac6ea51f950141014818288c",
+   "used": [
+    [
+     1444,
+     1488
+    ],
+    [
+     1501,
+     1556
+    ]
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "193d99a839b7c2b773cccf314cb3505d8161210b5067002a565c964360f3de8d",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 5,
+  "cuts": [],
+  "photoMarks": {
+   "inside": 22,
+   "outside": 15,
+   "added": 6,
+   "plate": "the wall between the olecranon and coronoid hollows is a strip about 1 mm thick. It is visible in every photograph but too thin for the brightness edge, so its centre line is set by eye"
+  }
+ },
+ "follow": {
+  "region": "own-thigh-knee",
+  "config": "thigh-knee.json",
+  "why": "every bone takes the frozen femur's rigid move, as the pelvis did, so arm, pelvis and leg share one body position and every joint stays as scanned"
+ },
+ "time": {
+  "totalMinutes": 28,
+  "how": "clock time, two sessions: 03:04 to 03:14 on 2026-12-22 (stopped by a signal, lower humerus only) and 22:18 to 22:37 on 2026-12-23, with scripting, machine time and waiting for renders. The three bones were worked in the same passes, so only the total was timed; shares are estimates",
+  "estimatedSharePerBone": {
+   "humerus": 18,
+   "scapula": 7,
+   "clavicle": 3
+  }
+ },
+ "notes": [
+  "The humerus comes from two sources. The CT gives everything above slice 1436. The CT cuts off the outer side of the elbow, so from slice 1450 down the bone comes from NLM's colour photographs 1444 to 1488 and 1501 to 1556 of the same donor. Between 1436 and 1450 one fades into the other.",
+  "Each photo block was turned and slid as a rigid piece until its bone outline lay on the edge the CT does show. Mean distance 0.51 mm for the upper block and 0.66 mm for the lower one. The shift along the arm, 10.9 mm, was found from the elbow's shape and could be out by about 1 to 2 mm, which would change the humerus length by as much.",
+  "Photographs 1489 to 1500 are not used: slices were lost there. For about 18 mm just above the elbow (CT slices 1473 to 1492) the outline is a straight blend between the two blocks. The CT edge there was not used in the fit and lies 0.40 mm away on average, 0.93 mm for 95 in 100 points. The outer side has no CT to check against.",
+  "The photographed outline is about 0.4 to 0.5 mm inside the CT's outline, because the CT blurs hard bone outward. Neither was rescaled.",
+  "Lower humerus: the inside and outside marks, the brightness limits and the centre line of the thin wall between the elbow hollows were set by eye on the photographs. That wall is drawn 1.65 mm thick; the real one is about 1 mm. A faint ledge of up to about 1 mm runs round the bone just above the hollows, where the brightness limit changes.",
+  "Beside the shaft, brightening near the rim of the scan circle was taken off before the threshold.",
+  "Scapula: the blade is thinner than the scan can show, so where it stays under 250 HU it follows the crest of the faint bright sheet and is about 1.5 mm thick. Its real thickness is not known. Small bumps up to about 0.8 mm and a faint line across the outer border at slice 1325 are left from scan streaks.",
+  "Acromion: a small knob beside the collar bone and thin flakes underneath (slices 1247 to 1256) are kept as scanned. They may be spurs or calcium in the joint capsule.",
+  "She lay with her arm beside her and slightly away from the body. The bones share the frozen leg's position, so they are turned about 30 degrees and are not a standing shoulder. The review pictures turn the camera, not the bones.",
+  "The ribs, sternum and spine are only marked as neighbours. Their own meshes are being built in the other lane, so the overlap check against them is still to do."
+ ],
+ "pose": [
+  "all three bones: moved with the frozen femur of own-thigh-knee.804d8005bb.glb as one rigid block, so every joint stays as scanned"
+ ],
+ "bones": [
+  {
+   "id": "clavicle",
+   "side": "right",
+   "node": "own_clavicle_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "dc86d2a8fab84804",
+   "repairs": [
+    "dropped 28 loose pieces, 0.36 ml in all",
+    "closing 1.2 mm added 1.49 ml",
+    "filled 8.03 ml of enclosed marrow space",
+    "deep marrow, more than 0.6 mm inside the 100 HU copy: 1.70 ml made solid",
+    "clearance beside touching neighbours: 0.00 ml taken off",
+    "smoothing moved the surface by 0.017 mm on average, 0.07 mm at the 99th percentile, 0.15 mm at most; volume 30.23 -> 30.20 ml",
+    "simplified 109332 -> 6000 triangles; error 0.019 mm mean, 0.13 mm max"
+   ]
+  },
+  {
+   "id": "scapula",
+   "side": "right",
+   "node": "own_scapula_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "ac1b8369b9fd7666",
+   "repairs": [
+    "streaks beside the lower blade: 0.17 ml taken off",
+    "thin sheets: 12.16 ml added where a bright ridge stays under 250 HU; 0.73 ml of whiskers, thin bits under 60 mm3, taken off",
+    "dropped 0 loose pieces, 0.00 ml in all",
+    "closing 1.2 mm added 7.91 ml",
+    "filled 3.49 ml of enclosed marrow space",
+    "deep marrow, more than 0.6 mm inside the 110 HU copy: 2.97 ml made solid",
+    "clearance beside touching neighbours: 0.12 ml taken off",
+    "smoothing moved the surface by 0.026 mm on average, 0.09 mm at the 99th percentile, 0.18 mm at most; volume 76.23 -> 76.31 ml",
+    "simplified 417680 -> 16000 triangles; error 0.025 mm mean, 0.24 mm max"
+   ]
+  },
+  {
+   "id": "humerus",
+   "side": "right",
+   "node": "own_humerus_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "bc5d3d22b308c174",
+   "repairs": [
+    "dropped 429 loose pieces, 0.97 ml in all",
+    "closing 1.2 mm added 3.68 ml",
+    "filled 44.19 ml of enclosed marrow space",
+    "deep marrow, more than 1 mm inside the 120 HU copy: 10.43 ml made solid",
+    "clearance beside touching neighbours: 0.00 ml taken off",
+    "smoothing moved the surface by 0.019 mm on average, 0.08 mm at the 99th percentile, 0.18 mm at most; volume 146.79 -> 146.63 ml",
+    "simplified 336820 -> 14000 triangles; error 0.021 mm mean, 0.20 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "clavicle": {
+    "triangles": 6000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 30.16,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.128
+   },
+   "scapula": {
+    "triangles": 16000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 76.24,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.236
+   },
+   "humerus": {
+    "triangles": 14000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 146.51,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.204
+   }
+  },
+  "pairs": {
+   "clavicle/scapula": {
+    "closestMm": 1.73,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/humerus": {
+    "closestMm": 12.33,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scapula/humerus": {
+    "closestMm": 1.16,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/proximal-tibia": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scapula/femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scapula/proximal-tibia": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "humerus/femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "humerus/proximal-tibia": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "also tested against the frozen femur and proximal tibia, which are far away; 99 means further apart than 10 mm. The ribs, sternum and spine are being built in the other lane, so overlap with them is still to be checked",
+  "side": {
+   "headMedialToShaft": true,
+   "scapulaMedialToHumeralHead": true,
+   "scapulaBehindClavicle": true,
+   "clavicleMedialEndLowerAndForward": true,
+   "acromionOverHead": true,
+   "acromionMeetsLateralClavicle": true,
+   "bladeBehindAndMedialToHead": true,
+   "elbowBelowHead": true,
+   "medialEpicondyleStandsOutMore": true
+  },
+  "size": {
+   "humerus greatest length": {
+    "mm": 290.7,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "humeral head diameter": {
+    "mm": 47.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "humeral head sphere fit, rms": {
+    "mm": 0.3,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "humerus width across the epicondyles": {
+    "mm": 57.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "scapula greatest length": {
+    "mm": 184.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "clavicle greatest length": {
+    "mm": 141.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}

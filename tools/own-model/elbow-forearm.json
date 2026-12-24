@@ -1,0 +1,114 @@
+{
+ "region": "own-elbow-forearm",
+ "side": "right",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the upper radius and ulna",
+  "donor": "Visible Human Female (female, 59 years)",
+  "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "slices": [1440, 1860],
+  "pin": "ct-sha256-elbow-forearm.json",
+  "photos": {
+   "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "slices": [1501, 1800],
+   "letters": "a",
+   "pin": "photo-sha256-elbow-forearm.json",
+   "pixelMm": 0.33
+  },
+  "termsUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "credit": "Courtesy of the U.S. National Library of Medicine",
+  "headerBytes": 3416,
+  "huOffset": -1024,
+  "pixelMm": 0.9375,
+  "sliceMm": 1.0,
+  "originLeftMm": -240.0,
+  "originPosteriorMm": -240.0
+ },
+ "code": "elbow",
+ "follow": {
+  "region": "own-thigh-knee",
+  "config": "thigh-knee.json",
+  "why": "both bones take the frozen femur's rigid move, as the frozen humerus did, so the elbow joint stays as scanned"
+ },
+ "frozenNeighbours": [["own-shoulder-arm", "humerus"], ["own-pelvis-hip", "hip-bone"]],
+ "humerus": {
+  "why": "the outline and the rigid move that made the lower end of the frozen humerus, from arm.py's cache. The outline is walled in on the photographs, and the move is where the fit of each forearm bone starts",
+  "firstPhoto": 1501,
+  "mask": "arm-photo-1501-bca169abe8968695.npz",
+  "maskSha256": "79644a7a4422deb5446221eabf215d7f5244d9396dca1c82b9e49c4e74ea97a0",
+  "fit": "arm-fit-fa52c827b6f7861a.npz",
+  "fitSha256": "d810bba8b4a7a01cff9c9699e17144b9dd29a113eaacce89d0b4a978f10de1cc"
+ },
+ "crop": { "slices": [1500, 1727], "rows": [140, 365], "cols": [-36, 84] },
+ "upsample": 2,
+ "photo": {
+  "rows": [100, 700], "cols": [220, 620],
+  "blocks": [[1522, 1692]],
+  "edge": { "radius": [[1522, 128], [1558, 128], [1566, 118], [1692, 115]], "ulna": [[1522, 130], [1558, 130], [1562, 142], [1568, 140], [1572, 126], [1590, 120], [1692, 115]] },
+  "reachPx": { "radius": [[1522, 45], [1610, 45], [1628, 38], [1678, 36]], "ulna": [[1522, 65], [1546, 75], [1560, 70], [1570, 60], [1600, 50], [1640, 45], [1660, 34], [1692, 25]] },
+  "redMarrow": 188,
+  "skinPx": [[1522, 14], [1622, 14], [1642, 22], [1678, 26]],
+  "marrowPx": 3000,
+  "openPx": 3,
+  "markPx": 4,
+  "inside": {
+   "radius": [
+    [[1546, 293, 119], [1549, 300, 115], [1552, 310, 112], [1555, 307, 114], [1559, 300, 119], [1563, 290, 125], [1567, 284, 131], [1571, 280, 135], [1575, 273, 139], [1579, 263, 142], [1583, 246, 147], [1587, 240, 154],
+     [1592, 221, 160], [1597, 206, 170], [1602, 189, 177], [1607, 171, 183], [1612, 165, 188], [1617, 150, 194], [1622, 139, 198], [1627, 130, 203], [1632, 121, 209], [1637, 113, 214], [1642, 102, 220], [1647, 97, 225],
+     [1652, 89, 227], [1657, 77, 236], [1662, 70, 240], [1668, 60, 247], [1673, 55, 253], [1680, 41, 256]]
+   ],
+   "ulna": [
+    [[1531, 398, 131], [1534, 408, 128], [1537, 412, 129], [1540, 412, 126], [1543, 407, 124], [1546, 407, 121], [1549, 390, 124], [1552, 376, 126], [1555, 369, 126], [1559, 365, 129], [1563, 365, 127], [1567, 363, 125],
+     [1571, 357, 127], [1575, 348, 131], [1579, 338, 127], [1583, 334, 125], [1587, 325, 127], [1592, 315, 130], [1597, 304, 131], [1602, 297, 134], [1607, 287, 136], [1612, 276, 138], [1617, 265, 142], [1622, 258, 147],
+     [1627, 249, 151], [1632, 241, 156], [1637, 230, 159], [1642, 220, 162], [1647, 212, 170], [1652, 202, 172], [1657, 195, 181], [1662, 185, 184], [1668, 170, 190], [1673, 160, 196], [1678, 149, 201], [1683, 141, 206], [1688, 131, 210], [1692, 122, 215]],
+    [[1546, 341, 166], [1549, 341, 159], [1552, 350, 154]]
+   ]
+  },
+  "outside": [[1546, 360, 114], [1546, 363, 130], [1547, 355, 112], [1548, 349, 109], [1548, 358, 121]],
+  "ligament": {
+   "why": "a strip of ligament and fascia on the front of the ulna, just below the radial head, is as bright as bone. Its centre line is set by eye",
+   "halfPx": 3.5,
+   "lines": [[1561, [325, 108], [324, 143]], [1562, [325, 108], [324, 145]], [1564, [330, 104], [330, 154]], [1566, [330, 105], [330, 155]], [1568, [327, 108], [327, 150]]]
+  },
+  "add": [],
+  "plate": { "why": "no plate here. The inside marks are lines down each bone, three in all (counted here by bone), with a point set every few photographs. A strip of ligament on the ulna was cut away along a hand-set line (ligament)" },
+  "fit": { "slices": { "radius": [1553, 1648], "ulna": [1543, 1674] }, "ctHu": 300, "smoothMm": 0.6, "insideCircleMm": 235.5, "offHumerusMm": 1.5, "blurMm": 0.45,
+   "between": [[1540, 300], [1555, 300], [1564, 297], [1576, 289], [1585, 282], [1612, 256], [1654, 230], [1674, 222]] }
+ },
+ "thresholdHu": 250,
+ "separation": { "shaftHu": 1000, "coreHu": 300, "valleySigmaMm": 0.9, "valleyMax": 60, "valleyWeight": 2, "domainHu": 0 },
+ "seeds": {
+  "radius": [[1666, 205, 40.7], [1705, 181, 55, 3], [1708, 195, 52, 3], [1708, 174, 62, 2.5], [1704, 199, 43.4, 1.8], [1706, 201.6, 45.6, 1.2], [1708, 204.2, 48.9, 1.5], [1710, 203.4, 48.8, 1.5]],
+  "ulna": [[1666, 242.7, 20], [1710, 196, 36.7, 2.5], [1710, 216, 30, 4]],
+  "carpals": [[1712, 179, 58, 3], [1713, 190.5, 52.5, 2.5], [1718, 175, 65, 4], [1718, 187, 51.7, 4], [1722, 174, 66.7, 4], [1722, 181, 52, 4], [1722, 193, 45, 3], [1722, 190, 55, 3]]
+ },
+ "cuts": [],
+ "join": { "fade": { "radius": [1604, 1618], "ulna": [1644, 1658] }, "smoothMm": 0.4, "smoothSliceMm": 1.0, "huPerMm": 300, "reachMm": 2, "strayMm": 2 },
+ "bones": {
+  "radius": { "node": "own_radius_right", "triangles": 8000, "seal": [[[1688, 1703], [170, 190], [54, 72], 2.2]], "marrowOpenMm": 2.5, "marrowHu": 120, "marrowSmoothMm": 0.3, "marrowInsetMm": 0.8, "fillSlices": true },
+  "ulna": { "node": "own_ulna_right", "triangles": 8000, "marrowOpenMm": 2.5, "marrowHu": 120, "marrowSmoothMm": 0.3, "marrowInsetMm": 0.8, "fillSlices": true }
+ },
+ "viewTurnDeg": 29.5,
+ "time": {
+  "totalMinutes": 27,
+  "how": "clock time from 22:41 on 2026-12-23 to just before the freeze, with scripting, machine time and waiting for renders. Both bones were worked in the same passes, so only the total was timed; shares are estimates",
+  "estimatedSharePerBone": { "radius": 14, "ulna": 13 }
+ },
+ "notes": [
+  "Both bones come from two sources. The CT cuts off the outer side of the upper forearm, so the upper ends come from NLM's colour photographs 1522 to 1692 of the same donor. The radius fades into the CT between CT slices 1604 and 1618, the ulna between 1644 and 1658. Below that they are CT only.",
+  "Each bone's photographed outline was moved as one rigid piece onto every edge the CT shows of it, also where the scan circle cuts part of it off. Mean distance 0.62 mm for the radius and 0.80 mm for the ulna, of which about 0.45 mm is the CT blurring hard bone outward. Nothing was rescaled.",
+  "The forearm lay about 5 degrees differently at the elbow in the scan and in the photographs, so the rigid move of the frozen humerus does not serve for these bones. They follow the scan.",
+  "The gap at the elbow is 1 to 2 mm too wide: 3.8 mm from ulna to humerus and 5.0 mm from radius to humerus, against 2.7 and 2.9 mm in the photographs. The likely cause is the frozen humerus. Fitted again on its own to the CT, its lower end sits best about 1 to 1.5 mm further down, inside the 1 to 2 mm error already recorded for its length. The frozen humerus was not changed, and these bones were not moved to hide it.",
+  "Upper ends of both bones: the marks, reaches and brightness limits were set by eye on the photographs. The outer side has no CT to check against.",
+  "Ulna, just below the radial head: a strip of ligament as bright as bone was cut away along a hand-set line, so that surface is uncertain by about 1 mm.",
+  "Radius, thumb side near the wrist: the wall is thinner than the scan can show, and small gaps were closed in one hand-set box.",
+  "Radius, notch facing the ulna: the two walls blur together in the scan, so the line between them rests on hand-set marks, and a ridge about 1 mm high in the notch may not be real. The biceps tuberosity has a rough pit where red marrow lies close to the surface.",
+  "The CT pixels are 0.94 mm, so small ridges at the wrist are blunt. Faint ripples along both shafts come from the slices.",
+  "The forearm lay bent at the elbow and turned palm inward. The bones share the frozen leg's position, so this is not a standing arm. The review pictures turn the camera, not the bones.",
+  "Carpal bones are only marked as neighbours, not built. Overlap with the ribs, sternum and spine waits for the lane merge."
+ ],
+ "closeMm": 1.2,
+ "smooth": { "iterations": 30, "passBand": 0.12 },
+ "fieldSigmaMm": 0.25,
+ "contactGapVoxels": 1,
+ "marrow": { "hu": 120, "smoothMm": 0.6, "insetMm": 1 }
+}

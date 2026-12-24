@@ -72,6 +72,10 @@ man = {
     "bones": [{"id": b, "side": CFG["bones"][b].get("side", CFG["side"]), "node": CFG["bones"][b]["node"], "variant": S["donor"], "stageKey": keys[b], "repairs": [str(x) for x in M[b]["log"]]} for b in P],
     "qa": r,
 }
+if "photos" in S:  # a region that also uses the colour photographs
+    H = S["photos"]
+    man["source"]["photographs"] = {"files": f"avf{H['slices'][0]}-{H['slices'][1]}, letters {H['letters']}, .raw.Z", "from": H["baseUrl"], "manifestSha256": sha_file(f"{CACHE}/raw/{H['pin']}"), "used": CFG["photo"]["blocks"]}
+    man["handPlaced"]["photoMarks"] = {"inside": len(CFG["photo"]["inside"]), "outside": len(CFG["photo"]["outside"]), "added": len(CFG["photo"]["add"]), "plate": CFG["photo"]["plate"]["why"]}
 for p in (os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.json"), os.path.join(HERE, "provenance", f"{CFG['region']}.json")):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(man, open(p, "w"), indent=1, ensure_ascii=False)

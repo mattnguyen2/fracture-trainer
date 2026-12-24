@@ -3,7 +3,9 @@
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
 (`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`),
 then the whole tibia and fibula (`leg`), then the whole femur with the upper end of the tibia (`thigh-knee`),
-then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`).
+then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`),
+then the clavicle, scapula and whole humerus (`shoulder-arm`),
+then the whole radius and ulna (`elbow-forearm`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -34,7 +36,14 @@ leg's cached tibia (`leg.py`). The hip end of the scan is a separate series: `se
 For the pelvis and hip, set `OWN_MODEL_REGION=pelvis-hip` and run `ingest.py`, then `pelvis.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh and knee file and
 the thigh's cached femur (`thigh.py`).
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json` and `pelvis-hip.json`.
+For the shoulder and arm, set `OWN_MODEL_REGION=shoulder-arm` and run `ingest.py`, then `arm.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh and knee file and
+the thigh's cached femur (`thigh.py`), for the shared body position.
+- `source.photos` makes `ingest.py` fetch NLM's colour photographs too, with their own hash list. `photo` holds the marks set on them, and `join` how they meet the CT.
+
+For the elbow and forearm, set `OWN_MODEL_REGION=elbow-forearm` and run `ingest.py`, then `elbow.py` in place of `segment.py`, `mesh.py` and `qa.py` (`elbow.py fit` prints only how well the
+photographs lie on the CT). It needs the frozen thigh, pelvis and shoulder files, the thigh's cached femur (`thigh.py`), and the arm's cached elbow outline and its move (`arm.py`), named with their hashes in `humerus`.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json`, `shoulder-arm.json` and `elbow-forearm.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -50,6 +59,10 @@ the thigh's cached femur (`thigh.py`).
 - **Halts** with `reports/HALT.md` on any failed check: QA, a bone at 1 hour, a blocker, an error or usage limit, no commit, a dirty tree, a timeout (150 minutes).
   The script checks provenance, mesh hash, renders and tests itself instead of trusting the report.
 - **Gated:** `wrist-hand` and `skull` never run unattended.
+- **Two lanes at once:** `run-regions.sh --lane a` and `--lane b` do the same from two git worktrees (`../fracture-trainer-lane-a`, `-b`), each with its own branch,
+  queue file (`queue-lane-a.md`, `-b`), lock and logs. A lane cannot write the main repo's files, the other lane's worktree or its branch. The cache is shared: files are
+  named by region, and each raw folder has one lane that may add to it. `lane-prompt.md` holds the extra rules. After both are merged, run the overlap
+  checks between their regions, copy the results into `queue.md`, and delete the two lane queues.
 
 ## How separation works
 Joint gaps are thin dark sheets, so a Hessian filter finds and removes them. What is left is eroded to one core per bone, each core is
@@ -169,5 +182,57 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Pose: the pelvis follows the frozen right leg, so it is turned about 30 degrees and tilted. It is not a level standing pelvis. `viewTurnDeg` turns the camera for the pictures, never the bones.
 - A small nodule at the left pubic symphysis is kept. Calcium in nearby arteries is left out. The coccyx is one piece.
 - The left femur and the last lumbar vertebra are only marked as neighbours, not built. She has six lumbar vertebrae.
+- The live pilot has none of these bones, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: shoulder and arm, 2026-12-23
+- **Bones:** 3. Right clavicle, scapula and whole humerus.
+- **Time:** 28 minutes by the clock for all three over two sessions, scripting and machine time included. Only the total was timed. Estimated shares: humerus 18, scapula 7, clavicle 3.
+- **Two sources for the humerus:** the CT cuts off the outer side of the elbow. From slice 1450 down the bone comes from the colour photographs, turned and slid as rigid blocks onto the bone edge
+  the CT does show. Mean distance 0.51 and 0.66 mm. Above 1436 it is CT only, and one fades into the other between.
+- **Lost photographs:** about 18 mm above the elbow is a blend between two photo blocks. CT edge points there were not used in the fit and lie 0.40 mm away on average, 0.93 mm for 95 in 100.
+- **Separation:** all three part at 350 HU, so no cut was needed.
+- **Thin blade:** the usual cleanup drops anything under about 3 mm at this pixel size, which would eat the scapula. `arm.py` keeps bright sheets that stay under 250 HU instead.
+- **Fixed before the freeze:** a hole in the lower blade, pits at both clavicle ends, streak spikes on the scapula, and a rough humeral shaft from brightening at the rim of the scan circle.
+- **Mesh checks:** all pass, also against the frozen femur and tibia, which are far away. Closest gaps 1.16 mm, scapula to humerus, and 1.73 mm, clavicle to scapula. 36,000 triangles, 157 KB compressed.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.11 to 0.15 mm on average, 0.6 mm or less for 99 in 100 points, measured along rays, CT part only. No 250 HU edge within 2 mm:
+  3.9% of points on the clavicle, 3.2% scapula, 2.6% humerus.
+- **Size:** humerus 290.7 mm long, head 47.4 mm across, 57.2 mm across the epicondyles, scapula 184.4 mm and clavicle 141.0 mm at their longest. No reference used: the repo has no sourced values.
+
+## Known limits: shoulder and arm
+- Overlap with ribs, sternum and spine is not checked. They are built in the other lane, so it waits for the merge.
+- Humerus length rests on where the elbow photographs sit along the arm, and could be out by about 1 to 2 mm.
+- Outer side of the elbow: photographs only, with no CT to check against. The marks and brightness limits were set by eye.
+- Just above the elbow hollows a faint ledge of up to about 1 mm runs round the bone. The wall between the hollows is drawn 1.65 mm thick; the real one is about 1 mm.
+- The photographed outline sits 0.4 to 0.5 mm inside the CT's, because CT blurs hard bone outward.
+- Scapular blade: drawn about 1.5 mm thick where the scan is too coarse to show it. Do not teach its thickness. Small streak bumps and a faint line across the outer border remain.
+- Acromion: a small knob beside the clavicle and thin flakes underneath may be spurs or calcium. Kept as scanned.
+- The arm lay slightly out from the body, and the bones share the frozen leg's turned position. This is not a standing shoulder.
+- The live pilot has none of these bones, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: elbow and forearm, 2026-12-23
+- **Bones:** 2. The whole right radius and ulna.
+- **Time:** 27 minutes by the clock for both up to the freeze, scripting and machine time included. Only the total was timed. Estimated shares: radius 14, ulna 13.
+- **Two sources for both bones:** the CT cuts off the outer side of the upper forearm, so the upper ends come from the colour photographs. The radius fades into the CT between slices 1604 and 1618, the ulna
+  between 1644 and 1658. Photographs 1522 to 1692 show no lost slices.
+- **One rigid move per bone:** the humerus's move did not fit further down, by up to 15 mm. The forearm lay about 5 degrees differently at the elbow in the scan and in the photographs. Each bone was fitted on its own to
+  every edge the CT shows, also where the scan circle cuts it. Mean distance 0.62 mm radius, 0.80 mm ulna, about 0.45 mm of it CT blur.
+- **Fixed before the freeze:** skin fat taken for bone, a slab of noise from the rim of the scan circle on the radius, a flake of radius given to the ulna at the wrist, and small holes near the radial styloid. Only the last failed
+  a mesh check: overlays and renders showed the others.
+- **Mesh checks:** all pass, also against the frozen humerus and hip bone. Closest gaps 0.67 mm, radius to ulna, 3.78 mm, ulna to humerus, and 5.03 mm, radius to humerus. 16,000 triangles, 71 KB compressed.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.12 to 0.15 mm on average, 0.5 mm or less for 99 in 100 points, measured along rays, CT part only. No 250 HU edge within 2 mm:
+  3.9% of points on the radius, 3.8% ulna.
+- **Size:** radius 217.4 mm long, head 21.0 by 19.5 mm, lower end 35.0 mm wide, ulna 235.5 mm long. No reference used: the repo has no sourced values.
+
+## Known limits: elbow and forearm
+- **The elbow gap is 1 to 2 mm too wide.** In the photographs it is 2.7 mm (ulna) and 2.9 mm (radius). The likely cause is the frozen humerus: fitted again on its own, its lower end sits best about 1 to 1.5 mm further
+  down, inside the 1 to 2 mm error noted above. It was not changed, and the forearm was not moved to hide it. To fix it, build the humerus again with its slide free of the upper photo block.
+- Outer side of both upper ends: photographs only, with no CT to check against. Marks and brightness limits were set by eye.
+- Ulna, just below the radial head: ligament as bright as bone was cut away along a hand-set line, uncertain by about 1 mm.
+- Radius at the wrist: the notch facing the ulna rests on hand-set marks, and a ridge about 1 mm high in it may not be real. Gaps in the thin wall on the thumb side were closed in one hand-set box.
+- Biceps tuberosity of the radius: a rough pit where red marrow lies close to the surface.
+- The forearm lay bent and turned palm inward. This is not a standing arm.
+- Overlap with ribs, sternum and spine waits for the lane merge. The carpal bones are not built.
 - The live pilot has none of these bones, so there is no side-by-side picture.
 - Nobody with anatomy training has looked at these bones yet.

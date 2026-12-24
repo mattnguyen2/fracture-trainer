@@ -1,0 +1,231 @@
+{
+ "file": "own-elbow-forearm.d3b744cbd4.glb",
+ "sha256": "d3b744cbd4216ab25fca971123e24ecdc1da259e39d27f62f6273624b1a0a746",
+ "bytes": 289944,
+ "frozen": "2026-12-23",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the upper radius and ulna",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1500-1726.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "025faa1234be2aded26eaf53fe2080f03d59ea3f0dcdd723861704d7af76b96d",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3",
+  "photographs": {
+   "files": "avf1501-1800, letters a, .raw.Z",
+   "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "manifestSha256": "0dc872448906ea358a794379abaaeecea27a603e9bdde3d214b8836e7f08a324",
+   "used": [
+    [
+     1522,
+     1692
+    ]
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "a18af19780289873d0de871c9e7fdaa43f81d950d9e0e389aec6afb10f25e667",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 19,
+  "cuts": [],
+  "photoMarks": {
+   "inside": 2,
+   "outside": 5,
+   "added": 0,
+   "plate": "no plate here. The inside marks are lines down each bone, three in all (counted here by bone), with a point set every few photographs. A strip of ligament on the ulna was cut away along a hand-set line (ligament)"
+  }
+ },
+ "follow": {
+  "region": "own-thigh-knee",
+  "config": "thigh-knee.json",
+  "why": "both bones take the frozen femur's rigid move, as the frozen humerus did, so the elbow joint stays as scanned"
+ },
+ "time": {
+  "totalMinutes": 27,
+  "how": "clock time from 22:41 on 2026-12-23 to just before the freeze, with scripting, machine time and waiting for renders. Both bones were worked in the same passes, so only the total was timed; shares are estimates",
+  "estimatedSharePerBone": {
+   "radius": 14,
+   "ulna": 13
+  }
+ },
+ "notes": [
+  "Both bones come from two sources. The CT cuts off the outer side of the upper forearm, so the upper ends come from NLM's colour photographs 1522 to 1692 of the same donor. The radius fades into the CT between CT slices 1604 and 1618, the ulna between 1644 and 1658. Below that they are CT only.",
+  "Each bone's photographed outline was moved as one rigid piece onto every edge the CT shows of it, also where the scan circle cuts part of it off. Mean distance 0.62 mm for the radius and 0.80 mm for the ulna, of which about 0.45 mm is the CT blurring hard bone outward. Nothing was rescaled.",
+  "The forearm lay about 5 degrees differently at the elbow in the scan and in the photographs, so the rigid move of the frozen humerus does not serve for these bones. They follow the scan.",
+  "The gap at the elbow is 1 to 2 mm too wide: 3.8 mm from ulna to humerus and 5.0 mm from radius to humerus, against 2.7 and 2.9 mm in the photographs. The likely cause is the frozen humerus. Fitted again on its own to the CT, its lower end sits best about 1 to 1.5 mm further down, inside the 1 to 2 mm error already recorded for its length. The frozen humerus was not changed, and these bones were not moved to hide it.",
+  "Upper ends of both bones: the marks, reaches and brightness limits were set by eye on the photographs. The outer side has no CT to check against.",
+  "Ulna, just below the radial head: a strip of ligament as bright as bone was cut away along a hand-set line, so that surface is uncertain by about 1 mm.",
+  "Radius, thumb side near the wrist: the wall is thinner than the scan can show, and small gaps were closed in one hand-set box.",
+  "Radius, notch facing the ulna: the two walls blur together in the scan, so the line between them rests on hand-set marks, and a ridge about 1 mm high in the notch may not be real. The biceps tuberosity has a rough pit where red marrow lies close to the surface.",
+  "The CT pixels are 0.94 mm, so small ridges at the wrist are blunt. Faint ripples along both shafts come from the slices.",
+  "The forearm lay bent at the elbow and turned palm inward. The bones share the frozen leg's position, so this is not a standing arm. The review pictures turn the camera, not the bones.",
+  "Carpal bones are only marked as neighbours, not built. Overlap with the ribs, sternum and spine waits for the lane merge."
+ ],
+ "pose": [
+  "both bones: moved with the frozen femur of own-thigh-knee.804d8005bb.glb as one rigid block, as the frozen humerus was, so the elbow stays as scanned"
+ ],
+ "bones": [
+  {
+   "id": "radius",
+   "side": "right",
+   "node": "own_radius_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "18e9d780539270c1",
+   "repairs": [
+    "dropped 35 loose pieces, 0.01 ml in all",
+    "closing 1.2 mm added 1.50 ml",
+    "filled 3.92 ml of enclosed marrow space",
+    "deep marrow, more than 0.8 mm inside the 120 HU copy: 0.70 ml made solid",
+    "sealed 0.02 ml of gaps by a 2.2 mm closing in the box [[1688, 1703], [170, 190], [54, 72]]",
+    "clearance beside touching neighbours: 0.07 ml taken off",
+    "smoothing moved the surface by 0.020 mm on average, 0.08 mm at the 99th percentile, 0.18 mm at most; volume 36.12 -> 36.06 ml",
+    "simplified 143680 -> 8000 triangles; error 0.018 mm mean, 0.17 mm max"
+   ]
+  },
+  {
+   "id": "ulna",
+   "side": "right",
+   "node": "own_ulna_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "39bf3878f7b42e7e",
+   "repairs": [
+    "dropped 7 loose pieces, 0.00 ml in all",
+    "closing 1.2 mm added 0.88 ml",
+    "filled 1.32 ml of enclosed marrow space",
+    "deep marrow, more than 0.8 mm inside the 120 HU copy: 0.21 ml made solid",
+    "clearance beside touching neighbours: 0.04 ml taken off",
+    "smoothing moved the surface by 0.018 mm on average, 0.07 mm at the 99th percentile, 0.15 mm at most; volume 37.90 -> 37.84 ml",
+    "simplified 154872 -> 8000 triangles; error 0.018 mm mean, 0.14 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "radius": {
+    "triangles": 8000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 36.01,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.172
+   },
+   "ulna": {
+    "triangles": 8000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 37.78,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.136
+   }
+  },
+  "pairs": {
+   "radius/ulna": {
+    "closestMm": 0.67,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "radius/humerus": {
+    "closestMm": 5.03,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "radius/hip-bone": {
+    "closestMm": 44.34,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "ulna/humerus": {
+    "closestMm": 3.78,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "ulna/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "also tested against the frozen humerus and hip bone; 99 means further apart than 10 mm. Ribs, sternum and spine are built in the other lane, so overlap with them is still to be checked after the merge",
+  "side": {
+   "radialHeadOnOuterSideOfUlna": true,
+   "olecranonAboveRadialHead": true,
+   "olecranonBehindHumerus": true,
+   "radiusReachesLowerThanUlna": true,
+   "radialHeadFacesHumerus": true,
+   "wristEndsSideBySide": true
+  },
+  "size": {
+   "radius greatest length": {
+    "mm": 217.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "radial head, widest": {
+    "mm": 21.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "radial head, narrowest": {
+    "mm": 19.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "radius lower end, widest": {
+    "mm": 35.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "ulna greatest length": {
+    "mm": 235.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "ulnar head and styloid, widest": {
+    "mm": 21.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}
