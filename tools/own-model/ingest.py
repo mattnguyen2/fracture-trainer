@@ -31,3 +31,24 @@ for old in glob.glob(os.path.join(CACHE, "raw", "ct-sha256*.json")):  # every ea
 if not os.path.exists(pin):
     json.dump(found, open(pin, "w"), indent=0, sort_keys=True)
 print(len(found), "slices, manifest sha256", sha_file(pin))
+
+if "photos" in S:  # colour photographs of the same donor, for a region the CT cuts off. Own folder, own pin, same rule: a changed file is refused
+    H = S["photos"]
+    folder = os.path.join(CACHE, "raw", "photo")
+    os.makedirs(folder, exist_ok=True)
+
+    def photo(n):
+        p = os.path.join(folder, n)
+        if not os.path.exists(p):
+            subprocess.run(["curl", "-sSf", "--retry", "3", "-o", p + ".part", H["baseUrl"] + n], check=True)
+            os.replace(p + ".part", p)
+        return n, sha_file(p)
+
+    with ThreadPoolExecutor(8) as ex:
+        seen = dict(ex.map(photo, [f"avf{i}{a}.raw.Z" for i in range(H["slices"][0], H["slices"][1] + 1) for a in H["letters"]]))
+    pin = os.path.join(CACHE, "raw", H["pin"])
+    if not os.path.exists(pin):
+        json.dump(seen, open(pin, "w"), indent=0, sort_keys=True)
+    elif json.load(open(pin)) != seen:
+        sys.exit(f"photographs changed since first download, or the range did ({H['pin']})")
+    print(len(seen), "photographs, manifest sha256", sha_file(pin))

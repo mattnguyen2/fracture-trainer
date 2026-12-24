@@ -3,7 +3,8 @@
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
 (`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`),
 then the whole tibia and fibula (`leg`), then the whole femur with the upper end of the tibia (`thigh-knee`),
-then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`).
+then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`),
+then the clavicle, scapula and whole humerus (`shoulder-arm`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -34,7 +35,11 @@ leg's cached tibia (`leg.py`). The hip end of the scan is a separate series: `se
 For the pelvis and hip, set `OWN_MODEL_REGION=pelvis-hip` and run `ingest.py`, then `pelvis.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh and knee file and
 the thigh's cached femur (`thigh.py`).
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json` and `pelvis-hip.json`.
+For the shoulder and arm, set `OWN_MODEL_REGION=shoulder-arm` and run `ingest.py`, then `arm.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh and knee file and
+the thigh's cached femur (`thigh.py`), for the shared body position.
+- `source.photos` makes `ingest.py` fetch NLM's colour photographs too, with their own hash list. `photo` holds the marks set on them, and `join` how they meet the CT.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json` and `shoulder-arm.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -173,5 +178,31 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Pose: the pelvis follows the frozen right leg, so it is turned about 30 degrees and tilted. It is not a level standing pelvis. `viewTurnDeg` turns the camera for the pictures, never the bones.
 - A small nodule at the left pubic symphysis is kept. Calcium in nearby arteries is left out. The coccyx is one piece.
 - The left femur and the last lumbar vertebra are only marked as neighbours, not built. She has six lumbar vertebrae.
+- The live pilot has none of these bones, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: shoulder and arm, 2026-12-23
+- **Bones:** 3. Right clavicle, scapula and whole humerus.
+- **Time:** 28 minutes by the clock for all three over two sessions, scripting and machine time included. Only the total was timed. Estimated shares: humerus 18, scapula 7, clavicle 3.
+- **Two sources for the humerus:** the CT cuts off the outer side of the elbow. From slice 1450 down the bone comes from the colour photographs, turned and slid as rigid blocks onto the bone edge
+  the CT does show. Mean distance 0.51 and 0.66 mm. Above 1436 it is CT only, and one fades into the other between.
+- **Lost photographs:** about 18 mm above the elbow is a blend between two photo blocks. CT edge points there were not used in the fit and lie 0.40 mm away on average, 0.93 mm for 95 in 100.
+- **Separation:** all three part at 350 HU, so no cut was needed.
+- **Thin blade:** the usual cleanup drops anything under about 3 mm at this pixel size, which would eat the scapula. `arm.py` keeps bright sheets that stay under 250 HU instead.
+- **Fixed before the freeze:** a hole in the lower blade, pits at both clavicle ends, streak spikes on the scapula, and a rough humeral shaft from brightening at the rim of the scan circle.
+- **Mesh checks:** all pass, also against the frozen femur and tibia, which are far away. Closest gaps 1.16 mm, scapula to humerus, and 1.73 mm, clavicle to scapula. 36,000 triangles, 157 KB compressed.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surfaces 0.11 to 0.15 mm on average, 0.6 mm or less for 99 in 100 points, measured along rays, CT part only. No 250 HU edge within 2 mm:
+  3.9% of points on the clavicle, 3.2% scapula, 2.6% humerus.
+- **Size:** humerus 290.7 mm long, head 47.4 mm across, 57.2 mm across the epicondyles, scapula 184.4 mm and clavicle 141.0 mm at their longest. No reference used: the repo has no sourced values.
+
+## Known limits: shoulder and arm
+- Overlap with ribs, sternum and spine is not checked. They are built in the other lane, so it waits for the merge.
+- Humerus length rests on where the elbow photographs sit along the arm, and could be out by about 1 to 2 mm.
+- Outer side of the elbow: photographs only, with no CT to check against. The marks and brightness limits were set by eye.
+- Just above the elbow hollows a faint ledge of up to about 1 mm runs round the bone. The wall between the hollows is drawn 1.65 mm thick; the real one is about 1 mm.
+- The photographed outline sits 0.4 to 0.5 mm inside the CT's, because CT blurs hard bone outward.
+- Scapular blade: drawn about 1.5 mm thick where the scan is too coarse to show it. Do not teach its thickness. Small streak bumps and a faint line across the outer border remain.
+- Acromion: a small knob beside the clavicle and thin flakes underneath may be spurs or calcium. Kept as scanned.
+- The arm lay slightly out from the body, and the bones share the frozen leg's turned position. This is not a standing shoulder.
 - The live pilot has none of these bones, so there is no side-by-side picture.
 - Nobody with anatomy training has looked at these bones yet.

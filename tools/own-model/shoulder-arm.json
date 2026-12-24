@@ -1,0 +1,107 @@
+{
+ "region": "own-shoulder-arm",
+ "side": "right",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the lower humerus",
+  "donor": "Visible Human Female (female, 59 years)",
+  "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "slices": [1170, 1690],
+  "pin": "ct-sha256-shoulder-arm.json",
+  "photos": {
+   "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "slices": [1440, 1560],
+   "letters": "a",
+   "pin": "photo-sha256-shoulder-arm.json",
+   "pixelMm": 0.33
+  },
+  "termsUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "credit": "Courtesy of the U.S. National Library of Medicine",
+  "headerBytes": 3416,
+  "huOffset": -1024,
+  "pixelMm": 0.9375,
+  "sliceMm": 1.0,
+  "originLeftMm": -240.0,
+  "originPosteriorMm": -240.0
+ },
+ "code": "arm",
+ "follow": {
+  "region": "own-thigh-knee",
+  "config": "thigh-knee.json",
+  "why": "every bone takes the frozen femur's rigid move, as the pelvis did, so arm, pelvis and leg share one body position and every joint stays as scanned"
+ },
+ "crop": { "slices": [1238, 1562], "rows": [190, 375], "cols": [-36, 240] },
+ "upsample": 2,
+ "photo": {
+  "rows": [100, 700], "cols": [220, 620],
+  "blocks": [[1444, 1488], [1501, 1556]],
+  "edge": [[1444, 105], [1508, 110], [1516, 140], [1521, 155], [1560, 155]],
+  "fillTo": 1516,
+  "openPx": 3,
+  "leftOf": [[1444, 150], [1488, 108], [1501, 90], [1505, 84], [1519, 71], [1560, 71]],
+  "rightOf": [[1444, 242], [1484, 206], [1501, 196], [1504, 194], [1509, 197], [1514, 206], [1520, 213], [1530, 226], [1560, 226]],
+  "window": [285, 440],
+  "marrowPx": 3000,
+  "add": [[1529, 369, 189, 6], [1530, 369, 190, 7], [1531, 368, 190, 8], [1532, 364, 193, 8], [1533, 362, 193, 8], [1534, 362, 194, 6]],
+  "plate": {
+   "why": "the wall between the olecranon and coronoid hollows is a strip about 1 mm thick. It is visible in every photograph but too thin for the brightness edge, so its centre line is set by eye",
+   "halfPx": 2.5,
+   "lines": [[1519, [358, 161], [358, 167]], [1520, [357, 157], [358, 170]], [1521, [357, 157], [360, 171]], [1522, [351, 154], [356, 159], [361, 174]], [1523, [347, 146], [358, 160], [365, 175]],
+    [1524, [347, 143], [360, 158], [368, 178]], [1525, [347, 142], [361, 164], [371, 183]], [1526, [350, 145], [360, 162], [369, 181]], [1527, [350, 147], [360, 162], [368, 180]],
+    [1528, [355, 149], [366, 176]], [1529, [358, 152], [363, 171]]]
+  },
+  "fit": { "ctHu": [[1444, 350], [1505, 350], [1512, 220], [1560, 220]], "smoothMm": 0.6, "insideCircleMm": 235.5, "maxTiltRad": 0.05, "lastCtSlice": 1524 },
+  "markPx": 4,
+  "inside": [
+   [[1444, 333, 208]], [[1462, 345, 195]], [[1472, 350, 180]], [[1482, 355, 170]], [[1488, 355, 172]],
+   [[1501, 357, 115], [1501, 360, 150]], [[1507, 357, 105], [1507, 362, 140], [1507, 370, 170]], [[1512, 355, 110], [1512, 365, 160], [1512, 385, 185]],
+   [[1518, 347, 95], [1518, 355, 125], [1518, 365, 165], [1518, 395, 180]], [[1521, 345, 95], [1521, 352, 125], [1521, 365, 165], [1521, 395, 190]],
+   [[1524, 340, 100], [1524, 345, 140]], [[1524, 385, 182], [1524, 415, 200]], [[1527, 340, 100], [1527, 345, 140]], [[1527, 380, 185], [1527, 420, 195]],
+   [[1530, 330, 105], [1530, 345, 140], [1530, 375, 185], [1530, 420, 200]], [[1533, 330, 110], [1533, 350, 150], [1533, 375, 190], [1533, 425, 195]],
+   [[1536, 330, 105], [1536, 355, 150], [1536, 380, 185], [1536, 425, 190]], [[1539, 330, 110], [1539, 355, 150], [1539, 375, 185], [1539, 415, 190]],
+   [[1542, 320, 110], [1542, 350, 125], [1542, 360, 165], [1542, 380, 180]], [[1545, 375, 175]], [[1548, 375, 182]], [[1549, 380, 179]]
+  ],
+  "outside": [
+   [[1530, 395, 130]], [[1533, 400, 125]], [[1536, 405, 130]], [[1539, 410, 130]], [[1542, 405, 125]], [[1545, 410, 125]], [[1545, 337, 165]], [[1548, 405, 125]], [[1548, 335, 155]],
+   [[1551, 400, 120], [1551, 345, 140]], [[1545, 290, 120]], [[1548, 307, 115]], [[1551, 310, 115]], [[1554, 310, 115]], [[1554, 400, 120]]
+  ]
+ },
+ "thresholdHu": 250,
+ "separation": { "markHu": 350, "valleySigmaMm": 0.9, "valleyWeight": 2, "domainHu": 0 },
+ "seeds": {
+  "clavicle": [[1278, 235.5, 170.5]],
+  "scapula": [[1285, 317, 141.5]],
+  "humerus": [[1446, 325, 14]],
+  "ribs-and-spine": [[1411, 306, 132], [1314, 245, 178.5]]
+ },
+ "cuts": [],
+ "join": { "fade": [1436, 1450], "colsTo": 80, "smoothMm": 0.4, "smoothSliceMm": 1.0, "huPerMm": 300, "reachMm": 2, "shaft": [1322, 1450], "shaftHu": 600, "shaftMm": 2,
+  "rings": 100, "ringSliceMm": 6, "softHu": 50, "shaftSmoothMm": 0.6 },
+ "bones": {
+  "clavicle": { "node": "own_clavicle_right", "triangles": 6000, "marrowOpenMm": 2.5, "marrowHu": 100, "marrowSmoothMm": 0.3, "marrowInsetMm": 0.6, "fillSlices": true },
+  "scapula": { "node": "own_scapula_right", "triangles": 16000, "marrowOpenMm": 2.0, "marrowHu": 110, "marrowSmoothMm": 0.45, "marrowInsetMm": 0.6, "sheet": { "ridge": 50, "hu": 130, "edgeHu": 100, "sliceSmoothMm": 1.2, "steepBelow": 1325, "steepVoxels": 6, "steepSkinMm": 0.8, "whiskerMm": 1.0, "whiskerMm3": 60 } },
+  "humerus": { "node": "own_humerus_right", "triangles": 14000, "marrowOpenMm": 4, "marrowAbove": 1322, "fillSlices": true }
+ },
+ "viewTurnDeg": 29.5,
+ "time": {
+  "totalMinutes": 28,
+  "how": "clock time, two sessions: 03:04 to 03:14 on 2026-12-22 (stopped by a signal, lower humerus only) and 22:18 to 22:37 on 2026-12-23, with scripting, machine time and waiting for renders. The three bones were worked in the same passes, so only the total was timed; shares are estimates",
+  "estimatedSharePerBone": { "humerus": 18, "scapula": 7, "clavicle": 3 }
+ },
+ "notes": [
+  "The humerus comes from two sources. The CT gives everything above slice 1436. The CT cuts off the outer side of the elbow, so from slice 1450 down the bone comes from NLM's colour photographs 1444 to 1488 and 1501 to 1556 of the same donor. Between 1436 and 1450 one fades into the other.",
+  "Each photo block was turned and slid as a rigid piece until its bone outline lay on the edge the CT does show. Mean distance 0.51 mm for the upper block and 0.66 mm for the lower one. The shift along the arm, 10.9 mm, was found from the elbow's shape and could be out by about 1 to 2 mm, which would change the humerus length by as much.",
+  "Photographs 1489 to 1500 are not used: slices were lost there. For about 18 mm just above the elbow (CT slices 1473 to 1492) the outline is a straight blend between the two blocks. The CT edge there was not used in the fit and lies 0.40 mm away on average, 0.93 mm for 95 in 100 points. The outer side has no CT to check against.",
+  "The photographed outline is about 0.4 to 0.5 mm inside the CT's outline, because the CT blurs hard bone outward. Neither was rescaled.",
+  "Lower humerus: the inside and outside marks, the brightness limits and the centre line of the thin wall between the elbow hollows were set by eye on the photographs. That wall is drawn 1.65 mm thick; the real one is about 1 mm. A faint ledge of up to about 1 mm runs round the bone just above the hollows, where the brightness limit changes.",
+  "Beside the shaft, brightening near the rim of the scan circle was taken off before the threshold.",
+  "Scapula: the blade is thinner than the scan can show, so where it stays under 250 HU it follows the crest of the faint bright sheet and is about 1.5 mm thick. Its real thickness is not known. Small bumps up to about 0.8 mm and a faint line across the outer border at slice 1325 are left from scan streaks.",
+  "Acromion: a small knob beside the collar bone and thin flakes underneath (slices 1247 to 1256) are kept as scanned. They may be spurs or calcium in the joint capsule.",
+  "She lay with her arm beside her and slightly away from the body. The bones share the frozen leg's position, so they are turned about 30 degrees and are not a standing shoulder. The review pictures turn the camera, not the bones.",
+  "The ribs, sternum and spine are only marked as neighbours. Their own meshes are being built in the other lane, so the overlap check against them is still to do."
+ ],
+ "closeMm": 1.2,
+ "smooth": { "iterations": 30, "passBand": 0.12 },
+ "fieldSigmaMm": 0.25,
+ "contactGapVoxels": 1,
+ "marrow": { "hu": 120, "smoothMm": 0.6, "insetMm": 1 }
+}
