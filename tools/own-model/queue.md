@@ -20,3 +20,8 @@ changing their status here does not let them run unattended.
 | 10 | skull | gated | Suture cuts are drawn, not segmented. Needs Mathew awake | |
 
 Already recorded, not redone: content license and own-model defaults (9ebcece), size variants in games (ddd7849).
+
+Decided by Mathew, 2026-12-24:
+- **Tier C accepted:** T5, T6 (`spine`) and rib 11 (`ribs-sternum`). Explore only, not rebuilt.
+- **Elbow gap accepted:** 1 to 2 mm too wide (`shoulder-arm` to `elbow-forearm`). The humerus is not rebuilt.
+- **Lanes:** keep both worktrees, `queue-lane-a.md` and `queue-lane-b.md` until preview-own-ankle is pushed to main.
