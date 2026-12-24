@@ -3,7 +3,8 @@
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
 (`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`),
 then the whole tibia and fibula (`leg`), then the whole femur with the upper end of the tibia (`thigh-knee`),
-then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`), then the 24 vertebrae of the male donor (`spine`).
+then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`), then the 24 vertebrae of the male donor (`spine`),
+then the 12 right ribs and the sternum of the female donor (`ribs-sternum`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -37,7 +38,10 @@ the thigh's cached femur (`thigh.py`).
 For the spine, set `OWN_MODEL_REGION=spine` and run `spine-ingest.py` in place of `ingest.py`, then `spine.py` in place of `segment.py`, `mesh.py` and `qa.py` (`spine.py log` also prints the repairs).
 It needs no frozen file. It is the **male** donor: his slices are in `raw/male`, and every slice is placed by its own header, because his pixel size changes twice.
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json` and `spine.json`.
+For the ribs and sternum, set `OWN_MODEL_REGION=ribs-sternum` and run `ingest.py`, then `ribs.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs no frozen file. `ribs.py build rib1 rib2` builds only those
+bones, so several runs can share the work. `ribs-tiles.py` draws the labels or the finished surfaces on zoomed CT, and `ribs-check.py` measures the surfaces against the scan. Both change nothing.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json`, `spine.json` and `ribs-sternum.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -202,6 +206,31 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Rough tips or small spurs on lower facets: L1 and L5 left, T12 right, T9 left. The lines at T6/T7, T12/L1 right, L2/L3 left and L5 to sacrum left are the least certain.
 - The arms lay beside the trunk, so dark and bright streaks cross T6 to L1. The scan is averaged there by up to 0.8 mm. Fine detail is lost, and small ridges can be noise.
 - Pose: as he lay on the scan table, leaning about 1.4 degrees. The curves are not those of a standing spine.
-- **Different donor:** do not join these bones to the female pelvis or skull as one body. Ribs (next region of lane B) and shoulder (lane A) still need an overlap check after the lanes are merged, if they are shown together.
+- **Different donor:** do not join these bones to the female pelvis or skull as one body. The ribs and sternum are the female donor too, so they do not go with this spine.
+- The live pilot has none of these bones, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: ribs and sternum, 2026-12-24
+- **Bones:** 14, from the **female** donor. The 12 right ribs, the manubrium, and the body of the sternum with the xiphoid, which are fused in her. Left ribs and rib cartilage are not built.
+- **Time:** 60 minutes by the clock for all 14, scripting and machine time included. Only the total was timed. Estimated shares: rib 4 7, rib 3 6.5, ribs 1 and 2 5 each, every other bone 4.5 or less.
+  An earlier session of about 19 minutes stopped at a usage limit. Its meshes were not used and its time is not counted.
+- **Separation:** a watershed as for the spine. Each shaft marks itself on a smoothed copy. Hand-set lines and small balls mark the heads, necks, front ends, spine, collar bone, shoulder blade and calcified cartilage.
+- **Faint walls:** many walls are fainter than 250 HU. What lies more than 1.8 mm inside a bone's label counts as solid. The front ends of ribs 2 to 12 are thinner still: there the depth is 0.5 mm.
+- **Fixed before the freeze:** the front ends of ribs 2 to 6 and 8 were cut short, by up to about 43 mm along the curve (rib 3), while every mesh check passed. Only finished outlines drawn on the CT showed it. `ribs.py` now also checks how much of each
+  label the mesh leaves out, and fails if half of any 5 mm of height is missing. That check failed the short ribs and passes now.
+- **Mesh checks:** all pass. Closed, one piece, no self-crossing, no overlap (closest gap 1.75 mm, manubrium to body). 56,400 triangles, 265 KB compressed.
+- **Outline check:** the surface sits 0.08 to 0.16 mm (median per bone) from the 250 HU edge, 0.7 mm or less for 95 in 100 points. No such edge within 2 mm: 3 to 11% of points, 16 to 17% on ribs 3 and 4, 18% on the sternal body.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surface 0.09 to 0.16 mm (median), 0.4 mm or less for 95 in 100 points, measured along rays.
+- **Size:** ribs 137 to 300 mm along the curve, rib 6 the longest. Whole sternum 187 mm tall. Each bone is in the provenance file. No reference used: the repo has no sourced values.
+
+## Known limits: ribs and sternum
+- Rib 11: the front end stops at a bright line. The dense tip beyond it, about 10 mm, is read as calcified cartilage and left out, but could be bone. Tier C is proposed and waits for Mathew.
+- Front ends of ribs 2 to 6: they stop at the thin bright plate that closes the marrow. The inner wall may sit up to about 1 mm too deep. Rib 3 has a notch of about 3 mm in the lower corner. Rib 4 keeps a stub of calcified cartilage.
+- Rib 1 runs into its calcified cartilage with no visible line, so its ragged front end is marked by hand.
+- Rib 2: a thin spur about 3 mm long at the tubercle, likely a sliver of the vertebra or noise. Found after the freeze, so not changed.
+- Heads of ribs 6 to 9, 11 and 12 are slightly rough. Ribs 9 to 12 lie in streaks from the arms, and part of the head of rib 12 is closed by a local plug.
+- Sternal body: thin side walls, and small spurs at the rib notches that may be calcified cartilage. So may the short horn at the upper left of the manubrium.
+- Pose: as she lay on the scan table. It is not a standing chest, and it does not follow the frozen pelvis.
+- **Still to do after the lanes are merged:** overlap check against the collar bone and shoulder blade of lane A, the same donor.
 - The live pilot has none of these bones, so there is no side-by-side picture.
 - Nobody with anatomy training has looked at these bones yet.
