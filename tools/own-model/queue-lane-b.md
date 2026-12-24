@@ -5,5 +5,5 @@ unchanged until both lanes are merged. A region is in one lane only. `wrist-hand
 
 | # | Region | Status | Scope | Commit |
 |---|---|---|---|---|
-| 7 | spine | pending | Use the Visible Human MALE: the female donor has six lumbar vertebrae | |
-| 8 | ribs-sternum | pending | Ribs and sternum | |
+| 7 | spine | done | Use the Visible Human MALE: the female donor has six lumbar vertebrae | 84ca844 |
+| 8 | ribs-sternum | done | Ribs and sternum | 468547b |

@@ -12,10 +12,10 @@ changing their status here does not let them run unattended.
 | 2 | leg | done | Right tibia and fibula, full shafts | 190758f |
 | 3 | thigh-knee | done | Right femur, with the proximal tibia plateau region | e9fb75b |
 | 4 | pelvis-hip | done | Pelvis, sacrum and proximal femur | 2fcb778 |
-| 5 | shoulder-arm | pending | Right clavicle, scapula and humerus | |
-| 6 | elbow-forearm | pending | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | |
-| 7 | spine | pending | Use the Visible Human MALE: the female donor has six lumbar vertebrae | |
-| 8 | ribs-sternum | pending | Ribs and sternum | |
+| 5 | shoulder-arm | done | Right clavicle, scapula and humerus | c46efbc |
+| 6 | elbow-forearm | done | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | e784895 |
+| 7 | spine | done | Use the Visible Human MALE: the female donor has six lumbar vertebrae | 84ca844 |
+| 8 | ribs-sternum | done | Ribs and sternum | 468547b |
 | 9 | wrist-hand | gated | Coarse CT, photograph work, elbows cut off. Needs Mathew awake | |
 | 10 | skull | gated | Suture cuts are drawn, not segmented. Needs Mathew awake | |
 
