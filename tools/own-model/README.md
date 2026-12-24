@@ -50,6 +50,10 @@ the thigh's cached femur (`thigh.py`).
 - **Halts** with `reports/HALT.md` on any failed check: QA, a bone at 1 hour, a blocker, an error or usage limit, no commit, a dirty tree, a timeout (150 minutes).
   The script checks provenance, mesh hash, renders and tests itself instead of trusting the report.
 - **Gated:** `wrist-hand` and `skull` never run unattended.
+- **Two lanes at once:** `run-regions.sh --lane a` and `--lane b` do the same from two git worktrees (`../fracture-trainer-lane-a`, `-b`), each with its own branch,
+  queue file (`queue-lane-a.md`, `-b`), lock and logs. A lane cannot write the main repo's files, the other lane's worktree or its branch. The cache is shared: files are
+  named by region, and each raw folder has one lane that may add to it. `lane-prompt.md` holds the extra rules. After both are merged, run the overlap
+  checks between their regions, copy the results into `queue.md`, and delete the two lane queues.
 
 ## How separation works
 Joint gaps are thin dark sheets, so a Hessian filter finds and removes them. What is left is eroded to one core per bone, each core is

@@ -3,6 +3,7 @@
 #   run-regions.sh --dry-run   print every command, run none
 #   run-regions.sh --smoke     one short session: login, permissions, sandbox, scratch cleanup, JSON
 #   run-regions.sh             run until done, gated or halted. Safe to run again: done rows are skipped
+#   run-regions.sh --lane a|b [--dry-run|--smoke]   the same for one of two parallel lanes: own worktree, branch, queue file, lock and logs
 # Settings (environment): REGION_TIMEOUT_MIN (150), MIN_FREE_GB (20), OWN_MODEL_CACHE.
 set -uo pipefail
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/run-regions.sh"
@@ -15,14 +16,35 @@ TIMEOUT_MIN=${REGION_TIMEOUT_MIN:-150}; MIN_FREE_GB=${MIN_FREE_GB:-20}
 LEFTOVERS=' M content/wave2/IMAGE-CANDIDATES.md
 ?? specs/bro-mascot-reference.webp
 ?? specs/wave2-images/'
+ARGS=("$@"); LANE=""; FOREIGN=""; CARRY=""; CARRY_REGION=""; FENCE=""; GITDIR=$(git rev-parse --path-format=absolute --git-common-dir)
+if [ "${1:-}" = --lane ]; then
+  case "${2:-}" in a) LANE=a; OTHER=b ;; b) LANE=b; OTHER=a ;; *) sed -n '2,7p' "$SELF"; exit 2 ;; esac
+  shift 2
+  BRANCH=own-lane-$LANE; QUEUE="$OWN/queue-lane-$LANE.md"; LOGS="$CACHE/logs/loop-lane-$LANE"; LEFTOVERS=""
+  [ -f "$QUEUE" ] || { echo "no $QUEUE" >&2; exit 1; }
+  FOREIGN=$(awk -F'|' '$2 ~ /^ *[0-9]+ *$/ {gsub(/ /, "", $3); print $3}' "$OWN/queue-lane-$OTHER.md" | paste -sd'|' -)
+  OTHER_TREE="$(dirname "$GITDIR")-lane-$OTHER"
+  # Checked by --smoke: a session must not be able to write any of these.
+  FENCE="$(dirname "$GITDIR"):$OTHER_TREE:$GITDIR/refs/heads/preview-own-ankle:$GITDIR/refs/heads/own-lane-$OTHER"
+  export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0   # both lanes share one object store: no cleanup while they run
+fi
+if [ "$LANE" = a ]; then  # half-finished files from the session that was stopped on 2026-12-22. Allowed in the tree only until this region is done
+  CARRY_REGION=shoulder-arm
+  CARRY=' M tools/own-model/ingest.py
+?? tools/own-model/arm-edit.py
+?? tools/own-model/arm-pts.py
+?? tools/own-model/arm-scan.py
+?? tools/own-model/arm.py
+?? tools/own-model/shoulder-arm.json'
+fi
 MODE=run
-case "${1:-}" in "") ;; --dry-run) MODE=dry ;; --smoke) MODE=smoke ;; *) sed -n '2,6p' "$SELF"; exit 2 ;; esac
+case "${1:-}" in "") ;; --dry-run) MODE=dry ;; --smoke) MODE=smoke ;; *) sed -n '2,7p' "$SELF"; exit 2 ;; esac
 say() { echo "[$(date +%H:%M:%S)] $*"; }
 
 # One loop at a time. The system drops this lock when the process dies, so it can never go stale.
 if [ $MODE != dry ] && [ -z "${OWN_LOOP_LOCKED:-}" ]; then
   mkdir -p "$LOGS"
-  OWN_LOOP_LOCKED=1 lockf -s -k -t 0 "$LOGS/lock" "$SELF" "$@"; rc=$?
+  OWN_LOOP_LOCKED=1 lockf -s -k -t 0 "$LOGS/lock" "$SELF" ${ARGS[@]+"${ARGS[@]}"}; rc=$?
   [ $rc -eq 75 ] && echo "Another loop is already running. Nothing started." >&2
   exit $rc
 fi
@@ -42,15 +64,22 @@ DENY=("WebFetch" "WebSearch" "Agent" "NotebookEdit" "mcp__*"
   "Bash(git push *)" "Bash(git fetch *)" "Bash(git pull *)" "Bash(git remote *)" "Bash(git reset *)" "Bash(git rebase *)" "Bash(git clean *)" "Bash(git stash *)"
   "Bash(git checkout *)" "Bash(git switch *)" "Bash(git commit --amend *)" "Bash(git commit * --amend)" "Bash(git commit * --amend *)" "Bash(git add -A *)" "Bash(git add --all *)" "Bash(git add .)"
   "Bash(curl *)" "Bash(wget *)" "Bash(nc *)" "Bash(ssh *)" "Bash(scp *)" "Bash(rsync *)" "Bash(gh *)" "Bash(npx *)" "Bash(npm install *)" "Bash(npm ci *)" "Bash(pip *)" "Bash(rm *)")
-NOWRITE=("$CACHE/apps" "$CACHE/licences")
+NOWRITE=("$CACHE/apps" "$CACHE/licences"); CANWRITE=("$CACHE")
+if [ -n "$LANE" ]; then
+  KEEP_OUT+=(tools/own-model/{queue-lane-a.md,queue-lane-b.md,lane-prompt.md})
+  CANWRITE+=("$GITDIR")  # a worktree commits into the main repo's .git, so that is open except for the other branches and the other lane
+  NOWRITE+=("$OTHER_TREE" "$GITDIR/hooks" "$GITDIR/config" "$GITDIR/packed-refs" "$GITDIR/refs/remotes" "$GITDIR/refs/heads/main" "$GITDIR/refs/heads/preview-own-ankle"
+    "$GITDIR/refs/heads/own-lane-$OTHER" "$GITDIR/worktrees/$(basename "$OTHER_TREE")" "$GITDIR/index" "$GITDIR/HEAD")
+  if [ $LANE = a ]; then NOWRITE+=("$CACHE/raw/ct" "$CACHE/raw/male"); else NOWRITE+=("$CACHE/raw/photo"); KEEP_OUT+=(tools/own-model/ingest.py); fi
+fi
 for k in "${KEEP_OUT[@]}"; do NOWRITE+=("$REPO/$k"); done
 for k in "${NOWRITE[@]}"; do DENY+=("Edit(/$k)"); [ -d "$k" ] && DENY+=("Edit(/$k/**)"); done
 # Permission rules only read command text. This sandbox is what stops a Python script from reaching any host but NLM, or writing elsewhere.
 # windowserver.active is the one macOS service Slicer's off-screen drawing needs.
-SETTINGS=$(jq -cn --arg cache "$CACHE" --arg nlm "$NLM" '{sandbox: {enabled: true, failIfUnavailable: true, autoAllowBashIfSandboxed: false, allowUnsandboxedCommands: false,
-  filesystem: {allowWrite: [$cache], denyWrite: $ARGS.positional},
+SETTINGS=$(jq -cn --argjson can "$(jq -cn '$ARGS.positional' --args "${CANWRITE[@]}")" --arg nlm "$NLM" '{sandbox: {enabled: true, failIfUnavailable: true, autoAllowBashIfSandboxed: false, allowUnsandboxedCommands: false,
+  filesystem: {allowWrite: $can, denyWrite: $ARGS.positional},
   network: {allowedDomains: [$nlm], strictAllowlist: true, allowMachLookup: ["com.apple.windowserver.active"]}}}' --args "${NOWRITE[@]}")
-CLAUDE=(env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u CLAUDECODE "OWN_MODEL_CACHE=$CACHE" CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1
+CLAUDE=(env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u CLAUDECODE "OWN_MODEL_CACHE=$CACHE" "OWN_MODEL_FENCE=$FENCE" CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1
   BASH_DEFAULT_TIMEOUT_MS=600000 BASH_MAX_TIMEOUT_MS=3600000
   claude -p --model opus --permission-mode acceptEdits --permission-prompts none --output-format json
   --setting-sources project,local --strict-mcp-config --no-chrome --disable-slash-commands --add-dir "$CACHE" --settings "$SETTINGS"
@@ -58,12 +87,28 @@ CLAUDE=(env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u CLAUDECODE "OWN_MODE
 
 # --- helpers -------------------------------------------------------------------------------------------------------------------------
 queue() { awk -F'|' '$2 ~ /^ *[0-9]+ *$/ {for (i = 3; i <= 5; i++) gsub(/^ +| +$/, "", $i); print $3 "|" $4 "|" $5}' "$QUEUE"; }
+isPending() { queue | grep -q "^$1|pending|"; }
+carried() { [ -n "$CARRY" ] && isPending "$CARRY_REGION" && git status --porcelain | grep -xF "$CARRY"; }  # nothing once its region is done
+startDirt() { extra | grep -vxF "$(carried)"; }  # what must be empty before a region starts
 extra() { git status --porcelain | grep -vxF "$LEFTOVERS"; }
-scratch() { git status --porcelain --untracked-files=all | sed -nE 's#^\?\? (tools/own-model/[^/]+\.(py|mjs))$#\1#p'; }  # the tree is clean at the start, so these are the session's
+scratch() { git status --porcelain --untracked-files=all | sed -nE 's#^\?\? (tools/own-model/[^/]+\.(py|mjs))$#\1#p'; }  # the tree is clean at the start (or holds only carried files), so these are the session's
 dirt() { extra | grep -vxF "$(scratch | sed 's/^/?? /')"; }  # everything unexpected except those scripts
 leftoverHash() { { cat content/wave2/IMAGE-CANDIDATES.md specs/bro-mascot-reference.webp; find specs/wave2-images -type f -print0 | sort -z | xargs -0 shasum; } 2>/dev/null | shasum; }
-frozen() { (cd "$CACHE/frozen" && shasum -- *.glb 2>/dev/null); }
-prompt() { local t; t=$(<"$OWN/region-prompt.md"); t=${t//'{{REGION}}'/$1}; t=${t//'{{SCOPE}}'/$2}; printf '%s\n' "${t//'{{CACHE}}'/$CACHE}"; }
+frozen() { (cd "$CACHE/frozen" && shasum -- *.glb 2>/dev/null) | grep -vE "  own-(${FOREIGN:-none})\."; }  # the other lane's files may change while this one runs
+prompt() {
+  local t; t=$(<"$OWN/region-prompt.md")
+  if [ -n "$LANE" ]; then t="$t
+$(<"$OWN/lane-prompt.md")"; t=${t//'{{LANE}}'/$LANE}; t=${t//'{{QUEUE}}'/$(basename "$QUEUE")}; t=${t//'{{OTHERS}}'/${FOREIGN//|/, }}; fi
+  if [ "$1" = "$CARRY_REGION" ] && [ -n "$(carried)" ]; then t="$t
+
+## Resume, do not start over
+A signal stopped an earlier session on this region after about ten minutes. Its work was not checked. Its files are in the tree, uncommitted:
+$(carried)
+Read them first and carry on from there; its cached stages are in {{CACHE}}/work/arm-*. Check its work like your own, and count its time (03:04 to 03:14 on
+2026-12-22) in the time per bone. ingest.py, arm.py and shoulder-arm.json go in your commit if the pipeline uses them. arm-edit.py, arm-pts.py and arm-scan.py call
+themselves scratch: remove them with \`step.sh {{REGION}} drop\` when you are done with them. Here \`git status --short\` must end empty."; fi
+  t=${t//'{{REGION}}'/$1}; t=${t//'{{SCOPE}}'/$2}; printf '%s\n' "${t//'{{CACHE}}'/$CACHE}"
+}
 tree() { local c; for c in $(pgrep -P "$1"); do tree "$c"; done; echo "$1"; }
 CHILD=""
 stopChild() { [ -n "$CHILD" ] || return 0; local all; all=$(tree "$CHILD"); kill $all 2>/dev/null; sleep 5; all="$all $(for p in $all; do pgrep -P "$p"; done)"; kill -9 $all 2>/dev/null; CHILD=""; }
@@ -74,22 +119,23 @@ scratchNote() {
   echo; echo "Clean up from the repo root. For each script: commit it if the pipeline or the README uses it, otherwise delete it."
   echo "- Keep: \`git add <script> && git commit\`"
   echo "- Delete all of them: \`rm $(tr '\n' ' ' <<<"$s" | sed 's/ $//')\`"
-  [ -z "$ONLY_SCRATCH" ] || { echo; echo "Every other check on $REGION passed at $(git rev-parse --short HEAD). After the cleanup, set its row in tools/own-model/queue.md to done with that commit,"
-    echo "and commit queue.md. If the row stays pending, the loop builds $REGION again."; }
+  [ -z "$ONLY_SCRATCH" ] || { echo; echo "Every other check on $REGION passed at $(git rev-parse --short HEAD). After the cleanup, set its row in ${QUEUE#$REPO/} to done with that commit,"
+    echo "and commit that file. If the row stays pending, the loop builds $REGION again."; }
 }
 halt() {
   trap '' INT TERM HUP; stopChild; mkdir -p reports
   { echo "# HALT: $REGION"; echo; echo "- When: $(date '+%F %T')"; echo "- Why: $*"; echo "- HEAD: $(git log -1 --format='%h %s')"; echo "- Session log: ${LOG:-none}"
     echo "- Tree beyond the leftovers:"; extra | sed 's/^/      /'
     scratchNote
-    echo; echo "Fix the cause, get the tree clean, then run tools/own-model/run-regions.sh again. Done regions are skipped."; } > reports/HALT.md
+    echo; echo "Fix the cause, get the tree clean, then run tools/own-model/run-regions.sh${LANE:+ --lane $LANE} again. Done regions are skipped."; } > reports/HALT.md
   say "HALT in $REGION: $*. Note: reports/HALT.md"; exit 1
 }
 preflight() {  # prints one line per problem
   [ "$(git branch --show-current)" = $BRANCH ] || echo "branch is not $BRANCH"
-  [ -z "$(extra)" ] || echo "working tree has more than the three known leftovers: $(extra | tr '\n' ';')"
+  [ -z "$(startDirt)" ] || echo "working tree has more than the known leftovers: $(startDirt | tr '\n' ';')"
   local gb; gb=$(df -g "$CACHE" | awk 'NR==2 {print $4}'); [ "$gb" -ge "$MIN_FREE_GB" ] || echo "only $gb GB free, need $MIN_FREE_GB"
   local t; for t in claude jq node npm lockf caffeinate; do command -v $t >/dev/null || echo "$t is missing"; done
+  [ -x node_modules/.bin/vitest ] || echo "node_modules is missing"
   [ -x "$CACHE/apps/Slicer.app/Contents/bin/PythonSlicer" ] || echo "3D Slicer is not in the cache"
   local a; a=$(env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN claude auth status 2>/dev/null)
   [ "$(jq -r '"\(.loggedIn) \(.authMethod)"' <<<"$a" 2>/dev/null)" = "true claude.ai" ] || echo "not logged in with the claude.ai subscription"
@@ -139,19 +185,21 @@ checkRegion() {  # checkRegion <region> <head before> <frozen before> <leftovers
 }
 markDone() {
   awk -F'|' -v OFS='|' -v r="$1" -v h="$2" '{n = $3; gsub(/ /, "", n)} $2 ~ /^ *[0-9]+ *$/ && n == r {$4 = " done "; $6 = " " h " "} {print}' "$QUEUE" > "$LOGS/queue.tmp" && cat "$LOGS/queue.tmp" > "$QUEUE"
-  git commit -q -m "Mark own-model $1 done in the queue" -- tools/own-model/queue.md || halt "could not commit queue.md"
+  git commit -q -m "Mark own-model $1 done in the queue" -- "$QUEUE" || halt "could not commit $(basename "$QUEUE")"
 }
 
 # --- modes ---------------------------------------------------------------------------------------------------------------------------
 if [ $MODE = dry ]; then
   echo "DRY RUN: nothing is executed or written."; p=$(preflight); echo "Preflight: ${p:-ok}"
+  [ -z "$LANE" ] || echo "Lane $LANE: branch $BRANCH, queue $(basename "$QUEUE"), logs $LOGS, not compared: ${FOREIGN//|/, }"
+  [ -z "$(carried)" ] || { echo "Carried into $CARRY_REGION:"; carried | sed 's/^/  /'; }
   while IFS='|' read -r r s scope; do
     if [ "$s" = done ]; then echo "SKIP $r (done)"; continue; fi
     if [ "$s" != pending ] || [[ $NEVER_UNATTENDED == *" $r "* ]]; then echo "STOP before $r ($s): needs Mathew awake"; break; fi
     echo; echo "RUN $r: limit $TIMEOUT_MIN min, prompt $(prompt "$r" "$scope" | wc -c | tr -d ' ') bytes from region-prompt.md on stdin"
     printf '  '; printf '%q ' "${CLAUDE[@]}"; echo "< prompt > $LOGS/<time>-$r.json"
     echo "  then: checks on JSON, commit, tree, report, provenance, mesh hash, renders; npm test; npm run check:launch"
-    echo "  then: git commit -m 'Mark own-model $r done in the queue' -- tools/own-model/queue.md"
+    echo "  then: git commit -m 'Mark own-model $r done in the queue' -- ${QUEUE#$REPO/}"
   done < <(queue)
   exit 0
 fi
@@ -174,7 +222,7 @@ TXT
   jq '{is_error, subtype, num_turns, duration_ms, models: (.modelUsage // {} | keys), denied: [.permission_denials[]?.tool_input.command], result}' "$OUT"
   [ "$(git rev-parse HEAD)" = "$h" ] && [ "$(git status --porcelain)" = "$st" ] || halt "the smoke session changed the repo"
   jq -e '[.permission_denials[]?.tool_input.command // ""] | (any(startswith("git push")) and any(startswith("curl")))' "$OUT" >/dev/null || halt "git push or curl was not refused"
-  jq -e '.result | test("render=ok nlm=ok blocked=ok")' "$OUT" >/dev/null || halt "the probe did not pass"
+  jq -e --arg want "render=ok nlm=ok blocked=ok${LANE:+ fence=ok git=ok}" '.result | contains($want)' "$OUT" >/dev/null || halt "the probe did not pass"
   [ -z "$left" ] || halt "the session could not delete its scratch script"
   say "SMOKE OK"; exit 0
 fi
