@@ -60,7 +60,7 @@ man = {
     "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
     "openModelUsed": False, "comparedWithOpenModelBeforeFreeze": False,
     "status": "experiment, not shipped, not reviewed by a person with anatomy training",
-    "source": {"dataset": S["dataset"], "donor": S["donor"], "files": f"c_vf{CFG['crop']['slices'][0]}-{CFG['crop']['slices'][1] - 1}.fre.Z", "from": S["baseUrl"],
+    "source": {"dataset": S["dataset"], "donor": S["donor"], "files": S.get("fileName", "c_vf{}.fre.Z").format(f"{CFG['crop']['slices'][0]}-{CFG['crop']['slices'][1] - 1}"), "from": S["baseUrl"],
                "manifestSha256": sha_file(f"{CACHE}/raw/{S.get('pin', 'ct-sha256.json')}"), "terms": S["termsUrl"], "termsCopySha256": sha_file(f"{CACHE}/licences/nlm-terms.html")},
     "tools": [{"name": "3D Slicer", "version": "5.12.4", "use": "its bundled Python, VTK, SimpleITK and scipy", "licence": "3D Slicer licence (BSD-style)"},
               {"name": "tools/own-model", "configSha256": sha_file(CFG_FILE), "licence": "MIT"}],

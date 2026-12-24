@@ -1,0 +1,1215 @@
+{
+ "file": "own-spine.806fcc3b82.glb",
+ "sha256": "806fcc3b8221b9016e5416f44d283f4caa4d402afc87769031669fb962331726",
+ "bytes": 1385848,
+ "frozen": "2026-12-23",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Male, frozen CT",
+  "donor": "Visible Human Male (male, 38 years)",
+  "files": "c_vm1140-1810.fro.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Male-Images/radiological/frozenCT/",
+  "manifestSha256": "7730a1d3031ebaacd0cc074f9f761e0d92d8cfa231f909dec754c14db84bdb22",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "ae2f21ffec8289f773975d59c79befdbac0d8929eb6c07830e852b27b249ff09",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 468,
+  "cuts": []
+ },
+ "tierC": {
+  "t5, t6": "Proposed, waits for Mathew. Uncertain labels at the left facet joint: at slices 1384 to 1387 a few millimetres of the upper facet of T6 are given to T5, because the gap is lost in streaks. Found in the last look, after the freeze, so it was not changed."
+ },
+ "time": {
+  "totalMinutes": 59,
+  "how": "clock time from the start of the session (22:19) to the last mesh check before the freeze (23:18), all 24 vertebrae together, with the download, scripting, machine time and looking at pictures. They were worked in the same passes, so only the total was timed; shares are estimates from how many problems each bone had",
+  "estimatedSharePerBone": {
+   "c1": 6,
+   "l5": 6,
+   "t6": 5,
+   "c7": 4,
+   "t7": 4,
+   "t2": 3,
+   "t3": 3,
+   "t4": 3,
+   "t5": 3,
+   "t10": 3,
+   "l2": 3,
+   "c6": 2,
+   "t12": 2,
+   "l1": 2,
+   "l3": 2,
+   "c2": 1,
+   "c3": 1,
+   "c4": 1,
+   "c5": 1,
+   "t1": 0.8,
+   "t8": 0.8,
+   "t9": 0.8,
+   "t11": 0.8,
+   "l4": 0.8
+  }
+ },
+ "notes": [
+  "This is the male donor. Every other region frozen so far is the female donor, so do not join these vertebrae to her pelvis or skull as one body.",
+  "The sacrum, skull, ribs and hip bones of this donor are only marked as neighbours. They are not built and nothing is checked against them.",
+  "The donor lay on his back and leaned about 1.4 degrees to one side. The curves of the column are those of the scan table, not of a standing spine.",
+  "File c_vm1260 is an exact copy of c_vm1259 on the server, so that slice is interpolated from its neighbours. It crosses C6 and C7.",
+  "File c_vm1295 is stored 8 pixels (7.5 mm) to one side. It is moved back, which makes it match its neighbours as well as any other slice. It crosses T1 and T2.",
+  "The arms lay beside the trunk and cause dark and bright streaks from about T6 to L1. The scan is averaged by up to 0.8 mm across the streaks, so fine detail is lost there and small ridges on those bones can be noise.",
+  "Facet joints: where the gap fades, the line between two vertebrae rests on seed points set by hand on both sides. The least clear ones are T6/T7, T12/L1 right, L2/L3 left and L5 to sacrum left.",
+  "Marrow of a few thin transverse processes (C6, C7, T2, T3, T4, T6, L5) opened to the outside through walls too thin to see. Those spots are closed inside hand-set balls (plugs), nowhere else.",
+  "C3: the front bar of the right foramen is fainter than the threshold, so that foramen is open in the mesh. It is likely closed in life.",
+  "T2: both transverse processes have a notch near the tip, where the front wall is fainter than the threshold. They are likely solid in life. T6 has a pit about 4 mm wide in the left pedicle and a split left transverse process tip, likely for the same reason.",
+  "Rough facet tips or small spurs left by the hand-seeded lines: L1 lower left, L5 lower left, T12 lower right, T9 lower left.",
+  "C1: small sharp ridges on the front rim of the right upper joint surface may be leftovers of the line drawn against the skull.",
+  "Left and right: the scan header gives the donor's left as +x. The liver is on the other side and the tip of the heart on this side, which agrees."
+ ],
+ "pose": [
+  "all 24 vertebrae moved as one block, by a shift only: slice 1752, row 52, col 72 (the middle of the L5 body) is the origin",
+  "x is the donor's left, y is up along the scan table, z is front. The donor lay on his back, so the curves are not those of a standing spine"
+ ],
+ "bones": [
+  {
+   "id": "c1",
+   "side": "midline",
+   "node": "vertebra_c1",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "50babce0accbd396",
+   "repairs": [
+    "dropped 3 loose pieces, 0.00 ml in all",
+    "closing 1.0 mm and filling marrow added 1.38 ml",
+    "thin wall: 0.01 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.26 ml taken off",
+    "smoothing moved points by 0.139 mm on average, 0.39 mm at most; volume 14.31 -> 14.30 ml",
+    "simplified 75984 -> 3200 triangles; error 0.035 mm mean, 0.20 mm max"
+   ]
+  },
+  {
+   "id": "c2",
+   "side": "midline",
+   "node": "vertebra_c2",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "523a9fbcdddd3f6b",
+   "repairs": [
+    "dropped 8 loose pieces, 0.59 ml in all",
+    "closing 1.0 mm and filling marrow added 1.42 ml",
+    "thin wall: 0.00 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.12 ml taken off",
+    "smoothing moved points by 0.138 mm on average, 0.36 mm at most; volume 19.06 -> 19.04 ml",
+    "simplified 78920 -> 3600 triangles; error 0.029 mm mean, 0.16 mm max"
+   ]
+  },
+  {
+   "id": "c3",
+   "side": "midline",
+   "node": "vertebra_c3",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "f133b6a439d4322d",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all",
+    "closing 1.0 mm and filling marrow added 0.63 ml",
+    "thin wall: 0.00 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.11 ml taken off",
+    "smoothing moved points by 0.138 mm on average, 0.40 mm at most; volume 12.69 -> 12.68 ml",
+    "simplified 62948 -> 3200 triangles; error 0.029 mm mean, 0.18 mm max"
+   ]
+  },
+  {
+   "id": "c4",
+   "side": "midline",
+   "node": "vertebra_c4",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "dc72dcae8c1f34e7",
+   "repairs": [
+    "dropped 22 loose pieces, 0.75 ml in all",
+    "closing 1.0 mm and filling marrow added 0.35 ml",
+    "thin wall: 0.00 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.11 ml taken off",
+    "smoothing moved points by 0.137 mm on average, 0.36 mm at most; volume 13.07 -> 13.06 ml",
+    "simplified 66268 -> 3200 triangles; error 0.030 mm mean, 0.19 mm max"
+   ]
+  },
+  {
+   "id": "c5",
+   "side": "midline",
+   "node": "vertebra_c5",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "940049572b8d353b",
+   "repairs": [
+    "dropped 0 loose pieces, 0.00 ml in all",
+    "closing 1.0 mm and filling marrow added 0.45 ml",
+    "thin wall: 0.00 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.10 ml taken off",
+    "smoothing moved points by 0.139 mm on average, 0.37 mm at most; volume 12.92 -> 12.91 ml",
+    "simplified 69004 -> 3200 triangles; error 0.032 mm mean, 0.18 mm max"
+   ]
+  },
+  {
+   "id": "c6",
+   "side": "midline",
+   "node": "vertebra_c6",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "4933a8b63b788f48",
+   "repairs": [
+    "dropped 3 loose pieces, 0.00 ml in all",
+    "closing 1.0 mm and filling marrow added 1.28 ml",
+    "thin wall: 0.00 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.15 ml taken off",
+    "smoothing moved points by 0.140 mm on average, 0.39 mm at most; volume 14.61 -> 14.59 ml",
+    "simplified 78516 -> 3200 triangles; error 0.034 mm mean, 0.22 mm max"
+   ]
+  },
+  {
+   "id": "c7",
+   "side": "midline",
+   "node": "vertebra_c7",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "fd84d1d21a0f2818",
+   "repairs": [
+    "dropped 8 loose pieces, 0.01 ml in all",
+    "closing 1.0 mm and filling marrow added 2.47 ml",
+    "thin wall: 0.15 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.18 ml taken off",
+    "smoothing moved points by 0.142 mm on average, 0.38 mm at most; volume 17.86 -> 17.84 ml",
+    "simplified 84388 -> 3200 triangles; error 0.032 mm mean, 0.22 mm max"
+   ]
+  },
+  {
+   "id": "t1",
+   "side": "midline",
+   "node": "vertebra_t1",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "1669e69d2ec4823f",
+   "repairs": [
+    "dropped 20 loose pieces, 0.02 ml in all",
+    "closing 1.0 mm and filling marrow added 2.71 ml",
+    "thin wall: 2.23 ml filled from the 130 HU copy, set in 1.0 mm",
+    "clearance beside neighbours: 0.17 ml taken off",
+    "smoothing moved points by 0.140 mm on average, 0.37 mm at most; volume 23.42 -> 23.40 ml",
+    "simplified 95152 -> 3000 triangles; error 0.041 mm mean, 0.31 mm max"
+   ]
+  },
+  {
+   "id": "t2",
+   "side": "midline",
+   "node": "vertebra_t2",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "45eac8d6057ec539",
+   "repairs": [
+    "dropped 4 loose pieces, 0.00 ml in all",
+    "closing 1.2 mm and filling marrow added 2.43 ml",
+    "thin wall: 4.36 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.23 ml",
+    "clearance beside neighbours: 0.16 ml taken off",
+    "smoothing moved points by 0.142 mm on average, 0.39 mm at most; volume 22.08 -> 22.07 ml",
+    "simplified 91544 -> 3000 triangles; error 0.037 mm mean, 0.24 mm max"
+   ]
+  },
+  {
+   "id": "t3",
+   "side": "midline",
+   "node": "vertebra_t3",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "c7e7b8ffaa1296bc",
+   "repairs": [
+    "dropped 19 loose pieces, 0.03 ml in all",
+    "closing 1.2 mm and filling marrow added 3.00 ml",
+    "thin wall: 4.95 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.12 ml",
+    "clearance beside neighbours: 0.20 ml taken off",
+    "smoothing moved points by 0.141 mm on average, 0.37 mm at most; volume 23.68 -> 23.66 ml",
+    "simplified 96892 -> 3000 triangles; error 0.039 mm mean, 0.25 mm max"
+   ]
+  },
+  {
+   "id": "t4",
+   "side": "midline",
+   "node": "vertebra_t4",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "8c936bf2e2837fcb",
+   "repairs": [
+    "dropped 22 loose pieces, 0.18 ml in all",
+    "closing 1.2 mm and filling marrow added 2.70 ml",
+    "thin wall: 6.39 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.14 ml",
+    "clearance beside neighbours: 0.23 ml taken off",
+    "smoothing moved points by 0.141 mm on average, 0.38 mm at most; volume 25.19 -> 25.17 ml",
+    "simplified 99908 -> 3000 triangles; error 0.040 mm mean, 0.27 mm max"
+   ]
+  },
+  {
+   "id": "t5",
+   "side": "midline",
+   "node": "vertebra_t5",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "e8661bb42b5036b8",
+   "repairs": [
+    "dropped 22 loose pieces, 0.21 ml in all",
+    "closing 1.2 mm and filling marrow added 2.13 ml",
+    "thin wall: 7.49 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.19 ml",
+    "clearance beside neighbours: 0.20 ml taken off",
+    "smoothing moved points by 0.140 mm on average, 0.38 mm at most; volume 26.62 -> 26.61 ml",
+    "simplified 100324 -> 3200 triangles; error 0.041 mm mean, 0.28 mm max"
+   ]
+  },
+  {
+   "id": "t6",
+   "side": "midline",
+   "node": "vertebra_t6",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "fcd43f9bdb82078f",
+   "repairs": [
+    "dropped 18 loose pieces, 0.02 ml in all",
+    "closing 1.2 mm and filling marrow added 2.36 ml",
+    "thin wall: 8.04 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.17 ml",
+    "clearance beside neighbours: 0.27 ml taken off",
+    "smoothing moved points by 0.138 mm on average, 0.40 mm at most; volume 29.06 -> 29.04 ml",
+    "simplified 105128 -> 3000 triangles; error 0.044 mm mean, 0.36 mm max"
+   ]
+  },
+  {
+   "id": "t7",
+   "side": "midline",
+   "node": "vertebra_t7",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "b9ad75bf2459902d",
+   "repairs": [
+    "dropped 13 loose pieces, 0.01 ml in all",
+    "closing 1.2 mm and filling marrow added 3.37 ml",
+    "thin wall: 7.62 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.19 ml",
+    "clearance beside neighbours: 0.22 ml taken off",
+    "smoothing moved points by 0.137 mm on average, 0.38 mm at most; volume 33.52 -> 33.50 ml",
+    "simplified 114612 -> 3000 triangles; error 0.047 mm mean, 0.28 mm max"
+   ]
+  },
+  {
+   "id": "t8",
+   "side": "midline",
+   "node": "vertebra_t8",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "efdba9a61cf6f836",
+   "repairs": [
+    "dropped 21 loose pieces, 0.38 ml in all",
+    "closing 1.2 mm and filling marrow added 3.06 ml",
+    "thin wall: 8.21 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.13 ml",
+    "clearance beside neighbours: 0.18 ml taken off",
+    "smoothing moved points by 0.134 mm on average, 0.37 mm at most; volume 35.37 -> 35.35 ml",
+    "simplified 114812 -> 3000 triangles; error 0.045 mm mean, 0.27 mm max"
+   ]
+  },
+  {
+   "id": "t9",
+   "side": "midline",
+   "node": "vertebra_t9",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "aea48b35fb3ca99b",
+   "repairs": [
+    "dropped 20 loose pieces, 0.03 ml in all",
+    "closing 1.2 mm and filling marrow added 4.01 ml",
+    "thin wall: 8.41 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.11 ml",
+    "clearance beside neighbours: 0.23 ml taken off",
+    "smoothing moved points by 0.135 mm on average, 0.37 mm at most; volume 38.22 -> 38.20 ml",
+    "simplified 119624 -> 3000 triangles; error 0.048 mm mean, 0.32 mm max"
+   ]
+  },
+  {
+   "id": "t10",
+   "side": "midline",
+   "node": "vertebra_t10",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "433cbfb7f9836565",
+   "repairs": [
+    "dropped 24 loose pieces, 0.04 ml in all",
+    "closing 1.2 mm and filling marrow added 6.57 ml",
+    "thin wall: 6.52 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.14 ml",
+    "clearance beside neighbours: 0.31 ml taken off",
+    "smoothing moved points by 0.135 mm on average, 0.41 mm at most; volume 41.89 -> 41.87 ml",
+    "simplified 127028 -> 3000 triangles; error 0.052 mm mean, 0.31 mm max"
+   ]
+  },
+  {
+   "id": "t11",
+   "side": "midline",
+   "node": "vertebra_t11",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "a69910b2ffc9d5e9",
+   "repairs": [
+    "dropped 25 loose pieces, 0.08 ml in all",
+    "closing 1.2 mm and filling marrow added 7.41 ml",
+    "thin wall: 8.77 ml filled from the 140 HU copy, set in 0.6 mm",
+    "spikes thinner than about 1.2 mm removed: 0.11 ml",
+    "clearance beside neighbours: 0.20 ml taken off",
+    "smoothing moved points by 0.134 mm on average, 0.38 mm at most; volume 46.16 -> 46.14 ml",
+    "simplified 128464 -> 3000 triangles; error 0.050 mm mean, 0.33 mm max"
+   ]
+  },
+  {
+   "id": "t12",
+   "side": "midline",
+   "node": "vertebra_t12",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "97f5f37b58f2722e",
+   "repairs": [
+    "dropped 74 loose pieces, 0.11 ml in all",
+    "closing 1.2 mm and filling marrow added 8.95 ml",
+    "thin wall: 8.70 ml filled from the 140 HU copy, set in 0.7 mm",
+    "spikes thinner than about 0.6 mm removed: 0.00 ml",
+    "clearance beside neighbours: 0.20 ml taken off",
+    "smoothing moved points by 0.132 mm on average, 0.41 mm at most; volume 50.56 -> 50.53 ml",
+    "simplified 135916 -> 3000 triangles; error 0.057 mm mean, 0.37 mm max"
+   ]
+  },
+  {
+   "id": "l1",
+   "side": "midline",
+   "node": "vertebra_l1",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "34eb06eb2a240a86",
+   "repairs": [
+    "dropped 48 loose pieces, 0.06 ml in all",
+    "closing 1.2 mm and filling marrow added 4.74 ml",
+    "thin wall: 16.45 ml filled from the 140 HU copy, set in 0.7 mm",
+    "spikes thinner than about 0.6 mm removed: 0.01 ml",
+    "clearance beside neighbours: 0.31 ml taken off",
+    "smoothing moved points by 0.133 mm on average, 0.37 mm at most; volume 61.70 -> 61.66 ml",
+    "simplified 167020 -> 3400 triangles; error 0.055 mm mean, 0.40 mm max"
+   ]
+  },
+  {
+   "id": "l2",
+   "side": "midline",
+   "node": "vertebra_l2",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "6b75cab042194c68",
+   "repairs": [
+    "dropped 90 loose pieces, 0.15 ml in all",
+    "closing 1.2 mm and filling marrow added 6.50 ml",
+    "thin wall: 16.42 ml filled from the 140 HU copy, set in 0.7 mm",
+    "spikes thinner than about 0.6 mm removed: 0.01 ml",
+    "clearance beside neighbours: 0.33 ml taken off",
+    "smoothing moved points by 0.132 mm on average, 0.38 mm at most; volume 66.60 -> 66.56 ml",
+    "simplified 183148 -> 3400 triangles; error 0.059 mm mean, 0.45 mm max"
+   ]
+  },
+  {
+   "id": "l3",
+   "side": "midline",
+   "node": "vertebra_l3",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "b707eb3a856847f6",
+   "repairs": [
+    "dropped 101 loose pieces, 0.14 ml in all",
+    "closing 1.2 mm and filling marrow added 4.89 ml",
+    "thin wall: 18.73 ml filled from the 140 HU copy, set in 0.7 mm",
+    "spikes thinner than about 0.6 mm removed: 0.02 ml",
+    "clearance beside neighbours: 0.31 ml taken off",
+    "smoothing moved points by 0.132 mm on average, 0.38 mm at most; volume 72.49 -> 72.44 ml",
+    "simplified 199296 -> 3400 triangles; error 0.064 mm mean, 0.43 mm max"
+   ]
+  },
+  {
+   "id": "l4",
+   "side": "midline",
+   "node": "vertebra_l4",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "fa83793da2976b8f",
+   "repairs": [
+    "dropped 52 loose pieces, 0.06 ml in all",
+    "closing 1.2 mm and filling marrow added 3.50 ml",
+    "thin wall: 19.68 ml filled from the 140 HU copy, set in 0.7 mm",
+    "spikes thinner than about 0.6 mm removed: 0.02 ml",
+    "clearance beside neighbours: 0.34 ml taken off",
+    "smoothing moved points by 0.131 mm on average, 0.41 mm at most; volume 72.73 -> 72.69 ml",
+    "simplified 202284 -> 3400 triangles; error 0.060 mm mean, 0.53 mm max"
+   ]
+  },
+  {
+   "id": "l5",
+   "side": "midline",
+   "node": "vertebra_l5",
+   "variant": "Visible Human Male (male, 38 years)",
+   "stageKey": "9afa338c8078ddb6",
+   "repairs": [
+    "dropped 58 loose pieces, 0.18 ml in all",
+    "closing 1.2 mm and filling marrow added 5.24 ml",
+    "thin wall: 15.81 ml filled from the 140 HU copy, set in 0.7 mm",
+    "spikes thinner than about 1.2 mm removed: 0.28 ml",
+    "clearance beside neighbours: 0.46 ml taken off",
+    "smoothing moved points by 0.135 mm on average, 0.41 mm at most; volume 70.37 -> 70.33 ml",
+    "simplified 198482 -> 3400 triangles; error 0.057 mm mean, 0.35 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "c1": {
+    "triangles": 3200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -6,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 14.24,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.203,
+    "eulerExpected": -6,
+    "why": "the canal and one closed foramen in each transverse process, plus a gap about 2 mm high in the front root of the right transverse process, dark in the scan at slices 1161 and 1162"
+   },
+   "c2": {
+    "triangles": 3600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 19.0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.157,
+    "eulerExpected": -4,
+    "why": "the canal and one closed foramen in each transverse process"
+   },
+   "c3": {
+    "triangles": 3200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 12.64,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.183,
+    "eulerExpected": -2,
+    "why": "the canal and the left foramen. The front bar of the right foramen is fainter than the threshold at slice 1200, so that ring is open in the mesh"
+   },
+   "c4": {
+    "triangles": 3200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 13.02,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.191,
+    "eulerExpected": -4,
+    "why": "the canal and one closed foramen in each transverse process"
+   },
+   "c5": {
+    "triangles": 3200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 12.87,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.176,
+    "eulerExpected": -4,
+    "why": "the canal and one closed foramen in each transverse process"
+   },
+   "c6": {
+    "triangles": 3200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 14.55,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.217,
+    "eulerExpected": -4,
+    "why": "the canal and one closed foramen in each transverse process"
+   },
+   "c7": {
+    "triangles": 3200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 17.8,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.221,
+    "eulerExpected": -4,
+    "why": "the canal and one closed foramen in each transverse process"
+   },
+   "t1": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 23.34,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.309,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t2": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 22.0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.236,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t3": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 23.6,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.249,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t4": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 25.12,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.274,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t5": {
+    "triangles": 3200,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 26.55,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.284,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t6": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 28.97,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.357,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t7": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 33.43,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.285,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t8": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 35.26,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.272,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t9": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 38.1,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.32,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t10": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 41.77,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.31,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t11": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 46.06,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.33,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "t12": {
+    "triangles": 3000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 50.43,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.367,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "l1": {
+    "triangles": 3400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 61.55,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.404,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "l2": {
+    "triangles": 3400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 66.41,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.451,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "l3": {
+    "triangles": 3400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 72.28,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.427,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   },
+   "l4": {
+    "triangles": 3400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 72.53,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.533,
+    "eulerExpected": -2,
+    "why": "the canal, and a thin bar of bone across the vein opening in the back of the body, seen at slices 1710 and 1712"
+   },
+   "l5": {
+    "triangles": 3400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 70.19,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.348,
+    "eulerExpected": 0,
+    "why": "a ring: one canal"
+   }
+  },
+  "pairs": {
+   "c1/c2": {
+    "closestMm": 0.33,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "c2/c3": {
+    "closestMm": 0.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "c3/c4": {
+    "closestMm": 0.44,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "c4/c5": {
+    "closestMm": 0.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "c4/c6": {
+    "closestMm": 9.08,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "c5/c6": {
+    "closestMm": 0.38,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "c6/c7": {
+    "closestMm": 0.19,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "c7/t1": {
+    "closestMm": 0.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t1/t2": {
+    "closestMm": 0.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t2/t3": {
+    "closestMm": 0.53,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t3/t4": {
+    "closestMm": 0.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t4/t5": {
+    "closestMm": 0.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t5/t6": {
+    "closestMm": 0.5,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t6/t7": {
+    "closestMm": 0.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t7/t8": {
+    "closestMm": 0.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t8/t9": {
+    "closestMm": 0.17,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t9/t10": {
+    "closestMm": 0.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t10/t11": {
+    "closestMm": 0.32,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t11/t12": {
+    "closestMm": 0.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "t12/l1": {
+    "closestMm": 0.36,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "l1/l2": {
+    "closestMm": 0.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "l2/l3": {
+    "closestMm": 0.35,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "l3/l4": {
+    "closestMm": 0.36,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "l4/l5": {
+    "closestMm": 0.26,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "276 pairs: 39 have boxes within 10 mm and were tested, the others are further apart. The skull, ribs, sacrum and hip bones were not built, so nothing is tested against them",
+  "side": {
+   "inOrderFromTopToBottom": true,
+   "densReachesIntoAtlas": true,
+   "densBehindFrontOfAtlas": true,
+   "spinousProcessNearMidline": true,
+   "bodyInFrontOfSpinousProcess": true
+  },
+  "size": {
+   "column length along the table, top of C2 to bottom of L5": {
+    "mm": 618.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "C1 width / depth / height": {
+    "mm": [
+     80.9,
+     47.8,
+     25.2
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "C2 width / depth / height": {
+    "mm": [
+     59.7,
+     50.6,
+     45.4
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "C3 width / depth / height": {
+    "mm": [
+     59.3,
+     45.3,
+     25.4
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "C4 width / depth / height": {
+    "mm": [
+     58.4,
+     46.4,
+     28.1
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "C5 width / depth / height": {
+    "mm": [
+     59.1,
+     50.0,
+     26.3
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "C6 width / depth / height": {
+    "mm": [
+     64.0,
+     57.0,
+     29.8
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "C7 width / depth / height": {
+    "mm": [
+     73.0,
+     66.2,
+     32.3
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T1 width / depth / height": {
+    "mm": [
+     82.1,
+     72.2,
+     34.4
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T2 width / depth / height": {
+    "mm": [
+     74.8,
+     73.5,
+     40.9
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T3 width / depth / height": {
+    "mm": [
+     72.9,
+     75.9,
+     43.1
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T4 width / depth / height": {
+    "mm": [
+     69.2,
+     76.3,
+     42.1
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T5 width / depth / height": {
+    "mm": [
+     68.4,
+     75.1,
+     42.4
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T6 width / depth / height": {
+    "mm": [
+     69.7,
+     75.1,
+     49.9
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T7 width / depth / height": {
+    "mm": [
+     67.1,
+     74.6,
+     59.5
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T8 width / depth / height": {
+    "mm": [
+     67.8,
+     72.0,
+     60.8
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T9 width / depth / height": {
+    "mm": [
+     67.5,
+     72.9,
+     57.5
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T10 width / depth / height": {
+    "mm": [
+     64.7,
+     74.4,
+     56.0
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T11 width / depth / height": {
+    "mm": [
+     62.5,
+     75.7,
+     49.2
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "T12 width / depth / height": {
+    "mm": [
+     49.6,
+     80.2,
+     51.6
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "L1 width / depth / height": {
+    "mm": [
+     75.6,
+     85.4,
+     60.7
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "L2 width / depth / height": {
+    "mm": [
+     89.3,
+     89.5,
+     61.5
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "L3 width / depth / height": {
+    "mm": [
+     98.2,
+     91.6,
+     59.3
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "L4 width / depth / height": {
+    "mm": [
+     97.2,
+     91.0,
+     53.3
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "L5 width / depth / height": {
+    "mm": [
+     96.9,
+     89.1,
+     46.9
+    ],
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}

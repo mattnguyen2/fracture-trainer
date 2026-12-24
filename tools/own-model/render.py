@@ -13,6 +13,8 @@ for _i, _toe in enumerate(("big", "second", "third", "fourth", "little")):  # ne
 COLOR["medial-sesamoid"], COLOR["lateral-sesamoid"] = _SIX[4], _SIX[3]
 COLOR["femur"], COLOR["proximal-tibia"] = _SIX[0], _SIX[1]
 COLOR["hip-bone"], COLOR["left-hip-bone"], COLOR["proximal-femur"], COLOR["sacrum"], COLOR["coccyx"] = _SIX[:5]
+for _i, _v in enumerate([f"{a}{k}" for a, n in (("c", 7), ("t", 12), ("l", 5)) for k in range(1, n + 1)]):  # spine
+    COLOR[_v] = _SIX[_i % 6]
 # view name ->(direction from the bone to the camera, up). Right side: medial is +x (the donor's left).
 VIEWS = {"front": ((0, 0, 1), (0, 1, 0)), "back": ((0, 0, -1), (0, 1, 0)), "medial": ((1, 0, 0), (0, 1, 0)),
          "lateral": ((-1, 0, 0), (0, 1, 0)), "top": ((0, 1, 0), (0, 0, 1)), "bottom": ((0, -1, 0), (0, 0, 1))}

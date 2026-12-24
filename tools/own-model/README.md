@@ -3,7 +3,7 @@
 Builds our own bone meshes from the original CT slices (specs/own-3d-model.md). Done so far: right distal tibia, distal fibula and talus
 (`ankle`), then calcaneus, navicular, cuboid and three cuneiforms (`hindfoot`), then metatarsals, toes and sesamoids (`forefoot`),
 then the whole tibia and fibula (`leg`), then the whole femur with the upper end of the tibia (`thigh-knee`),
-then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`).
+then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`), then the 24 vertebrae of the male donor (`spine`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -34,7 +34,10 @@ leg's cached tibia (`leg.py`). The hip end of the scan is a separate series: `se
 For the pelvis and hip, set `OWN_MODEL_REGION=pelvis-hip` and run `ingest.py`, then `pelvis.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh and knee file and
 the thigh's cached femur (`thigh.py`).
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json` and `pelvis-hip.json`.
+For the spine, set `OWN_MODEL_REGION=spine` and run `spine-ingest.py` in place of `ingest.py`, then `spine.py` in place of `segment.py`, `mesh.py` and `qa.py` (`spine.py log` also prints the repairs).
+It needs no frozen file. It is the **male** donor: his slices are in `raw/male`, and every slice is placed by its own header, because his pixel size changes twice.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json` and `spine.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -173,5 +176,32 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Pose: the pelvis follows the frozen right leg, so it is turned about 30 degrees and tilted. It is not a level standing pelvis. `viewTurnDeg` turns the camera for the pictures, never the bones.
 - A small nodule at the left pubic symphysis is kept. Calcium in nearby arteries is left out. The coccyx is one piece.
 - The left femur and the last lumbar vertebra are only marked as neighbours, not built. She has six lumbar vertebrae.
+- The live pilot has none of these bones, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: spine, 2026-12-23
+- **Bones:** 24, C1 to L5, from the **male** donor, because the female one has six lumbar vertebrae. His skull, ribs, sacrum and hip bones are only marked as neighbours.
+- **Time:** 59 minutes by the clock for all 24, download, scripting and machine time included. Only the total was timed. Estimated shares: C1 and L5 6 each, T6 5, C7 and T7 4, every other bone 3 or less.
+- **Two faulty files on the NLM server:** `c_vm1260` is a copy of `c_vm1259`, so that slice is interpolated. `c_vm1295` is stored 7.5 mm to one side and is moved back. `spine.py` stops on any other repeat or
+  uneven step. No other slice that could be tested is out of place. The changes of pixel size at 1237 and 1261 show no step.
+- **Separation:** the bones touch at the facet joints, so eroded cores do not work. A watershed floods from 468 small hand-set seeds, and only the dark sheet of a joint or disc stops it. Every facet joint was looked at on
+  the CT. No cut surface was needed. Three overlapping sections are built side by side.
+- **Thin walls:** marrow of some transverse processes leaked out. It is closed only inside hand-set balls (`plugs`), so true openings such as the vertebral artery holes stay open.
+- **Fixed before the freeze:** pieces of rib and skull stuck to C1, T2 to T6 and T10, facet tips given to the wrong vertebra, and thin spinous processes of L2 and L3 that a spike filter had bitten into. Renders and CT zooms showed these; most had passed the mesh checks.
+- **Mesh checks:** all pass. Closed, one piece, no self-crossing, no overlap (39 near pairs tested, the rest are over 10 mm apart). Closest gap 0.17 mm, T8 to T9. 76,000 triangles, 386 KB compressed.
+- **Outline check:** on 20 slices the mesh outlines follow the bone. The surface sits 0.05 to 0.25 mm (median per bone) from the 250 HU edge of the scan. No such edge within 1.5 mm: 3 to 11% of points, mostly joints and thin walls.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surface 0.08 to 0.25 mm (median, C4, T6 and L3 built again), 0.6 mm or less for 95 in 100 points. T6 changes most: volume +7.5% and -5.9%.
+- **Left and right:** from the scan header. The liver lies on the donor's right and the tip of the heart on the left, which agrees.
+- **Size:** 618 mm from the top of C2 to the bottom of L5, along the table. Width, depth and height of each bone are in the provenance file. No reference used: the repo has no sourced values.
+
+## Known limits: spine
+- T5 and T6, left facet joint: a few millimetres of the upper facet of T6 are given to T5. Found after the freeze, so not changed. Tier C is proposed for both and waits for Mathew.
+- T2: a notch near the tip of both transverse processes, and T6: a pit in the left pedicle and a split left tip. The walls there are fainter than the threshold. They are likely solid in life.
+- C3: the right artery hole is open at the front, because that bar of bone is too thin to show. C1: a gap about 2 mm high in the front root of the right transverse process is kept as scanned.
+- C1, front rim of the right upper joint surface: small sharp ridges may be leftovers of the line against the skull.
+- Rough tips or small spurs on lower facets: L1 and L5 left, T12 right, T9 left. The lines at T6/T7, T12/L1 right, L2/L3 left and L5 to sacrum left are the least certain.
+- The arms lay beside the trunk, so dark and bright streaks cross T6 to L1. The scan is averaged there by up to 0.8 mm. Fine detail is lost, and small ridges can be noise.
+- Pose: as he lay on the scan table, leaning about 1.4 degrees. The curves are not those of a standing spine.
+- **Different donor:** do not join these bones to the female pelvis or skull as one body. Ribs (next region of lane B) and shoulder (lane A) still need an overlap check after the lanes are merged, if they are shown together.
 - The live pilot has none of these bones, so there is no side-by-side picture.
 - Nobody with anatomy training has looked at these bones yet.
