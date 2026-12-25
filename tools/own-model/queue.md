@@ -16,7 +16,7 @@ changing their status here does not let them run unattended.
 | 6 | elbow-forearm | done | Right radius and ulna. The female CT is cut off at the elbow, so this may need her photographs | e784895 |
 | 7 | spine | done | Use the Visible Human MALE: the female donor has six lumbar vertebrae | 84ca844 |
 | 8 | ribs-sternum | done | Ribs and sternum | 468547b |
-| 9 | wrist-hand | gated | Coarse CT, photograph work, elbows cut off. Needs Mathew awake | |
+| 9 | wrist-hand | done | Right carpals, metacarpals, phalanges and thumb sesamoids. Built supervised, not by the loop | 9fac845 |
 | 10 | skull | gated | Suture cuts are drawn, not segmented. Needs Mathew awake | |
 
 Already recorded, not redone: content license and own-model defaults (9ebcece), size variants in games (ddd7849).
@@ -27,4 +27,4 @@ Decided by Mathew, 2026-12-24:
 - **Lanes:** keep both worktrees, `queue-lane-a.md` and `queue-lane-b.md` until preview-own-ankle is pushed to main.
 
 Supervised build, approved by Mathew, 2026-12-24:
-- **`wrist-hand`:** built by hand in stages, with Mathew awake and a stop at every checkpoint. Frozen 2026-12-24 as `own-wrist-hand.f8a9030703.glb`. The row stays `gated`, and `run-regions.sh` still refuses it by name, until Mathew accepts checkpoint 4. Do not build it again.
+- **`wrist-hand`:** built by hand in stages, with Mathew awake and a stop at every checkpoint. Frozen 2026-12-24 as `own-wrist-hand.f8a9030703.glb`. Checkpoint 4 accepted by Mathew the same day. `run-regions.sh` still refuses it by name. Do not build it again.
