@@ -195,3 +195,9 @@ Dated one-line decision log. Newest at the bottom.
   - The confidence tap moves before feedback, because a rating given after the answer is shown is skewed by it. Will supersede the REVEAL then CONFIDENCE order in specs/case-flow.md section 2 when built; until then the app and that spec stay as they are.
   - Some paired cases may keep the same answer in the rural setting, so learners do not assume "rural" means "pick the other one". The validator will be relaxed to allow it. Will supersede the rule in specs/case-flow.md section 1 and specs/paired-decide.md that a field key must differ from the standard one.
   - On Body starts camera-free: name a landmark, the learner finds it, then checks. Camera AR may come later as an enhancement. No claim that On Body or AR teaches better than other methods, because the evidence does not support one. It still needs its own spec before building.
+- 2026-12-24: Learning science decisions, details settled by Mathew. Adds to the entry above. Recorded only, nothing is built yet:
+  - Confidence tap: on Classify only, after the learner picks an answer and before right or wrong shows. Every question keeps its immediate explanation. "Confident and wrong" will be judged on Classify alone; today a miss on any question counts.
+  - Same-answer rural pairs: the author marks the pair as deliberate and explains why the setting does not change the answer. The validator still rejects unmarked copies and simple rewording.
+  - On Body: a short spec comes next, camera-free version only, starting with ankle landmarks.
+  - Next content batch goes deeper, with more cases in a few look-alike systems, because 3 cases per type lets a repeat test memory of the film.
+  - The same batch adds a small set of normal films per region, instead of a statement that the app does not teach detection. No detection claim until they ship. Each film needs its ATTRIBUTION.md line as usual.

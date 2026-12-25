@@ -271,16 +271,15 @@ A 20-per-group AR study can only detect very large effects, and a null result fr
 
 ## 9. Decisions
 
-**Decided by Mathew, 2026-12-24. Not built yet:**
+**All decided by Mathew, 2026-12-24. Nothing is built yet.**
 
-1. **The confidence tap moves before feedback.** The exact spot in the flow is set when it is built; section 6 has the options.
-2. **Some paired cases may keep the same answer in the rural setting.** The validator will be relaxed to allow them. Only some pairs, so that "rural" does not come to mean "pick the other one".
-3. **On Body starts without a camera:** the app names a landmark, the learner finds it, then checks. Camera AR may come later as an enhancement. The app makes no claim that On Body or AR teaches better than other methods.
+1. **The confidence tap moves before feedback, on Classify only:** after the learner picks an answer, before right or wrong shows. Every question keeps its immediate explanation. The rating no longer covers Decide, so "confident and wrong" is judged on Classify alone.
+2. **Some paired cases may keep the same answer in the rural setting.** The author marks the pair as deliberate and explains why the setting does not change the answer. The validator still rejects unmarked copies and simple rewording. Only some pairs, so that "rural" does not come to mean "pick the other one".
+3. **On Body starts without a camera:** the app names a landmark, the learner finds it, then checks. Next step is a short spec for this version only, starting with ankle landmarks. Camera AR may come later as an enhancement. The app makes no claim that On Body or AR teaches better than other methods.
+4. **The next content batch goes deeper:** more cases in a few look-alike systems, not more fracture types.
+5. **The same batch adds a small set of normal films per region,** instead of a statement that the app does not teach detection. Until those films ship, the app still makes no detection claim (section 7).
 
-**Still open:**
-
-4. Next content batch: deeper in a few look-alike systems, or more fracture types? **Recommended: deeper.**
-5. Add normal films, or state that the app does not teach detection? **Recommended: state it now, add films later.**
+**To settle when the batch is specced:** which systems and how many films; what Classify and Decide ask on a normal film; and "No fracture" as an option on fracture cases too, or its presence gives the answer away.
 
 ## 10. Gaps in this brief
 
