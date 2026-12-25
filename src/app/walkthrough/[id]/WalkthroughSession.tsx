@@ -7,7 +7,7 @@ import { ContrastCard, SCIENCE_ROWS } from "@/components/CaseReveal";
 import { Icon } from "@/components/Icon";
 import { ResultRows } from "@/components/ResultRows";
 import { FilmViewer } from "@/components/FilmViewer";
-import { Celebration, RevealStage, RiseIn } from "@/components/Motion";
+import { AnswerReveal, Celebration, RevealStage, RiseIn, StepEnter } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
@@ -102,8 +102,9 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   if (!session) return <PageSkeleton label="Loading the patient" blocks={["h-11", "h-1", "h-[101px]", "h-48", "h-80", "h-80"]} />;
 
   const { flow } = session;
-  // One step's content, remounted per step so each new question rises in. The summary turns over like the Learn reveal.
-  const Stage = flow.phase === "summary" ? RevealStage : RiseIn;
+  // One step's content, remounted per step so each new question slides in. The summary turns over like the Learn reveal.
+  const Stage = flow.phase === "summary" ? RevealStage : flow.phase === "step" ? StepEnter : RiseIn;
+  const step = flow.phase === "step" ? flow.steps[flow.pos] : null;
   const dispatch = (a: WAction) => setSession((s) => (s ? { ...s, flow: walkReducer(s.flow, a) } : s));
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
@@ -136,13 +137,17 @@ export function WalkthroughSession({ w, c, credits }: Props) {
 
       <Bar slim value={flow.phase === "step" ? flow.pos / flow.steps.length : 1} label="Progress through this walkthrough" />
 
+      {/* Outside the stage: one film stays put, with its zoom, while the questions about it change. */}
+      {step && (isQuestionStep(step) || step.type === "info") && filmsVisibleAt(flow.steps, flow.pos) && (
+        <FilmViewer key={`${c.id}-q`} films={films} initialIndex={first} credits={credits} compact />
+      )}
+
       <Stage key={key}>
         {flow.phase === "step" && (
           <StepView
             w={w}
             c={c}
             step={flow.steps[flow.pos]}
-            showFilm={filmsVisibleAt(flow.steps, flow.pos)}
             selected={flow.answers[flow.pos]}
             order={session.order[flow.pos]}
             examined={examined}
@@ -190,7 +195,6 @@ function StepView(props: {
   w: Walkthrough;
   c: Case;
   step: Step;
-  showFilm: boolean;
   selected: number | null;
   order: number[];
   examined: number[];
@@ -205,10 +209,7 @@ function StepView(props: {
   onAnswer: (authoredIndex: number) => void;
   onContinue: () => void;
 }) {
-  const { w, c, step, showFilm, films, first, credits, patient } = props;
-  const compactFilm = showFilm && step.type !== "imaging" && (
-    <FilmViewer key={`${c.id}-q`} films={films} initialIndex={first} credits={credits} compact />
-  );
+  const { w, c, step, films, first, credits, patient } = props;
   const patientCard = patient && patient.length > 0 && (
     <details className="rounded-2xl border border-line px-4 py-2">
       <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Patient so far</summary>
@@ -246,7 +247,7 @@ function StepView(props: {
                     type="button"
                     aria-expanded={open}
                     onClick={() => props.onExamine(i)}
-                    className={`min-h-14 rounded-xl border px-4 py-3 text-left leading-snug ${
+                    className={`press min-h-14 rounded-xl border px-4 py-3 text-left leading-snug ${
                       open ? "border-line bg-surface" : "border-line active:bg-raised"
                     }`}
                   >
@@ -284,7 +285,6 @@ function StepView(props: {
     case "info":
       return (
         <>
-          {compactFilm}
           <section className="rounded-2xl border border-line bg-surface p-4">
             <p className={LABEL}>{step.title}</p>
             <p className="mt-1 leading-snug text-ink">{step.text}</p>
@@ -339,7 +339,6 @@ function StepView(props: {
       const tierLine = step.type === "manage" ? step.tierLine : undefined;
       return (
         <>
-          {compactFilm}
           {step.type !== "locate" && step.type !== "classify" && patientCard}
           {step.type === "manage" && tierLine && <TierBanner tier={TIER_LABEL[step.tier]} line={tierLine} />}
           {step.type === "hardStop" && (
@@ -359,10 +358,7 @@ function StepView(props: {
                   <p className="mt-1 leading-snug text-ink">{step.fail.detail}</p>
                 </section>
               )}
-              <div className={`rounded-2xl border bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
-                <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
-                <p className="mt-1 leading-snug text-ink">{cq ? cq.explanation : authored!.explanation}</p>
-              </div>
+              <AnswerReveal right={right}>{cq ? cq.explanation : authored!.explanation}</AnswerReveal>
               {authored && (
                 <ul aria-label="Why each option" className="flex flex-col gap-2">
                   {props.order.map((i) => {
@@ -387,7 +383,7 @@ function StepView(props: {
                 </ul>
               )}
               {authored && <Claims claims={authored.claims} sources={w.sources} />}
-              <button type="button" onClick={props.onContinue} className={PRIMARY}>
+              <button type="button" data-steady onClick={props.onContinue} className={PRIMARY}>
                 {step.type === "hardStop" && !right ? "Case stopped: see summary" : "Continue"}
               </button>
             </RiseIn>
@@ -551,7 +547,7 @@ function Summary(props: {
       </button>
       <Link
         href="/walkthrough"
-        className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+        className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
       >
         All walkthroughs
       </Link>

@@ -95,7 +95,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => choose(id)}
-              className={`min-h-11 shrink-0 rounded-full border px-4 text-sm ${
+              className={`press min-h-11 shrink-0 rounded-full border px-4 text-sm ${
                 on ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
               }`}
             >

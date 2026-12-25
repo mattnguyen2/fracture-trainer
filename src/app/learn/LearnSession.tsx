@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
-import { Celebration, CountUp, RevealStage, RiseIn, SharedTarget } from "@/components/Motion";
+import { AnswerReveal, Celebration, CountUp, RevealStage, RiseIn, SharedTarget, StepEnter } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
@@ -225,7 +225,7 @@ export function LearnSession({ cases, credits }: Props) {
       <Bar slim value={flowProgress(flow)} label="Progress through this set" />
 
       {flow.phase === "film" && (
-        <RiseIn key={c.id}>
+        <StepEnter key={c.id}>
           <SettingLine
             mode={decideMode}
             note={decideMode !== "standard" && !c.fieldVariant ? "Rural version of this case coming. Standard clinical questions for now." : undefined}
@@ -243,7 +243,7 @@ export function LearnSession({ cases, credits }: Props) {
           >
             Begin questions
           </PrimaryButton>
-        </RiseIn>
+        </StepEnter>
       )}
 
       {flow.phase === "question" && (
@@ -351,7 +351,7 @@ function QuestionStep(props: {
   const right = selected === q.correctIndex;
 
   return (
-      <RiseIn className="flex flex-col gap-3">
+      <StepEnter className="flex flex-col gap-3">
         {setting && <RuralSetting setting={setting} />}
         <h2 className="pt-1 text-xl font-semibold leading-snug">{q.prompt}</h2>
         <AnswerOptions
@@ -361,17 +361,12 @@ function QuestionStep(props: {
           onAnswer={(id, tappedAt) => onAnswer(id, tappedAt - shownAt.current)}
         />
         {answered && (
-          <div aria-live="polite" className="mt-1">
-          <RiseIn>
-            <div className={`rounded-2xl border bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
-              <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
-              <p className="mt-1 leading-snug text-ink">{q.explanation}</p>
-            </div>
+          <div aria-live="polite" className="mt-1 flex flex-col gap-4">
+            <AnswerReveal right={right}>{q.explanation}</AnswerReveal>
             <PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>
-          </RiseIn>
           </div>
         )}
-      </RiseIn>
+      </StepEnter>
   );
 }
 
@@ -459,7 +454,7 @@ function Summary({
       </section>
       <Link
         href="/"
-        className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+        className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
       >
         Done
       </Link>

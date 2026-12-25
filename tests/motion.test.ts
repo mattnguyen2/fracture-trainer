@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clampView, FIT, MAX_SCALE, zoomAbout } from "@/lib/filmZoom";
+import { DURATION, EASE_OUT, PRESS_SCALE, SPRING } from "@/lib/motionTokens";
 import { flowProgress, flowReducer, initFlow, type FlowAction } from "@/lib/learnFlow";
 
 const files = (readdirSync("src", { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f));
@@ -16,7 +17,7 @@ describe("motion", () => {
 
   it("starts every tween inside the reduced-motion check", () => {
     const hooks = src.split("useGSAP(\n").slice(1).map((h) => h.split("\nexport function")[0]);
-    expect(hooks.length).toBe(12);
+    expect(hooks.length).toBe(11);
     for (const h of hooks) {
       const guard = h.indexOf("matchMedia().add(MOTION_OK");
       const tween = h.search(/\.(from|to|fromTo)\(|\.timeline\(|\brise\(/);
@@ -26,6 +27,41 @@ describe("motion", () => {
     expect(src).toContain('MOTION_OK = "(prefers-reduced-motion: no-preference)"');
     // Film zoom starts from a tap, not a render, so it checks for itself.
     expect(src).toMatch(/if \(motionOK\(\)\) \{\s*gsap\.to\(/);
+  });
+
+  it("keeps Motion's components in one file, on the small lazy build", () => {
+    const importers = files.filter((f) => /from "(motion|framer-motion)\/|import\("(motion|framer-motion)/.test(read(f)));
+    expect(importers).toEqual(["components/Motion.tsx"]);
+    const ui = read("components/Motion.tsx");
+    expect(ui).toContain('import { domAnimation, LazyMotion } from "motion/react"');
+    expect(ui).toMatch(/<LazyMotion features=\{domAnimation\} strict>/);
+    // Reduced motion: every starting state can be switched off, and only transforms and opacity are ever set.
+    const starts = [...ui.matchAll(/initial=\{([^\n]*)/g)].map((m) => m[1]);
+    expect(starts.length).toBe(5);
+    for (const s of starts) expect(s).toMatch(/reduced \? false :/);
+    for (const o of ui.matchAll(/(?:animate=\{|false : )\{ ([^}]*) \}/g)) {
+      for (const k of o[1].matchAll(/(\w+):/g)) expect(["opacity", "x", "y", "scale", "scaleX"]).toContain(k[1]);
+    }
+    // No layout projection, no exit that something could wait for.
+    expect(ui).not.toMatch(/\blayout(Id)?[=\s]*[={]|AnimatePresence|exit=/);
+  });
+
+  it("holds the agreed tokens, and the stylesheet's press matches them", () => {
+    expect([PRESS_SCALE, DURATION.press, DURATION.feedback, DURATION.next]).toEqual([0.97, 0.12, 0.18, 0.22]);
+    expect(SPRING.badge).toMatchObject({ stiffness: 320, damping: 28 });
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain(`transition: scale ${DURATION.press * 1000}ms cubic-bezier(${EASE_OUT.join(", ")});`);
+    expect(css).toContain(`scale: ${PRESS_SCALE} !important;`);
+  });
+
+  it("gives every card and button press feedback", () => {
+    for (const f of files) {
+      const s = read(f);
+      // Up to the next tag: the element's own class, if it is written in place.
+      for (const m of s.matchAll(/<(?:button|Link|label)\b(?:(?!<\w)[\s\S])*?className=(?:"|\{`)([^\n]*)/g)) {
+        if (m[1].includes("rounded")) expect(m[1], f).toMatch(/^press /);
+      }
+    }
   });
 
   it("animates opacity and transforms only, so layout never moves", () => {

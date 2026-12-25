@@ -229,7 +229,7 @@ export function AnatomyViewer({ region: regionId, credits, start: startMode = "e
                 aria-pressed={mode === m.id}
                 disabled={status !== "ready"}
                 onClick={() => switchMode(m.id)}
-                className={`min-h-11 rounded-lg text-sm font-medium ${mode === m.id ? "bg-raised text-ink" : "text-muted"}`}
+                className={`press min-h-11 rounded-lg text-sm font-medium ${mode === m.id ? "bg-raised text-ink" : "text-muted"}`}
               >
                 {m.label}
               </button>

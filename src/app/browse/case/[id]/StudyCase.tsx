@@ -58,7 +58,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           {reference && (
             <Link
               href={reference.href}
-              className="flex min-h-14 items-center justify-center rounded-2xl border border-line px-4 text-center font-medium active:bg-raised"
+              className="press flex min-h-14 items-center justify-center rounded-2xl border border-line px-4 text-center font-medium active:bg-raised"
             >
               {reference.system} reference: criteria, pearls, pitfalls
             </Link>
@@ -78,7 +78,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           </button>
           <Link
             href={`/learn?review=${encodeURIComponent(c.id)}`}
-            className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+            className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
           >
             Quiz me on this case
           </Link>

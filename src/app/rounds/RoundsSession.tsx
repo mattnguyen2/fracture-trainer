@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
 import { Icon } from "@/components/Icon";
-import { Celebration, CountUp, RiseIn, SharedTarget } from "@/components/Motion";
+import { Celebration, CountUp, RiseIn, SharedTarget, StepEnter } from "@/components/Motion";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
 import { teaserOf } from "@/lib/dashboard";
@@ -217,17 +217,19 @@ function CaseScreen({
         </span>
       </div>
       <SoftTimer />
+      <StepEnter className="flex flex-col gap-3">
       <section className="rounded-xl border border-line bg-surface px-4 py-3">
         <p className="leading-snug">{c.history}</p>
       </section>
       <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
       <section ref={questionRef} className="flex scroll-mt-4 flex-col gap-2">
         {isFieldQuestion(mode, step + 1) && <RuralSetting setting={c.fieldVariant!.setting} />}
-        <RiseIn key={step} className="flex flex-col gap-2">
+        <StepEnter key={step} still={step === 0} className="flex flex-col gap-2">
           <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
           <AnswerOptions options={order[c.id][step].map((id) => ({ id, text: q.options[id] }))} selected={chosen} correct={null} onAnswer={tap} />
-        </RiseIn>
+        </StepEnter>
       </section>
+      </StepEnter>
     </main>
   );
 }
@@ -341,13 +343,13 @@ function Summary({
         <button
           type="button"
           onClick={onNewRound}
-          className="min-h-14 rounded-2xl border border-line px-6 text-lg font-medium active:bg-raised"
+          className="press min-h-14 rounded-2xl border border-line px-6 text-lg font-medium active:bg-raised"
         >
           New round
         </button>
         <Link
           href="/"
-          className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-ink active:bg-raised"
+          className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-ink active:bg-raised"
         >
           Home
         </Link>
@@ -420,7 +422,7 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
       </details>
       <Link
         href={revealHref(r)}
-        className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
+        className="press mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
       >
         Review case: film, science card, pearl
       </Link>

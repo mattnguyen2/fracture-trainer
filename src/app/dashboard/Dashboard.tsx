@@ -110,7 +110,7 @@ export function Dashboard({ cases, packs }: Props) {
       )}
       <Link
         href="/settings"
-        className="flex min-h-14 items-center justify-between rounded-2xl border border-line px-4 text-ink active:bg-raised"
+        className="press flex min-h-14 items-center justify-between rounded-2xl border border-line px-4 text-ink active:bg-raised"
       >
         <span>
           Settings <span className="block text-sm text-muted">Export or import your progress</span>
@@ -223,7 +223,7 @@ function DangerZone({ s }: { s: Summary }) {
               <li key={d.caseId}>
                 <Link
                   href={reviewHref([d.caseId])}
-                  className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
+                  className="press flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
                 >
                   <span className="min-w-0">
                     <span className="block font-medium">{d.packTitle}</span>
@@ -238,7 +238,7 @@ function DangerZone({ s }: { s: Summary }) {
           {s.dangerZone.length > 1 && (
             <Link
               href={reviewHref(s.dangerZone.map((d) => d.caseId))}
-              className="mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+              className="press mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
             >
               Review all {s.dangerZone.length}
             </Link>

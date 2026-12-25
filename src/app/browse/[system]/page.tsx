@@ -160,7 +160,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
             <li key={e.id}>
               <Link
                 href={studyHref(e.id)}
-                className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2 active:bg-raised"
+                className="press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2 active:bg-raised"
               >
                 <span>
                   <span className="font-medium">{e.classification}</span>
@@ -174,7 +174,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
         <div className="mt-3 flex flex-col gap-2">
           <Link
             href={`/browse?pack=${r.pack}`}
-            className="flex min-h-12 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
+            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
           >
             All cases in this pack
           </Link>
@@ -182,7 +182,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
             <Link
               key={p.id}
               href={compareHref(p.id)}
-              className="flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
+              className="press flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
             >
               Compare: {p.title}
             </Link>

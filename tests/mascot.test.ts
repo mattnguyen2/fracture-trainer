@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { DURATION } from "@/lib/motionTokens";
 import {
   BRO_IDLE,
   BRO_SET_COMPLETE,
@@ -111,7 +112,6 @@ describe("mascot copy and assets", () => {
     expect(animations.length).toBeGreaterThanOrEqual(8);
     for (const a of animations) expect(a).toContain("infinite"); // every pose loops while on screen
     // the reveal shake plays once (src/lib/motion.ts), and it is brief
-    const shake = readFileSync("src/lib/motion.ts", "utf8").match(/const SHAKE = ([\d.]+);/)!;
-    expect(Number(shake[1])).toBeLessThanOrEqual(0.5);
+    expect(DURATION.shake).toBeLessThanOrEqual(0.5);
   });
 });

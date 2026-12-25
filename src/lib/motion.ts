@@ -2,14 +2,17 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { cubicBezier } from "motion";
 import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 import { clampView, FIT, TAP_SCALE, zoomAbout, type FilmView, type Point, type Size } from "./filmZoom";
 import type { BroPose } from "./mascot";
+import { DURATION, EASE_OUT } from "./motionTokens";
 
 gsap.registerPlugin(useGSAP);
 
 /**
- * App motion (GSAP core only, no ScrollTrigger). House rules:
+ * App motion on GSAP (core only, no ScrollTrigger). Question changes, the opening explanation, badges and bars run on
+ * Motion instead (components/Motion.tsx). House rules for both:
  * - opacity and transforms only, so nothing ever changes layout;
  * - nothing waits for an animation: no exit animations, and a button can be tapped while it fades in;
  * - nothing runs under prefers-reduced-motion, and content is then simply there;
@@ -21,18 +24,23 @@ export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 const CLEAR = "transform,opacity";
 const CLEAR_ORIGIN = "transform,transformOrigin,opacity";
 
-/** One set of curves and lengths (seconds) for the whole app. */
 const OUT = "power3.out";
 const POP = "back.out(2.2)";
-const FAST = 0.18;
-const BASE = 0.26;
-const OPEN = 0.36;
-const SHAKE = 0.36;
+const FEEDBACK = cubicBezier(...EASE_OUT);
+const { feedback: FAST, screen: BASE, open: OPEN, shake: SHAKE } = DURATION;
 
 type Scope = RefObject<HTMLElement | null>;
 
 /** For motion started by an event instead of a render. */
 export const motionOK = () => window.matchMedia(MOTION_OK).matches;
+
+const onMotionChange = (changed: () => void) => {
+  const q = window.matchMedia(MOTION_OK);
+  q.addEventListener("change", changed);
+  return () => q.removeEventListener("change", changed);
+};
+/** For motion declared in a render; follows the system setting while the app is open. */
+export const useReducedMotion = () => useSyncExternalStore(onMotionChange, () => !motionOK(), () => false);
 
 const noStore = () => () => {};
 
@@ -158,7 +166,7 @@ if (typeof window !== "undefined") {
  * True while a navigation is bringing the whole screen in: its contents ride along instead of fading a second time.
  * Contents run their effects before the page column does, so a new path means the page is about to move.
  */
-function pageCarries(): boolean {
+export function pageCarries(): boolean {
   return shownPath !== null && (window.location.pathname !== shownPath || performance.now() - slidAt < 150);
 }
 
@@ -320,7 +328,7 @@ export function useCardEntrance(scope: Scope) {
 
 /**
  * A tapped answer. Graded: a right answer pops with a ring of light; a wrong one shakes its head, then the key
- * steps forward. Ungraded (correct null, as in Rounds): the same small pop whatever was tapped, so it gives nothing away.
+ * steps forward. The badges pop on their own (Badge in components/Motion.tsx). Ungraded (correct null, as in Rounds): the same small pop whatever was tapped, so it gives nothing away.
  */
 export function useAnswerFeedback(scope: Scope, selected: number | null, correct: number | null) {
   useGSAP(
@@ -336,15 +344,13 @@ export function useAnswerFeedback(scope: Scope, selected: number | null, correct
         }
         const right = selected === correct;
         const key = right ? chosen : find(correct);
-        const at = right ? 0 : 0.12;
+        const at = right ? 0 : DURATION.keyDelay;
         const tl = gsap.timeline({ onComplete: () => restore(key ? [chosen, key] : [chosen]) });
         if (!right) {
           tl.to(chosen, { keyframes: { x: [0, -8, 7, -4, 0] }, duration: 0.28, ease: "power1.inOut" }, 0);
-          tl.fromTo(chosen.querySelector("[data-badge]"), { scale: 0 }, { scale: 1, duration: FAST, ease: POP, clearProps: CLEAR }, 0);
         }
         if (key) {
-          tl.fromTo(key, { scale: 0.97 }, { scale: 1, duration: 0.4, ease: OUT, immediateRender: false }, at);
-          tl.fromTo(key.querySelector("[data-badge]"), { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: BASE, ease: POP, clearProps: CLEAR }, at);
+          tl.fromTo(key, { scale: 0.97 }, { scale: 1, duration: FAST, ease: FEEDBACK, immediateRender: false }, at);
           tl.fromTo(key.querySelector("[data-ring]"), { opacity: 0.9, scaleX: 1, scaleY: 1 }, { opacity: 0, scaleX: 1.04, scaleY: 1.25, duration: 0.4, ease: OUT, immediateRender: false, clearProps: CLEAR }, at);
         }
       });
@@ -353,29 +359,7 @@ export function useAnswerFeedback(scope: Scope, selected: number | null, correct
   );
 }
 
-// ---------- Progress ----------
-
-/** A bar grows from its last value to `value` (0 to 1). The fill's width is already final; it slides out from under the track's edge. */
-export function useBarGrow(fill: Scope, value: number) {
-  const last = useRef(0);
-  useGSAP(
-    () => {
-      const from = last.current;
-      last.current = value;
-      const el = fill.current;
-      if (!el || value === from) return;
-      // Interrupted part way: go on from what is showing, not from where the last run would have ended.
-      const showing = from * (1 + Number(gsap.getProperty(el, "xPercent")) / 100);
-      gsap.killTweensOf(el);
-      gsap.set(el, { clearProps: "transform" });
-      if (value <= showing) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        gsap.fromTo(el, { xPercent: (showing / value - 1) * 100 }, { xPercent: 0, duration: 0.4, ease: OUT, clearProps: "transform" });
-      });
-    },
-    { dependencies: [value] },
-  );
-}
+// ---------- Scores ----------
 
 /** A score counts up to its value, which is already in the markup. */
 export function useCountUp(scope: Scope, value: number) {

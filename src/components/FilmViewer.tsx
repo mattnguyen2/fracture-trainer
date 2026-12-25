@@ -55,7 +55,7 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
               role="tab"
               aria-selected={i === index}
               onClick={() => setIndex(i)}
-              className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm ${
+              className={`press min-h-11 shrink-0 rounded-lg border px-4 text-sm ${
                 i === index ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
               }`}
             >
@@ -199,7 +199,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
   const adjusted = brightness !== 100 || contrast !== 100;
 
   const btn =
-    "min-h-11 min-w-11 rounded-lg border border-line bg-surface px-3 text-sm text-ink active:bg-raised";
+    "press min-h-11 min-w-11 rounded-lg border border-line bg-surface px-3 text-sm text-ink active:bg-raised";
 
   return (
     <figure className="flex flex-col gap-2">

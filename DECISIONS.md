@@ -206,3 +206,8 @@ Dated one-line decision log. Newest at the bottom.
   - It lives inside 3D Identifier as a Model / On Body toggle, not as its own home card.
   - Before release, the 3D ankle's reviewer checks all six targets and their feel cues on a real ankle.
   - Each feel cue needs two agreeing sources before it ships. The cues in the spec are unsourced drafts.
+- 2026-12-24: Fluidity Phase 0 and 1 on branch design-unslop-polish. Amends the motion entries of 2026-12-21; their other rules stand (transforms and opacity only, no exit animations, nothing waits, nothing runs under reduced motion):
+  - Motion added (motion 15.0.3, MIT), next to GSAP. Motion runs question changes, the opening explanation, answer badges and progress bars; GSAP keeps the rest. It uses LazyMotion with domAnimation; domMax is not needed, because the explanation opens with two opposite slides inside a clip instead of layout projection. Features load with the page, not on demand, so a question is never hidden waiting for a script.
+  - Size: Motion adds about 34 kB gz of script to every page, under the 40 kB ceiling. With GSAP both libraries together are above 40 kB.
+  - Lengths, curves and springs live in src/lib/motionTokens.ts. Press is 0.97 over 120 ms on every card and button (text links excepted). The next question or case comes in from the right in 220 ms. Walkthrough keeps one film mounted between questions, as Learn does. Compare fetches the next pair's films ahead.
+  - Progress fills have a square end, because scaling a round one squashes it.

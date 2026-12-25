@@ -25,13 +25,15 @@ export default async function ComparePairPage({ params }: PageProps<"/compare/[i
   if (!f) notFound();
   const all = loadCases();
   const [a, b] = f.pair.caseIds.map((id) => all.find((c) => c.id === id)!);
+  const next = f.pairs[f.index + 1];
   const ref = loadReferences().find((r) => r.pack === a.pack);
   return (
     <ComparePairView
       pair={f.pair}
       cases={[a, b]}
       credits={loadCredits()}
-      position={{ index: f.index, total: f.pairs.length, next: f.pairs[f.index + 1]?.id ?? null }}
+      position={{ index: f.index, total: f.pairs.length, next: next?.id ?? null }}
+      nextFilms={next?.caseIds.map((id) => all.find((c) => c.id === id)!.image.src ?? "") ?? []}
       reference={ref ? { href: referenceHref(ref.slug), system: ref.system } : null}
     />
   );
