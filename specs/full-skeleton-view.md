@@ -1,6 +1,7 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
 Spec only. Nothing is built, shipped or changed in the app.
+**Update 2026-12-24:** the open decisions are settled by Mathew (section 12 and DECISIONS.md).
 Goal: show all our own bones together in 3D Identifier, and open each region in detail from there.
 Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6 and `on-body-camera-free.md`. Conflicts are in section 12.
 
@@ -11,7 +12,7 @@ Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6
 1. **One frame fix covers nine of the eleven frozen files.** Arm and hand are not the only ones carrying the stored move: pelvis, thigh, leg and foot carry the same one. Undo it on all of them together, or the arm fits the ribs and the pelvis does not.
 2. **Two levels of detail.** A light body (35,000 triangles, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull.
 3. **The male spine does not fit the female body.** It is shown as a labelled ghost in her trunk, never as a joined part.
-4. **Tier C bones stay visible but are never asked, offered or marked as an answer.**
+4. **Tier C bones stay visible but are never asked, offered or marked as an answer.** Bones with one doubtful joint edge can be named, but that edge is never asked about.
 5. **Ankle first,** in the viewer we already have. The body view comes after it.
 
 ## 2. What we have [measured]
@@ -118,6 +119,7 @@ She also has six lumbar vertebrae, and he has five.
 | Talus, calcaneus, cuboid, medial cuneiform | "Donor variant: larger than published averages", with z-scores on the evidence sheet |
 | Skull | "Donor variant: this is one 59-year-old woman's skull, not a typical young skull", plus its findings, such as missing teeth |
 | Tier C bones | "Explore only", plus the reason in one sentence |
+| Bones with one Tier C joint edge | "One joint edge is uncertain", plus which one |
 | Every own bone | "Source-checked · Not expert-reviewed", linked to the evidence sheet |
 | Every own view and still picture | "Courtesy of the U.S. National Library of Medicine", and that the model does not reflect the most current NLM data |
 
@@ -130,15 +132,16 @@ She also has six lumbar vertebrae, and he has five.
 | Bones | Status | In games |
 |---|---|---|
 | T5, T6, rib 11 | Accepted, whole bone (2026-12-24) | Out |
-| Third and fourth toes, middle and distal phalanges | Proposed, not decided | Out until decided |
-| Trapezoid, metacarpal 2, little finger middle and distal phalanges | Accepted for **one joint surface** each | Out by default. Decision 3 |
+| Third and fourth toes, middle and distal phalanges (4 bones) | Accepted, whole bone (2026-12-24). The scan shows no gap, so they may be fused | Out |
+| Trapezoid, metacarpal 2, little finger middle and distal phalanges | Accepted for **one joint surface** each | **In** for naming and finding the whole bone. Out of any question about that joint edge |
 | Skull bones | None recorded yet | Set at the freeze |
 
-- **Take tiers from the region JSON, not the provenance files.** Those are frozen and still say "Proposed" for T5, T6 and rib 11.
-- **Never a question, an answer option or a wrong-answer choice.** One shared check, `inGames(structure)`: not unreviewed and not Tier C. `nameOptions`, `validateRegion` and the tap handler all use it.
+- **Take tiers from the region JSON, not the provenance files.** Those are frozen and still say "Proposed" for T5, T6, rib 11 and the four toe bones.
+- **Never a question, an answer option or a wrong-answer choice.** One shared check, `inGames(structure)`: not unreviewed and not Tier C as a whole bone. `nameOptions`, `validateRegion` and the tap handler all use it.
+- **One doubtful edge is a separate field,** `tierCEdge`, naming the joint and the reason. It does not affect `inGames`. No joint-edge question exists today; any added later must skip these edges: trapezoid to metacarpal 2, and the little finger's end joint.
 - **Stay on screen in games.** This differs from unreviewed nerves, which are hidden. Hiding T5, T6 or rib 11 would make learners miscount every level below.
 - **Tapped during Find it:** "That one is Explore only. Try another." It is not named and not counted as a miss.
-- A test pins the full list, so removing a bone from it is always deliberate.
+- A test pins both lists, so removing a bone from it is always deliberate.
 
 ## 6. What the learner does
 
@@ -195,7 +198,7 @@ At 390 px the whole skeleton is about 500 px tall, so a rib is roughly 7 px from
 | Wrist and hand | own-wrist-hand | 70,394 | 362 KB | scaphoid |
 | Spine | own-spine | 76,000 | 386 KB | None |
 | Ribs and sternum | own-ribs-sternum | 56,400 | 265 KB | None |
-| Skull | own-skull, when frozen | 80,000 at most | 400 KB at most | None |
+| Skull | own-skull, when frozen | Decided at its freeze (80,000 placeholder) | 400 KB placeholder | None |
 
 `salter-harris` gets no button: our donor is an adult, with no growth plates.
 
@@ -230,10 +233,10 @@ Everything saved comes to about 2.9 MB: 1.9 MB of detail, up to 0.4 MB of skull,
 
 ### Region budget
 
-Five own regions pass today's 40,000 opening limit: ankle, pelvis, hand, ribs and spine. All are under the 80,000 limit for everything switched on. That lower limit left room for layers these files do not have. **So a bones-only region is held to 80,000** (decision 2).
-If the phone test fails, simplify the app copy within 0.5 mm for hand and foot and 1 mm elsewhere. Never touch the frozen file.
+Five own regions pass today's 40,000 opening limit: ankle, pelvis, hand, ribs and spine. All are under the 80,000 limit for everything switched on. That lower limit left room for layers these files do not have. **So a bones-only region may open at up to 80,000, on one condition: it passes the frame rate test below on both phones** (decided 2026-12-24). Until it passes, the region does not ship over 40,000.
+If it fails, simplify the app copy within 0.5 mm for hand and foot and 1 mm elsewhere. Never touch the frozen file.
 
-The skull is set to 107,400 today, over the limit. The app copy must be reduced, or the target changed before the freeze.
+The skull is set to 107,400 today. **Its triangle cap is decided at the skull's freeze checkpoint,** not here. The 80,000 in section 7 is a placeholder until then.
 
 ### iPhone Safari
 
@@ -262,12 +265,12 @@ A simulator does not count. **No phone has been tested yet, not even for the liv
 ## 10. Data and build changes
 
 - `content/anatomy/body.json`: the matrix, each region's frame, light files, the 18 targets, spine shift, missing-bones text.
-- `AnatomyRegion` gains `donor` and accepts several model files. Structures gain optional `tier`, `tierReason`, `variant` and `opens`.
+- `AnatomyRegion` gains `donor` and accepts several model files. Structures gain optional `tier`, `tierReason`, `tierCEdge`, `variant` and `opens`.
 - `tools/anatomy/build.mjs` accepts several source files, each checked against its frozen SHA-256, and a light mode that groups meshes. Sources stay in the cache outside the repo.
 - `ATTRIBUTION.md` gets a row per file, and `LICENSE-SCOPE.md` stops saying no own mesh is in the repo. The attribution test expects CC BY-SA for every region, so make it check each row's own license.
-- **Pushing the files makes them publicly downloadable,** because the repo is public. All rights reserved does not stop copying.
+- **Our meshes go in the public repo, all rights reserved** (decided 2026-12-24). Anyone can download them, and the notice does not stop copying.
 
-**Tests:** the matrix is rigid. The three gaps in section 3 hold within 0.1 mm on the frozen files. No bone appears twice in the body. Budgets hold. Every own region has a donor and NLM credit. Tier C is never a target or an option. The spine is never in a body game. No file holds a texture. The service worker list includes every light file.
+**Tests:** the matrix is rigid. The three gaps in section 3 hold within 0.1 mm on the frozen files. No bone appears twice in the body. Budgets hold. Every own region has a donor and NLM credit. A whole-bone Tier C is never a target or an option. The spine is never in a body game. No file holds a texture. The service worker list includes every light file.
 
 ## 11. Rollout
 
@@ -280,7 +283,7 @@ One phase per session. Each ends with tests, a look at 390 px and a commit. Push
 | **3. Body view, lower half** | Skeleton card, light files, matrix, body to region and back | Phone pass marks met. Title says "Skeleton, lower half" |
 | **4. Arm and chest** | Shoulder, forearm, hand, ribs. First phase where leg and chest frames meet | The three gap checks pass, and the shoulder looks right from four sides |
 | **5. Spine** | Spine region, then the ghost in the body | Label on screen at all times, no body question touches it |
-| **6. Skull** | After the freeze | Frame, size, tiers and donor findings recorded |
+| **6. Skull** | After the freeze | Triangle cap set at the freeze checkpoint. Frame, size, tiers and donor findings recorded |
 | **7. Left side** | Mirroring, own plane for the chest | No overlaps. Title becomes "Full skeleton", with the missing bones listed |
 
 - **Stop rule:** if phase 1 misses the phone pass marks, fix that before phase 2. Later regions are larger.
@@ -292,20 +295,21 @@ One phase per session. Each ends with tests, a look at 390 px and a commit. Push
 ## 12. Conflicts and decisions
 
 ### Conflicts found
-1. **Spine.** DECISIONS.md (2026-12-23) says the male spine and female bones are "never joined as one body". A see-through, labelled spine is the closest reading of "labelled exception", but it does put them in one picture.
+1. **Spine.** DECISIONS.md (2026-12-23) says the male spine and female bones are "never joined as one body". Settled: that rule stands. The see-through, labelled ghost shares the picture but is never joined.
 2. **The brief named arm and hand** for the frame fix. Pelvis, thigh, leg and foot need the same one (section 3).
-3. **Opening limit of 40,000 triangles** (`anatomy-3d.md` and a test). Five own regions exceed it.
+3. **Opening limit of 40,000 triangles** (`anatomy-3d.md` and a test). Five own regions exceed it. Settled: 80,000 for bones-only regions that pass on both phones. The test changes when phase 1 is built.
 4. **Overview source.** `anatomy-3d-accuracy.md` section 6 planned the overview from Open3DModel. This uses our bones, and keeps its limits.
-5. **One joint surface or whole bone.** Mathew's wrist and hand decision covers one surface. `on-body-camera-free.md` drops the whole bone. This follows the stricter rule for now.
+5. **One joint surface or whole bone.** Mathew's wrist and hand decision covers one surface. `on-body-camera-free.md` drops the whole bone. Settled for 3D Identifier: these four bones can be named. On Body keeps its stricter rule, which only covers the ankle and foot.
 
-### Decisions needed (Mathew)
-1. **Male spine in the body:** see-through and labelled (recommended), or left out with a gap?
-2. **Bones-only regions held to 80,000 triangles** instead of 40,000 on opening? Recommended, if the phones pass.
-3. **Trapezoid, metacarpal 2 and the two little finger bones:** allow them in "name the whole bone" games? Recommended, because the doubt covers one joint edge, not which bone it is.
-4. **Third and fourth toe bones:** accept the proposed Tier C?
-5. **Publishing our meshes in a public repo** at phase 1: still fine?
+### Decided (Mathew, 2026-12-24)
+1. **Male spine:** shown in the body as a labelled, see-through ghost, never joined to the female bones.
+2. **Triangles:** bones-only regions may open at up to 80,000, only if they pass the frame rate test on both phones.
+3. **Trapezoid, metacarpal 2 and the little finger's middle and distal phalanges:** allowed in name-the-bone games, left out of joint-edge questions.
+4. **Third and fourth toes, middle and distal phalanges:** Tier C accepted, out of games.
+5. **Our meshes** stay in the public repo, all rights reserved.
+6. **Skull triangle cap:** decided at its freeze checkpoint.
 
-Phase 1 needs 2, 4 and 5. Decision 3 can wait for phase 4, and 1 for phase 5.
+Nothing here blocks phase 1 any more. Shipping it still needs the phone tests.
 
 ### Not checked
 - Nothing was viewed on a phone or drawn as a whole body. The frame check is by numbers only.

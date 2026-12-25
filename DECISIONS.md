@@ -211,3 +211,10 @@ Dated one-line decision log. Newest at the bottom.
   - Size: Motion adds about 34 kB gz of script to every page, under the 40 kB ceiling. With GSAP both libraries together are above 40 kB.
   - Lengths, curves and springs live in src/lib/motionTokens.ts. Press is 0.97 over 120 ms on every card and button (text links excepted). The next question or case comes in from the right in 220 ms. Walkthrough keeps one film mounted between questions, as Learn does. Compare fetches the next pair's films ahead.
   - Progress fills have a square end, because scaling a round one squashes it.
+- 2026-12-24: Full skeleton view (specs/full-skeleton-view.md), decided by Mathew. Nothing is built yet:
+  - Triangles: a region with only our own bones may open at up to 80,000 triangles instead of 40,000, on condition that it passes the frame rate test (30 fps while turning) on one real iPhone and one mid-range Android. Until then the 40,000 limit holds. Regions with other layers keep 40,000 on opening.
+  - Tier C (Explore only, not in games) is accepted for the middle and distal phalanges of the third and fourth toes, four bones. The scan shows no gap between them, so they may be fused. This settles the "waits for Mathew" line in the forefoot entry; the frozen provenance file is not edited.
+  - Our own meshes stay in the public repo, all rights reserved. Anyone can download them, and that is accepted.
+  - The male spine is shown in the body view as a labelled, see-through ghost. It is never joined to the female bones, so the 2026-12-23 rule stands.
+  - Trapezoid, metacarpal 2 and the little finger's middle and distal phalanges are allowed in name-the-bone games, because the doubt is about one joint edge, not which bone it is. They are left out of any question about that edge.
+  - The skull's triangle cap is decided at its freeze checkpoint.
