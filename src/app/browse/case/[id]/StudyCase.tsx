@@ -8,6 +8,7 @@ import { Icon } from "@/components/Icon";
 import { RevealStage } from "@/components/Motion";
 import { browseHref, studyHref, type PackRef } from "@/lib/browse";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
+import { goBackTo } from "@/lib/motion";
 import type { Case } from "@/lib/types";
 
 interface Props {
@@ -89,6 +90,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         {position.prev ? (
           <Link
             href={studyHref(position.prev)}
+            onNavigate={() => goBackTo(studyHref(position.prev!))}
             prefetch
             className="press flex min-h-12 items-center justify-center gap-1 rounded-xl border border-line text-sm active:bg-raised"
           >

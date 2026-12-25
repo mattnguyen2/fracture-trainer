@@ -83,15 +83,19 @@ input[type="range"] {
   accent-color: var(--color-primary);
 }
 
-/* Tap feedback, on every card and button (values: src/lib/motionTokens.ts). Uses the scale property, so it never fights a GSAP transform on the same element. */
+/* Tap feedback, on every card and button (values: src/lib/motionTokens.ts). Uses the scale property, so it never fights an entrance's transform on the same element. */
 @media (prefers-reduced-motion: no-preference) {
   .press {
     transition: scale 120ms cubic-bezier(0.2, 0, 0, 1);
   }
-  /* !important: GSAP writes scale: none inline on an element it is moving. */
   .press:active {
-    scale: 0.97 !important;
+    scale: 0.97;
   }
+}
+
+/* Reveal cards turn over about their top edge (useReveal in motion.ts). */
+[data-flip] {
+  transform-origin: 50% 0;
 }
 
 /* Menu drawer (src/components/Menu.tsx) at rest; useDrawer in motion.ts moves it between the two. */

@@ -1,14 +1,21 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { domAnimation, LazyMotion } from "motion/react";
-import * as m from "motion/react-m";
-import { useRef, useState } from "react";
-import { pageCarries, useBurst, useCountUp, usePageEnter, useReducedMotion, useReveal, useRiseIn, useSharedArrival } from "@/lib/motion";
-import { DURATION, EASE_OUT, NEXT_SHIFT, SPRING } from "@/lib/motionTokens";
+import { useRef } from "react";
+import {
+  useBadgePop,
+  useBarFill,
+  useBurst,
+  useCountUp,
+  useOpening,
+  usePageEnter,
+  useReveal,
+  useRiseIn,
+  useSharedArrival,
+  useStepEnter,
+} from "@/lib/motion";
 
-// What moves, as components: the GSAP hooks in src/lib/motion.ts, and everything on Motion (the only file that imports
-// its components). Remount (key) one to play it again. Rules for both are in motion.ts.
+// What moves, as components around the hooks in src/lib/motion.ts, which has the rules. Remount (key) one to play it again.
 
 interface Wrap {
   children: React.ReactNode;
@@ -20,78 +27,61 @@ export function PageMotion({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   usePageEnter(ref, usePathname());
   return (
-    // Features load with the page, not on demand: a question must never wait, unseen, for a script.
-    <LazyMotion features={domAnimation} strict>
-      <div className="flex flex-1 flex-col overflow-x-clip">
-        <div ref={ref} className="mx-auto flex w-full max-w-xl flex-1 flex-col">
-          {children}
-        </div>
+    <div className="flex flex-1 flex-col overflow-x-clip">
+      <div ref={ref} className="mx-auto flex w-full max-w-xl flex-1 flex-col">
+        {children}
       </div>
-    </LazyMotion>
+    </div>
   );
 }
 
 /** The next question or case comes in from the right. `still`: already carried in by something around it. */
 export function StepEnter({ children, className = "flex flex-col gap-4", still = false }: Wrap & { still?: boolean }) {
-  const reduced = useReducedMotion();
-  const [carried] = useState(pageCarries);
+  const ref = useRef<HTMLDivElement>(null);
+  useStepEnter(ref, still);
   return (
-    <m.div
-      className={className}
-      initial={still || carried || reduced ? false : { opacity: 0, x: NEXT_SHIFT }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: DURATION.next, ease: EASE_OUT }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </m.div>
+    </div>
   );
 }
 
 /**
  * The explanation card opens downward from under the answers. Its space is there from the first frame, so the button
- * below never moves: the card slides down inside a clip while its text slides up by as much, which keeps the text still.
+ * below never moves.
  */
 export function AnswerReveal({ right, children }: { right: boolean; children: React.ReactNode }) {
-  const reduced = useReducedMotion();
-  const transition = { duration: DURATION.feedback, ease: EASE_OUT };
+  const card = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLDivElement>(null);
+  useOpening(card, text);
   return (
     <div data-steady className="overflow-hidden rounded-2xl">
-      <m.div
-        className={`overflow-hidden rounded-2xl border bg-surface ${right ? "border-primary" : "border-danger"}`}
-        initial={reduced ? false : { y: "-100%" }}
-        animate={{ y: "0%" }}
-        transition={transition}
-      >
-        <m.div className="px-4 py-3" initial={reduced ? false : { y: "100%" }} animate={{ y: "0%" }} transition={transition}>
+      <div ref={card} className={`overflow-hidden rounded-2xl border bg-surface ${right ? "border-primary" : "border-danger"}`}>
+        <div ref={text} className="px-4 py-3">
           <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
           <p className="mt-1 leading-snug text-ink">{children}</p>
-        </m.div>
-      </m.div>
+        </div>
+      </div>
     </div>
   );
 }
 
 /** The mark on a graded answer pops. `delay`: the key's, after a miss. */
 export function Badge({ children, className, delay = 0 }: Wrap & { delay?: number }) {
-  const reduced = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  useBadgePop(ref, delay);
   return (
-    <m.span aria-hidden className={className} initial={reduced ? false : { scale: 0 }} animate={{ scale: 1 }} transition={{ ...SPRING.badge, delay }}>
+    <span ref={ref} aria-hidden className={className}>
       {children}
-    </m.span>
+    </span>
   );
 }
 
-/** A bar's fill springs from what it shows now to `value` (0 to 1). Square end: scaling would squash a round one. */
+/** A bar's fill, `value` from 0 to 1. Square end: scaling would squash a round one. */
 export function BarFill({ value }: { value: number }) {
-  const reduced = useReducedMotion();
-  return (
-    <m.div
-      className="h-full origin-left bg-primary"
-      initial={reduced ? false : { scaleX: 0 }}
-      animate={{ scaleX: value }}
-      transition={reduced ? { duration: 0 } : SPRING.bar}
-    />
-  );
+  const ref = useRef<HTMLDivElement>(null);
+  useBarFill(ref, value);
+  return <div ref={ref} className="h-full origin-left transform-[scaleX(var(--fill))] bg-primary" style={{ "--fill": value } as React.CSSProperties} />;
 }
 
 /** Where a Home card lands when it opens `path` (see departFrom in HomeScreen). */
@@ -99,7 +89,7 @@ export function SharedTarget({ path, children, className }: Wrap & { path: strin
   const ref = useRef<HTMLDivElement>(null);
   useSharedArrival(ref, path);
   return (
-    <div ref={ref} data-shared-target={path} className={className}>
+    <div ref={ref} data-shared-target={path} className={`origin-top-left ${className ?? ""}`}>
       {children}
     </div>
   );

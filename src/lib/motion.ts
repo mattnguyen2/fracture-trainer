@@ -1,46 +1,29 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { cubicBezier } from "motion";
-import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
+import { animateValue, spring } from "motion";
+import { animate } from "motion/mini";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type RefObject } from "react";
 import { clampView, FIT, TAP_SCALE, zoomAbout, type FilmView, type Point, type Size } from "./filmZoom";
 import type { BroPose } from "./mascot";
-import { DURATION, EASE_OUT } from "./motionTokens";
-
-gsap.registerPlugin(useGSAP);
+import { DURATION, EASE, EASE_OUT, NEXT_SHIFT, SPRING } from "./motionTokens";
 
 /**
- * App motion on GSAP (core only, no ScrollTrigger). Question changes, the opening explanation, badges and bars run on
- * Motion instead (components/Motion.tsx). House rules for both:
+ * App motion, all of it on Motion: its small browser-engine build (motion/mini), plus its value driver for the film and the scores.
+ * The m components are left out on purpose: they would double the script. components/Motion.tsx wraps these hooks. Rules:
  * - opacity and transforms only, so nothing ever changes layout;
  * - nothing waits for an animation: no exit animations, and a button can be tapped while it fades in;
  * - nothing runs under prefers-reduced-motion, and content is then simply there;
  * - markup always holds the final state, and inline styles are cleared at the end;
- * - entrances state both ends (fromTo) and overwrite, so one that interrupts another cannot inherit a half-faded end;
+ * - entrances state both ends, so one that interrupts another cannot inherit a half-faded end;
  * - only what is on the first screen moves: each moving element is a GPU layer, and a phone has to paint all of them.
  */
 export const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-const CLEAR = "transform,opacity";
-const CLEAR_ORIGIN = "transform,transformOrigin,opacity";
-
-const OUT = "power3.out";
-const POP = "back.out(2.2)";
-const FEEDBACK = cubicBezier(...EASE_OUT);
 const { feedback: FAST, screen: BASE, open: OPEN, shake: SHAKE } = DURATION;
 
 type Scope = RefObject<HTMLElement | null>;
 
 /** For motion started by an event instead of a render. */
 export const motionOK = () => window.matchMedia(MOTION_OK).matches;
-
-const onMotionChange = (changed: () => void) => {
-  const q = window.matchMedia(MOTION_OK);
-  q.addEventListener("change", changed);
-  return () => q.removeEventListener("change", changed);
-};
-/** For motion declared in a render; follows the system setting while the app is open. */
-export const useReducedMotion = () => useSyncExternalStore(onMotionChange, () => !motionOK(), () => false);
 
 const noStore = () => () => {};
 
@@ -54,18 +37,27 @@ function firstScreen(els: Element[], start: number): Element[] {
   return els.filter((el) => el.getBoundingClientRect().top - start < window.innerHeight);
 }
 
+type Undo = () => void;
+
 /**
- * Back to what the stylesheet says. For anything tappable, instead of clearProps: that re-reads the element and would
- * bake a press in progress (the scale property, .press) into its transform for good.
+ * Every animation of an element goes through here: it runs in the browser's own engine (motion/mini), and at the end the
+ * element is back to what the stylesheet says. Two at once on one element need two properties: transform and translate.
+ * The first keyframe already shows during a delay. Returns the way to drop it.
  */
-function restore(els: Element[]) {
-  for (const el of els as HTMLElement[]) {
-    for (const p of ["transform", "transform-origin", "translate", "rotate", "scale", "opacity"]) el.style.removeProperty(p);
-    // GSAP re-reads the element for its next tween. The cache itself must stay: reverting a left screen needs it.
-    const cache = (el as { _gsap?: { uncache?: number } })._gsap;
-    if (cache) cache.uncache = 1;
-  }
+function play(el: Element, keyframes: Parameters<typeof animate>[1], options: Parameters<typeof animate>[2]): Undo {
+  if (!motionOK()) return () => {};
+  const clear = () => {
+    for (const p of Object.keys(keyframes)) (el as HTMLElement).style.removeProperty(p);
+  };
+  const running = animate(el, keyframes, options);
+  running.then(clear);
+  return () => {
+    running.cancel();
+    clear();
+  };
 }
+
+const undoAll = (undo: Undo[]) => () => undo.forEach((u) => u());
 
 // ---------- Shared element: a Home card opening into its screen ----------
 
@@ -104,51 +96,47 @@ function besidesShared(els: Iterable<Element>): Element[] {
 
 /** The screen's end of the shared element: starts where the Home card (or its title) was and settles into place. */
 export function useSharedArrival(scope: Scope, path: string) {
-  useGSAP(
-    () => {
-      const from = arrivingAt(path);
-      const el = scope.current;
-      if (!from || !el) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        const src = from.title ?? from.card;
-        const dst = el.getBoundingClientRect();
-        gsap.fromTo(
-          el,
-          {
-            x: src.left - dst.left,
-            // The new screen opens at the top, whatever the scroll position still is right now.
-            y: src.top - (dst.top + window.scrollY),
-            scale: from.title ? src.height / dst.height : 1,
-            transformOrigin: "0 0",
-          },
-          { x: 0, y: 0, scale: 1, duration: OPEN, ease: OUT, overwrite: true, clearProps: CLEAR_ORIGIN },
-        );
-      });
-    },
-    { scope },
-  );
+  useLayoutEffect(() => {
+    const from = arrivingAt(path);
+    const el = scope.current;
+    if (!from || !el) return;
+    const src = from.title ?? from.card;
+    const dst = el.getBoundingClientRect();
+    // The new screen opens at the top, whatever the scroll position still is right now.
+    const start = `translate(${src.left - dst.left}px, ${src.top - (dst.top + window.scrollY)}px) scale(${from.title ? src.height / dst.height : 1})`;
+    return play(el, { transform: [start, "translate(0px, 0px) scale(1)"] }, { duration: OPEN, ease: EASE.settle });
+  }, [scope, path]);
 }
 
 /** The card's surface grows to the size of the screen behind the content, fading as it goes. */
-function openSurface(from: DOMRect, column: DOMRect): HTMLElement {
+function openSurface(from: DOMRect, column: DOMRect): Undo {
   const ghost = document.createElement("div");
   ghost.setAttribute("aria-hidden", "true");
-  ghost.className = "pointer-events-none fixed top-0 -z-10 rounded-2xl bg-raised";
+  ghost.className = "pointer-events-none fixed top-0 -z-10 origin-top-left rounded-2xl bg-raised";
   Object.assign(ghost.style, { left: `${column.left}px`, width: `${column.width}px`, height: `${window.innerHeight}px` });
   document.body.append(ghost);
-  gsap.set(ghost, { transformOrigin: "0 0" });
-  gsap.fromTo(
-    ghost,
-    { x: from.left - column.left, y: from.top, scaleX: from.width / column.width, scaleY: from.height / window.innerHeight },
-    { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: OPEN, ease: OUT },
-  );
-  gsap.to(ghost, { opacity: 0, duration: 0.24, delay: 0.12, ease: "power1.in", onComplete: () => ghost.remove() });
-  return ghost;
+  const start = `translate(${from.left - column.left}px, ${from.top}px) scale(${from.width / column.width}, ${from.height / window.innerHeight})`;
+  play(ghost, { transform: [start, "translate(0px, 0px) scale(1, 1)"] }, { duration: OPEN, ease: EASE.settle });
+  animate(ghost, { opacity: [1, 0] }, { duration: 0.24, delay: 0.12, ease: "easeIn" }).then(() => ghost.remove());
+  return () => ghost.remove();
 }
 
 // ---------- Page transitions ----------
 
 const depth = (path: string) => path.split("/").filter(Boolean).length;
+
+/** Next to each other in one series: two cases of a pack, two pairs. */
+const beside = (a: string, b: string) => {
+  const parent = (path: string) => path.slice(0, path.lastIndexOf("/"));
+  return parent(a) !== "" && parent(a) === parent(b);
+};
+
+/** Path a "Previous" link is opening. */
+let backTo: string | null = null;
+/** Call from a "Previous" link's onNavigate: its screen has the same depth, so nothing else says it lies to the left. */
+export function goBackTo(path: string) {
+  backTo = path;
+}
 
 /** Path of the screen last shown, and when a screen last started to slide in. */
 let shownPath: string | null = null;
@@ -170,33 +158,29 @@ export function pageCarries(): boolean {
   return shownPath !== null && (window.location.pathname !== shownPath || performance.now() - slidAt < 150);
 }
 
-/** Every client navigation: the new screen slides in, from the right going deeper and from the left going back. */
+/** Every client navigation: the new screen slides in, from the right going deeper or on, and from the left going back. */
 export function usePageEnter(scope: Scope, pathname: string) {
-  useGSAP(
-    () => {
-      const from = shownPath;
-      shownPath = pathname;
-      const page = scope.current;
-      if (!page || from === null || from === pathname) return;
-      const shared = arrivingAt(pathname);
-      if (!shared) slidAt = performance.now();
-      if (performance.now() - swipedAt < 1000) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        if (!shared) {
-          const x = depth(pathname) < depth(from) ? -24 : 24;
-          gsap.fromTo(page, { opacity: 0, x }, { opacity: 1, x: 0, duration: BASE, ease: OUT, overwrite: true, clearProps: CLEAR });
-          return;
-        }
-        // Earlier screens stay mounted but hidden (cacheComponents): only the visible one moves.
-        const main = [...page.querySelectorAll("main")].find((m) => m.offsetParent !== null);
-        const rest = main ? firstScreen(besidesShared(main.children), main.getBoundingClientRect().top) : [];
-        if (rest.length > 0) rise(rest, { y: 12, delay: 0.05, spread: 0.1 });
-        const ghost = openSurface(shared.card, page.getBoundingClientRect());
-        return () => ghost.remove();
-      });
-    },
-    { scope, dependencies: [pathname], revertOnUpdate: true },
-  );
+  useLayoutEffect(() => {
+    const from = shownPath;
+    const back = backTo === pathname;
+    shownPath = pathname;
+    backTo = null;
+    const page = scope.current;
+    if (!page || from === null || from === pathname) return;
+    const shared = arrivingAt(pathname);
+    if (!shared) slidAt = performance.now();
+    if (performance.now() - swipedAt < 1000 || !motionOK()) return;
+    if (!shared) {
+      const x = back || depth(pathname) < depth(from) ? -NEXT_SHIFT : NEXT_SHIFT;
+      // The next case or pair moves like the next question.
+      const pace = beside(from, pathname) ? { duration: DURATION.next, ease: EASE_OUT } : { duration: BASE, ease: EASE.settle };
+      return play(page, { opacity: [0, 1], transform: [`translateX(${x}px)`, "translateX(0px)"] }, pace);
+    }
+    // Earlier screens stay mounted but hidden (cacheComponents): only the visible one moves.
+    const main = [...page.querySelectorAll("main")].find((m) => m.offsetParent !== null);
+    const rest = main ? firstScreen(besidesShared(main.children), main.getBoundingClientRect().top) : [];
+    return undoAll([...rise(rest, { y: 12, delay: 0.05, spread: 0.1 }), openSurface(shared.card, page.getBoundingClientRect())]);
+  }, [scope, pathname]);
 }
 
 // ---------- Menu drawer ----------
@@ -206,182 +190,191 @@ export function usePageEnter(scope: Scope, pathname: string) {
  * covers the way between them. It sets off from wherever the drawer is, so a tap halfway simply turns it around.
  */
 export function useDrawer(panel: Scope, backdrop: Scope, open: boolean) {
-  /** How far out the drawer is: 0 closed, 1 open. */
-  const out = useRef({ at: 0 });
-  useGSAP(
-    () => {
-      const from = out.current.at;
-      const to = open ? 1 : 0;
-      if (from === to || !panel.current || !backdrop.current) return;
-      // Where it ends if nothing moves (reduced motion).
-      out.current.at = to;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        const move = { duration: open ? BASE : FAST, ease: OUT, overwrite: true };
-        // The place itself moves with them: reading it back from the panel fails once its styles are cleared.
-        gsap.fromTo(out.current, { at: from }, { at: to, ...move });
-        gsap.fromTo(panel.current, { x: 0, xPercent: (from - 1) * 100 }, { x: 0, xPercent: (to - 1) * 100, ...move, clearProps: CLEAR });
-        gsap.fromTo(backdrop.current, { opacity: from }, { opacity: to, ...move, clearProps: CLEAR });
-      });
-    },
-    // No revertOnUpdate: undoing the last slide would lose its place. The new one overwrites it instead.
-    { dependencies: [open] },
-  );
+  const was = useRef(open);
+  useLayoutEffect(() => {
+    if (was.current === open || !panel.current || !backdrop.current) return;
+    was.current = open;
+    // null: from where it is now.
+    const halfway = panel.current.getAnimations().length > 0;
+    const pace = { duration: open ? BASE : FAST, ease: EASE.settle };
+    const [out, home] = ["translateX(-100%)", "translateX(0%)"];
+    play(panel.current, { transform: open ? [halfway ? null : out, home] : [halfway ? null : home, out] }, pace);
+    play(backdrop.current, { opacity: open ? [halfway ? null : 0, 1] : [halfway ? null : 1, 0] }, pace);
+    // No cleanup: undoing the last slide would lose its place. The new one takes over instead.
+  }, [panel, backdrop, open]);
 }
 
 // ---------- Entrances ----------
 
-function rise(items: Element[], { y, spread, delay = 0 }: { y: number; spread: number; delay?: number }) {
-  gsap.fromTo(
-    items,
-    { opacity: 0, y },
-    { opacity: 1, y: 0, duration: BASE, delay, ease: OUT, stagger: { amount: spread }, overwrite: "auto", onComplete: () => restore(items) },
+/** One after another, `spread` seconds from the first to the last. */
+function rise(items: Element[], { y, spread, delay = 0 }: { y: number; spread: number; delay?: number }): Undo[] {
+  const step = spread / Math.max(1, items.length - 1);
+  return items.map((el, i) =>
+    play(el, { opacity: [0, 1], transform: [`translateY(${y}px)`, "translateY(0px)"] }, { duration: BASE, delay: delay + i * step, ease: EASE.settle }),
   );
 }
 
 /** Children of `scope` rise in, one after another. Children marked data-steady or data-bro are left alone. */
 export function useRiseIn(scope: Scope) {
-  useGSAP(
-    () => {
-      const el = scope.current;
-      if (!el || pageCarries()) return;
-      const items = firstScreen(besidesShared(el.children), el.getBoundingClientRect().top).filter((x) => !x.matches("[data-steady], [data-bro]"));
-      if (items.length === 0) return;
-      gsap.matchMedia().add(MOTION_OK, () => rise(items, { y: 10, spread: 0.08 }));
-    },
-    { scope },
-  );
+  useLayoutEffect(() => {
+    const el = scope.current;
+    if (!el || pageCarries()) return;
+    const items = firstScreen(besidesShared(el.children), el.getBoundingClientRect().top).filter((x) => !x.matches("[data-steady], [data-bro]"));
+    return undoAll(rise(items, { y: 10, spread: 0.08 }));
+  }, [scope]);
 }
 
 /** The teaching reveal: [data-flip] cards turn over like a card on a table, the rest rises, then the marks pop. `shake`: a small jolt with it. */
 export function useReveal(scope: Scope, shake: boolean) {
-  useGSAP(
-    () => {
-      const stage = scope.current;
-      if (!stage || pageCarries()) return;
-      const items = firstScreen([...stage.children], stage.getBoundingClientRect().top).filter((el) => !el.matches("[data-bro]"));
-      if (items.length === 0) return;
-      const jolted = shake ? [...stage.children].slice(0, 4) : [];
-      const marks = items.flatMap((el) => [...el.querySelectorAll("[data-mark]")]);
-      gsap.matchMedia().add(MOTION_OK, () => {
-        const tl = gsap.timeline({ onComplete: () => restore([...items, ...jolted]) });
-        // The cards at the top, not the whole reveal: that is several screens tall, too much for a phone to move at once.
-        if (jolted.length > 0) tl.to(jolted, { keyframes: { x: [0, -8, 8, -7, 6, -4, 2, 0] }, duration: SHAKE, ease: "none" }, 0);
-        items.forEach((el, i) => {
-          const at = Math.min(i * 0.045, 0.2);
-          if (el.matches("[data-flip]")) {
-            // Perspective is the same at both ends: tweened toward 0 it warps the card, and past 0 the browser drops the transform.
-            const lens = { transformPerspective: 900, transformOrigin: "50% 0%" };
-            tl.fromTo(
-              el,
-              { ...lens, opacity: 0, rotationX: -70 },
-              { ...lens, opacity: 1, rotationX: 0, duration: 0.42, ease: "back.out(1.4)" },
-              at,
-            );
-          } else {
-            tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: BASE, ease: OUT }, at);
-          }
-        });
-        if (marks.length > 0) tl.fromTo(marks, { scale: 0 }, { scale: 1, duration: FAST, ease: POP, stagger: 0.04, clearProps: CLEAR }, 0.18);
-      });
-    },
-    { scope },
-  );
+  const jolt = useRef(shake);
+  useLayoutEffect(() => {
+    const stage = scope.current;
+    if (!stage || pageCarries()) return;
+    const items = firstScreen([...stage.children], stage.getBoundingClientRect().top).filter((el) => !el.matches("[data-bro]"));
+    // The cards at the top, not the whole reveal: that is several screens tall, too much for a phone to move at once.
+    const jolted = jolt.current ? [...stage.children].slice(0, 4) : [];
+    const marks = items.flatMap((el) => [...el.querySelectorAll("[data-mark]")]);
+    return undoAll([
+      // translate, because the entrance has the transform.
+      ...jolted.map((el) => play(el, { translate: [0, -8, 8, -7, 6, -4, 2, 0].map((x) => `${x}px`) }, { duration: SHAKE, ease: "linear" })),
+      ...items.map((el, i) => {
+        const delay = Math.min(i * 0.045, 0.2);
+        // Perspective is the same at both ends: moved toward 0 it warps the card. The hinge is in globals.css.
+        return el.matches("[data-flip]")
+          ? play(el, { opacity: [0, 1], transform: ["perspective(900px) rotateX(-70deg)", "perspective(900px) rotateX(0deg)"] }, { duration: 0.42, delay, ease: EASE.flip })
+          : play(el, { opacity: [0, 1], transform: ["translateY(14px)", "translateY(0px)"] }, { duration: BASE, delay, ease: EASE.settle });
+      }),
+      ...marks.map((el, i) => play(el, { transform: ["scale(0)", "scale(1)"] }, { duration: FAST, delay: 0.18 + i * 0.04, ease: EASE.pop })),
+    ]);
+  }, [scope]);
 }
 
 /** Placeholder to content: once `ready`, everything marked data-swap fades in where its skeleton was. */
 export function useSwapIn(scope: Scope, ready: boolean) {
-  useGSAP(
-    () => {
-      const items = [...(scope.current?.querySelectorAll("[data-swap]") ?? [])];
-      if (!ready || items.length === 0 || pageCarries()) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        gsap.fromTo(items, { opacity: 0 }, { opacity: 1, duration: FAST, ease: "none", overwrite: "auto", clearProps: CLEAR });
-      });
-    },
-    { scope, dependencies: [ready] },
-  );
+  useLayoutEffect(() => {
+    if (!ready || pageCarries()) return;
+    const items = [...(scope.current?.querySelectorAll("[data-swap]") ?? [])];
+    return undoAll(items.map((el) => play(el, { opacity: [0, 1] }, { duration: FAST, ease: "linear" })));
+  }, [scope, ready]);
 }
 
 /** Home mode cards: on a first load, where they are already painted, a small ripple. After a navigation they arrive with the screen. */
 export function useCardEntrance(scope: Scope) {
-  const hydrating = useHydrating();
-  useGSAP(
-    () => {
-      const items = [...(scope.current?.children ?? [])];
-      if (!hydrating || items.length === 0) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        gsap.to(items, {
-          keyframes: { y: [0, -4, 0] },
-          duration: 0.36,
-          ease: "sine.inOut",
-          stagger: 0.05,
-          // clearProps has no effect on a keyframes tween, so clear once the last card is done.
-          onComplete: () => gsap.set(items, { clearProps: CLEAR }),
-        });
-      });
-    },
-    { scope },
-  );
+  const first = useRef(useHydrating());
+  useLayoutEffect(() => {
+    if (!first.current) return;
+    first.current = false;
+    const items = [...(scope.current?.children ?? [])];
+    return undoAll(
+      items.map((el, i) =>
+        play(el, { transform: ["translateY(0px)", "translateY(-4px)", "translateY(0px)"] }, { duration: 0.36, delay: i * 0.05, ease: ["easeInOut", "easeInOut"] }),
+      ),
+    );
+  }, [scope]);
+}
+
+/** The next question or case comes in from the right. `still`: already carried in by something around it. */
+export function useStepEnter(scope: Scope, still: boolean) {
+  const stay = useRef(still);
+  useLayoutEffect(() => {
+    if (!scope.current || stay.current || pageCarries()) return;
+    return play(scope.current, { opacity: [0, 1], transform: [`translateX(${NEXT_SHIFT}px)`, "translateX(0px)"] }, { duration: DURATION.next, ease: EASE_OUT });
+  }, [scope]);
 }
 
 // ---------- Answers ----------
 
+/** The explanation: the card slides down inside a clip while its text slides up by as much, which keeps the text still. */
+export function useOpening(card: Scope, text: Scope) {
+  useLayoutEffect(() => {
+    if (!card.current || !text.current || pageCarries()) return;
+    const pace = { duration: FAST, ease: EASE_OUT };
+    return undoAll([
+      play(card.current, { transform: ["translateY(-100%)", "translateY(0%)"] }, pace),
+      play(text.current, { transform: ["translateY(100%)", "translateY(0%)"] }, pace),
+    ]);
+  }, [card, text]);
+}
+
+/** The mark on a graded answer pops, `delay` seconds after the tap. */
+export function useBadgePop(scope: Scope, delay: number) {
+  useLayoutEffect(() => {
+    if (!scope.current || pageCarries()) return;
+    return play(scope.current, { transform: ["scale(0)", "scale(1)"] }, { ...SPRING.badge, type: spring, delay });
+  }, [scope, delay]);
+}
+
 /**
  * A tapped answer. Graded: a right answer pops with a ring of light; a wrong one shakes its head, then the key
- * steps forward. The badges pop on their own (Badge in components/Motion.tsx). Ungraded (correct null, as in Rounds): the same small pop whatever was tapped, so it gives nothing away.
+ * steps forward. The badges pop on their own (useBadgePop). Ungraded (correct null, as in Rounds): the same small pop whatever was tapped, so it gives nothing away.
  */
 export function useAnswerFeedback(scope: Scope, selected: number | null, correct: number | null) {
-  useGSAP(
-    () => {
-      if (selected === null) return;
-      const find = (id: number | null) => scope.current?.querySelector(`[data-option="${id}"]`) ?? null;
-      const chosen = find(selected);
-      if (!chosen) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        if (correct === null) {
-          gsap.fromTo(chosen, { scale: 0.97 }, { scale: 1, duration: FAST, ease: POP, onComplete: () => restore([chosen]) });
-          return;
-        }
-        const right = selected === correct;
-        const key = right ? chosen : find(correct);
-        const at = right ? 0 : DURATION.keyDelay;
-        const tl = gsap.timeline({ onComplete: () => restore(key ? [chosen, key] : [chosen]) });
-        if (!right) {
-          tl.to(chosen, { keyframes: { x: [0, -8, 7, -4, 0] }, duration: 0.28, ease: "power1.inOut" }, 0);
-        }
-        if (key) {
-          tl.fromTo(key, { scale: 0.97 }, { scale: 1, duration: FAST, ease: FEEDBACK, immediateRender: false }, at);
-          tl.fromTo(key.querySelector("[data-ring]"), { opacity: 0.9, scaleX: 1, scaleY: 1 }, { opacity: 0, scaleX: 1.04, scaleY: 1.25, duration: 0.4, ease: OUT, immediateRender: false, clearProps: CLEAR }, at);
-        }
-      });
-    },
-    { scope, dependencies: [selected, correct], revertOnUpdate: true },
-  );
+  useLayoutEffect(() => {
+    if (selected === null) return;
+    const find = (id: number | null) => scope.current?.querySelector(`[data-option="${id}"]`) ?? null;
+    const chosen = find(selected);
+    if (!chosen) return;
+    if (correct === null) return play(chosen, { transform: ["scale(0.97)", "scale(1)"] }, { duration: FAST, ease: EASE.pop });
+    const right = selected === correct;
+    const key = right ? chosen : find(correct);
+    const ring = key?.querySelector("[data-ring]");
+    // Both start at rest, then jump to their first look: during the delay nothing may show yet.
+    const delay = right ? 0 : DURATION.keyDelay;
+    const undo: Undo[] = [];
+    if (!right) {
+      const shake = [0, -8, 7, -4, 0].map((x) => `translateX(${x}px)`);
+      undo.push(play(chosen, { transform: shake }, { duration: 0.28, ease: shake.slice(1).map(() => "easeInOut" as const) }));
+    }
+    if (key) undo.push(play(key, { transform: ["scale(1)", "scale(0.97)", "scale(1)"] }, { duration: FAST, delay, times: [0, 0.01, 1], ease: EASE_OUT }));
+    if (ring) {
+      undo.push(
+        play(ring, { opacity: [0, 0.9, 0], transform: ["scale(1, 1)", "scale(1, 1)", "scale(1.04, 1.25)"] }, { duration: 0.4, delay, times: [0, 0.01, 1], ease: EASE.settle }),
+      );
+    }
+    return undoAll(undo);
+  }, [scope, selected, correct]);
 }
 
 // ---------- Scores ----------
 
+/** A bar's fill springs from what it shows now to `value`. At rest its class holds it there. */
+export function useBarFill(scope: Scope, value: number) {
+  const shown = useRef(0);
+  useLayoutEffect(() => {
+    const el = scope.current;
+    const from = shown.current;
+    if (!el || from === value) return;
+    shown.current = value;
+    // null: from where it is now. No cleanup, for the same reason as the drawer.
+    const start = el.getAnimations().length > 0 ? null : `scaleX(${from})`;
+    play(el, { transform: [start, `scaleX(${value})`] }, { ...SPRING.bar, type: spring });
+  }, [scope, value]);
+}
+
+const write = (el: HTMLElement, text: string) => {
+  el.textContent = text;
+};
+
 /** A score counts up to its value, which is already in the markup. */
 export function useCountUp(scope: Scope, value: number) {
-  useGSAP(
-    () => {
-      const el = scope.current;
-      if (!el || value <= 0) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        const n = { v: 0 };
-        // Text is the one thing here that costs a layout, so write only when the number changes.
-        let shown = "";
-        const show = () => {
-          const next = String(Math.round(n.v));
-          if (next !== shown) el.textContent = shown = next;
-        };
-        show();
-        gsap.to(n, { v: value, duration: 0.5, delay: 0.05, ease: "power2.out", onUpdate: show });
-        return () => (el.textContent = String(value));
-      });
-    },
-    { scope, dependencies: [value], revertOnUpdate: true },
-  );
+  useLayoutEffect(() => {
+    const el = scope.current;
+    if (!el || value <= 0 || !motionOK()) return;
+    // Text is the one thing here that costs a layout, so write only when the number changes.
+    let shown = "";
+    const show = (v: number) => {
+      const next = String(Math.round(v));
+      if (next === shown) return;
+      shown = next;
+      write(el, next);
+    };
+    show(0);
+    const count = animateValue({ keyframes: [0, value], duration: 500, delay: 50, ease: "easeOut", onUpdate: show });
+    return () => {
+      count.stop();
+      write(el, String(value));
+    };
+  }, [scope, value]);
 }
 
 // ---------- Mascot ----------
@@ -395,34 +388,32 @@ const REBOUND: Record<BroPose, number> = { press: 12, thumbs: 16, jump: 26, face
  */
 export function useBroEntrance(scope: Scope, state: string, pose: BroPose) {
   const hydrating = useHydrating();
-  useGSAP(
-    () => {
-      if (hydrating) return;
-      const up = REBOUND[pose];
-      gsap.matchMedia().add(MOTION_OK, () => {
-        const figure = "[data-bro-figure]";
-        gsap.set(figure, { transformOrigin: "50% 100%" });
-        gsap
-          .timeline()
-          .fromTo(figure, { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0)
-          // Falling speeds up and rising slows down; hang time follows the square root of the height.
-          .fromTo(figure, { y: -48, scaleX: 0.94, scaleY: 1.08 }, { y: 0, duration: 0.18, ease: "power2.in" }, 0)
-          .to(figure, { scaleX: 1.16, scaleY: 0.82, duration: 0.06, ease: "power2.out" })
-          .addLabel("impact")
-          .to(figure, { y: -up, scaleX: 0.97, scaleY: 1.05, duration: 0.028 * Math.sqrt(up), ease: "power2.out" })
-          .to(figure, { y: 0, duration: 0.028 * Math.sqrt(up), ease: "power2.in" })
-          .to(figure, { keyframes: { scaleX: [1.07, 1], scaleY: [0.93, 1] }, duration: 0.18, ease: "power1.out" })
-          .set(figure, { clearProps: CLEAR_ORIGIN })
-          .fromTo(
-            "[data-bro-bubble]",
-            { opacity: 0, scale: 0.6, transformOrigin: "0% 50%" },
-            { opacity: 1, scale: 1, duration: BASE, ease: POP, clearProps: CLEAR_ORIGIN },
-            "impact",
-          );
-      });
-    },
-    { scope, dependencies: [state], revertOnUpdate: true },
-  );
+  useLayoutEffect(() => {
+    const figure = scope.current?.querySelector("[data-bro-figure]");
+    const bubble = scope.current?.querySelector("[data-bro-bubble]");
+    if (hydrating || !figure || !bubble) return;
+    const up = REBOUND[pose];
+    // Falling speeds up and rising slows down; hang time follows the square root of the height.
+    const hang = 0.028 * Math.sqrt(up);
+    const impact = 0.24;
+    const at = (y: number, w: number, h: number) => `translateY(${y}px) scale(${w}, ${h})`;
+    const steps = [
+      { t: 0, to: at(-48, 0.94, 1.08), ease: EASE.fall },
+      { t: 0.18, to: at(0, 0.94, 1.08), ease: EASE.lift },
+      { t: impact, to: at(0, 1.16, 0.82), ease: EASE.lift },
+      { t: impact + hang, to: at(-up, 0.97, 1.05), ease: EASE.fall },
+      { t: impact + 2 * hang, to: at(0, 1.07, 0.93), ease: EASE.lift },
+      { t: impact + 2 * hang + 0.18, to: at(0, 1, 1), ease: EASE.lift },
+    ];
+    const duration = steps[steps.length - 1].t;
+    return undoAll([
+      play(figure, { opacity: [0, 1] }, { duration: 0.08, ease: "easeOut" }),
+      play(figure, { transform: steps.map((s) => s.to) }, { duration, times: steps.map((s) => s.t / duration), ease: steps.slice(1).map((_, i) => steps[i].ease) }),
+      play(bubble, { opacity: [0, 1], transform: ["scale(0.6)", "scale(1)"] }, { duration: BASE, delay: impact, ease: EASE.pop }),
+    ]);
+    // hydrating is left out: it turns false right after a first load, and he is already standing there.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope, state, pose]);
 }
 
 /** His pose loops only while he can be seen: an SVG loop repaints every frame, even scrolled far away. */
@@ -440,33 +431,30 @@ export function useRestOffscreen(scope: Scope) {
 
 /** Set complete: the pieces inside `scope` (invisible at rest) are tossed up once and fall. */
 export function useBurst(scope: Scope) {
-  useGSAP(
-    () => {
-      const pieces = [...(scope.current?.children ?? [])];
-      if (pieces.length === 0) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        pieces.forEach((el, i) => {
-          // A fixed fan, not random: even spread, varied height.
-          const side = (i / (pieces.length - 1)) * 2 - 1;
-          const height = 50 + ((i * 37) % 45);
-          gsap
-            .timeline({ delay: 0.12 + (i % 4) * 0.03 })
-            .set(el, { opacity: 0.9 })
-            .to(el, { x: side * 150, rotation: side * 260, duration: 1.1, ease: "power1.out" }, 0)
-            .to(el, { y: -height, duration: 0.4, ease: "power2.out" }, 0)
-            .to(el, { y: 70, duration: 0.7, ease: "power2.in" }, 0.4)
-            .to(el, { opacity: 0, duration: 0.35 }, 0.75)
-            .set(el, { clearProps: CLEAR });
-        });
-      });
-    },
-    { scope },
-  );
+  useLayoutEffect(() => {
+    const pieces = [...(scope.current?.children ?? [])];
+    return undoAll(
+      pieces.flatMap((el, i) => {
+        // A fixed fan, not random: even spread, varied height.
+        const side = (i / (pieces.length - 1)) * 2 - 1;
+        const height = 50 + ((i * 37) % 45);
+        const toss = { duration: 1.1, delay: 0.12 + (i % 4) * 0.03 };
+        return [
+          play(el, { transform: ["translateX(0px) rotate(0deg)", `translateX(${side * 150}px) rotate(${side * 260}deg)`] }, { ...toss, ease: "easeOut" }),
+          // Up and down on its own property, because it has its own curve.
+          play(el, { translate: ["0px 0px", `0px ${-height}px`, "0px 70px"] }, { ...toss, times: [0, 0.36, 1], ease: [EASE.lift, EASE.fall] }),
+          play(el, { opacity: [0, 0.9, 0.9, 0] }, { ...toss, times: [0, 0.01, 0.68, 1], ease: "linear" }),
+        ];
+      }),
+    );
+  }, [scope]);
 }
 
 // ---------- Film zoom ----------
 
-/** A glide after a throw. OUT is 1 - (1 - t)^4, which starts at 4 x distance / duration: this distance starts it at finger speed. */
+/** Starts fast, at 4 x distance / duration, and settles. */
+const settling = (t: number) => 1 - (1 - t) ** 4;
+/** A glide after a throw: this distance starts it at finger speed. */
 const GLIDE = 0.8;
 const GLIDE_MS = (GLIDE * 1000) / 4;
 /** A pinch let go this close to fit was meant to be fit; left there, the film would hold on to every swipe. */
@@ -485,6 +473,9 @@ export function useFilmZoom(box: Scope, onZoomed: (zoomed: boolean) => void) {
   /** Film and frame sizes and position, measured once per gesture: reading them on every move would force a layout. */
   const geometry = useRef<Geometry | null>(null);
   const pinScale = useRef(1);
+  /** What is on screen now, and the easing that is changing it. */
+  const view = useRef<FilmView>(FIT);
+  const easing = useRef<{ stop: () => void } | null>(null);
 
   const pins = (scale: number) => {
     if (scale === pinScale.current) return;
@@ -492,33 +483,46 @@ export function useFilmZoom(box: Scope, onZoomed: (zoomed: boolean) => void) {
     box.current?.style.setProperty("--film-scale", String(scale));
   };
 
+  /** `moving`: on its own GPU layer. */
+  const paint = (el: HTMLElement, v: FilmView, moving: boolean) => {
+    view.current = v;
+    el.style.transform = moving ? `translate3d(${v.x}px, ${v.y}px, 0) scale(${v.scale})` : v.scale === 1 ? "" : `translate(${v.x}px, ${v.y}px) scale(${v.scale})`;
+    pins(v.scale);
+  };
+
+  const stop = () => {
+    easing.current?.stop();
+    easing.current = null;
+  };
+
   /** Off the GPU once still: a kept layer holds the unzoomed resolution, and Safari would show a soft film. */
   const settle = () => {
     geometry.current = null;
     const el = box.current;
     if (!el?.hasAttribute("data-moving")) return;
-    gsap.set(el, { force3D: false });
+    paint(el, view.current, false);
     el.removeAttribute("data-moving");
   };
 
   /** Jump to the target now, dropping any easing or pending paint. */
-  const land = (el: HTMLElement, force3D: boolean) => {
+  const land = (el: HTMLElement, moving: boolean) => {
     cancelAnimationFrame(frame.current);
     frame.current = 0;
-    gsap.killTweensOf(el);
-    gsap.set(el, { ...target.current, force3D });
-    pins(target.current.scale);
+    stop();
+    paint(el, target.current, moving);
   };
 
-  useGSAP(() => {
+  useLayoutEffect(() => {
     const el = box.current;
     // Leaving mid-move: the screen may be shown again later, so do not leave the film half way.
     return () => {
       if (!el?.hasAttribute("data-moving")) return;
       land(el, false);
-      settle();
+      el.removeAttribute("data-moving");
     };
-  });
+    // Only refs inside, so the first render's copy is as good as any.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const measure = (): Geometry => {
     const el = box.current!;
@@ -550,9 +554,20 @@ export function useFilmZoom(box: Scope, onZoomed: (zoomed: boolean) => void) {
     const el = box.current!;
     if (frame.current) land(el, true);
     head(next);
-    gsap.killTweensOf(el);
+    stop();
     if (motionOK()) {
-      gsap.to(el, { ...next, duration, ease: OUT, onUpdate: () => pins(Number(gsap.getProperty(el, "scaleX"))), onComplete: settle });
+      const from = view.current;
+      const between = (a: number, b: number, k: number) => a + (b - a) * k;
+      easing.current = animateValue({
+        keyframes: [0, 1],
+        duration: duration * 1000,
+        ease: settling,
+        onUpdate: (k: number) => paint(el, { scale: between(from.scale, next.scale, k), x: between(from.x, next.x, k), y: between(from.y, next.y, k) }, true),
+        onComplete: () => {
+          easing.current = null;
+          settle();
+        },
+      });
     } else {
       land(el, false);
       settle();
@@ -573,12 +588,10 @@ export function useFilmZoom(box: Scope, onZoomed: (zoomed: boolean) => void) {
   return {
     /** A finger lands: stop any easing exactly where the film is now. */
     grab() {
-      const el = box.current!;
       geometry.current = null;
-      if (frame.current || !gsap.isTweening(el)) return;
-      const now = (p: string) => Number(gsap.getProperty(el, p));
-      gsap.killTweensOf(el);
-      target.current = { scale: now("scaleX"), x: now("x"), y: now("y") };
+      if (frame.current || !easing.current) return;
+      stop();
+      target.current = view.current;
     },
     /** A button: the next step, about the frame's center. */
     zoomBy(factor: number) {
