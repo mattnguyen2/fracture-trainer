@@ -39,19 +39,40 @@ The app cannot see the finger, and people are poor judges of this: residents che
 
 ## 3. Landmarks and why they matter
 
-Feel cues are **drafts without sources**. Each needs two agreeing sources before it ships. Fracture links were checked in the sources listed below, mostly abstracts.
+Each feel cue below now has at least two agreeing sources (checked 2026-12-24, evidence in section 3a). The **common wrong spot** column is still a draft: see 3a. Fracture links were checked in the sources listed below, mostly abstracts. The reviewer still checks every cue on a real ankle (section 11).
 
-| Landmark | Feel cue and test (draft) | Common wrong spot (draft) | Fracture link | Film |
+| Landmark | Feel cue and test | Common wrong spot (draft) | Fracture link | Film |
 |---|---|---|---|---|
-| Medial malleolus | Bony bump on the inner ankle. Follow it down to its tip | Navicular tuberosity, further forward and lower | Ottawa ankle rule: tenderness at the back edge (lowest 6 cm) or tip [1, 2]. The deltoid ligament starts here, so check it in every fibular fracture [3] | Weber |
-| Lateral malleolus | Bony bump on the outer ankle, lower than the inner one. Follow it to its tip | The front edge, not the tip and back edge | Same Ottawa points on the fibula [1, 2]. Weber A breaks here, below the syndesmosis [3] | Weber |
-| Achilles tendon | Thick cord above the heel. Point the foot down: it tightens. Follow it to the heel bone | Too high, in the calf | It can pull off a piece of the calcaneus. The fragment threatens the skin: 4 of 9 operated patients had skin or soft tissue compromise [4, 5] | None yet |
-| Peroneal (fibular) tendons | Behind the lateral malleolus. Turn the sole outward: they tighten | The fibula itself, or the Achilles further back | They can be unstable with a calcaneus fracture: about 12% to 30% across studies, depending on how it was tested. A small fleck off the fibula is a clue [6, 7, 8] | None yet |
-| Base of 5th metatarsal | Bump halfway along the outer edge of the foot | The cuboid, just behind it | Ottawa foot rule point [1, 2]. The peroneus brevis and the plantar fascia can each pull off a fragment [9, 10] | None yet |
-| Navicular tuberosity | Bump on the inner foot, in front of and below the medial malleolus | Medial malleolus, or the talar head just behind it | Ottawa foot rule point [1, 2]. An avulsion here can involve the posterior tibial tendon [11]. An extra bone here can look like a fracture: found in 23% of patients at one foot clinic [12] | None yet |
+| Medial malleolus | Bony bump on the inner ankle. Follow it down to its rounded lower edge, the tip [13, 14, 15, 16] | Navicular tuberosity, further forward and lower | Ottawa ankle rule: tenderness at the back edge (lowest 6 cm) or tip [1, 2]. The deltoid ligament starts here, so check it in every fibular fracture [3] | Weber |
+| Lateral malleolus | Bony bump on the outer ankle, lower and further back than the inner one. Follow it to its tip [13, 14, 17] | The front edge, not the tip and back edge | Same Ottawa points on the fibula [1, 2]. Weber A breaks here, below the syndesmosis [3] | Weber |
+| Achilles tendon | Thick cord above the heel. Pull the foot up toward the shin: it tightens. Follow it down to the back of the heel bone [18, 19, 20, 21, 22] | Too high, in the calf | It can pull off a piece of the calcaneus. The fragment threatens the skin: 4 of 9 operated patients had skin or soft tissue compromise [4, 5] | None yet |
+| Peroneal (fibular) tendons | Cords just behind the lateral malleolus. Turn the sole outward against gentle resistance: they stand out [13, 23, 24, 25] | The fibula itself, or the Achilles further back | They can be unstable with a calcaneus fracture: about 12% to 30% across studies, depending on how it was tested. A small fleck off the fibula is a clue [6, 7, 8] | None yet |
+| Base of 5th metatarsal | Bump on the outer edge of the foot, in front of and below the lateral malleolus [13, 14, 16, 26] | The cuboid, just behind it | Ottawa foot rule point [1, 2]. The peroneus brevis and the plantar fascia can each pull off a fragment [9, 10] | None yet |
+| Navicular tuberosity | Bump on the inner side of the foot, in front of the medial malleolus [13, 14, 27] | Medial malleolus, or the talar head just behind it | Ottawa foot rule point [1, 2]. An avulsion here can involve the posterior tibial tendon [11]. An extra bone here can look like a fracture: found in 23% of patients at one foot clinic [12] | None yet |
 
 - **Ottawa wording:** describe it as a rule clinicians use on injured patients, which also includes where the pain is and whether they can bear weight. Never ask learners to apply it to themselves.
 - **Film link:** opens the Weber reference page (`/browse/weber`), after step 5 only. It must not open a case, which could give away a daily-set answer. The other four show no film until a licensed one ships.
+
+### 3a. Evidence for the feel cues
+
+Pages were read directly unless marked. Quotes are exact. Sources 13, 14 and 18 are older textbooks (1910s), used for where things are, not for clinical advice.
+
+| Landmark | What the sources say | Result |
+|---|---|---|
+| Medial malleolus | OpenStax: "the large bony bump found on the medial side of the ankle region" [16]. Davis: "large and flat and has a somewhat rounded lower edge" [13]. Gray: "a broad prominence" [14]. QUT: its front, back and lower borders can each be felt [15] | **Agree.** Small rewrite: the tip is a rounded edge, not a point |
+| Lateral malleolus | Davis: its tip is "2 cm. (3/4 in.) below and behind the internal" [13]. Gray: the medial one is "at a higher level and somewhat farther forward" [14]. QUT: trace the front border to the apex, then the back border [17] | **Agree.** Added "further back" |
+| Achilles tendon | Place: QUT says it can be felt from "the middle 1/3 of the posterior calcaneus" up to the calf muscle [19]. Butler also puts the insertion on the back of the calcaneus [20]. Movement: Davis says it "can be made tense" by "dorsally flexing the foot" [18]. Elastography found it stiffer with more dorsiflexion [21], and that it goes slack as the ankle plantarflexes passively [22, abstract] | **Draft was wrong way round. Rewritten** from foot down to foot up |
+| Peroneal (fibular) tendons | Place: Davis says they run around the "posterior and lower edge" of the lateral malleolus [13]. TeachMeAnatomy agrees [25]. Movement: QUT says the peroneus longus is best found when the subject everts "against resistance" [23]. Davda: feel them behind the malleolus "on resisted ankle dorsiflexion and eversion" [24] | **Agree on resisted eversion.** Added the resistance |
+| Base of 5th metatarsal | Davis: "the large bony prominence 6 cm. (2 1/2 in.) below and in front of the external malleolus" [13]. Gray: "prominent", forward of the bump below and in front of the lateral malleolus [14]. Kenhub: "seen and felt on the lateral border of the foot" [26]. OpenStax: a bony bump on that border [16] | **Agree on place. Rewritten:** "halfway" dropped |
+| Navicular tuberosity | Davis: felt "4 cm. (1 1/2 in.) below and in front of the internal malleolus" [13]. Gray: "palpable about 2.5 to 3 cm. in front of the medial malleolus" [14]. QUT: the next bump behind the medial cuneiform, "easily identified in most individuals" [27] | **Agree on place, not distance.** "Below" dropped |
+
+**Where sources disagree or fall short:**
+
+1. **Achilles, foot up or down.** No source we read says pointing the foot down tightens it to the touch. Pushing down hard against resistance probably does, but that is our reasoning, not a source. Only Davis describes the foot-up test by feel. The other two measured it, and in [21] the change was not significant in every knee position.
+2. **Peroneals, ankle position.** QUT adds slight plantarflexion [23] and Davda adds dorsiflexion [24], so the cue names neither. Davis makes them visible the opposite way, by "sharply adducting the foot" [18], which stretches them. How a seated learner supplies the resistance (a hand or a chair leg) has no source. The reviewer should settle it.
+3. **5th metatarsal, "halfway".** Only OpenStax gives it: "at the midpoint along the lateral border of the foot" [16]. A second textbook excerpt appeared in search but could not be opened. Restore the word if a second source is read.
+4. **Navicular, distance and "below".** 4 cm against 2.5 to 3 cm, so give no distance. Only Davis says "below" outright. An accessory bone can make the bump much larger [27].
+5. **Common wrong spots.** No source shows which mistakes learners actually make, so do not call them common in the app yet. "Easy to confuse with" is safer. Two neighbors do have two sources for position: the cuboid is just behind the 5th metatarsal base [18, 28], and the talar head is just behind the navicular tuberosity [29, 30]. The others remain drafts.
 
 ## 4. The 3D check
 
@@ -183,3 +204,24 @@ Read as PubMed abstracts unless marked. Before shipping, check each claim agains
 10. DeVries 2015, fifth metatarsal base anatomy, 10 cadavers. [DOI](https://doi.org/10.1053/j.jfas.2014.08.019)
 11. Davis 1993, navicular tuberosity avulsion, case report and review. [PubMed](https://pubmed.ncbi.nlm.nih.gov/8519120/)
 12. Alsager 2022, accessory navicular, 503 clinic patients. [DOI](https://doi.org/10.5144/0256-4947.2022.327)
+
+Feel cues (section 3a):
+
+13. Davis, Applied Anatomy, Surface Anatomy of the Foot. [Page](https://chestofbooks.com/health/anatomy/Human-Body-Construction/Surface-Anatomy-Of-The-Foot.html)
+14. Gray, Anatomy of the Human Body (1918), Surface Anatomy of the Lower Extremity, online copy. [Page](https://www.theodora.com/anatomy/surface_anatomy_of_the_lower_extremity.html)
+15. Queensland University of Technology (QUT) podiatry anatomy, medial malleolus. [Page](https://podiatry-anatomy-app.qut.edu.au/content/osteology/medial-malleolus.html)
+16. OpenStax, Anatomy and Physiology 2e, 8.4 Bones of the Lower Limb. [Page](https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb)
+17. QUT, lateral malleolus. [Page](https://podiatry-anatomy-app.qut.edu.au/content/osteology/lateral-malleolus.html)
+18. Davis, Surface Anatomy of the Foot, continued: tendons and joints. [Page](https://chestofbooks.com/health/anatomy/Human-Body-Construction/Surface-Anatomy-Of-The-Foot-Continued.html)
+19. QUT, Achilles tendon. [Page](https://podiatry-anatomy-app.qut.edu.au/content/muscles/achilles-tendon.html)
+20. Butler 2025, Achilles tendoscopy surface anatomy. [DOI](https://doi.org/10.1016/j.eats.2024.103326)
+21. Liu 2020, elastography, 20 healthy people. [DOI](https://doi.org/10.1038/s41598-020-63730-0)
+22. Hug 2013, elastography, 9 people, abstract only. [DOI](https://doi.org/10.1016/j.jbiomech.2013.07.015)
+23. QUT, peroneal tendons. [Page](https://podiatry-anatomy-app.qut.edu.au/content/muscles/peroneal-tendons.html)
+24. Davda 2017, peroneal tendon disorders, review. [DOI](https://doi.org/10.1302/2058-5241.2.160047)
+25. TeachMeAnatomy, lateral compartment of the leg. [Page](https://teachmeanatomy.info/lower-limb/muscles/leg/lateral-compartment/)
+26. Kenhub, metatarsal bones. [Page](https://www.kenhub.com/en/library/anatomy/metatarsal-bones)
+27. QUT, navicular tuberosity. [Page](https://podiatry-anatomy-app.qut.edu.au/content/osteology/navicular-tuberosity.html)
+28. QUT, cuboid. [Page](https://podiatry-anatomy-app.qut.edu.au/content/osteology/cuboid.html)
+29. QUT, medial neck of talus. [Page](https://podiatry-anatomy-app.qut.edu.au/content/osteology/medial-neck-of-talus.html)
+30. Gray (1918), Surface Markings of the Lower Extremity, online copy. [Page](https://www.theodora.com/anatomy/surface_markings_of_the_lower_extremity.html)
