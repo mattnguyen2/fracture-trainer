@@ -11,7 +11,8 @@ https://github.com/heydamir/unslop (plugin version 7b01aa91a3f0). Line numbers a
   CC BY 4.0, https://github.com/heydamir/unslop".
 
 ## Status
-Not started. The design branch will be cut from main after the own-model push.
+Items 2 to 10 done on branch design-unslop-polish, cut from preview-own-ankle on 2026-12-24 at Mathew's request instead of from main.
+Item 1 waits for the font pass; 11 and 12 are skipped.
 
 ## Verdict
 Light slop. No gradient text, glows, glass, blobs, hype copy or stock visuals; the palette is applied consistently.

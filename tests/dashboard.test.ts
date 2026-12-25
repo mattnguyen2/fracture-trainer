@@ -8,7 +8,7 @@ import {
   type CaseSummary,
   type PackSummary,
 } from "@/lib/dashboard";
-import { loadCaseSummaries, loadPacks } from "@/lib/content";
+import { loadCases, loadCaseSummaries, loadPacks } from "@/lib/content";
 import { recordAttempt } from "@/lib/scheduler";
 import { emptyProgress } from "@/lib/storage";
 import type { CaseProgress, Progress } from "@/lib/types";
@@ -184,6 +184,18 @@ describe("teaserOf", () => {
     const long = teaserOf(`${"word ".repeat(40)}end.`, 30);
     expect(long.length).toBeLessThanOrEqual(30);
     expect(long.endsWith("…")).toBe(true);
+  });
+
+  it("cuts between words, never inside one", () => {
+    expect(teaserOf("A fall onto an outstretched hand", 17)).toBe("A fall onto an…");
+    expect(teaserOf("A fall onto an outstretched hand", 15)).toBe("A fall onto an…");
+    expect(teaserOf("Fell, hard, from a ladder", 13)).toBe("Fell, hard…");
+    expect(teaserOf("x".repeat(40), 10)).toBe(`${"x".repeat(9)}…`);
+    for (const c of loadCases()) {
+      const t = teaserOf(c.history);
+      expect(t.length, c.id).toBeLessThanOrEqual(90);
+      if (t.endsWith("…")) expect(c.history.slice(t.length - 1), c.id).toMatch(/^[\s,;:]/);
+    }
   });
 
   it("real content: teasers never name the classification being tested", () => {

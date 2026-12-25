@@ -1,3 +1,5 @@
+import { Icon } from "@/components/Icon";
+
 /** One answered (or skipped) question on a reveal: mark, step label, the key. */
 export interface ResultRow {
   label: string;
@@ -18,10 +20,11 @@ export function ResultRows({ rows }: { rows: ResultRow[] }) {
         <li key={i} className="flex gap-3 px-4 py-2.5">
           <span
             data-mark
-            className={`w-4 shrink-0 pt-0.5 text-center ${r.right === null ? "text-muted" : r.right ? "text-primary" : "text-danger"}`}
+            role="img"
+            className={`w-4 shrink-0 pt-0.5 ${r.right === null ? "text-muted" : r.right ? "text-primary" : "text-danger"}`}
             aria-label={r.right === null ? "not asked" : r.right ? "right" : "wrong"}
           >
-            {r.right === null ? "·" : r.right ? "✓" : "✗"}
+            <Icon name={r.right === null ? "minus" : r.right ? "check" : "x"} className="h-4 w-4 stroke-3" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AnatomyButton } from "@/components/AnatomyButton";
+import { Icon } from "@/components/Icon";
 import { studyHref } from "@/lib/browse";
 import { loadAnatomy, loadCases, loadCredits, loadComparePairs, loadReferences } from "@/lib/content";
 import { compareHref, humanizeKey, sourceNumbers, type ReferenceSystem } from "@/lib/reference";
@@ -48,7 +49,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
   const [, ...cols] = r.criteriaTable.columns; // first column is the row name
 
   return (
-    <main className="flex flex-col gap-7 px-4 pt-6 pb-6">
+    <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
       <Link href="/browse" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         All references and cases
       </Link>
@@ -165,9 +166,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
                   <span className="font-medium">{e.classification}</span>
                   <span className="block text-sm text-muted">Case {e.position}: film, answers, science card</span>
                 </span>
-                <span aria-hidden className="text-xl text-primary">
-                  ›
-                </span>
+                <Icon name="chevron-right" className="h-5 w-5 text-primary" />
               </Link>
             </li>
           ))}

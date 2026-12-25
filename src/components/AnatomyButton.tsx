@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ComponentType } from "react";
+import { Icon } from "@/components/Icon";
 import { regionForPack } from "@/lib/anatomy";
 import { loadViewer } from "@/lib/anatomyOffline";
 import type { AnatomyMode, AnatomyViewerProps } from "./AnatomyViewer";
@@ -92,9 +93,7 @@ export function RegionModes({ region, credits }: Props & { region: string }) {
                 <span className="block font-medium text-ink">{loading === m.id ? "Opening\u2026" : m.label}</span>
                 <span className="block text-sm leading-snug text-muted">{m.blurb}</span>
               </span>
-              <span aria-hidden className="text-xl text-gold">
-                ›
-              </span>
+              <Icon name="chevron-right" className="h-5 w-5 text-gold" />
             </button>
           </li>
         ))}

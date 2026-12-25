@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
+import { Icon } from "@/components/Icon";
 import { RevealStage } from "@/components/Motion";
 import { browseHref, studyHref, type PackRef } from "@/lib/browse";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
@@ -89,9 +90,10 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           <Link
             href={studyHref(position.prev)}
             prefetch
-            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
+            className="press flex min-h-12 items-center justify-center gap-1 rounded-xl border border-line text-sm active:bg-raised"
           >
-            ‹ Previous case
+            <Icon name="chevron-left" className="h-4 w-4" />
+            Previous case
           </Link>
         ) : (
           <span />
@@ -100,9 +102,10 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           <Link
             href={studyHref(position.next)}
             prefetch
-            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
+            className="press flex min-h-12 items-center justify-center gap-1 rounded-xl border border-line text-sm active:bg-raised"
           >
-            Next case ›
+            Next case
+            <Icon name="chevron-right" className="h-4 w-4" />
           </Link>
         ) : (
           <span />

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { SharedTarget } from "@/components/Motion";
 import { SettingLine } from "@/components/SettingLine";
 import { DEFAULT_DECIDE_MODE, decideModeOf, type DecideMode } from "@/lib/field";
@@ -65,9 +66,9 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           return (
             <li key={c.id}>
               <Link href={c.href} prefetch className="press flex min-h-20 flex-col gap-1 rounded-2xl border border-line px-4 py-3 active:bg-raised">
-                <span className="flex items-baseline justify-between gap-3">
+                <span className="flex items-center justify-between gap-3">
                   <span className="text-lg font-medium leading-snug">{c.title}</span>
-                  <span aria-hidden className="shrink-0 text-xl text-primary">›</span>
+                  <Icon name="chevron-right" className="h-5 w-5 text-primary" />
                 </span>
                 <span className="text-sm text-muted">
                   {c.tier} · {DENSITY[c.density]} · {trackNote(c.tracks, mode)}

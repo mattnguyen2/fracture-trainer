@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Icon } from "@/components/Icon";
 import { useAnswerFeedback } from "@/lib/motion";
 
 interface Props {
@@ -50,9 +51,9 @@ export function AnswerOptions({ options, selected, correct, onAnswer, label = "A
               <span
                 data-badge
                 aria-hidden
-                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold text-on-primary ${isKey ? "bg-primary" : "bg-danger"}`}
+                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-on-primary ${isKey ? "bg-primary" : "bg-danger"}`}
               >
-                {isKey ? "✓" : "✗"}
+                <Icon name={isKey ? "check" : "x"} className="h-4 w-4 stroke-3" />
               </span>
             )}
           </button>

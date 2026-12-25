@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/Menu";
 import { reviewHref, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
 import { daysBetween } from "@/lib/dates";
@@ -21,7 +22,7 @@ export function Dashboard({ cases, packs }: Props) {
   return (
     <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
       <TopBar>
-        <Link href="/" className="min-h-11 py-3 text-sm text-ink underline underline-offset-2">
+        <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
         </Link>
       </TopBar>
@@ -114,7 +115,7 @@ export function Dashboard({ cases, packs }: Props) {
         <span>
           Settings <span className="block text-sm text-muted">Export or import your progress</span>
         </span>
-        <span aria-hidden className="text-xl text-muted">›</span>
+        <Icon name="chevron-right" className="h-5 w-5 text-muted" />
       </Link>
     </main>
   );
@@ -151,7 +152,7 @@ function Targeting({ s }: { s: Summary }) {
     );
   }
   return (
-    <section className="rounded-2xl border border-accent/40 bg-accent/5 p-4">
+    <section className="rounded-2xl border border-line bg-surface p-4">
       <SectionTitle>Weakness targeting</SectionTitle>
       <p className="mt-2 text-ink">{body}</p>
     </section>

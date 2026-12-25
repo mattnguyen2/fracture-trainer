@@ -311,7 +311,7 @@ export function LearnSession({ cases, credits }: Props) {
 function RevealWithBro({ reaction, children }: { reaction: BroReaction; children: React.ReactNode }) {
   return (
     <RevealStage shake={reaction.screenShake}>
-      <Bro reaction={reaction} size={72} />
+      <Bro reaction={reaction} size={72} className="mt-3" />
       {children}
     </RevealStage>
   );
@@ -363,7 +363,7 @@ function QuestionStep(props: {
         {answered && (
           <div aria-live="polite" className="mt-1">
           <RiseIn>
-            <div className={`rounded-2xl border-l-4 bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
+            <div className={`rounded-2xl border bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
               <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
               <p className="mt-1 leading-snug text-ink">{q.explanation}</p>
             </div>
@@ -389,7 +389,7 @@ function Summary({
 
   if (flow.records.length === 0) {
     return (
-      <main className="flex flex-col gap-4 px-4 pt-10 pb-6">
+      <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
         <h1 className="text-2xl font-semibold">{doneToday ? "Today\u2019s set is done" : "Nothing due today"}</h1>
         <p className="text-muted">Come back tomorrow for your reviews.</p>
         {streak > 0 && <p className="text-lg">Streak: {streak} day{streak === 1 ? "" : "s"}</p>}
@@ -398,7 +398,7 @@ function Summary({
             Practice {extra.length} more
           </PrimaryButton>
         )}
-        <Link href="/" className="text-ink underline underline-offset-2">
+        <Link href="/" className="text-muted underline underline-offset-2">
           Home
         </Link>
       </main>
@@ -418,9 +418,9 @@ function Summary({
   }
 
   return (
-    <main className="relative flex flex-col gap-5 px-4 pt-8 pb-6">
+    <main className="relative flex flex-col gap-5 px-4 pt-4 pb-6">
       {points * 2 >= max && <Celebration />}
-      <Bro reaction={BRO_SET_COMPLETE} size={96} />
+      <Bro reaction={BRO_SET_COMPLETE} size={96} className="mt-4" />
       <h1 className="text-2xl font-semibold">{session.review ? "Review complete" : "Set complete"}</h1>
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-2xl border border-line p-4">

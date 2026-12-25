@@ -125,7 +125,7 @@ export function useSharedArrival(scope: Scope, path: string) {
 function openSurface(from: DOMRect, column: DOMRect): HTMLElement {
   const ghost = document.createElement("div");
   ghost.setAttribute("aria-hidden", "true");
-  ghost.className = "pointer-events-none fixed top-0 -z-10 rounded-3xl bg-raised";
+  ghost.className = "pointer-events-none fixed top-0 -z-10 rounded-2xl bg-raised";
   Object.assign(ghost.style, { left: `${column.left}px`, width: `${column.width}px`, height: `${window.innerHeight}px` });
   document.body.append(ghost);
   gsap.set(ghost, { transformOrigin: "0 0" });
@@ -343,7 +343,7 @@ export function useAnswerFeedback(scope: Scope, selected: number | null, correct
           tl.fromTo(chosen.querySelector("[data-badge]"), { scale: 0 }, { scale: 1, duration: FAST, ease: POP, clearProps: CLEAR }, 0);
         }
         if (key) {
-          tl.fromTo(key, { scale: 0.97 }, { scale: 1, duration: 0.4, ease: "elastic.out(1.1, 0.5)", immediateRender: false }, at);
+          tl.fromTo(key, { scale: 0.97 }, { scale: 1, duration: 0.4, ease: OUT, immediateRender: false }, at);
           tl.fromTo(key.querySelector("[data-badge]"), { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: BASE, ease: POP, clearProps: CLEAR }, at);
           tl.fromTo(key.querySelector("[data-ring]"), { opacity: 0.9, scaleX: 1, scaleY: 1 }, { opacity: 0, scaleX: 1.04, scaleY: 1.25, duration: 0.4, ease: OUT, immediateRender: false, clearProps: CLEAR }, at);
         }

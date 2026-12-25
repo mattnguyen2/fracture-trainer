@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
 import { RiseIn } from "@/components/Motion";
+import { Sources } from "@/components/Sources";
 import { studyHref } from "@/lib/browse";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { motionOK } from "@/lib/motion";
@@ -129,18 +130,7 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
               <p className="mt-1 text-lg font-medium leading-snug">{pair.pearl}</p>
             </section>
 
-            <details className="rounded-2xl border border-line px-4 py-3">
-              <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Sources ({pair.sources.length})</summary>
-              <ul className="mt-2 flex flex-col gap-2 text-sm">
-                {pair.sources.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <Sources sources={pair.sources} />
 
             {reference && (
               <Link

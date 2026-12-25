@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { Icon } from "@/components/Icon";
 import { isDoubleTap, throwSpeed, type Tap } from "@/lib/filmZoom";
 import type { Film } from "@/lib/films";
 import { isDecoded, markDecoded } from "@/lib/filmPreload";
@@ -251,10 +252,10 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
 
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={btn} onClick={() => zoom.zoomBy(1.5)} aria-label="Zoom in">
-          +
+          <Icon name="plus" className="mx-auto h-4 w-4" />
         </button>
         <button type="button" className={btn} onClick={() => zoom.zoomBy(1 / 1.5)} aria-label="Zoom out">
-          −
+          <Icon name="minus" className="mx-auto h-4 w-4" />
         </button>
         {zoomed && (
           <button type="button" className={btn} onClick={zoom.reset}>

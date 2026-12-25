@@ -69,9 +69,9 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
   };
 
   return (
-    <main className="flex flex-col gap-6 px-4 pt-6 pb-6">
+    <main className="flex flex-col gap-6 px-4 pt-4 pb-6">
       <TopBar>
-        <Link href="/" className="min-h-11 py-3 text-sm text-ink underline underline-offset-2">
+        <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
         </Link>
       </TopBar>

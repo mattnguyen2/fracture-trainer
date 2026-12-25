@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { ContrastCard, SCIENCE_ROWS } from "@/components/CaseReveal";
+import { Icon } from "@/components/Icon";
 import { ResultRows } from "@/components/ResultRows";
 import { FilmViewer } from "@/components/FilmViewer";
 import { Celebration, RevealStage, RiseIn } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
+import { Sources } from "@/components/Sources";
 import { localDay } from "@/lib/dates";
 import { decideModeOf, type DecideMode } from "@/lib/field";
 import { usePreloadFilm } from "@/lib/filmPreload";
@@ -357,7 +359,7 @@ function StepView(props: {
                   <p className="mt-1 leading-snug text-ink">{step.fail.detail}</p>
                 </section>
               )}
-              <div className={`rounded-2xl border-l-4 bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
+              <div className={`rounded-2xl border bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
                 <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
                 <p className="mt-1 leading-snug text-ink">{cq ? cq.explanation : authored!.explanation}</p>
               </div>
@@ -371,9 +373,12 @@ function StepView(props: {
                         key={i}
                         className={`rounded-xl border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-primary/50 bg-primary/15" : "border-line"}`}
                       >
-                        <p className={isKey ? "font-semibold text-primary" : i === props.selected ? "font-semibold text-danger" : "text-muted"}>
-                          {isKey ? "✓ " : "✗ "}
-                          {o.text}
+                        <p className={`flex gap-2 ${isKey ? "font-semibold text-primary" : i === props.selected ? "font-semibold text-danger" : "text-muted"}`}>
+                          <Icon name={isKey ? "check" : "x"} className="mt-0.5 h-4 w-4 stroke-3" />
+                          <span>
+                            <span className="sr-only">{isKey ? "Right: " : "Wrong: "}</span>
+                            {o.text}
+                          </span>
                         </p>
                         <p className="mt-1 text-ink">{o.why}</p>
                       </li>
@@ -539,18 +544,7 @@ function Summary(props: {
         </section>
       )}
 
-      <details className="rounded-2xl border border-line px-4 py-3">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Sources ({sources.length})</summary>
-        <ul className="mt-2 flex flex-col gap-2 text-sm">
-          {sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
+      <Sources sources={sources} />
 
       <button type="button" onClick={props.onRestart} className={PRIMARY}>
         Walk through again

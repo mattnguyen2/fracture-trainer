@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnatomyButton } from "@/components/AnatomyButton";
 import { FilmViewer } from "@/components/FilmViewer";
 import { ResultRows } from "@/components/ResultRows";
+import { Sources } from "@/components/Sources";
 import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
@@ -95,18 +96,7 @@ export function CaseReveal({
 
       {fieldVariant && <FieldNotes v={fieldVariant} />}
 
-      <details className="rounded-2xl border border-line px-4 py-3">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Sources ({c.sources.length})</summary>
-        <ul className="mt-2 flex flex-col gap-2 text-sm">
-          {c.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
+      <Sources sources={c.sources} />
 
       {continueHref ? (
         <Link href={continueHref} className={PRIMARY}>
@@ -220,18 +210,7 @@ function FieldNotes({ v }: { v: FieldVariant }) {
         </div>
       </dl>
       {v.sources.length > 1 && (
-        <details className="mt-2 rounded-2xl border border-line px-4 py-3">
-          <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Field sources ({v.sources.length})</summary>
-          <ul className="mt-2 flex flex-col gap-2 text-sm">
-            {v.sources.map((src) => (
-              <li key={src.url}>
-                <a href={src.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
-                  {src.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
+        <Sources title="Field sources" sources={v.sources} className="mt-2" />
       )}
     </section>
   );
