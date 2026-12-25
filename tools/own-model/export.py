@@ -66,7 +66,7 @@ man = {
               {"name": "tools/own-model", "configSha256": sha_file(CFG_FILE), "licence": "MIT"}],
     "automation": "classical image processing only; no trained model",
     "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
-    "handPlaced": {"seedPoints": sum(map(len, CFG["seeds"].values())), "cuts": [f"{'/'.join(c['between'])}: {c['why']}" for c in CFG["cuts"]]},
+    "handPlaced": CFG.get("handPlaced") or {"seedPoints": sum(map(len, CFG["seeds"].values())), "cuts": [f"{'/'.join(c['between'])}: {c['why']}" for c in CFG["cuts"]]},
     **{k: CFG[k] for k in ("follow", "neighbours", "wallFill", "dispositions", "tierC", "time", "notes") if k in CFG},
     "pose": poseLog,
     "bones": [{"id": b, "side": CFG["bones"][b].get("side", CFG["side"]), "node": CFG["bones"][b]["node"], "variant": S["donor"], "stageKey": keys[b], "repairs": [str(x) for x in M[b]["log"]]} for b in P],
@@ -74,8 +74,9 @@ man = {
 }
 if "photos" in S:  # a region that also uses the colour photographs
     H = S["photos"]
-    man["source"]["photographs"] = {"files": f"avf{H['slices'][0]}-{H['slices'][1]}, letters {H['letters']}, .raw.Z", "from": H["baseUrl"], "manifestSha256": sha_file(f"{CACHE}/raw/{H['pin']}"), "used": CFG["photo"]["blocks"]}
-    man["handPlaced"]["photoMarks"] = {"inside": len(CFG["photo"]["inside"]), "outside": len(CFG["photo"]["outside"]), "added": len(CFG["photo"]["add"]), "plate": CFG["photo"]["plate"]["why"]}
+    man["source"]["photographs"] = {"files": f"avf{H['slices'][0]}-{H['slices'][1]}, letters {H['letters']}, .raw.Z", "from": H["baseUrl"], "manifestSha256": sha_file(f"{CACHE}/raw/{H['pin']}"), "used": CFG["photo"].get("blocks", [CFG["photo"].get("slices")])}
+    if "inside" in CFG["photo"]:
+        man["handPlaced"]["photoMarks"] = {"inside": len(CFG["photo"]["inside"]), "outside": len(CFG["photo"]["outside"]), "added": len(CFG["photo"]["add"]), "plate": CFG["photo"]["plate"]["why"]}
 for p in (os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.json"), os.path.join(HERE, "provenance", f"{CFG['region']}.json")):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(man, open(p, "w"), indent=1, ensure_ascii=False)

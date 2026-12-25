@@ -25,3 +25,6 @@ Decided by Mathew, 2026-12-24:
 - **Tier C accepted:** T5, T6 (`spine`) and rib 11 (`ribs-sternum`). Explore only, not rebuilt.
 - **Elbow gap accepted:** 1 to 2 mm too wide (`shoulder-arm` to `elbow-forearm`). The humerus is not rebuilt.
 - **Lanes:** keep both worktrees, `queue-lane-a.md` and `queue-lane-b.md` until preview-own-ankle is pushed to main.
+
+Supervised build, approved by Mathew, 2026-12-24:
+- **`wrist-hand`:** built by hand in stages, with Mathew awake and a stop at every checkpoint. Frozen 2026-12-24 as `own-wrist-hand.f8a9030703.glb`. The row stays `gated`, and `run-regions.sh` still refuses it by name, until Mathew accepts checkpoint 4. Do not build it again.

@@ -45,8 +45,12 @@ if "photos" in S:  # colour photographs of the same donor, for a region the CT c
         return n, sha_file(p)
 
     with ThreadPoolExecutor(8) as ex:
-        seen = dict(ex.map(photo, [f"avf{i}{a}.raw.Z" for i in range(H["slices"][0], H["slices"][1] + 1) for a in H["letters"]]))
+        seen = dict(ex.map(photo, [f"avf{i}{a}.raw.Z" for q in (H, *H.get("also", [])) for i in range(q["slices"][0], q["slices"][1] + 1) for a in q["letters"]]))
     pin = os.path.join(CACHE, "raw", H["pin"])
+    for old in glob.glob(os.path.join(CACHE, "raw", "photo-sha256*.json")):  # as for the CT: every earlier list must agree on the photographs it shares
+        bad = [n for n, h in json.load(open(old)).items() if n in seen and seen[n] != h]
+        if bad:
+            sys.exit(f"photographs changed since first download ({os.path.basename(old)}): {bad[:5]}")
     if not os.path.exists(pin):
         json.dump(seen, open(pin, "w"), indent=0, sort_keys=True)
     elif json.load(open(pin)) != seen:

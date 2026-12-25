@@ -1,0 +1,4076 @@
+{
+ "file": "own-wrist-hand.f8a9030703.glb",
+ "sha256": "f8a9030703f2e3c53dfd2e20be355987f3baca8e20b411218612197a81e3953f",
+ "bytes": 1292168,
+ "frozen": "2026-12-24",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1690-1860.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "7390623c812dba7e3566385d48a53fb49484a12a4e1dbd2047a3155388e5d08a",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3",
+  "photographs": {
+   "files": "avf1690-1848, letters a, .raw.Z",
+   "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "manifestSha256": "9a164b49af6798d5fcade9424260f8cf399f14adcf5dbc50d8e1651db62da499",
+   "used": [
+    [
+     1700,
+     1760
+    ]
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "7440c4f7c87c1cf5812a12f36a802887e2ad1475d595e968bff3015468c5da9b",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 197,
+  "photoMarks": 88,
+  "jointPoints": 333,
+  "cuts": [
+   "thumb-proximal-phalanx/thumb-distal-phalanx: surface through 37 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 61% of it",
+   "finger-2-proximal-phalanx/finger-2-middle-phalanx: surface through 37 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 59% of it",
+   "finger-2-middle-phalanx/finger-2-distal-phalanx: surface through 41 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 73% of it",
+   "finger-3-proximal-phalanx/finger-3-middle-phalanx: surface through 38 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 52% of it",
+   "finger-3-middle-phalanx/finger-3-distal-phalanx: surface through 37 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 45% of it",
+   "finger-4-proximal-phalanx/finger-4-middle-phalanx: surface through 39 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 28% of it",
+   "finger-4-middle-phalanx/finger-4-distal-phalanx: surface through 35 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 3% of it",
+   "finger-5-proximal-phalanx/finger-5-middle-phalanx: surface through 37 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 7% of it",
+   "finger-5-middle-phalanx/finger-5-distal-phalanx: surface through 32 points set on lengthwise CT sections, then moved by at most about 1 mm to the dark gap, or to the middle of the bright band where the CT shows none. The CT shows a gap over 5% of it",
+   "trapezoid/metacarpal-2: joint line at the back of the hand and down the trapezoid's outer wall, drawn by eye; neither source shows all of it",
+   "metacarpal-4: wall on the palm side of the head: too thin for the CT to show. The photographs (1794 to 1798) show a solid head with a nearly flat wall there, so the gap is bridged between its two seen edges. Drawn, seen on the photographs only",
+   "metacarpal-5: wall on the back of the base: too thin for the CT to show. The photographs (1756 to 1758) show solid bone there. Drawn, seen on the photographs only"
+  ]
+ },
+ "follow": {
+  "region": "own-thigh-knee",
+  "config": "thigh-knee.json",
+  "why": "the hand takes the frozen femur's rigid move, as the frozen radius and ulna did, so the wrist stays as scanned"
+ },
+ "tierC": {
+  "trapezoid": "Tier C for one edge only, decided by Mathew 2026-12-24: the joint with metacarpal 2 fades for about 5 mm at the back of the hand, and neither the photographs nor the CT shows a gap there. The rest of the bone is not Tier C.",
+  "metacarpal-2": "Tier C for the same edge only, decided by Mathew 2026-12-24: the joint with the trapezoid, about 5 mm at the back of the hand.",
+  "finger-5-middle-phalanx": "Tier C for its end joint surface only, decided by Mathew 2026-12-24: the little finger's end joint. The CT shows a gap over about 5% of it, and the photographs show it only on their last two slices, as a wide dark patch. The rest of the bone is not Tier C.",
+  "finger-5-distal-phalanx": "Tier C for its base joint surface only, decided by Mathew 2026-12-24: the little finger's end joint. The CT shows a gap over about 5% of it, and the photographs show it only on their last two slices, as a wide dark patch. The rest of the bone is not Tier C."
+ },
+ "time": {
+  "totalMinutes": 47,
+  "how": "clock time of the four working stages up to the third checkpoint on 2026-12-24 (data check 5, carpals 17, metacarpals 12, phalanges and sesamoids 13), with scripting, machine time and renders, without the waits for a decision and without the freeze. Only the stages were timed, not single bones"
+ },
+ "notes": [
+  "Carpals: shapes from NLM's colour photographs, each row moved as one rigid block onto the CT, nothing rescaled. Metacarpals, phalanges and sesamoids: CT, with the photographs used to tell neighbours apart and to check joints.",
+  "The hand takes the frozen femur's rigid move, as the frozen radius and ulna did, so the wrist stays as scanned. The fingers are bent as the donor's were; this is not a flat hand.",
+  "Drawn, not seen on the CT: the ring finger's end joint and both little finger joints; the other six joints between phalanges in part. The photographs show a joint at all nine, weakly at the little finger's end joint, which is Tier C.",
+  "CT only: fingers are missing from the photographs below about 1839 (middle, little) and 1844 (ring), roughly the last 3 to 4 mm of bone at their lowest part.",
+  "Scaphoid and lunate back edges sit inside the CT bone in places: scaphoid at most 1.7 mm, lunate at most 2.5 mm, with about 3% of points over 1 mm. On 16% of the lunate's points no CT edge was found.",
+  "Metacarpals 1 to 3 may be slightly thick at the base: the photographed outline sits a median 0.6 to 0.9 mm inside. Finger bones sit on the CT's 250 HU edge and may be up to about 0.45 mm too thick. Not corrected.",
+  "Metacarpal 2: a sliver about 1 mm deep is missing at the back of the base (CT 1730). Thumb distal phalanx: a notch about 1 mm deep at the edge of the base (CT 1787).",
+  "Sesamoids: the two at the thumb are built, both sources show them. One at the index and one at the little finger metacarpal head are visible on the CT and not built."
+ ],
+ "pose": [
+  "carpals: each row moved as one rigid block onto the CT, then with the frozen femur of own-thigh-knee.804d8005bb.glb, as the frozen radius and ulna were, so the wrist stays as scanned",
+  "metacarpals, finger bones and thumb sesamoids: built in the CT's own place, then the same move of the frozen femur"
+ ],
+ "bones": [
+  {
+   "id": "scaphoid",
+   "side": "right",
+   "node": "own_scaphoid_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "10242d4563c4939b",
+   "repairs": [
+    "smoothing moved the surface by 0.007 mm on average, 0.09 mm at most; volume 2.18 -> 2.18 ml",
+    "simplified 28692 -> 2600 triangles; error 0.009 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "lunate",
+   "side": "right",
+   "node": "own_lunate_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "1c1364d104349ef6",
+   "repairs": [
+    "smoothing moved the surface by 0.007 mm on average, 0.07 mm at most; volume 1.41 -> 1.41 ml",
+    "simplified 20444 -> 2000 triangles; error 0.010 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "triquetrum",
+   "side": "right",
+   "node": "own_triquetrum_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "7bd0e08903b19228",
+   "repairs": [
+    "smoothing moved the surface by 0.007 mm on average, 0.05 mm at most; volume 1.16 -> 1.16 ml",
+    "simplified 17368 -> 2000 triangles; error 0.008 mm mean, 0.04 mm max"
+   ]
+  },
+  {
+   "id": "pisiform",
+   "side": "right",
+   "node": "own_pisiform_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "af3144e986ee4edc",
+   "repairs": [
+    "smoothing moved the surface by 0.007 mm on average, 0.05 mm at most; volume 0.54 -> 0.54 ml",
+    "simplified 9900 -> 2000 triangles; error 0.005 mm mean, 0.04 mm max"
+   ]
+  },
+  {
+   "id": "trapezium",
+   "side": "right",
+   "node": "own_trapezium_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "3967cab8e884cc45",
+   "repairs": [
+    "smoothing moved the surface by 0.007 mm on average, 0.04 mm at most; volume 1.52 -> 1.52 ml",
+    "simplified 22064 -> 2000 triangles; error 0.011 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "trapezoid",
+   "side": "right",
+   "node": "own_trapezoid_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "f0d017d9d6a12f26",
+   "repairs": [
+    "smoothing moved the surface by 0.008 mm on average, 0.07 mm at most; volume 1.27 -> 1.27 ml",
+    "simplified 19644 -> 2000 triangles; error 0.009 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "capitate",
+   "side": "right",
+   "node": "own_capitate_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "6a07337cbfeeca08",
+   "repairs": [
+    "smoothing moved the surface by 0.007 mm on average, 0.07 mm at most; volume 2.77 -> 2.77 ml",
+    "simplified 34248 -> 2600 triangles; error 0.012 mm mean, 0.08 mm max"
+   ]
+  },
+  {
+   "id": "hamate",
+   "side": "right",
+   "node": "own_hamate_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "c84b603f48cfc2ae",
+   "repairs": [
+    "smoothing moved the surface by 0.008 mm on average, 0.06 mm at most; volume 1.91 -> 1.91 ml",
+    "simplified 26444 -> 2600 triangles; error 0.010 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "metacarpal-1",
+   "side": "right",
+   "node": "own_metacarpal_1_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "ca70c064243a429d",
+   "repairs": [
+    "loose bits dropped: 0.238 ml",
+    "closing added 0.120 ml, marrow filled 1.44 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.279 ml filled",
+    "thin flaps taken off: 0.022 ml",
+    "clearance beside touching neighbours: 0.014 ml taken off",
+    "smoothing moved the surface by 0.009 mm on average, 0.10 mm at most",
+    "simplified 37780 -> 3998 triangles; error 0.009 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "metacarpal-2",
+   "side": "right",
+   "node": "own_metacarpal_2_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "b40380adb5e43e4f",
+   "repairs": [
+    "loose bits dropped: 0.003 ml",
+    "closing added 0.272 ml, marrow filled 1.33 ml",
+    "spongy base filled from the photographs: 0.081 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.209 ml filled",
+    "thin flaps taken off: 0.082 ml",
+    "clearance beside touching neighbours: 0.100 ml taken off",
+    "smoothing moved the surface by 0.010 mm on average, 0.12 mm at most",
+    "simplified 54016 -> 4000 triangles; error 0.013 mm mean, 0.08 mm max"
+   ]
+  },
+  {
+   "id": "metacarpal-3",
+   "side": "right",
+   "node": "own_metacarpal_3_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "6e80f0e439f5622c",
+   "repairs": [
+    "loose bits dropped: 0.003 ml",
+    "closing added 0.290 ml, marrow filled 0.95 ml",
+    "spongy base filled from the photographs: 0.047 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.418 ml filled",
+    "thin flaps taken off: 0.038 ml",
+    "clearance beside touching neighbours: 0.065 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.11 mm at most",
+    "simplified 50328 -> 4000 triangles; error 0.013 mm mean, 0.09 mm max"
+   ]
+  },
+  {
+   "id": "metacarpal-4",
+   "side": "right",
+   "node": "own_metacarpal_4_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8d46ffb6295bbfd0",
+   "repairs": [
+    "loose bits dropped: 0.004 ml",
+    "closing added 0.135 ml, marrow filled 0.34 ml",
+    "spongy base filled from the photographs: 0.116 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.441 ml filled",
+    "DRAWN near slice 1786: 0.150 ml. wall on the palm side of the head: too thin for the CT to show. The photographs (1794 to 1798) show a solid head with a nearly flat wall there, so the gap is bridged between its two seen edges. Drawn, seen on the photographs only",
+    "thin flaps taken off: 0.029 ml",
+    "clearance beside touching neighbours: 0.035 ml taken off",
+    "smoothing moved the surface by 0.012 mm on average, 0.10 mm at most",
+    "simplified 33440 -> 4000 triangles; error 0.010 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "metacarpal-5",
+   "side": "right",
+   "node": "own_metacarpal_5_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "ae0b67ef5642e8fd",
+   "repairs": [
+    "loose bits dropped: 0.389 ml",
+    "closing added 0.198 ml, marrow filled 0.68 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.251 ml filled",
+    "DRAWN near slice 1750: 0.015 ml. wall on the back of the base: too thin for the CT to show. The photographs (1756 to 1758) show solid bone there. Drawn, seen on the photographs only",
+    "thin flaps taken off: 0.029 ml",
+    "clearance beside touching neighbours: 0.030 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.09 mm at most",
+    "simplified 32472 -> 4000 triangles; error 0.010 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "thumb-proximal-phalanx",
+   "side": "right",
+   "node": "own_thumb_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "6a7c7b2b59fc9cf0",
+   "repairs": [
+    "loose bits dropped: 0.090 ml",
+    "closing added 0.112 ml, marrow filled 0.45 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.010 ml filled",
+    "thin flaps taken off: 0.020 ml",
+    "clearance beside touching neighbours: 0.028 ml taken off",
+    "smoothing moved the surface by 0.009 mm on average, 0.11 mm at most",
+    "simplified 23148 -> 2600 triangles; error 0.010 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "thumb-distal-phalanx",
+   "side": "right",
+   "node": "own_thumb_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "c617f6a700f8268b",
+   "repairs": [
+    "loose bits dropped: 0.732 ml",
+    "closing added 0.047 ml, marrow filled 0.10 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.075 ml filled",
+    "thin flaps taken off: 0.021 ml",
+    "clearance beside touching neighbours: 0.023 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.07 mm at most",
+    "simplified 12916 -> 2000 triangles; error 0.010 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "finger-2-proximal-phalanx",
+   "side": "right",
+   "node": "own_finger_2_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "7d7ed20ca907810e",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.131 ml, marrow filled 0.44 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.030 ml filled",
+    "thin flaps taken off: 0.023 ml",
+    "clearance beside touching neighbours: 0.019 ml taken off",
+    "smoothing moved the surface by 0.008 mm on average, 0.06 mm at most",
+    "simplified 30348 -> 2600 triangles; error 0.010 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "finger-2-middle-phalanx",
+   "side": "right",
+   "node": "own_finger_2_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "e41a83e5a0f29ce0",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.068 ml, marrow filled 0.09 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.004 ml filled",
+    "thin flaps taken off: 0.018 ml",
+    "clearance beside touching neighbours: 0.037 ml taken off",
+    "smoothing moved the surface by 0.010 mm on average, 0.09 mm at most",
+    "simplified 15640 -> 2000 triangles; error 0.010 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "finger-2-distal-phalanx",
+   "side": "right",
+   "node": "own_finger_2_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "080a7941a83f8990",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.034 ml, marrow filled 0.01 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.001 ml filled",
+    "thin flaps taken off: 0.015 ml",
+    "clearance beside touching neighbours: 0.015 ml taken off",
+    "smoothing moved the surface by 0.013 mm on average, 0.08 mm at most",
+    "simplified 7580 -> 2000 triangles; error 0.008 mm mean, 0.04 mm max"
+   ]
+  },
+  {
+   "id": "finger-3-proximal-phalanx",
+   "side": "right",
+   "node": "own_finger_3_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "70bb165bc8cb05db",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.165 ml, marrow filled 0.54 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.032 ml filled",
+    "thin flaps taken off: 0.021 ml",
+    "clearance beside touching neighbours: 0.030 ml taken off",
+    "smoothing moved the surface by 0.008 mm on average, 0.06 mm at most",
+    "simplified 33620 -> 2600 triangles; error 0.011 mm mean, 0.08 mm max"
+   ]
+  },
+  {
+   "id": "finger-3-middle-phalanx",
+   "side": "right",
+   "node": "own_finger_3_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8e6ce7c80f0604c1",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.094 ml, marrow filled 0.12 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.008 ml filled",
+    "thin flaps taken off: 0.022 ml",
+    "clearance beside touching neighbours: 0.034 ml taken off",
+    "smoothing moved the surface by 0.010 mm on average, 0.07 mm at most",
+    "simplified 18292 -> 2000 triangles; error 0.011 mm mean, 0.06 mm max"
+   ]
+  },
+  {
+   "id": "finger-3-distal-phalanx",
+   "side": "right",
+   "node": "own_finger_3_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "de36fa9de94f8880",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.031 ml, marrow filled 0.03 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.015 ml filled",
+    "thin flaps taken off: 0.023 ml",
+    "clearance beside touching neighbours: 0.012 ml taken off",
+    "smoothing moved the surface by 0.014 mm on average, 0.10 mm at most",
+    "simplified 6684 -> 2000 triangles; error 0.007 mm mean, 0.04 mm max"
+   ]
+  },
+  {
+   "id": "finger-4-proximal-phalanx",
+   "side": "right",
+   "node": "own_finger_4_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "d2924bf7f4bf691c",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.148 ml, marrow filled 0.33 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.050 ml filled",
+    "thin flaps taken off: 0.024 ml",
+    "clearance beside touching neighbours: 0.030 ml taken off",
+    "smoothing moved the surface by 0.010 mm on average, 0.08 mm at most",
+    "simplified 27020 -> 2600 triangles; error 0.011 mm mean, 0.08 mm max"
+   ]
+  },
+  {
+   "id": "finger-4-middle-phalanx",
+   "side": "right",
+   "node": "own_finger_4_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "d5849de60a0c80d3",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.068 ml, marrow filled 0.09 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.019 ml filled",
+    "thin flaps taken off: 0.027 ml",
+    "clearance beside touching neighbours: 0.032 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.11 mm at most",
+    "simplified 15904 -> 2000 triangles; error 0.010 mm mean, 0.05 mm max"
+   ]
+  },
+  {
+   "id": "finger-4-distal-phalanx",
+   "side": "right",
+   "node": "own_finger_4_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "c7f7ec6205ee9e21",
+   "repairs": [
+    "loose bits dropped: 0.002 ml",
+    "closing added 0.040 ml, marrow filled 0.01 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.012 ml filled",
+    "thin flaps taken off: 0.026 ml",
+    "clearance beside touching neighbours: 0.014 ml taken off",
+    "smoothing moved the surface by 0.014 mm on average, 0.09 mm at most",
+    "simplified 6316 -> 2000 triangles; error 0.006 mm mean, 0.04 mm max"
+   ]
+  },
+  {
+   "id": "finger-5-proximal-phalanx",
+   "side": "right",
+   "node": "own_finger_5_proximal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "c8ba60bcda5d3c4f",
+   "repairs": [
+    "loose bits dropped: 0.031 ml",
+    "closing added 0.084 ml, marrow filled 0.21 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.231 ml filled",
+    "thin flaps taken off: 0.037 ml",
+    "clearance beside touching neighbours: 0.022 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.12 mm at most",
+    "simplified 20976 -> 2600 triangles; error 0.009 mm mean, 0.07 mm max"
+   ]
+  },
+  {
+   "id": "finger-5-middle-phalanx",
+   "side": "right",
+   "node": "own_finger_5_middle_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "c676320a7f092884",
+   "repairs": [
+    "loose bits dropped: 0.039 ml",
+    "closing added 0.041 ml, marrow filled 0.07 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.008 ml filled",
+    "thin flaps taken off: 0.025 ml",
+    "clearance beside touching neighbours: 0.030 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.09 mm at most",
+    "simplified 10588 -> 2000 triangles; error 0.008 mm mean, 0.04 mm max"
+   ]
+  },
+  {
+   "id": "finger-5-distal-phalanx",
+   "side": "right",
+   "node": "own_finger_5_distal_phalanx_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8e6a6b5cf4b072a7",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.029 ml, marrow filled 0.00 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.002 ml filled",
+    "thin flaps taken off: 0.024 ml",
+    "clearance beside touching neighbours: 0.011 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.09 mm at most",
+    "simplified 4896 -> 2000 triangles; error 0.005 mm mean, 0.03 mm max"
+   ]
+  },
+  {
+   "id": "thumb-sesamoid-ulnar",
+   "side": "right",
+   "node": "own_thumb_sesamoid_ulnar_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "884e4935f0a8f7ca",
+   "repairs": [
+    "loose bits dropped: 0.000 ml",
+    "closing added 0.009 ml, marrow filled 0.00 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.002 ml filled",
+    "thin flaps taken off: 0.004 ml",
+    "clearance beside touching neighbours: 0.000 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.06 mm at most",
+    "simplified 1676 -> 798 triangles; error 0.006 mm mean, 0.02 mm max"
+   ]
+  },
+  {
+   "id": "thumb-sesamoid-radial",
+   "side": "right",
+   "node": "own_thumb_sesamoid_radial_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "d406154056cc6b13",
+   "repairs": [
+    "loose bits dropped: 0.083 ml",
+    "closing added 0.001 ml, marrow filled 0.00 ml",
+    "spongy base filled from the photographs: 0.000 ml",
+    "thin-walled spongy bone, more than 0.5 mm inside the 140 HU copy: 0.000 ml filled",
+    "thin flaps taken off: 0.006 ml",
+    "clearance beside touching neighbours: 0.001 ml taken off",
+    "smoothing moved the surface by 0.015 mm on average, 0.07 mm at most",
+    "simplified 2124 -> 798 triangles; error 0.008 mm mean, 0.03 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "scaphoid": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.18,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.063
+   },
+   "lunate": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.41,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.069
+   },
+   "triquetrum": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.16,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.044
+   },
+   "pisiform": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.54,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.036
+   },
+   "trapezium": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.52,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.064
+   },
+   "trapezoid": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.27,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.07
+   },
+   "capitate": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.76,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.077
+   },
+   "hamate": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.91,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.062
+   },
+   "metacarpal-1": {
+    "triangles": 3998,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 5.04,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.057
+   },
+   "metacarpal-2": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 7.31,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.082
+   },
+   "metacarpal-3": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 6.77,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.091
+   },
+   "metacarpal-4": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 3.8,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.063
+   },
+   "metacarpal-5": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 3.9,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.064
+   },
+   "thumb-proximal-phalanx": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.47,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.07
+   },
+   "thumb-distal-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.98,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.058
+   },
+   "finger-2-proximal-phalanx": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 3.51,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.069
+   },
+   "finger-2-middle-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.38,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.057
+   },
+   "finger-2-distal-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.44,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.045
+   },
+   "finger-3-proximal-phalanx": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 4.06,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.083
+   },
+   "finger-3-middle-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.71,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.062
+   },
+   "finger-3-distal-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.39,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.039
+   },
+   "finger-4-proximal-phalanx": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.99,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.078
+   },
+   "finger-4-middle-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.36,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.053
+   },
+   "finger-4-distal-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.36,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.038
+   },
+   "finger-5-proximal-phalanx": {
+    "triangles": 2600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.14,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.066
+   },
+   "finger-5-middle-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.81,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.044
+   },
+   "finger-5-distal-phalanx": {
+    "triangles": 2000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.25,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.028
+   },
+   "thumb-sesamoid-ulnar": {
+    "triangles": 798,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.07,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.02
+   },
+   "thumb-sesamoid-radial": {
+    "triangles": 798,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.09,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.034
+   }
+  },
+  "pairs": {
+   "scaphoid/lunate": {
+    "closestMm": 0.86,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/triquetrum": {
+    "closestMm": 11.53,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/pisiform": {
+    "closestMm": 19.51,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/trapezium": {
+    "closestMm": 1.93,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/trapezoid": {
+    "closestMm": 1.15,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/capitate": {
+    "closestMm": 1.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/hamate": {
+    "closestMm": 11.17,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/metacarpal-1": {
+    "closestMm": 12.79,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/metacarpal-2": {
+    "closestMm": 8.57,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/metacarpal-3": {
+    "closestMm": 11.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/metacarpal-4": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/metacarpal-5": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/radius": {
+    "closestMm": 1.35,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/triquetrum": {
+    "closestMm": 0.84,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/pisiform": {
+    "closestMm": 9.71,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/trapezium": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/trapezoid": {
+    "closestMm": 12.44,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/capitate": {
+    "closestMm": 1.39,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/hamate": {
+    "closestMm": 4.9,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/metacarpal-1": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/metacarpal-2": {
+    "closestMm": 19.35,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/metacarpal-3": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/metacarpal-4": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/metacarpal-5": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/radius": {
+    "closestMm": 1.39,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/ulna": {
+    "closestMm": 4.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/hip-bone": {
+    "closestMm": 40.82,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/pisiform": {
+    "closestMm": 1.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/trapezium": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/trapezoid": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/capitate": {
+    "closestMm": 2.91,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/hamate": {
+    "closestMm": 1.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/metacarpal-1": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/metacarpal-2": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/metacarpal-3": {
+    "closestMm": 18.36,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/metacarpal-4": {
+    "closestMm": 13.75,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/metacarpal-5": {
+    "closestMm": 8.96,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/radius": {
+    "closestMm": 5.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/ulna": {
+    "closestMm": 6.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "triquetrum/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/trapezium": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/trapezoid": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/capitate": {
+    "closestMm": 12.21,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/hamate": {
+    "closestMm": 3.71,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/metacarpal-1": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/metacarpal-2": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/metacarpal-3": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/metacarpal-4": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/metacarpal-5": {
+    "closestMm": 9.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/ulna": {
+    "closestMm": 14.19,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/hip-bone": {
+    "closestMm": 31.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "pisiform/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/trapezoid": {
+    "closestMm": 0.61,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/capitate": {
+    "closestMm": 5.95,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/hamate": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/metacarpal-1": {
+    "closestMm": 1.14,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/metacarpal-2": {
+    "closestMm": 0.79,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/metacarpal-3": {
+    "closestMm": 10.82,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/metacarpal-4": {
+    "closestMm": 20.96,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/metacarpal-5": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/radius": {
+    "closestMm": 13.88,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/capitate": {
+    "closestMm": 0.58,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/hamate": {
+    "closestMm": 10.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/metacarpal-1": {
+    "closestMm": 5.63,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/metacarpal-2": {
+    "closestMm": 0.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/metacarpal-3": {
+    "closestMm": 2.61,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/metacarpal-4": {
+    "closestMm": 13.48,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/metacarpal-5": {
+    "closestMm": 18.65,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/radius": {
+    "closestMm": 13.77,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezoid/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/hamate": {
+    "closestMm": 0.57,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/metacarpal-1": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/metacarpal-2": {
+    "closestMm": 0.81,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/metacarpal-3": {
+    "closestMm": 0.52,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/metacarpal-4": {
+    "closestMm": 1.92,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/metacarpal-5": {
+    "closestMm": 8.04,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/radius": {
+    "closestMm": 8.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/ulna": {
+    "closestMm": 15.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "capitate/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/metacarpal-1": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/metacarpal-2": {
+    "closestMm": 10.23,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/metacarpal-3": {
+    "closestMm": 2.91,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/metacarpal-4": {
+    "closestMm": 0.88,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/metacarpal-5": {
+    "closestMm": 0.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/ulna": {
+    "closestMm": 16.22,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hamate/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/metacarpal-2": {
+    "closestMm": 3.94,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/metacarpal-3": {
+    "closestMm": 14.24,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/metacarpal-4": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/metacarpal-5": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/thumb-proximal-phalanx": {
+    "closestMm": 0.67,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/thumb-sesamoid-ulnar": {
+    "closestMm": 1.07,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/thumb-sesamoid-radial": {
+    "closestMm": 0.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-1/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/metacarpal-3": {
+    "closestMm": 0.62,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/metacarpal-4": {
+    "closestMm": 9.39,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/metacarpal-5": {
+    "closestMm": 16.41,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/thumb-proximal-phalanx": {
+    "closestMm": 18.03,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-2-proximal-phalanx": {
+    "closestMm": 0.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-3-proximal-phalanx": {
+    "closestMm": 7.08,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-4-proximal-phalanx": {
+    "closestMm": 23.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-5-proximal-phalanx": {
+    "closestMm": 38.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/thumb-sesamoid-ulnar": {
+    "closestMm": 20.11,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/thumb-sesamoid-radial": {
+    "closestMm": 28.15,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-2/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/metacarpal-4": {
+    "closestMm": 0.45,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/metacarpal-5": {
+    "closestMm": 7.78,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-2-proximal-phalanx": {
+    "closestMm": 8.22,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-3-proximal-phalanx": {
+    "closestMm": 0.63,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-4-proximal-phalanx": {
+    "closestMm": 4.81,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-5-proximal-phalanx": {
+    "closestMm": 19.9,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-3/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/metacarpal-5": {
+    "closestMm": 0.83,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-3-proximal-phalanx": {
+    "closestMm": 7.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-4-proximal-phalanx": {
+    "closestMm": 0.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-5-proximal-phalanx": {
+    "closestMm": 4.11,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-4/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/thumb-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/thumb-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-2-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-4-proximal-phalanx": {
+    "closestMm": 7.11,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-5-proximal-phalanx": {
+    "closestMm": 0.7,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "metacarpal-5/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/thumb-distal-phalanx": {
+    "closestMm": 0.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-2-proximal-phalanx": {
+    "closestMm": 19.05,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-2-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 1.5,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 1.75,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-proximal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-2-proximal-phalanx": {
+    "closestMm": 20.14,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-2-middle-phalanx": {
+    "closestMm": 14.37,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-3-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-distal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-2-middle-phalanx": {
+    "closestMm": 0.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-2-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-3-proximal-phalanx": {
+    "closestMm": 3.08,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-3-middle-phalanx": {
+    "closestMm": 8.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 28.62,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-proximal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-2-distal-phalanx": {
+    "closestMm": 0.44,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-3-proximal-phalanx": {
+    "closestMm": 9.44,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-3-middle-phalanx": {
+    "closestMm": 7.09,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-3-distal-phalanx": {
+    "closestMm": 10.94,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 26.24,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-middle-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-3-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-3-middle-phalanx": {
+    "closestMm": 7.91,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-3-distal-phalanx": {
+    "closestMm": 8.39,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-2-distal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-3-middle-phalanx": {
+    "closestMm": 0.48,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-3-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 2.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 6.9,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 18.96,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 23.88,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-proximal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/finger-3-distal-phalanx": {
+    "closestMm": 0.51,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 7.11,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 6.08,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 21.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-middle-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/finger-4-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 4.74,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-3-distal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/finger-4-middle-phalanx": {
+    "closestMm": 0.44,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 1.98,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 5.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 16.59,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-proximal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/finger-4-distal-phalanx": {
+    "closestMm": 0.51,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 10.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 6.06,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 7.77,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-middle-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/finger-5-proximal-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 8.87,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-4-distal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/finger-5-middle-phalanx": {
+    "closestMm": 0.45,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 18.59,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-proximal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-middle-phalanx/finger-5-distal-phalanx": {
+    "closestMm": 0.56,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-middle-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-middle-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-middle-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-middle-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-middle-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-middle-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-distal-phalanx/thumb-sesamoid-ulnar": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-distal-phalanx/thumb-sesamoid-radial": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-distal-phalanx/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-distal-phalanx/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-distal-phalanx/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "finger-5-distal-phalanx/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-ulnar/thumb-sesamoid-radial": {
+    "closestMm": 3.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-ulnar/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-ulnar/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-ulnar/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-ulnar/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-radial/radius": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-radial/ulna": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-radial/hip-bone": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "thumb-sesamoid-radial/proximal-femur": {
+    "closestMm": 99.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fit": {
+   "scaphoid": {
+    "medianOutMm": 0.55,
+    "meanMm": 0.58,
+    "meanLessBlurMm": 0.44,
+    "p95LessBlurMm": 1.1,
+    "shareWithEdge": 0.96,
+    "freeShare": 0.6
+   },
+   "lunate": {
+    "medianOutMm": 0.45,
+    "meanMm": 0.61,
+    "meanLessBlurMm": 0.44,
+    "p95LessBlurMm": 1.2,
+    "shareWithEdge": 0.89,
+    "freeShare": 0.48
+   },
+   "triquetrum": {
+    "medianOutMm": 0.35,
+    "meanMm": 0.6,
+    "meanLessBlurMm": 0.5,
+    "p95LessBlurMm": 1.8,
+    "shareWithEdge": 0.72,
+    "freeShare": 0.65
+   },
+   "pisiform": {
+    "medianOutMm": 0.45,
+    "meanMm": 0.47,
+    "meanLessBlurMm": 0.32,
+    "p95LessBlurMm": 0.9,
+    "shareWithEdge": 0.92,
+    "freeShare": 0.87
+   },
+   "trapezium": {
+    "medianOutMm": 0.45,
+    "meanMm": 0.56,
+    "meanLessBlurMm": 0.36,
+    "p95LessBlurMm": 1.1,
+    "shareWithEdge": 0.94,
+    "freeShare": 0.52
+   },
+   "trapezoid": {
+    "medianOutMm": 0.35,
+    "meanMm": 0.36,
+    "meanLessBlurMm": 0.29,
+    "p95LessBlurMm": 0.9,
+    "shareWithEdge": 0.98,
+    "freeShare": 0.27
+   },
+   "capitate": {
+    "medianOutMm": 0.25,
+    "meanMm": 0.5,
+    "meanLessBlurMm": 0.45,
+    "p95LessBlurMm": 1.2,
+    "shareWithEdge": 0.91,
+    "freeShare": 0.4
+   },
+   "hamate": {
+    "medianOutMm": 0.45,
+    "meanMm": 0.69,
+    "meanLessBlurMm": 0.57,
+    "p95LessBlurMm": 1.7,
+    "shareWithEdge": 0.72,
+    "freeShare": 0.54
+   },
+   "thumb-proximal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.08,
+    "meanLessBlurMm": 0.53,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.99,
+    "freeShare": 0.79
+   },
+   "thumb-distal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.11,
+    "meanLessBlurMm": 0.55,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.92,
+    "freeShare": 0.8
+   },
+   "finger-2-proximal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.08,
+    "meanLessBlurMm": 0.53,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.99,
+    "freeShare": 0.86
+   },
+   "finger-2-middle-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.07,
+    "meanLessBlurMm": 0.52,
+    "p95LessBlurMm": 0.6,
+    "shareWithEdge": 1.0,
+    "freeShare": 0.72
+   },
+   "finger-2-distal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.11,
+    "meanLessBlurMm": 0.55,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.99,
+    "freeShare": 0.72
+   },
+   "finger-3-proximal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.09,
+    "meanLessBlurMm": 0.53,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.99,
+    "freeShare": 0.85
+   },
+   "finger-3-middle-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.08,
+    "meanLessBlurMm": 0.53,
+    "p95LessBlurMm": 0.6,
+    "shareWithEdge": 1.0,
+    "freeShare": 0.78
+   },
+   "finger-3-distal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.14,
+    "meanLessBlurMm": 0.56,
+    "p95LessBlurMm": 0.9,
+    "shareWithEdge": 0.95,
+    "freeShare": 0.76
+   },
+   "finger-4-proximal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.09,
+    "meanLessBlurMm": 0.54,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.97,
+    "freeShare": 0.85
+   },
+   "finger-4-middle-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.08,
+    "meanLessBlurMm": 0.53,
+    "p95LessBlurMm": 0.6,
+    "shareWithEdge": 0.98,
+    "freeShare": 0.77
+   },
+   "finger-4-distal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.18,
+    "meanLessBlurMm": 0.59,
+    "p95LessBlurMm": 1.3,
+    "shareWithEdge": 0.96,
+    "freeShare": 0.75
+   },
+   "finger-5-proximal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.1,
+    "meanLessBlurMm": 0.54,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.95,
+    "freeShare": 0.83
+   },
+   "finger-5-middle-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.09,
+    "meanLessBlurMm": 0.53,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.98,
+    "freeShare": 0.71
+   },
+   "finger-5-distal-phalanx": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.14,
+    "meanLessBlurMm": 0.56,
+    "p95LessBlurMm": 0.9,
+    "shareWithEdge": 0.96,
+    "freeShare": 0.75
+   },
+   "thumb-sesamoid-ulnar": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.1,
+    "meanLessBlurMm": 0.54,
+    "p95LessBlurMm": 0.7,
+    "shareWithEdge": 0.96,
+    "freeShare": 0.7
+   },
+   "thumb-sesamoid-radial": {
+    "medianOutMm": -0.05,
+    "meanMm": 0.06,
+    "meanLessBlurMm": 0.48,
+    "p95LessBlurMm": 0.6,
+    "shareWithEdge": 1.0,
+    "freeShare": 0.64
+   }
+  },
+  "voteMl": {
+   "scaphoid": {
+    "added": 0.004,
+    "takenOff": 0.0
+   },
+   "lunate": {
+    "added": 0.019,
+    "takenOff": 0.001
+   },
+   "triquetrum": {
+    "added": 0.0,
+    "takenOff": 0.005
+   },
+   "pisiform": {
+    "added": 0.006,
+    "takenOff": 0.0
+   },
+   "trapezium": {
+    "added": 0.021,
+    "takenOff": 0.0
+   },
+   "trapezoid": {
+    "added": 0.005,
+    "takenOff": 0.034
+   },
+   "capitate": {
+    "added": 0.001,
+    "takenOff": 0.039
+   },
+   "hamate": {
+    "added": 0.052,
+    "takenOff": 0.027
+   }
+  },
+  "fitRows": [
+   {
+    "bones": [
+     "scaphoid",
+     "lunate",
+     "triquetrum",
+     "pisiform"
+    ],
+    "halvesMm": 0.17,
+    "halvesDeg": 1.2
+   },
+   {
+    "bones": [
+     "trapezium",
+     "trapezoid",
+     "capitate",
+     "hamate"
+    ],
+    "halvesMm": 0.21,
+    "halvesDeg": 3.7
+   }
+  ],
+  "side": {
+   "thumbSideFitsRightHand": true,
+   "hookOfHamatePalmar": true,
+   "scaphoidOnThumbSide": true,
+   "radiusBesideScaphoid": true,
+   "metacarpalsInOrder": true,
+   "fingersInOrder": true,
+   "finger1Chain": true,
+   "finger2Chain": true,
+   "finger3Chain": true,
+   "finger4Chain": true,
+   "finger5Chain": true
+  },
+  "margins": {
+   "thumb-proximal-phalanx": {
+    "boxMm": 4.9,
+    "scanCircleMm": 52.9
+   },
+   "thumb-distal-phalanx": {
+    "boxMm": 18.7,
+    "scanCircleMm": 59.9
+   },
+   "finger-2-proximal-phalanx": {
+    "boxMm": 10.6,
+    "scanCircleMm": 29.8
+   },
+   "finger-2-middle-phalanx": {
+    "boxMm": 13.5,
+    "scanCircleMm": 47.8
+   },
+   "finger-2-distal-phalanx": {
+    "boxMm": 6.3,
+    "scanCircleMm": 69.7
+   },
+   "finger-3-proximal-phalanx": {
+    "boxMm": 14.4,
+    "scanCircleMm": 28.0
+   },
+   "finger-3-middle-phalanx": {
+    "boxMm": 9.6,
+    "scanCircleMm": 47.1
+   },
+   "finger-3-distal-phalanx": {
+    "boxMm": 10.0,
+    "scanCircleMm": 76.4
+   },
+   "finger-4-proximal-phalanx": {
+    "boxMm": 11.3,
+    "scanCircleMm": 30.6
+   },
+   "finger-4-middle-phalanx": {
+    "boxMm": 4.9,
+    "scanCircleMm": 42.2
+   },
+   "finger-4-distal-phalanx": {
+    "boxMm": 5.5,
+    "scanCircleMm": 69.1
+   },
+   "finger-5-proximal-phalanx": {
+    "boxMm": 4.0,
+    "scanCircleMm": 33.4
+   },
+   "finger-5-middle-phalanx": {
+    "boxMm": 9.9,
+    "scanCircleMm": 41.8
+   },
+   "finger-5-distal-phalanx": {
+    "boxMm": 9.6,
+    "scanCircleMm": 61.3
+   },
+   "thumb-sesamoid-ulnar": {
+    "boxMm": 6.3,
+    "scanCircleMm": 54.4
+   },
+   "thumb-sesamoid-radial": {
+    "boxMm": 3.5,
+    "scanCircleMm": 63.3
+   }
+  },
+  "lengthsMm": {
+   "scaphoid": 27.1,
+   "lunate": 17.2,
+   "triquetrum": 18.8,
+   "pisiform": 13.9,
+   "trapezium": 21.2,
+   "trapezoid": 21.5,
+   "capitate": 25.8,
+   "hamate": 23.7,
+   "metacarpal-1": 45.1,
+   "metacarpal-2": 67.9,
+   "metacarpal-3": 65.7,
+   "metacarpal-4": 56.3,
+   "metacarpal-5": 51.8,
+   "thumb-proximal-phalanx": 31.3,
+   "thumb-distal-phalanx": 22.6,
+   "finger-2-proximal-phalanx": 41.5,
+   "finger-2-middle-phalanx": 24.8,
+   "finger-2-distal-phalanx": 18.1,
+   "finger-3-proximal-phalanx": 45.6,
+   "finger-3-middle-phalanx": 30.2,
+   "finger-3-distal-phalanx": 16.9,
+   "finger-4-proximal-phalanx": 42.5,
+   "finger-4-middle-phalanx": 29.4,
+   "finger-4-distal-phalanx": 17.4,
+   "finger-5-proximal-phalanx": 35.8,
+   "finger-5-middle-phalanx": 21.0,
+   "finger-5-distal-phalanx": 16.5,
+   "thumb-sesamoid-ulnar": 6.6,
+   "thumb-sesamoid-radial": 8.6
+  },
+  "size": {
+   "scaphoid greatest length": {
+    "mm": 27.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "lunate greatest length": {
+    "mm": 17.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "triquetrum greatest length": {
+    "mm": 18.8,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "pisiform greatest length": {
+    "mm": 13.9,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "trapezium greatest length": {
+    "mm": 21.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "trapezoid greatest length": {
+    "mm": 21.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "capitate greatest length": {
+    "mm": 25.8,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "hamate greatest length": {
+    "mm": 23.7,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "metacarpal-1 greatest length": {
+    "mm": 45.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "metacarpal-2 greatest length": {
+    "mm": 67.9,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "metacarpal-3 greatest length": {
+    "mm": 65.7,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "metacarpal-4 greatest length": {
+    "mm": 56.3,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "metacarpal-5 greatest length": {
+    "mm": 51.8,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "thumb-proximal-phalanx greatest length": {
+    "mm": 31.3,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "thumb-distal-phalanx greatest length": {
+    "mm": 22.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-2-proximal-phalanx greatest length": {
+    "mm": 41.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-2-middle-phalanx greatest length": {
+    "mm": 24.8,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-2-distal-phalanx greatest length": {
+    "mm": 18.1,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-3-proximal-phalanx greatest length": {
+    "mm": 45.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-3-middle-phalanx greatest length": {
+    "mm": 30.2,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-3-distal-phalanx greatest length": {
+    "mm": 16.9,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-4-proximal-phalanx greatest length": {
+    "mm": 42.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-4-middle-phalanx greatest length": {
+    "mm": 29.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-4-distal-phalanx greatest length": {
+    "mm": 17.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-5-proximal-phalanx greatest length": {
+    "mm": 35.8,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-5-middle-phalanx greatest length": {
+    "mm": 21.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "finger-5-distal-phalanx greatest length": {
+    "mm": 16.5,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "thumb-sesamoid-ulnar greatest length": {
+    "mm": 6.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "thumb-sesamoid-radial greatest length": {
+    "mm": 8.6,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "pairsNote": "also tested against the frozen radius, ulna, hip bone and proximal femur; 99 means further apart than 10 mm",
+  "fails": []
+ }
+}
