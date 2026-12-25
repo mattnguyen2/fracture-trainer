@@ -201,3 +201,8 @@ Dated one-line decision log. Newest at the bottom.
   - On Body: a short spec comes next, camera-free version only, starting with ankle landmarks.
   - Next content batch goes deeper, with more cases in a few look-alike systems, because 3 cases per type lets a repeat test memory of the film.
   - The same batch adds a small set of normal films per region, instead of a statement that the app does not teach detection. No detection claim until they ship. Each film needs its ATTRIBUTION.md line as usual.
+- 2026-12-24: On Body, open points in specs/on-body-camera-free.md, decided by Mathew. Recorded only, nothing is built yet:
+  - On Body waits until the own-model ankle is in the app. It does not launch on the interim Open3DModel ankle, because zones placed on one model do not fit the other.
+  - It lives inside 3D Identifier as a Model / On Body toggle, not as its own home card.
+  - Before release, the 3D ankle's reviewer checks all six targets and their feel cues on a real ankle.
+  - Each feel cue needs two agreeing sources before it ships. The cues in the spec are unsourced drafts.

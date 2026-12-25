@@ -160,11 +160,12 @@ An optional extra, never a replacement or a requirement. **No claim that AR teac
 
 Other body regions, due dates, examining a partner, hints, sound or haptics, and any score for finger position.
 
-## 11. Open for Mathew
+## 11. Decided by Mathew, 2026-12-24
 
-1. **Wait for the own-model ankle, or launch on the interim one?** Recommended: wait. Zones placed on one model do not fit the other, so launching early means doing them twice.
-2. **Where it lives.** Recommended: inside 3D Identifier, not as a new home card.
-3. **Reviewer.** Recommended: the 3D ankle's reviewer also checks the six zones and feel cues on a real ankle before release.
+1. **Waits for the own-model ankle in the app.** No launch on the interim model: zones placed on one do not fit the other.
+2. **Lives inside 3D Identifier** as a Model / On Body toggle, not as a home card.
+3. **Reviewer:** the 3D ankle's reviewer checks all six targets and feel cues on a real ankle before release.
+4. **Feel cues:** two agreeing sources each before they ship.
 
 ## Sources
 
