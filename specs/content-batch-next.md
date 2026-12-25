@@ -1,6 +1,6 @@
 # Next content batch: deeper look-alikes and normal films (2026-12-24)
 
-Spec only, nothing is built. Follows DECISIONS.md 2026-12-24 and `learning-science-evidence.md` sections 6, 7 and 9. Section 9 lists what Mathew still has to decide; the text below assumes the recommended answer to each.
+Spec only, nothing is built. Follows DECISIONS.md 2026-12-24 and `learning-science-evidence.md` sections 6, 7 and 9. Section 9 records what Mathew decided and what is still open.
 
 **In short**
 - Go deeper in three systems: **ankle (Weber), distal radius (Colles / Smith / Barton), femoral neck (Garden)**. Each goes from 3 cases to 15.
@@ -125,7 +125,7 @@ No new layout. The existing fields are written this way:
 IDs, films, science cards and progress stay the same.
 
 1. Every case: new Locate prompt and level-free options, the fixed Classify five, explanations that cover "No fracture visible", and neutral alt text.
-2. **femoral-neck-garden-003** (needs Mathew, section 9): its Classify key changes from "Unclassifiable until advanced imaging" to "No fracture visible". Otherwise two options would be right. Decide stays MRI. Its history also stops saying "shows no visible fracture line", because that is now the answer.
+2. **femoral-neck-garden-003** (approved, section 9): its Classify key changes from "Unclassifiable until advanced imaging" to "No fracture visible". Otherwise two options would be right. Decide stays MRI. Its history also stops saying "shows no visible fracture line", because that is now the answer.
 3. **All three Schatzker cases:** their histories describe the fracture from film or CT. Change to "An AP knee radiograph is shown."
 4. **distal-radius-001 and -003:** their histories give reduction results, which reveal a fracture. Move those to the Decide prompt. The key on -003 becomes "Intra-articular Colles".
 5. **proximal-humerus-neer-002 and -003:** their histories mention a reduction and "no dislocation". Move what Decide needs to its prompt and cut the rest.
@@ -178,7 +178,7 @@ Read the licence on the file, figure or dataset page itself, not on a mirror or 
 5. A normal film is a different patient from the history. That is already how the app works, but the history must not claim a follow-up result for that real person.
 
 ### Two readers
-Every new film is read twice, separately, without seeing the source's label. For normals, one reader must be a radiologist, orthopaedic surgeon or senior resident, because a wrong "normal" teaches a miss. Both names or roles go in the "Classification reviewer" column of ATTRIBUTION.md. Claude and Mathew can shortlist, but neither counts as that reader.
+Every new film is read twice, separately, without seeing the source's label. For normals, one reader must be a radiologist, orthopaedic surgeon or senior resident, because a wrong "normal" teaches a miss. Both names or roles go in the "Classification reviewer" column of ATTRIBUTION.md. Claude and Mathew can shortlist, but neither counts as that reader. **There is no qualified reader yet, so no normal film can ship** (section 9).
 
 ### Where to look first
 Checked 2026-12-24 through each site's API, licence field only. **No film below has been looked at.**
@@ -189,7 +189,7 @@ Checked 2026-12-24 through each site's API, licence field only. **No film below 
 | Commons, Dispe | Right ankle and foot, three views. Normality not stated | CC BY-SA 4.0 |
 | Commons, Hellerhoff | Weber A (53W, 64W, 67M) and Weber B (45W; AP and lateral) | CC BY-SA 4.0, one 3.0 |
 | PlaTiF | Knee fractures, if Schatzker is swapped in | CC BY 4.0 (checked 2026-12-20) |
-| FracAtlas | Normals: 3,366 non-fractured films of hand, leg, hip and shoulder | **Blocked.** Figshare's licence field is empty. A mirror says CC BY 4.0 in one place and 2.5 in another. Get it confirmed by the authors in writing, or skip |
+| FracAtlas | Normals: 3,366 non-fractured films of hand, leg, hip and shoulder | **Blocked.** Figshare's licence field is empty. A mirror says CC BY 4.0 in one place and 2.5 in another. Use nothing from it until the authors confirm the licence in writing (section 9) |
 | GRAZPEDWRI-DX | Not for this batch: children's wrists | Figshare licence field is also empty |
 | Open-access articles (PMC) | Weber C, Barton, Garden II and IV, Maisonneuve | Check each article |
 
@@ -246,10 +246,17 @@ Ankle goes first because it has the best confirmed film supply.
 
 **Conflicts to fix when built:** `specs/case-flow.md` section 1 and the shelf guide's Locate rules both ask what is fractured, and case-flow says four options. Update both, and log it in DECISIONS.md.
 
-## 9. For Mathew to decide
+## 9. Decisions
 
-1. **Systems:** ankle, distal radius and femoral neck, with Schatzker in reserve. *Recommended.*
-2. **Locate asks where to look, not what is broken,** in the five mixed packs. *Recommended.* The cost: Locate no longer tests finding the fracture. Classify and the pins do.
-3. **femoral-neck-garden-003:** change its Classify key to "No fracture visible". *Recommended.* This changes a grade, so it needs your yes.
-4. **Who is the qualified second reader for normals?** No normal ships without one.
-5. **FracAtlas:** will you write to the authors about the licence? If not, expect fewer normals, and the hip may miss its floor.
+**Decided by Mathew, 2026-12-24. Nothing is built yet.**
+
+1. **Systems:** ankle (Weber), distal radius (Colles / Smith / Barton) and femoral neck (Garden). Schatzker is the reserve.
+2. **Locate asks which structure needs the closest look,** not which is fractured, in the five mixed packs. Accepted cost: Locate no longer tests finding the fracture. Classify and the pins do.
+3. **femoral-neck-garden-003:** the Classify key becomes "No fracture visible". MRI stays the next step.
+4. **Normal films wait for a qualified reader** (section 5). There is none yet, so none can ship.
+5. **FracAtlas:** an email asking the authors about the licence is drafted first, and Mathew approves it before anything is sent. No FracAtlas film is used until they confirm in writing.
+
+**Still open**
+
+- **Who the qualified reader is.** Until there is one, no pack can become mixed, because rule 7 needs at least 2 normals. That also holds back "No fracture visible", the new Locate wording and the femoral-neck-garden-003 change. The validator work and film shortlisting can go ahead.
+- **The FracAtlas email:** not drafted, not sent.

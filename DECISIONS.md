@@ -218,3 +218,9 @@ Dated one-line decision log. Newest at the bottom.
   - The male spine is shown in the body view as a labelled, see-through ghost. It is never joined to the female bones, so the 2026-12-23 rule stands.
   - Trapezoid, metacarpal 2 and the little finger's middle and distal phalanges are allowed in name-the-bone games, because the doubt is about one joint edge, not which bone it is. They are left out of any question about that edge.
   - The skull's triangle cap is decided at its freeze checkpoint.
+- 2026-12-24: Next content batch (specs/content-batch-next.md), decided by Mathew. Recorded only, nothing is built yet:
+  - Three systems go deeper: ankle (Weber), distal radius (Colles / Smith / Barton) and femoral neck (Garden). Schatzker is the reserve if one cannot meet its film floor.
+  - In packs with normal films, Locate asks which structure needs the closest look, not which is fractured, because the old wording gives normal films away. Will supersede the Locate wording in specs/case-flow.md section 1 and specs/shelf-style-guide.md when built.
+  - femoral-neck-garden-003 is rekeyed: Classify becomes "No fracture visible" (was "Unclassifiable until advanced imaging"). MRI stays the next step. The live case is unchanged until its pack is built.
+  - No normal film ships until a qualified reader (radiologist, orthopaedic surgeon or senior resident) has read it. There is no such reader yet.
+  - FracAtlas: its licence field is empty, so an email to the authors will be drafted for Mathew to approve before it is sent. None of its films are used until they confirm in writing.
