@@ -191,3 +191,7 @@ Dated one-line decision log. Newest at the bottom.
   - Cards have no thick colored edge. Each mode's color sits on its chevron; 3D Identifier keeps gold on its chevrons and in the menu. Answer feedback cards have a full thin mint or red border.
   - The right answer no longer wobbles (elastic ease). It settles on the shared ease-out; its badge still pops.
 - 2026-12-24: Interface icons are Lucide shapes copied into src/components/Icon.tsx, no new dependency. The colored squares stay in the shared Rounds score text only.
+- 2026-12-24: Learning science decisions, made by Mathew from specs/learning-science-evidence.md. Recorded only, nothing is built yet:
+  - The confidence tap moves before feedback, because a rating given after the answer is shown is skewed by it. Will supersede the REVEAL then CONFIDENCE order in specs/case-flow.md section 2 when built; until then the app and that spec stay as they are.
+  - Some paired cases may keep the same answer in the rural setting, so learners do not assume "rural" means "pick the other one". The validator will be relaxed to allow it. Will supersede the rule in specs/case-flow.md section 1 and specs/paired-decide.md that a field key must differ from the standard one.
+  - On Body starts camera-free: name a landmark, the learner finds it, then checks. Camera AR may come later as an enhancement. No claim that On Body or AR teaches better than other methods, because the evidence does not support one. It still needs its own spec before building.

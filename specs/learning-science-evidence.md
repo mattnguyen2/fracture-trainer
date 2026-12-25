@@ -1,6 +1,6 @@
 # Learning science evidence for the trainer
 
-Research brief, 2026-12-24. Not app code, not user-facing copy. Nothing here changes a settled choice until Mathew decides.
+Research brief, 2026-12-24. Not app code, not user-facing copy. Recommendations only, except the decisions recorded in section 9.
 
 ## 1. Short answer
 
@@ -269,13 +269,18 @@ A 20-per-group AR study can only detect very large effects, and a null result fr
 
 **On Body study, later:** same landmarks taught by On Body, by the 3D Identifier, and by written palpation steps with no AR. The third arm matters: without it, a gain could come from touching, not AR. Primary outcome: distance from the true landmark by ultrasound or a blinded examiner, on **another person**, at 2 weeks. Measure spatial ability at the start, since it may change who benefits [42].
 
-## 9. Decisions for Mathew
+## 9. Decisions
 
-1. Move the confidence tap before feedback? It changes case-flow.md §2 and the flow logic. **Recommended.**
-2. Allow paired cases where the rural answer stays the same? It relaxes the validator. **Recommended, a few only.**
-3. Next content batch: deeper in a few look-alike systems, or more fracture types? **Recommended: deeper.**
-4. Add normal films, or state that the app does not teach detection? **Recommended: state it now, add films later.**
-5. On Body: start with the no-camera version? **Recommended.**
+**Decided by Mathew, 2026-12-24. Not built yet:**
+
+1. **The confidence tap moves before feedback.** The exact spot in the flow is set when it is built; section 6 has the options.
+2. **Some paired cases may keep the same answer in the rural setting.** The validator will be relaxed to allow them. Only some pairs, so that "rural" does not come to mean "pick the other one".
+3. **On Body starts without a camera:** the app names a landmark, the learner finds it, then checks. Camera AR may come later as an enhancement. The app makes no claim that On Body or AR teaches better than other methods.
+
+**Still open:**
+
+4. Next content batch: deeper in a few look-alike systems, or more fracture types? **Recommended: deeper.**
+5. Add normal films, or state that the app does not teach detection? **Recommended: state it now, add films later.**
 
 ## 10. Gaps in this brief
 
