@@ -1,6 +1,7 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
 Spec only. Nothing is shipped or changed in the app.
+**Update 2026-12-25, later:** the ghost is trimmed and the light body is built, both outside the app (section 14). How a tap swaps in a detailed region is designed in section 15. **The phone frame rate test is still the shipping gate, and it has not been run.**
 **Update 2026-12-25:** the matrix is confirmed and the whole skeleton is assembled and checked outside the app (section 13). It cannot ship yet: the blockers are listed there.
 **Update 2026-12-24:** the open decisions are settled by Mathew (section 12 and DECISIONS.md).
 Goal: show all our own bones together in 3D Identifier, and open each region in detail from there.
@@ -11,7 +12,7 @@ Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6
 ## 1. In short
 
 1. **One frame fix covers nine of the eleven frozen files.** Arm and hand are not the only ones carrying the stored move: pelvis, thigh, leg and foot carry the same one. Undo it on all of them together, or the arm fits the ribs and the pelvis does not.
-2. **Two levels of detail.** A light body (35,000 triangles, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull, whose master adds 120,970.
+2. **Two levels of detail.** A light body (39,908 triangles drawn, left side and ghost included, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull, whose master adds 120,970.
 3. **The male spine does not fit the female body.** It is shown as a labelled ghost in her trunk, never as a joined part.
 4. **Tier C bones stay visible but are never asked, offered or marked as an answer.** Bones with one doubtful joint edge can be named, but that edge is never asked about.
 5. **Ankle first,** in the viewer we already have. The body view comes after it.
@@ -92,9 +93,10 @@ Without it the clavicle sits about 1.3 m from where it belongs.
 
 ### Left side, last phase
 
-- Mirror at draw time from the same files, so nothing extra downloads. Label it "Left side is mirrored from the right".
+**Built into the light body 2026-12-25. Planes and checks are in section 14.**
+- Mirror at draw time from the same file, so nothing extra downloads. Each mirrored part says "Mirrored from the right".
 - **Legs:** a plane fitted to the two real hip bones works. The mirrored femur sits 1.0 mm from the left hip bone, against 1.2 mm on the right [measured].
-- **Arm and ribs need their own plane.** The hip plane moves the body of the sternum by 21 mm sideways and 18 mm back [measured]. Fit one to the sternum, then check the ribs and clavicle for overlap.
+- **Arm and ribs need their own plane.** The hip plane moves the body of the sternum by 21 mm sideways and 18 mm back [measured]. Fit one to the sternum, then check the ribs and clavicle for overlap. **Done, with one change:** only the sideways position comes from the sternum. Its tilt does not, because her sternum leans about 5 degrees (section 14).
 - The left hip bone is never replaced by a mirrored one.
 - Mirrored bones can be tapped in Explore and are hidden in games.
 
@@ -108,8 +110,9 @@ Without it the clavicle sits about 1.3 m from where it belongs.
 She also has six lumbar vertebrae, and he has five.
 
 - **Body view:** see-through and in its own tint, placed by that best shift, behind a switch: **Spine (different donor)**, on by default.
+- **Trimmed (decided 2026-12-25):** every vertebra that cuts into her skull, jaw or hyoid is hidden. That is C1, C2 and C4 (section 14). The Spine region itself still shows all 24.
 - **No scaling or bending to make it fit.**
-- **Always visible while it is on:** "Spine is from a different person: a man, 38. It does not fit this body exactly."
+- **Always visible while it is on:** "Male spine, see-through. Top vertebrae hidden where they do not fit." The card adds: "From a different person: a man, 38."
 - **Tap:** opens the Spine region, where it is solid and correct on its own.
 - **Never taught or asked in the body view:** rib-to-vertebra joints, L5 to sacrum, C1 to skull, or the number of lumbar vertebrae.
 - With the switch off, the trunk shows a gap and says "Her own spine is not built".
@@ -180,7 +183,7 @@ At 390 px the whole skeleton is about 500 px tall, so a rib is roughly 7 px from
 | File | When | Limit |
 |---|---|---|
 | Viewer code | On tap, as now | Unchanged |
-| `body.json` and one light file per region | When Skeleton opens, in parallel. Each draws as it arrives | 300 KB for all |
+| `body.json` and one light body file | When Skeleton opens | 300 KB for both. The light body is 159 KB |
 | One detailed file | When that region opens | 400 KB each |
 | Fallback picture | Only without WebGL | |
 
@@ -218,23 +221,10 @@ Everything saved comes to about 2.9 MB: 1.9 MB of detail, up to 0.4 MB of skull,
 
 ### Body budget
 
-| Part | Light triangles |
-|---|---|
-| Foot 3,500, leg 1,500 | 5,000 |
-| Thigh | 1,200 |
-| Pelvis | 4,000 |
-| Shoulder and arm | 3,500 |
-| Forearm | 1,500 |
-| Hand | 3,500 |
-| Ribs and sternum | 5,500 |
-| Spine | 6,800 |
-| Skull | 4,000 |
-| **Stored** | **35,000** |
-| **Drawn with the left side mirrored** | **about 54,500, limit 60,000** |
+**Built 2026-12-25: 39,908 drawn, under the 40,000 opening limit with the left side and the ghost counted** (section 14). This replaces the earlier plan of 35,000 stored, about 54,500 drawn and a separate 60,000 limit for the body.
 
-- **Is it realistic?** Cutting all 107 bones to a tenth gave 38,926 triangles and 339 KB as separate meshes, without the skull [trial]. The budget needs a little more reduction, and grouping removes most of the per-mesh overhead. Nobody has looked at the result, so check hand and ribs by eye first.
-- **Draw calls:** 18, or 29 with the left side. The limit is 100.
-- Light files are for the body view only, and never for a question about a bone's shape.
+- **Draw calls:** 30, with the left side and the hyoid. The limit is 100.
+- The light file is for the body view only, and never for a question about a bone's shape.
 
 ### Region budget
 
@@ -254,7 +244,7 @@ In the trial copy, bones touched along their joints and the right condylar canal
 | Slow taps | Each tap tests 25 points against every visible mesh. Test bounding boxes first. Add an index only if a tap takes over 50 ms |
 | Stutter on highlight | `highlight` refreshes every material on every tap. Change only the parts that changed |
 | Battery | Keep draw-on-change. The camera move is the only animation, and it is skipped under reduced motion |
-| Zoom limits | `maxDistance` is 1.4 m, too close for a 1.6 m body. Set limits per view |
+| Zoom limits | `maxDistance` is 1.4 m, too close for her 1.70 m body. Set limits per view: numbers in section 14 |
 | Page scroll and back swipe | Keep the full-screen dialog. Test the edge swipe against turning the model |
 | Saved files cleared by Safari | Offer the download again, as now |
 
@@ -318,13 +308,13 @@ One phase per session. Each ends with tests, a look at 390 px and a commit. Push
 Nothing here blocks phase 1 any more. Shipping it still needs the phone tests.
 
 6. **"Matrix lives once, in body.json"** (section 3). That file is app data and does not exist yet. Until phase 3 the matrix is in this spec and in `tools/own-model/assembly.json`. Copy it from there, do not retype it.
-7. **Body height.** Section 8 says a 1.6 m body. The assembled one is 1.70 m from crown to pointed toes. Set the camera limits for 1.70 m.
+7. **Body height.** Section 8 said a 1.6 m body. The real one is 1.70 m from crown to pointed toes. Settled 2026-12-25: camera limits follow 1.70 m (section 14).
 
 ### Not checked
 - Nothing was viewed on a phone. The whole body was drawn on a computer only.
 - The spine fit is approximate.
 - iPhone risks come from the current code and general WebGL behavior, not from tests or sources opened for this spec.
-- Light files were measured for size only.
+- The light body was looked at on a computer only.
 
 ## 13. Assembly check, 2026-12-25 [measured]
 
@@ -398,12 +388,160 @@ Tier C is unchanged. A clean fit says where a bone sits, not that its doubtful p
 
 | Blocker | Status |
 |---|---|
-| **Frame rate test** on one real iPhone and one mid-range Android | **Not run.** No phone has been tested, not even for the live ankle |
-| **40,000 triangles on opening** | The full-detail body is 500,358, over 12 times the limit. Only the light body (section 8, 35,000 stored) can open. Still over 40,000 on their own: ankle with foot and leg 66,598, pelvis 52,998, ribs 56,400, hand 70,394, spine 76,000, skull 120,970 |
-| **Light body** | Not built. Only a throwaway trial exists, without the skull |
-| **With the left side mirrored** | About 54,500 drawn, over 40,000. The 60,000 body limit in section 8 also needs the phone test |
+| **Frame rate test** on one real iPhone and one mid-range Android | **Not run. This is the shipping gate: nothing in this spec ships until it passes on both phones.** No phone has been tested, not even for the live ankle |
+| **40,000 triangles on opening** | **Solved for the body view:** the light body draws 39,908. Still over 40,000 on their own, so they wait for the frame rate test: ankle with foot and leg 66,598, pelvis 52,998, ribs 56,400, hand 70,394, spine 76,000, skull 120,970 |
+| **Light body** | **Built** (section 14). Not in the app or the repo |
 | **Skull app copy** of 80,000 | Not made. Waits for the frame rate test |
-| **Ghost against her skull** | New. The 2026-12-24 decision came before the skull was frozen. Mathew to choose: keep all 24 vertebrae, or hide the ones that cut into the skull |
+| **Ghost against her skull** | **Solved:** C1, C2 and C4 hidden (section 14) |
+| **Ghost against her trunk** | Accepted, not solved. 20 cuts stay, at the ribs and sacrum. The label covers them |
 | **Phases 1 and 2** | Not started. No own region is in the app |
-| **Left side** | The arm and ribs still need their own mirror plane |
+| **Left side** | **Solved in the light body.** The detailed regions stay right side only |
+| **Body view in the app** | Not started: `body.json`, the swap (section 15), labels, camera limits |
 | **Expert review** | None. Every bone stays "Not expert-reviewed" |
+
+## 14. Light body and ghost trim, 2026-12-25 [measured]
+
+Built by `tools/own-model/step.sh pelvis-hip light.py` (about 20 seconds, same bytes every run). Numbers are in `tools/own-model/light-body.json`, checked by `tests/lightBody.test.ts`.
+The file is `light-body.15146c503d.glb` in the cache's `assembly/` folder, not in git, like the frozen files. All 12 frozen files still match their SHA-256.
+
+### Ghost trim
+
+All 24 vertebrae were tested against all 25 skull pieces, in full detail. Hidden: **C1, C2 and C4.** 21 stay.
+
+| Hidden | Cuts into | Deepest |
+|---|---|---|
+| C1 | Occipital, mandible, right temporal, sphenoid | **5.2 mm** (occipital) |
+| C2 | Mandible, right temporal | 3.0 mm |
+| C4 | Right horn of the hyoid | 3.8 mm |
+
+- **C3 stays, alone.** It clears the hyoid by 0.09 mm, so the rule keeps it. It floats between two gaps and looks odd from the side.
+- Section 13 listed only the occipital, mandible and hyoid. The temporal and sphenoid cuts are new, but they are from C1 and C2 too.
+- **20 cuts stay** at the ribs and sacrum, up to 8.1 mm (L5 to sacrum). None are against mirrored bones.
+- See-through and never joined, as decided.
+
+### Mirror planes
+
+Points with `normal . p = offset`, body frame, mm (x is her left). Ready-made matrices are in `light-body.json`.
+
+| Plane | Normal | Offset | Fitted to | Mirrors |
+|---|---|---|---|---|
+| Hip | 0.999972, 0.001787, 0.007243 | -3.093 | Both real hip bones | Femur, tibia, fibula, foot |
+| Chest | Same | 4.510 | Sternum, sideways only | Ribs, clavicle, scapula, humerus, radius, ulna, hand |
+
+- **Why not the sternum's own tilt?** It leans about 5 degrees. Following it puts the left hand 38 mm higher and 67 mm further out than the right one. Her real left side is in the CT, though we never built it, so it was used as the judge:
+
+| Median distance from the mirrored bone to her real left side | Chest plane used | Sternum's own tilt |
+|---|---|---|
+| Ribs | 4.7 mm | 5.9 mm |
+| Shoulder and upper arm | 4.1 mm | 4.5 mm |
+| Forearm | 12.3 mm | 42.0 mm |
+| Hand | 22.1 mm | 64.7 mm |
+
+- **A mirrored bone is not her left bone.** The hand is about 2 cm off, because she did not lie evenly. Never teach the left side's position.
+- Never mirrored: the skull, sternum, sacrum, coccyx, ghost, and the left hip bone, which is real.
+- **Known unevenness:** rib 1 is 17 mm from the manubrium on the left and 9 mm on the right.
+
+### Size
+
+| | Triangles |
+|---|---|
+| Right side and middle | 22,416 |
+| Left side, mirrored | 13,482 |
+| Ghost, 21 vertebrae | 4,010 |
+| **Drawn** | **39,908, limit 40,000** |
+| Stored in the file | 26,426 |
+
+**162,884 bytes (159 KB)** compressed, 30 draw calls. The left side is a second node on the same mesh, so it adds almost nothing to the file.
+
+### Loss per region
+
+Distance between the full and the light surface, both ways.
+
+| Region | Full | Light | Mean mm | 95% within, mm | Worst mm | Worst bone |
+|---|---|---|---|---|---|---|
+| Ankle (talus) | 5,000 | 210 | 0.56 | 1.42 | 3.48 | Talus |
+| Hindfoot | 19,000 | 872 | 0.45 | 1.24 | 3.04 | Calcaneus |
+| Forefoot | 27,598 | 1,694 | 0.42 | 1.17 | 2.32 | Fifth metatarsal |
+| Leg | 15,000 | 1,000 | 0.51 | 1.41 | 3.25 | Fibula |
+| Thigh | 11,998 | 840 | 0.60 | 1.65 | 4.29 | Femur |
+| Pelvis | 45,998 | 2,898 | 0.52 | 1.55 | 4.45 | Sacrum |
+| Shoulder and arm | 36,000 | 1,830 | 0.44 | 1.21 | 3.04 | Humerus |
+| Elbow and forearm | 16,000 | 920 | 0.39 | 1.10 | 2.23 | Radius |
+| Wrist and hand | 70,394 | 3,276 | 0.29 | 0.77 | 1.58 | Metacarpal 2 |
+| Ribs and sternum | 56,400 | 3,278 | 0.53 | 1.46 | 3.52 | Rib 4 |
+| Skull | 120,970 | 5,598 | 0.70 | 2.12 | 7.57 | Right temporal |
+| Spine, ghost | 66,000 | 4,010 | 0.83 | 2.32 | 6.40 | L1 |
+
+At 390 px one screen pixel is about 3 mm of body, so most of the loss is under a pixel until the learner zooms in.
+
+**Tier C is unchanged.** All 13 whole-bone and 6 edge-only bones carry their tier in the file, on both sides. Simplifying removes detail; it never makes a bone more certain.
+
+### Checks
+
+- **Mirroring adds no overlap,** in full detail or in the light body.
+- **Simplifying made 35 pairs of neighbours touch.** Every joint was nudged clear. 17 pairs of skull plates still touch along their seams, inside one tap target.
+- **Every mirrored part is labelled** in the file: "Mirrored from the right", with its plane.
+- **Not clean enough for measuring:** 27 light bones, mostly skull and vertebrae, have pinched edges or small folds. None has a hole. Fine to look at. Never use the light body for a gap, a size or On Body.
+- The styloid tips are loose pieces in the skull master and are kept.
+- Still visible: no patella, no rib cartilage, open jaw, wide elbow gap (section 13).
+
+### Camera, for her real 1.70 m
+
+She runs from y -1.392 to 0.308 m and is 0.51 m wide with the left side. The viewer's lens is 35 degrees.
+
+| Setting | Value |
+|---|---|
+| Look at | 0, -0.542, 0 |
+| Opening distance | 3.0 m (all of her, with 10% margin) |
+| `maxDistance` | 3.6 m, was 1.4 |
+| `minDistance` | 0.3 m |
+
+Region views keep today's limits.
+
+## 15. Region swap: design only, not built
+
+**Rule: the light body and a detailed region are never drawn in the same frame.** So the most ever drawn is the larger of the two, never the sum.
+
+### Steps
+
+| Step | What happens | Drawn | In memory |
+|---|---|---|---|
+| 1. Body open | Light body only | 39,908 | 26,426 |
+| 2. First tap | Highlight and card: name, labels, size, **Open in detail**. No download | 39,908 | 26,426 |
+| 3. Open | Camera moves in on the light part while the file loads. Progress on screen | 39,908 | 26,426 |
+| 4. Loaded | File is parsed and compiled while hidden | 39,908 | 26,426 + region |
+| 5. Swap | In one frame: hide the light body, show the region in its own frame, camera set to match | Region only, 80,000 at most | 26,426 + region |
+| 6. Back | In one frame: show the light body, hide the region. Then free the region | 39,908 | 26,426 |
+
+- **The region keeps its own frame** (section 3). For regions in the leg frame, the body matrix moves the camera at the swap, not the mesh, so nothing jumps. Then the camera eases to the region's first view, or cuts there under reduced motion.
+- **Leaving during 3 or 4** cancels the download and throws away anything parsed. Only the latest tap counts.
+- **A failed file** leaves the light body on screen, with Retry on the card.
+- **No region to region jump.** Back to the body first, so two regions are never in memory together.
+- **Which file opens** comes from `opens` on each part in the light file. `body.json` maps it to a file, SHA-256, size and triangle count.
+
+### What each part opens
+
+| Light parts | Region | Triangles | Under 40,000? |
+|---|---|---|---|
+| Tibia, fibula, foot | Ankle, foot and leg | 66,598 | No, needs the phone test |
+| Femur | Thigh and knee | 17,998 | Yes |
+| Hip bones, sacrum and coccyx | Pelvis and hip | 52,998 | No, needs the phone test |
+| Clavicle, scapula, humerus | Shoulder and arm | 36,000 | Yes |
+| Radius, ulna | Elbow and forearm | 16,000 | Yes |
+| Hand and wrist | Wrist and hand | 70,394 | No, needs the phone test |
+| Ribs, sternum | Ribs and sternum | 56,400 | No, needs the phone test |
+| Male spine | Spine, all 24, solid | 76,000 | No, needs the phone test |
+| Cranium, mandible | Skull | 80,000, not made | No, needs the phone test |
+
+- **Under 40,000 is not permission to ship.** It only means the triangle limit is met. The frame rate test gates the whole view.
+- **A mirrored part** opens the right-side region. The card says "Detail is shown on the right side". The real left hip bone is in the pelvis file.
+- **Hyoid:** drawn, not a tap target. It is in the skull region.
+- **In body games,** mirrored parts are hidden (section 3).
+
+### The skull copy
+
+- **Now:** the skull has no file in `body.json`. Tapping it shows the card, and "Detailed skull is not ready yet" where the button would be. The 120,970 master is never offered.
+- **When the 80,000 copy exists:** add its file, hash, size and count to `body.json`. No other change.
+- **It fits, with nothing to spare:** 80,000 alone is exactly the limit, which is why the light body is hidden first. About 389 KB against the 400 KB file limit.
+- **Before it goes in:** the gap step and a full `skullqa.py` pass (section 8), with the count at 80,000 or less.
+- **If a phone cannot hold 30 fps at 80,000,** make a smaller copy and measure its loss again. The swap stays the same.

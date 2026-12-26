@@ -369,3 +369,4 @@ An earlier check called the two left ones open. It had measured the open space b
 - `step.sh pelvis-hip assemble.py` puts copies of all frozen files into one body frame, checks gaps, overlaps and the fit to the raw scan, and writes `assembly.json`. It needs the thigh's cached femur (`thigh.py`). It stops if a frozen file's hash is wrong.
 - `step.sh pelvis-hip assemble.py render body` draws the last run. Also `body-no-spine` and `upper`. Copies and pictures go to `assembly/` in the cache.
 - Results and blockers: `specs/full-skeleton-view.md` section 13.
+- `step.sh pelvis-hip light.py` then builds the light body: ghost trim, mirrored left side, simplified bones, one packed GLB. It writes `light-body.json`. `light.py render` draws the last run. The GLB goes to `assembly/` in the cache. Results: section 14 of the same spec.

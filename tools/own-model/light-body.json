@@ -1,0 +1,1187 @@
+{
+ "ghost": {
+  "hidden": [
+   "c1",
+   "c2",
+   "c4"
+  ],
+  "shown": 21,
+  "cuts": {
+   "c1/occipital": {
+    "closestMm": -5.21,
+    "verticesInside": 97,
+    "trianglesCrossing": 142
+   },
+   "c1/mandible": {
+    "closestMm": -4.06,
+    "verticesInside": 174,
+    "trianglesCrossing": 260
+   },
+   "c4/hyoid-right-horn": {
+    "closestMm": -3.83,
+    "verticesInside": 208,
+    "trianglesCrossing": 69
+   },
+   "c2/mandible": {
+    "closestMm": -2.96,
+    "verticesInside": 40,
+    "trianglesCrossing": 68
+   },
+   "c1/temporal-right": {
+    "closestMm": -2.46,
+    "verticesInside": 74,
+    "trianglesCrossing": 143
+   },
+   "c2/temporal-right": {
+    "closestMm": -1.45,
+    "verticesInside": 11,
+    "trianglesCrossing": 21
+   },
+   "c1/sphenoid": {
+    "closestMm": -0.5,
+    "verticesInside": 3,
+    "trianglesCrossing": 19
+   }
+  },
+  "deepestCutRemovedMm": 5.21,
+  "closestLeft": {
+   "c3/hyoid-right-horn": 0.09
+  },
+  "cutsThatStay": {
+   "her own bones": {
+    "places": 20,
+    "deepestMm": 8.11,
+    "at": "l5/sacrum"
+   }
+  },
+  "lightCrossingsWithSkull": {}
+ },
+ "mirror": {
+  "hip": {
+   "normal": [
+    0.999972,
+    0.001787,
+    0.007243
+   ],
+   "offsetMm": -3.093,
+   "medianMissMm": 1.13,
+   "matrix": [
+    -0.999888697,
+    -0.003574631,
+    -0.014484999,
+    0.0,
+    -0.003574631,
+    0.999993611,
+    -2.5891e-05,
+    0.0,
+    -0.014484999,
+    -2.5891e-05,
+    0.999895087,
+    0.0,
+    -0.006185535,
+    -1.1056e-05,
+    -4.4801e-05,
+    1.0
+   ],
+   "fittedTo": "the two real hip bones"
+  },
+  "chest": {
+   "normal": [
+    0.999972,
+    0.001787,
+    0.007243
+   ],
+   "offsetMm": 4.51,
+   "medianMissMm": 1.49,
+   "matrix": [
+    -0.999888697,
+    -0.003574631,
+    -0.014484999,
+    0.0,
+    -0.003574631,
+    0.999993611,
+    -2.5891e-05,
+    0.0,
+    -0.014484999,
+    -2.5891e-05,
+    0.999895087,
+    0.0,
+    0.009019892,
+    1.6122e-05,
+    6.533e-05,
+    1.0
+   ],
+   "fittedTo": "the sternum, sideways only; direction from the hip plane"
+  },
+  "rejected: sternum alone": {
+   "normal": [
+    0.995823,
+    0.088105,
+    0.023971
+   ],
+   "offsetMm": -0.664,
+   "medianMissMm": 0.82
+  },
+  "leftSideOnScanMedianMm": {
+   "chest": {
+    "ribs": 4.7,
+    "shoulder and arm": 4.1,
+    "forearm": 12.3,
+    "hand": 22.1
+   },
+   "sternum alone": {
+    "ribs": 5.9,
+    "shoulder and arm": 4.5,
+    "forearm": 42.0,
+    "hand": 64.7
+   },
+   "hip": {
+    "ribs": 6.0,
+    "shoulder and arm": 4.4,
+    "forearm": 3.7,
+    "hand": 16.2
+   }
+  },
+  "fullDetailCheck": {
+   "hip": {
+    "overlaps": {},
+    "closest": {
+     "femur (left)/left-hip-bone": 0.06,
+     "calcaneus (left)/calcaneus": 9.34,
+     "talus (left)/talus": 35.19
+    }
+   },
+   "chest": {
+    "overlaps": {},
+    "closest": {
+     "clavicle (left)/manubrium": 3.51,
+     "rib1 (left)/manubrium": 17.43,
+     "rib2 (left)/manubrium": 28.68
+    }
+   }
+  }
+ },
+ "overlaps": {
+  "pairsTouchingAfterSimplifying": 35,
+  "ofThoseFromMirroring": 0,
+  "roundsOfNudging": 17,
+  "left": {},
+  "skullPlatesTouchingAtSeams": 17,
+  "leftFromMirroring": 0
+ },
+ "loss": {
+  "ankle": {
+   "fullTriangles": 5000,
+   "lightTriangles": 210,
+   "meanMm": 0.56,
+   "p95Mm": 1.42,
+   "maxMm": 3.48,
+   "worstBone": "talus"
+  },
+  "hindfoot": {
+   "fullTriangles": 19000,
+   "lightTriangles": 872,
+   "meanMm": 0.45,
+   "p95Mm": 1.24,
+   "maxMm": 3.04,
+   "worstBone": "calcaneus"
+  },
+  "forefoot": {
+   "fullTriangles": 27598,
+   "lightTriangles": 1694,
+   "meanMm": 0.42,
+   "p95Mm": 1.17,
+   "maxMm": 2.32,
+   "worstBone": "fifth-metatarsal"
+  },
+  "leg": {
+   "fullTriangles": 15000,
+   "lightTriangles": 1000,
+   "meanMm": 0.51,
+   "p95Mm": 1.41,
+   "maxMm": 3.25,
+   "worstBone": "fibula"
+  },
+  "thigh-knee": {
+   "fullTriangles": 11998,
+   "lightTriangles": 840,
+   "meanMm": 0.6,
+   "p95Mm": 1.65,
+   "maxMm": 4.29,
+   "worstBone": "femur"
+  },
+  "pelvis-hip": {
+   "fullTriangles": 45998,
+   "lightTriangles": 2898,
+   "meanMm": 0.52,
+   "p95Mm": 1.55,
+   "maxMm": 4.45,
+   "worstBone": "sacrum"
+  },
+  "shoulder-arm": {
+   "fullTriangles": 36000,
+   "lightTriangles": 1830,
+   "meanMm": 0.44,
+   "p95Mm": 1.21,
+   "maxMm": 3.04,
+   "worstBone": "humerus"
+  },
+  "elbow-forearm": {
+   "fullTriangles": 16000,
+   "lightTriangles": 920,
+   "meanMm": 0.39,
+   "p95Mm": 1.1,
+   "maxMm": 2.23,
+   "worstBone": "radius"
+  },
+  "wrist-hand": {
+   "fullTriangles": 70394,
+   "lightTriangles": 3276,
+   "meanMm": 0.29,
+   "p95Mm": 0.77,
+   "maxMm": 1.58,
+   "worstBone": "metacarpal-2"
+  },
+  "ribs-sternum": {
+   "fullTriangles": 56400,
+   "lightTriangles": 3278,
+   "meanMm": 0.53,
+   "p95Mm": 1.46,
+   "maxMm": 3.52,
+   "worstBone": "rib4"
+  },
+  "skull": {
+   "fullTriangles": 120970,
+   "lightTriangles": 5598,
+   "meanMm": 0.7,
+   "p95Mm": 2.12,
+   "maxMm": 7.57,
+   "worstBone": "temporal-right"
+  },
+  "spine": {
+   "fullTriangles": 66000,
+   "lightTriangles": 4010,
+   "meanMm": 0.83,
+   "p95Mm": 2.32,
+   "maxMm": 6.4,
+   "worstBone": "l1"
+  }
+ },
+ "meshFlaws": {
+  "occipital": {
+   "nonManifoldEdges": 8,
+   "misorientedEdges": 16,
+   "selfIntersections": 4
+  },
+  "temporal-right": {
+   "nonManifoldEdges": 5,
+   "misorientedEdges": 10
+  },
+  "temporal-left": {
+   "nonManifoldEdges": 7,
+   "misorientedEdges": 16,
+   "selfIntersections": 1
+  },
+  "sphenoid": {
+   "nonManifoldEdges": 26,
+   "misorientedEdges": 58,
+   "selfIntersections": 6
+  },
+  "frontal": {
+   "nonManifoldEdges": 7,
+   "misorientedEdges": 14,
+   "selfIntersections": 8
+  },
+  "maxilla-right": {
+   "nonManifoldEdges": 20,
+   "misorientedEdges": 40,
+   "selfIntersections": 43
+  },
+  "maxilla-left": {
+   "nonManifoldEdges": 13,
+   "misorientedEdges": 26,
+   "selfIntersections": 44
+  },
+  "lacrimal-left": {
+   "nonManifoldEdges": 3,
+   "misorientedEdges": 6
+  },
+  "palatine-right": {
+   "nonManifoldEdges": 4,
+   "misorientedEdges": 8
+  },
+  "palatine-left": {
+   "nonManifoldEdges": 2,
+   "misorientedEdges": 4
+  },
+  "concha-right": {
+   "nonManifoldEdges": 1,
+   "misorientedEdges": 2
+  },
+  "concha-left": {
+   "nonManifoldEdges": 1,
+   "misorientedEdges": 2
+  },
+  "vomer": {
+   "nonManifoldEdges": 5,
+   "misorientedEdges": 12
+  },
+  "ethmoid": {
+   "nonManifoldEdges": 85,
+   "misorientedEdges": 174,
+   "selfIntersections": 37
+  },
+  "hyoid-left-horn": {
+   "nonManifoldEdges": 2,
+   "misorientedEdges": 4
+  },
+  "sternal-body": {
+   "nonManifoldEdges": 1,
+   "misorientedEdges": 2
+  },
+  "rib8": {
+   "nonManifoldEdges": 1,
+   "misorientedEdges": 2
+  },
+  "humerus": {
+   "nonManifoldEdges": 2,
+   "misorientedEdges": 4
+  },
+  "sacrum": {
+   "nonManifoldEdges": 2,
+   "misorientedEdges": 4
+  },
+  "c3": {
+   "nonManifoldEdges": 3,
+   "misorientedEdges": 6
+  },
+  "c5": {
+   "nonManifoldEdges": 4,
+   "misorientedEdges": 8
+  },
+  "c6": {
+   "nonManifoldEdges": 2,
+   "misorientedEdges": 4,
+   "selfIntersections": 1
+  },
+  "c7": {
+   "nonManifoldEdges": 5,
+   "misorientedEdges": 10
+  },
+  "t2": {
+   "nonManifoldEdges": 1,
+   "misorientedEdges": 2
+  },
+  "t3": {
+   "nonManifoldEdges": 2,
+   "misorientedEdges": 4
+  },
+  "t7": {
+   "nonManifoldEdges": 1,
+   "misorientedEdges": 2
+  },
+  "l4": {
+   "nonManifoldEdges": 5,
+   "misorientedEdges": 10
+  }
+ },
+ "tierC": [
+  "t5",
+  "t6",
+  "rib11",
+  "third-toe-middle-phalanx",
+  "third-toe-distal-phalanx",
+  "fourth-toe-middle-phalanx",
+  "fourth-toe-distal-phalanx",
+  "ethmoid",
+  "lacrimal-right",
+  "lacrimal-left",
+  "concha-right",
+  "concha-left",
+  "vomer"
+ ],
+ "tierCEdge": [
+  "trapezoid",
+  "metacarpal-2",
+  "finger-5-middle-phalanx",
+  "finger-5-distal-phalanx",
+  "palatine-right",
+  "palatine-left"
+ ],
+ "nodes": [
+  {
+   "name": "cranium",
+   "triangles": 4700,
+   "target": "cranium",
+   "opens": "skull",
+   "bones": [
+    "parietal-right",
+    "parietal-left",
+    "occipital",
+    "temporal-right",
+    "temporal-left",
+    "sphenoid",
+    "frontal",
+    "zygomatic-right",
+    "zygomatic-left",
+    "nasal-right",
+    "nasal-left",
+    "maxilla-right",
+    "maxilla-left",
+    "lacrimal-right",
+    "lacrimal-left",
+    "palatine-right",
+    "palatine-left",
+    "concha-right",
+    "concha-left",
+    "vomer",
+    "ethmoid"
+   ],
+   "tierC": [
+    "lacrimal-right",
+    "lacrimal-left",
+    "concha-right",
+    "concha-left",
+    "vomer",
+    "ethmoid"
+   ],
+   "tierCEdge": [
+    "palatine-right",
+    "palatine-left"
+   ],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Cranium",
+   "mirrored": false
+  },
+  {
+   "name": "mandible",
+   "triangles": 700,
+   "target": "mandible",
+   "opens": "skull",
+   "bones": [
+    "mandible"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Mandible",
+   "mirrored": false
+  },
+  {
+   "name": "hyoid",
+   "triangles": 198,
+   "target": "hyoid",
+   "opens": "skull",
+   "bones": [
+    "hyoid-body",
+    "hyoid-right-horn",
+    "hyoid-left-horn"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": false,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Hyoid",
+   "mirrored": false
+  },
+  {
+   "name": "sternum",
+   "triangles": 438,
+   "target": "sternum",
+   "opens": "ribs-sternum",
+   "bones": [
+    "manubrium",
+    "sternal-body"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Sternum",
+   "mirrored": false
+  },
+  {
+   "name": "ribs",
+   "triangles": 2840,
+   "target": "ribs",
+   "opens": "ribs-sternum",
+   "bones": [
+    "rib1",
+    "rib2",
+    "rib3",
+    "rib4",
+    "rib5",
+    "rib6",
+    "rib7",
+    "rib8",
+    "rib9",
+    "rib10",
+    "rib11",
+    "rib12"
+   ],
+   "tierC": [
+    "rib11"
+   ],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Ribs",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "ribs-left",
+   "triangles": 2840,
+   "target": "ribs",
+   "opens": "ribs-sternum",
+   "bones": [
+    "rib1",
+    "rib2",
+    "rib3",
+    "rib4",
+    "rib5",
+    "rib6",
+    "rib7",
+    "rib8",
+    "rib9",
+    "rib10",
+    "rib11",
+    "rib12"
+   ],
+   "tierC": [
+    "rib11"
+   ],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Ribs, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "chest"
+  },
+  {
+   "name": "clavicle",
+   "triangles": 340,
+   "target": "clavicle",
+   "opens": "shoulder-arm",
+   "bones": [
+    "clavicle"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Clavicle",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "clavicle-left",
+   "triangles": 340,
+   "target": "clavicle",
+   "opens": "shoulder-arm",
+   "bones": [
+    "clavicle"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Clavicle, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "chest"
+  },
+  {
+   "name": "scapula",
+   "triangles": 850,
+   "target": "scapula",
+   "opens": "shoulder-arm",
+   "bones": [
+    "scapula"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Scapula",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "scapula-left",
+   "triangles": 850,
+   "target": "scapula",
+   "opens": "shoulder-arm",
+   "bones": [
+    "scapula"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Scapula, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "chest"
+  },
+  {
+   "name": "humerus",
+   "triangles": 640,
+   "target": "humerus",
+   "opens": "shoulder-arm",
+   "bones": [
+    "humerus"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Humerus",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "humerus-left",
+   "triangles": 640,
+   "target": "humerus",
+   "opens": "shoulder-arm",
+   "bones": [
+    "humerus"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Humerus, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "chest"
+  },
+  {
+   "name": "radius",
+   "triangles": 460,
+   "target": "radius",
+   "opens": "elbow-forearm",
+   "bones": [
+    "radius"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Radius",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "radius-left",
+   "triangles": 460,
+   "target": "radius",
+   "opens": "elbow-forearm",
+   "bones": [
+    "radius"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Radius, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "chest"
+  },
+  {
+   "name": "ulna",
+   "triangles": 460,
+   "target": "ulna",
+   "opens": "elbow-forearm",
+   "bones": [
+    "ulna"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Ulna",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "ulna-left",
+   "triangles": 460,
+   "target": "ulna",
+   "opens": "elbow-forearm",
+   "bones": [
+    "ulna"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Ulna, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "chest"
+  },
+  {
+   "name": "hand",
+   "triangles": 3276,
+   "target": "hand",
+   "opens": "wrist-hand",
+   "bones": [
+    "scaphoid",
+    "lunate",
+    "triquetrum",
+    "pisiform",
+    "trapezium",
+    "trapezoid",
+    "capitate",
+    "hamate",
+    "metacarpal-1",
+    "metacarpal-2",
+    "metacarpal-3",
+    "metacarpal-4",
+    "metacarpal-5",
+    "thumb-proximal-phalanx",
+    "thumb-distal-phalanx",
+    "finger-2-proximal-phalanx",
+    "finger-2-middle-phalanx",
+    "finger-2-distal-phalanx",
+    "finger-3-proximal-phalanx",
+    "finger-3-middle-phalanx",
+    "finger-3-distal-phalanx",
+    "finger-4-proximal-phalanx",
+    "finger-4-middle-phalanx",
+    "finger-4-distal-phalanx",
+    "finger-5-proximal-phalanx",
+    "finger-5-middle-phalanx",
+    "finger-5-distal-phalanx",
+    "thumb-sesamoid-ulnar",
+    "thumb-sesamoid-radial"
+   ],
+   "tierC": [],
+   "tierCEdge": [
+    "trapezoid",
+    "metacarpal-2",
+    "finger-5-middle-phalanx",
+    "finger-5-distal-phalanx"
+   ],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Hand and wrist",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "hand-left",
+   "triangles": 3276,
+   "target": "hand",
+   "opens": "wrist-hand",
+   "bones": [
+    "scaphoid",
+    "lunate",
+    "triquetrum",
+    "pisiform",
+    "trapezium",
+    "trapezoid",
+    "capitate",
+    "hamate",
+    "metacarpal-1",
+    "metacarpal-2",
+    "metacarpal-3",
+    "metacarpal-4",
+    "metacarpal-5",
+    "thumb-proximal-phalanx",
+    "thumb-distal-phalanx",
+    "finger-2-proximal-phalanx",
+    "finger-2-middle-phalanx",
+    "finger-2-distal-phalanx",
+    "finger-3-proximal-phalanx",
+    "finger-3-middle-phalanx",
+    "finger-3-distal-phalanx",
+    "finger-4-proximal-phalanx",
+    "finger-4-middle-phalanx",
+    "finger-4-distal-phalanx",
+    "finger-5-proximal-phalanx",
+    "finger-5-middle-phalanx",
+    "finger-5-distal-phalanx",
+    "thumb-sesamoid-ulnar",
+    "thumb-sesamoid-radial"
+   ],
+   "tierC": [],
+   "tierCEdge": [
+    "trapezoid",
+    "metacarpal-2",
+    "finger-5-middle-phalanx",
+    "finger-5-distal-phalanx"
+   ],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Hand and wrist, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "chest"
+  },
+  {
+   "name": "hip-bone-right",
+   "triangles": 1000,
+   "target": "hip-bone-right",
+   "opens": "pelvis-hip",
+   "bones": [
+    "hip-bone"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Right hip bone",
+   "mirrored": false
+  },
+  {
+   "name": "hip-bone-left",
+   "triangles": 1000,
+   "target": "hip-bone-left",
+   "opens": "pelvis-hip",
+   "bones": [
+    "left-hip-bone"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Left hip bone",
+   "mirrored": false
+  },
+  {
+   "name": "sacrum",
+   "triangles": 898,
+   "target": "sacrum",
+   "opens": "pelvis-hip",
+   "bones": [
+    "sacrum",
+    "coccyx"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Sacrum and coccyx",
+   "mirrored": false
+  },
+  {
+   "name": "femur",
+   "triangles": 840,
+   "target": "femur",
+   "opens": "thigh-knee",
+   "bones": [
+    "femur"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Femur",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "femur-left",
+   "triangles": 840,
+   "target": "femur",
+   "opens": "thigh-knee",
+   "bones": [
+    "femur"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Femur, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "hip"
+  },
+  {
+   "name": "tibia",
+   "triangles": 640,
+   "target": "tibia",
+   "opens": "leg",
+   "bones": [
+    "tibia"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Tibia",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "tibia-left",
+   "triangles": 640,
+   "target": "tibia",
+   "opens": "leg",
+   "bones": [
+    "tibia"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Tibia, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "hip"
+  },
+  {
+   "name": "fibula",
+   "triangles": 360,
+   "target": "fibula",
+   "opens": "leg",
+   "bones": [
+    "fibula"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Fibula",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "fibula-left",
+   "triangles": 360,
+   "target": "fibula",
+   "opens": "leg",
+   "bones": [
+    "fibula"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Fibula, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "hip"
+  },
+  {
+   "name": "foot",
+   "triangles": 2776,
+   "target": "foot",
+   "opens": "leg",
+   "bones": [
+    "talus",
+    "calcaneus",
+    "navicular",
+    "cuboid",
+    "medial-cuneiform",
+    "intermediate-cuneiform",
+    "lateral-cuneiform",
+    "first-metatarsal",
+    "second-metatarsal",
+    "third-metatarsal",
+    "fourth-metatarsal",
+    "fifth-metatarsal",
+    "big-toe-proximal-phalanx",
+    "big-toe-distal-phalanx",
+    "second-toe-proximal-phalanx",
+    "second-toe-middle-phalanx",
+    "second-toe-distal-phalanx",
+    "third-toe-proximal-phalanx",
+    "third-toe-middle-phalanx",
+    "third-toe-distal-phalanx",
+    "fourth-toe-proximal-phalanx",
+    "fourth-toe-middle-phalanx",
+    "fourth-toe-distal-phalanx",
+    "little-toe-proximal-phalanx",
+    "little-toe-middle-phalanx",
+    "little-toe-distal-phalanx",
+    "medial-sesamoid",
+    "lateral-sesamoid"
+   ],
+   "tierC": [
+    "third-toe-middle-phalanx",
+    "third-toe-distal-phalanx",
+    "fourth-toe-middle-phalanx",
+    "fourth-toe-distal-phalanx"
+   ],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Foot",
+   "mirrored": false,
+   "side": "right"
+  },
+  {
+   "name": "foot-left",
+   "triangles": 2776,
+   "target": "foot",
+   "opens": "leg",
+   "bones": [
+    "talus",
+    "calcaneus",
+    "navicular",
+    "cuboid",
+    "medial-cuneiform",
+    "intermediate-cuneiform",
+    "lateral-cuneiform",
+    "first-metatarsal",
+    "second-metatarsal",
+    "third-metatarsal",
+    "fourth-metatarsal",
+    "fifth-metatarsal",
+    "big-toe-proximal-phalanx",
+    "big-toe-distal-phalanx",
+    "second-toe-proximal-phalanx",
+    "second-toe-middle-phalanx",
+    "second-toe-distal-phalanx",
+    "third-toe-proximal-phalanx",
+    "third-toe-middle-phalanx",
+    "third-toe-distal-phalanx",
+    "fourth-toe-proximal-phalanx",
+    "fourth-toe-middle-phalanx",
+    "fourth-toe-distal-phalanx",
+    "little-toe-proximal-phalanx",
+    "little-toe-middle-phalanx",
+    "little-toe-distal-phalanx",
+    "medial-sesamoid",
+    "lateral-sesamoid"
+   ],
+   "tierC": [
+    "third-toe-middle-phalanx",
+    "third-toe-distal-phalanx",
+    "fourth-toe-middle-phalanx",
+    "fourth-toe-distal-phalanx"
+   ],
+   "tierCEdge": [],
+   "tappable": true,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Foot, left. Mirrored from the right.",
+   "mirrored": true,
+   "side": "left",
+   "plane": "hip"
+  },
+  {
+   "name": "spine",
+   "triangles": 4010,
+   "target": "spine",
+   "opens": "spine",
+   "bones": [
+    "c3",
+    "c5",
+    "c6",
+    "c7",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7",
+    "t8",
+    "t9",
+    "t10",
+    "t11",
+    "t12",
+    "l1",
+    "l2",
+    "l3",
+    "l4",
+    "l5"
+   ],
+   "tierC": [
+    "t5",
+    "t6"
+   ],
+   "tierCEdge": [],
+   "tappable": true,
+   "label": "Male spine, see-through. Top vertebrae hidden where they do not fit.",
+   "mirrored": false,
+   "ghost": true,
+   "hidden": [
+    "c1",
+    "c2",
+    "c4"
+   ],
+   "donor": "Visible Human Male"
+  }
+ ],
+ "file": {
+  "name": "light-body.15146c503d.glb",
+  "sha256": "15146c503dcaca8f90ead8ee70248ca638f8e9155232d81288ffee8123fc57dd",
+  "bytes": 162884,
+  "drawCalls": 30,
+  "meshes": 19,
+  "drawnTriangles": 39908,
+  "packingMovedMm": 0.014
+ },
+ "triangles": {
+  "stored": 26426,
+  "drawnRightAndMiddle": 22416,
+  "drawnMirrored": 13482,
+  "drawnGhost": 4010,
+  "drawn": 39908,
+  "limit": 40000
+ },
+ "boundsMm": {
+  "min": [
+   -250.0,
+   -1392.0,
+   -140.0
+  ],
+  "max": [
+   261.0,
+   308.0,
+   95.0
+  ]
+ },
+ "frozen": {
+  "own-ankle.4d3cf895fa.glb": "4d3cf895faa685479349c32df69fb5083ce8cd632d72427ea3ba0da698397b2b",
+  "own-hindfoot.6563c8a852.glb": "6563c8a85227c6b902a93c30ef33af976a9b721619a5f6fad96d33c978392598",
+  "own-forefoot.d5a3b8d725.glb": "d5a3b8d72572cd50f21d0cba260c8c1ded184f8dd9e6ecbdba301aa9082b02cd",
+  "own-leg.d1edc9ff15.glb": "d1edc9ff157fb54838f185d8b99c25cdf5cb526c0f1a70d604433334bce3d817",
+  "own-thigh-knee.804d8005bb.glb": "804d8005bbca3a35c66e24e898b56429a02ed7226380b0f2acefa7892bc359e4",
+  "own-pelvis-hip.48c58511a6.glb": "48c58511a6c00e94a90a3700dd0aacf682681898a6d0878353c5419799a6eaeb",
+  "own-shoulder-arm.c317abb76e.glb": "c317abb76e5031e351ba93d4bd0f47df20c5ac6689b0e2fe3c10410e73c2f0f9",
+  "own-elbow-forearm.d3b744cbd4.glb": "d3b744cbd4216ab25fca971123e24ecdc1da259e39d27f62f6273624b1a0a746",
+  "own-wrist-hand.f8a9030703.glb": "f8a9030703f2e3c53dfd2e20be355987f3baca8e20b411218612197a81e3953f",
+  "own-ribs-sternum.9816f1b494.glb": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
+  "own-skull.d5f8e5aac8.glb": "d5f8e5aac8080190e2c5d733b4ff1233cb0d2032cdb48ade7cf235f0f20bfae5",
+  "own-spine.806fcc3b82.glb": "806fcc3b8221b9016e5416f44d283f4caa4d402afc87769031669fb962331726"
+ }
+}
