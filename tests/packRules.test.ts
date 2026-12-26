@@ -208,8 +208,8 @@ describe("rule 10: Locate asks where to look", () => {
     "option with a level or finding: %s",
     (o) => expect(broken((p) => (p[0].questions[0].options[0] = o))).toContain(`Locate option "${o}" must name a structure only`),
   );
-  it("femoral-neck-garden-001's options already pass", () =>
-    expect(broken((p) => (p[0].questions[0].options = [...garden[0].questions[0].options]))).toBe(""));
+  it.each(garden[0].questions[0].options)("femoral-neck-garden-001's option already passes: %s", (o) =>
+    expect(broken((p) => (p[0].questions[0].options[0] = o))).toBe(""));
 });
 
 describe("rule 12: femoral-neck-garden-003 once its pack is mixed", () => {
@@ -228,7 +228,8 @@ describe("rule 12: femoral-neck-garden-003 once its pack is mixed", () => {
   const mixed = (rekey: boolean): Case[] => {
     const cases = structuredClone(garden);
     for (const c of cases) c.questions[1].options.push(NO_FRACTURE);
-    if (rekey) cases.find((c) => c.id === ID)!.questions[1].correctIndex = 4;
+    const classify = cases.find((c) => c.id === ID)!.questions[1];
+    if (rekey) classify.correctIndex = classify.options.indexOf(NO_FRACTURE);
     return cases;
   };
 
@@ -242,7 +243,8 @@ describe("rule 12: femoral-neck-garden-003 once its pack is mixed", () => {
   it("mixed but not rekeyed fails", () => expect(rekeyErrors(mixed(false)).join()).toMatch(/found "Unclassifiable until advanced imaging"/));
   it("mixed without MRI fails", () => {
     const cases = mixed(true);
-    cases.find((c) => c.id === ID)!.questions[2].correctIndex = 2;
+    const decide = cases.find((c) => c.id === ID)!.questions[2];
+    decide.correctIndex = decide.options.indexOf("Discharge home with a walker");
     expect(rekeyErrors(cases).join()).toMatch(/must keep MRI as the next step; found "Discharge home with a walker"/);
   });
 });
