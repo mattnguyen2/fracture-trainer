@@ -1,0 +1,779 @@
+{
+ "file": "own-rib-cartilage.4452ca82cc.glb",
+ "sha256": "4452ca82ccd3eef744ff3b2a614de91336b1569b88a05dabbf2b3f4b4530649d",
+ "bytes": 260680,
+ "frozen": "2026-12-25",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs of the chest",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1300-1644.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "d63dfed9691b6ff4ee0caf301108197f79112ebc9a7dea2d64075a4fc01ed826",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3",
+  "photographs": {
+   "files": "avf1300-1650, letters a, .raw.Z",
+   "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "manifestSha256": "2ebff7484585166233cb73810d857e86a8897ac550fda95871454af75197b5d3",
+   "used": [
+    [
+     1300,
+     1489
+    ],
+    [
+     1499,
+     1650
+    ]
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "ef95e63825f92ff717a307dfb4cb095f0c4c7ae49175baf97dfff6bfee6656ad",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "linePoints": 74,
+  "neighbourPoints": 21,
+  "cuts": [
+   "cartilage6/cartilage7 and cartilage7/cartilage8: they touch, so the watershed parts them where they are thinnest. The CT shows no gap along part of it"
+  ]
+ },
+ "neighbours": "own-ribs-sternum",
+ "tierC": {
+  "cartilage1": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (40%; much of it is calcified, and its top runs into the collar bone joint). Thickness and edges are never taught.",
+  "cartilage8": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (58%; 5% of its points lie in the photograph gap). Thickness and edges are never taught.",
+  "cartilage9": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (59%). Thickness and edges are never taught.",
+  "cartilage10": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (48%; thin and mostly calcified, and its tip meets cartilage 9 by a thread about 2 mm wide). Thickness and edges are never taught."
+ },
+ "time": {
+  "totalMinutes": 20,
+  "how": "clock time from the first look at the scan to the freeze, all ten pieces together, scripting and machine time included, rounded up"
+ },
+ "notes": [
+  "Body view only. It is there so the sternum does not float. Never a question, an answer or a wrong-answer choice.",
+  "Thickness is never taught, for traced pieces either.",
+  "Donor variant: cartilage 8 runs up beside the xiphoid and ends next to cartilage 7, higher than usual.",
+  "Calcified spots inside a cartilage are counted as cartilage. She was 59.",
+  "Bright bone-like tissue just past the frozen end of rib 10 is counted as cartilage 10, because the frozen rib stops there.",
+  "Gaps to bone are set, not seen: each surface is held 0.5 mm off the frozen bones. A real rib and its cartilage are joined.",
+  "Photographs 1490 to 1498 cannot be used (two frozen blocks were parted there). They cross cartilages 6, 7 and 8, where the shape rests on the CT alone.",
+  "Photographs b and c were not downloaded: 1 mm steps are as fine as the CT.",
+  "The left side is not built. Its mirror image cuts into the sternum: see rib-cartilage-body.json."
+ ],
+ "pose": [
+  "in the frame of the frozen ribs and sternum (its originAt): she lay on her back, so this is not a standing chest",
+  "no move of any kind: cut from the same scan as the ribs"
+ ],
+ "bones": [
+  {
+   "id": "cartilage1",
+   "side": "right",
+   "node": "own_rib_cartilage_1_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "164ee74a1643e4b2",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.00 ml",
+    "smoothing moved points by 0.135 mm on average, 0.34 mm at most; volume 5.46 -> 5.46 ml",
+    "simplified 26072 -> 1400 triangles; error 0.029 mm mean, 0.18 mm max"
+   ]
+  },
+  {
+   "id": "cartilage2",
+   "side": "right",
+   "node": "own_rib_cartilage_2_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "2a391081cb555b9b",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.00 ml",
+    "smoothing moved points by 0.134 mm on average, 0.34 mm at most; volume 2.60 -> 2.60 ml",
+    "simplified 15768 -> 1400 triangles; error 0.016 mm mean, 0.08 mm max"
+   ]
+  },
+  {
+   "id": "cartilage3",
+   "side": "right",
+   "node": "own_rib_cartilage_3_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "656174a2178baf5d",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.00 ml",
+    "smoothing moved points by 0.128 mm on average, 0.39 mm at most; volume 2.94 -> 2.94 ml",
+    "simplified 17516 -> 1400 triangles; error 0.017 mm mean, 0.10 mm max"
+   ]
+  },
+  {
+   "id": "cartilage4",
+   "side": "right",
+   "node": "own_rib_cartilage_4_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "1040caf8adf370b7",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.00 ml",
+    "smoothing moved points by 0.124 mm on average, 0.33 mm at most; volume 4.32 -> 4.32 ml",
+    "simplified 23296 -> 1400 triangles; error 0.019 mm mean, 0.14 mm max"
+   ]
+  },
+  {
+   "id": "cartilage5",
+   "side": "right",
+   "node": "own_rib_cartilage_5_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "a513964b2b7a8c8e",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.00 ml",
+    "smoothing moved points by 0.130 mm on average, 0.36 mm at most; volume 4.58 -> 4.58 ml",
+    "simplified 27276 -> 1398 triangles; error 0.023 mm mean, 0.15 mm max"
+   ]
+  },
+  {
+   "id": "cartilage6",
+   "side": "right",
+   "node": "own_rib_cartilage_6_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "b8f99d706982e9e5",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.02 ml",
+    "smoothing moved points by 0.128 mm on average, 0.36 mm at most; volume 7.99 -> 7.99 ml",
+    "simplified 42900 -> 1400 triangles; error 0.033 mm mean, 0.21 mm max"
+   ]
+  },
+  {
+   "id": "cartilage7",
+   "side": "right",
+   "node": "own_rib_cartilage_7_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "76c293ebed831132",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.04 ml",
+    "smoothing moved points by 0.134 mm on average, 0.35 mm at most; volume 12.96 -> 12.96 ml",
+    "simplified 66416 -> 1400 triangles; error 0.043 mm mean, 0.26 mm max"
+   ]
+  },
+  {
+   "id": "cartilage8",
+   "side": "right",
+   "node": "own_rib_cartilage_8_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "cca3c134549eddbb",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.02 ml",
+    "smoothing moved points by 0.137 mm on average, 0.36 mm at most; volume 11.32 -> 11.31 ml",
+    "simplified 72044 -> 1400 triangles; error 0.052 mm mean, 0.34 mm max"
+   ]
+  },
+  {
+   "id": "cartilage9",
+   "side": "right",
+   "node": "own_rib_cartilage_9_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8906c6bc30c34638",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.00 ml",
+    "smoothing moved points by 0.136 mm on average, 0.38 mm at most; volume 3.82 -> 3.81 ml",
+    "simplified 28480 -> 1400 triangles; error 0.024 mm mean, 0.23 mm max"
+   ]
+  },
+  {
+   "id": "cartilage10",
+   "side": "right",
+   "node": "own_rib_cartilage_10_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "3be11eddc98c822f",
+   "repairs": [
+    "filled 0.00 ml of enclosed space",
+    "stepped back 0.6 mm from the next cartilage: 0.00 ml",
+    "smoothing moved points by 0.138 mm on average, 0.34 mm at most; volume 2.34 -> 2.34 ml",
+    "simplified 20336 -> 1400 triangles; error 0.023 mm mean, 0.17 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "cartilage1": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 5.45,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.177
+   },
+   "cartilage2": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.6,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.08
+   },
+   "cartilage3": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.93,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.099
+   },
+   "cartilage4": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 4.3,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.136
+   },
+   "cartilage5": {
+    "triangles": 1398,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 4.56,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.146
+   },
+   "cartilage6": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 7.95,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.209
+   },
+   "cartilage7": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 12.87,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.258
+   },
+   "cartilage8": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 11.18,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.34
+   },
+   "cartilage9": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 3.79,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.227
+   },
+   "cartilage10": {
+    "triangles": 1400,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.32,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.168
+   }
+  },
+  "pairs": {
+   "cartilage1/rib1": {
+    "closestMm": 0.18,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage1/manubrium": {
+    "closestMm": 0.26,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage1/clavicle": {
+    "closestMm": 0.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage2/rib2": {
+    "closestMm": 0.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage2/manubrium": {
+    "closestMm": 0.48,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage2/sternal-body": {
+    "closestMm": 0.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage3/rib3": {
+    "closestMm": 0.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage3/sternal-body": {
+    "closestMm": 0.23,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage4/cartilage5": {
+    "closestMm": 5.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage4/rib4": {
+    "closestMm": 0.26,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage4/sternal-body": {
+    "closestMm": 0.28,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage5/cartilage6": {
+    "closestMm": 6.02,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage5/rib5": {
+    "closestMm": 0.37,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage5/sternal-body": {
+    "closestMm": 0.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage6/cartilage7": {
+    "closestMm": 0.38,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage6/rib6": {
+    "closestMm": 0.33,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage6/sternal-body": {
+    "closestMm": 0.29,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage7/cartilage8": {
+    "closestMm": 0.45,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage7/rib7": {
+    "closestMm": 0.35,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage7/sternal-body": {
+    "closestMm": 0.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage8/cartilage9": {
+    "closestMm": 0.94,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage8/rib8": {
+    "closestMm": 0.11,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage8/sternal-body": {
+    "closestMm": 0.57,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage9/cartilage10": {
+    "closestMm": 0.59,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage9/rib9": {
+    "closestMm": 0.26,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage10/rib10": {
+    "closestMm": 0.32,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "every cartilage against each other, the frozen ribs and sternum and the frozen collar bone: 65 pairs have boxes within 10 mm and were tested",
+  "ends": {
+   "cartilage1": {
+    "rib": [
+     "rib1",
+     0.18,
+     0.61
+    ],
+    "front": [
+     "manubrium",
+     0.26,
+     0.65
+    ]
+   },
+   "cartilage2": {
+    "rib": [
+     "rib2",
+     0.31,
+     0.92
+    ],
+    "front": [
+     "sternal-body",
+     0.43,
+     0.76
+    ]
+   },
+   "cartilage3": {
+    "rib": [
+     "rib3",
+     0.42,
+     1.07
+    ],
+    "front": [
+     "sternal-body",
+     0.23,
+     0.84
+    ]
+   },
+   "cartilage4": {
+    "rib": [
+     "rib4",
+     0.26,
+     0.81
+    ],
+    "front": [
+     "sternal-body",
+     0.28,
+     0.73
+    ]
+   },
+   "cartilage5": {
+    "rib": [
+     "rib5",
+     0.37,
+     0.91
+    ],
+    "front": [
+     "sternal-body",
+     0.46,
+     0.79
+    ]
+   },
+   "cartilage6": {
+    "rib": [
+     "rib6",
+     0.33,
+     0.69
+    ],
+    "front": [
+     "sternal-body",
+     0.29,
+     0.78
+    ]
+   },
+   "cartilage7": {
+    "rib": [
+     "rib7",
+     0.35,
+     0.67
+    ],
+    "front": [
+     "sternal-body",
+     0.3,
+     0.86
+    ]
+   },
+   "cartilage8": {
+    "rib": [
+     "rib8",
+     0.11,
+     0.87
+    ],
+    "front": [
+     "cartilage7",
+     0.45,
+     1.48
+    ]
+   },
+   "cartilage9": {
+    "rib": [
+     "rib9",
+     0.26,
+     0.79
+    ],
+    "front": [
+     "cartilage8",
+     0.94,
+     1.55
+    ]
+   },
+   "cartilage10": {
+    "rib": [
+     "rib10",
+     0.32,
+     1.54
+    ],
+    "front": [
+     "cartilage9",
+     0.59,
+     1.81
+    ]
+   }
+  },
+  "endsNote": "[neighbour, closest point mm, middle value mm over the part within 2.5 mm of it]",
+  "sternum": {
+   "heldBy": [
+    "cartilage1",
+    "cartilage2",
+    "cartilage3",
+    "cartilage4",
+    "cartilage5",
+    "cartilage6",
+    "cartilage7"
+   ],
+   "rule": "a rib holds the sternum when its cartilage is within 1.0 mm of both",
+   "floating": false
+  },
+  "visibility": {
+   "cartilage1": {
+    "points": 600,
+    "ctSeenPct": 89,
+    "photoSeenPct": 40,
+    "eitherSeenPct": 94,
+    "inPhotoGapPct": 0,
+    "ctControlPct": 33,
+    "photoControlPct": 12,
+    "ctSeenAtBonePct": 81,
+    "ctSeenAtNextCartilagePct": null,
+    "extraMoveMm": [
+     2.0
+    ],
+    "photoMisfitMedianMm": 1.05,
+    "call": "drawn"
+   },
+   "cartilage2": {
+    "points": 600,
+    "ctSeenPct": 91,
+    "photoSeenPct": 80,
+    "eitherSeenPct": 96,
+    "inPhotoGapPct": 0,
+    "ctControlPct": 12,
+    "photoControlPct": 16,
+    "ctSeenAtBonePct": 69,
+    "ctSeenAtNextCartilagePct": null,
+    "extraMoveMm": [
+     2.5
+    ],
+    "photoMisfitMedianMm": 0.45,
+    "call": "traced"
+   },
+   "cartilage3": {
+    "points": 600,
+    "ctSeenPct": 93,
+    "photoSeenPct": 86,
+    "eitherSeenPct": 98,
+    "inPhotoGapPct": 0,
+    "ctControlPct": 8,
+    "photoControlPct": 13,
+    "ctSeenAtBonePct": 49,
+    "ctSeenAtNextCartilagePct": null,
+    "extraMoveMm": [
+     1.4
+    ],
+    "photoMisfitMedianMm": 0.45,
+    "call": "traced"
+   },
+   "cartilage4": {
+    "points": 600,
+    "ctSeenPct": 96,
+    "photoSeenPct": 73,
+    "eitherSeenPct": 99,
+    "inPhotoGapPct": 0,
+    "ctControlPct": 11,
+    "photoControlPct": 12,
+    "ctSeenAtBonePct": 59,
+    "ctSeenAtNextCartilagePct": null,
+    "extraMoveMm": [
+     0.8
+    ],
+    "photoMisfitMedianMm": 0.75,
+    "call": "traced"
+   },
+   "cartilage5": {
+    "points": 600,
+    "ctSeenPct": 96,
+    "photoSeenPct": 83,
+    "eitherSeenPct": 100,
+    "inPhotoGapPct": 0,
+    "ctControlPct": 9,
+    "photoControlPct": 12,
+    "ctSeenAtBonePct": 59,
+    "ctSeenAtNextCartilagePct": null,
+    "extraMoveMm": [
+     1.1
+    ],
+    "photoMisfitMedianMm": 0.6,
+    "call": "traced"
+   },
+   "cartilage6": {
+    "points": 600,
+    "ctSeenPct": 97,
+    "photoSeenPct": 76,
+    "eitherSeenPct": 99,
+    "inPhotoGapPct": 4,
+    "ctControlPct": 12,
+    "photoControlPct": 15,
+    "ctSeenAtBonePct": 70,
+    "ctSeenAtNextCartilagePct": 71,
+    "extraMoveMm": [
+     3.7
+    ],
+    "photoMisfitMedianMm": 0.6,
+    "call": "traced"
+   },
+   "cartilage7": {
+    "points": 600,
+    "ctSeenPct": 97,
+    "photoSeenPct": 72,
+    "eitherSeenPct": 99,
+    "inPhotoGapPct": 9,
+    "ctControlPct": 16,
+    "photoControlPct": 11,
+    "ctSeenAtBonePct": 83,
+    "ctSeenAtNextCartilagePct": 76,
+    "extraMoveMm": [
+     2.5,
+     4.8
+    ],
+    "photoMisfitMedianMm": 0.45,
+    "call": "traced"
+   },
+   "cartilage8": {
+    "points": 600,
+    "ctSeenPct": 98,
+    "photoSeenPct": 58,
+    "eitherSeenPct": 99,
+    "inPhotoGapPct": 5,
+    "ctControlPct": 12,
+    "photoControlPct": 11,
+    "ctSeenAtBonePct": 86,
+    "ctSeenAtNextCartilagePct": 68,
+    "extraMoveMm": [
+     2.3,
+     2.9
+    ],
+    "photoMisfitMedianMm": 0.75,
+    "call": "drawn"
+   },
+   "cartilage9": {
+    "points": 600,
+    "ctSeenPct": 97,
+    "photoSeenPct": 59,
+    "eitherSeenPct": 100,
+    "inPhotoGapPct": 0,
+    "ctControlPct": 7,
+    "photoControlPct": 12,
+    "ctSeenAtBonePct": 62,
+    "ctSeenAtNextCartilagePct": 73,
+    "extraMoveMm": [
+     3.1
+    ],
+    "photoMisfitMedianMm": 0.9,
+    "call": "drawn"
+   },
+   "cartilage10": {
+    "points": 600,
+    "ctSeenPct": 98,
+    "photoSeenPct": 48,
+    "eitherSeenPct": 98,
+    "inPhotoGapPct": 0,
+    "ctControlPct": 5,
+    "photoControlPct": 6,
+    "ctSeenAtBonePct": 80,
+    "ctSeenAtNextCartilagePct": 80,
+    "extraMoveMm": [
+     4.3
+    ],
+    "photoMisfitMedianMm": 0.75,
+    "call": "drawn"
+   }
+  },
+  "side": {
+   "allRightOfTheirSternalEnd": true,
+   "inOrderDownward": true
+  },
+  "size": {},
+  "fails": []
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "right": {
+  "overlaps": {}
+ },
+ "left": {
+  "overlaps": {
+   "cartilage5 (left)/sternal-body": {
+    "closestMm": -4.47,
+    "verticesInside": 83,
+    "trianglesCrossing": 120
+   },
+   "cartilage4 (left)/sternal-body": {
+    "closestMm": -4.37,
+    "verticesInside": 90,
+    "trianglesCrossing": 96
+   },
+   "cartilage7 (left)/sternal-body": {
+    "closestMm": -4.34,
+    "verticesInside": 161,
+    "trianglesCrossing": 185
+   },
+   "cartilage6 (left)/sternal-body": {
+    "closestMm": -3.73,
+    "verticesInside": 98,
+    "trianglesCrossing": 139
+   },
+   "cartilage3 (left)/sternal-body": {
+    "closestMm": -2.1,
+    "verticesInside": 38,
+    "trianglesCrossing": 70
+   },
+   "cartilage1 (left)/manubrium": {
+    "closestMm": -0.74,
+    "verticesInside": 8,
+    "trianglesCrossing": 29
+   }
+  },
+  "withRightCartilage": {
+   "cartilage7 (left)/cartilage7": {
+    "closestMm": -2.52,
+    "verticesInside": 22,
+    "trianglesCrossing": 59
+   },
+   "cartilage8 (left)/cartilage8": {
+    "closestMm": -1.74,
+    "verticesInside": 44,
+    "trianglesCrossing": 170
+   },
+   "cartilage7 (left)/cartilage8": {
+    "closestMm": -0.42,
+    "verticesInside": 5,
+    "trianglesCrossing": 23
+   },
+   "cartilage8 (left)/cartilage7": {
+    "closestMm": -0.42,
+    "verticesInside": 5,
+    "trianglesCrossing": 23
+   }
+  },
+  "withLeftRibs": {},
+  "sternumGapMm": {
+   "cartilage1": -0.74,
+   "cartilage2": 0.4,
+   "cartilage3": -2.1,
+   "cartilage4": -4.37,
+   "cartilage5": -4.47,
+   "cartilage6": -3.73,
+   "cartilage7": -4.34,
+   "cartilage8": 1.86
+  }
+ },
+ "light": {
+  "rightTriangles": 990,
+  "bothSidesTriangles": 1980,
+  "bodyNow": 37596,
+  "bodyWith": 39576,
+  "limit": 40000,
+  "bytesAdded": 6436,
+  "bodyBytesNow": 152452,
+  "drawCallsAdded": 2,
+  "meanMm": 0.51,
+  "p95Mm": 1.41,
+  "worstMm": 2.89,
+  "note": "estimate; light.py was not run and the light body file is unchanged"
+ },
+ "masterCompressedBytes": 78704
+}

@@ -10,7 +10,8 @@ then the 24 vertebrae of the male donor (`spine`),
 then the 12 right ribs and the sternum of the female donor (`ribs-sternum`),
 then the 29 bones of the right wrist and hand (`wrist-hand`),
 then the 25 pieces of the skull, jaw and hyoid (`skull`),
-then the right kneecap (`patella`).
+then the right kneecap (`patella`),
+then the right rib cartilages 1 to 10 (`rib-cartilage`), for the body view only.
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -59,6 +60,9 @@ cached femur (`thigh.py`). `wrist.py` builds the carpals from the photographs, a
 `wrist-check.py` looks for missing photographs, and `wrist-tiles.py` and `finger-tiles.py` draw the checkpoint pictures. These three change no mesh.
 
 For the patella, set `OWN_MODEL_REGION=patella` and run `patella.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen leg and thigh files and the leg's cached tibia (`leg.py`). It downloads nothing.
+
+For the rib cartilage, run `./step.sh rib-cartilage` with `ingest.py`, `cartilage.py`, `cartilage-body.py`, `export.py` and `after-freeze.mjs`, in that order. It needs the frozen ribs and shoulder files, `assembly.json` and `light-body.json`.
+`cartilage.py` builds and checks, and `cartilage-check.py` scores what can be seen. `cartilage-body.py` tries the pieces in the body and estimates the light body's cost; with `render` it draws the pictures.
 
 - **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json`, `shoulder-arm.json`, `elbow-forearm.json`, `spine.json`, `ribs-sternum.json` and `wrist-hand.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
@@ -381,6 +385,39 @@ An earlier check called the two left ones open. It had measured the open space b
 - The knee lay within about 3 degrees of straight, unloaded. Do not teach patellar height or tilt from it.
 - Cartilage is not built. The full skeleton and the light body were made before this bone and do not hold it yet.
 - Nobody with anatomy training has looked at this bone yet.
+
+## Result: rib cartilage, 2026-12-25
+- **Pieces:** right costal cartilages 1 to 10, frozen as `own-rib-cartilage.4452ca82cc.glb`, in the frame of the frozen ribs. 13,998 triangles, 78 KB compressed. For the body view only, so the sternum does not float. Never a question or an answer.
+- **Source:** CT slices 1300 to 1650 for the shape, photographs avf1300a to avf1650a as the second source. Photographs 1490 to 1498 cannot be used: 1493 to 1497 are blank files and the rest show ice. They cross cartilages 6, 7 and 8.
+- **Tier, two-thirds rule on both sources:** traced needs two thirds of 600 points on the CT and on the photographs. This is stricter than the patella, which was scored on the CT alone. By the CT alone all ten would be traced (89% or more).
+
+| Cartilage | CT % | Photographs % | Call | Gap to rib, mm | Front end meets | Gap there, mm |
+|---|---|---|---|---|---|---|
+| 1 | 89 | 40 | drawn, Tier C | 0.18 | manubrium | 0.26 |
+| 2 | 91 | 80 | traced | 0.31 | sternal body | 0.43 |
+| 3 | 93 | 86 | traced | 0.42 | sternal body | 0.23 |
+| 4 | 96 | 73 | traced | 0.26 | sternal body | 0.28 |
+| 5 | 96 | 83 | traced | 0.37 | sternal body | 0.46 |
+| 6 | 97 | 76 | traced | 0.33 | sternal body | 0.29 |
+| 7 | 97 | 72 | traced | 0.35 | sternal body | 0.30 |
+| 8 | 98 | 58 | drawn, Tier C | 0.11 | cartilage 7 | 0.45 |
+| 9 | 97 | 59 | drawn, Tier C | 0.26 | cartilage 8 | 0.94 |
+| 10 | 98 | 48 | drawn, Tier C | 0.32 | cartilage 9 | 0.59 |
+
+- **Gaps** are closest points. Over the facing ends the middle gap is 0.6 to 1.8 mm. They are set by the build (0.5 mm clearance), not seen.
+- **Photograph score, read with care:** the detector was corrected while it was being tested. With the version before the last, all ten were drawn (44 to 62%). The last version drops thin fringes, bridges calcified spots up to 1 mm, reads the nearest photograph without blending, and lets each piece move further to fit (0.8 to 4.8 mm). A control edge 12 mm away scores 6 to 16%. Cartilages 4, 6 and 7 pass by 5 to 9 points only.
+- **Mesh checks:** all pass. Closed, one piece each, no self-crossing, no overlap with the ribs, sternum or collar bone, or with each other. Read back from the frozen file with the same result. In the body frame the right side cuts into none of her bones.
+- **Sternum:** cartilages 1 to 7 are each within 0.5 mm of their rib and of the sternum, so it no longer floats.
+- **Light body, estimate only:** 990 triangles a side, 1,980 for both. 37,596 becomes 39,576 of 40,000. About 6 KB on 152 KB, and 2 more draw calls. Shape loss 0.5 mm on average, 2.9 mm at worst. Overlaps were not tested on the simplified pieces.
+- Pictures: `renders/own-rib-cartilage.4452ca82cc/` in the cache (`chest-front.png`, `sternum-close.png`, `body.png`).
+
+## Known limits: rib cartilage
+- **The mirrored left side does not fit as it is.** The sternum leans, so left cartilages 1 and 3 to 7 cut into it by 0.7 to 4.5 mm, and left 7 and 8 cross right 7 and 8 at the midline by up to 2.5 mm. Trim them before they go into the light body. Numbers in `rib-cartilage-body.json`.
+- Never teach thickness, edges or joints from these pieces, traced ones included.
+- The borders 6/7 and 7/8 are partly placed by hand, because the cartilages touch there.
+- Cartilage 8 runs up beside the xiphoid, higher than usual. This is the donor, not a rule.
+- Calcified spots are counted as cartilage. So is bright bone-like tissue just past the frozen end of rib 10.
+- Nobody with anatomy training has looked at these pieces yet.
 
 ## Result: lane merge, overlap check, 2026-12-24
 - **Tested:** the five lane A bones against the 14 ribs and sternum bones, 70 pairs, same donor. No overlap and no crossing triangles.

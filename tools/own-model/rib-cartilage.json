@@ -1,0 +1,735 @@
+{
+ "region": "own-rib-cartilage",
+ "code": "cartilage",
+ "side": "right",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs of the chest",
+  "donor": "Visible Human Female (female, 59 years)",
+  "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "slices": [
+   1300,
+   1650
+  ],
+  "pin": "ct-sha256-rib-cartilage.json",
+  "photos": {
+   "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "slices": [
+    1300,
+    1650
+   ],
+   "letters": "a",
+   "pin": "photo-sha256-rib-cartilage.json",
+   "pixelMm": 0.33
+  },
+  "termsUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "credit": "Courtesy of the U.S. National Library of Medicine",
+  "headerBytes": 3416,
+  "huOffset": -1024,
+  "pixelMm": 0.9375,
+  "sliceMm": 1.0,
+  "originLeftMm": -240.0,
+  "originPosteriorMm": -240.0,
+  "gridNote": "rows and columns count 0.9375 mm pixels on one grid. Slices 1210 to 1249 have smaller pixels in the scan and are resampled to it by their own headers."
+ },
+ "crop": {
+  "slices": [
+   1300,
+   1645
+  ],
+  "rows": [
+   160,
+   310
+  ],
+  "cols": [
+   92,
+   300
+  ]
+ },
+ "originAt": [
+  1312,
+  215,
+  250
+ ],
+ "upsample": 2,
+ "neighbours": "own-ribs-sternum",
+ "clearOf": [
+  "rib1",
+  "rib2",
+  "rib3",
+  "rib4",
+  "rib5",
+  "rib6",
+  "rib7",
+  "rib8",
+  "rib9",
+  "rib10",
+  "rib11",
+  "manubrium",
+  "sternal-body",
+  "clavicle"
+ ],
+ "thresholdHu": 76,
+ "build": {
+  "smoothMm": 0.8,
+  "clearMm": 0.5,
+  "openMm": 1.3,
+  "lineMm": 1.0,
+  "reachMm": 16,
+  "betweenMm": 0.6,
+  "fieldSigmaMm": 0.4,
+  "closeMm": 1.5,
+  "faintHu": 35,
+  "sliceHoleMm2": 60,
+  "thinMm": 2.0
+ },
+ "smooth": {
+  "iterations": 30,
+  "passBand": 0.1
+ },
+ "others": {
+  "clavicle": [
+   [
+    1302,
+    220,
+    212
+   ],
+   [
+    1312,
+    222,
+    213
+   ],
+   [
+    1317,
+    224,
+    214
+   ]
+  ],
+  "disc": [
+   [
+    1353,
+    195,
+    242
+   ],
+   [
+    1353,
+    194,
+    262
+   ]
+  ],
+  "left1": [
+   [
+    1324,
+    212,
+    284
+   ],
+   [
+    1328,
+    212,
+    284
+   ]
+  ],
+  "left2": [
+   [
+    1353,
+    195,
+    270
+   ],
+   [
+    1353,
+    195,
+    285
+   ]
+  ],
+  "left3": [
+   [
+    1375,
+    187,
+    276
+   ],
+   [
+    1377,
+    187,
+    288
+   ]
+  ],
+  "left6": [
+   [
+    1440,
+    176,
+    278
+   ],
+   [
+    1440,
+    176,
+    286
+   ]
+  ],
+  "left7": [
+   [
+    1450,
+    175,
+    270
+   ],
+   [
+    1450,
+    174,
+    278
+   ]
+  ],
+  "left7b": [
+   [
+    1460,
+    170,
+    266
+   ],
+   [
+    1470,
+    172,
+    272
+   ]
+  ],
+  "left8": [
+   [
+    1455,
+    168.5,
+    260
+   ],
+   [
+    1455,
+    169,
+    264
+   ]
+  ],
+  "joint1": [
+   [
+    1315,
+    217,
+    224
+   ],
+   [
+    1318,
+    219,
+    226
+   ]
+  ]
+ },
+ "photo": {
+  "rows": [
+   400,
+   1000
+  ],
+  "cols": [
+   520,
+   1240
+  ],
+  "gap": [
+   1490,
+   1498
+  ],
+  "gapWhy": "1490 to 1492 and 1498 show the ice where two frozen blocks were parted, 1493 to 1497 are blank files at NLM",
+  "center": [
+   -60.0,
+   -60.0,
+   1450.0
+  ],
+  "start": [
+   17.0,
+   37.0,
+   0.0
+  ],
+  "amber": [
+   0.2,
+   0.71
+  ],
+  "rimMm": -1.0,
+  "rimNote": "a white rim about 1 mm thick lies outside the amber",
+  "amberWhy": "(green - blue) / red above the first, green / red below the second. Midpoints between measured tissues: cartilage 0.24 to 0.30 and 0.55 to 0.63, muscle, liver, lung and marrow 0.10 to 0.16, fat and connective tissue 0.76 to 0.84 on the second",
+  "blocks": [
+   [
+    1300,
+    1489
+   ],
+   [
+    1499,
+    1650
+   ]
+  ]
+ },
+ "bones": {
+  "cartilage1": {
+   "node": "own_rib_cartilage_1_right",
+   "meets": "manubrium",
+   "line": [
+    [
+     1326,
+     217,
+     202
+    ],
+    [
+     1327,
+     213,
+     210
+    ],
+    [
+     1327,
+     212,
+     218
+    ]
+   ],
+   "triangles": 1400
+  },
+  "cartilage2": {
+   "node": "own_rib_cartilage_2_right",
+   "meets": "sternal-body",
+   "line": [
+    [
+     1354,
+     196,
+     212
+    ],
+    [
+     1353,
+     193,
+     222
+    ],
+    [
+     1353,
+     192,
+     232
+    ]
+   ],
+   "triangles": 1400
+  },
+  "cartilage3": {
+   "node": "own_rib_cartilage_3_right",
+   "meets": "sternal-body",
+   "line": [
+    [
+     1385,
+     192,
+     204
+    ],
+    [
+     1384,
+     190,
+     212
+    ],
+    [
+     1383,
+     188,
+     222
+    ],
+    [
+     1383,
+     187,
+     232
+    ]
+   ],
+   "triangles": 1400
+  },
+  "cartilage4": {
+   "node": "own_rib_cartilage_4_right",
+   "meets": "sternal-body",
+   "line": [
+    [
+     1417,
+     188,
+     192
+    ],
+    [
+     1413,
+     187,
+     200
+    ],
+    [
+     1410,
+     186,
+     210
+    ],
+    [
+     1407,
+     185,
+     220
+    ],
+    [
+     1405,
+     184,
+     230
+    ]
+   ],
+   "triangles": 1400
+  },
+  "cartilage5": {
+   "node": "own_rib_cartilage_5_right",
+   "meets": "sternal-body",
+   "line": [
+    [
+     1451,
+     186,
+     186
+    ],
+    [
+     1449,
+     184,
+     194
+    ],
+    [
+     1441,
+     183,
+     206
+    ],
+    [
+     1432,
+     182,
+     217
+    ],
+    [
+     1425,
+     182,
+     228
+    ]
+   ],
+   "triangles": 1400
+  },
+  "cartilage6": {
+   "node": "own_rib_cartilage_6_right",
+   "meets": "sternal-body",
+   "line": [
+    [
+     1477,
+     191,
+     174
+    ],
+    [
+     1481,
+     190,
+     185
+    ],
+    [
+     1481,
+     188,
+     198
+    ],
+    [
+     1476,
+     186,
+     208
+    ],
+    [
+     1465,
+     184,
+     217
+    ],
+    [
+     1455,
+     182,
+     224
+    ],
+    [
+     1445,
+     180,
+     232
+    ],
+    [
+     1438,
+     179,
+     240
+    ]
+   ],
+   "triangles": 1400,
+   "spur": [
+    [
+     1477,
+     188,
+     215
+    ],
+    [
+     1479,
+     189.5,
+     214
+    ],
+    [
+     1480,
+     189.5,
+     209
+    ],
+    [
+     1482,
+     189,
+     205
+    ],
+    [
+     1485,
+     188.5,
+     203
+    ],
+    [
+     1488,
+     188.5,
+     203
+    ]
+   ]
+  },
+  "cartilage7": {
+   "node": "own_rib_cartilage_7_right",
+   "meets": "sternal-body",
+   "line": [
+    [
+     1510,
+     190,
+     162
+    ],
+    [
+     1514,
+     188,
+     175
+    ],
+    [
+     1514,
+     186,
+     188
+    ],
+    [
+     1505,
+     187,
+     201
+    ],
+    [
+     1495,
+     187,
+     211
+    ],
+    [
+     1485,
+     184,
+     221
+    ],
+    [
+     1475,
+     181,
+     230
+    ],
+    [
+     1465,
+     179,
+     236
+    ],
+    [
+     1455,
+     178,
+     242
+    ],
+    [
+     1449,
+     177,
+     246
+    ]
+   ],
+   "triangles": 1400,
+   "spur": [
+    [
+     1488,
+     185.5,
+     213
+    ],
+    [
+     1486,
+     185,
+     217
+    ]
+   ]
+  },
+  "cartilage8": {
+   "node": "own_rib_cartilage_8_right",
+   "meets": "cartilage7",
+   "line": [
+    [
+     1545,
+     197,
+     135
+    ],
+    [
+     1551,
+     188,
+     142
+    ],
+    [
+     1555,
+     182,
+     152
+    ],
+    [
+     1548,
+     179,
+     166
+    ],
+    [
+     1540,
+     178,
+     178
+    ],
+    [
+     1530,
+     179,
+     195
+    ],
+    [
+     1522,
+     180,
+     210
+    ],
+    [
+     1510,
+     182,
+     222
+    ],
+    [
+     1500,
+     181,
+     227
+    ],
+    [
+     1490,
+     180,
+     233
+    ],
+    [
+     1480,
+     177,
+     239
+    ],
+    [
+     1470,
+     174,
+     245
+    ],
+    [
+     1461,
+     171,
+     249
+    ]
+   ],
+   "triangles": 1400
+  },
+  "cartilage9": {
+   "node": "own_rib_cartilage_9_right",
+   "meets": "cartilage8",
+   "line": [
+    [
+     1576,
+     212,
+     126
+    ],
+    [
+     1580,
+     200,
+     133
+    ],
+    [
+     1576,
+     190,
+     143
+    ],
+    [
+     1570,
+     183,
+     152
+    ],
+    [
+     1561,
+     178,
+     166
+    ],
+    [
+     1555,
+     176,
+     176
+    ],
+    [
+     1546,
+     174,
+     187
+    ]
+   ],
+   "triangles": 1400
+  },
+  "cartilage10": {
+   "node": "own_rib_cartilage_10_right",
+   "meets": "cartilage9",
+   "line": [
+    [
+     1593,
+     238,
+     114
+    ],
+    [
+     1599,
+     226,
+     119
+    ],
+    [
+     1600,
+     213,
+     125
+    ],
+    [
+     1595,
+     203,
+     132
+    ],
+    [
+     1589,
+     193,
+     140
+    ],
+    [
+     1585,
+     187.5,
+     142.7
+    ],
+    [
+     1582,
+     187,
+     145
+    ],
+    [
+     1580.5,
+     187,
+     146.5
+    ]
+   ],
+   "triangles": 1400
+  }
+ },
+ "touchMm": 1.0,
+ "tierC": {
+  "cartilage1": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (40%; much of it is calcified, and its top runs into the collar bone joint). Thickness and edges are never taught.",
+  "cartilage8": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (58%; 5% of its points lie in the photograph gap). Thickness and edges are never taught.",
+  "cartilage9": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (59%). Thickness and edges are never taught.",
+  "cartilage10": "Drawn. Its edge shows on the CT, but at under two thirds of 600 sampled points in the photographs (48%; thin and mostly calcified, and its tip meets cartilage 9 by a thread about 2 mm wide). Thickness and edges are never taught."
+ },
+ "lightTriangles": 1000,
+ "tierRule": "Two-thirds rule, per piece: 600 points spread evenly over the finished surface. A point counts when the edge shows there. Traced needs two thirds on the photographs and on the CT. Points in the photograph gap count as not seen. Below that: drawn, Tier C.",
+ "handPlaced": {
+  "linePoints": 74,
+  "neighbourPoints": 21,
+  "cuts": [
+   "cartilage6/cartilage7 and cartilage7/cartilage8: they touch, so the watershed parts them where they are thinnest. The CT shows no gap along part of it"
+  ]
+ },
+ "time": {
+  "totalMinutes": 20,
+  "how": "clock time from the first look at the scan to the freeze, all ten pieces together, scripting and machine time included, rounded up"
+ },
+ "notes": [
+  "Body view only. It is there so the sternum does not float. Never a question, an answer or a wrong-answer choice.",
+  "Thickness is never taught, for traced pieces either.",
+  "Donor variant: cartilage 8 runs up beside the xiphoid and ends next to cartilage 7, higher than usual.",
+  "Calcified spots inside a cartilage are counted as cartilage. She was 59.",
+  "Bright bone-like tissue just past the frozen end of rib 10 is counted as cartilage 10, because the frozen rib stops there.",
+  "Gaps to bone are set, not seen: each surface is held 0.5 mm off the frozen bones. A real rib and its cartilage are joined.",
+  "Photographs 1490 to 1498 cannot be used (two frozen blocks were parted there). They cross cartilages 6, 7 and 8, where the shape rests on the CT alone.",
+  "Photographs b and c were not downloaded: 1 mm steps are as fine as the CT.",
+  "The left side is not built. Its mirror image cuts into the sternum: see rib-cartilage-body.json."
+ ]
+}

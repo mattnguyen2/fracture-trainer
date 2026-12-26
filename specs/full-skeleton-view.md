@@ -379,7 +379,9 @@ The body of the sternum sits about 6 mm left of the manubrium's middle. All of t
 1. **Three floating blocks** with the spine off: skull, chest with arm, pelvis with leg. The trimmed ghost does not tie them together: it adds two loose pieces, with an empty neck top and an empty chest behind the ribs (section 14).
 2. **The untrimmed ghost cuts through her bones** at the skull base, jaw, hyoid, ribs and sacrum. The light body hides every vertebra that does.
 3. **One-sided:** no left arm, leg or ribs. Only the pelvis and skull are whole.
-4. **Sternum floats:** no rib cartilage, so ribs 1 to 7 end in air.
+4. **Sternum floats:** no rib cartilage, so ribs 1 to 7 end in air. Right cartilages 1 to 10 are frozen since 2026-12-25 (`own-rib-cartilage`), not wired in yet. The mirrored left side cuts into the sternum by up to 4.5 mm and must be trimmed first.
+   - Caption now, until it is wired: "Rib cartilage not shown."
+   - Caption once it is in the light body: "Rib cartilage is simplified and partly drawn. Do not judge its shape or thickness."
 5. **No patella,** so the knee looks empty from the front.
 6. **Elbow gap** is visible from the front.
 7. **Pose:** jaw open, no upper teeth, forearm bent with the hand in front of the hip, toes pointing down.
