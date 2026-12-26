@@ -57,7 +57,7 @@ Verdict: 13 usable, 2 flagged (distal-radius-003, clavicle-allman-003). Several 
 - File: femoral-neck-garden-002.jpg (1589×1123, EXIF stripped)
 - Source: https://commons.wikimedia.org/wiki/File:Laterale_Schenkelhalsfraktur_links_44W_-_CR_ap_-_001.jpg
 - Creator: Hellerhoff. License: CC BY-SA 4.0.
-- Assessment: Source-labeled Garden III, AP pelvis, partial displacement with contact. Image left hip 44F vs stem right 82M; edit vignette side, bone not osteoporotic-looking.
+- Assessment: Source-labeled Garden III, AP pelvis, partial displacement with contact. Image left hip 44F. Since 2026-12-26 the stem is a 72-year-old woman, left hip; age still differs, bone not osteoporotic-looking.
 - Confidence: High classification.
 
 ## femoral-neck-garden-003 — Occult / negative film ✅

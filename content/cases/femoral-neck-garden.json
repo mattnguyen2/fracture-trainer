@@ -250,7 +250,7 @@
     "fractureType": "femoral-neck",
     "classificationSystem": "Garden",
     "difficulty": 2,
-    "history": "An 82-year-old man is brought to the emergency department 2 hours after he tripped on a step at home and landed on his left side. His wife saw the fall. He did not hit his head or lose consciousness. He has severe left groin pain and cannot stand. He has atrial fibrillation, hypertension, and mild hearing loss, and he had his gallbladder removed 20 years ago. He takes apixaban, metoprolol, and lisinopril, and his last apixaban dose was this morning. Before the fall he walked 2 miles a day without a cane, drove, and managed the household bills. Temperature is 36.7 C, pulse is 88/min and irregular, respirations are 16/min, blood pressure is 142/80 mm Hg, and oxygen saturation is 97% on room air. He is alert and oriented. There is no scalp wound, the neck is nontender, and the chest and abdomen are normal. The left leg is shortened and externally rotated, and the skin is closed. There is a small bruise over the left elbow, which moves fully without pain. The dorsalis pedis pulses are 2+, and sensation and ankle strength are intact. Hemoglobin is 13.6 g/dL and creatinine is 1.0 mg/dL. An electrocardiogram shows rate-controlled atrial fibrillation. An AP pelvis radiograph is shown.",
+    "history": "A 72-year-old woman is brought to the emergency department 2 hours after she tripped on a step at home and landed on her left side. Her husband saw the fall. She did not hit her head or lose consciousness. She has severe left groin pain and cannot stand. She has atrial fibrillation, hypertension, and mild hearing loss, and she had her gallbladder removed 20 years ago. She takes apixaban, metoprolol, and lisinopril, and her last apixaban dose was this morning. Before the fall she walked 2 miles a day without a cane, drove, and managed the household bills. Temperature is 36.7 C, pulse is 88/min and irregular, respirations are 16/min, blood pressure is 142/80 mm Hg, and oxygen saturation is 97% on room air. She is alert and oriented. There is no scalp wound, the neck is nontender, and the chest and abdomen are normal. The left leg is shortened and externally rotated, and the skin is closed. There is a small bruise over the left elbow, which moves fully without pain. The dorsalis pedis pulses are 2+, and sensation and ankle strength are intact. Hemoglobin is 13.6 g/dL and creatinine is 1.0 mg/dL. An electrocardiogram shows rate-controlled atrial fibrillation. An AP pelvis radiograph is shown.",
     "image": {
       "src": "/images/femoral-neck-garden-002.webp",
       "alt": "AP pelvis, displaced left femoral neck fracture",
@@ -346,27 +346,27 @@
           "Total hip arthroplasty"
         ],
         "correctIndex": 4,
-        "explanation": "In an older adult with a displaced fracture, replace rather than fix: strong evidence shows fewer reoperations and better function than with screws. A total hip fits him because he walks far without a cane, lives actively, and thinks clearly. Hemiarthroplasty is the close call. In the HEALTH trial, repeat procedures were about equal, function was only slightly better after total hip, and dislocation was more frequent (4.7% versus 2.4%). So hemiarthroplasty suits frail or low-demand patients better, and some surgeons would choose it here. A cephalomedullary nail is for fractures lower down, outside the capsule. Protected weight-bearing leaves a displaced fracture painful and unstable. Apixaban affects the timing and the anesthetic plan, not the implant.",
+        "explanation": "In an older adult with a displaced fracture, replace rather than fix: strong evidence shows fewer reoperations and better function than with screws. A total hip fits her because she walks far without a cane, lives actively, and thinks clearly. Hemiarthroplasty is the close call. In the HEALTH trial, repeat procedures were about equal, function was only slightly better after total hip, and dislocation was more frequent (4.7% versus 2.4%). So hemiarthroplasty suits frail or low-demand patients better, and some surgeons would choose it here. A cephalomedullary nail is for fractures lower down, outside the capsule. Protected weight-bearing leaves a displaced fracture painful and unstable. Apixaban affects the timing and the anesthetic plan, not the implant.",
         "distractors": [
           {
             "option": "Cannulated screw fixation",
             "error": "Applies the nondisplaced answer",
-            "why": "In displaced fractures at his age, arthroplasty has fewer reoperations and better function than fixation."
+            "why": "In displaced fractures at her age, arthroplasty has fewer reoperations and better function than fixation."
           },
           {
             "option": "Cephalomedullary nail fixation",
             "error": "Treats it as an intertrochanteric fracture",
-            "why": "A nail suits fractures lower down, outside the capsule. His is in the neck."
+            "why": "A nail suits fractures lower down, outside the capsule. Hers is in the neck."
           },
           {
             "option": "Hemiarthroplasty",
             "error": "Lets age alone choose the implant",
-            "why": "It is a sound operation, and fits frail or low-demand patients best. He is fit, active, and clear-headed."
+            "why": "It is a sound operation, and fits frail or low-demand patients best. She is fit, active, and clear-headed."
           },
           {
             "option": "Protected weight-bearing without surgery",
-            "error": "Avoids surgery because he is 82",
-            "why": "A displaced fracture left alone means pain and immobility, and he was walking 2 miles a day."
+            "error": "Avoids surgery because she is 72",
+            "why": "A displaced fracture left alone means pain and immobility, and she was walking 2 miles a day."
           }
         ]
       }
@@ -381,7 +381,7 @@
         "missRisk": "AVN collapse, nonunion, reoperation, mortality/morbidity of hip fracture."
       },
       "pearl": "III-IV displaced: elderly replace, young urgently reduce and fix. No single AVN percentage is gospel.",
-      "attendingTip": "Ask how he lived last week before you choose the implant. Walking distance, a cane, and memory tell you more than his age. Then ask when he took the last apixaban, because the operating room will."
+      "attendingTip": "Ask how she lived last week before you choose the implant. Walking distance, a cane, and memory tell you more than her age. Then ask when she took the last apixaban, because the operating room will."
     },
     "tags": [
       "trauma",
@@ -408,7 +408,7 @@
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "He is in severe pain, and the family has started to raise money for the implant. Which of the following is the most appropriate next step in management?",
+      "stem": "She is in severe pain, and the family has started to raise money for the implant. Which of the following is the most appropriate next step in management?",
       "options": [
         "Bed rest here with opioids for pain",
         "Nerve block with prompt transfer for replacement",
@@ -417,13 +417,13 @@
         "Transfer to the nearer hospital for screw fixation"
       ],
       "correctIndex": 1,
-      "explanation": "Block the nerve and send him soon to the center that can replace the hip. A nerve block cuts pain on movement and lowers the risk of acute confusion. A fascia iliaca block is a reasonable choice on apixaban: in 124 hip fracture patients on blood thinners or antiplatelet drugs, no complication was traced to the block. Skin traction did not relieve pain in trials. Waiting for the money is the cost error, since surgery after about 48 hours is linked to more deaths and pressure sores. Start the transfer and work on the cost at the same time. Screws at the nearer hospital are the distance error: in a displaced fracture at his age, fixation leads to more reoperations. Bed rest leaves the fracture untreated.",
+      "explanation": "Block the nerve and send her soon to the center that can replace the hip. A nerve block cuts pain on movement and lowers the risk of acute confusion. A fascia iliaca block is a reasonable choice on apixaban: in 124 hip fracture patients on blood thinners or antiplatelet drugs, no complication was traced to the block. Skin traction did not relieve pain in trials. Waiting for the money is the cost error, since surgery after about 48 hours is linked to more deaths and pressure sores. Start the transfer and work on the cost at the same time. Screws at the nearer hospital are the distance error: in a displaced fracture at her age, fixation leads to more reoperations. Bed rest leaves the fracture untreated.",
       "fieldNotes": {
-        "changes": "The operation is the same, but getting him to it is now the hard part. Pain control and delirium prevention start here, and the cost and distance barriers need work from day one.",
+        "changes": "The operation is the same, but getting her to it is now the hard part. Pain control and delirium prevention start here, and the cost and distance barriers need work from day one.",
         "unchanged": "A displaced femoral neck fracture in an older adult needs replacement, not fixation or bed rest, and sooner is better.",
         "evidence": "In a Cochrane review, nerve blocks reduced pain on movement by about 2.5 points out of 10 and reduced acute confusion, both with high-certainty evidence.",
         "evidenceSource": 0,
-        "transferTrigger": "Do not let cost hold him past a day or two: in pooled data, surgery after about 48 hours was linked to more deaths and pressure sores. A new pressure sore while waiting means the delay is already doing harm."
+        "transferTrigger": "Do not let cost hold her past a day or two: in pooled data, surgery after about 48 hours was linked to more deaths and pressure sores. A new pressure sore while waiting means the delay is already doing harm."
       },
       "evidenceGrade": "A",
       "sources": [
@@ -477,12 +477,12 @@
         {
           "option": "Transfer to the nearer hospital for screw fixation",
           "error": "Picks the nearest operation, not the right one",
-          "why": "Screws in a displaced neck at his age lead to more reoperations than replacement."
+          "why": "Screws in a displaced neck at her age lead to more reoperations than replacement."
         }
       ]
     },
     "keyInfo": [
-      "82-year-old",
+      "72-year-old",
       "walked 2 miles a day without a cane, drove, and managed the household bills",
       "alert and oriented",
       "The left leg is shortened and externally rotated"
