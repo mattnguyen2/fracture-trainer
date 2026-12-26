@@ -330,3 +330,8 @@ Dated one-line decision log. Newest at the bottom.
 - 2026-12-26: femoral-neck-garden-002 is now a 72-year-old woman, decided by Mathew. It was an 82-year-old man. This closes the second decision above.
   - Side and sex now match the film (Hellerhoff, 44W). The age does not, on purpose: a healthy 44-year-old would need urgent reduction and fixation, not the keyed total hip arthroplasty.
   - Film, grade and every key are unchanged. The pack stays in the validator's fail mode.
+- 2026-12-26: clavicle-allman pack rewritten to the Step 2 format and moved to the validator's fail mode.
+  - clavicle-allman-002 has a new film, decided by Mathew. The old one (Hellerhoff, 64M) shows a midshaft break: the outer fragment is about half the bone and carries the conoid tubercle. The new one (Gerdesmeyer et al., PMC10988895, Fig. 1a, attr-0140) is a displaced left distal-third fracture its authors call Neer type IIa. The patient is now a 34-year-old man with a left-sided injury. The grade, the compare pair and the Browse page stay right. No qualified reader has checked the film.
+  - Standard keys are word for word the same. All three rural keys were reworded, because the old ones broke option rules ("only", or several actions in one option). The decisions did not change.
+  - clavicle-allman-003 now cites a review of 220 medial clavicle fractures (Asadollahi 2019), replacing the sternoclavicular dislocation evidence line. This answers the 2026-12-20 note that no such review was found. The rural grade stays D: imaging before reduction is still expert practice.
+  - Open: the clavicle-allman-001 film is from a 39-year-old woman, but the stem says a 24-year-old man. The clavicle-handlebars-mixed walkthrough shares that patient, so both must change together.

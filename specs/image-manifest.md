@@ -96,6 +96,7 @@ Verdict: 13 usable, 2 flagged (distal-radius-003, clavicle-allman-003). Several 
 - Confidence: High.
 
 ## clavicle-allman-002 — Allman II ✅ (vignette edit, expert review)
+- Superseded 2026-12-26: the case now uses attr-0140 (Gerdesmeyer et al., PMC10988895, Fig. 1a). The film below reads as midshaft, not distal third, and its attr-0113 row was removed.
 - File: clavicle-allman-002.jpg (795×432)
 - Source: https://commons.wikimedia.org/wiki/File:Processus_conoideus_der_Klavikula_bei_Klavikulafraktur_64M_-_CR_pa_-_001.jpg
 - Creator: Hellerhoff. License: CC BY-SA 4.0.

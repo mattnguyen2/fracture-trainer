@@ -5,7 +5,7 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 1,
-    "history": "A 24-year-old man is evaluated in the emergency department after crashing his bicycle onto his right shoulder. He has visible deformity and tenderness over the middle of the collarbone, and the shoulder droops on the injured side. The skin is closed without tenting, radial pulse is 2+, and sensation and hand motion are intact. He works as a carpenter and is right-hand dominant. An AP clavicle radiograph is shown.",
+    "history": "A 24-year-old man comes to the emergency department 2 hours after going over the handlebars of his bicycle and landing on his right shoulder. He wore a helmet and did not hit his head. He is right-hand dominant, works as a carpenter, and takes no medications. Pulse is 82/min, respirations are 14/min, and blood pressure is 126/74 mm Hg. The right shoulder droops, and there is a tender lump over the collarbone. The skin is closed and not tented. Breath sounds are equal, the radial pulse is 2+, and sensation and hand strength are intact. An AP clavicle radiograph is shown.",
     "image": {
       "src": "/images/clavicle-allman-001.webp",
       "alt": "AP clavicle, displaced midshaft fracture with shortening",
@@ -24,37 +24,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Medial third of the clavicle",
-          "Middle third of the clavicle at the midshaft",
+          "Acromion at the top of the scapula",
+          "Coracoid process of the scapula",
           "Distal third of the clavicle near the acromion",
-          "Acromioclavicular joint only"
+          "Medial third of the clavicle near the sternum",
+          "Middle third of the clavicle at the midshaft"
         ],
-        "correctIndex": 1,
-        "explanation": "The deformity and fracture involve the middle third of the clavicle, between the sternoclavicular and acromioclavicular ends. Medial and distal third fractures localize to those segments instead. An isolated acromioclavicular injury would not produce a midshaft deformity."
+        "correctIndex": 4,
+        "explanation": "The break is in the middle third, with small loose pieces between the two main ends. The bone is whole at the sternal end and at the acromial end. The acromion and coracoid are whole too, so the scapula is not part of this injury.",
+        "distractors": [
+          {
+            "option": "Acromion at the top of the scapula",
+            "error": "Names the point of impact",
+            "why": "He landed on the point of the shoulder, but the acromion is whole."
+          },
+          {
+            "option": "Coracoid process of the scapula",
+            "error": "Mistakes a nearby landmark for the injury",
+            "why": "The coracoid sits below the clavicle and its outline is whole."
+          },
+          {
+            "option": "Distal third of the clavicle near the acromion",
+            "error": "Reads the break too far out",
+            "why": "The outer end is whole up to the acromioclavicular joint. The break is well inside it."
+          },
+          {
+            "option": "Medial third of the clavicle near the sternum",
+            "error": "Reads the break too far in",
+            "why": "The sternal end is whole. The break is closer to the middle of the bone."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Allman group III",
-          "Neer type II distal fracture",
           "Allman group I",
-          "Allman group II"
+          "Allman group II, Neer type I",
+          "Allman group II, Neer type II",
+          "Allman group II, Neer type III",
+          "Allman group III"
         ],
-        "correctIndex": 2,
-        "explanation": "Middle-third fractures are Allman group I and account for roughly 75-80% of clavicle fractures. Group II is the distal third and group III is the medial third. Neer type II subclassifies distal fractures by coracoclavicular ligament relationship."
+        "correctIndex": 0,
+        "explanation": "Allman sorts clavicle fractures by thirds. The middle third is group I, the most common at roughly 75-80%. The distal third is group II and the medial third is group III. Neer types describe distal fractures by the coracoclavicular ligaments, so they do not apply here. Group I says where the break is, not how bad it is: add displacement, shortening, and loose pieces yourself.",
+        "distractors": [
+          {
+            "option": "Allman group II, Neer type I",
+            "error": "Puts a midshaft break in the distal third",
+            "why": "Neer type I is a distal fracture held by intact coracoclavicular ligaments. This break is in the middle third."
+          },
+          {
+            "option": "Allman group II, Neer type II",
+            "error": "Takes the raised medial end for a Neer type II",
+            "why": "The medial end rides up in both. The level of the break decides, and this one is midshaft."
+          },
+          {
+            "option": "Allman group II, Neer type III",
+            "error": "Mixes up group and type numbers",
+            "why": "Neer type III runs into the acromioclavicular joint, which is clear of this break."
+          },
+          {
+            "option": "Allman group III",
+            "error": "Counts the thirds from the wrong place",
+            "why": "Group III is the medial third. The numbers do not run in order along the bone."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Urgent vascular exploration and repair of the subclavian vessels",
-          "Sling immobilization without discussion of operative fixation options",
-          "Figure-of-eight brace immobilization until radiographic union occurs",
-          "Shared decision-making about plate fixation versus sling treatment"
+          "Closed reduction with figure-of-eight bracing until union",
+          "CT angiography of the subclavian vessels before treatment",
+          "Emergency plate fixation tonight to prevent skin breakdown",
+          "Shared decision-making about plate fixation versus sling treatment",
+          "Sling treatment without discussion of operative fixation"
         ],
         "correctIndex": 3,
-        "explanation": "Complete displacement with shortening in the roughly 15-20 mm range supports discussing plate fixation versus sling treatment in an active adult, weighing nonunion and function against surgical risks. Sling-only care may be reasonable but should not skip that discussion. A figure-of-eight brace has no proven advantage and is uncomfortable. Vascular exploration is for vascular compromise, which is absent."
+        "explanation": "The main fragments have lost contact and overlap, and nothing is urgent, so there is time to choose with him. In pooled trials, a plate lowered the chance of later surgery for a failed result, and symptomatic nonunion followed 11.6% of fractures treated without surgery. Function at 1 year differed by only about 2 points out of 100, and surgery brought infection (3.2%) and later hardware removal (10.2%). A trial of 132 patients did favor plates in active adults. A sling is a fair choice for him, but only after he has heard both sides.",
+        "distractors": [
+          {
+            "option": "Closed reduction with figure-of-eight bracing until union",
+            "error": "Reaches for the brace to hold the length",
+            "why": "In a randomized trial it hurt more than a sling on day 1, and shortening was similar."
+          },
+          {
+            "option": "CT angiography of the subclavian vessels before treatment",
+            "error": "Treats a possible injury as a present one",
+            "why": "The vessels lie close, but his pulse, sensation, and strength are normal."
+          },
+          {
+            "option": "Emergency plate fixation tonight to prevent skin breakdown",
+            "error": "Treats displacement as an emergency",
+            "why": "His skin is closed and not tented, so there is time to decide with him."
+          },
+          {
+            "option": "Sling treatment without discussion of operative fixation",
+            "error": "Skips the conversation because most of these heal",
+            "why": "A sling may be right, but he should hear about the nonunion risk and the plate first."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,16 +135,32 @@
         "healing": "About 6-12 weeks; bump from callus common.",
         "missRisk": "Skin compromise, neurovascular injury, symptomatic malunion/nonunion."
       },
-      "pearl": "Midshaft + no contact + >~2 cm short in active patient: have the fixation conversation."
+      "pearl": "Midshaft + no contact + >~2 cm short in active patient: have the fixation conversation.",
+      "attendingTip": "Look at the skin before you look at the film. Then feel the pulse, test the hand, and listen to the chest. If those are fine, sit down and ask what he needs that shoulder to do."
     },
-    "tags": [],
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for Midshaft, shortened and displaced",
-        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.pdf"
+        "label": "Pecci and Kreher 2008, Clavicle fractures, American Family Physician",
+        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.html"
       },
       {
-        "label": "Source 2 for Midshaft, shortened and displaced",
+        "label": "Lenza et al 2019, surgical versus conservative treatment of midshaft clavicle fractures, Cochrane review of 14 trials (PMID 30666620)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30666620/"
+      },
+      {
+        "label": "Canadian Orthopaedic Trauma Society 2007, sling versus plate fixation of displaced midshaft clavicle fractures, randomized trial (PMID 17200303)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17200303/"
+      },
+      {
+        "label": "Ersen et al 2015, arm sling versus figure-of-eight bandage, randomized trial (PMID 26530661)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26530661/"
+      },
+      {
+        "label": "Medscape: Clavicle fractures, treatment",
         "url": "https://emedicine.medscape.com/article/92429-treatment"
       }
     ],
@@ -86,18 +171,19 @@
         "limited-supplies",
         "work-constraint"
       ],
-      "stem": "The family cannot afford a plate this month. What do you advise?",
+      "stem": "The family cannot afford a plate this month. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Sling and early motion; fixation later only if it fails to heal",
         "Figure-of-eight brace until the bone is fully united",
-        "Borrow for a plate now, since a break like this rarely heals in a sling",
-        "Discharge with no sling or follow-up, it will heal"
+        "Home rest without a sling or a follow-up film",
+        "Plate fixation now, paid for with a family loan",
+        "Sling with early motion, reserving fixation for failed healing",
+        "Transfer tonight to a hospital that can plate it"
       ],
-      "correctIndex": 0,
-      "explanation": "Pooled trials found surgery gave no clinically important gain in function, pain, or quality of life at 1 year, though more nonoperative patients needed later surgery, mostly for symptomatic nonunion (11.6%). Fixing a nonunion later restored strength similar to early fixation, with a small loss of endurance. So a sling now keeps fixation open as a later option. Most sling-treated fractures heal, a figure-of-eight brace adds nothing, and he still needs follow-up films.",
+      "correctIndex": 3,
+      "explanation": "A sling now keeps fixation open for later. Pooled trials found surgery gave no clinically important gain in function, pain, or quality of life at 1 year, though more patients treated without surgery needed a later operation. In a small study, fixing a nonunion or malunion late restored strength similar to early fixation, with a small loss of endurance. So a loan for a plate now buys less than it seems, and nothing in his exam calls for a transfer tonight. A figure-of-eight brace adds discomfort without holding the bone better. He still needs the sling for comfort and follow-up films, because some of these do not heal.",
       "fieldNotes": {
         "changes": "The plate conversation still happens, but cost and lost work tip it toward the sling, because waiting does not close the door: a nonunion can still be fixed later.",
-        "unchanged": "A displaced, shortened midshaft fracture carries a real nonunion risk. He needs follow-up films and should know the warning signs.",
+        "unchanged": "A displaced, overlapped midshaft fracture carries a real nonunion risk. He needs follow-up films and should know the warning signs.",
         "evidence": "A Cochrane review of 14 trials found no clinically important functional benefit from surgery at 1 year (low quality), while symptomatic nonunion occurred in 11.6% of patients treated without surgery.",
         "evidenceSource": 0,
         "transferTrigger": "Refer if the skin over the fragment tents or breaks, the hand loses pulse or feeling, or the fracture is still painful and moving months later."
@@ -116,8 +202,37 @@
           "pmid": "17629510",
           "doi": "10.1016/j.jse.2007.01.001"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Figure-of-eight brace until the bone is fully united",
+          "error": "Uses the brace as a substitute for a plate",
+          "why": "It does not hold the bone out to length, and it hurt more than a sling early on."
+        },
+        {
+          "option": "Home rest without a sling or a follow-up film",
+          "error": "Mistakes no surgery for no care",
+          "why": "He needs support for pain, and a film later to show whether it is healing."
+        },
+        {
+          "option": "Plate fixation now, paid for with a family loan",
+          "error": "Assumes a displaced break cannot heal in a sling",
+          "why": "Most do heal, and a plate can still be placed later if this one does not."
+        },
+        {
+          "option": "Transfer tonight to a hospital that can plate it",
+          "error": "Treats distance as urgency",
+          "why": "Closed skin, a good pulse, and a normal hand exam mean there is no emergency."
+        }
       ]
-    }
+    },
+    "keyInfo": [
+      "24-year-old",
+      "works as a carpenter",
+      "The skin is closed and not tented",
+      "the radial pulse is 2+, and sensation and hand strength are intact"
+    ],
+    "lengthTier": "short"
   },
   {
     "id": "clavicle-allman-002",
@@ -125,56 +240,125 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 2,
-    "history": "A 64-year-old man is evaluated after falling directly onto his right shoulder at home. He has pain and a palpable step-off near the outer end of the collarbone, close to the acromioclavicular joint. The skin is closed without tenting, radial pulse is 2+, and sensation and hand motion are intact. He swims recreationally several times a week. AP clavicle and shoulder radiographs are shown.",
+    "history": "A 34-year-old man comes to the emergency department 3 hours after slipping on a wet pool deck and landing on the point of his left shoulder. He did not hit his head. He swims and cycles competitively, works at a desk, does not smoke, and takes no medications. Pulse is 76/min, respirations are 14/min, and blood pressure is 122/74 mm Hg. There is a tender step-off near the outer end of the left collarbone. The skin over it is closed and moves freely. The radial pulse is 2+, and sensation and strength are intact in the hand. An AP left clavicle radiograph is shown.",
     "image": {
       "src": "/images/clavicle-allman-002.webp",
-      "alt": "AP clavicle/shoulder, distal clavicle fracture with superior medial fragment",
+      "alt": "AP left clavicle, displaced distal clavicle fracture with the medial fragment riding up",
       "views": [
         {
           "label": "AP clavicle",
           "src": "/images/clavicle-allman-002.webp",
-          "alt": "AP clavicle/shoulder, distal clavicle fracture with superior medial fragment",
-          "attributionId": "attr-0113"
+          "alt": "AP left clavicle, displaced distal clavicle fracture with the medial fragment riding up",
+          "attributionId": "attr-0140"
         }
       ],
-      "attributionId": "attr-0113"
+      "attributionId": "attr-0140"
     },
     "questions": [
       {
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
+          "Acromion at the top of the scapula",
+          "Coracoid process of the scapula",
           "Distal third of the clavicle near the acromion",
-          "Coracoid process only",
-          "Middle third of the clavicle at the midshaft",
-          "Medial third of the clavicle"
+          "Medial third of the clavicle near the sternum",
+          "Middle third of the clavicle at the midshaft"
         ],
-        "correctIndex": 0,
-        "explanation": "The step-off and fracture are in the distal third of the clavicle near the acromioclavicular joint. Middle and medial third fractures localize more centrally. An isolated coracoid fracture would not create this distal clavicular step-off."
+        "correctIndex": 2,
+        "explanation": "The break is in the outer third. A short piece still lines up with the acromion, and the long medial piece has ridden up. A step-off here can also come from an acromioclavicular separation, but then the clavicle itself would be whole. The acromion and coracoid are whole.",
+        "distractors": [
+          {
+            "option": "Acromion at the top of the scapula",
+            "error": "Names the point of impact",
+            "why": "He landed there, but the acromion is whole. The break is in the bone beside it."
+          },
+          {
+            "option": "Coracoid process of the scapula",
+            "error": "Mistakes a nearby landmark for the injury",
+            "why": "The coracoid is whole. It matters because ligaments tie the clavicle down to it."
+          },
+          {
+            "option": "Medial third of the clavicle near the sternum",
+            "error": "Reads the wrong end of the bone",
+            "why": "The sternal end is whole. The step-off is at the outer end."
+          },
+          {
+            "option": "Middle third of the clavicle at the midshaft",
+            "error": "Follows the most common site",
+            "why": "Most clavicle fractures are midshaft, but the outer piece here is short, so this one is distal."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
           "Allman group I",
+          "Allman group II, Neer type I",
           "Allman group II, Neer type II",
-          "Allman group III",
-          "Allman group II, Neer type I"
+          "Allman group II, Neer type III",
+          "Allman group III"
         ],
-        "correctIndex": 1,
-        "explanation": "A distal-third fracture is Allman group II, and displacement medial to or detached from the coracoclavicular ligaments makes it Neer type II and unstable. Group I is midshaft and group III is medial. Neer type I lies lateral to intact coracoclavicular ligaments and is stable."
+        "correctIndex": 2,
+        "explanation": "A distal-third fracture is Allman group II. The Neer type depends on the coracoclavicular ligaments. The film cannot show them, but it shows their effect: the medial fragment has lost its tether and ridden up, which is Neer type II. The authors who published this film called it type IIa, a break medial to the ligaments. Types I and III keep the medial fragment tied down, so they stay close to in line.",
+        "distractors": [
+          {
+            "option": "Allman group I",
+            "error": "Follows the most common group",
+            "why": "Group I is the middle third. The outer piece here is too short for that."
+          },
+          {
+            "option": "Allman group II, Neer type I",
+            "error": "Stops at the location and skips the ligaments",
+            "why": "In type I the ligaments still hold the medial fragment down. Here it has ridden up."
+          },
+          {
+            "option": "Allman group II, Neer type III",
+            "error": "Takes a break near the joint for one into it",
+            "why": "Type III runs into the acromioclavicular joint and tends not to displace. This break is medial to the joint."
+          },
+          {
+            "option": "Allman group III",
+            "error": "Counts the thirds in order",
+            "why": "Group III is the medial third, by the sternum. Group II is the distal third."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Discharge without sling or follow-up",
-          "Sling treatment with reassurance that nonunion is rare",
+          "Acromioclavicular ligament reconstruction with a tendon graft",
+          "Distal clavicle excision to prevent later arthritis",
+          "Figure-of-eight bracing to hold the fragment down",
           "Operative stabilization after shared decision-making",
-          "Plate fixation of the middle third of the clavicle"
+          "Sling treatment with reassurance that nonunion is rare"
         ],
-        "correctIndex": 2,
-        "explanation": "Neer type II distal fractures have a substantial nonunion risk with nonoperative care, commonly quoted around 28-44%, so operative stabilization is often recommended after shared decision-making. Sling treatment remains an option for some patients, but reassurance that nonunion is rare is incorrect. Fixation targets the distal fragment, not the midshaft. Discharge without support or follow-up risks missed displacement and nonunion."
+        "correctIndex": 3,
+        "explanation": "The ligaments no longer hold the medial fragment down, so the gap tends to stay open. In pooled studies, about 31% of Neer type II fractures treated without surgery did not unite, and surgery raised the union rate. That is why stabilization is commonly offered to an active adult. The close call is a sling with honest counseling: a 2024 review of 779 patients found no difference in shoulder function, about 11% needed delayed surgery, and 40% of surgical patients had a second operation. The sling option listed here is wrong because of its reassurance.",
+        "distractors": [
+          {
+            "option": "Acromioclavicular ligament reconstruction with a tendon graft",
+            "error": "Reads the step-off as a joint separation",
+            "why": "The clavicle itself is broken. The joint beside it is not the main injury."
+          },
+          {
+            "option": "Distal clavicle excision to prevent later arthritis",
+            "error": "Uses a late operation for an acute injury",
+            "why": "Excision is for painful joint arthritis later on. It does not stabilize this break."
+          },
+          {
+            "option": "Figure-of-eight bracing to hold the fragment down",
+            "error": "Reaches for the brace to push the bone down",
+            "why": "A strap cannot replace the ligaments that held the medial fragment down."
+          },
+          {
+            "option": "Sling treatment with reassurance that nonunion is rare",
+            "error": "Applies the Neer type I answer",
+            "why": "Type I is stable and heals well. About 31% of type II fractures did not unite without surgery."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -186,17 +370,29 @@
         "healing": "Unstable gap favors fibrous nonunion.",
         "missRisk": "Painful nonunion, shoulder weakness."
       },
-      "pearl": "Distal clavicle: ligaments decide. Neer II = unstable = high nonunion."
+      "pearl": "Distal clavicle: ligaments decide. Neer II = unstable = high nonunion.",
+      "attendingTip": "At the outer end, ask one question: what is holding the medial piece down? If it has ridden up, the ligaments are no longer doing that job. Then tell him both numbers, the nonunion rate and the second operation rate."
     },
-    "tags": [],
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for Distal third, Neer II unstable",
-        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.pdf"
+        "label": "Pecci and Kreher 2008, Clavicle fractures, American Family Physician",
+        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.html"
       },
       {
-        "label": "Source 2 for Distal third, Neer II unstable",
-        "url": "https://www.fpnotebook.com/Ortho/Shoulder/ClvclFrctr.htm"
+        "label": "Uittenbogaard et al 2023, Neer type II distal clavicle fractures, meta-analysis of 2284 patients (PMID 34779668)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34779668/"
+      },
+      {
+        "label": "Thurston et al 2024, nonoperative management of displaced distal clavicle fractures, systematic review (PMID 38281678)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38281678/"
+      },
+      {
+        "label": "Clavicle fracture and triathlon performance, case report 2024, source of this film (PMID 38566165)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10988895/"
       }
     ],
     "fieldVariant": {
@@ -206,21 +402,22 @@
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "The standard answer favors surgery, but the trip and cost are large for him. What do you advise?",
+      "stem": "He asks whether the long trip and the cost are worth it for him. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Sling now; surgery only if a nonunion becomes symptomatic",
-        "Tell him nonunion is rare, so surgery is never needed",
-        "Emergency transfer tonight before the fracture sets",
-        "Plate the middle of the clavicle at the district hospital"
+        "Discharge without a sling or a follow-up visit",
+        "Emergency transfer tonight for surgery",
+        "Figure-of-eight bracing until the films show union",
+        "Sling now, with reassurance that the bone will unite",
+        "Sling now, with surgery reserved for a symptomatic nonunion"
       ],
-      "correctIndex": 0,
-      "explanation": "Displaced distal clavicle fractures unite less often without surgery, but pooled studies found shoulder function stayed good after nonoperative care despite the nonunions, and only about 11% needed delayed surgery. So a sling with follow-up is a defensible plan when surgery is far and costly, as long as he knows the nonunion risk. It is not an emergency, telling him nonunion is rare is false, and midshaft plating fixes the wrong part of the bone.",
+      "correctIndex": 4,
+      "explanation": "Displaced distal clavicle fractures unite less often without surgery, but in pooled studies shoulder function was about the same, and only about 11% needed delayed surgery. So a sling with follow-up is a fair plan when surgery is far and costly, as long as he knows the bone may not unite. Most of those studies were retrospective or case series, so tell a competitive swimmer that the evidence is thin. His skin and pulse are fine, so there is no emergency. A figure-of-eight brace does not hold the medial fragment down.",
       "fieldNotes": {
         "changes": "The surgical answer is reasonable but no longer the only one. When surgery means a long trip and a large bill, accepting a higher nonunion risk for similar function becomes a fair trade for many patients.",
         "unchanged": "Neer type II fractures are unstable and often fail to unite without surgery. He must be told that honestly and followed with films.",
         "evidence": "In a 2024 systematic review of 779 patients, nonoperative union averaged 63.2% versus 96.3% after surgery, yet no included study found a difference in shoulder function, and 11.1% of nonoperative patients needed delayed surgery.",
         "evidenceSource": 0,
-        "transferTrigger": "Refer if the skin tents over the fragment, the hand loses pulse or feeling, or pain and weakness persist and stop him swimming or working."
+        "transferTrigger": "Refer if the skin tents over the fragment, the hand loses pulse or feeling, or pain and weakness persist and keep him from swimming or working."
       },
       "evidenceGrade": "B",
       "sources": [
@@ -236,8 +433,37 @@
           "pmid": "34779668",
           "doi": "10.1177/03635465211053336"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Discharge without a sling or a follow-up visit",
+          "error": "Mistakes no surgery for no care",
+          "why": "He needs the sling for comfort, and films to follow an unstable fracture."
+        },
+        {
+          "option": "Emergency transfer tonight for surgery",
+          "error": "Treats displacement as an emergency",
+          "why": "With healthy skin and a good pulse, surgery can wait or be skipped."
+        },
+        {
+          "option": "Figure-of-eight bracing until the films show union",
+          "error": "Uses the brace as a substitute for surgery",
+          "why": "A strap cannot do the work of the ligaments, and it is less comfortable than a sling."
+        },
+        {
+          "option": "Sling now, with reassurance that the bone will unite",
+          "error": "Hides the risk to make the plan easier",
+          "why": "Average union was about 63% without surgery. He needs to hear that before he chooses."
+        }
       ]
-    }
+    },
+    "keyInfo": [
+      "landing on the point of his left shoulder",
+      "swims and cycles competitively",
+      "a tender step-off near the outer end of the left collarbone",
+      "The skin over it is closed and moves freely"
+    ],
+    "lengthTier": "short"
   },
   {
     "id": "clavicle-allman-003",
@@ -245,7 +471,7 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 3,
-    "history": "A 29-year-old man is brought to the emergency department after a high-energy motorcycle crash. He has severe pain at the inner end of the left collarbone. The skin is closed but tented over the medial fragment, radial pulse is 2+, and hand sensation and motion are intact. He is breathing comfortably with normal oxygen saturation. An AP radiograph of the left shoulder/clavicle is shown.",
+    "history": "A 29-year-old man is brought to the emergency department 1 hour after his motorcycle struck a car at about 40 mph. He wore a helmet, did not lose consciousness, and recalls the crash. He has severe pain at the inner end of the left collarbone. He has seasonal allergies, takes loratadine, and had his appendix removed at age 12. He broke his right wrist as a teenager, and it healed in a cast. He works as a line cook and is right-hand dominant. Temperature is 36.8 C, pulse is 98/min, respirations are 18/min, blood pressure is 128/78 mm Hg, and oxygen saturation is 98% on room air. He speaks in full sentences with a clear voice and swallows without pain. The trachea is midline, and breath sounds are equal. The skin over the inner collarbone is closed but stretched white over a hard lump. The neck, abdomen, and pelvis are nontender, and a bedside ultrasound shows no free fluid. There are shallow abrasions on the left knee, which moves fully. The radial pulses are 2+ and equal, and sensation and strength are intact in the left hand. An AP radiograph of the left shoulder is shown.",
     "image": {
       "src": "/images/clavicle-allman-003.webp",
       "alt": "AP left shoulder/clavicle, displaced medial-third clavicle fracture",
@@ -262,39 +488,108 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which structure is injured?",
+        "prompt": "Which structure is fractured?",
         "options": [
-          "Head of the humerus at the glenohumeral joint",
-          "Middle third of the clavicle at the midshaft",
+          "Acromion at the top of the scapula",
+          "Coracoid process of the scapula",
           "Distal third of the clavicle near the acromion",
-          "Medial third of the clavicle near the sternum"
+          "Medial third of the clavicle near the sternum",
+          "Middle third of the clavicle at the midshaft"
         ],
         "correctIndex": 3,
-        "explanation": "Pain at the inner collarbone with skin tenting over the medial fragment localizes to the medial third and sternoclavicular region. Tenting shows significant displacement and threatened skin, but an AP film alone cannot exclude posterior displacement toward mediastinal structures. Middle and distal fractures would not present at the inner end. The humeral head is lateral and would present with shoulder deformity."
+        "explanation": "The break is near the inner end, where the ribs and spine overlap it, so it is easy to miss. Follow the clavicle in from the acromion until its outline breaks close to the sternum. In the patient this film came from, the first hospital missed it. His pain and the lump point to the same place. The middle and distal thirds, the acromion, and the coracoid are whole.",
+        "distractors": [
+          {
+            "option": "Acromion at the top of the scapula",
+            "error": "Checks the shoulder because the film is of the shoulder",
+            "why": "The acromion is whole, and his pain is at the other end of the clavicle."
+          },
+          {
+            "option": "Coracoid process of the scapula",
+            "error": "Mistakes a normal bump for a fragment",
+            "why": "The coracoid is seen end-on here, but it is whole."
+          },
+          {
+            "option": "Distal third of the clavicle near the acromion",
+            "error": "Stops at the easiest part of the bone to see",
+            "why": "The outer end is clear of the ribs, and it is whole."
+          },
+          {
+            "option": "Middle third of the clavicle at the midshaft",
+            "error": "Follows the most common site",
+            "why": "The midshaft is whole. The break is further in, where the ribs overlap it."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Allman group III",
-          "Neer type II distal fracture",
           "Allman group I",
-          "Allman group II"
+          "Allman group II, Neer type I",
+          "Allman group II, Neer type II",
+          "Allman group II, Neer type III",
+          "Allman group III"
         ],
-        "correctIndex": 0,
-        "explanation": "Medial-third fractures are Allman group III and are the least common, under about 5%. Group I is the middle third and group II is the distal third. Neer type II subclassifies distal fractures, not medial injuries."
+        "correctIndex": 4,
+        "explanation": "The medial third is Allman group III, the least common, at under about 5%. Group I is the middle third and group II is the distal third. Neer types describe distal fractures, so they do not apply at this end. This level matters because the great vessels and airway lie just behind it.",
+        "distractors": [
+          {
+            "option": "Allman group I",
+            "error": "Follows the most common group",
+            "why": "Group I is the middle third. This break is close to the sternum."
+          },
+          {
+            "option": "Allman group II, Neer type I",
+            "error": "Counts from the wrong end",
+            "why": "Neer type I is a stable distal fracture, by the acromion."
+          },
+          {
+            "option": "Allman group II, Neer type II",
+            "error": "Lets displacement choose the type",
+            "why": "Neer type II is also displaced, but it is at the distal end."
+          },
+          {
+            "option": "Allman group II, Neer type III",
+            "error": "Sees III and stops reading",
+            "why": "Neer type III is a distal fracture that enters the acromioclavicular joint."
+          }
+        ]
       },
       {
         "kind": "decide",
-        "prompt": "Which of the following is the most appropriate immediate next step in management?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Sling immobilization and discharge home with routine follow-up",
-          "Urgent CT with orthopedic and cardiothoracic involvement",
-          "Blind closed reduction attempted in the emergency department",
-          "Outpatient physical therapy with routine clinic follow-up"
+          "Closed reduction attempted in the emergency department",
+          "Operative exploration tonight without further imaging",
+          "Repeat radiographs with discharge if they look unchanged",
+          "Sling immobilization with routine clinic follow-up",
+          "Urgent CT with orthopedic and cardiothoracic involvement"
         ],
-        "correctIndex": 1,
-        "explanation": "Skin tenting signals significant displacement and threatened skin, and the AP film cannot determine whether part of the injury is displaced posteriorly toward the great vessels, trachea, esophagus, lung, or brachial plexus. Urgent CT, with CT angiography if vascular concern, and orthopedic plus cardiothoracic or vascular involvement therefore come first. Sling and discharge or outpatient therapy risk missing threatened skin or a life-threatening injury. Blind reduction can worsen vascular injury and should not precede imaging and specialist planning."
+        "correctIndex": 4,
+        "explanation": "Plain films show this end of the clavicle poorly and cannot show whether a fragment has moved back toward the great vessels. In the patient this film came from, CT angiography found the medial fragment about 5 mm from the subclavian artery. In a review of 220 of these fractures, 81% of patients had other injuries, most often to the chest. So CT comes first, with surgeons told early because the skin is threatened and the vessels are close. Most medial fractures do heal well in a sling, but that choice comes after the CT. His normal voice, breathing, and pulses are good signs, not proof.",
+        "distractors": [
+          {
+            "option": "Closed reduction attempted in the emergency department",
+            "error": "Acts before looking",
+            "why": "A blind pull could move a fragment toward the vessels. Image first, with surgeons ready."
+          },
+          {
+            "option": "Operative exploration tonight without further imaging",
+            "error": "Skips the map because the skin looks bad",
+            "why": "He is stable, so there is time for the CT that tells the surgeon what lies behind the bone."
+          },
+          {
+            "option": "Repeat radiographs with discharge if they look unchanged",
+            "error": "Asks the same film a second time",
+            "why": "More plain films still show this end poorly. CT answers the question."
+          },
+          {
+            "option": "Sling immobilization with routine clinic follow-up",
+            "error": "Applies the midshaft answer",
+            "why": "A sling may be the final treatment, but threatened skin and a high-energy crash need CT first."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -306,17 +601,29 @@
         "healing": "Secondary to surviving mediastinal structures.",
         "missRisk": "Vascular/tracheal/esophageal injury, pneumothorax."
       },
-      "pearl": "Medial + displaced or skin-tented = CT first; AP cannot exclude posterior danger."
+      "pearl": "Medial + displaced or skin-tented = CT first; AP cannot exclude posterior danger.",
+      "attendingTip": "When the pain is at the inner end, do not trust the AP film. Ask him to talk and swallow, and feel both radial pulses. Then get the CT, even if all of that is normal."
     },
-    "tags": [],
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for Medial injury, posterior displacement danger",
-        "url": "https://radiopaedia.org/articles/sternoclavicular-joint-injury"
+        "label": "Pecci and Kreher 2008, Clavicle fractures, American Family Physician",
+        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.html"
       },
       {
-        "label": "Source 2 for Medial injury, posterior displacement danger",
-        "url": "https://posna.org/physician-education/study-guide/sternoclavicular-fractures-and-dislocations"
+        "label": "Asadollahi and Bucknill 2019, acute medial clavicle fractures in adults, systematic review of 220 patients (PMID 31254115)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31254115/"
+      },
+      {
+        "label": "Patel et al 2027, medial clavicle fractures, pearls and pitfalls, Instructional Course Lectures (PMID 43076652)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43076652/"
+      },
+      {
+        "label": "Pokle et al 2024, plate fixation of a displaced medial clavicle fracture, case report, source of this film (PMID 38716015)",
+        "url": "https://doi.org/10.7759/cureus.57743"
       }
     ],
     "fieldVariant": {
@@ -326,24 +633,36 @@
         "no-orthopedics",
         "transfer-delay"
       ],
-      "stem": "You cannot get a CT here. The AP film shows the medial fragment but cannot show which way it has moved. What do you do?",
+      "stem": "You cannot get a CT here, and the film cannot show whether the medial fragment has moved backward. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Urgent transfer for CT, no reduction attempt, watch airway and pulses",
-        "Attempt closed reduction here to relieve the skin before transfer",
-        "Sling and review tomorrow, since his breathing is normal now",
-        "Treat as a midshaft fracture: sling, then plate if it fails"
+        "Closed reduction here to relieve the skin before transfer",
+        "Overnight observation here with a repeat film at dawn",
+        "Routine referral for an outpatient CT next week",
+        "Sling immobilization here with plate fixation if it fails",
+        "Urgent transfer for CT with monitoring on the way"
       ],
-      "correctIndex": 0,
-      "explanation": "A tented medial fragment after high-energy trauma may be displaced back toward the great vessels and trachea, and only CT can show that. Without CT, the job is to get him to it fast and safely: no reduction attempt without imaging and a surgeon present, and checks of breathing, swallowing, voice, and arm pulses on the way. Normal breathing now does not exclude posterior injury, and this is not a midshaft fracture.",
+      "correctIndex": 4,
+      "explanation": "The fragment may have moved back toward the great vessels and airway, and CT is the test that shows it. Without CT, the job is to get him to it quickly and safely. Send someone who can check his breathing, swallowing, voice, and arm pulses on the way. Do not try a reduction here: it belongs where an airway or bleeding emergency can be handled. A night of observation or a clinic slot next week spends time his skin may not have. A normal exam now does not rule out injury behind the bone.",
       "fieldNotes": {
         "changes": "Imaging and every specialist are 4 hours away, so the decision is how to move him safely, not what the CT shows. Someone in the ambulance needs to watch his airway and arm circulation.",
         "unchanged": "An AP film cannot exclude posterior displacement. Imaging and a surgical team come before any reduction.",
-        "evidence": "Direct evidence on medial clavicle fractures is thin. In a systematic review of the closest well-studied injury, traumatic posterior sternoclavicular dislocation, these were rare orthopedic emergencies treated by planned closed reduction, with surgery for unstable cases.",
+        "evidence": "In a systematic review of 220 medial clavicle fractures, 81% of patients had other injuries, most often to the chest (47%). The advice to image before any reduction is expert practice, not trial evidence.",
         "evidenceSource": 0,
         "transferTrigger": "Already transferring. Call ahead and treat it as an emergency if he develops shortness of breath, trouble swallowing, a hoarse voice, or a cold, pulseless arm."
       },
       "evidenceGrade": "D",
       "sources": [
+        {
+          "label": "Asadollahi and Bucknill 2019, acute medial clavicle fractures in adults, systematic review of 220 patients (PMID 31254115)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31254115/",
+          "pmid": "31254115",
+          "doi": "10.1186/s10195-019-0533-3"
+        },
+        {
+          "label": "Pecci and Kreher 2008, Clavicle fractures, American Family Physician",
+          "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.html",
+          "pmid": "18236824"
+        },
         {
           "label": "Kendal et al 2018, surgical management of traumatic posterior sternoclavicular dislocations, systematic review (PMID 30399119)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30399119/",
@@ -355,14 +674,36 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/30844956/",
           "pmid": "30844956",
           "doi": "10.1097/BOT.0000000000001463"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Closed reduction here to relieve the skin before transfer",
+          "error": "Acts before looking, far from help",
+          "why": "If a vessel tears during the pull, there is no surgeon here to control it."
         },
         {
-          "label": "Ropars et al 2017, clavicle fractures review (PMID 28043849)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28043849/",
-          "pmid": "28043849",
-          "doi": "10.1016/j.otsr.2016.11.007"
+          "option": "Overnight observation here with a repeat film at dawn",
+          "error": "Trusts the normal vital signs",
+          "why": "A second plain film cannot show the direction either, and the skin stays under pressure all night."
+        },
+        {
+          "option": "Routine referral for an outpatient CT next week",
+          "error": "Orders the right test at the wrong speed",
+          "why": "Threatened skin after a high-energy crash cannot wait for a clinic slot."
+        },
+        {
+          "option": "Sling immobilization here with plate fixation if it fails",
+          "error": "Applies the midshaft answer",
+          "why": "This is the medial third. The danger is what lies behind it, not a slow union."
         }
       ]
-    }
+    },
+    "keyInfo": [
+      "his motorcycle struck a car at about 40 mph",
+      "severe pain at the inner end of the left collarbone",
+      "closed but stretched white over a hard lump"
+    ],
+    "lengthTier": "extraction"
   }
 ]
