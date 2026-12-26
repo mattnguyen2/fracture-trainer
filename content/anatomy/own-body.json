@@ -598,7 +598,7 @@
         {
           "region": "own-thigh-knee",
           "title": "Thigh and knee",
-          "bytes": 81552
+          "bytes": 101336
         }
       ],
       "sources": [
@@ -621,7 +621,7 @@
         {
           "region": "own-thigh-knee",
           "title": "Thigh and knee",
-          "bytes": 81552
+          "bytes": 101336
         }
       ],
       "sources": [
@@ -641,9 +641,9 @@
       "side": "right",
       "opens": [
         {
-          "region": "own-patella",
-          "title": "Kneecap",
-          "bytes": 20532
+          "region": "own-thigh-knee",
+          "title": "Thigh and knee",
+          "bytes": 101336
         }
       ],
       "sources": [
@@ -664,9 +664,9 @@
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
-          "region": "own-patella",
-          "title": "Kneecap",
-          "bytes": 20532
+          "region": "own-thigh-knee",
+          "title": "Thigh and knee",
+          "bytes": 101336
         }
       ],
       "sources": [
@@ -777,18 +777,13 @@
       "holdsTierC": "Holds parts that are Explore only: Third toe middle phalanx, Third toe distal phalanx, Fourth toe middle phalanx, Fourth toe distal phalanx.",
       "opens": [
         {
-          "region": "own-hindfoot",
-          "title": "Hindfoot and midfoot",
-          "bytes": 98720
-        },
-        {
-          "region": "own-forefoot",
-          "title": "Forefoot and toes",
-          "bytes": 164824
+          "region": "own-foot",
+          "title": "Foot",
+          "bytes": 287164
         },
         {
           "region": "own-ankle",
-          "title": "Ankle bones",
+          "title": "Ankle",
           "bytes": 58196
         }
       ],
@@ -811,18 +806,13 @@
       "holdsTierC": "Holds parts that are Explore only: Third toe middle phalanx, Third toe distal phalanx, Fourth toe middle phalanx, Fourth toe distal phalanx.",
       "opens": [
         {
-          "region": "own-hindfoot",
-          "title": "Hindfoot and midfoot",
-          "bytes": 98720
-        },
-        {
-          "region": "own-forefoot",
-          "title": "Forefoot and toes",
-          "bytes": 164824
+          "region": "own-foot",
+          "title": "Foot",
+          "bytes": 287164
         },
         {
           "region": "own-ankle",
-          "title": "Ankle bones",
+          "title": "Ankle",
           "bytes": 58196
         }
       ],

@@ -2,21 +2,39 @@
   "packs": {
     "ankle-weber": "ankle"
   },
-  "hub": [
-    { "title": "Skeleton", "region": "own-body", "blurb": "The skeleton in one light model. Tap a part, then open it in detail." },
-    { "title": "Ankle & foot", "region": "ankle", "blurb": "Every bone from the lower leg to the toes, the main ankle ligaments, and the nerves and vessels around them." },
-    { "title": "Skull", "region": "own-skull", "blurb": "Skull, jaw and hyoid, bone by bone." },
-    { "title": "Spine", "region": "own-spine", "blurb": "All 24 vertebrae, from C1 to L5." },
-    { "title": "Ribs and sternum", "region": "own-ribs-sternum", "blurb": "Right ribs 1 to 12, the sternum and the rib cartilage between them." },
-    { "title": "Shoulder and arm", "region": "own-shoulder-arm", "blurb": "Collar bone, shoulder blade and the whole humerus." },
-    { "title": "Elbow and forearm", "region": "own-elbow-forearm", "blurb": "Radius and ulna, elbow to wrist." },
-    { "title": "Wrist and hand", "region": "own-wrist-hand", "blurb": "The wrist bones, the hand and every finger bone." },
-    { "title": "Pelvis and hip", "region": "own-pelvis-hip", "blurb": "Hip bones, sacrum, coccyx and the top of the femur." },
-    { "title": "Thigh and knee", "region": "own-thigh-knee", "blurb": "The whole femur and the top of the tibia." },
-    { "title": "Kneecap", "region": "own-patella", "blurb": "The patella on its own." },
-    { "title": "Leg", "region": "own-leg", "blurb": "The whole tibia and fibula." },
-    { "title": "Ankle bones", "region": "own-ankle", "blurb": "The talus with the lower ends of the tibia and fibula." },
-    { "title": "Hindfoot and midfoot", "region": "own-hindfoot", "blurb": "The tarsal bones below and in front of the talus." },
-    { "title": "Forefoot and toes", "region": "own-forefoot", "blurb": "Metatarsals, toe bones and sesamoids." }
+  "games": { "title": "Ankle and foot", "region": "ankle" },
+  "hero": { "title": "Skeleton", "region": "own-body", "blurb": "The whole skeleton in one light model. Tap a part, then open its region." },
+  "groups": [
+    {
+      "title": "Head and neck",
+      "regions": [
+        { "title": "Skull", "region": "own-skull", "blurb": "Skull, jaw and hyoid, bone by bone." },
+        { "title": "Spine", "region": "own-spine", "blurb": "All 24 vertebrae, from C1 to L5." }
+      ]
+    },
+    {
+      "title": "Trunk",
+      "regions": [
+        { "title": "Ribs and sternum", "region": "own-ribs-sternum", "blurb": "Right ribs 1 to 12, the sternum and the rib cartilage between them." },
+        { "title": "Pelvis and hip", "region": "own-pelvis-hip", "blurb": "Hip bones, sacrum, coccyx and the top of the femur." }
+      ]
+    },
+    {
+      "title": "Upper limb",
+      "regions": [
+        { "title": "Shoulder and arm", "region": "own-shoulder-arm", "blurb": "Collar bone, shoulder blade and the whole humerus." },
+        { "title": "Elbow and forearm", "region": "own-elbow-forearm", "blurb": "Radius and ulna, elbow to wrist." },
+        { "title": "Wrist and hand", "region": "own-wrist-hand", "blurb": "The wrist bones, the hand and every finger bone." }
+      ]
+    },
+    {
+      "title": "Lower limb",
+      "regions": [
+        { "title": "Thigh and knee", "region": "own-thigh-knee", "blurb": "The whole femur, the kneecap and the top of the tibia." },
+        { "title": "Leg", "region": "own-leg", "blurb": "The whole tibia and fibula." },
+        { "title": "Ankle", "region": "own-ankle", "blurb": "The talus with the lower ends of the tibia and fibula." },
+        { "title": "Foot", "region": "own-foot", "blurb": "Every foot bone, from the talus and heel to the toes." }
+      ]
+    }
   ]
 }

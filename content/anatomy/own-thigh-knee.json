@@ -2,7 +2,8 @@
   "region": "own-thigh-knee",
   "title": "Thigh and knee",
   "packs": [],
-  "note": "Whole right femur, with the upper end of the tibia. The kneecap is a separate model. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "note": "Whole right femur and kneecap, with the upper end of the tibia. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "The wall behind the tip of the kneecap is uncertain by about 1 mm.",
   "reviewStatus": "pending",
   "donor": {
     "id": "Visible Human Female",
@@ -11,18 +12,25 @@
   "frozen": {
     "file": "own-thigh-knee.804d8005bb.glb",
     "sha256": "804d8005bbca3a35c66e24e898b56429a02ed7226380b0f2acefa7892bc359e4",
-    "triangles": 17998,
-    "provenance": "tools/own-model/provenance/own-thigh-knee.json"
+    "triangles": 21998,
+    "provenance": "tools/own-model/provenance/own-thigh-knee.json",
+    "with": [
+      {
+        "file": "own-patella.4584936f09.glb",
+        "sha256": "4584936f095c93f403a2f407b19fdfff15bb1d6d993895b5c5a6461abce25e15",
+        "provenance": "tools/own-model/provenance/own-patella.json"
+      }
+    ]
   },
   "unsourced": [
-    "Tier A or B: not recorded for any bone here (2 without a tier).",
+    "Tier A or B: not recorded for any bone here (3 without a tier).",
     "Teaching lines and a source for each bone's name: none recorded."
   ],
   "model": {
-    "src": "/models/own-thigh-knee.027925e340.glb",
+    "src": "/models/own-thigh-knee.4d51a2b745.glb",
     "attributionId": "attr-3d-07",
-    "bytes": 81552,
-    "triangles": 17998
+    "bytes": 101336,
+    "triangles": 21998
   },
   "fallbackImage": {
     "src": "/images/anatomy/own-thigh-knee.webp",
@@ -35,26 +43,26 @@
       "position": [
         0.0117,
         0.5226,
-        0.9029
+        0.9178
       ],
       "target": [
         0.0117,
         0.5226,
-        -0.0064
+        0.003
       ]
     },
     {
       "id": "right",
       "label": "Outer side",
       "position": [
-        -0.8976,
+        -0.9032,
         0.5226,
-        -0.0064
+        0.003
       ],
       "target": [
         0.0117,
         0.5226,
-        -0.0064
+        0.003
       ]
     },
     {
@@ -63,26 +71,26 @@
       "position": [
         0.0117,
         0.5226,
-        -0.9157
+        -0.9119
       ],
       "target": [
         0.0117,
         0.5226,
-        -0.0064
+        0.003
       ]
     },
     {
       "id": "left",
       "label": "Inner side",
       "position": [
-        0.921,
+        0.9265,
         0.5226,
-        -0.0064
+        0.003
       ],
       "target": [
         0.0117,
         0.5226,
-        -0.0064
+        0.003
       ]
     }
   ],
@@ -92,7 +100,7 @@
       "id": "femur",
       "name": "Femur",
       "layer": "bone",
-      "view": "front",
+      "view": "back",
       "nodes": [
         "own_femur_right"
       ],
@@ -107,12 +115,27 @@
       "id": "proximal-tibia",
       "name": "Proximal tibia",
       "layer": "bone",
-      "view": "right",
+      "view": "back",
       "nodes": [
         "own_tibia_proximal_right"
       ],
       "side": "right",
       "triangles": 6000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "patella",
+      "name": "Patella",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_patella_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],

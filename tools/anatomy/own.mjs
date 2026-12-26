@@ -73,19 +73,18 @@ function nameOf(region, id) {
   return words[0].toUpperCase() + words.slice(1);
 }
 
-/** `note` shows in the viewer. `limits` and everything about donors, tiers and review show on the credits page only (Mathew, 2026-12-25). */
+/** `from`: frozen files that share one frame, joined in this order, each with the bones to keep when not all. Default: the file named like the region.
+ * `note` shows in the viewer. `limits` and everything about donors, tiers and review show on the credits page only (Mathew, 2026-12-25). */
 const REGIONS = [
-  { id: "own-ankle", title: "Ankle bones", limb: true, credit: 2, note: "Right ankle as scanned, set to standing at the ankle. Only the lower ends of the tibia and fibula." },
-  { id: "own-hindfoot", title: "Hindfoot and midfoot", limb: true, foot: true, credit: 3, note: "Right foot, scanned lying down. This is not a standing arch." },
-  { id: "own-forefoot", title: "Forefoot and toes", limb: true, foot: true, credit: 4, note: "Right foot, scanned lying down with the toes bent up. Not a standing foot." },
+  { id: "own-ankle", title: "Ankle", limb: true, credit: 2, note: "Right ankle as scanned, set to standing at the ankle. Only the lower ends of the tibia and fibula." },
+  { id: "own-foot", title: "Foot", from: [["own-hindfoot"], ["own-forefoot"], ["own-ankle", ["talus"]]], limb: true, foot: true, credit: 3, note: "Right foot, from the talus to the toes, scanned lying down with the toes bent up. Not a standing foot or arch." },
   { id: "own-leg", title: "Leg", limb: true, credit: 5, note: "Whole right tibia and fibula." },
-  { id: "own-patella", title: "Kneecap", limb: true, credit: 6, note: "Right patella.", limits: "The wall behind its tip is uncertain by about 1 mm." },
-  { id: "own-thigh-knee", title: "Thigh and knee", limb: true, credit: 7, note: "Whole right femur, with the upper end of the tibia. The kneecap is a separate model." },
+  { id: "own-thigh-knee", title: "Thigh and knee", from: [["own-thigh-knee"], ["own-patella"]], limb: true, credit: 7, note: "Whole right femur and kneecap, with the upper end of the tibia.", limits: "The wall behind the tip of the kneecap is uncertain by about 1 mm." },
   { id: "own-pelvis-hip", title: "Pelvis and hip", turned: true, credit: 8, note: "Both hip bones are from the scan. Turned and tilted as she lay, not a level standing pelvis.", limits: "Where the wall of the sacrum is too thin to see, its surface is a best estimate." },
   { id: "own-shoulder-arm", title: "Shoulder and arm", turned: true, credit: 9, note: "Right side, as she lay.", limits: "The blade of the scapula is too thin for the scan, so its thickness is not real." },
   { id: "own-elbow-forearm", title: "Elbow and forearm", turned: true, credit: 10, note: "Right side, bent and turned palm inward as she lay. Not a standing arm." },
   { id: "own-wrist-hand", title: "Wrist and hand", turned: true, credit: 11, note: "Right hand with the fingers bent, as she lay. Not a flat hand." },
-  { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, adds: "own-rib-cartilage", note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor." },
+  { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, from: [["own-ribs-sternum"], ["own-rib-cartilage"]], note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor." },
   { id: "own-spine", title: "Spine", credit: 13, note: "All 24 vertebrae, as he lay on the scan table. The curves are not those of a standing spine." },
   { id: "own-skull", title: "Skull", credit: 15, note: "Skull, jaw and hyoid as scanned, with the jaw open." },
 ];
@@ -149,12 +148,12 @@ function variantOf(id, size) {
   return { label: "Donor variant: larger than published averages", note: `${parts.join(". ")}.` };
 }
 
-/** Two frozen files in one app file, compressed with the settings of the other app copies (tools/own-model/after-freeze.mjs). */
-async function joined(files) {
+/** Several frozen files in one app file, without the bones not in `keep`, compressed with the settings of the other app copies (tools/own-model/after-freeze.mjs). */
+async function joined(files, keep) {
   const need = createRequire(join(CACHE, "apps/gltf/package.json"));
   const { NodeIO } = need("@gltf-transform/core");
   const { ALL_EXTENSIONS, EXTMeshoptCompression } = need("@gltf-transform/extensions");
-  const { mergeDocuments, quantize, reorder, unpartition } = need("@gltf-transform/functions");
+  const { mergeDocuments, prune, quantize, reorder, unpartition } = need("@gltf-transform/functions");
   const { MeshoptEncoder } = need("meshoptimizer");
   await MeshoptEncoder.ready;
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder });
@@ -165,26 +164,30 @@ async function joined(files) {
     for (const n of s.listChildren()) scene.addChild(n);
     s.dispose();
   }
-  await doc.transform(unpartition(), reorder({ encoder: MeshoptEncoder }), quantize({ quantizePosition: 14, quantizeNormal: 8 }));
+  for (const n of doc.getRoot().listNodes()) if (!keep.has(n.getName())) n.dispose();
+  await doc.transform(prune(), unpartition(), reorder({ encoder: MeshoptEncoder }), quantize({ quantizePosition: 14, quantizeNormal: 8 }));
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
   return Buffer.from(await io.writeBinary(doc));
 }
 
 /** A frozen file and its record. Stops when they do not match. */
-function frozenFile(id) {
-  const p = json(join(ROOT, "tools/own-model/provenance", `${id}.json`));
+function frozenFile([id, only]) {
+  const provenance = `tools/own-model/provenance/${id}.json`;
+  const p = json(join(ROOT, provenance));
   const bytes = readFileSync(join(CACHE, "frozen", p.file));
   if (sha(bytes) !== p.sha256) fail(`${p.file}: frozen file does not match its provenance hash`);
-  return { p, bytes, layer: id === "own-rib-cartilage" ? "cartilage" : "bone" };
+  const bones = p.bones.filter((b) => !only || only.includes(b.id));
+  if (only && bones.length !== only.length) fail(`${id}: a bone to keep is not in it`);
+  return { p, provenance, only, bones, bytes, layer: id === "own-rib-cartilage" ? "cartilage" : "bone" };
 }
 
 const built = {};
 for (const r of REGIONS) {
-  const files = [r.id, ...(r.adds ? [r.adds] : [])].map(frozenFile);
+  const files = (r.from ?? [[r.id]]).map(frozenFile);
   const { p } = files[0];
   const frozen = files.flatMap((f) => readGlb(f.bytes).nodes);
   const male = /Visible Human Male/.test(p.source.donor);
-  const structures = files.flatMap(({ p, layer }) => p.bones.map((b) => {
+  const structures = files.flatMap(({ p, bones, layer }) => bones.map((b) => {
     const recordedC = [...Object.keys(p.tierC ?? {}).flatMap((k) => k.split(", ")), ...TIER_C_SINCE];
     const triangles = p.qa.bones[b.id].triangles;
     if (frozen.find((n) => n.name === b.node)?.triangles !== triangles) fail(`${b.node}: triangle count differs from provenance`);
@@ -202,12 +205,12 @@ for (const r of REGIONS) {
   const region = {
     region: r.id, title: r.title, packs: [], note: `${r.note} ${NOT_CURRENT}`, ...(r.limits && { limits: r.limits }), reviewStatus: "pending",
     donor: { id: male ? "Visible Human Male" : "Visible Human Female", label: male ? HIM : HER, ...(p.donorVariant && { variant: { label: p.donorVariant.label, note: p.donorVariant.short } }) },
-    frozen: { file: p.file, sha256: p.sha256, triangles: structures.reduce((n, s) => n + s.triangles, 0), provenance: `tools/own-model/provenance/${r.id}.json`,
-      ...(files[1] && { with: files.slice(1).map((f) => ({ file: f.p.file, sha256: f.p.sha256, provenance: `tools/own-model/provenance/${r.adds}.json` })) }) },
+    frozen: { file: p.file, sha256: p.sha256, triangles: structures.reduce((n, s) => n + s.triangles, 0), provenance: files[0].provenance,
+      ...(files[1] && { with: files.slice(1).map((f) => ({ file: f.p.file, sha256: f.p.sha256, provenance: f.provenance, ...(f.only && { only: f.only }) })) }) },
     unsourced: [`Tier A or B: not recorded for any bone here (${untiered.length} without a tier).`, "Teaching lines and a source for each bone's name: none recorded."],
   };
   const tail = { context: [], structures, quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }] };
-  const app = files[1] ? await joined(files.map((f) => f.bytes)) : readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
+  const app = files[1] ? await joined(files.map((f) => f.bytes), new Set(structures.map((s) => s.nodes[0]))) : readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
   const nodes = readGlb(app).nodes;
   for (const n of nodes) {
     const f = frozen.find((x) => x.name === n.name) ?? fail(`${n.name} is not in the frozen file`);
@@ -226,9 +229,9 @@ for (const r of REGIONS) {
 const light = json(join(ROOT, "tools/own-model/light-body.json"));
 const lightBytes = readFileSync(join(CACHE, "assembly", light.file.name));
 if (sha(lightBytes) !== light.file.sha256) fail("the light body does not match light-body.json");
-const FOOT = ["own-hindfoot", "own-forefoot", "own-ankle"];
+const FOOT = ["own-foot", "own-ankle"];
 const structures = light.nodes.filter((n) => n.tappable).map((n) => {
-  const opens = (n.target === "foot" ? FOOT : [`own-${n.opens}`]).map((region) => {
+  const opens = (n.target === "foot" ? FOOT : [n.opens === "patella" ? "own-thigh-knee" : `own-${n.opens}`]).map((region) => {
     const held = built[region].structures.map((s) => s.id);
     if (!n.bones.some((b) => held.includes(b))) fail(`${n.name}: none of its bones are in ${region}`);
     const r = REGIONS.find((x) => x.id === region);

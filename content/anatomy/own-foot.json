@@ -1,32 +1,47 @@
 {
-  "region": "own-forefoot",
-  "title": "Forefoot and toes",
+  "region": "own-foot",
+  "title": "Foot",
   "packs": [],
-  "note": "Right foot, scanned lying down with the toes bent up. Not a standing foot. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "note": "Right foot, from the talus to the toes, scanned lying down with the toes bent up. Not a standing foot or arch. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
   "reviewStatus": "pending",
   "donor": {
     "id": "Visible Human Female",
     "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
   },
   "frozen": {
-    "file": "own-forefoot.d5a3b8d725.glb",
-    "sha256": "d5a3b8d72572cd50f21d0cba260c8c1ded184f8dd9e6ecbdba301aa9082b02cd",
-    "triangles": 27598,
-    "provenance": "tools/own-model/provenance/own-forefoot.json"
+    "file": "own-hindfoot.6563c8a852.glb",
+    "sha256": "6563c8a85227c6b902a93c30ef33af976a9b721619a5f6fad96d33c978392598",
+    "triangles": 51598,
+    "provenance": "tools/own-model/provenance/own-hindfoot.json",
+    "with": [
+      {
+        "file": "own-forefoot.d5a3b8d725.glb",
+        "sha256": "d5a3b8d72572cd50f21d0cba260c8c1ded184f8dd9e6ecbdba301aa9082b02cd",
+        "provenance": "tools/own-model/provenance/own-forefoot.json"
+      },
+      {
+        "file": "own-ankle.4d3cf895fa.glb",
+        "sha256": "4d3cf895faa685479349c32df69fb5083ce8cd632d72427ea3ba0da698397b2b",
+        "provenance": "tools/own-model/provenance/own-ankle.json",
+        "only": [
+          "talus"
+        ]
+      }
+    ]
   },
   "unsourced": [
-    "Tier A or B: not recorded for any bone here (17 without a tier).",
+    "Tier A or B: not recorded for any bone here (24 without a tier).",
     "Teaching lines and a source for each bone's name: none recorded."
   ],
   "model": {
-    "src": "/models/own-forefoot.d6508d7553.glb",
-    "attributionId": "attr-3d-04",
-    "bytes": 164824,
-    "triangles": 27598
+    "src": "/models/own-foot.7ff513a2ce.glb",
+    "attributionId": "attr-3d-03",
+    "bytes": 287164,
+    "triangles": 51598
   },
   "fallbackImage": {
-    "src": "/images/anatomy/own-forefoot.webp",
-    "alt": "Forefoot and toes model, seen from the front."
+    "src": "/images/anatomy/own-foot.webp",
+    "alt": "Foot model, seen from the front."
   },
   "views": [
     {
@@ -34,27 +49,27 @@
       "label": "Front",
       "position": [
         0.0148,
-        -0.0573,
-        0.3982
+        -0.0349,
+        0.5119
       ],
       "target": [
         0.0148,
-        -0.0573,
-        0.094
+        -0.0349,
+        0.0492
       ]
     },
     {
       "id": "right",
       "label": "Outer side",
       "position": [
-        -0.2895,
-        -0.0573,
-        0.094
+        -0.4479,
+        -0.0349,
+        0.0492
       ],
       "target": [
         0.0148,
-        -0.0573,
-        0.094
+        -0.0349,
+        0.0492
       ]
     },
     {
@@ -62,27 +77,27 @@
       "label": "Back",
       "position": [
         0.0148,
-        -0.0573,
-        -0.2103
+        -0.0349,
+        -0.4135
       ],
       "target": [
         0.0148,
-        -0.0573,
-        0.094
+        -0.0349,
+        0.0492
       ]
     },
     {
       "id": "left",
       "label": "Inner side",
       "position": [
-        0.319,
-        -0.0573,
-        0.094
+        0.4775,
+        -0.0349,
+        0.0492
       ],
       "target": [
         0.0148,
-        -0.0573,
-        0.094
+        -0.0349,
+        0.0492
       ]
     },
     {
@@ -90,13 +105,13 @@
       "label": "Top",
       "position": [
         0.0148,
-        0.2424,
-        0.1457
+        0.4209,
+        0.1279
       ],
       "target": [
         0.0148,
-        -0.0573,
-        0.094
+        -0.0349,
+        0.0492
       ]
     },
     {
@@ -104,23 +119,125 @@
       "label": "Sole",
       "position": [
         0.0148,
-        -0.357,
-        0.1457
+        -0.4906,
+        0.1279
       ],
       "target": [
         0.0148,
-        -0.0573,
-        0.094
+        -0.0349,
+        0.0492
       ]
     }
   ],
   "context": [],
   "structures": [
     {
+      "id": "calcaneus",
+      "name": "Calcaneus",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_calcaneus_right"
+      ],
+      "side": "right",
+      "triangles": 6000,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Axis length 83.3 mm, 7.4 SD above the published mean of 69.2 ± 1.9 (range 64.2 to 74.3) mm (Qiang 2014, CT, 96 women, doi 10.1186/1757-1146-7-19)."
+      },
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "navicular",
+      "name": "Navicular",
+      "layer": "bone",
+      "view": "top",
+      "nodes": [
+        "own_navicular_right"
+      ],
+      "side": "right",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cuboid",
+      "name": "Cuboid",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_cuboid_right"
+      ],
+      "side": "right",
+      "triangles": 3000,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Height 30 mm, 3.5 SD above the published mean of 22.36 ± 2.15 mm (2024, 50 right dry bones, sex unknown, doi 10.7759/cureus.51622)."
+      },
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "medial-cuneiform",
+      "name": "Medial cuneiform",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_medial_cuneiform_right"
+      ],
+      "side": "right",
+      "triangles": 2500,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Height 38.5 mm, 3.1 SD above the published mean of 28.0 ± 3.4 mm (2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract))."
+      },
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "intermediate-cuneiform",
+      "name": "Intermediate cuneiform",
+      "layer": "bone",
+      "view": "top",
+      "nodes": [
+        "own_intermediate_cuneiform_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "lateral-cuneiform",
+      "name": "Lateral cuneiform",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_lateral_cuneiform_right"
+      ],
+      "side": "right",
+      "triangles": 2500,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
       "id": "first-metatarsal",
       "name": "First metatarsal",
       "layer": "bone",
-      "view": "left",
+      "view": "front",
       "nodes": [
         "own_metatarsal_1_right"
       ],
@@ -135,7 +252,7 @@
       "id": "second-metatarsal",
       "name": "Second metatarsal",
       "layer": "bone",
-      "view": "back",
+      "view": "front",
       "nodes": [
         "own_metatarsal_2_right"
       ],
@@ -150,7 +267,7 @@
       "id": "third-metatarsal",
       "name": "Third metatarsal",
       "layer": "bone",
-      "view": "back",
+      "view": "front",
       "nodes": [
         "own_metatarsal_3_right"
       ],
@@ -165,7 +282,7 @@
       "id": "fourth-metatarsal",
       "name": "Fourth metatarsal",
       "layer": "bone",
-      "view": "back",
+      "view": "sole",
       "nodes": [
         "own_metatarsal_4_right"
       ],
@@ -180,7 +297,7 @@
       "id": "fifth-metatarsal",
       "name": "Fifth metatarsal",
       "layer": "bone",
-      "view": "back",
+      "view": "sole",
       "nodes": [
         "own_metatarsal_5_right"
       ],
@@ -195,7 +312,7 @@
       "id": "big-toe-proximal-phalanx",
       "name": "Big toe proximal phalanx",
       "layer": "bone",
-      "view": "left",
+      "view": "front",
       "nodes": [
         "own_toe_1_proximal_phalanx_right"
       ],
@@ -321,7 +438,7 @@
       "id": "fourth-toe-proximal-phalanx",
       "name": "Fourth toe proximal phalanx",
       "layer": "bone",
-      "view": "sole",
+      "view": "front",
       "nodes": [
         "own_toe_4_proximal_phalanx_right"
       ],
@@ -387,7 +504,7 @@
       "id": "little-toe-middle-phalanx",
       "name": "Little toe middle phalanx",
       "layer": "bone",
-      "view": "sole",
+      "view": "front",
       "nodes": [
         "own_toe_5_middle_phalanx_right"
       ],
@@ -402,7 +519,7 @@
       "id": "little-toe-distal-phalanx",
       "name": "Little toe distal phalanx",
       "layer": "bone",
-      "view": "sole",
+      "view": "front",
       "nodes": [
         "own_toe_5_distal_phalanx_right"
       ],
@@ -417,7 +534,7 @@
       "id": "medial-sesamoid",
       "name": "Medial sesamoid",
       "layer": "bone",
-      "view": "left",
+      "view": "sole",
       "nodes": [
         "own_hallux_medial_sesamoid_right"
       ],
@@ -432,12 +549,31 @@
       "id": "lateral-sesamoid",
       "name": "Lateral sesamoid",
       "layer": "bone",
-      "view": "left",
+      "view": "sole",
       "nodes": [
         "own_hallux_lateral_sesamoid_right"
       ],
       "side": "right",
       "triangles": 900,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "talus",
+      "name": "Talus",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_talus_right"
+      ],
+      "side": "right",
+      "triangles": 5000,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Length 57.3 mm, 3.5 SD above the published mean of 49.2 ± 2.3 mm (Gualdi-Russo 2007, right, 50 women, doi 10.1016/j.forsciint.2006.10.014). Width 43.7 mm, 2.5 SD above the published mean of 38.3 ± 2.2 mm (Gualdi-Russo 2007, right, 47 women). Height 34.6 mm, 4 SD above the published mean of 29.0 ± 1.4 mm (Gualdi-Russo 2007, right, 48 women)."
+      },
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],

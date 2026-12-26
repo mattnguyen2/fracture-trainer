@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  COMING_SOON,
   DEFAULT_GROUPS,
   formatSize,
   groupOf,
@@ -312,7 +313,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           {region && mode === "explore" && (
             <>
               {status === "ready" && (
-                <div role="group" aria-label="Show or hide" className="flex flex-wrap gap-1">
+                <div role="group" aria-label="Show or hide" className={region.donor ? "grid grid-cols-3 gap-1" : "flex flex-wrap gap-1"}>
                   {LAYER_GROUPS.filter((l) => region.structures.some((s) => groupOf(s.layer) === l.id)).map((l) => {
                     const on = layers.has(l.id);
                     return (
@@ -334,6 +335,15 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                       </button>
                     );
                   })}
+                  {region.donor &&
+                    COMING_SOON.map((label) => (
+                      <button key={label} type="button" disabled className={`${CHIP} justify-center border-dashed border-line px-2 text-muted`}>
+                        <span className="leading-tight">
+                          {label}
+                          <span className="block text-xs">coming soon</span>
+                        </span>
+                      </button>
+                    ))}
                   {ghost?.ghost && (
                     <button
                       type="button"
@@ -342,7 +352,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                         setGhostOn(!ghostOn);
                         if (ghostOn && selected === ghost.id) setSelected(null);
                       }}
-                      className={`${CHIP} px-3 ${ghostOn ? "border-muted text-ink" : "border-line text-muted line-through"}`}
+                      className={`${CHIP} col-span-3 justify-self-start px-3 ${ghostOn ? "border-muted text-ink" : "border-line text-muted line-through"}`}
                     >
                       <span aria-hidden className={`h-2.5 w-2.5 rounded-full bg-[#a9a3e0] ${ghostOn ? "" : "opacity-30"}`} />
                       {ghost.ghost.toggle}

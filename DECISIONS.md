@@ -298,3 +298,10 @@ Dated one-line decision log. Newest at the bottom.
   - Builder's choice: every own region has a still picture for browsers without 3D, as released regions must.
   - Consequence: "Save 3D for offline" in Settings now saves all 15 models, about 3 MB.
 - 2026-12-26: GitHub Actions CI (.github/workflows/ci.yml) runs tests, check:launch, type check, lint and build on pushes and pull requests to main, on Node 26 like the build machine. The type check runs `next typegen` first, because a fresh checkout has no generated route types. CI does not hold back Vercel, which still deploys main on push.
+- 2026-12-26: 3D Identifier page rearranged, design adopted by Mathew 2026-12-25:
+  - Games (Name it, Find it) on top, then the skeleton as the hero card, then four groups: Head and neck, Trunk, Upper limb, Lower limb. One tap on a row opens that region. Credits link at the bottom.
+  - Kneecap merged into Thigh and knee. Hindfoot and forefoot merged into Foot. The frozen files are unchanged: tools/anatomy/own.mjs joins them. Replaces "one region per frozen file" (2026-12-25).
+  - Builder's choice: Foot also holds the talus, or a foot bone would be missing. The talus stays in Ankle too.
+  - Foot opens at 51,598 triangles, over the 40,000 opening limit, as a result of the merge. Heavier released regions ran at 60 fps in the phone test, but this file was not timed on a phone.
+  - Our own regions show Bones, with Ligaments and Cartilage disabled as coming soon. Rib cartilage still shows with the bones.
+  - Builder's reading: the older ankle model with ligaments, nerves and vessels has no row of its own now. It opens from the games and from "See it in 3D" on Weber pages, and keeps its switches. Games did not change: `expertGate` parts stay out.

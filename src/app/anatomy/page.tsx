@@ -1,16 +1,27 @@
 import Link from "next/link";
-import { RegionModes } from "@/components/AnatomyButton";
+import { GameButtons, RegionCard } from "@/components/AnatomyButton";
 import { TopBar } from "@/components/Menu";
 import { SharedTarget } from "@/components/Motion";
-import { formatSize, HUB } from "@/lib/anatomy";
+import { formatSize, HUB, type AnatomyRegion, type HubEntry } from "@/lib/anatomy";
 import { loadAnatomy, loadCredits } from "@/lib/content";
 
 export const metadata = { title: "3D Identifier" };
 
-/** 3D Identifier (specs/anatomy-3d.md): region list. Nothing 3D loads until a region is opened. */
+/** 3D Identifier (specs/anatomy-3d.md): games, the skeleton, then regions in four groups. Nothing 3D loads until a region is opened. */
 export default function AnatomyHub() {
   const credits = loadCredits();
   const regions = loadAnatomy();
+  const regionOf = (id: string) => regions.find((r) => r.region === id)!;
+  // The skeleton opens other regions in the same viewer, so it needs their credits too.
+  const creditsFor = (r: AnatomyRegion) => {
+    const shown = [r.region, ...r.structures.flatMap((s) => s.opens?.map((o) => o.region) ?? [])];
+    return Object.fromEntries(regions.filter((x) => shown.includes(x.region)).map((x) => [x.model.attributionId, credits[x.model.attributionId]]));
+  };
+  const card = (h: HubEntry, image?: string) => {
+    const r = regionOf(h.region);
+    return <RegionCard key={h.region} region={h.region} title={h.title} blurb={h.blurb} size={formatSize(r.model.bytes)} image={image} credits={creditsFor(r)} />;
+  };
+  const games = regionOf(HUB.games.region);
   return (
     <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
       <TopBar>
@@ -26,21 +37,20 @@ export default function AnatomyHub() {
           Turn a model, tap its parts, then test yourself. A teaching model, not an exact copy of anyone. Practice only; nothing is recorded.
         </p>
       </header>
-      {HUB.map((h) => {
-        const region = regions.find((r) => r.region === h.region)!;
-        // The skeleton opens other regions in the same viewer, so it needs their credits too.
-        const shown = [region.region, ...region.structures.flatMap((s) => s.opens?.map((o) => o.region) ?? [])];
-        const ids = regions.filter((r) => shown.includes(r.region)).map((r) => r.model.attributionId);
-        return (
-          <section key={h.title} aria-label={h.title} className="rounded-2xl border border-line bg-surface p-4">
-            <h2 className="text-lg font-semibold">{h.title}</h2>
-            <p className="mt-1 mb-3 text-sm leading-snug text-muted">
-              {h.blurb} ({formatSize(region.model.bytes)})
-            </p>
-            <RegionModes region={region.region} credits={Object.fromEntries(ids.map((id) => [id, credits[id]]))} exploreOnly={region.quiz.length === 0} />
-          </section>
-        );
-      })}
+      <section aria-label="Games" className="flex flex-col gap-2">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Games: {HUB.games.title}</h2>
+        <GameButtons region={games.region} credits={creditsFor(games)} />
+      </section>
+      {card(HUB.hero, regionOf(HUB.hero.region).fallbackImage.src)}
+      {HUB.groups.map((g) => (
+        <section key={g.title} aria-label={g.title} className="flex flex-col gap-2">
+          <h2 className="text-lg font-semibold">{g.title}</h2>
+          {g.regions.map((h) => card(h))}
+        </section>
+      ))}
+      <Link href="/attribution#models" className="min-h-11 py-3 text-sm text-sky underline underline-offset-2">
+        3D model credits and limits
+      </Link>
     </main>
   );
 }

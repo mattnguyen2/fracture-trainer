@@ -22,6 +22,8 @@ export const LAYER_GROUPS: { id: LayerGroup; label: string; layers: AnatomyLayer
   { id: "ligaments", label: "Ligaments", layers: ["ligament"] },
   { id: "nerves-vessels", label: "Nerves & vessels", layers: ["nerve", "artery"] },
 ];
+/** Our own regions have bones only so far. These show as disabled switches beside Bones. */
+export const COMING_SOON = ["Ligaments", "Cartilage"];
 export const DEFAULT_GROUPS: ReadonlySet<LayerGroup> = new Set<LayerGroup>(["bones", "ligaments"]);
 export const groupOf = (layer: AnatomyLayer): LayerGroup => LAYER_GROUPS.find((g) => g.layers.includes(layer))!.id;
 
@@ -146,7 +148,15 @@ export interface HubEntry {
   region: string;
   blurb: string;
 }
-export const HUB: HubEntry[] = packIndex.hub;
+interface HubIndex {
+  packs: Record<string, string>;
+  /** The region Name it and Find it run on. */
+  games: { title: string; region: string };
+  /** The skeleton: first on the page. */
+  hero: HubEntry;
+  groups: { title: string; regions: HubEntry[] }[];
+}
+export const HUB: HubIndex = packIndex;
 
 /** The region a case pack opens in 3D, or null when it has no model. */
 export function regionForPack(pack: string): string | null {
@@ -154,8 +164,8 @@ export function regionForPack(pack: string): string | null {
 }
 
 /** Every released region. From the hub as well as the packs: a region with no case pack is still a region. */
-export const allRegions = (index: { packs: Record<string, string>; hub: HubEntry[] } = packIndex): string[] => [
-  ...new Set([...index.hub.map((h) => h.region), ...Object.values(index.packs)]),
+export const allRegions = (index: HubIndex = HUB): string[] => [
+  ...new Set([index.hero.region, ...index.groups.flatMap((g) => g.regions.map((h) => h.region)), index.games.region, ...Object.values(index.packs)]),
 ];
 
 export const formatSize = (bytes: number): string =>
