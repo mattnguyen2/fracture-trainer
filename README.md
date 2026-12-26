@@ -33,4 +33,7 @@ npm test               # Vitest: scheduler, scoring, content validation
 npm run check:launch   # fails if any case still lacks a licensed image
 npm run build
 ```
+GitHub Actions runs the tests, launch check, type check, lint and build on every push and pull request
+to `main` ([ci.yml](.github/workflows/ci.yml)).
+
 Next.js (App Router), TypeScript, Tailwind CSS. Cases are data under `content/`; specs under `specs/`.

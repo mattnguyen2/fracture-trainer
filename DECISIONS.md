@@ -297,3 +297,4 @@ Dated one-line decision log. Newest at the bottom.
   - Builder's choice: the "Coming soon" list is gone, because every area on it now has a bone region. The ligaments, nerves and quizzes it once promised for those areas are still not built.
   - Builder's choice: every own region has a still picture for browsers without 3D, as released regions must.
   - Consequence: "Save 3D for offline" in Settings now saves all 15 models, about 3 MB.
+- 2026-12-26: GitHub Actions CI (.github/workflows/ci.yml) runs tests, check:launch, type check, lint and build on pushes and pull requests to main, on Node 26 like the build machine. The type check runs `next typegen` first, because a fresh checkout has no generated route types. CI does not hold back Vercel, which still deploys main on push.
