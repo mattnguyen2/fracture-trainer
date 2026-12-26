@@ -60,7 +60,7 @@ const mixedPack = (): any[] => [false, false, true, false, true, false].map((n, 
 function errorsFor(cases: any[], reviewer: Record<string, string> = {}): string {
   const films = new Map<string, string>(cases.filter((c) => c.image.src).map((c) => [c.image.attributionId, c.image.src]));
   const attribution = [...films].map(([attributionId, src]) => ({ attributionId, file: src, files: [src], reviewer: reviewer[attributionId] ?? READERS }) as AttributionRow);
-  const ctx: ValidationContext = { schema, attribution, manifestPacks: ["mix"], publicFileExists: () => true };
+  const ctx: ValidationContext = { schema, attribution, manifestPacks: ["mix"], publicFileExists: () => true, step2Legacy: ["mix"] };
   return validatePacks([{ name: "mix", data: cases }], ctx).join("\n");
 }
 const broken = (fn: (cases: any[]) => void): string => {

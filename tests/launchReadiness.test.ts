@@ -12,7 +12,7 @@ import { StructureCard, StructureList } from "@/components/AnatomyParts";
 import { ModelNotes } from "@/components/ModelNotes";
 import { DEFAULT_GROUPS, isUnreviewed, LAYER_GROUPS, nameOptions, shownIds, validateRegion } from "@/lib/anatomy";
 import { loadAnatomy } from "@/lib/content";
-import { noFilmCases, pendingImageCases, type PackFile } from "@/lib/validateCases";
+import { noFilmCases, pendingImageCases, STEP2_LEGACY_PACKS, step2Report, type PackFile } from "@/lib/validateCases";
 
 /** Reviewed no-film cases: the question screen shows a text panel instead of a film. */
 export const NO_FILM_ALLOWLIST = ["salter-harris-003"];
@@ -79,6 +79,11 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
     it("never claims a review that has not happened", () => {
       expect(notesOf(r) + r.note).not.toMatch(/has been reviewed|reviewed teaching model|validated|anatomically exact/i);
     });
+  });
+
+  it("every new or rewritten pack passes the Step 2 fail rules", () => {
+    const fails = step2Report(packs.filter((p) => !STEP2_LEGACY_PACKS.includes(p.name))).filter((f) => f.level === "fail");
+    expect(fails.map((f) => `${f.where}: [${f.rule}] ${f.message}`)).toEqual([]);
   });
 
   it("every no-film case is on the reviewed allowlist", () => {
