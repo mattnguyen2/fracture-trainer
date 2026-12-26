@@ -25,6 +25,10 @@
     "bytes": 241304,
     "triangles": 52998
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-pelvis-hip.webp",
+    "alt": "Pelvis and hip model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

@@ -24,6 +24,10 @@
     "bytes": 66860,
     "triangles": 15000
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-leg.webp",
+    "alt": "Leg model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

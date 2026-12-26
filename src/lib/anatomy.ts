@@ -60,8 +60,8 @@ export interface AnatomyStructure {
   holdsTierC?: string;
   /** From another donor: see-through, off until its switch is on, and `label` stays on screen while it is. */
   ghost?: { toggle: string; label: string; off: string; card: string };
-  /** Detailed regions this part opens. `waiting` says why there is none yet. */
-  opens?: { region: string; title: string; bytes?: number; waiting?: string }[];
+  /** Detailed regions this part opens. */
+  opens?: { region: string; title: string; bytes: number }[];
 }
 
 export interface Variant {
@@ -116,8 +116,8 @@ export interface AnatomyRegion {
   /** Set on every region made of our own meshes. Requires expertGate on all of its parts. */
   donor?: { id: string; label: string; variant?: Variant };
   model: { src: string; attributionId: string; bytes: number; triangles: number };
-  /** Shown without WebGL. A released region must have one; a preview may show the list alone. */
-  fallbackImage?: { src: string; alt: string };
+  /** Shown without WebGL. */
+  fallbackImage: { src: string; alt: string };
   /** Camera distance limits in metres, when the usual ones do not fit. */
   zoom?: [min: number, max: number];
   views: AnatomyView[];
@@ -132,25 +132,21 @@ export interface AnatomyRegion {
 export const MAX_MODEL_BYTES = 400 * 1024;
 export const MAX_ALL_MODELS_BYTES = 5 * 1024 * 1024;
 /**
- * On opening, and with every layer on (specs/anatomy-3d-accuracy.md section 6). A preview region of our own bones may open
- * at up to MAX_TRIANGLES. It cannot move to the hub until the phone frame rate test passes (specs/full-skeleton-view.md section 8).
+ * On opening, and with every layer on (specs/anatomy-3d-accuracy.md section 6). The regions of our own bones over these limits
+ * were released by name after the phone test (specs/phone-frame-rate-test.md section 10); tests/anatomy.test.ts lists them.
  */
 export const MAX_TRIANGLES_DEFAULT = 40_000;
 export const MAX_TRIANGLES = 80_000;
 
 const INDEX: Record<string, string> = packIndex.packs;
 
-/** A row on the 3D Identifier page. Without a region it is not built yet. */
+/** A row on the 3D Identifier page. */
 export interface HubEntry {
   title: string;
-  region?: string;
-  blurb?: string;
+  region: string;
+  blurb: string;
 }
 export const HUB: HubEntry[] = packIndex.hub;
-/** Built but not released: our own bones. Shown only when the site is built with ANATOMY_PREVIEW=1. */
-export const PREVIEW: { title: string; region: string }[] = packIndex.preview;
-/** Has region data but no model for the app yet. */
-export const WAITING: { title: string; region: string; why: string }[] = packIndex.waiting;
 
 /** The region a case pack opens in 3D, or null when it has no model. */
 export function regionForPack(pack: string): string | null {
@@ -159,7 +155,7 @@ export function regionForPack(pack: string): string | null {
 
 /** Every released region. From the hub as well as the packs: a region with no case pack is still a region. */
 export const allRegions = (index: { packs: Record<string, string>; hub: HubEntry[] } = packIndex): string[] => [
-  ...new Set([...index.hub.flatMap((h) => h.region ?? []), ...Object.values(index.packs)]),
+  ...new Set([...index.hub.map((h) => h.region), ...Object.values(index.packs)]),
 ];
 
 export const formatSize = (bytes: number): string =>

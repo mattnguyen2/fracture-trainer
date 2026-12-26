@@ -24,6 +24,10 @@
     "bytes": 167928,
     "triangles": 39970
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-body.webp",
+    "alt": "Skeleton model, seen from the front."
+  },
   "zoom": [
     0.3,
     3.6
@@ -104,7 +108,7 @@
         {
           "region": "own-skull",
           "title": "Skull",
-          "waiting": "Detailed skull is not ready yet."
+          "bytes": 577628
         }
       ],
       "sources": [
@@ -125,7 +129,7 @@
         {
           "region": "own-skull",
           "title": "Skull",
-          "waiting": "Detailed skull is not ready yet."
+          "bytes": 577628
         }
       ],
       "sources": [

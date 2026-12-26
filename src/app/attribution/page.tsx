@@ -3,7 +3,7 @@ import { TopBar } from "@/components/Menu";
 import { ModelNotes } from "@/components/ModelNotes";
 import { APP_NAME } from "@/lib/brand";
 import { OWN_LICENSE } from "@/lib/attribution";
-import { loadAnatomy, loadAttribution, loadCases, loadPreviewAnatomy, loadWaitingAnatomy, showsPreview } from "@/lib/content";
+import { loadAnatomy, loadAttribution, loadCases } from "@/lib/content";
 import { hasPendingFilm, shippedAttributionIds } from "@/lib/films";
 
 export const metadata = { title: "Image credits" };
@@ -16,7 +16,7 @@ export const metadata = { title: "Image credits" };
 export default function AttributionPage() {
   const cases = loadCases();
   const byId = new Map(loadAttribution().map((r) => [r.attributionId, r]));
-  const models = [...loadAnatomy(), ...(showsPreview() ? loadPreviewAnatomy() : [])];
+  const models = loadAnatomy();
   const ids = [...shippedAttributionIds(cases), ...models.map((r) => r.model.attributionId)];
   const rows = ids.flatMap((id) => byId.get(id) ?? []);
   const pending = cases.filter(hasPendingFilm).length;
@@ -29,7 +29,7 @@ export default function AttributionPage() {
       </TopBar>
       <h1 className="text-2xl font-semibold">Image and 3D model credits</h1>
       <p className="text-muted">
-        Every image and 3D model is public domain, openly licensed, or an original drawing. Classification for teaching by
+        Every image and 3D model is public domain, openly licensed, or our own work. Classification for teaching by
         {` ${APP_NAME}`}; no endorsement implied. Each case also shows its image credit after the
         answers are revealed.
       </p>
@@ -69,7 +69,7 @@ export default function AttributionPage() {
           No expert has reviewed these models for {APP_NAME}.
           {models.some((r) => r.donor) && " Source-checked means compared with the scan data the shape was made from. Paler parts are drawn or uncertain."}
         </p>
-        {[...models, ...(showsPreview() ? loadWaitingAnatomy() : [])].map((r) => (
+        {models.map((r) => (
           <ModelNotes key={r.region} region={r} />
         ))}
       </section>

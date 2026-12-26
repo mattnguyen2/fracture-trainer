@@ -25,6 +25,10 @@
     "bytes": 160412,
     "triangles": 36000
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-shoulder-arm.webp",
+    "alt": "Shoulder and arm model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

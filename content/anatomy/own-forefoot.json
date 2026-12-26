@@ -24,6 +24,10 @@
     "bytes": 164824,
     "triangles": 27598
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-forefoot.webp",
+    "alt": "Forefoot and toes model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

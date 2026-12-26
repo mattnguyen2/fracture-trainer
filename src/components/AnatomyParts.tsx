@@ -27,22 +27,16 @@ export function StructureCard({ s, region, onOpen }: CardProps) {
         ))}
       </p>
       {onOpen &&
-        s.opens?.map((o) =>
-          o.waiting ? (
-            <p key={o.region} className="mt-2 text-sm text-muted">
-              {o.waiting}
-            </p>
-          ) : (
-            <button
-              key={o.region}
-              type="button"
-              onClick={() => onOpen(o.region)}
-              className="press mt-2 min-h-12 w-full rounded-xl border border-line px-4 font-medium active:bg-raised"
-            >
-              {o.title} in detail ({formatSize(o.bytes!)})
-            </button>
-          ),
-        )}
+        s.opens?.map((o) => (
+          <button
+            key={o.region}
+            type="button"
+            onClick={() => onOpen(o.region)}
+            className="press mt-2 min-h-12 w-full rounded-xl border border-line px-4 font-medium active:bg-raised"
+          >
+            {o.title} in detail ({formatSize(o.bytes)})
+          </button>
+        ))}
     </section>
   );
 }

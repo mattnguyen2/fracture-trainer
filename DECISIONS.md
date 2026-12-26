@@ -287,3 +287,13 @@ Dated one-line decision log. Newest at the bottom.
   - Rib cartilage is in the ribs region too, not only the body view. Replaces "body view only" above. The region is 70,398 triangles, over what bones-only regions were allowed with other layers, so releasing it needs a decision.
   - The mirrored left cartilage is trimmed against the sternum as well as at the midline: the cuts were at the sternum's left edge, which a midline cut alone does not reach.
   - The light body draws 39,970 of 40,000 triangles. 30 are left.
+- 2026-12-25: Own-model regions released (specs/phone-frame-rate-test.md section 10). Approved by Mathew after the phone test passed on an iPhone 17 Pro in Safari:
+  - Results as he reported them: light body 39,970 triangles at 60 fps, spine 76,000 at 60 fps, skull master 120,970 at 60 fps, swap 10 rounds clean, slowest tap 49 ms (limit 50).
+  - Released in the normal build: skeleton, ankle, hindfoot, forefoot, leg, kneecap, thigh and knee, pelvis and hip, shoulder and arm, elbow and forearm, wrist and hand, ribs and sternum, spine, skull. The `ANATOMY_PREVIEW` switch is gone.
+  - One phone was tested. This replaces the 2026-12-24 rule that both an iPhone and a mid-range Android must pass. No Android has been measured.
+  - Ribs open at 70,398 triangles with their cartilage. Replaces "bones only" for regions over 40,000, for this region.
+  - The skull opens as its frozen master: 120,970 triangles, 564 KB. An exception for this one file to the 80,000 triangle and 400 KB limits. Replaces "the app never loads it". An 80,000 triangle copy remains optional insurance for Android and is not made.
+  - Games did not change: `expertGate` keeps every own part out. Review, donor, tier and variant labels stay on the credits page only. The male spine opens hidden, with its caption in view while it is on.
+  - Builder's choice: the "Coming soon" list is gone, because every area on it now has a bone region. The ligaments, nerves and quizzes it once promised for those areas are still not built.
+  - Builder's choice: every own region has a still picture for browsers without 3D, as released regions must.
+  - Consequence: "Save 3D for offline" in Settings now saves all 15 models, about 3 MB.

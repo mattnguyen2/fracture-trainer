@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { StructureCard, StructureList } from "@/components/AnatomyParts";
 import { ModelNotes } from "@/components/ModelNotes";
 import { DEFAULT_GROUPS, isUnreviewed, LAYER_GROUPS, nameOptions, shownIds, validateRegion } from "@/lib/anatomy";
-import { loadAnatomy, loadPreviewAnatomy, loadWaitingAnatomy } from "@/lib/content";
+import { loadAnatomy } from "@/lib/content";
 import { noFilmCases, pendingImageCases, type PackFile } from "@/lib/validateCases";
 
 /** Reviewed no-film cases: the question screen shows a text panel instead of a film. */
@@ -44,7 +44,7 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
   });
 
   // Parts no expert has checked may ship, unquizzed. Review status, donor, tiers and variants are on the credits page only (Mathew, 2026-12-25).
-  describe.each([...loadAnatomy(), ...loadPreviewAnatomy()].map((r) => [r.region, r] as const))("3D region: %s", (_, r) => {
+  describe.each(loadAnatomy().map((r) => [r.region, r] as const))("3D region: %s", (_, r) => {
     const gated = r.structures.filter(isUnreviewed);
 
     it("gates every nerve, vessel and small ligament without a named expert", () => {
@@ -79,11 +79,6 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
     it("never claims a review that has not happened", () => {
       expect(notesOf(r) + r.note).not.toMatch(/has been reviewed|reviewed teaching model|validated|anatomically exact/i);
     });
-  });
-
-  it("the skull, which only shows in the skeleton, has its credits notes too", () => {
-    expect(loadWaitingAnatomy().map((r) => r.region)).toEqual(["own-skull"]);
-    loadWaitingAnatomy().forEach(checkNotes);
   });
 
   it("every no-film case is on the reviewed allowlist", () => {

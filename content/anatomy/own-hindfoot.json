@@ -24,6 +24,10 @@
     "bytes": 98720,
     "triangles": 19000
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-hindfoot.webp",
+    "alt": "Hindfoot and midfoot model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

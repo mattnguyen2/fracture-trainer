@@ -3,53 +3,20 @@
     "ankle-weber": "ankle"
   },
   "hub": [
-    {
-      "title": "Ankle & foot",
-      "region": "ankle",
-      "blurb": "Every bone from the lower leg to the toes, the main ankle ligaments, and the nerves and vessels around them."
-    },
-    {
-      "title": "Wrist & hand"
-    },
-    {
-      "title": "Hip"
-    },
-    {
-      "title": "Shoulder"
-    },
-    {
-      "title": "Knee"
-    },
-    {
-      "title": "Elbow & forearm"
-    },
-    {
-      "title": "Arm"
-    },
-    {
-      "title": "Thigh"
-    },
-    {
-      "title": "Pelvis"
-    },
-    {
-      "title": "Spine"
-    }
-  ],
-  "preview": [
-    { "title": "Skeleton", "region": "own-body" },
-    { "title": "Ankle bones", "region": "own-ankle" },
-    { "title": "Hindfoot and midfoot", "region": "own-hindfoot" },
-    { "title": "Forefoot and toes", "region": "own-forefoot" },
-    { "title": "Leg", "region": "own-leg" },
-    { "title": "Kneecap", "region": "own-patella" },
-    { "title": "Thigh and knee", "region": "own-thigh-knee" },
-    { "title": "Pelvis and hip", "region": "own-pelvis-hip" },
-    { "title": "Shoulder and arm", "region": "own-shoulder-arm" },
-    { "title": "Elbow and forearm", "region": "own-elbow-forearm" },
-    { "title": "Wrist and hand", "region": "own-wrist-hand" },
-    { "title": "Ribs and sternum", "region": "own-ribs-sternum" },
-    { "title": "Spine", "region": "own-spine" }
-  ],
-  "waiting": [{ "title": "Skull", "region": "own-skull", "why": "Detailed skull is not ready yet." }]
+    { "title": "Skeleton", "region": "own-body", "blurb": "The skeleton in one light model. Tap a part, then open it in detail." },
+    { "title": "Ankle & foot", "region": "ankle", "blurb": "Every bone from the lower leg to the toes, the main ankle ligaments, and the nerves and vessels around them." },
+    { "title": "Skull", "region": "own-skull", "blurb": "Skull, jaw and hyoid, bone by bone." },
+    { "title": "Spine", "region": "own-spine", "blurb": "All 24 vertebrae, from C1 to L5." },
+    { "title": "Ribs and sternum", "region": "own-ribs-sternum", "blurb": "Right ribs 1 to 12, the sternum and the rib cartilage between them." },
+    { "title": "Shoulder and arm", "region": "own-shoulder-arm", "blurb": "Collar bone, shoulder blade and the whole humerus." },
+    { "title": "Elbow and forearm", "region": "own-elbow-forearm", "blurb": "Radius and ulna, elbow to wrist." },
+    { "title": "Wrist and hand", "region": "own-wrist-hand", "blurb": "The wrist bones, the hand and every finger bone." },
+    { "title": "Pelvis and hip", "region": "own-pelvis-hip", "blurb": "Hip bones, sacrum, coccyx and the top of the femur." },
+    { "title": "Thigh and knee", "region": "own-thigh-knee", "blurb": "The whole femur and the top of the tibia." },
+    { "title": "Kneecap", "region": "own-patella", "blurb": "The patella on its own." },
+    { "title": "Leg", "region": "own-leg", "blurb": "The whole tibia and fibula." },
+    { "title": "Ankle bones", "region": "own-ankle", "blurb": "The talus with the lower ends of the tibia and fibula." },
+    { "title": "Hindfoot and midfoot", "region": "own-hindfoot", "blurb": "The tarsal bones below and in front of the talus." },
+    { "title": "Forefoot and toes", "region": "own-forefoot", "blurb": "Metatarsals, toe bones and sesamoids." }
+  ]
 }

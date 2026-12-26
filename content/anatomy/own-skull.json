@@ -22,14 +22,81 @@
     "Tier A or B: not recorded for any bone here (19 without a tier).",
     "Teaching lines and a source for each bone's name: none recorded."
   ],
-  "waiting": "Detailed skull is not ready yet.",
+  "model": {
+    "src": "/models/own-skull.cecdf93db5.glb",
+    "attributionId": "attr-3d-15",
+    "bytes": 577628,
+    "triangles": 120970
+  },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-skull.webp",
+    "alt": "Skull model, seen from the front."
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.0028,
+        0.2015,
+        0.5384
+      ],
+      "target": [
+        -0.0028,
+        0.2015,
+        -0.0187
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.56,
+        0.2015,
+        -0.0187
+      ],
+      "target": [
+        -0.0028,
+        0.2015,
+        -0.0187
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.0028,
+        0.2015,
+        -0.5758
+      ],
+      "target": [
+        -0.0028,
+        0.2015,
+        -0.0187
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.5543,
+        0.2015,
+        -0.0187
+      ],
+      "target": [
+        -0.0028,
+        0.2015,
+        -0.0187
+      ]
+    }
+  ],
   "context": [],
   "structures": [
     {
       "id": "parietal-right",
       "name": "Right parietal bone",
       "layer": "bone",
-      "view": "front",
+      "view": "right",
       "nodes": [
         "parietal-right"
       ],
@@ -44,7 +111,7 @@
       "id": "parietal-left",
       "name": "Left parietal bone",
       "layer": "bone",
-      "view": "front",
+      "view": "left",
       "nodes": [
         "parietal-left"
       ],
@@ -59,7 +126,7 @@
       "id": "occipital",
       "name": "Occipital",
       "layer": "bone",
-      "view": "front",
+      "view": "back",
       "nodes": [
         "occipital"
       ],
@@ -74,7 +141,7 @@
       "id": "temporal-right",
       "name": "Right temporal bone",
       "layer": "bone",
-      "view": "front",
+      "view": "right",
       "nodes": [
         "temporal-right"
       ],
@@ -89,7 +156,7 @@
       "id": "temporal-left",
       "name": "Left temporal bone",
       "layer": "bone",
-      "view": "front",
+      "view": "left",
       "nodes": [
         "temporal-left"
       ],

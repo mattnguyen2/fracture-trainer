@@ -1,6 +1,7 @@
 # Phone frame rate test: protocol (2026-12-25)
 
-**Status: ready to run, not run.** Mathew runs it. It is the shipping gate in `full-skeleton-view.md` sections 8 and 13.
+**Status: passed on an iPhone 17 Pro, 2026-12-25 (section 10). Regions released the same day.** No Android was tested: Mathew released on the iPhone alone, which replaces the two-phone rule below.
+It was the shipping gate in `full-skeleton-view.md` sections 8 and 13.
 The pass marks below were fixed before any phone was measured. Do not change them after seeing a result.
 
 ## 1. Start
@@ -104,10 +105,17 @@ See-through layers cost more than solid ones, so use the **Auto faded** result f
 
 ## 9. Open for Mathew
 
+**Settled 2026-12-25:** released on the iPhone alone. An Android run is still worth doing: if the skull is slow there, make the 80,000 triangle copy.
+
 **Which mid-range Android?** Access is unknown, and the gate cannot open without one. Borrow one for ten minutes: the same address works. Shipping on the iPhone alone would mean changing the 2026-12-24 decision.
 
 ## 10. Results
 
 | Date | Phone | System version | Light body file | Light body | Spine | Swap | Verdict |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 2026-12-25 | iPhone 17 Pro, Safari | Not recorded | `light-body.1cecb24704.glb` | 39,970 triangles, 60 fps | 76,000 triangles, 60 fps | 10 rounds clean | **Pass** |
+
+- **Skull master:** 120,970 triangles, 60 fps. So the app opens the master, and the 80,000 copy is optional Android insurance.
+- **Slowest tap:** 49 ms, limit 50. It passes with 1 ms to spare, so a slower phone may miss it.
+- As reported by Mathew. The per-mode figures (solid, faded, turn, pinch), stutter, worst frame and model 4 were not passed on, so they are not recorded here.
+- **Release decision:** all regions, the ribs at 70,398 triangles included. See DECISIONS.md 2026-12-25.

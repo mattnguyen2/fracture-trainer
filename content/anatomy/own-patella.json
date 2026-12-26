@@ -25,6 +25,10 @@
     "bytes": 20532,
     "triangles": 4000
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-patella.webp",
+    "alt": "Kneecap model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

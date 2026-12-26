@@ -24,6 +24,10 @@
     "bytes": 395728,
     "triangles": 76000
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-spine.webp",
+    "alt": "Spine model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

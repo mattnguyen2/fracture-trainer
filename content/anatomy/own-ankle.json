@@ -24,6 +24,10 @@
     "bytes": 58196,
     "triangles": 12000
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-ankle.webp",
+    "alt": "Ankle bones model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

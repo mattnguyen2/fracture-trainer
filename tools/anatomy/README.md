@@ -26,6 +26,6 @@ node tools/anatomy/own.mjs
 ```
 Reads the frozen files in the own-model cache, checks each against its provenance hash, and writes `content/anatomy/own-*.json` and
 `public/models/own-*.glb`. It needs no packages and changes no frozen file. Do not edit those JSON files by hand: change the script or the
-provenance and run it again. The regions are listed under `preview` in `content/anatomy/index.json` and show only when the site is built with
-`ANATOMY_PREVIEW=1` (for example `ANATOMY_PREVIEW=1 npm run dev`). To release one, move its row to `hub`, once its gates have passed.
+provenance and run it again. The regions are released: each is a row under `hub` in `content/anatomy/index.json`. To take one out, delete its row and the matching `opens` in the skeleton.
+Each needs a still picture in `public/images/anatomy`, shown without WebGL: the viewer's canvas on opening, 390 x 430 px at 2x.
 The source files are not in the repo; see section 2 of the spec.

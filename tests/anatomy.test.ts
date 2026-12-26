@@ -17,23 +17,21 @@ import {
   MAX_TRIANGLES,
   MAX_TRIANGLES_DEFAULT,
   nameOptions,
-  PREVIEW,
   regionForPack,
   resolveTap,
   shownIds,
   tapFinds,
   validateRegion,
-  WAITING,
   type AnatomyLayer,
   type AnatomyRegion,
 } from "@/lib/anatomy";
-import { loadAnatomy, loadAttribution, loadCredits, loadPacks, loadPreviewAnatomy, showsPreview } from "@/lib/content";
+import { loadAnatomy, loadAttribution, loadCredits, loadPacks } from "@/lib/content";
 
 const ROOT = join(__dirname, "..");
 const PUBLIC = join(ROOT, "public");
 const regions = loadAnatomy();
-const own = loadPreviewAnatomy();
-const every = [...regions, ...own];
+const own = regions.filter((r) => r.donor);
+const ankle = regions.find((r) => r.region === "ankle")!;
 const readJson = (f: string) => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
 const clone = (r: AnatomyRegion): AnatomyRegion => structuredClone(r);
 
@@ -57,12 +55,12 @@ function readGlb(src: string): Gltf {
 describe("content/anatomy", () => {
   it("every region passes the content checks", () => {
     expect(regions.length).toBeGreaterThan(0);
-    expect(every.flatMap(validateRegion)).toEqual([]);
+    expect(regions.flatMap(validateRegion)).toEqual([]);
   });
 
   it("the pack index, region files and packs.json agree", () => {
     const files = readdirSync(join(ROOT, "content/anatomy")).filter((f) => f !== "index.json");
-    expect(files.sort()).toEqual([...every, ...WAITING].map((r) => `${r.region}.json`).sort());
+    expect(files.sort()).toEqual(regions.map((r) => `${r.region}.json`).sort());
     const known = loadPacks().map((p) => p.id);
     for (const r of regions) {
       for (const p of r.packs) {
@@ -78,7 +76,7 @@ describe("content/anatomy", () => {
   });
 });
 
-describe.each(every.map((r) => [r.region, r] as const))("model file: %s", (_, r) => {
+describe.each(regions.map((r) => [r.region, r] as const))("model file: %s", (_, r) => {
   const gltf = readGlb(r.model.src);
   const meshNodes = gltf.nodes.filter((n) => n.mesh !== undefined);
   const byNode = new Map(r.structures.flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])));
@@ -97,42 +95,43 @@ describe.each(every.map((r) => [r.region, r] as const))("model file: %s", (_, r)
   it("is within budget, and its size and triangle count are recorded correctly", () => {
     const bytes = statSync(join(PUBLIC, r.model.src)).size;
     const tris = meshNodes.flatMap((n) => gltf.meshes[n.mesh!].primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
-    expect(bytes).toBeLessThanOrEqual(MAX_MODEL_BYTES);
-    expect(tris).toBeLessThanOrEqual(MAX_TRIANGLES);
+    if (r.region === "own-skull") expect([bytes, tris]).toEqual([577_628, 120_970]); // the master, over both limits, released by name
+    else {
+      expect(bytes).toBeLessThanOrEqual(MAX_MODEL_BYTES);
+      expect(tris).toBeLessThanOrEqual(MAX_TRIANGLES);
+    }
     const shown = shownIds(r, DEFAULT_GROUPS, false, true); // the ghost counts, though it opens hidden
     const onOpening = meshNodes.filter((n) => idOf(n) === "" || shown.has(idOf(n)));
     const openingTris = onOpening.flatMap((n) => gltf.meshes[n.mesh!].primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
-    // Over 40,000 only for our own bones that are not released: the phone frame rate test has not passed.
     if (!HEAVY.includes(r.region)) expect(openingTris).toBeLessThanOrEqual(MAX_TRIANGLES_DEFAULT);
     expect([r.model.bytes, r.model.triangles]).toEqual([bytes, tris]);
   });
 
   it("the model and the still picture share one credited ATTRIBUTION.md row", () => {
     const row = loadAttribution().find((a) => a.attributionId === r.model.attributionId);
-    expect(row?.files).toEqual([r.model.src, ...(r.fallbackImage ? [r.fallbackImage.src] : [])]);
+    expect(row?.files).toEqual([r.model.src, r.fallbackImage.src]);
     expect(row?.license).toBe(r.donor ? "All rights reserved" : "CC BY-SA 4.0");
     const credit = loadCredits()[r.model.attributionId];
     if (r.donor) expect(credit).toMatch(/Courtesy of the U\.S\. National Library of Medicine.*not reflect the most current/);
     else expect(credit).toMatch(/Z-Anatomy.*BodyParts3D/);
-    if (r.fallbackImage) expect(existsSync(join(PUBLIC, r.fallbackImage.src))).toBe(true);
-    else expect(regions).not.toContain(r); // a released region needs its still picture
+    expect(existsSync(join(PUBLIC, r.fallbackImage.src))).toBe(true);
   });
 });
 
-/** Our own regions over the 40,000 opening limit, the ribs with their cartilage included. They open on tap, in the preview only. */
-const HEAVY = ["own-pelvis-hip", "own-wrist-hand", "own-ribs-sternum", "own-spine"];
+/** Released over the 40,000 opening limit by Mathew after the phone test (specs/phone-frame-rate-test.md section 10). A new one needs its own test. */
+const HEAVY = ["own-skull", "own-pelvis-hip", "own-wrist-hand", "own-ribs-sternum", "own-spine"];
 
 describe("our own bones", () => {
   const tierC = (key: "tier" | "tierCEdge") =>
-    [...own, readJson("content/anatomy/own-skull.json") as AnatomyRegion].flatMap((r) => r.structures.filter((s) => s[key]).map((s) => s.id));
+    own.flatMap((r) => r.structures.filter((s) => s[key]).map((s) => s.id));
 
-  it("are not released: not in the hub, no case pack, hidden unless the site is built for preview", () => {
-    for (const r of own) {
-      expect(allRegions()).not.toContain(r.region);
-      expect(r.packs).toEqual([]);
-    }
-    expect(showsPreview()).toBe(false);
-    for (const id of HEAVY) expect(allRegions()).not.toContain(id);
+  it("are released: 14 regions, the skeleton first, and no case pack opens one", () => {
+    expect(own.map((r) => r.region).sort()).toEqual([
+      "own-ankle", "own-body", "own-elbow-forearm", "own-forefoot", "own-hindfoot", "own-leg", "own-patella",
+      "own-pelvis-hip", "own-ribs-sternum", "own-shoulder-arm", "own-skull", "own-spine", "own-thigh-knee", "own-wrist-hand",
+    ]);
+    expect(HUB[0].region).toBe("own-body");
+    for (const r of own) expect(r.packs).toEqual([]);
   });
 
   it("carry the gate, a donor and an owner on every file and part, and ask nothing", () => {
@@ -148,11 +147,11 @@ describe("our own bones", () => {
   });
 
   it("no other model file is ours", () => {
-    for (const r of regions) expect(readGlb(r.model.src).asset.copyright).not.toMatch(/Mathew Nguyen/);
+    for (const r of regions.filter((x) => !x.donor)) expect(readGlb(r.model.src).asset.copyright).not.toMatch(/Mathew Nguyen/);
   });
 
   it("match the frozen files: hash, donor, side and triangles", () => {
-    for (const { region } of [...PREVIEW, ...WAITING].filter((p) => p.region !== "own-body")) {
+    for (const { region } of own.filter((p) => p.region !== "own-body")) {
       const r = readJson(`content/anatomy/${region}.json`);
       const p = readJson(`tools/own-model/provenance/${region}.json`);
       expect([r.frozen.file, r.frozen.sha256]).toEqual([p.file, p.sha256]);
@@ -202,17 +201,15 @@ describe("our own bones", () => {
     delete ghost[0].certified;
   });
 
-  it("every body part opens a built region at its real size, or says why not", () => {
-    for (const o of own.flatMap((r) => r.structures.flatMap((s) => s.opens ?? []))) {
-      if (o.waiting) expect(WAITING.map((w) => w.region)).toContain(o.region);
-      else expect(own.find((r) => r.region === o.region)?.model.bytes, o.region).toBe(o.bytes);
-    }
+  it("every body part opens a released region at its real size, and between them they reach all 13", () => {
+    const opens = own.flatMap((r) => r.structures.flatMap((s) => s.opens ?? []));
+    for (const o of opens) expect(own.find((r) => r.region === o.region)?.model.bytes, o.region).toBe(o.bytes);
+    expect(new Set(opens.map((o) => o.region)).size).toBe(own.length - 1);
   });
 });
 interface AnatomyStructureRow { id: string; nodes: string[]; side: string; triangles: number }
 
 describe("foot bones and landmarks", () => {
-  const ankle = regions.find((r) => r.region === "ankle")!;
   const bones = ankle.structures.filter((s) => s.layer === "bone");
 
   it("names all 26 foot bones, both sesamoids, the tibia and the fibula, with no unnamed scenery", () => {
@@ -257,15 +254,12 @@ describe("foot bones and landmarks", () => {
 });
 
 describe("3D Identifier page", () => {
-  it("lists every built region once, and the other nine as coming soon", () => {
-    expect(HUB.flatMap((h) => h.region ?? [])).toEqual(regions.map((r) => r.region));
-    expect(HUB.filter((h) => !h.region).map((h) => h.title)).toEqual([
-      "Wrist & hand", "Hip", "Shoulder", "Knee", "Elbow & forearm", "Arm", "Thigh", "Pelvis", "Spine",
-    ]);
+  it("lists every region once", () => {
+    expect(HUB.map((h) => h.region)).toEqual(regions.map((r) => r.region));
   });
 
   it("a hub region with no case pack is still a region", () => {
-    expect(allRegions({ packs: { "ankle-weber": "ankle" }, hub: [{ title: "Ankle", region: "ankle" }, { title: "Ribs", region: "ribs" }, { title: "Hip" }] })).toEqual(["ankle", "ribs"]);
+    expect(allRegions({ packs: { "ankle-weber": "ankle" }, hub: [{ title: "Ankle", region: "ankle", blurb: "" }, { title: "Ribs", region: "ribs", blurb: "" }] })).toEqual(["ankle", "ribs"]);
   });
 
   it("three.js is only reachable through the lazily loaded viewer", () => {
@@ -280,14 +274,14 @@ describe("3D Identifier page", () => {
 describe("public/models", () => {
   it("has no leftover files and stays within the total budget", () => {
     const files = readdirSync(join(PUBLIC, "models"));
-    expect(files.map((f) => `/models/${f}`).sort()).toEqual(every.map((r) => r.model.src).sort());
+    expect(files.map((f) => `/models/${f}`).sort()).toEqual(regions.map((r) => r.model.src).sort());
     expect(files.reduce((n, f) => n + statSync(join(PUBLIC, "models", f)).size, 0)).toBeLessThanOrEqual(MAX_ALL_MODELS_BYTES);
   });
 });
 
 describe("validateRegion catches", () => {
   const broken = (change: (r: AnatomyRegion) => void) => {
-    const r = clone(regions[0]);
+    const r = clone(ankle);
     change(r);
     return validateRegion(r).join("\n");
   };
@@ -347,7 +341,7 @@ describe("taps", () => {
     expect(resolveTap([], layer)).toBeNull();
   });
 
-  const get = (id: string) => regions[0].structures.find((s) => s.id === id)!;
+  const get = (id: string) => ankle.structures.find((s) => s.id === id)!;
   it("Find it forgives a fingertip on a nerve, a little on a ligament, only a direct hit or empty space beside a bone", () => {
     expect(tapFinds(get("little-toe-distal-phalanx"), at(["little-toe-distal-phalanx", 8], ["little-toe-middle-phalanx", 16]))).toBe(true);
     expect(tapFinds(get("sural-nerve"), at(["calcaneus", 0], ["sural-nerve", 22]))).toBe(true);
@@ -360,9 +354,9 @@ describe("taps", () => {
 
 describe("nameOptions", () => {
   it("gives the target and 3 different reviewed-layer structures from its layer", () => {
-    for (const s of regions[0].structures.filter((x) => !isUnreviewed(x))) {
+    for (const s of ankle.structures.filter((x) => !isUnreviewed(x))) {
       for (const seed of [0, 0.3, 0.6, 0.999]) {
-        const o = nameOptions(regions[0], s.id, () => seed);
+        const o = nameOptions(ankle, s.id, () => seed);
         expect(o).toHaveLength(4);
         expect(new Set(o.map((x) => x.id)).size).toBe(4);
         expect(o.map((x) => x.id)).toContain(s.id);
@@ -370,5 +364,5 @@ describe("nameOptions", () => {
       }
     }
   });
-  it("offers nothing for an unreviewed part", () => expect(nameOptions(regions[0], "sural-nerve", () => 0)).toEqual([]));
+  it("offers nothing for an unreviewed part", () => expect(nameOptions(ankle, "sural-nerve", () => 0)).toEqual([]));
 });

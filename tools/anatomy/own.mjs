@@ -87,7 +87,7 @@ const REGIONS = [
   { id: "own-wrist-hand", title: "Wrist and hand", turned: true, credit: 11, note: "Right hand with the fingers bent, as she lay. Not a flat hand." },
   { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, adds: "own-rib-cartilage", note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor." },
   { id: "own-spine", title: "Spine", credit: 13, note: "All 24 vertebrae, as he lay on the scan table. The curves are not those of a standing spine." },
-  { id: "own-skull", title: "Skull", waiting: "Detailed skull is not ready yet.", note: "Skull, jaw and hyoid as scanned, with the jaw open." },
+  { id: "own-skull", title: "Skull", credit: 15, note: "Skull, jaw and hyoid as scanned, with the jaw open." },
 ];
 
 /** GLB header JSON, and each mesh node's triangles and box in metres. Handles the quantized app copies. */
@@ -135,6 +135,8 @@ function writeModel(region, bytes) {
   writeFileSync(join(dir, file), bytes);
   return `/models/${file}`;
 }
+/** Shown without WebGL: the viewer's canvas on opening, 390 x 430 px at 2x. Take it again when the model or its first view changes. */
+const still = (id, title) => ({ src: `/images/anatomy/${id}.webp`, alt: `${title} model, seen from the front.` });
 const save = (region) => writeFileSync(join(ROOT, "content/anatomy", `${region.region}.json`), JSON.stringify(region, null, 2) + "\n");
 
 function variantOf(id, size) {
@@ -205,11 +207,6 @@ for (const r of REGIONS) {
     unsourced: [`Tier A or B: not recorded for any bone here (${untiered.length} without a tier).`, "Teaching lines and a source for each bone's name: none recorded."],
   };
   const tail = { context: [], structures, quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }] };
-  if (r.waiting) {
-    save({ ...region, waiting: r.waiting, ...tail });
-    built[r.id] = { structures };
-    continue;
-  }
   const app = files[1] ? await joined(files.map((f) => f.bytes)) : readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
   const nodes = readGlb(app).nodes;
   for (const n of nodes) {
@@ -221,7 +218,7 @@ for (const r of REGIONS) {
   const views = viewsFor(box, r);
   for (const s of structures) s.view = bestView(views, middle(nodes.find((n) => n.name === s.nodes[0]).box), box);
   const model = { src: writeModel(r.id, app), attributionId: `attr-3d-${String(r.credit).padStart(2, "0")}`, bytes: app.length, triangles: region.frozen.triangles };
-  save({ ...region, model, views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
+  save({ ...region, model, fallbackImage: still(r.id, r.title), views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
   built[r.id] = { model, structures };
 }
 
@@ -235,7 +232,7 @@ const structures = light.nodes.filter((n) => n.tappable).map((n) => {
     const held = built[region].structures.map((s) => s.id);
     if (!n.bones.some((b) => held.includes(b))) fail(`${n.name}: none of its bones are in ${region}`);
     const r = REGIONS.find((x) => x.id === region);
-    return { region, title: r.title, ...(r.waiting ? { waiting: r.waiting } : { bytes: built[region].model.bytes }) };
+    return { region, title: r.title, bytes: built[region].model.bytes };
   });
   const uncertain = [...n.tierC.map((b) => built[opens.map((o) => o.region).find((o) => built[o].structures.some((s) => s.id === b))].structures.find((s) => s.id === b).name)];
   return {
@@ -256,10 +253,11 @@ save({
   frozen: { file: light.file.name, sha256: light.file.sha256, triangles: light.triangles.drawn, provenance: "tools/own-model/light-body.json" },
   unsourced: ["Teaching lines and a source for each bone's name: none recorded."],
   model: { src: writeModel("own-body", lightBytes), attributionId: "attr-3d-14", bytes: lightBytes.length, triangles: light.triangles.drawn },
+  fallbackImage: still("own-body", "Skeleton"),
   zoom: [0.3, 3.6],
   views: [cam("front", "Front", 0, 3), cam("right", "Right side", -3, 0), cam("back", "Back", 0, -3), cam("left", "Left side", 3, 0)],
   context: light.nodes.filter((n) => !n.tappable).map((n) => n.name),
   structures, quiz: [],
   sources: ["Female", "Male"].map((d) => ({ label: `NLM Visible Human ${d}`, url: `https://data.lhncbc.nlm.nih.gov/public/Visible-Human/${d}-Images/` })),
 });
-for (const [id, b] of Object.entries(built)) console.log(id, b.structures.length, "parts", b.model ? `${b.model.triangles} triangles, ${b.model.bytes} bytes, ${b.model.src}` : "no app copy");
+for (const [id, b] of Object.entries(built)) console.log(id, b.structures.length, "parts", `${b.model.triangles} triangles, ${b.model.bytes} bytes, ${b.model.src}`);

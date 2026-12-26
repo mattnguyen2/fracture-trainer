@@ -24,6 +24,10 @@
     "bytes": 81552,
     "triangles": 17998
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-thigh-knee.webp",
+    "alt": "Thigh and knee model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

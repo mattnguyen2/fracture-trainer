@@ -32,6 +32,10 @@
     "bytes": 351236,
     "triangles": 70398
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-ribs-sternum.webp",
+    "alt": "Ribs and sternum model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

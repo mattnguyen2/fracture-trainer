@@ -169,6 +169,7 @@ three.js. Log it in DECISIONS.md when added.
 - Region pack: 400 KB or less. All regions: about 5 MB or less (approved 2026-12-21, was 3 MB).
 - No 3D code or model in the first load of any page. Import it on tap.
 - 40,000 triangles or fewer visible by default, 80,000 with every layer on; pixel ratio capped at 2.
+  Five regions of our own bones were released over these limits by name on 2026-12-25 (DECISIONS.md). The skull is also over 400 KB.
 - Draw only on change (no constant animation loop). Free GPU memory on close.
 - Target, to be measured on a mid-range Android and an iPhone: 30 fps while rotating.
 

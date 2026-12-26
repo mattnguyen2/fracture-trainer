@@ -24,6 +24,10 @@
     "bytes": 371060,
     "triangles": 70394
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-wrist-hand.webp",
+    "alt": "Wrist and hand model, seen from the front."
+  },
   "views": [
     {
       "id": "front",

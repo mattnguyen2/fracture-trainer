@@ -291,11 +291,9 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
 
         {status === "no-webgl" && region && (
           <figure className="px-4 pt-3">
-            {region.fallbackImage && (
-              <Image src={region.fallbackImage.src} alt={region.fallbackImage.alt} width={780} height={860} unoptimized className="w-full rounded-2xl" />
-            )}
+            <Image src={region.fallbackImage.src} alt={region.fallbackImage.alt} width={780} height={860} unoptimized className="w-full rounded-2xl" />
             <figcaption className="mt-2 text-sm text-muted">
-              This browser cannot show 3D, so here is {region.fallbackImage ? "a still picture and the list" : "the list"}.
+              This browser cannot show 3D, so here is a still picture and the list.
             </figcaption>
           </figure>
         )}

@@ -13,7 +13,7 @@ const tierNote = (s: AnatomyStructure) =>
     .filter(Boolean)
     .join(" ");
 
-export function ModelNotes({ region }: { region: Omit<AnatomyRegion, "model"> }) {
+export function ModelNotes({ region }: { region: AnatomyRegion }) {
   const unreviewed = region.structures.filter(isUnreviewed);
   const noted = region.structures.map((s) => ({ s, note: tierNote(s) })).filter((x) => x.note);
   return (

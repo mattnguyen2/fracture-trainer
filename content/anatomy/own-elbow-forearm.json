@@ -24,6 +24,10 @@
     "bytes": 73056,
     "triangles": 16000
   },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-elbow-forearm.webp",
+    "alt": "Elbow and forearm model, seen from the front."
+  },
   "views": [
     {
       "id": "front",
