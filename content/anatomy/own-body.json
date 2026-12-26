@@ -3,25 +3,26 @@
   "title": "Skeleton",
   "packs": [],
   "reviewStatus": "pending",
-  "note": "Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg and ribs are mirrored. Not here: rib cartilage, her own spine, and the kneecaps. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "note": "Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg, ribs and rib cartilage are mirrored. Rib cartilage is simplified: do not judge its shape or thickness. Not here: her own spine. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "The mirrored left rib cartilage is trimmed where it met the sternum or the right side.",
   "donor": {
     "id": "Visible Human Female",
     "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
   },
   "frozen": {
-    "file": "light-body.b4f99c2463.glb",
-    "sha256": "b4f99c2463d7f16405013260730a93aa625f257cdb67ac98cc7e355ff43f07f7",
-    "triangles": 37596,
+    "file": "light-body.1cecb24704.glb",
+    "sha256": "1cecb24704328b94b946e3624994b34b59f8eb80c0ac4c2e0a7309f8b5ec7046",
+    "triangles": 39970,
     "provenance": "tools/own-model/light-body.json"
   },
   "unsourced": [
     "Teaching lines and a source for each bone's name: none recorded."
   ],
   "model": {
-    "src": "/models/own-body.b4f99c2463.glb",
+    "src": "/models/own-body.1cecb24704.glb",
     "attributionId": "attr-3d-14",
-    "bytes": 152452,
-    "triangles": 37596
+    "bytes": 167928,
+    "triangles": 39970
   },
   "zoom": [
     0.3,
@@ -145,7 +146,7 @@
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 271772
+          "bytes": 351236
         }
       ],
       "sources": [
@@ -168,7 +169,7 @@
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 271772
+          "bytes": 351236
         }
       ],
       "sources": [
@@ -186,13 +187,59 @@
       ],
       "triangles": 2840,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "holdsTierC": "Holds parts that are Explore only: Rib 11.",
       "opens": [
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 271772
+          "bytes": 351236
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib-cartilage",
+      "name": "Rib cartilage",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "rib-cartilage"
+      ],
+      "triangles": 976,
+      "holdsTierC": "Holds parts that are Explore only: Rib cartilage 1, Rib cartilage 4, Rib cartilage 6, Rib cartilage 7, Rib cartilage 8, Rib cartilage 9, Rib cartilage 10.",
+      "opens": [
+        {
+          "region": "own-ribs-sternum",
+          "title": "Ribs and sternum",
+          "bytes": 351236
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib-cartilage-left",
+      "name": "Rib cartilage, left",
+      "layer": "cartilage",
+      "view": "left",
+      "nodes": [
+        "rib-cartilage-left"
+      ],
+      "triangles": 978,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
+      "holdsTierC": "Holds parts that are Explore only: Rib cartilage 1, Rib cartilage 4, Rib cartilage 6, Rib cartilage 7, Rib cartilage 8, Rib cartilage 9, Rib cartilage 10.",
+      "opens": [
+        {
+          "region": "own-ribs-sternum",
+          "title": "Ribs and sternum",
+          "bytes": 351236
         }
       ],
       "sources": [
@@ -232,7 +279,7 @@
       ],
       "triangles": 340,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-shoulder-arm",
@@ -277,7 +324,7 @@
       ],
       "triangles": 850,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-shoulder-arm",
@@ -322,7 +369,7 @@
       ],
       "triangles": 640,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-shoulder-arm",
@@ -367,7 +414,7 @@
       ],
       "triangles": 460,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-elbow-forearm",
@@ -412,7 +459,7 @@
       ],
       "triangles": 460,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-elbow-forearm",
@@ -457,7 +504,7 @@
       ],
       "triangles": 3276,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-wrist-hand",
@@ -565,12 +612,57 @@
       ],
       "triangles": 840,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-thigh-knee",
           "title": "Thigh and knee",
           "bytes": 81552
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "patella",
+      "name": "Kneecap",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "patella"
+      ],
+      "triangles": 210,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-patella",
+          "title": "Kneecap",
+          "bytes": 20532
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "patella-left",
+      "name": "Kneecap, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "patella-left"
+      ],
+      "triangles": 210,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-patella",
+          "title": "Kneecap",
+          "bytes": 20532
         }
       ],
       "sources": [
@@ -610,7 +702,7 @@
       ],
       "triangles": 640,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-leg",
@@ -655,7 +747,7 @@
       ],
       "triangles": 360,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
         {
           "region": "own-leg",
@@ -711,7 +803,7 @@
       ],
       "triangles": 2776,
       "side": "left",
-      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "holdsTierC": "Holds parts that are Explore only: Third toe middle phalanx, Third toe distal phalanx, Fourth toe middle phalanx, Fourth toe distal phalanx.",
       "opens": [
         {

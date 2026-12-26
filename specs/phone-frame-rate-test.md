@@ -16,10 +16,10 @@ The page is marked TEST ONLY. It lives in the cache, not in the repo or the app,
 
 | Model | Triangles | Parts | Why |
 |---|---|---|---|
-| 1. Light body | 37,596 | 30 | **Gate.** Opening view, mirrored left side and trimmed ghost included |
+| 1. Light body | 39,970 | 34 | **Gate.** Opening view with left side, kneecaps, rib cartilage and trimmed ghost |
 | 2. Spine | 76,000 | 24 | **Gate.** Heaviest region that exists |
 | 3. Skull master | 120,970 | 25 | Information. Heavier than the 80,000 copy, which is not made yet |
-| 4. Everything at once | 424,358 | 108 | Information. Her bones in full detail. The design never draws this |
+| 4. Everything at once | 442,356 | 119 | Information. Her bones in full detail. The design never draws this |
 
 - It runs the app's own `src/lib/anatomyScene.ts` and three.js: same lights, materials, tap code and pixel ratio cap of 2. The only difference is the zoom limits, 0.08 to 3.6 m for every model, so the body fits.
 - The build stops if a triangle count or a source hash is not the recorded one.
@@ -65,22 +65,12 @@ No developer tools are needed. The page times every frame that drew something an
 - **Not a valid run:** the page refuses to start if an empty page draws under 55 per second. The usual cause is Low Power Mode.
 - **The gate needs both phones.** An iPhone 17 Pro is far faster than a mid-range Android, so its pass says little about the Android. A fail on the iPhone does settle it: stop there.
 
-## 6. Rebuilds owed before the real test
+## 6. Rebuilds: done 2026-12-25
 
-A run today is a **rehearsal** for the light body. The spine, skull and everything-at-once numbers are useful now.
+The page now holds the rebuilt light body, `light-body.1cecb24704.glb`: both kneecaps, rib cartilage on both sides with the left trimmed, ghost trim rerun. **A run today is the real test,** no longer a rehearsal. The app's unreleased preview uses the same file.
 
-| Owed | State | What it needs |
-|---|---|---|
-| **Patella in the light body** | Frozen, 4,000 triangles, not included | Add it to `assemble.py` (leg frame) and `light.py` (mirrored on the hip plane), and to the mirrored list in `tests/lightBody.test.ts` |
-| **Rib cartilage in the light body** | Frozen 2026-12-25, 13,998 triangles, right side, not included | Add it to the same places (chest frame, mirrored on the chest plane). The mirrored left side cuts into the sternum, so trim it first |
-| **Ghost trim** | In today's file: 8 vertebrae left | Runs again inside `light.py`. It must test the patella and cartilage as hers too |
-| **Assembly totals** | 424,358 | Rerun `assemble.py` first. With the patella and the right cartilage it becomes 442,356 |
-
-- **It is a tight fit.** The light body must stay under 40,000, so 2,403 triangles are left. The cartilage is estimated at 1,980 for both sides (`tools/own-model/README.md`), which leaves 423 for two kneecaps, about 210 each. If they do not fit, simplify other light bones. Do not raise the limit.
-- Order: trim the left cartilage, then `assemble.py`, `light.py`, tests, `start.sh`. The page picks up the new files by itself.
-- After the rebuild, only model 1 and the swap test must be repeated, as long as the spine file and the app's scene code have not changed.
-- **In the app too:** the unreleased preview being built in the app uses today's light body, so its body file must be replaced as well.
-- **Not owed for this test:** the thigh and knee region with its patella (21,998). The rib cartilage is for the body view only, so the ribs region stays at 56,400.
+- 39,970 triangles of 40,000. The next addition to the body view needs a cut elsewhere, then a new run of model 1 and the swap test.
+- **The ribs region in the app grew to 70,398** with its cartilage. It is still lighter than the spine, so it is not a model of its own here.
 
 ## 7. What the test settles
 
@@ -92,14 +82,14 @@ A run today is a **rehearsal** for the light body. The spine, skull and everythi
 | **Skull copy of 80,000** | Make it. If the 120,970 master also passes, speed is settled. If not, the finished copy must be tested itself | Do not make it at 80,000. Pick a smaller count from the numbers |
 | **Ligament and cartilage budgets** | See below | They stay inside 40,000 on opening |
 
-**Ligaments and cartilage.** Today's rule gives 80,000 on opening to **bones only**. A region with any other layer keeps 40,000 on opening and 80,000 with everything on. Rib cartilage is not bone. In the light body that changes nothing, because the total stays under 40,000. In a detailed region it would: the ribs (56,400) could not open in full with cartilage showing. The test can support a change, but Mathew has to make it.
+**Ligaments and cartilage.** Today's rule gives 80,000 on opening to **bones only**. A region with any other layer keeps 40,000 on opening and 80,000 with everything on. Rib cartilage is not bone. In the light body that changes nothing, because the total stays under 40,000. In a detailed region it does: the ribs (70,398 with cartilage) cannot open in full under that rule. The test can support a change, but Mathew has to make it.
 If he does, 76,000 is the tested ceiling for everything drawn at once. Room left under it:
 
 | Region | Bones now | Room for ligaments and cartilage |
 |---|---|---|
 | Hand | 70,394 | 5,606 |
 | Ankle, foot and leg | 66,598 | 9,402 |
-| Ribs and sternum | 56,400 | 19,600 |
+| Ribs and sternum | 56,400 | 19,600, of which rib cartilage now takes 13,998 |
 | Pelvis and hip | 52,998 | 23,002 |
 | Thigh and knee, with patella | 21,998 | 54,002 |
 

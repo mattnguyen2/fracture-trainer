@@ -13,8 +13,8 @@ from forefoot import read_frozen
 from pelvis import frozen_femur
 from pose import normals, signed
 
-LEG = ["ankle", "hindfoot", "forefoot", "leg", "thigh-knee", "pelvis-hip", "shoulder-arm", "elbow-forearm", "wrist-hand"]
-CHEST = ["ribs-sternum", "skull"]
+LEG = ["ankle", "hindfoot", "forefoot", "leg", "patella", "thigh-knee", "pelvis-hip", "shoulder-arm", "elbow-forearm", "wrist-hand"]
+CHEST = ["ribs-sternum", "rib-cartilage", "skull"]
 TWICE = {"ankle": ["tibia", "fibula"], "thigh-knee": ["proximal-tibia"], "pelvis-hip": ["proximal-femur"]}  # the same bone is whole in another file
 OUT = os.path.join(CACHE, "assembly")
 conf = lambda r: json.load(open(os.path.join(HERE, r + ".json")))

@@ -2,7 +2,8 @@
   "region": "own-pelvis-hip",
   "title": "Pelvis and hip",
   "packs": [],
-  "note": "Both hip bones are from the scan. Turned and tilted as she lay, not a level standing pelvis. Where the wall of the sacrum is too thin to see, its surface is a best estimate. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "note": "Both hip bones are from the scan. Turned and tilted as she lay, not a level standing pelvis. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "Where the wall of the sacrum is too thin to see, its surface is a best estimate.",
   "reviewStatus": "pending",
   "donor": {
     "id": "Visible Human Female",

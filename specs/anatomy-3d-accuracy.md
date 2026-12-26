@@ -1,5 +1,7 @@
 # 3D anatomy, whole body: accuracy, sources and rollout (2026-12-21)
 
+**Update 2026-12-25 (Mathew):** the reviewer gate is dropped. "Unreviewed" marks and review wording are on the credits page only. Parts no expert has checked stay out of the games. This replaces the marking rule in section 10.
+
 Research only. No app code, model or dependency was added. Extends `specs/anatomy-3d.md` from the
 ankle pilot (branch `anatomy-ankle-pilot`) to the whole body. Where the two differ, see section 9.
 

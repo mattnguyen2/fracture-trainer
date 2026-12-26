@@ -26,7 +26,7 @@ export default function AnatomyHub() {
           <h1 className="text-2xl font-semibold">3D Identifier</h1>
         </SharedTarget>
         <p className="mt-1 text-muted">
-          Turn a model, tap its parts, then test yourself. A teaching model under review, not an exact copy of anyone. Practice only; nothing is recorded.
+          Turn a model, tap its parts, then test yourself. A teaching model, not an exact copy of anyone. Practice only; nothing is recorded.
         </p>
       </header>
       {HUB.map((h) => {
@@ -49,7 +49,7 @@ export default function AnatomyHub() {
               <section key={p.region} aria-label={p.title} className="rounded-2xl border border-line bg-surface p-4">
                 <h3 className="text-lg font-semibold">{p.title}</h3>
                 <p className="mt-1 mb-3 text-sm leading-snug text-muted">
-                  {r.donor!.label} {formatSize(r.model.bytes)}.
+                  {formatSize(r.model.bytes)}
                 </p>
                 <RegionModes region={r.region} credits={previewCredits} exploreOnly={r.quiz.length === 0} />
               </section>

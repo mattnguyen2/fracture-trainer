@@ -1,6 +1,7 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
-Nothing is released. **Update 2026-12-25, preview:** the regions and the body view are in the app behind `ANATOMY_PREVIEW=1`. The ghost is now off by default, and every own part is Unreviewed and out of games (DECISIONS.md 2026-12-25). Those two replace what sections 4 to 6 say.
+Nothing is released. **Update 2026-12-25, light body rebuilt:** section 16 replaces the sizes, the overlap counts and "no patella, no rib cartilage" in sections 1, 7, 8, 13 and 14. **Labels moved:** donor, tier, variant, drawn and review labels show on the credits page only (`/attribution`, section 16). This replaces the "Text shown" table in section 4, the evidence sheet page, and "Explore only" on cards in section 5.
+**Update 2026-12-25, preview:** the regions and the body view are in the app behind `ANATOMY_PREVIEW=1`. The ghost is now off by default, and every own part is Unreviewed and out of games (DECISIONS.md 2026-12-25). Those two replace what sections 4 to 6 say.
 **Update 2026-12-25, last:** the ghost trim now covers all her bones, so 8 of his 24 vertebrae are left (section 14).
 **Update 2026-12-25, later:** the ghost is trimmed and the light body is built, both outside the app (section 14). How a tap swaps in a detailed region is designed in section 15. **The phone frame rate test is still the shipping gate, and it has not been run.**
 **Update 2026-12-25:** the matrix is confirmed and the whole skeleton is assembled and checked outside the app (section 13). It cannot ship yet: the blockers are listed there.
@@ -572,3 +573,31 @@ Region views keep today's limits.
 - **It fits, with nothing to spare:** 80,000 alone is exactly the limit, which is why the light body is hidden first. About 389 KB against the 400 KB file limit.
 - **Before it goes in:** the gap step and a full `skullqa.py` pass (section 8), with the count at 80,000 or less.
 - **If a phone cannot hold 30 fps at 80,000,** make a smaller copy and measure its loss again. The swap stays the same.
+
+## 16. Light body with kneecaps and rib cartilage, 2026-12-25 [measured]
+
+File: `light-body.1cecb24704.glb`, 167,928 bytes (164 KB), 34 draw calls. Same script, same checks, all numbers in `tools/own-model/light-body.json`. The body assembly was rerun first: 442,356 triangles in 119 of her bones and cartilages, no overlap.
+
+| | Triangles |
+|---|---|
+| Right side and middle | 23,602 |
+| Left side | 14,670 |
+| Ghost, 8 vertebrae | 1,698 |
+| **Drawn** | **39,970, limit 40,000** |
+
+- **30 triangles are left.** Anything added to the body view now needs something else simplified. No bone was simplified harder for this build.
+- **Added:** kneecap 210 a side, mirrored on the hip plane. Rib cartilage 1,954 for both sides.
+- **Loss of the new parts:** kneecap 0.34 mm on average, 1.94 worst. Rib cartilage 0.56 on average, 3.62 worst (left cartilage 7). Every other region is as in section 14, except ribs and sternum: 0.54 on average, 3.55 worst (sternal body).
+- **Ghost trim rerun** against the kneecaps and cartilage too: same 16 hidden, same 8 left.
+
+**Left rib cartilage is a trimmed mesh of its own,** not a mirrored copy of the right. Everything within 0.5 mm of the sternum or the right cartilage, or past the midline, is taken off. The right side is untouched.
+- Trimmed: 1 and 3 to 8, by 1 to 9% of their volume. Cartilage 8 reached 6.2 mm past the midline plane and 7 reached 1.8. Untouched: 2, 9 and 10.
+- After the trim, left cartilages 1 to 7 sit 0.08 to 0.40 mm from the sternum, so it is held on both sides.
+
+**Overlaps:** none, tested on the packed file: 561 pairs of parts, no crossing triangles, no corner of one inside another. Skull plates still touch along seams inside one part (17 pairs).
+
+**Tier C:** cartilages 1, 8, 9 and 10 are drawn. 4, 6 and 7 are traced but treated as Tier C (Mathew). All cartilage stays out of games.
+
+**Ribs region** now holds the ten right cartilages: 70,398 triangles, 351,236 bytes. The 80,000 opening allowance was for bones only, so releasing it with cartilage needs Mathew's word as well as the phone test.
+
+**Text in view now:** the region's pose note, "Mirrored from the right" on mirrored parts, the cartilage caption, and the ghost's label while it is on. A link in the viewer's footer leads to the credits.

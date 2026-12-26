@@ -10,6 +10,7 @@ import {
   allRegions,
   DEFAULT_GROUPS,
   HUB,
+  inGames,
   isUnreviewed,
   MAX_ALL_MODELS_BYTES,
   MAX_MODEL_BYTES,
@@ -118,7 +119,7 @@ describe.each(every.map((r) => [r.region, r] as const))("model file: %s", (_, r)
   });
 });
 
-/** Our own regions over the 40,000 opening limit. They open on tap, in the preview only. */
+/** Our own regions over the 40,000 opening limit, the ribs with their cartilage included. They open on tap, in the preview only. */
 const HEAVY = ["own-pelvis-hip", "own-wrist-hand", "own-ribs-sternum", "own-spine"];
 
 describe("our own bones", () => {
@@ -155,10 +156,16 @@ describe("our own bones", () => {
       const r = readJson(`content/anatomy/${region}.json`);
       const p = readJson(`tools/own-model/provenance/${region}.json`);
       expect([r.frozen.file, r.frozen.sha256]).toEqual([p.file, p.sha256]);
+      const more = (r.frozen.with ?? []).map((w: { file: string; sha256: string; provenance: string }) => {
+        const q = readJson(w.provenance);
+        expect([w.file, w.sha256]).toEqual([q.file, q.sha256]);
+        return q;
+      });
+      expect(more).toHaveLength(region === "own-ribs-sternum" ? 1 : 0);
       expect(p.source.donor).toContain(r.donor.id);
       type Bone = { id: string; node: string; side: string };
       expect(r.structures.map((s: AnatomyStructureRow) => [s.id, s.nodes[0], s.side, s.triangles])).toEqual(
-        p.bones.map((b: Bone) => [b.id, b.node, b.side, p.qa.bones[b.id].triangles]),
+        [p, ...more].flatMap((m) => m.bones.map((b: Bone) => [b.id, b.node, b.side, m.qa.bones[b.id].triangles])),
       );
     }
   });
@@ -169,6 +176,19 @@ describe("our own bones", () => {
     expect(tierC("tierCEdge").sort()).toEqual([...light.tierCEdge].sort());
     const variants = own.flatMap((r) => r.structures.filter((s) => s.variant).map((s) => s.id));
     expect(variants.sort()).toEqual(["calcaneus", "cuboid", "medial-cuneiform", "talus"]);
+  });
+
+  it("rib cartilage shows with the bones, never in a game, even once certified", () => {
+    for (const id of ["own-body", "own-ribs-sternum"]) {
+      const r = clone(own.find((x) => x.region === id)!);
+      const cartilage = r.structures.filter((s) => s.layer === "cartilage");
+      expect(cartilage).toHaveLength(id === "own-body" ? 2 : 10);
+      for (const s of cartilage) {
+        expect(shownIds(r, DEFAULT_GROUPS, false).has(s.id)).toBe(true);
+        expect(inGames({ ...s, tier: undefined, certified: { by: "x", date: "x" } })).toBe(false);
+      }
+      expect(r.note).not.toMatch(/not shown|end in air|not here: rib/i);
+    }
   });
 
   it("the body opens with the male ghost off, and never shows it in a game", () => {

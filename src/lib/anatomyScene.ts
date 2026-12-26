@@ -22,6 +22,7 @@ import type { AnatomyLayer, AnatomyRegion, Tap } from "./anatomy";
 
 const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ghost", number> = {
   bone: 0xe8dcc0,
+  cartilage: 0x9db4c0,
   landmark: 0xff8a70,
   ligament: 0x4fd1b5,
   nerve: 0xfacc15,

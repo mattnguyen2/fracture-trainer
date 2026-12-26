@@ -29,7 +29,7 @@ describe("light body", () => {
   });
 
   it("labels every mirrored bone and never mirrors the ghost, the skull or the real left hip bone", () => {
-    expect(left.map((n) => n.target).sort()).toEqual(["clavicle", "femur", "fibula", "foot", "hand", "humerus", "radius", "ribs", "scapula", "tibia", "ulna"]);
+    expect(left.map((n) => n.target).sort()).toEqual(["clavicle", "femur", "fibula", "foot", "hand", "humerus", "patella", "radius", "rib-cartilage", "ribs", "scapula", "tibia", "ulna"]);
     for (const n of left) {
       expect(n.label).toContain("Mirrored from the right");
       expect(n.side).toBe("left");
@@ -54,10 +54,25 @@ describe("light body", () => {
     for (const plane of ["hip", "chest"]) expect(body.mirror.fullDetailCheck[plane].overlaps).toEqual({});
   });
 
+  it("trims the left rib cartilage clear of the sternum and the midline, and holds the sternum on both sides", () => {
+    const t = body.cartilageTrim;
+    expect(Object.keys(t.trimmed)).toEqual([1, 3, 4, 5, 6, 7, 8].map((n) => `cartilage${n}`));
+    expect(t.untouched).toEqual(["cartilage2", "cartilage9", "cartilage10"]);
+    expect(t.overlaps).toEqual({});
+    expect(t.nearestToMidlineMm).toBeGreaterThan(0);
+    for (const gap of Object.values<number>(t.sternumGapMm)) {
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThan(1);
+    }
+    const cartilage = nodes.filter((n) => n.target === "rib-cartilage");
+    expect(cartilage.map((n) => n.name)).toEqual(["rib-cartilage", "rib-cartilage-left"]);
+    for (const n of cartilage) expect(n.bones).toHaveLength(10);
+  });
+
   it("keeps every Tier C bone Tier C, on both sides", () => {
     // specs/full-skeleton-view.md section 5. Removing a bone here must be deliberate.
     const whole = ["t5", "t6", "rib11", "third-toe-middle-phalanx", "third-toe-distal-phalanx", "fourth-toe-middle-phalanx", "fourth-toe-distal-phalanx",
-      "ethmoid", "lacrimal-right", "lacrimal-left", "concha-right", "concha-left", "vomer"];
+      "ethmoid", "lacrimal-right", "lacrimal-left", "concha-right", "concha-left", "vomer", "cartilage1", "cartilage4", "cartilage6", "cartilage7", "cartilage8", "cartilage9", "cartilage10"];
     const edge = ["trapezoid", "metacarpal-2", "finger-5-middle-phalanx", "finger-5-distal-phalanx", "palatine-right", "palatine-left"];
     for (const n of nodes) {
       expect(n.tierC).toEqual(n.bones.filter((b) => whole.includes(b)));
@@ -70,7 +85,7 @@ describe("light body", () => {
   });
 
   it("was built from the frozen files", () => {
-    const regions = ["ankle", "hindfoot", "forefoot", "leg", "thigh-knee", "pelvis-hip", "shoulder-arm", "elbow-forearm", "wrist-hand", "ribs-sternum", "skull", "spine"];
+    const regions = ["ankle", "hindfoot", "forefoot", "leg", "patella", "thigh-knee", "pelvis-hip", "shoulder-arm", "elbow-forearm", "wrist-hand", "ribs-sternum", "rib-cartilage", "skull", "spine"];
     const want = Object.fromEntries(regions.map((r) => read(`provenance/own-${r}.json`)).map((m) => [m.file, m.sha256]));
     expect(body.frozen).toEqual(want);
   });

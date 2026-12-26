@@ -1,10 +1,11 @@
 """Light body for the full-skeleton view (specs/full-skeleton-view.md section 14): trims the male ghost, mirrors the left side, simplifies every bone and checks the result.
 Run: step.sh pelvis-hip light.py after assemble.py, then light.py render for pictures. Frozen files are only read. The GLB goes to the cache's assembly/ folder, the numbers to light-body.json here.
 Triangle limit: everything drawn counts, so the mirrored left side and the ghost are inside it."""
-import json, os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 import numpy as np
+import scipy.ndimage as nd
 import vtk
 from scipy.optimize import least_squares
 from scipy.sparse import coo_matrix
@@ -15,10 +16,11 @@ import qa
 from assemble import CHEST, LEG, OUT, TWICE, between, pair, slice_reader
 from common import CACHE, HERE, sha_file
 from forefoot import read_frozen
-from mesh import poly
+from mesh import arrays, poly, run, volume, volume_sign
 from pose import normals
 
 LIMIT = 40000
+TRIM_GAP = 0.5  # mm the trimmed left cartilage keeps from the sternum and the right cartilage: the same gap the frozen right side was built with
 # target: (label, region it opens, bones, triangles for one side, mirrored on which plane). Exact names, or a prefix ending in *.
 T = {
     "cranium": ("Cranium", "skull", None, 3900, None),  # None: every skull piece no other target takes
@@ -26,6 +28,7 @@ T = {
     "hyoid": ("Hyoid", "skull", ["hyoid-*"], 200, None),  # drawn, not a tap target
     "sternum": ("Sternum", "ribs-sternum", ["manubrium", "sternal-body"], 440, None),
     "ribs": ("Ribs", "ribs-sternum", ["rib*"], 2850, "chest"),
+    "rib-cartilage": ("Rib cartilage", "ribs-sternum", ["cartilage*"], 990, None),  # its left side is a trimmed mesh of its own, see trim()
     "clavicle": ("Clavicle", "shoulder-arm", ["clavicle"], 340, "chest"),
     "scapula": ("Scapula", "shoulder-arm", ["scapula"], 850, "chest"),
     "humerus": ("Humerus", "shoulder-arm", ["humerus"], 640, "chest"),
@@ -36,16 +39,18 @@ T = {
     "hip-bone-left": ("Left hip bone", "pelvis-hip", ["left-hip-bone"], 1000, None),
     "sacrum": ("Sacrum and coccyx", "pelvis-hip", ["sacrum", "coccyx"], 900, None),
     "femur": ("Femur", "thigh-knee", ["femur"], 840, "hip"),
+    "patella": ("Kneecap", "patella", ["patella"], 210, "hip"),
     "tibia": ("Tibia", "leg", ["tibia"], 640, "hip"),
     "fibula": ("Fibula", "leg", ["fibula"], 360, "hip"),
     "foot": ("Foot", "leg", None, 2800, "hip"),
     "spine": ("Spine", "spine", None, 1700, None),  # for the few vertebrae the trim leaves, about 200 each
 }
 HIDE = ["c3"]  # Mathew, 2026-12-25: it clears the hyoid by 0.09 mm but would float alone, so it goes with its neighbours
-HOME = {"cranium": ["skull"], "hand": ["wrist-hand"], "foot": ["ankle", "hindfoot", "forefoot"], "spine": ["spine"]}
+HOME = {"cranium": ["skull"], "rib-cartilage": ["rib-cartilage"], "hand": ["wrist-hand"], "foot": ["ankle", "hindfoot", "forefoot"], "spine": ["spine"]}
 # Tiers as Mathew accepted them (spec section 5), not the frozen files' "Proposed".
 TIER_C = ["t5", "t6", "rib11", "third-toe-middle-phalanx", "third-toe-distal-phalanx", "fourth-toe-middle-phalanx", "fourth-toe-distal-phalanx",
-          "ethmoid", "lacrimal-right", "lacrimal-left", "concha-right", "concha-left", "vomer"]
+          "ethmoid", "lacrimal-right", "lacrimal-left", "concha-right", "concha-left", "vomer",
+          "cartilage1", "cartilage4", "cartilage6", "cartilage7", "cartilage8", "cartilage9", "cartilage10"]  # 4, 6 and 7 are traced; Mathew, 2026-12-25: treat as Tier C
 TIER_C_EDGE = ["trapezoid", "metacarpal-2", "finger-5-middle-phalanx", "finger-5-distal-phalanx", "palatine-right", "palatine-left"]
 PIECES = {"temporal-right": 2, "temporal-left": 2}  # the styloid tips
 tree = lambda v, f: {"v": v, "f": f, "tree": cKDTree(v)}
@@ -127,6 +132,39 @@ def left_on_scan(sets, planes):
     return {k: {s: round(float(np.median(near.query(np.vstack([reflect(m, p)["v"][::9] for m in G]))[0])), 1) for s, G in sets.items()} for k, p in planes.items()}
 
 
+def trim(m, others, plane):
+    """A mirrored cartilage with everything taken off that lies within TRIM_GAP of the others (sternum, right cartilage) or past the midline. Untouched when nothing does."""
+    n, d = plane
+    near = [o for o in others if (np.maximum(m["v"].min(0), o["v"].min(0)) - np.minimum(m["v"].max(0), o["v"].max(0)) < TRIM_GAP).all()]
+    if (m["v"] @ n - d).min() >= TRIM_GAP / 2 and not any(x["verticesInside"] or x["trianglesCrossing"] for x in (pair(m, o) for o in near)):
+        return m, None
+    h = 0.5
+    lo = m["v"].min(0) - 4 * h
+    shape = np.ceil((m["v"].max(0) + 4 * h - lo) / h).astype(int) + 1
+    p = np.stack(np.meshgrid(*(np.arange(k) for k in shape), indexing="ij"), -1).reshape(-1, 3) * h + lo
+    f = distance(p, m)
+    for o in near:
+        i = np.nonzero(f < 1)[0]
+        f[i] = np.maximum(f[i], TRIM_GAP - distance(p[i], o))
+    f = np.maximum(f, TRIM_GAP / 2 - (p @ n - d)).reshape(shape)
+    solid = f < 0
+    core = nd.binary_dilation(nd.binary_opening(solid, iterations=2), iterations=2)  # cutting leaves slivers under about 2 mm, which would fold when simplified
+    f[solid & ~core] = 0.1
+    im = vtk.vtkImageData()
+    im.SetDimensions(*(int(k) for k in shape))
+    im.GetPointData().SetScalars(numpy_to_vtk(f.transpose(2, 1, 0).ravel().astype(np.float32), deep=1))
+    fe = vtk.vtkFlyingEdges3D()
+    fe.SetInputData(im)
+    fe.SetValue(0, 0.0)
+    fe.Update()
+    v, t = arrays(run(vtk.vtkCleanPolyData, run(vtk.vtkPolyDataConnectivityFilter, fe.GetOutput(), SetExtractionModeToLargestRegion=None)))
+    v = v * h + lo
+    g = simplify({"v": v, "f": t if volume_sign(v, t) > 0 else t[:, ::-1]}, 2 * len(m["f"]))  # the grid is far denser than the frozen bones, and every check after this pays for it
+    g = tree(g["v"], g["f"])
+    was, now = volume(poly(m["v"], m["f"])), volume(poly(g["v"], g["f"]))
+    return g, {"volumeMl before, after": [round(was, 2), round(now, 2)], "pastMidlineMm": round(max(0.0, float(d - (m["v"] @ n).min())), 2)}
+
+
 def simplify(m, n):
     """Loose pieces (the styloid tips) go one by one, or the simplifier drops them."""
     a = m["f"]
@@ -202,6 +240,12 @@ def part(L, side, planes, seams, rounds=25):
                 want = 0.15 + 0.1 * k
                 push = np.where(s > -3, np.clip(want - s, 0, 1.0), 0) * (0.5 if all(free) else 1.0)
                 L[n]["v"][i] += g * push[:, None]
+                if not all(free):  # the other bone cannot move: where its corners poke through a face of this one, the face's corners step back
+                    j = np.nonzero(((other["v"] >= m["v"].min(0)) & (other["v"] <= m["v"].max(0))).all(1))[0]
+                    if len(j):
+                        s, g = distance(other["v"][j], m, away=True)
+                        for q, x, y in zip(other["v"][j][s < 0], s[s < 0], g[s < 0]):
+                            L[n]["v"][cKDTree(L[n]["v"]).query(q, k=3)[1]] -= y * min(1.0, want - x)
     return overlaps(L, side, planes), k
 
 
@@ -211,6 +255,7 @@ def loss(master, light):
 
 
 def main():
+    step = lambda what: print(time.strftime('%T'), what, file=sys.stderr, flush=True)
     R, mans = masters()
     M = {n: m for r in R for n, m in R[r].items()}
     held = targets(R)
@@ -230,6 +275,28 @@ def main():
     out["mirror"] = {"hip": {**say(hn, hd, hr), "matrix": column(planes["hip"]), "fittedTo": "the two real hip bones"},
                      "chest": {**say(hn, cd, cr), "matrix": column(planes["chest"]), "fittedTo": "the sternum, sideways only; direction from the hip plane"},
                      "rejected: sternum alone": say(*own), "leftSideOnScanMedianMm": left_on_scan(sets, {"chest": planes["chest"], "sternum alone": own[:2], "hip": planes["hip"]})}
+    step("planes fitted")
+    # Mirrored cartilage cuts into the sternum and the right cartilage, so it becomes a trimmed mesh of its own. The right side is only read.
+    left_c, middle, off = {}, breast + [M[n] for n in held["rib-cartilage"]], {}
+    for n in held["rib-cartilage"]:  # one at a time: the distances already use every core
+        left_c[n + "-left"], cut_off = trim(reflect(M[n], planes["chest"]), middle, planes["chest"])
+        if cut_off:
+            off[n] = cut_off
+    step("cartilage trimmed")
+    apart = between(left_c, {n: her[n] for n in her})
+    out["cartilageTrim"] = {"gapMm": TRIM_GAP, "trimmed": off, "untouched": [n for n in held["rib-cartilage"] if n not in off],
+                            "overlaps": {k: x for k, x in apart if x["verticesInside"] or x["trianglesCrossing"]}, "closest": {k: x["closestMm"] for k, x in apart[:3]},
+                            "sternumGapMm": {n: min(pair(left_c[n + "-left"], b)["closestMm"] for b in breast) for n in held["rib-cartilage"][:7]},
+                            "nearestToMidlineMm": round(float(min((m["v"] @ hn - cd).min() for m in left_c.values())), 2)}
+    assert not out["cartilageTrim"]["overlaps"], f"the trimmed cartilage still overlaps: {out['cartilageTrim']['overlaps']}"
+    assert not (q := {(a, b): c for a, b in combinations(left_c, 2) if (c := crossing(left_c[a], left_c[b]))}), f"trimmed cartilages overlap: {q}"
+    R["rib-cartilage"] |= left_c
+    M |= left_c
+    her |= left_c
+    held["rib-cartilage-left"] = list(left_c)
+    side |= {n: None for n in left_c}
+
+    step("trim checked")
     full = {}
     for s, others in (("hip", her), ("chest", {**her, **{n + " (left)": reflect(m, planes["hip"]) for n, m in her.items() if side[n] == "hip"}})):
         q = between({n + " (left)": reflect(m, planes[s]) for n, m in her.items() if side[n] == s}, others)
@@ -237,6 +304,7 @@ def main():
     out["mirror"]["fullDetailCheck"] = full
     assert not any(x["overlaps"] for x in full.values()), "the mirrored full-detail bones overlap"
 
+    step("mirror checked")
     # 2. Ghost trim, on the full-detail bones: every vertebra that cuts into any bone drawn as hers, mirrored ones included
     hers = {**her, **{n + " (left)": reflect(m, planes[side[n]]) for n, m in her.items() if side[n]}}
     cut = lambda x: x["verticesInside"] or x["trianglesCrossing"]
@@ -252,22 +320,24 @@ def main():
     out["ghost"] = {"hidden": hidden, "hiddenThoughClear": [n for n in HIDE if n not in cutting], "shown": list(kept), "cuts": dict(touch), "deepestCutRemovedMm": -touch[0][1]["closestMm"], "deepestCutAt": touch[0][0],
                     "closestLeft": {left_[0][0]: left_[0][1]["closestMm"]}, "gapsMm": {f"{a}/{b}": pair(M[a], M[b])["closestMm"] for a, b in ends}}
 
+    step("ghost trimmed")
     # 3. Simplify: within a target each bone's share follows the square root of its area
     want = {}
     for t, b in held.items():
         b = [n for n in b if n not in hidden]
         area = lambda m: np.linalg.norm(np.cross(m["v"][m["f"][:, 1]] - m["v"][m["f"][:, 0]], m["v"][m["f"][:, 2]] - m["v"][m["f"][:, 0]]), axis=1).sum() / 2
         w = np.sqrt([area(M[n]) for n in b])
-        want |= {n: max(40, int(T[t][3] * x / w.sum())) for n, x in zip(b, w)}
+        want |= {n: max(40, int(T[t.removesuffix("-left") if t == "rib-cartilage-left" else t][3] * x / w.sum())) for n, x in zip(b, w)}
     with ThreadPoolExecutor(8) as ex:
         L = dict(zip(want, ex.map(lambda n: simplify(M[n], want[n]), want)))
     ghost = {n: L.pop(n) for n in list(L) if n in kept}
+    step("simplified")
     before = overlaps(L, side, planes)
     after, rounds = part(L, side, planes, set(held["cranium"]))
     seams = {p: c for p, c in after.items() if {p[0][0], p[1][0]} <= set(held["cranium"])}
     name = lambda p: "/".join(n + (" (left)" if l else "") for n, l in p)
     deep = lambda p: round(float(-min(distance(L[a]["v"], L[b]).min() for a, b in ((p[0][0], p[1][0]), (p[1][0], p[0][0])))), 2)
-    assert not any(a[1] or b[1] for a, b in after), "mirroring made bones overlap"  # so every pair left is two right or middle bones
+    assert not any(a[1] or b[1] for a, b in after), f"mirroring made bones overlap: {[(name(p), c, deep(p)) for p, c in after.items() if p not in seams]}"  # so every pair left is two right or middle bones
     out["overlaps"] = {"pairsTouchingAfterSimplifying": len(before), "ofThoseFromMirroring": sum(a[1] or b[1] for a, b in before), "roundsOfNudging": rounds,
                        "left": {name(p): {"trianglesCrossing": c, "deepestMm": max(0.0, deep(p))} for p, c in after.items() if p not in seams}, "skullPlatesTouchingAtSeams": len(seams), "leftFromMirroring": sum(a[1] or b[1] for a, b in after)}
     light = {**L, **{n + " (left)": reflect(m, planes[side[n]]) for n, m in L.items() if side[n]}}
@@ -275,6 +345,7 @@ def main():
     assert not out["ghost"]["lightCrossings"], "simplifying made the ghost cut into her"
     L |= ghost
 
+    step("overlaps cleared")
     # 4. Numbers per target and per region
     miss, form = {}, {}
     for n, m in L.items():
@@ -303,13 +374,19 @@ def main():
             continue
         her_ = {**base, "ghost": False, "donor": "Visible Human Female"}
         nodes.append({"name": t, "mesh": t, "extras": {**her_, "label": label, "mirrored": False, **({"side": "right"} if plane else {})}})
+        if t == "rib-cartilage":
+            b = held[t + "-left"]
+            off = np.cumsum([0] + [len(L[n]["v"]) for n in b])
+            meshes[t + "-left"] = {"v": (np.vstack([L[n]["v"] for n in b]) / 1000).ravel().tolist(), "n": np.vstack([normals(L[n]["v"], L[n]["f"]) for n in b]).ravel().tolist(),
+                                   "f": np.vstack([L[n]["f"] + o for n, o in zip(b, off)]).ravel().tolist()}
+            nodes.append({"name": t + "-left", "mesh": t + "-left", "extras": {**her_, "label": label + ", left. Mirrored from the right, trimmed at the sternum.", "mirrored": True, "trimmed": True, "side": "left", "plane": "chest"}})
         if plane:
             nodes.append({"name": t + "-left", "mesh": t, "matrix": out["mirror"][plane]["matrix"], "extras": {**her_, "label": label + ", left. Mirrored from the right.", "mirrored": True, "side": "left", "plane": plane}})
     out["nodes"] = [{"name": q["name"], "triangles": len(meshes[q["mesh"]]["f"]) // 3, **q["extras"]} for q in nodes]
     credit = json.load(open(f"{HERE}/pelvis-hip.json"))["source"]["credit"]
     json.dump({"copyright": f"(c) 2026 Mathew Nguyen. All rights reserved. {credit}.", "meshes": meshes, "nodes": nodes}, open(f"{OUT}/light-body.json", "w"))
     out["file"] = json.loads(subprocess.run(["node", f"{HERE}/light-pack.mjs", OUT], check=True, capture_output=True, text=True).stdout.splitlines()[-1])
-    out["triangles"] = {"stored": tri(L.values()), "drawnRightAndMiddle": tri(L[n] for n in L if n not in ghost), "drawnMirrored": tri(L[n] for n in L if side[n]), "drawnGhost": tri(ghost.values()),
+    out["triangles"] = {"stored": tri(L.values()), "drawnRightAndMiddle": tri(L[n] for n in L if n not in ghost and n not in left_c), "drawnMirrored": tri(L[n] for n in L if side[n] or n in left_c), "drawnGhost": tri(ghost.values()),
                         "drawn": sum(q["triangles"] for q in out["nodes"]), "limit": LIMIT}
     assert out["triangles"]["drawn"] == out["file"]["drawnTriangles"] < LIMIT, f"over the limit: {out['triangles']}"
     v = np.vstack([L[n]["v"] for n in L if n not in ghost] + [reflect(L[n], planes[side[n]])["v"] for n in L if side[n]])
@@ -330,15 +407,16 @@ def pictures():
     items = []
     for q in out["nodes"]:
         for i, n in enumerate(q["bones"]):
-            m = {"v": z[n + ".v"], "f": z[n + ".f"]}
-            m = reflect(m, planes[q["plane"]]) if q["mirrored"] else m
+            k = n + "-left" if q.get("trimmed") else n
+            m = {"v": z[k + ".v"], "f": z[k + ".f"]}
+            m = reflect(m, planes[q["plane"]]) if q["mirrored"] and not q.get("trimmed") else m
             items.append((m["v"], m["f"], (0.55, 0.75, 1.0, 0.35) if q["ghost"] else COLOR.get(n, _SIX[i % 6]), q["name"]))
     g = [x[:3] for x in items]
     pick = lambda *t: [x[:3] for x in items if x[3] in t]
     sheet([[shot(g, v, (620, 1300), v, heightMm=1800) for v in ("front", "back", "medial")]], f"{OUT}/light-body.png")
     sheet([[shot(pick("cranium", "mandible", "hyoid", "spine", "clavicle", "clavicle-left"), v, (700, 800), "head and ghost, " + v, heightMm=420, center=(0, 120, 0)) for v in ("front", "medial")],
            [shot(pick("hand", "radius", "ulna"), v, (700, 800), "hand, " + v, heightMm=260, center=(-185, -430, 40)) for v in ("front", "medial")],
-           [shot(pick("ribs", "ribs-left", "sternum", "clavicle", "clavicle-left"), v, (700, 800), "chest, " + v, heightMm=460) for v in ("front", "back")]], f"{OUT}/light-parts.png")
+           [shot(pick("ribs", "ribs-left", "sternum", "rib-cartilage", "rib-cartilage-left", "clavicle", "clavicle-left"), v, (700, 800), "chest, " + v, heightMm=460) for v in ("front", "back")]], f"{OUT}/light-parts.png")
     print("pictures in", OUT)
 
 

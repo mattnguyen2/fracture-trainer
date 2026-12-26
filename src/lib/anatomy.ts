@@ -3,21 +3,22 @@
 
 import packIndex from "../../content/anatomy/index.json";
 
-export type AnatomyLayer = "bone" | "landmark" | "ligament" | "nerve" | "artery";
+export type AnatomyLayer = "bone" | "cartilage" | "landmark" | "ligament" | "nerve" | "artery";
 
 /** List order and labels. Only layers a region uses are shown. */
 export const LAYERS: { id: AnatomyLayer; label: string }[] = [
   { id: "bone", label: "Bones" },
+  { id: "cartilage", label: "Rib cartilage" },
   { id: "landmark", label: "Landmarks" },
   { id: "ligament", label: "Ligaments" },
   { id: "nerve", label: "Nerves" },
   { id: "artery", label: "Arteries" },
 ];
 
-/** The three show/hide switches in Explore. Landmarks are parts of bones, so they go with them. */
+/** The three show/hide switches in Explore. Landmarks are parts of bones and rib cartilage holds the sternum, so both go with them. */
 export type LayerGroup = "bones" | "ligaments" | "nerves-vessels";
 export const LAYER_GROUPS: { id: LayerGroup; label: string; layers: AnatomyLayer[] }[] = [
-  { id: "bones", label: "Bones", layers: ["bone", "landmark"] },
+  { id: "bones", label: "Bones", layers: ["bone", "cartilage", "landmark"] },
   { id: "ligaments", label: "Ligaments", layers: ["ligament"] },
   { id: "nerves-vessels", label: "Nerves & vessels", layers: ["nerve", "artery"] },
 ];
@@ -44,7 +45,7 @@ export interface AnatomyStructure {
   sources: string[];
   /** A small ligament (syndesmosis, Lisfranc): needs an expert, like every nerve and vessel. */
   expertGate?: boolean;
-  /** Filled in only when an expert has certified this structure. Lifts the "Unreviewed" mark. */
+  /** Filled in only when an expert has certified this structure. Lets it into the games. */
   certified?: { by: string; date: string };
   /** C = the whole bone is uncertain: paler, never in a game. Other tiers are left out until one is recorded. */
   tier?: "C";
@@ -76,11 +77,11 @@ const OWN_MESH = /^own[_-]/i;
 
 export const needsExpert = (s: AnatomyStructure): boolean => s.layer === "nerve" || s.layer === "artery" || s.expertGate === true;
 
-/** Release gate (specs/anatomy-3d-accuracy.md section 10): shown in Explore with a badge, never quizzed. */
+/** No named expert has checked it: never quizzed. Said on the credits page only (Mathew, 2026-12-25). */
 export const isUnreviewed = (s: AnatomyStructure): boolean => needsExpert(s) && !s.certified;
 
-/** May be asked, or offered as an answer. Tier C stays out even after an expert certifies it. */
-export const inGames = (s: AnatomyStructure): boolean => !isUnreviewed(s) && s.tier !== "C" && !s.ghost;
+/** May be asked, or offered as an answer. Tier C and rib cartilage stay out even after an expert certifies them. */
+export const inGames = (s: AnatomyStructure): boolean => !isUnreviewed(s) && s.tier !== "C" && s.layer !== "cartilage" && !s.ghost;
 
 /** Ids on screen. A game never shows an unreviewed part, whatever the switches say in Explore. The ghost has its own switch. */
 export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean, ghost = false): Set<string> {
@@ -108,7 +109,9 @@ export interface AnatomyRegion {
   title: string;
   packs: string[];
   note: string;
-  /** "pending" until a reviewer has checked the bones and large ligaments. The viewer says so while it is. */
+  /** Where the shape is uncertain. Credits page only, like donor, tiers and variants. */
+  limits?: string;
+  /** "pending" until a reviewer has checked the bones and large ligaments. */
   reviewStatus: "pending" | "reviewed";
   /** Set on every region made of our own meshes. Requires expertGate on all of its parts. */
   donor?: { id: string; label: string; variant?: Variant };

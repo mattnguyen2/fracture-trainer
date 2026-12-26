@@ -4,7 +4,7 @@ Research only. No app code, dependency, model file or ATTRIBUTION.md row was add
 Status: **in the app as the fifth mode, 3D Identifier (/anatomy), on branch anatomy-ankle-pilot.** Release is bones-first
 (Mathew, 2026-12-21): bones and large named ligaments are taught and quizzed. Nerves, vessels and syndesmosis ligaments show in
 Explore only, marked "Unreviewed". No review has been recorded. `npm run check:launch` enforces this and replaces the
-review-before-release rule in sections 8 and 9. Still open: the reviews, and measurements on one iPhone and one Android
+review-before-release rule in sections 8 and 9. **Since 2026-12-25 the mark is on the credits page only,** not in the viewer (DECISIONS.md). Still open: the reviews, and measurements on one iPhone and one Android
 (section 6). No compartments layer: the ankle pack has no muscles.
 Corrected 2026-12-21 after a mesh-by-mesh check. Whole-body scope and evidence: `specs/anatomy-3d-accuracy.md`.
 

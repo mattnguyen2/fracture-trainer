@@ -17,7 +17,7 @@ import {
   type Tap,
 } from "@/lib/anatomy";
 import { loadRegion } from "@/lib/anatomyOffline";
-import { ReviewBanner, StructureCard, StructureList } from "./AnatomyParts";
+import { StructureCard, StructureList } from "./AnatomyParts";
 import { createAnatomyScene, createRenderer, type AnatomyScene } from "@/lib/anatomyScene";
 
 export interface AnatomyViewerProps {
@@ -240,8 +240,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           </div>
         </header>
 
-        {region && <ReviewBanner region={region} />}
-
         {status !== "no-webgl" && region?.quiz.length !== 0 && (
           <div role="group" aria-label="Mode" className="mx-4 mt-2 grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
             {MODES.map((m) => (
@@ -440,6 +438,11 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
               <p>{region.note}</p>
               <p>Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.</p>
               <p className="[overflow-wrap:anywhere]">{credits[region.model.attributionId]}</p>
+              <p>
+                <a href="/attribution#models" target="_blank" className="inline-block py-1 text-sky underline">
+                  How the 3D models were made, and their limits
+                </a>
+              </p>
             </footer>
           )}
         </div>

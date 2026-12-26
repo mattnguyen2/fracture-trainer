@@ -76,6 +76,15 @@
    "usedTriangles": 15000,
    "frame": "leg"
   },
+  "patella": {
+   "file": "own-patella.4584936f09.glb",
+   "sha256": "4584936f095c93f403a2f407b19fdfff15bb1d6d993895b5c5a6461abce25e15",
+   "bones": 1,
+   "triangles": 4000,
+   "usedBones": 1,
+   "usedTriangles": 4000,
+   "frame": "leg"
+  },
   "thigh-knee": {
    "file": "own-thigh-knee.804d8005bb.glb",
    "sha256": "804d8005bbca3a35c66e24e898b56429a02ed7226380b0f2acefa7892bc359e4",
@@ -130,6 +139,15 @@
    "usedTriangles": 56400,
    "frame": "chest"
   },
+  "rib-cartilage": {
+   "file": "own-rib-cartilage.4452ca82cc.glb",
+   "sha256": "4452ca82ccd3eef744ff3b2a614de91336b1569b88a05dabbf2b3f4b4530649d",
+   "bones": 10,
+   "triangles": 13998,
+   "usedBones": 10,
+   "usedTriangles": 13998,
+   "frame": "chest"
+  },
   "skull": {
    "file": "own-skull.d5f8e5aac8.glb",
    "sha256": "d5f8e5aac8080190e2c5d733b4ff1233cb0d2032cdb48ade7cf235f0f20bfae5",
@@ -150,12 +168,12 @@
   }
  },
  "triangles": {
-  "her": 424358,
+  "her": 442356,
   "maleSpine": 76000,
-  "all": 500358
+  "all": 518356
  },
  "bones": {
-  "her": 108,
+  "her": 119,
   "maleSpine": 24
  },
  "sameBoneTwiceMm": {
@@ -207,6 +225,13 @@
    },
    "talus/tibia": {
     "closestMm": 0.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to patella": {
+   "talus/patella": {
+    "closestMm": 339.4,
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
@@ -298,6 +323,23 @@
     "trianglesCrossing": 0
    }
   },
+  "ankle to rib-cartilage": {
+   "talus/cartilage10": {
+    "closestMm": 976.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/cartilage9": {
+    "closestMm": 996.73,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/cartilage8": {
+    "closestMm": 1019.05,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "ankle to skull": {
    "talus/hyoid-body": {
     "closestMm": 1360.39,
@@ -345,6 +387,23 @@
    },
    "navicular/tibia": {
     "closestMm": 25.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to patella": {
+   "navicular/patella": {
+    "closestMm": 359.15,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/patella": {
+    "closestMm": 365.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "intermediate-cuneiform/patella": {
+    "closestMm": 371.95,
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
@@ -451,6 +510,23 @@
     "trianglesCrossing": 0
    }
   },
+  "hindfoot to rib-cartilage": {
+   "navicular/cartilage10": {
+    "closestMm": 999.77,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/cartilage10": {
+    "closestMm": 1000.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "intermediate-cuneiform/cartilage10": {
+    "closestMm": 1013.01,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "hindfoot to skull": {
    "calcaneus/hyoid-body": {
     "closestMm": 1383.52,
@@ -481,6 +557,23 @@
    },
    "fourth-metatarsal/fibula": {
     "closestMm": 62.9,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to patella": {
+   "second-metatarsal/patella": {
+    "closestMm": 383.13,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/patella": {
+    "closestMm": 389.63,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/patella": {
+    "closestMm": 392.03,
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
@@ -587,6 +680,23 @@
     "trianglesCrossing": 0
    }
   },
+  "forefoot to rib-cartilage": {
+   "second-metatarsal/cartilage10": {
+    "closestMm": 1024.53,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/cartilage10": {
+    "closestMm": 1030.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/cartilage10": {
+    "closestMm": 1033.62,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "forefoot to skull": {
    "second-metatarsal/hyoid-body": {
     "closestMm": 1410.09,
@@ -600,6 +710,18 @@
    },
    "second-metatarsal/hyoid-left-horn": {
     "closestMm": 1414.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to patella": {
+   "tibia/patella": {
+    "closestMm": 23.06,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/patella": {
+    "closestMm": 72.82,
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
@@ -701,6 +823,23 @@
     "trianglesCrossing": 0
    }
   },
+  "leg to rib-cartilage": {
+   "tibia/cartilage10": {
+    "closestMm": 639.57,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/cartilage9": {
+    "closestMm": 659.98,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/cartilage10": {
+    "closestMm": 664.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "leg to skull": {
    "tibia/hyoid-body": {
     "closestMm": 1025.93,
@@ -714,6 +853,127 @@
    },
    "tibia/hyoid-left-horn": {
     "closestMm": 1030.47,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to thigh-knee": {
+   "patella/femur": {
+    "closestMm": 1.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to pelvis-hip": {
+   "patella/hip-bone": {
+    "closestMm": 289.26,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/left-hip-bone": {
+    "closestMm": 318.05,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/coccyx": {
+    "closestMm": 372.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to shoulder-arm": {
+   "patella/humerus": {
+    "closestMm": 676.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/scapula": {
+    "closestMm": 808.83,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/clavicle": {
+    "closestMm": 879.63,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to elbow-forearm": {
+   "patella/ulna": {
+    "closestMm": 488.2,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/radius": {
+    "closestMm": 493.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to wrist-hand": {
+   "patella/finger-4-middle-phalanx": {
+    "closestMm": 361.59,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/finger-4-distal-phalanx": {
+    "closestMm": 361.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/finger-3-distal-phalanx": {
+    "closestMm": 366.26,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to ribs-sternum": {
+   "patella/rib12": {
+    "closestMm": 576.51,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/rib11": {
+    "closestMm": 591.58,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/rib10": {
+    "closestMm": 612.77,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to rib-cartilage": {
+   "patella/cartilage10": {
+    "closestMm": 594.74,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/cartilage9": {
+    "closestMm": 614.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/cartilage8": {
+    "closestMm": 636.88,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "patella to skull": {
+   "patella/hyoid-body": {
+    "closestMm": 984.17,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/hyoid-right-horn": {
+    "closestMm": 986.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/hyoid-left-horn": {
+    "closestMm": 989.54,
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
@@ -794,6 +1054,23 @@
    },
    "femur/rib10": {
     "closestMm": 239.86,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "thigh-knee to rib-cartilage": {
+   "femur/cartilage10": {
+    "closestMm": 222.79,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/cartilage9": {
+    "closestMm": 243.71,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/cartilage8": {
+    "closestMm": 267.79,
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
@@ -883,6 +1160,23 @@
     "trianglesCrossing": 0
    }
   },
+  "pelvis-hip to rib-cartilage": {
+   "hip-bone/cartilage10": {
+    "closestMm": 106.93,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/cartilage9": {
+    "closestMm": 131.98,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "sacrum/cartilage10": {
+    "closestMm": 153.92,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "pelvis-hip to skull": {
    "hip-bone/hyoid-body": {
     "closestMm": 497.64,
@@ -951,6 +1245,23 @@
     "trianglesCrossing": 0
    }
   },
+  "shoulder-arm to rib-cartilage": {
+   "clavicle/cartilage1": {
+    "closestMm": 0.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/cartilage2": {
+    "closestMm": 34.63,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/cartilage3": {
+    "closestMm": 64.14,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "shoulder-arm to skull": {
    "clavicle/hyoid-body": {
     "closestMm": 75.97,
@@ -1002,6 +1313,23 @@
     "trianglesCrossing": 0
    }
   },
+  "elbow-forearm to rib-cartilage": {
+   "radius/cartilage10": {
+    "closestMm": 79.13,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "radius/cartilage9": {
+    "closestMm": 97.13,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "ulna/cartilage10": {
+    "closestMm": 100.14,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "elbow-forearm to skull": {
    "ulna/hyoid-right-horn": {
     "closestMm": 388.25,
@@ -1036,6 +1364,23 @@
     "trianglesCrossing": 0
    }
   },
+  "wrist-hand to rib-cartilage": {
+   "scaphoid/cartilage10": {
+    "closestMm": 125.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/cartilage10": {
+    "closestMm": 126.86,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "trapezium/cartilage10": {
+    "closestMm": 129.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
   "wrist-hand to skull": {
    "scaphoid/hyoid-body": {
     "closestMm": 519.55,
@@ -1049,6 +1394,23 @@
    },
    "scaphoid/mandible": {
     "closestMm": 522.52,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ribs-sternum to rib-cartilage": {
+   "rib8/cartilage8": {
+    "closestMm": 0.11,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "rib1/cartilage1": {
+    "closestMm": 0.18,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "sternal-body/cartilage3": {
+    "closestMm": 0.23,
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
@@ -1069,10 +1431,27 @@
     "verticesInside": 0,
     "trianglesCrossing": 0
    }
+  },
+  "rib-cartilage to skull": {
+   "cartilage1/hyoid-body": {
+    "closestMm": 100.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage1/hyoid-right-horn": {
+    "closestMm": 102.67,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cartilage1/hyoid-left-horn": {
+    "closestMm": 108.76,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
   }
  },
  "overlaps": {},
- "pairsTested": 4745,
+ "pairsTested": 5943,
  "named": {
   "clavicle/manubrium": {
    "closestMm": 3.6,

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { TopBar } from "@/components/Menu";
+import { ModelNotes } from "@/components/ModelNotes";
 import { APP_NAME } from "@/lib/brand";
 import { OWN_LICENSE } from "@/lib/attribution";
-import { loadAnatomy, loadAttribution, loadCases, loadPreviewAnatomy, showsPreview } from "@/lib/content";
+import { loadAnatomy, loadAttribution, loadCases, loadPreviewAnatomy, loadWaitingAnatomy, showsPreview } from "@/lib/content";
 import { hasPendingFilm, shippedAttributionIds } from "@/lib/films";
 
 export const metadata = { title: "Image credits" };
@@ -15,7 +16,8 @@ export const metadata = { title: "Image credits" };
 export default function AttributionPage() {
   const cases = loadCases();
   const byId = new Map(loadAttribution().map((r) => [r.attributionId, r]));
-  const ids = [...shippedAttributionIds(cases), ...[...loadAnatomy(), ...(showsPreview() ? loadPreviewAnatomy() : [])].map((r) => r.model.attributionId)];
+  const models = [...loadAnatomy(), ...(showsPreview() ? loadPreviewAnatomy() : [])];
+  const ids = [...shippedAttributionIds(cases), ...models.map((r) => r.model.attributionId)];
   const rows = ids.flatMap((id) => byId.get(id) ?? []);
   const pending = cases.filter(hasPendingFilm).length;
   return (
@@ -61,6 +63,16 @@ export default function AttributionPage() {
           </li>
         ))}
       </ul>
+      <section id="models" className="flex scroll-mt-4 flex-col gap-3">
+        <h2 className="text-lg font-semibold">How the 3D models were checked</h2>
+        <p className="text-sm text-muted">
+          No expert has reviewed these models for {APP_NAME}.
+          {models.some((r) => r.donor) && " Source-checked means compared with the scan data the shape was made from. Paler parts are drawn or uncertain."}
+        </p>
+        {[...models, ...(showsPreview() ? loadWaitingAnatomy() : [])].map((r) => (
+          <ModelNotes key={r.region} region={r} />
+        ))}
+      </section>
     </main>
   );
 }

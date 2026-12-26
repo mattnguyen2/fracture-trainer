@@ -8,9 +8,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ReviewBanner, StructureCard, StructureList } from "@/components/AnatomyParts";
+import { StructureCard, StructureList } from "@/components/AnatomyParts";
+import { ModelNotes } from "@/components/ModelNotes";
 import { DEFAULT_GROUPS, isUnreviewed, LAYER_GROUPS, nameOptions, shownIds, validateRegion } from "@/lib/anatomy";
-import { loadAnatomy, loadPreviewAnatomy } from "@/lib/content";
+import { loadAnatomy, loadPreviewAnatomy, loadWaitingAnatomy } from "@/lib/content";
 import { noFilmCases, pendingImageCases, type PackFile } from "@/lib/validateCases";
 
 /** Reviewed no-film cases: the question screen shows a text panel instead of a film. */
@@ -21,16 +22,30 @@ const packs: PackFile[] = readdirSync(CASES_DIR)
   .filter((f) => f.endsWith(".json") && !f.endsWith(".schema.json"))
   .map((f) => ({ name: f.replace(/\.json$/, ""), data: JSON.parse(readFileSync(join(CASES_DIR, f), "utf8")) }));
 
+type Noted = Parameters<typeof ModelNotes>[0]["region"];
+const notesOf = (r: Noted) => renderToStaticMarkup(createElement(ModelNotes, { region: r })).replaceAll("&#x27;", "'");
+/** Every label taken off the region pages must be on the credits page. */
+function checkNotes(r: Noted) {
+  const html = notesOf(r);
+  if (r.donor) expect(html).toMatch(/Source-checked · Not expert-reviewed/);
+  else for (const s of r.structures.filter(isUnreviewed)) expect(html).toContain(s.name);
+  const variant = r.donor?.variant;
+  for (const t of [r.donor?.label, variant?.label, variant?.note, r.limits]) if (t) expect(html).toContain(t);
+  for (const s of r.structures) {
+    for (const t of [s.tierReason, s.tierCEdge, s.variant?.label, s.variant?.note, s.holdsTierC, s.ghost?.card, s.ghost?.label]) if (t) expect(html, s.id).toContain(t);
+    if (s.drawn) expect(html).toContain(`${s.name}:</span> Drawn`);
+  }
+}
+
 describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
   it("no case ships with a placeholder image", () => {
     const pending = pendingImageCases(packs);
     expect(pending, `Images pending license check:\n  ${pending.join("\n  ")}`).toEqual([]);
   });
 
-  // Release rule (Mathew, 2026-12-21): bones first. Parts waiting for an expert may ship, but only marked and unquizzed.
+  // Parts no expert has checked may ship, unquizzed. Review status, donor, tiers and variants are on the credits page only (Mathew, 2026-12-25).
   describe.each([...loadAnatomy(), ...loadPreviewAnatomy()].map((r) => [r.region, r] as const))("3D region: %s", (_, r) => {
     const gated = r.structures.filter(isUnreviewed);
-    const count = (html: string) => html.split(">Unreviewed<").length - 1;
 
     it("gates every nerve, vessel and small ligament without a named expert", () => {
       expect(validateRegion(r)).toEqual([]);
@@ -38,12 +53,15 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
       expect(gated).toEqual(uncertified);
     });
 
-    it("badges each one in its card and in the list, and nothing else", () => {
-      for (const s of r.structures) {
-        expect(count(renderToStaticMarkup(createElement(StructureCard, { s, region: r }))), s.id).toBe(isUnreviewed(s) ? 1 : 0);
-      }
-      expect(count(renderToStaticMarkup(createElement(StructureList, { region: r, selected: null, onSelect: () => {} })))).toBe(gated.length);
+    it("says nothing about review, donor, tier or variant in its cards, its list or its note", () => {
+      const cards = r.structures.map((s) => renderToStaticMarkup(createElement(StructureCard, { s, region: r })));
+      const list = renderToStaticMarkup(createElement(StructureList, { region: r, selected: null, onSelect: () => {} }));
+      expect(cards.join("").length).toBeGreaterThan(0);
+      // Source links name the dataset, so only the words are checked.
+      expect([...cards, list, r.note].join("\n")).not.toMatch(/review|source-checked|expert|donor|variant|drawn|uncertain|explore only|tier\b/i);
     });
+
+    it("says all of it on the credits page", () => checkNotes(r));
 
     it("keeps them out of the games: not asked, not an option, not on screen", () => {
       const ids = new Set(gated.map((s) => s.id));
@@ -58,12 +76,14 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
       expect(r.structures.filter((s) => (s.layer === "nerve" || s.layer === "artery") && shown.has(s.id))).toEqual([]);
     });
 
-    it("says it is under review until a review is recorded", () => {
-      const banner = renderToStaticMarkup(createElement(ReviewBanner, { region: r }));
-      if (r.reviewStatus === "pending") expect(banner).toMatch(/under review/);
-      if (r.donor) expect(banner).toMatch(/Source-checked · Not expert-reviewed/);
-      expect(banner + r.note).not.toMatch(/has been reviewed|reviewed teaching model|validated|anatomically exact/i);
+    it("never claims a review that has not happened", () => {
+      expect(notesOf(r) + r.note).not.toMatch(/has been reviewed|reviewed teaching model|validated|anatomically exact/i);
     });
+  });
+
+  it("the skull, which only shows in the skeleton, has its credits notes too", () => {
+    expect(loadWaitingAnatomy().map((r) => r.region)).toEqual(["own-skull"]);
+    loadWaitingAnatomy().forEach(checkNotes);
   });
 
   it("every no-film case is on the reviewed allowlist", () => {

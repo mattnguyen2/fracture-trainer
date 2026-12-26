@@ -2,7 +2,8 @@
   "region": "own-patella",
   "title": "Kneecap",
   "packs": [],
-  "note": "Right patella. The wall behind its tip is uncertain by about 1 mm. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "note": "Right patella. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "The wall behind its tip is uncertain by about 1 mm.",
   "reviewStatus": "pending",
   "donor": {
     "id": "Visible Human Female",

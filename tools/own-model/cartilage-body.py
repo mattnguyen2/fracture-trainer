@@ -14,10 +14,10 @@ NAMES = list(CFG["bones"])
 def load():
     R, _ = masters()
     held = targets(R)
-    plane = {n: light.T[t][4] for t, b in held.items() for n in b}
+    plane = {n: light.T[t][4] for t, b in held.items() for n in b if not n.startswith("cartilage")}
     A = json.load(open(f"{HERE}/light-body.json"))["mirror"]
     planes = {k: (np.array(A[k]["normal"]), A[k]["offsetMm"]) for k in ("hip", "chest")}
-    her = {n: m for r in R if r != "spine" for n, m in R[r].items()}
+    her = {n: m for r in R if r not in ("spine", "rib-cartilage") for n, m in R[r].items()}
     left = {n + " (left)": reflect(m, planes[plane[n]]) for n, m in her.items() if plane[n]}
     cart = {n: tree(m["v"], m["f"]) for n, m in cartilage.pieces()[0].items()}
     return R, her, left, cart, planes

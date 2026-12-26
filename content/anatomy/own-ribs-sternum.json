@@ -2,7 +2,8 @@
   "region": "own-ribs-sternum",
   "title": "Ribs and sternum",
   "packs": [],
-  "note": "Right ribs only. Rib cartilage is not shown, so the ribs end in air. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "note": "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor.",
   "reviewStatus": "pending",
   "donor": {
     "id": "Visible Human Female",
@@ -11,18 +12,25 @@
   "frozen": {
     "file": "own-ribs-sternum.9816f1b494.glb",
     "sha256": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
-    "triangles": 56400,
-    "provenance": "tools/own-model/provenance/own-ribs-sternum.json"
+    "triangles": 70398,
+    "provenance": "tools/own-model/provenance/own-ribs-sternum.json",
+    "with": [
+      {
+        "file": "own-rib-cartilage.4452ca82cc.glb",
+        "sha256": "4452ca82ccd3eef744ff3b2a614de91336b1569b88a05dabbf2b3f4b4530649d",
+        "provenance": "tools/own-model/provenance/own-rib-cartilage.json"
+      }
+    ]
   },
   "unsourced": [
-    "Tier A or B: not recorded for any bone here (13 without a tier).",
+    "Tier A or B: not recorded for any bone here (16 without a tier).",
     "Teaching lines and a source for each bone's name: none recorded."
   ],
   "model": {
-    "src": "/models/own-ribs-sternum.1cb92b0b26.glb",
+    "src": "/models/own-ribs-sternum.99290b2add.glb",
     "attributionId": "attr-3d-12",
-    "bytes": 271772,
-    "triangles": 56400
+    "bytes": 351236,
+    "triangles": 70398
   },
   "views": [
     {
@@ -31,26 +39,26 @@
       "position": [
         -0.0494,
         -0.1333,
-        0.7111
+        0.7145
       ],
       "target": [
         -0.0494,
         -0.1333,
-        -0.0406
+        -0.0391
       ]
     },
     {
       "id": "right",
       "label": "Right side",
       "position": [
-        -0.8011,
+        -0.803,
         -0.1333,
-        -0.0406
+        -0.0391
       ],
       "target": [
         -0.0494,
         -0.1333,
-        -0.0406
+        -0.0391
       ]
     },
     {
@@ -59,26 +67,26 @@
       "position": [
         -0.0494,
         -0.1333,
-        -0.7923
+        -0.7928
       ],
       "target": [
         -0.0494,
         -0.1333,
-        -0.0406
+        -0.0391
       ]
     },
     {
       "id": "left",
       "label": "Left side",
       "position": [
-        0.7023,
+        0.7043,
         -0.1333,
-        -0.0406
+        -0.0391
       ],
       "target": [
         -0.0494,
         -0.1333,
-        -0.0406
+        -0.0391
       ]
     }
   ],
@@ -291,6 +299,174 @@
       ],
       "side": "midline",
       "triangles": 4400,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage1",
+      "name": "Rib cartilage 1",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_1_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "tier": "C",
+      "tierReason": "Its edge shows in the scan, but at under two thirds of the points checked in the photographs.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage2",
+      "name": "Rib cartilage 2",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_2_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage3",
+      "name": "Rib cartilage 3",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_3_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage4",
+      "name": "Rib cartilage 4",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_4_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "tier": "C",
+      "tierReason": "Traced, but its edge clears the two-thirds mark in the photographs by only a few points.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage5",
+      "name": "Rib cartilage 5",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_5_right"
+      ],
+      "side": "right",
+      "triangles": 1398,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage6",
+      "name": "Rib cartilage 6",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_6_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "tier": "C",
+      "tierReason": "Traced, but its edge clears the two-thirds mark in the photographs by only a few points.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage7",
+      "name": "Rib cartilage 7",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_7_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "tier": "C",
+      "tierReason": "Traced, but its edge clears the two-thirds mark in the photographs by only a few points.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage8",
+      "name": "Rib cartilage 8",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_8_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "tier": "C",
+      "tierReason": "Its edge shows in the scan, but at under two thirds of the points checked in the photographs.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage9",
+      "name": "Rib cartilage 9",
+      "layer": "cartilage",
+      "view": "front",
+      "nodes": [
+        "own_rib_cartilage_9_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "tier": "C",
+      "tierReason": "Its edge shows in the scan, but at under two thirds of the points checked in the photographs.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cartilage10",
+      "name": "Rib cartilage 10",
+      "layer": "cartilage",
+      "view": "right",
+      "nodes": [
+        "own_rib_cartilage_10_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "tier": "C",
+      "tierReason": "Its edge shows in the scan, but at under two thirds of the points checked in the photographs.",
+      "drawn": true,
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],

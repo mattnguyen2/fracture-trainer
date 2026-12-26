@@ -11,7 +11,7 @@ then the 12 right ribs and the sternum of the female donor (`ribs-sternum`),
 then the 29 bones of the right wrist and hand (`wrist-hand`),
 then the 25 pieces of the skull, jaw and hyoid (`skull`),
 then the right kneecap (`patella`),
-then the right rib cartilages 1 to 10 (`rib-cartilage`), for the body view only.
+then the right rib cartilages 1 to 10 (`rib-cartilage`), shown in the body view and the ribs region, never asked.
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -383,12 +383,13 @@ An earlier check called the two left ones open. It had measured the open space b
 - A pale band, 1.6 mm thick at the median, covers the joint side in the photographs but lies inside the CT bone outline. A reviewer must say what it is. The knee cartilage test has the same open question.
 - Small spurs at the upper front edge and a thin forked tip at the medial edge are kept as scanned.
 - The knee lay within about 3 degrees of straight, unloaded. Do not teach patellar height or tilt from it.
-- Cartilage is not built. The full skeleton and the light body were made before this bone and do not hold it yet.
+- Cartilage is not built. The full skeleton and the light body hold it since the rebuild of 2026-12-25.
 - Nobody with anatomy training has looked at this bone yet.
 
 ## Result: rib cartilage, 2026-12-25
 - **Pieces:** right costal cartilages 1 to 10, frozen as `own-rib-cartilage.4452ca82cc.glb`, in the frame of the frozen ribs. 13,998 triangles, 78 KB compressed. For the body view only, so the sternum does not float. Never a question or an answer.
 - **Source:** CT slices 1300 to 1650 for the shape, photographs avf1300a to avf1650a as the second source. Photographs 1490 to 1498 cannot be used: 1493 to 1497 are blank files and the rest show ice. They cross cartilages 6, 7 and 8.
+- **4, 6 and 7 are treated as Tier C too** (Mathew, 2026-12-25). The frozen record still calls them traced; the tier is set in `light.py` and `tools/anatomy/own.mjs`.
 - **Tier, two-thirds rule on both sources:** traced needs two thirds of 600 points on the CT and on the photographs. This is stricter than the patella, which was scored on the CT alone. By the CT alone all ten would be traced (89% or more).
 
 | Cartilage | CT % | Photographs % | Call | Gap to rib, mm | Front end meets | Gap there, mm |
@@ -408,11 +409,11 @@ An earlier check called the two left ones open. It had measured the open space b
 - **Photograph score, read with care:** the detector was corrected while it was being tested. With the version before the last, all ten were drawn (44 to 62%). The last version drops thin fringes, bridges calcified spots up to 1 mm, reads the nearest photograph without blending, and lets each piece move further to fit (0.8 to 4.8 mm). A control edge 12 mm away scores 6 to 16%. Cartilages 4, 6 and 7 pass by 5 to 9 points only.
 - **Mesh checks:** all pass. Closed, one piece each, no self-crossing, no overlap with the ribs, sternum or collar bone, or with each other. Read back from the frozen file with the same result. In the body frame the right side cuts into none of her bones.
 - **Sternum:** cartilages 1 to 7 are each within 0.5 mm of their rib and of the sternum, so it no longer floats.
-- **Light body, estimate only:** 990 triangles a side, 1,980 for both. 37,596 becomes 39,576 of 40,000. About 6 KB on 152 KB, and 2 more draw calls. Shape loss 0.5 mm on average, 2.9 mm at worst. Overlaps were not tested on the simplified pieces.
+- **Light body, estimate only:** 990 triangles a side, 1,980 for both. 37,596 becomes 39,576 of 40,000. About 6 KB on 152 KB, and 2 more draw calls. Shape loss 0.5 mm on average, 2.9 mm at worst. That estimate came true in the rebuild of 2026-12-25: `specs/full-skeleton-view.md` section 16.
 - Pictures: `renders/own-rib-cartilage.4452ca82cc/` in the cache (`chest-front.png`, `sternum-close.png`, `body.png`).
 
 ## Known limits: rib cartilage
-- **The mirrored left side does not fit as it is.** The sternum leans, so left cartilages 1 and 3 to 7 cut into it by 0.7 to 4.5 mm, and left 7 and 8 cross right 7 and 8 at the midline by up to 2.5 mm. Trim them before they go into the light body. Numbers in `rib-cartilage-body.json`.
+- **The mirrored left side does not fit as it is.** The sternum leans, so left cartilages 1 and 3 to 7 cut into it by 0.7 to 4.5 mm, and left 7 and 8 cross right 7 and 8 at the midline by up to 2.5 mm. `light.py` trims them for the light body (`trim`). Numbers in `rib-cartilage-body.json`.
 - Never teach thickness, edges or joints from these pieces, traced ones included.
 - The borders 6/7 and 7/8 are partly placed by hand, because the cartilages touch there.
 - Cartilage 8 runs up beside the xiphoid, higher than usual. This is the donor, not a rule.

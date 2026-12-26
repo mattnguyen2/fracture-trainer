@@ -279,3 +279,11 @@ Dated one-line decision log. Newest at the bottom.
   - Builder's choice: opening a detailed region frees the body first and shows a loading message, instead of keeping the light bones on screen (section 15).
   - The region list now comes from the hub as well as the case packs, so a region with no pack is checked, saved offline and kept by the service worker.
   - The skull has region data but no app model. Its card says the detailed skull is not ready yet.
+- 2026-12-25: Light body rebuilt with kneecaps and rib cartilage, and review labels moved to the credits page (specs/full-skeleton-view.md section 16). Nothing is released:
+  - Decided by Mathew: the reviewer gate is dropped. "Source-checked", "Not expert-reviewed", donor notes, size variants, drawn flags and tier notes show on the credits page only. Replaces "marked Unreviewed" on screen (2026-12-21) and the label line in the preview entry above. The ghost keeps its label in view, and drawn parts stay paler.
+  - Builder's reading: this covers the live ankle's "Unreviewed" badges and "under review" line too. Its nerves, vessels and small ligaments are named as not expert-reviewed on the credits page.
+  - Builder's reading: games did not change. `expertGate` still keeps unchecked parts, all our own bones included, out of every game. Letting them in is a separate decision.
+  - Decided by Mathew: rib cartilages 4, 6 and 7 are treated as Tier C, though traced. All rib cartilage stays out of games.
+  - Rib cartilage is in the ribs region too, not only the body view. Replaces "body view only" above. The region is 70,398 triangles, over what bones-only regions were allowed with other layers, so releasing it needs a decision.
+  - The mirrored left cartilage is trimmed against the sternum as well as at the midline: the cuts were at the sternum's left edge, which a midline cut alone does not reach.
+  - The light body draws 39,970 of 40,000 triangles. 30 are left.
