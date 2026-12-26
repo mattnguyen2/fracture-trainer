@@ -282,6 +282,147 @@ Crops are in source pixels, left to right and top to bottom. BTXRD films were ad
 
 Shortlist in `content/wave2/IMAGE-CANDIDATES.md` under a new heading. Name files by case id only, since a file name can give away the answer.
 
+### Diversity candidates (2026-12-26)
+
+**Record only. No film was imported and nothing ships from this list.** Screened by eye, not read. Every film still needs the two readers above. Licence bar for this pass: CC BY 4.0 or CC0 only, stricter than the table at the top of this section, so no CC BY-SA film is here.
+
+How to read the tables:
+- Crops are source pixels, x then y. Every crop was checked against the real file and leaves out circled markers, arrows and panel letters. Plain L or R letters may stay where noted.
+- **"OrthoFrac"** is OrthoFrac-XR V3. **Its age, sex and side fields are unreliable** (see limits), so they are in quotes. Do not put them in a case stem.
+- **"PlaTiF"** films are inside per-patient MATLAB 5 files, field `im0.OriginalImage`. The type is the dataset's own label, checked against CT by its authors.
+- **BTXRD has no fracture label or column.** It only labels tumours, so it supplied no fracture films. All BTXRD films below are Center 1, tumour-free, and **held with the other BTXRD films until the authors confirm the licence** (section 9).
+
+**Fracture films, existing packs**
+
+| Pack | Film | Patient and view | Size and crop | Verdict by eye | Ask the reader |
+|---|---|---|---|---|---|
+| Weber A | [PMC12385429](https://pmc.ncbi.nlm.nih.gov/articles/PMC12385429/) Fig. 1 | Adult, age and sex not given. Right mortise | 753x788. x155-735, y15-770 (580x755) | Clear, fibula tip below the joint. Crop removes the arrow | Is the fragment acute? |
+| Weber B | [PMC6739910](https://pmc.ncbi.nlm.nih.gov/articles/PMC6739910/) Fig. 2, left panel | Age and sex not given. Left AP | 709x494. x0-350, y0-494 (350x494) | Clear, with a medial malleolus fracture. Exactly at the size floor | Weber B, bimalleolar? Source says supination-external rotation stage IV |
+| Weber C | [PMC7487273](https://pmc.ncbi.nlm.nih.gov/articles/PMC7487273/) Fig. 1, left panel | 27M, footballer. Left AP | 787x572. x5-395, y5-567 (390x562). Plain L stays | Fibula fracture above the joint. Very dark, needs a stated contrast lift | Weber C? Source says pronation-external rotation |
+| Distal radius | OrthoFrac `distal_9` (PA) and `distal_28` (lateral) | "70F", side not verified | 1120x1826 and 1142x1826. x300-900, y450-1200 (600x750) and x250-950, y350-1100 (700x750) | Clear transverse fracture, small ulnar styloid piece, thin bone | Same patient? Displaced dorsally (Colles) or volarly (Smith)? Into the joint? |
+| Garden I | Häggström, [mildly compressed](https://commons.wikimedia.org/wiki/File:X-ray_of_mildly_compressed_hip_fracture.jpg) | 77-year-old. Right AP | 1755x1047. x0-950, y130-1047 (950x917) | Subtle. Source confirmed it on CT | Garden I? Visible without the CT? |
+| Garden I | Häggström, [subtle compressive](https://commons.wikimedia.org/wiki/File:X-ray_of_subtle_compressive_hip_fracture.jpg) | 79F, fall 3 weeks earlier. Right AP | 815x879. x0-815, y120-879 (815x759) | Very subtle. Source confirmed it on MRI | Can this be called on the film, or is it a "go to MRI" case? |
+| Garden I | [PMC7345750](https://pmc.ncbi.nlm.nih.gov/articles/PMC7345750/) Fig. 1(a), right panel | Not given. Left AP | 751x476. x335-740, y50-434 (405x384) | Clear, tilted into valgus | Confirm Garden I |
+| Garden II | PMC7345750 Fig. 1(b), left panel | Not given. Right AP | 758x906. x14-386, y12-395 (372x383) | Faint line, washed-out film | Is the line visible at phone size? |
+| Garden III | PMC7345750 Fig. 1(c), left panel | Not given. Left AP | 758x906. x14-378, y475-860 (364x385) | Clear | Garden III or IV? |
+| Garden IV | PMC7345750 Fig. 1(d), left panel | Not given. Left AP | 732x434. x8-375, y10-390 (367x380) | Clear, fully displaced | Confirm Garden IV |
+| Garden III | [PMC11047285](https://pmc.ncbi.nlm.nih.gov/articles/PMC11047285/) Fig. 1 | 62F. Left, AP pelvis | 751x657. x5-745, y5-630 (740x625). Plain L stays | Clear side-to-side comparison, dark | Confirm Garden III |
+| Garden, type open | OrthoFrac `proximal_46` | "86", sex conflicts between films. Left AP | 2962x2414. x1750-2850, y750-1950 (1100x1200) | Clear, displaced, sharp | III or IV? |
+| Garden, type open | OrthoFrac `proximal_105` | "64F", larger body habitus. Left AP | 2952x2546. x1750-2850, y600-1800 (1100x1200) | Displaced, skin fold crosses the femur | III or IV? |
+| Garden, type open | OrthoFrac `proximal_13` | "34F". Right AP, leg turned out | 3072x2558. x700-1900, y900-2000 (1200x1100) | Neck hidden by rotation. Weakest of the ten | Is there a fracture at all? |
+| Neer | OrthoFrac `proximal_117` | "42M". Left AP | 1917x1826. x950-1800, y350-1500 (850x1150) | Clear, neck and tuberosity | How many parts? |
+| Neer | OrthoFrac `proximal_188` | "38M". Right AP | 1968x2138. x450-1450, y150-1350 (1000x1200) | Greater tuberosity | Displaced enough to count as a part? |
+| Neer | OrthoFrac `proximal_237` | "55F". Right AP | 1793x1679. x300-1250, y200-1400 (950x1200) | Impacted neck, head turned | Acute or old? How many parts? |
+| Neer 2-part | [PMC12204644](https://pmc.ncbi.nlm.nih.gov/articles/PMC12204644/), panel A | 63F. Right AP | 750x1233. x5-375, y45-405 (370x360) | Clear neck fracture, grainy | Confirm 2-part |
+| Tibial plateau I | PlaTiF `059` | 74F. Left AP | 1522x2802. x250-1100, y30-900 (850x870) | Clear lateral split | Confirm I |
+| Tibial plateau I | PlaTiF `061` | 36M. Left AP | 1166x2819. x150-1120, y1100-2100 (970x1000) | Clear, lateral side displaced | I or II? |
+| Tibial plateau I | PlaTiF `048` | 34F. Right AP | 2334x2518. x650-1650, y1250-2350 (1000x1100) | Very subtle | Visible without CT? |
+| Tibial plateau II | PlaTiF `147` | 70F. Left AP | 2442x2518. x1650-2400, y1150-1900 (750x750) | Clear split and depression | Confirm II |
+| Tibial plateau II | PlaTiF `179` | 25F. Left AP | 2138x2746. x850-1600, y40-700 (750x660) | Clear split. Femur cut short in the source | Is the depression visible? |
+| Tibial plateau II | PlaTiF `232` | 28M. Right AP | 2536x2724. x750-1750, y1000-2000 (1000x1000) | Obvious, comminuted | II, or higher energy? |
+| Tibial plateau III | PlaTiF `011` | 67F. Right AP | 1612x1707. x500-1400, y450-1450 (900x1000) | Lateral depression | III or II? |
+| Tibial plateau III | PlaTiF `079` | 66F. Right AP | 2805x2272. x500-1400, y850-1850 (900x1000) | Subtle | Visible without CT? |
+| Tibial plateau III | PlaTiF `144` | 21M. Left AP | 1518x2232. x300-1300, y750-1800 (1000x1050) | Subtle | Visible without CT? |
+| Tibial plateau IV | PlaTiF `037` | 76F. Left AP | 1309x2742. x250-1050, y30-900 (800x870) | Line runs down from the spines | Confirm IV |
+| Tibial plateau IV | PlaTiF `191` | 42F. Left AP | 4020x4020. x1350-2700, y2050-3500 (1350x1450) | Subtle medial step, low contrast | Confirm IV |
+| Tibial plateau V | PlaTiF `241` | 30F. Right AP | 2112x1986. x700-1500, y780-1580 (800x800) | Obvious, fibula also broken | V or VI? |
+| Tibial plateau V | PlaTiF `137` | 53F. Right AP | 1395x2819. x200-950, y20-950 (750x930) | Both sides involved | V or VI? |
+| Tibial plateau V | PlaTiF `255` | 80F. Left AP | 1783x2384. x350-1150, y950-1850 (800x900) | Thin bone, hard to read | Is background arthritis too much? |
+| Tibial plateau VI | PlaTiF `078` | 84M. Right AP | 1380x1924. x350-1200, y550-1650 (850x1100) | Clear | Confirm VI |
+| Tibial plateau VI | PlaTiF `159` | 32F. Left AP | 1464x2819. x350-1200, y1550-2550 (850x1000) | Clear shaft lines, mottled background | Is a splint overlying? |
+| Intertrochanteric | Häggström, [skin folds over a hip fracture](https://commons.wikimedia.org/wiki/File:Skin_folds_over_a_hip_fracture.jpg) | 78M. Right hip from AP pelvis | 1509x895. x80-660, y100-895 (580x795). Crop removes the left hip replacement | Clear. CT-confirmed. Skin fold crosses it, which is a good teaching point | Stable or unstable? |
+| Intertrochanteric | [PMC12421940](https://pmc.ncbi.nlm.nih.gov/articles/PMC12421940/) Fig. 4 | Adult, not given. Right hip from AP pelvis | 750x795. x5-360, y330-790 (355x460) | Clear, lesser trochanter off. Heavy processing | Confirm AO 31A2 |
+| Intertrochanteric | [PMC10966140](https://pmc.ncbi.nlm.nih.gov/articles/PMC10966140/) Fig. 8 | 60 or over by study rule. Right hip from AP pelvis | 750x607. x30-390, y230-607 (360x377) | Clear, unstable | Confirm unstable |
+| Intertrochanteric | [PMC12242880](https://pmc.ncbi.nlm.nih.gov/articles/PMC12242880/) Fig. 1 | 80M. Left hip from AP pelvis | 750x599. x400-750, y240-599 (350x359) | Mildly displaced. **Caption says intertrochanteric, article text says femoral neck** | Which is it? |
+| Intertrochanteric | OrthoFrac `proximal_173` | "33F". Left AP | 1648x2139. x650-1600, y550-1700 (950x1150) | Clear, lesser trochanter off. Heavy processing | Confirm. Looks like the same injury as `proximal_37` and `45`: use one only |
+| Clavicle | [PMC11670790](https://pmc.ncbi.nlm.nih.gov/articles/PMC11670790/) Fig. 1 | 48F. Right AP | 750x512. x0-750, y60-512 (750x452) | Clear, little displacement. **Caption says midshaft, the break looks lateral** | Allman group I or II? |
+| Clavicle | [PMC10988895](https://pmc.ncbi.nlm.nih.gov/articles/PMC10988895/) Fig. 1a | 24M, triathlete. Left AP | 1592x574. x0-700, y70-500 (700x430) | Clear, displaced. Source says type IIa | Allman group II? |
+| Scaphoid | [PMC5016928](https://pmc.ncbi.nlm.nih.gov/articles/PMC5016928/) Fig. 2 | Gymnast, age and sex not given. Left scaphoid view | 358x372. x2-356, y2-370 (354x368) | Waist line visible. **Stress fracture, not a fall** | Suitable as a scaphoid waist case? Skeletally mature? |
+| Open fracture | [PMC11214943](https://pmc.ncbi.nlm.nih.gov/articles/PMC11214943/) Fig. 1 | 22M. Femur, side not given | 636x1732. x10-630, y10-1720 (620x1710) | Shaft fracture with 7 cm missing bone, bright band across it. "Open" cannot be seen on film | Before or after surgical cleaning? |
+
+**Fracture films, possible new conditions**
+
+| Condition | Film | Patient and view | Size and crop | Verdict by eye | Ask the reader |
+|---|---|---|---|---|---|
+| Lisfranc | [PMC13159756](https://pmc.ncbi.nlm.nih.gov/articles/PMC13159756/) Fig. 1 | Woman, early 60s. Left AP | 750x1434. x60-680, y180-1000 (620x820) | **Best new candidate.** Clear gap and second metatarsal base fracture | Confirm |
+| Lisfranc | [PMC8762863](https://pmc.ncbi.nlm.nih.gov/articles/PMC8762863/) Fig. 1 | Adult, not given. Left AP | 595x1037. x20-590, y300-1030 (570x730) | Fleck sign, dark. Tubing in the lower left corner | Is the fleck visible at phone size? |
+| Radial head | [PMC10704758](https://pmc.ncbi.nlm.nih.gov/articles/PMC10704758/) Fig. 1 | 37M. Left AP and lateral | 1592x906. x0-770, y0-906 and x780-1592, y0-896 | Sharp, but **a terrible triad after reduction**, not a simple radial head fracture | Use only for a terrible triad case? |
+| Radial head or neck | OrthoFrac `proximal_180` | "24M". Left AP only | 1525x1279. x350-1150, y150-1150 (800x1000) | Clear, displaced. The same elbow appears under other IDs (`2`, `3`, `196`) | Head or neck? Mason type? |
+| Normal elbow | Häggström, [AP](https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_anteroposterior_projection.jpg) and [lateral](https://commons.wikimedia.org/wiki/File:X-ray_of_normal_elbow_by_lateral_projection.jpg) | 31M. Left | 849x1138 and 1086x1103. Crop not set | Only the lateral was viewed; clean | Any fat pad sign? |
+| Normal elbow | BTXRD `IMG003289` and `IMG003290` | 25F. Left AP and lateral | 1456x1715 and 1079x1278. x500-1100, y400-1250 and x350-850, y300-900 | Clean | Any fat pad sign? |
+| Normal foot | Häggström, [oblique](https://commons.wikimedia.org/wiki/File:X-ray_of_normal_right_foot_by_oblique_projection.jpg) | 31M. Right | 1077x2029. Crop not set | Clean | Any fracture? |
+
+**No clean film found:** Jones, Maisonneuve, elbow fat pad, Salter-Harris, Smith and Barton.
+
+**More normals**
+
+BTXRD ages, sexes and sides come from the dataset. "Normal" there means no tumour, not no fracture.
+
+| Pack | Film | Patient and view | Size and crop | Ask, besides "any fracture?" |
+|---|---|---|---|---|
+| Shoulder | BTXRD `IMG003356` | 52F. Left AP | 2364x1548. x1300-2360, y310-1548 (1060x1238) | |
+| Shoulder | BTXRD `IMG003022` | 56F. Right AP | 1882x1690. x150-1130, y290-1440 (980x1150) | |
+| Shoulder | BTXRD `IMG003178` | 71F. Right AP | 1981x2449. x240-1190, y590-1960 (950x1370) | Is the lung texture at the edge a distraction? |
+| Shoulder | OrthoFrac `non_fracture_324` | "37F". Left AP | 1196x1826. x350-1196, y100-1250 (846x1150) | |
+| Shoulder | OrthoFrac `non_fracture_12` | "45M". Right AP | 2124x1826. x500-1500, y200-1400 (1000x1200) | |
+| Shoulder | OrthoFrac `non_fracture_121` | "65M". Left AP | 2192x1998. x850-1700, y250-1450 (850x1200) | Is the greater tuberosity outline normal? |
+| Hip | BTXRD `IMG002640` | 37F. Left, from AP pelvis | 2800x2605. x1750-2700, y1150-2450 (950x1300) | |
+| Hip | BTXRD `IMG003153` | 68F. Right AP | 2253x2657. x560-1690, y1010-2070 (1130x1060) | |
+| Hip | BTXRD `IMG003188` | 73F. Right AP | 1539x2262. x230-1150, y900-1700 (920x800) | |
+| Hip | BTXRD `IMG003234` | 81F. Left AP | 2175x3032. x610-1740, y450-1820 (1130x1370) | Thin bone: too much for a normal? |
+| Hip | OrthoFrac `non_fracture_348` | "26M". Right, from AP pelvis | 2762x2558. x250-1350, y800-2000 (1100x1200) | Leg turned out: can the neck be judged? |
+| Hip | OrthoFrac `non_fracture_430` | "76M". Right, from AP pelvis | 2552x2339. x50-1200, y650-1900 (1150x1250) | Mild arthritis? |
+| Hip | OrthoFrac `non_fracture_365` | "81F". Right, from AP pelvis | 2608x2318. x100-1250, y750-1950 (1150x1200) | |
+| Hip | OrthoFrac `non_fracture_547` | "73F", larger body habitus. Left, from AP pelvis | 2272x1966. x1300-2272, y750-1850 (972x1100) | Do skin folds across the femur confuse it? |
+| Ankle | BTXRD `IMG002450` and `IMG002452` | 25F. Right AP and lateral | 1495x1729 and 1566x1742. x480-1150, y500-1400 and x400-1130, y500-1350 | Is the small bone behind the talus a normal variant? |
+| Ankle | BTXRD `IMG002543` and `IMG002544` | 31F. Right AP and lateral | 1400x1756 and 1651x1692. x500-1150, y400-1250 and x450-1250, y200-1050 | Same question |
+| Ankle | BTXRD `IMG002221` | 42M. Right near-mortise | 1279x1941. x330-1100, y500-1700 (770x1200) | |
+| Ankle | BTXRD `IMG003447` and `IMG003448` | 77M. Right AP and lateral | 1357x1952 and 1659x1707. x290-1200, y680-1850 and x450-1350, y250-1300 | Is the inner talus spur too much for a normal? |
+| Ankle | OrthoFrac `non_fracture_101` | "22M". Right AP | 1414x2192. x350-1050, y700-1700 (700x1000) | |
+| Ankle | OrthoFrac `non_fracture_186` | "49M". Left mortise | 1826x2192. x450-1250, y850-1750 (800x900) | |
+| Wrist | BTXRD `IMG002832` and `IMG002833` | 46M. Left PA and lateral | 1308x1437 and 1480x1449. x380-880, y450-1150 and x550-1000, y300-1050 | Not the same man as 2231/2232, also 46M left? |
+| Wrist | BTXRD `IMG002988` and `IMG002991` | 54F. Right PA and lateral | 832x1352 and 880x1488. x120-700, y560-1240 and x200-700, y560-1240 | |
+| Wrist | BTXRD `IMG001944` and `IMG001945` | 56F. Right PA and lateral | 1250x1250 both. x430-950, y300-980 and x500-860, y300-1000 | |
+| Wrist | BTXRD `IMG001958` and `IMG001957` | 58F. Right PA and lateral, fingers down | 1384x1956 and 1384x1952. x430-1000, y700-1250 and x380-800, y750-1250 | |
+| Wrist | BTXRD `IMG003143` and `IMG003139` | 66F. Left PA and lateral | 1266x1739 and 1410x2044. x330-900, y650-1350 and x480-900, y850-1550 | |
+| Knee | BTXRD `IMG002518` | 30F. Left AP | 1609x2072. x240-1370, y310-1860 (1130x1550) | |
+| Knee | BTXRD `IMG002976` | 53M. Right AP | 1993x2408. x300-1690, y600-2170 (1390x1570) | |
+| Knee | BTXRD `IMG003108` | 62M. Right AP | 1626x2032. x350-1280, y650-1600 (930x950) | |
+| Knee | OrthoFrac `non_fracture_3` | "42M". Left AP | 1024x1024. x200-900, y100-1000 (700x900) | |
+| Knee | OrthoFrac `non_fracture_317` | "68M". Right AP | 2018x2608. x350-1650, y500-2050 (1300x1550) | |
+
+**Licence evidence, checked 2026-12-25 and 2026-12-26**
+
+| Source | Licence | Quote |
+|---|---|---|
+| OrthoFrac-XR V3, [figshare 32021085](https://doi.org/10.6084/m9.figshare.32021085). Tabib, Liza, Bijoy, Hasan, Khan. File MD5 `ec31b37dc8212877028d78112fba0b62` | CC BY 4.0 | Figshare metadata feed, rights: "CC BY 4.0". DataCite: "Creative Commons Attribution 4.0 International" |
+| PlaTiF, [Zenodo 18007397](https://zenodo.org/records/18007397), [PMC12905147](https://pmc.ncbi.nlm.nih.gov/articles/PMC12905147/) | CC BY 4.0 | "publicly available on the Zenodo repository under the Creative Commons Attribution 4.0 International (CC BY 4.0) license". The paper also says: "Researchers are encouraged to use the dataset for academic and non-commercial research purposes" |
+| BTXRD | Dataset CC BY 4.0, article CC BY-NC-ND 4.0. **Held** | See the table above |
+| Häggström, Wikimedia Commons | CC0 | "Creative Commons Zero, Public Domain Dedication" |
+| PMC12385429, PMC7345750 | CC BY 4.0 | "distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/)" |
+| PMC7487273, PMC10988895, PMC10704758, PMC8762863 | CC BY 4.0 | "This article is licensed under a Creative Commons Attribution 4.0 International License" |
+| PMC6739910, PMC5016928 | CC BY 4.0 | "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License" |
+| PMC12204644, PMC11670790, PMC12421940, PMC10966140, PMC12242880, PMC13159756 | CC BY 4.0 | "distributed under the terms of the Creative Commons Attribution License CC-BY 4.0." |
+| PMC11047285, PMC11214943 | CC BY 4.0 | "This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)" |
+
+**Rejected, so nobody screens them again**
+- **PlaTiF "Normal" knees are not normal.** The label seems to mean only "no plateau fracture". Of 5 opened, `055` has a plate, `253` has wires in the kneecap, `097` and `218` have broken shafts, and `259` looks arthritic. `214` and `276` were not opened. Also out: `249` (splint).
+- **Disease or a child behind the fracture:** PMC13232625 (tumour, 19F), PMC8754187 (mastocytosis), PMC12728091 (7-year-old), PMC13191642 (17-year-old).
+- **Hardware, calcification or lines on the bone:** BTXRD 3191 and 3192 (screw), 2907 and 2911 (palm calcification), 2583 (line across the tibia). OrthoFrac `proximal_127` and `proximal_217` (calcified masses), `non_fracture_109` (same person appears splinted).
+- **Same patient as another film:** BTXRD 2454 (matches 2455/2456, already in the ankle pack), 2220 (matches 2221), 2522 (matches 2518), 3176 and 3177 (match 3178), 3189 and 3190 (match 3188). 3288 (left ankle AP) is clean but matches the elbow pair above.
+- **Too small, close calls:** PMC9110479 (63F and 61F, left wrist PA and lateral, laterals 330 px wide), PMC9132703 (80F wrist, about 313 px), PMC4903139 (32M, Weber B, about 245 px), PMC13337401 (radial head, too small once the circled R is cropped), PMC7182974 (6F, Salter-Harris II wrist, PA about 313 px), Commons Barton lateral (33M, 319 px).
+- **Salter-Harris, other reasons:** PMC3927262 is clean but CC BY **2.0**, outside this pass's bar. PMC11624320 calls the same injury type 4 in one place and type II in another. PMC12199079 is in a splint. PMC11057792 has staff initials on the film.
+- **Not what they seem:** PMC12728363 (sold as a fifth metatarsal fracture, but the article says it was a misdiagnosis), PMC3163770 (perilunate injury), Commons "Proximal fractures of 5th metatarsal" (covered in text), PMC12610165 (Maisonneuve with measurement lines, no upper fibula).
+- **Whole datasets:** MultiBoneX (bundles MURA, FracAtlas and LERA), AIDA ankle (controlled access), FracAtlas (decision 5).
+
+**Limits of this list**
+- **OrthoFrac needs a decision before use.** The same film turns up with different ages and even sexes, one "40F" is an infant, one "47M" has open growth plates, and some small tilted films look copied from elsewhere. The licence is clean on paper, but the authors may not own every film. Only large films are listed, which lowers that risk but does not remove it.
+- **BTXRD and OrthoFrac together supply all 30 new normals.** Without them this pass adds none.
+- **Age and sex are missing for most article films.** The stem must not invent them for the real person.
+- **PlaTiF can feed a whole pack from one source.** Mix it, or the look of the film gives it away.
+- BTXRD pairs and same-patient matches are inferred from age, sex, side and file number. BTXRD tumour films were not checked for fractures.
+- All scratch copies were deleted. Film IDs, sizes and crops above are enough to fetch them again.
+
 ## 6. Validator rules
 
 **Built 2026-12-25 as 13 rules** in `src/lib/validateCases.ts` (tests in `tests/packRules.test.ts` and `tests/field.test.ts`). Where they differ from the table below, the built rules win. The numbering and differences are in DECISIONS.md 2026-12-25.
