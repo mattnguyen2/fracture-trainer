@@ -1,0 +1,170 @@
+{
+  "region": "own-pelvis-hip",
+  "title": "Pelvis and hip",
+  "packs": [],
+  "note": "Both hip bones are from the scan. Turned and tilted as she lay, not a level standing pelvis. Where the wall of the sacrum is too thin to see, its surface is a best estimate. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-pelvis-hip.48c58511a6.glb",
+    "sha256": "48c58511a6c00e94a90a3700dd0aacf682681898a6d0878353c5419799a6eaeb",
+    "triangles": 52998,
+    "provenance": "tools/own-model/provenance/own-pelvis-hip.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (5 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-pelvis-hip.38efdef513.glb",
+    "attributionId": "attr-3d-08",
+    "bytes": 241304,
+    "triangles": 52998
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.5255,
+        0.818,
+        0.6186
+      ],
+      "target": [
+        0.1188,
+        0.7668,
+        -0.0794
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.5778,
+        0.8742,
+        0.3187
+      ],
+      "target": [
+        0.1188,
+        0.7668,
+        -0.0794
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.288,
+        0.7155,
+        -0.7773
+      ],
+      "target": [
+        0.1188,
+        0.7668,
+        -0.0794
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.8154,
+        0.6594,
+        -0.4774
+      ],
+      "target": [
+        0.1188,
+        0.7668,
+        -0.0794
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "hip-bone",
+      "name": "Right hip bone",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_hip_bone_right"
+      ],
+      "side": "right",
+      "triangles": 15998,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "left-hip-bone",
+      "name": "Left hip bone",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_hip_bone_left"
+      ],
+      "side": "left",
+      "triangles": 16000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "sacrum",
+      "name": "Sacrum",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_sacrum"
+      ],
+      "side": "midline",
+      "triangles": 12000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "coccyx",
+      "name": "Coccyx",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_coccyx"
+      ],
+      "side": "midline",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "proximal-femur",
+      "name": "Proximal femur",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_femur_proximal_right"
+      ],
+      "side": "right",
+      "triangles": 7000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

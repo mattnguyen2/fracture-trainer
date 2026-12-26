@@ -1,0 +1,144 @@
+{
+  "region": "own-ankle",
+  "title": "Ankle bones",
+  "packs": [],
+  "note": "Right ankle as scanned, set to standing at the ankle. Only the lower ends of the tibia and fibula. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-ankle.4d3cf895fa.glb",
+    "sha256": "4d3cf895faa685479349c32df69fb5083ce8cd632d72427ea3ba0da698397b2b",
+    "triangles": 12000,
+    "provenance": "tools/own-model/provenance/own-ankle.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (3 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-ankle.019070732d.glb",
+    "attributionId": "attr-3d-02",
+    "bytes": 58196,
+    "triangles": 12000
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.006,
+        0.0724,
+        0.3565
+      ],
+      "target": [
+        -0.006,
+        0.0724,
+        0.0022
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Outer side",
+      "position": [
+        -0.3603,
+        0.0724,
+        0.0022
+      ],
+      "target": [
+        -0.006,
+        0.0724,
+        0.0022
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.006,
+        0.0724,
+        -0.3521
+      ],
+      "target": [
+        -0.006,
+        0.0724,
+        0.0022
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Inner side",
+      "position": [
+        0.3482,
+        0.0724,
+        0.0022
+      ],
+      "target": [
+        -0.006,
+        0.0724,
+        0.0022
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "tibia",
+      "name": "Distal tibia",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_tibia_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fibula",
+      "name": "Distal fibula",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_fibula_right"
+      ],
+      "side": "right",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "talus",
+      "name": "Talus",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_talus_right"
+      ],
+      "side": "right",
+      "triangles": 5000,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Length 57.3 mm, 3.5 SD above the published mean of 49.2 ± 2.3 mm (Gualdi-Russo 2007, right, 50 women, doi 10.1016/j.forsciint.2006.10.014). Width 43.7 mm, 2.5 SD above the published mean of 38.3 ± 2.2 mm (Gualdi-Russo 2007, right, 47 women). Height 34.6 mm, 4 SD above the published mean of 29.0 ± 1.4 mm (Gualdi-Russo 2007, right, 48 women)."
+      },
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

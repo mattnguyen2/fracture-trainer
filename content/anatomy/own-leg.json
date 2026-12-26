@@ -1,0 +1,125 @@
+{
+  "region": "own-leg",
+  "title": "Leg",
+  "packs": [],
+  "note": "Whole right tibia and fibula. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-leg.d1edc9ff15.glb",
+    "sha256": "d1edc9ff157fb54838f185d8b99c25cdf5cb526c0f1a70d604433334bce3d817",
+    "triangles": 15000,
+    "provenance": "tools/own-model/provenance/own-leg.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (2 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-leg.49c09d1c24.glb",
+    "attributionId": "attr-3d-05",
+    "bytes": 66860,
+    "triangles": 15000
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.003,
+        0.178,
+        0.658
+      ],
+      "target": [
+        -0.003,
+        0.178,
+        -0.0062
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Outer side",
+      "position": [
+        -0.6671,
+        0.178,
+        -0.0062
+      ],
+      "target": [
+        -0.003,
+        0.178,
+        -0.0062
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.003,
+        0.178,
+        -0.6703
+      ],
+      "target": [
+        -0.003,
+        0.178,
+        -0.0062
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Inner side",
+      "position": [
+        0.6611,
+        0.178,
+        -0.0062
+      ],
+      "target": [
+        -0.003,
+        0.178,
+        -0.0062
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "tibia",
+      "name": "Tibia",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_tibia_full_right"
+      ],
+      "side": "right",
+      "triangles": 9000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fibula",
+      "name": "Fibula",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_fibula_full_right"
+      ],
+      "side": "right",
+      "triangles": 6000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

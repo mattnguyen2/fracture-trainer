@@ -1,0 +1,431 @@
+{
+  "region": "own-skull",
+  "title": "Skull",
+  "packs": [],
+  "note": "Skull, jaw and hyoid as scanned, with the jaw open. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average.",
+    "variant": {
+      "label": "Donor variant: this is one 59-year-old woman's skull, not a typical young skull",
+      "note": "No upper teeth. 7 lower teeth. Foramen spinosum opens sideways on both sides; a wall too thin for the scan cannot be ruled out."
+    }
+  },
+  "frozen": {
+    "file": "own-skull.d5f8e5aac8.glb",
+    "sha256": "d5f8e5aac8080190e2c5d733b4ff1233cb0d2032cdb48ade7cf235f0f20bfae5",
+    "triangles": 120970,
+    "provenance": "tools/own-model/provenance/own-skull.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (19 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "waiting": "Detailed skull is not ready yet.",
+  "context": [],
+  "structures": [
+    {
+      "id": "parietal-right",
+      "name": "Right parietal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "parietal-right"
+      ],
+      "side": "right",
+      "triangles": 13350,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "parietal-left",
+      "name": "Left parietal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "parietal-left"
+      ],
+      "side": "left",
+      "triangles": 13350,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "occipital",
+      "name": "Occipital",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "occipital"
+      ],
+      "side": "midline",
+      "triangles": 9004,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "temporal-right",
+      "name": "Right temporal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "temporal-right"
+      ],
+      "side": "right",
+      "triangles": 13046,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "temporal-left",
+      "name": "Left temporal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "temporal-left"
+      ],
+      "side": "left",
+      "triangles": 13312,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "sphenoid",
+      "name": "Sphenoid",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "sphenoid"
+      ],
+      "side": "midline",
+      "triangles": 13884,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "frontal",
+      "name": "Frontal",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "frontal"
+      ],
+      "side": "midline",
+      "triangles": 5944,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "zygomatic-right",
+      "name": "Right zygomatic bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "zygomatic-right"
+      ],
+      "side": "right",
+      "triangles": 1000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "zygomatic-left",
+      "name": "Left zygomatic bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "zygomatic-left"
+      ],
+      "side": "left",
+      "triangles": 1000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "nasal-right",
+      "name": "Right nasal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "nasal-right"
+      ],
+      "side": "right",
+      "triangles": 260,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "nasal-left",
+      "name": "Left nasal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "nasal-left"
+      ],
+      "side": "left",
+      "triangles": 258,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "maxilla-right",
+      "name": "Right maxilla",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "maxilla-right"
+      ],
+      "side": "right",
+      "triangles": 3582,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "maxilla-left",
+      "name": "Left maxilla",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "maxilla-left"
+      ],
+      "side": "left",
+      "triangles": 4154,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "lacrimal-right",
+      "name": "Right lacrimal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "lacrimal-right"
+      ],
+      "side": "right",
+      "triangles": 220,
+      "tier": "C",
+      "tierReason": "Thinner than the scan can show, so its edges are drawn.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "lacrimal-left",
+      "name": "Left lacrimal bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "lacrimal-left"
+      ],
+      "side": "left",
+      "triangles": 232,
+      "tier": "C",
+      "tierReason": "Thinner than the scan can show, so its edges are drawn.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "palatine-right",
+      "name": "Right palatine bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "palatine-right"
+      ],
+      "side": "right",
+      "triangles": 1190,
+      "tierCEdge": "Few of its joints show in the scan.",
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "palatine-left",
+      "name": "Left palatine bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "palatine-left"
+      ],
+      "side": "left",
+      "triangles": 1216,
+      "tierCEdge": "Few of its joints show in the scan.",
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "concha-right",
+      "name": "Right inferior nasal concha",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "concha-right"
+      ],
+      "side": "right",
+      "triangles": 704,
+      "tier": "C",
+      "tierReason": "Thin and curled. Its joints with the bones around it are drawn.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "concha-left",
+      "name": "Left inferior nasal concha",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "concha-left"
+      ],
+      "side": "left",
+      "triangles": 700,
+      "tier": "C",
+      "tierReason": "Thin and curled. Its joints with the bones around it are drawn.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "vomer",
+      "name": "Vomer",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vomer"
+      ],
+      "side": "midline",
+      "triangles": 904,
+      "tier": "C",
+      "tierReason": "A thin plate with drawn edges and an oval hole where the scan shows no bone.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "ethmoid",
+      "name": "Ethmoid",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "ethmoid"
+      ],
+      "side": "midline",
+      "triangles": 6260,
+      "tier": "C",
+      "tierReason": "Thinner than the scan can show, so its edges are drawn.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "mandible",
+      "name": "Mandible",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "mandible"
+      ],
+      "side": "midline",
+      "triangles": 14000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hyoid-body",
+      "name": "Body of the hyoid",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "hyoid-body"
+      ],
+      "side": "midline",
+      "triangles": 1600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hyoid-right-horn",
+      "name": "Right horn of the hyoid",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "hyoid-right-horn"
+      ],
+      "side": "right",
+      "triangles": 900,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hyoid-left-horn",
+      "name": "Left horn of the hyoid",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "hyoid-left-horn"
+      ],
+      "side": "left",
+      "triangles": 900,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

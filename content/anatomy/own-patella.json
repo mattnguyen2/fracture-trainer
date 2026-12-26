@@ -1,0 +1,110 @@
+{
+  "region": "own-patella",
+  "title": "Kneecap",
+  "packs": [],
+  "note": "Right patella. The wall behind its tip is uncertain by about 1 mm. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-patella.4584936f09.glb",
+    "sha256": "4584936f095c93f403a2f407b19fdfff15bb1d6d993895b5c5a6461abce25e15",
+    "triangles": 4000,
+    "provenance": "tools/own-model/provenance/own-patella.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (1 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-patella.e50bfeacba.glb",
+    "attributionId": "attr-3d-06",
+    "bytes": 20532,
+    "triangles": 4000
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.0198,
+        0.3834,
+        0.1624
+      ],
+      "target": [
+        0.0198,
+        0.3834,
+        0.0385
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Outer side",
+      "position": [
+        -0.104,
+        0.3834,
+        0.0385
+      ],
+      "target": [
+        0.0198,
+        0.3834,
+        0.0385
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        0.0198,
+        0.3834,
+        -0.0854
+      ],
+      "target": [
+        0.0198,
+        0.3834,
+        0.0385
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Inner side",
+      "position": [
+        0.1437,
+        0.3834,
+        0.0385
+      ],
+      "target": [
+        0.0198,
+        0.3834,
+        0.0385
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "patella",
+      "name": "Patella",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_patella_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

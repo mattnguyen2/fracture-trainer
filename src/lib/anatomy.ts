@@ -46,19 +46,47 @@ export interface AnatomyStructure {
   expertGate?: boolean;
   /** Filled in only when an expert has certified this structure. Lifts the "Unreviewed" mark. */
   certified?: { by: string; date: string };
+  /** C = the whole bone is uncertain: paler, never in a game. Other tiers are left out until one is recorded. */
+  tier?: "C";
+  tierReason?: string;
+  /** Tier C because its surface is drawn, not seen in the scan. */
+  drawn?: boolean;
+  /** One joint edge is uncertain, the rest of the bone is not. */
+  tierCEdge?: string;
+  variant?: Variant;
+  /** Body view only. */
+  mirrored?: string;
+  holdsTierC?: string;
+  /** From another donor: see-through, off until its switch is on, and `label` stays on screen while it is. */
+  ghost?: { toggle: string; label: string; off: string; card: string };
+  /** Detailed regions this part opens. `waiting` says why there is none yet. */
+  opens?: { region: string; title: string; bytes?: number; waiting?: string }[];
+}
+
+export interface Variant {
+  label: string;
+  note: string;
 }
 
 /** Source meshes that are small ligaments, so a new region cannot forget the gate. */
 const SMALL_LIGAMENT_MESH = /tibiofibular ligament|interosseous membrane of leg|metatarsal.*ligament|lisfranc/i;
+
+/** Our own meshes. Skull and spine meshes have no own_ prefix, which is why a region's `donor` counts too. */
+const OWN_MESH = /^own[_-]/i;
 
 export const needsExpert = (s: AnatomyStructure): boolean => s.layer === "nerve" || s.layer === "artery" || s.expertGate === true;
 
 /** Release gate (specs/anatomy-3d-accuracy.md section 10): shown in Explore with a badge, never quizzed. */
 export const isUnreviewed = (s: AnatomyStructure): boolean => needsExpert(s) && !s.certified;
 
-/** Ids on screen. A game never shows an unreviewed part, whatever the switches say in Explore. */
-export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean): Set<string> {
-  return new Set(r.structures.filter((s) => (game ? !isUnreviewed(s) : groups.has(groupOf(s.layer)))).map((s) => s.id));
+/** May be asked, or offered as an answer. Tier C stays out even after an expert certifies it. */
+export const inGames = (s: AnatomyStructure): boolean => !isUnreviewed(s) && s.tier !== "C" && !s.ghost;
+
+/** Ids on screen. A game never shows an unreviewed part, whatever the switches say in Explore. The ghost has its own switch. */
+export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean, ghost = false): Set<string> {
+  return new Set(
+    r.structures.filter((s) => (game ? !isUnreviewed(s) && !s.ghost : groups.has(groupOf(s.layer)) && (ghost || !s.ghost))).map((s) => s.id),
+  );
 }
 
 export interface AnatomyView {
@@ -82,9 +110,13 @@ export interface AnatomyRegion {
   note: string;
   /** "pending" until a reviewer has checked the bones and large ligaments. The viewer says so while it is. */
   reviewStatus: "pending" | "reviewed";
+  /** Set on every region made of our own meshes. Requires expertGate on all of its parts. */
+  donor?: { id: string; label: string; variant?: Variant };
   model: { src: string; attributionId: string; bytes: number; triangles: number };
-  fallbackImage: { src: string; alt: string };
-  build: Record<string, unknown>;
+  /** Shown without WebGL. A released region must have one; a preview may show the list alone. */
+  fallbackImage?: { src: string; alt: string };
+  /** Camera distance limits in metres, when the usual ones do not fit. */
+  zoom?: [min: number, max: number];
   views: AnatomyView[];
   /** Meshes shown for orientation only: dimmed, not selectable. */
   context: string[];
@@ -96,7 +128,10 @@ export interface AnatomyRegion {
 /** Budgets from the spec, section 6. */
 export const MAX_MODEL_BYTES = 400 * 1024;
 export const MAX_ALL_MODELS_BYTES = 5 * 1024 * 1024;
-/** On opening, and with every layer on (specs/anatomy-3d-accuracy.md section 6). */
+/**
+ * On opening, and with every layer on (specs/anatomy-3d-accuracy.md section 6). A preview region of our own bones may open
+ * at up to MAX_TRIANGLES. It cannot move to the hub until the phone frame rate test passes (specs/full-skeleton-view.md section 8).
+ */
 export const MAX_TRIANGLES_DEFAULT = 40_000;
 export const MAX_TRIANGLES = 80_000;
 
@@ -109,13 +144,20 @@ export interface HubEntry {
   blurb?: string;
 }
 export const HUB: HubEntry[] = packIndex.hub;
+/** Built but not released: our own bones. Shown only when the site is built with ANATOMY_PREVIEW=1. */
+export const PREVIEW: { title: string; region: string }[] = packIndex.preview;
+/** Has region data but no model for the app yet. */
+export const WAITING: { title: string; region: string; why: string }[] = packIndex.waiting;
 
 /** The region a case pack opens in 3D, or null when it has no model. */
 export function regionForPack(pack: string): string | null {
   return Object.hasOwn(INDEX, pack) ? INDEX[pack] : null;
 }
 
-export const allRegions = (): string[] => [...new Set(Object.values(INDEX))];
+/** Every released region. From the hub as well as the packs: a region with no case pack is still a region. */
+export const allRegions = (index: { packs: Record<string, string>; hub: HubEntry[] } = packIndex): string[] => [
+  ...new Set([...index.hub.flatMap((h) => h.region ?? []), ...Object.values(index.packs)]),
+];
 
 export const formatSize = (bytes: number): string =>
   bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -149,8 +191,8 @@ export function tapFinds(target: AnatomyStructure, tap: Tap): boolean {
 /** Name it: the target plus 3 others from the same layer, shuffled. Unreviewed parts are never an option. */
 export function nameOptions(region: AnatomyRegion, targetId: string, rng: () => number): AnatomyStructure[] {
   const target = region.structures.find((s) => s.id === targetId);
-  if (!target || isUnreviewed(target)) return [];
-  const pool = region.structures.filter((s) => s.layer === target.layer && s.id !== targetId && !isUnreviewed(s));
+  if (!target || !inGames(target)) return [];
+  const pool = region.structures.filter((s) => s.layer === target.layer && s.id !== targetId && inGames(s));
   const shuffled = shuffle(pool, rng).slice(0, 3);
   return shuffle([target, ...shuffled], rng);
 }
@@ -172,6 +214,7 @@ export function validateRegion(r: AnatomyRegion): string[] {
   const views = new Set(r.views.map((v) => v.id));
   const ids = new Set<string>();
   const nodes = new Set<string>();
+  if (!r.donor && /\/own-/.test(r.model.src)) err("is our own model and needs a donor");
   for (const s of r.structures) {
     if (ids.has(s.id)) err(`duplicate structure id "${s.id}"`);
     ids.add(s.id);
@@ -181,6 +224,8 @@ export function validateRegion(r: AnatomyRegion): string[] {
     if ((s.layer === "landmark") !== Boolean(s.position)) err(`${s.id}: landmarks, and only landmarks, have a position`);
     if (s.whyItMatters !== undefined && !s.whyItMatters.trim()) err(`${s.id} has an empty whyItMatters`);
     if (!s.expertGate && s.nodes?.some((n) => SMALL_LIGAMENT_MESH.test(n))) err(`${s.id} is a small ligament and needs expertGate`);
+    if (!s.expertGate && (r.donor || s.nodes?.some((n) => OWN_MESH.test(n)))) err(`${s.id} is our own mesh and needs expertGate`);
+    if ((s.tier === "C") !== Boolean(s.tierReason)) err(`${s.id}: Tier C, and only Tier C, has a tierReason`);
     if (s.certified && !(s.certified.by.trim() && s.certified.date.trim())) err(`${s.id} is certified without a name and date`);
     if (s.whyItMatters?.includes("\u2014")) err(`${s.id} uses an em dash`);
     if (s.sources.length === 0) err(`${s.id} has no source`);
@@ -190,15 +235,20 @@ export function validateRegion(r: AnatomyRegion): string[] {
       nodes.add(n);
     }
   }
-  for (const n of r.context) if (nodes.has(n)) err(`context mesh "${n}" is also a structure`);
+  for (const n of r.context) {
+    if (nodes.has(n)) err(`context mesh "${n}" is also a structure`);
+    if (OWN_MESH.test(n)) err(`context mesh "${n}" is our own and needs to be a structure with expertGate`);
+  }
   for (const src of r.sources) {
     if (!r.structures.some((s) => s.sources.includes(src.label))) err(`source "${src.label}" is never cited`);
   }
   for (const q of r.quiz) {
     if (!ids.has(q.target)) err(`quiz target "${q.target}" does not exist`);
     else if (isUnreviewed(r.structures.find((s) => s.id === q.target)!)) err(`quiz target "${q.target}" is unreviewed`);
+    else if (!inGames(r.structures.find((s) => s.id === q.target)!)) err(`quiz target "${q.target}" is Explore only`);
     else if (q.type === "name" && nameOptions(r, q.target, () => 0).length !== 4) err(`quiz "${q.target}" has too few same-layer distractors`);
   }
-  for (const type of ["find", "name"] as const) if (!r.quiz.some((q) => q.type === type)) err(`no "${type}" questions`);
+  // With every part gated there is nothing to ask, so the region is Explore only.
+  if (r.structures.some(inGames)) for (const type of ["find", "name"] as const) if (!r.quiz.some((q) => q.type === type)) err(`no "${type}" questions`);
   return errors;
 }

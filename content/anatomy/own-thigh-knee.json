@@ -1,0 +1,125 @@
+{
+  "region": "own-thigh-knee",
+  "title": "Thigh and knee",
+  "packs": [],
+  "note": "Whole right femur, with the upper end of the tibia. The kneecap is a separate model. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-thigh-knee.804d8005bb.glb",
+    "sha256": "804d8005bbca3a35c66e24e898b56429a02ed7226380b0f2acefa7892bc359e4",
+    "triangles": 17998,
+    "provenance": "tools/own-model/provenance/own-thigh-knee.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (2 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-thigh-knee.027925e340.glb",
+    "attributionId": "attr-3d-07",
+    "bytes": 81552,
+    "triangles": 17998
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.0117,
+        0.5226,
+        0.9029
+      ],
+      "target": [
+        0.0117,
+        0.5226,
+        -0.0064
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Outer side",
+      "position": [
+        -0.8976,
+        0.5226,
+        -0.0064
+      ],
+      "target": [
+        0.0117,
+        0.5226,
+        -0.0064
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        0.0117,
+        0.5226,
+        -0.9157
+      ],
+      "target": [
+        0.0117,
+        0.5226,
+        -0.0064
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Inner side",
+      "position": [
+        0.921,
+        0.5226,
+        -0.0064
+      ],
+      "target": [
+        0.0117,
+        0.5226,
+        -0.0064
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "femur",
+      "name": "Femur",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_femur_right"
+      ],
+      "side": "right",
+      "triangles": 11998,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "proximal-tibia",
+      "name": "Proximal tibia",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_tibia_proximal_right"
+      ],
+      "side": "right",
+      "triangles": 6000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

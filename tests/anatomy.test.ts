@@ -7,6 +7,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { describe, expect, it } from "vitest";
 import {
+  allRegions,
   DEFAULT_GROUPS,
   HUB,
   isUnreviewed,
@@ -15,23 +16,29 @@ import {
   MAX_TRIANGLES,
   MAX_TRIANGLES_DEFAULT,
   nameOptions,
+  PREVIEW,
   regionForPack,
   resolveTap,
   shownIds,
   tapFinds,
   validateRegion,
+  WAITING,
   type AnatomyLayer,
   type AnatomyRegion,
 } from "@/lib/anatomy";
-import { loadAnatomy, loadAttribution, loadCredits, loadPacks } from "@/lib/content";
+import { loadAnatomy, loadAttribution, loadCredits, loadPacks, loadPreviewAnatomy, showsPreview } from "@/lib/content";
 
 const ROOT = join(__dirname, "..");
 const PUBLIC = join(ROOT, "public");
 const regions = loadAnatomy();
+const own = loadPreviewAnatomy();
+const every = [...regions, ...own];
+const readJson = (f: string) => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
 const clone = (r: AnatomyRegion): AnatomyRegion => structuredClone(r);
 
 interface Gltf {
-  nodes: { mesh?: number; extras?: { source: string; structure: string } }[];
+  asset: { copyright?: string };
+  nodes: { name: string; mesh?: number; extras?: { source?: string; structure?: string } }[];
   meshes: { primitives: { indices: number; material?: number }[] }[];
   accessors: { count: number }[];
   images?: unknown[];
@@ -49,12 +56,12 @@ function readGlb(src: string): Gltf {
 describe("content/anatomy", () => {
   it("every region passes the content checks", () => {
     expect(regions.length).toBeGreaterThan(0);
-    expect(regions.flatMap(validateRegion)).toEqual([]);
+    expect(every.flatMap(validateRegion)).toEqual([]);
   });
 
   it("the pack index, region files and packs.json agree", () => {
     const files = readdirSync(join(ROOT, "content/anatomy")).filter((f) => f !== "index.json");
-    expect(files.sort()).toEqual(regions.map((r) => `${r.region}.json`).sort());
+    expect(files.sort()).toEqual([...every, ...WAITING].map((r) => `${r.region}.json`).sort());
     const known = loadPacks().map((p) => p.id);
     for (const r of regions) {
       for (const p of r.packs) {
@@ -70,13 +77,16 @@ describe("content/anatomy", () => {
   });
 });
 
-describe.each(regions.map((r) => [r.region, r] as const))("model file: %s", (_, r) => {
+describe.each(every.map((r) => [r.region, r] as const))("model file: %s", (_, r) => {
   const gltf = readGlb(r.model.src);
   const meshNodes = gltf.nodes.filter((n) => n.mesh !== undefined);
+  const byNode = new Map(r.structures.flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])));
+  // Our own files are matched by mesh name; the interim model carries the id in its extras.
+  const idOf = (n: (typeof meshNodes)[number]) => (r.donor ? (byNode.get(n.name) ?? "") : n.extras!.structure!);
 
   it("holds exactly the meshes the JSON names, tagged with the right structure", () => {
     const expected = [...r.structures.flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])), ...r.context.map((n) => [n, ""])];
-    expect(meshNodes.map((n) => [n.extras!.source, n.extras!.structure]).sort()).toEqual(expected.sort());
+    expect(meshNodes.map((n) => [r.donor ? n.name : n.extras!.source, idOf(n)]).sort()).toEqual(expected.sort());
   });
 
   it("contains no texture, image or material (some source textures are non-commercial)", () => {
@@ -88,21 +98,98 @@ describe.each(regions.map((r) => [r.region, r] as const))("model file: %s", (_, 
     const tris = meshNodes.flatMap((n) => gltf.meshes[n.mesh!].primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
     expect(bytes).toBeLessThanOrEqual(MAX_MODEL_BYTES);
     expect(tris).toBeLessThanOrEqual(MAX_TRIANGLES);
-    const shown = shownIds(r, DEFAULT_GROUPS, false);
-    const onOpening = meshNodes.filter((n) => n.extras!.structure === "" || shown.has(n.extras!.structure));
+    const shown = shownIds(r, DEFAULT_GROUPS, false, true); // the ghost counts, though it opens hidden
+    const onOpening = meshNodes.filter((n) => idOf(n) === "" || shown.has(idOf(n)));
     const openingTris = onOpening.flatMap((n) => gltf.meshes[n.mesh!].primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
-    expect(openingTris).toBeLessThanOrEqual(MAX_TRIANGLES_DEFAULT);
+    // Over 40,000 only for our own bones that are not released: the phone frame rate test has not passed.
+    if (!HEAVY.includes(r.region)) expect(openingTris).toBeLessThanOrEqual(MAX_TRIANGLES_DEFAULT);
     expect([r.model.bytes, r.model.triangles]).toEqual([bytes, tris]);
   });
 
   it("the model and the still picture share one credited ATTRIBUTION.md row", () => {
     const row = loadAttribution().find((a) => a.attributionId === r.model.attributionId);
-    expect(row?.files).toEqual([r.model.src, r.fallbackImage.src]);
-    expect(row?.license).toBe("CC BY-SA 4.0");
-    expect(loadCredits()[r.model.attributionId]).toMatch(/Z-Anatomy.*BodyParts3D/);
-    expect(existsSync(join(PUBLIC, r.fallbackImage.src))).toBe(true);
+    expect(row?.files).toEqual([r.model.src, ...(r.fallbackImage ? [r.fallbackImage.src] : [])]);
+    expect(row?.license).toBe(r.donor ? "All rights reserved" : "CC BY-SA 4.0");
+    const credit = loadCredits()[r.model.attributionId];
+    if (r.donor) expect(credit).toMatch(/Courtesy of the U\.S\. National Library of Medicine.*not reflect the most current/);
+    else expect(credit).toMatch(/Z-Anatomy.*BodyParts3D/);
+    if (r.fallbackImage) expect(existsSync(join(PUBLIC, r.fallbackImage.src))).toBe(true);
+    else expect(regions).not.toContain(r); // a released region needs its still picture
   });
 });
+
+/** Our own regions over the 40,000 opening limit. They open on tap, in the preview only. */
+const HEAVY = ["own-pelvis-hip", "own-wrist-hand", "own-ribs-sternum", "own-spine"];
+
+describe("our own bones", () => {
+  const tierC = (key: "tier" | "tierCEdge") =>
+    [...own, readJson("content/anatomy/own-skull.json") as AnatomyRegion].flatMap((r) => r.structures.filter((s) => s[key]).map((s) => s.id));
+
+  it("are not released: not in the hub, no case pack, hidden unless the site is built for preview", () => {
+    for (const r of own) {
+      expect(allRegions()).not.toContain(r.region);
+      expect(r.packs).toEqual([]);
+    }
+    expect(showsPreview()).toBe(false);
+    for (const id of HEAVY) expect(allRegions()).not.toContain(id);
+  });
+
+  it("carry the gate, a donor and an owner on every file and part, and ask nothing", () => {
+    for (const r of own) {
+      expect(readGlb(r.model.src).asset.copyright).toMatch(/Mathew Nguyen.*National Library of Medicine/);
+      expect(r.donor?.label).toMatch(/^Donor: one (woman, 59|man, 38)/);
+      expect(r.structures.every(isUnreviewed)).toBe(true);
+      expect(r.quiz).toEqual([]);
+      expect(r.reviewStatus).toBe("pending");
+    }
+    // The only part shown without a label of its own.
+    expect(own.flatMap((r) => r.context)).toEqual(["hyoid"]);
+  });
+
+  it("no other model file is ours", () => {
+    for (const r of regions) expect(readGlb(r.model.src).asset.copyright).not.toMatch(/Mathew Nguyen/);
+  });
+
+  it("match the frozen files: hash, donor, side and triangles", () => {
+    for (const { region } of [...PREVIEW, ...WAITING].filter((p) => p.region !== "own-body")) {
+      const r = readJson(`content/anatomy/${region}.json`);
+      const p = readJson(`tools/own-model/provenance/${region}.json`);
+      expect([r.frozen.file, r.frozen.sha256]).toEqual([p.file, p.sha256]);
+      expect(p.source.donor).toContain(r.donor.id);
+      type Bone = { id: string; node: string; side: string };
+      expect(r.structures.map((s: AnatomyStructureRow) => [s.id, s.nodes[0], s.side, s.triangles])).toEqual(
+        p.bones.map((b: Bone) => [b.id, b.node, b.side, p.qa.bones[b.id].triangles]),
+      );
+    }
+  });
+
+  it("keep both Tier C lists as decided, and mark four size variants", () => {
+    const light = readJson("tools/own-model/light-body.json");
+    expect(tierC("tier").sort()).toEqual([...light.tierC].sort());
+    expect(tierC("tierCEdge").sort()).toEqual([...light.tierCEdge].sort());
+    const variants = own.flatMap((r) => r.structures.filter((s) => s.variant).map((s) => s.id));
+    expect(variants.sort()).toEqual(["calcaneus", "cuboid", "medial-cuneiform", "talus"]);
+  });
+
+  it("the body opens with the male ghost off, and never shows it in a game", () => {
+    const body = own.find((r) => r.region === "own-body")!;
+    const ghost = body.structures.filter((s) => s.ghost);
+    expect(ghost.map((s) => [s.id, s.ghost!.label])).toEqual([["spine", "Male spine, see-through. Vertebrae hidden where they do not fit her body."]]);
+    expect(shownIds(body, DEFAULT_GROUPS, false).has("spine")).toBe(false);
+    expect(shownIds(body, DEFAULT_GROUPS, false, true).has("spine")).toBe(true);
+    ghost[0].certified = { by: "x", date: "x" };
+    expect(shownIds(body, DEFAULT_GROUPS, true, true).has("spine")).toBe(false);
+    delete ghost[0].certified;
+  });
+
+  it("every body part opens a built region at its real size, or says why not", () => {
+    for (const o of own.flatMap((r) => r.structures.flatMap((s) => s.opens ?? []))) {
+      if (o.waiting) expect(WAITING.map((w) => w.region)).toContain(o.region);
+      else expect(own.find((r) => r.region === o.region)?.model.bytes, o.region).toBe(o.bytes);
+    }
+  });
+});
+interface AnatomyStructureRow { id: string; nodes: string[]; side: string; triangles: number }
 
 describe("foot bones and landmarks", () => {
   const ankle = regions.find((r) => r.region === "ankle")!;
@@ -157,6 +244,10 @@ describe("3D Identifier page", () => {
     ]);
   });
 
+  it("a hub region with no case pack is still a region", () => {
+    expect(allRegions({ packs: { "ankle-weber": "ankle" }, hub: [{ title: "Ankle", region: "ankle" }, { title: "Ribs", region: "ribs" }, { title: "Hip" }] })).toEqual(["ankle", "ribs"]);
+  });
+
   it("three.js is only reachable through the lazily loaded viewer", () => {
     const files = (readdirSync(join(ROOT, "src"), { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f));
     const importing = (re: RegExp) => files.filter((f) => re.test(readFileSync(join(ROOT, "src", f), "utf8")));
@@ -169,7 +260,7 @@ describe("3D Identifier page", () => {
 describe("public/models", () => {
   it("has no leftover files and stays within the total budget", () => {
     const files = readdirSync(join(PUBLIC, "models"));
-    expect(files.map((f) => `/models/${f}`).sort()).toEqual(regions.map((r) => r.model.src).sort());
+    expect(files.map((f) => `/models/${f}`).sort()).toEqual(every.map((r) => r.model.src).sort());
     expect(files.reduce((n, f) => n + statSync(join(PUBLIC, "models", f)).size, 0)).toBeLessThanOrEqual(MAX_ALL_MODELS_BYTES);
   });
 });
@@ -188,6 +279,36 @@ describe("validateRegion catches", () => {
   it("an unreviewed quiz target", () => expect(broken((r) => (r.quiz[0].target = "sural-nerve"))).toMatch(/is unreviewed/));
   it("a small ligament without the expert gate", () =>
     expect(broken((r) => delete r.structures.find((s) => s.id === "aitfl")!.expertGate)).toMatch(/needs expertGate/));
+  const brokenOwn = (region: string, change: (r: AnatomyRegion) => void) => {
+    const r = clone(own.find((x) => x.region === region)!);
+    change(r);
+    return validateRegion(r).join("\n");
+  };
+  /** A soft tissue mesh of ours as it may land later, with the gate forgotten. */
+  const landed = (node: string, layer: string) => (r: AnatomyRegion) =>
+    void r.structures.push({ ...r.structures[0], id: "new", name: "New", layer: layer as AnatomyLayer, nodes: [node], expertGate: undefined });
+  it("any own mesh without the expert gate, whatever it is called and whichever region it lands in", () => {
+    for (const [node, layer] of [["own_aitfl_right", "ligament"], ["own_atfl_right", "ligament"], ["own_rib_cartilage_1_right", "ligament"], ["own_talus_cartilage", "bone"], ["Own-IOL", "ligament"]]) {
+      expect(broken(landed(node, layer)), node).toMatch(/new is our own mesh and needs expertGate/);
+      expect(brokenOwn("own-ankle", landed(node, layer)), node).toMatch(/new is our own mesh and needs expertGate/);
+    }
+    // No own_ prefix, like the frozen skull and spine: the donor field catches it.
+    expect(brokenOwn("own-spine", (r) => delete r.structures[0].expertGate)).toMatch(/c1 is our own mesh and needs expertGate/);
+    expect(brokenOwn("own-ankle", landed("aitfl", "ligament"))).toMatch(/needs expertGate/);
+  });
+  it("an own mesh hidden among the unlabelled context parts", () => {
+    expect(broken((r) => r.context.push("own_aitfl_right"))).toMatch(/our own and needs to be a structure/);
+  });
+  it("an own model that does not say whose bones they are", () => expect(brokenOwn("own-spine", (r) => delete r.donor)).toMatch(/needs a donor/));
+  it("a Tier C bone in a quiz, even once certified", () => {
+    const quiz = (r: AnatomyRegion) => {
+      for (const s of r.structures) s.certified = { by: "Test", date: "2026-01-01" };
+      r.quiz = [{ type: "find", target: "rib11" }, { type: "name", target: "rib1" }];
+      expect(nameOptions(r, "rib11", () => 0)).toEqual([]);
+      for (const seed of [0, 0.5, 0.999]) expect(nameOptions(r, "rib1", () => seed).map((s) => s.id)).not.toContain("rib11");
+    };
+    expect(brokenOwn("own-ribs-sternum", quiz)).toMatch(/"rib11" is Explore only/);
+  });
   it("a landmark without a position", () =>
     expect(broken((r) => delete r.structures.find((s) => s.layer === "landmark")!.position)).toMatch(/position/));
 });

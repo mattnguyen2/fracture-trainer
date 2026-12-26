@@ -1,0 +1,777 @@
+{
+  "region": "own-body",
+  "title": "Skeleton",
+  "packs": [],
+  "reviewStatus": "pending",
+  "note": "Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg and ribs are mirrored. Not here: rib cartilage, her own spine, and the kneecaps. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "light-body.b4f99c2463.glb",
+    "sha256": "b4f99c2463d7f16405013260730a93aa625f257cdb67ac98cc7e355ff43f07f7",
+    "triangles": 37596,
+    "provenance": "tools/own-model/light-body.json"
+  },
+  "unsourced": [
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-body.b4f99c2463.glb",
+    "attributionId": "attr-3d-14",
+    "bytes": 152452,
+    "triangles": 37596
+  },
+  "zoom": [
+    0.3,
+    3.6
+  ],
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0,
+        -0.542,
+        3
+      ],
+      "target": [
+        0,
+        -0.542,
+        0
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -3,
+        -0.542,
+        0
+      ],
+      "target": [
+        0,
+        -0.542,
+        0
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        0,
+        -0.542,
+        -3
+      ],
+      "target": [
+        0,
+        -0.542,
+        0
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        3,
+        -0.542,
+        0
+      ],
+      "target": [
+        0,
+        -0.542,
+        0
+      ]
+    }
+  ],
+  "context": [
+    "hyoid"
+  ],
+  "structures": [
+    {
+      "id": "cranium",
+      "name": "Cranium",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "cranium"
+      ],
+      "triangles": 4700,
+      "holdsTierC": "Holds parts that are Explore only: Right lacrimal bone, Left lacrimal bone, Right inferior nasal concha, Left inferior nasal concha, Vomer, Ethmoid.",
+      "opens": [
+        {
+          "region": "own-skull",
+          "title": "Skull",
+          "waiting": "Detailed skull is not ready yet."
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "mandible",
+      "name": "Mandible",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "mandible"
+      ],
+      "triangles": 700,
+      "opens": [
+        {
+          "region": "own-skull",
+          "title": "Skull",
+          "waiting": "Detailed skull is not ready yet."
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "sternum",
+      "name": "Sternum",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "sternum"
+      ],
+      "triangles": 438,
+      "opens": [
+        {
+          "region": "own-ribs-sternum",
+          "title": "Ribs and sternum",
+          "bytes": 271772
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "ribs",
+      "name": "Ribs",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "ribs"
+      ],
+      "triangles": 2840,
+      "side": "right",
+      "holdsTierC": "Holds parts that are Explore only: Rib 11.",
+      "opens": [
+        {
+          "region": "own-ribs-sternum",
+          "title": "Ribs and sternum",
+          "bytes": 271772
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "ribs-left",
+      "name": "Ribs, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "ribs-left"
+      ],
+      "triangles": 2840,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "holdsTierC": "Holds parts that are Explore only: Rib 11.",
+      "opens": [
+        {
+          "region": "own-ribs-sternum",
+          "title": "Ribs and sternum",
+          "bytes": 271772
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "clavicle",
+      "name": "Clavicle",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "clavicle"
+      ],
+      "triangles": 340,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-shoulder-arm",
+          "title": "Shoulder and arm",
+          "bytes": 160412
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "clavicle-left",
+      "name": "Clavicle, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "clavicle-left"
+      ],
+      "triangles": 340,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-shoulder-arm",
+          "title": "Shoulder and arm",
+          "bytes": 160412
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "scapula",
+      "name": "Scapula",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "scapula"
+      ],
+      "triangles": 850,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-shoulder-arm",
+          "title": "Shoulder and arm",
+          "bytes": 160412
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "scapula-left",
+      "name": "Scapula, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "scapula-left"
+      ],
+      "triangles": 850,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-shoulder-arm",
+          "title": "Shoulder and arm",
+          "bytes": 160412
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "humerus",
+      "name": "Humerus",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "humerus"
+      ],
+      "triangles": 640,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-shoulder-arm",
+          "title": "Shoulder and arm",
+          "bytes": 160412
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "humerus-left",
+      "name": "Humerus, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "humerus-left"
+      ],
+      "triangles": 640,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-shoulder-arm",
+          "title": "Shoulder and arm",
+          "bytes": 160412
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "radius",
+      "name": "Radius",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "radius"
+      ],
+      "triangles": 460,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-elbow-forearm",
+          "title": "Elbow and forearm",
+          "bytes": 73056
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "radius-left",
+      "name": "Radius, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "radius-left"
+      ],
+      "triangles": 460,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-elbow-forearm",
+          "title": "Elbow and forearm",
+          "bytes": 73056
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "ulna",
+      "name": "Ulna",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "ulna"
+      ],
+      "triangles": 460,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-elbow-forearm",
+          "title": "Elbow and forearm",
+          "bytes": 73056
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "ulna-left",
+      "name": "Ulna, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "ulna-left"
+      ],
+      "triangles": 460,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-elbow-forearm",
+          "title": "Elbow and forearm",
+          "bytes": 73056
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hand",
+      "name": "Hand and wrist",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "hand"
+      ],
+      "triangles": 3276,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-wrist-hand",
+          "title": "Wrist and hand",
+          "bytes": 371060
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hand-left",
+      "name": "Hand and wrist, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "hand-left"
+      ],
+      "triangles": 3276,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-wrist-hand",
+          "title": "Wrist and hand",
+          "bytes": 371060
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hip-bone-right",
+      "name": "Right hip bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "hip-bone-right"
+      ],
+      "triangles": 1000,
+      "opens": [
+        {
+          "region": "own-pelvis-hip",
+          "title": "Pelvis and hip",
+          "bytes": 241304
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hip-bone-left",
+      "name": "Left hip bone",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "hip-bone-left"
+      ],
+      "triangles": 1000,
+      "opens": [
+        {
+          "region": "own-pelvis-hip",
+          "title": "Pelvis and hip",
+          "bytes": 241304
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "sacrum",
+      "name": "Sacrum and coccyx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "sacrum"
+      ],
+      "triangles": 898,
+      "opens": [
+        {
+          "region": "own-pelvis-hip",
+          "title": "Pelvis and hip",
+          "bytes": 241304
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "femur",
+      "name": "Femur",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "femur"
+      ],
+      "triangles": 840,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-thigh-knee",
+          "title": "Thigh and knee",
+          "bytes": 81552
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "femur-left",
+      "name": "Femur, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "femur-left"
+      ],
+      "triangles": 840,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-thigh-knee",
+          "title": "Thigh and knee",
+          "bytes": 81552
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "tibia",
+      "name": "Tibia",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "tibia"
+      ],
+      "triangles": 640,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-leg",
+          "title": "Leg",
+          "bytes": 66860
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "tibia-left",
+      "name": "Tibia, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "tibia-left"
+      ],
+      "triangles": 640,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-leg",
+          "title": "Leg",
+          "bytes": 66860
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fibula",
+      "name": "Fibula",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "fibula"
+      ],
+      "triangles": 360,
+      "side": "right",
+      "opens": [
+        {
+          "region": "own-leg",
+          "title": "Leg",
+          "bytes": 66860
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fibula-left",
+      "name": "Fibula, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "fibula-left"
+      ],
+      "triangles": 360,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "opens": [
+        {
+          "region": "own-leg",
+          "title": "Leg",
+          "bytes": 66860
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "foot",
+      "name": "Foot",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "foot"
+      ],
+      "triangles": 2776,
+      "side": "right",
+      "holdsTierC": "Holds parts that are Explore only: Third toe middle phalanx, Third toe distal phalanx, Fourth toe middle phalanx, Fourth toe distal phalanx.",
+      "opens": [
+        {
+          "region": "own-hindfoot",
+          "title": "Hindfoot and midfoot",
+          "bytes": 98720
+        },
+        {
+          "region": "own-forefoot",
+          "title": "Forefoot and toes",
+          "bytes": 164824
+        },
+        {
+          "region": "own-ankle",
+          "title": "Ankle bones",
+          "bytes": 58196
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "foot-left",
+      "name": "Foot, left",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "foot-left"
+      ],
+      "triangles": 2776,
+      "side": "left",
+      "mirrored": "Mirrored from the right. This is not her real left bone, and detail is shown on the right side.",
+      "holdsTierC": "Holds parts that are Explore only: Third toe middle phalanx, Third toe distal phalanx, Fourth toe middle phalanx, Fourth toe distal phalanx.",
+      "opens": [
+        {
+          "region": "own-hindfoot",
+          "title": "Hindfoot and midfoot",
+          "bytes": 98720
+        },
+        {
+          "region": "own-forefoot",
+          "title": "Forefoot and toes",
+          "bytes": 164824
+        },
+        {
+          "region": "own-ankle",
+          "title": "Ankle bones",
+          "bytes": 58196
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "spine",
+      "name": "Male spine",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "spine"
+      ],
+      "triangles": 1698,
+      "ghost": {
+        "toggle": "Spine (different donor)",
+        "label": "Male spine, see-through. Vertebrae hidden where they do not fit her body.",
+        "off": "Her own spine is not built.",
+        "card": "From a different person: a man, 38."
+      },
+      "opens": [
+        {
+          "region": "own-spine",
+          "title": "Spine",
+          "bytes": 395728
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Male"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/"
+    },
+    {
+      "label": "NLM Visible Human Male",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Male-Images/"
+    }
+  ]
+}

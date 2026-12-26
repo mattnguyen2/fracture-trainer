@@ -1,0 +1,225 @@
+{
+  "region": "own-hindfoot",
+  "title": "Hindfoot and midfoot",
+  "packs": [],
+  "note": "Right foot, scanned lying down. This is not a standing arch. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-hindfoot.6563c8a852.glb",
+    "sha256": "6563c8a85227c6b902a93c30ef33af976a9b721619a5f6fad96d33c978392598",
+    "triangles": 19000,
+    "provenance": "tools/own-model/provenance/own-hindfoot.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (6 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-hindfoot.86e17703da.glb",
+    "attributionId": "attr-3d-03",
+    "bytes": 98720,
+    "triangles": 19000
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.0028,
+        -0.0254,
+        0.2664
+      ],
+      "target": [
+        0.0028,
+        -0.0254,
+        0.003
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Outer side",
+      "position": [
+        -0.2607,
+        -0.0254,
+        0.003
+      ],
+      "target": [
+        0.0028,
+        -0.0254,
+        0.003
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        0.0028,
+        -0.0254,
+        -0.2605
+      ],
+      "target": [
+        0.0028,
+        -0.0254,
+        0.003
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Inner side",
+      "position": [
+        0.2662,
+        -0.0254,
+        0.003
+      ],
+      "target": [
+        0.0028,
+        -0.0254,
+        0.003
+      ]
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "position": [
+        0.0028,
+        0.2341,
+        0.0478
+      ],
+      "target": [
+        0.0028,
+        -0.0254,
+        0.003
+      ]
+    },
+    {
+      "id": "sole",
+      "label": "Sole",
+      "position": [
+        0.0028,
+        -0.2849,
+        0.0478
+      ],
+      "target": [
+        0.0028,
+        -0.0254,
+        0.003
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "calcaneus",
+      "name": "Calcaneus",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_calcaneus_right"
+      ],
+      "side": "right",
+      "triangles": 6000,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Axis length 83.3 mm, 7.4 SD above the published mean of 69.2 ± 1.9 (range 64.2 to 74.3) mm (Qiang 2014, CT, 96 women, doi 10.1186/1757-1146-7-19)."
+      },
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "navicular",
+      "name": "Navicular",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_navicular_right"
+      ],
+      "side": "right",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cuboid",
+      "name": "Cuboid",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_cuboid_right"
+      ],
+      "side": "right",
+      "triangles": 3000,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Height 30 mm, 3.5 SD above the published mean of 22.36 ± 2.15 mm (2024, 50 right dry bones, sex unknown, doi 10.7759/cureus.51622)."
+      },
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "medial-cuneiform",
+      "name": "Medial cuneiform",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_medial_cuneiform_right"
+      ],
+      "side": "right",
+      "triangles": 2500,
+      "variant": {
+        "label": "Donor variant: larger than published averages",
+        "note": "Height 38.5 mm, 3.1 SD above the published mean of 28.0 ± 3.4 mm (2019 CT study, 100 feet, both sexes, doi 10.4081/or.2019.7876 (abstract))."
+      },
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "intermediate-cuneiform",
+      "name": "Intermediate cuneiform",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_intermediate_cuneiform_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "lateral-cuneiform",
+      "name": "Lateral cuneiform",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_lateral_cuneiform_right"
+      ],
+      "side": "right",
+      "triangles": 2500,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

@@ -20,15 +20,18 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { AnatomyLayer, AnatomyRegion, Tap } from "./anatomy";
 
-const COLOR: Record<AnatomyLayer | "context" | "selected", number> = {
+const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ghost", number> = {
   bone: 0xe8dcc0,
   landmark: 0xff8a70,
   ligament: 0x4fd1b5,
   nerve: 0xfacc15,
   artery: 0xe5383b,
+  tierC: 0xffffff,
+  ghost: 0xa9a3e0,
   context: 0x8f8876,
   selected: 0x7dd3fc,
 };
+const GHOST_OPACITY = 0.4;
 const PIN_RADIUS_M = 0.0035;
 const MAX_PIXEL_RATIO = 2;
 /** Tap samples in CSS pixels: about a fingertip. */
@@ -66,19 +69,24 @@ export async function createAnatomyScene(
   camera.add(key); // light follows the viewer, so no side is ever black
   scene.add(camera, gltf.scene);
 
-  const layerOf = new Map(region.structures.map((s) => [s.id, s.layer]));
-  const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial }[] = [];
+  const byId = new Map(region.structures.map((s) => [s.id, s]));
+  const byNode = new Map(region.structures.flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])));
+  const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial; color: number; opacity: number }[] = [];
   const addPart = (mesh: Mesh, id: string) => {
-    const material = new MeshStandardMaterial({ color: COLOR[id ? layerOf.get(id)! : "context"], roughness: 0.75 });
+    const s = byId.get(id);
+    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" ? "tierC" : s.layer];
+    const opacity = s?.ghost ? GHOST_OPACITY : 1;
+    const material = new MeshStandardMaterial({ color, roughness: 0.75, opacity, transparent: opacity < 1, depthWrite: opacity === 1 });
     mesh.material = material;
-    parts.push({ mesh, id, material });
+    parts.push({ mesh, id, material, color, opacity });
   };
   gltf.scene.traverse((o) => {
     if (!(o instanceof Mesh)) return;
     // A mesh with several primitives becomes a group; the structure id is then on the parent.
+    // Our own files are matched by mesh name, which the loader keeps in userData.
     let holder: Object3D | null = o;
-    while (holder && holder.userData.structure === undefined) holder = holder.parent;
-    addPart(o, (holder?.userData.structure as string) ?? "");
+    while (holder && holder.userData.structure === undefined && !byNode.has(holder.userData.name)) holder = holder.parent;
+    addPart(o, (holder && (byNode.get(holder.userData.name) ?? (holder.userData.structure as string))) ?? "");
   });
   const pin = new SphereGeometry(PIN_RADIUS_M, 20, 14);
   for (const s of region.structures) {
@@ -102,8 +110,7 @@ export async function createAnatomyScene(
   const canvas = renderer.domElement;
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = false;
-  controls.minDistance = 0.08;
-  controls.maxDistance = 1.4;
+  [controls.minDistance, controls.maxDistance] = region.zoom ?? [0.08, 1.4];
   controls.addEventListener("change", draw);
 
   const resize = () => {
@@ -161,7 +168,7 @@ export async function createAnatomyScene(
       draw();
     },
     setShown(ids) {
-      const bones = [...ids].some((id) => layerOf.get(id) === "bone");
+      const bones = [...ids].some((id) => byId.get(id)?.layer === "bone");
       for (const p of parts) p.mesh.visible = p.id ? ids.has(p.id) : bones;
       draw();
     },
@@ -169,12 +176,12 @@ export async function createAnatomyScene(
       for (const p of parts) {
         const on = id !== null && p.id === id;
         const fade = solo && id !== null && !on;
-        p.material.color.set(on ? COLOR.selected : COLOR[p.id ? layerOf.get(p.id)! : "context"]);
+        p.material.color.set(on ? COLOR.selected : p.color);
         p.material.emissive = new Color(on ? COLOR.selected : 0x000000);
         p.material.emissiveIntensity = on ? 0.45 : 0;
-        p.material.transparent = fade;
-        p.material.opacity = fade ? 0.22 : 1;
-        p.material.depthWrite = !fade;
+        p.material.opacity = fade ? 0.22 : p.opacity;
+        p.material.transparent = p.material.opacity < 1;
+        p.material.depthWrite = !p.material.transparent;
         p.material.needsUpdate = true;
       }
       draw();

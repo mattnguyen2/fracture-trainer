@@ -3,7 +3,7 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { allRegions, type AnatomyRegion } from "./anatomy";
+import { allRegions, PREVIEW, type AnatomyRegion } from "./anatomy";
 import { creditLine, parseAttribution, type AttributionRow } from "./attribution";
 import { teaserOf, type CaseSummary } from "./dashboard";
 import type { ComparePair, ReferenceSystem } from "./reference";
@@ -90,10 +90,14 @@ export function loadComparePairs(): ComparePair[] {
   return JSON.parse(readFileSync(join(ROOT, "content/compare-pairs.json"), "utf8")) as ComparePair[];
 }
 
-/** 3D anatomy regions (specs/anatomy-3d.md), as listed in content/anatomy/index.json. */
-export function loadAnatomy(): AnatomyRegion[] {
-  return allRegions().map((r) => JSON.parse(readFileSync(join(ROOT, "content/anatomy", `${r}.json`), "utf8")) as AnatomyRegion);
-}
+const readRegion = (r: string) => JSON.parse(readFileSync(join(ROOT, "content/anatomy", `${r}.json`), "utf8")) as AnatomyRegion;
+
+/** Released 3D anatomy regions (specs/anatomy-3d.md), as listed in content/anatomy/index.json. */
+export const loadAnatomy = (): AnatomyRegion[] => allRegions().map(readRegion);
+
+/** Our own bones, not released. The site shows them only when built with ANATOMY_PREVIEW=1, so a normal deploy never does. */
+export const loadPreviewAnatomy = (): AnatomyRegion[] => PREVIEW.map((p) => readRegion(p.region));
+export const showsPreview = (): boolean => process.env.ANATOMY_PREVIEW === "1";
 
 /** Walkthroughs (specs/walkthrough.md), in content/walkthroughs/index.json order. */
 export function loadWalkthroughs(): Walkthrough[] {

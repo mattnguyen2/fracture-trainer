@@ -75,13 +75,13 @@ const MODES: { id: AnatomyMode; label: string; blurb: string }[] = [
   { id: "name", label: "Name it", blurb: "A part lights up, you name it" },
 ];
 
-/** The three ways into one region, on the 3D Identifier page. */
-export function RegionModes({ region, credits }: Props & { region: string }) {
+/** The ways into one region, on the 3D Identifier page. A region with nothing to ask is Explore only. */
+export function RegionModes({ region, credits, exploreOnly = false }: Props & { region: string; exploreOnly?: boolean }) {
   const { open, loading, viewer } = useViewer(region, credits);
   return (
     <div>
       <ul className="flex flex-col gap-2">
-        {MODES.map((m) => (
+        {MODES.filter((m) => !exploreOnly || m.id === "explore").map((m) => (
           <li key={m.id}>
             <button
               type="button"

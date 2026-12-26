@@ -1,0 +1,459 @@
+{
+  "region": "own-spine",
+  "title": "Spine",
+  "packs": [],
+  "note": "All 24 vertebrae, as he lay on the scan table. The curves are not those of a standing spine. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Male",
+    "label": "Donor: one man, 38 (Visible Human Male). Not the same person as the other regions."
+  },
+  "frozen": {
+    "file": "own-spine.806fcc3b82.glb",
+    "sha256": "806fcc3b8221b9016e5416f44d283f4caa4d402afc87769031669fb962331726",
+    "triangles": 76000,
+    "provenance": "tools/own-model/provenance/own-spine.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (22 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-spine.35859c828a.glb",
+    "attributionId": "attr-3d-13",
+    "bytes": 395728,
+    "triangles": 76000
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.0022,
+        0.2896,
+        1.086
+      ],
+      "target": [
+        -0.0022,
+        0.2896,
+        -0.0401
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -1.1283,
+        0.2896,
+        -0.0401
+      ],
+      "target": [
+        -0.0022,
+        0.2896,
+        -0.0401
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.0022,
+        0.2896,
+        -1.1663
+      ],
+      "target": [
+        -0.0022,
+        0.2896,
+        -0.0401
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        1.1239,
+        0.2896,
+        -0.0401
+      ],
+      "target": [
+        -0.0022,
+        0.2896,
+        -0.0401
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "c1",
+      "name": "C1",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_c1"
+      ],
+      "side": "midline",
+      "triangles": 3200,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "c2",
+      "name": "C2",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_c2"
+      ],
+      "side": "midline",
+      "triangles": 3600,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "c3",
+      "name": "C3",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_c3"
+      ],
+      "side": "midline",
+      "triangles": 3200,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "c4",
+      "name": "C4",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_c4"
+      ],
+      "side": "midline",
+      "triangles": 3200,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "c5",
+      "name": "C5",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_c5"
+      ],
+      "side": "midline",
+      "triangles": 3200,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "c6",
+      "name": "C6",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_c6"
+      ],
+      "side": "midline",
+      "triangles": 3200,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "c7",
+      "name": "C7",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_c7"
+      ],
+      "side": "midline",
+      "triangles": 3200,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t1",
+      "name": "T1",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "vertebra_t1"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t2",
+      "name": "T2",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "vertebra_t2"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t3",
+      "name": "T3",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "vertebra_t3"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t4",
+      "name": "T4",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t4"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t5",
+      "name": "T5",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t5"
+      ],
+      "side": "midline",
+      "triangles": 3200,
+      "tier": "C",
+      "tierReason": "At the left facet joint, a few millimetres of the upper facet of T6 are given to T5.",
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t6",
+      "name": "T6",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t6"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "tier": "C",
+      "tierReason": "At the left facet joint, a few millimetres of the upper facet of T6 are given to T5.",
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t7",
+      "name": "T7",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t7"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t8",
+      "name": "T8",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t8"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t9",
+      "name": "T9",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t9"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t10",
+      "name": "T10",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t10"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t11",
+      "name": "T11",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t11"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "t12",
+      "name": "T12",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_t12"
+      ],
+      "side": "midline",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "l1",
+      "name": "L1",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_l1"
+      ],
+      "side": "midline",
+      "triangles": 3400,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "l2",
+      "name": "L2",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "vertebra_l2"
+      ],
+      "side": "midline",
+      "triangles": 3400,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "l3",
+      "name": "L3",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_l3"
+      ],
+      "side": "midline",
+      "triangles": 3400,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "l4",
+      "name": "L4",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_l4"
+      ],
+      "side": "midline",
+      "triangles": 3400,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "l5",
+      "name": "L5",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "vertebra_l5"
+      ],
+      "side": "midline",
+      "triangles": 3400,
+      "sources": [
+        "NLM Visible Human Male, frozen CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Male, frozen CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Male-Images/radiological/frozenCT/"
+    }
+  ]
+}

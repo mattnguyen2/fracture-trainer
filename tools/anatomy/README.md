@@ -19,4 +19,13 @@ It also removes the region's older files and refuses a source file whose SHA-256
 match `build.sourceSha256`.
 
 After a rebuild, update the file path in ATTRIBUTION.md. Tests fail until they agree.
+
+## Our own bones
+```
+node tools/anatomy/own.mjs
+```
+Reads the frozen files in the own-model cache, checks each against its provenance hash, and writes `content/anatomy/own-*.json` and
+`public/models/own-*.glb`. It needs no packages and changes no frozen file. Do not edit those JSON files by hand: change the script or the
+provenance and run it again. The regions are listed under `preview` in `content/anatomy/index.json` and show only when the site is built with
+`ANATOMY_PREVIEW=1` (for example `ANATOMY_PREVIEW=1 npm run dev`). To release one, move its row to `hub`, once its gates have passed.
 The source files are not in the repo; see section 2 of the spec.

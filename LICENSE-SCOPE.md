@@ -6,8 +6,8 @@ This repo holds several kinds of work under different terms. The MIT license in 
 |---|---|---|
 | **App code** | `src/`, `tests/`, `tools/` and the configuration files | MIT (`LICENSE`) |
 | **Teaching content and research** | `content/`, `specs/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Approved by Mathew Nguyen, 2026-12-21. Credit: "Fracturely, Mathew Nguyen" |
-| **Our own bone meshes** | Built by `tools/own-model`. None is in this repo or the app yet | All rights reserved, (c) 2026 Mathew Nguyen. See below |
-| **Interim 3D model** | `public/models/` | CC BY-SA 4.0, adapted from Open3DModel. Adapted versions must be shared under the same license |
+| **Our own bone meshes** | `public/models/own-*.glb`, built by `tools/own-model`. In the repo, not released in the app yet | All rights reserved, (c) 2026 Mathew Nguyen. See below |
+| **Interim 3D model** | `public/models/ankle.*.glb` | CC BY-SA 4.0, adapted from Open3DModel. Adapted versions must be shared under the same license |
 | **Images** | `public/images/` | Each has its own license, listed in `ATTRIBUTION.md`. Some are CC BY-SA 4.0 |
 | **Third-party packages** | `node_modules/` | Their own licenses |
 

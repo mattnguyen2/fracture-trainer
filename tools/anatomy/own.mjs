@@ -1,0 +1,228 @@
+// Writes the app's own-model regions from the frozen files: content/anatomy/own-*.json and public/models/own-*.glb. See README.md.
+// Every number and donor comes from tools/own-model/provenance and light-body.json. Only names and learner wording live here.
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const CACHE = process.env.OWN_MODEL_CACHE ?? join(homedir(), "Desktop/fracturely-own-model-cache");
+const json = (p) => JSON.parse(readFileSync(p, "utf8"));
+const sha = (b) => createHash("sha256").update(b).digest("hex");
+const fail = (m) => {
+  throw new Error(m);
+};
+
+// Donor and tier wording: specs/full-skeleton-view.md sections 4 and 5.
+const HER = "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average.";
+const HIM = "Donor: one man, 38 (Visible Human Male). Not the same person as the other regions.";
+const NOT_CURRENT = "Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.";
+
+const FUSED = "The scan shows no gap between the middle and end bone of this toe, so the line between them is drawn. They may be fused.";
+const LITTLE = "The joint between the middle and end bone of the little finger hardly shows in the scan.";
+const T5T6 = "At the left facet joint, a few millimetres of the upper facet of T6 are given to T5.";
+const THIN = "Thinner than the scan can show, so its edges are drawn.";
+/** Whole-bone Tier C. `drawn` only where the records say the surface is drawn, not seen. */
+const TIER_C = {
+  "third-toe-middle-phalanx": [FUSED, true], "third-toe-distal-phalanx": [FUSED, true],
+  "fourth-toe-middle-phalanx": [FUSED, true], "fourth-toe-distal-phalanx": [FUSED, true],
+  t5: [T5T6, false], t6: [T5T6, false],
+  rib11: ["A dense tip about 10 mm long at the front is left out as calcified cartilage. It could be bone.", false],
+  ethmoid: [THIN, true], "lacrimal-right": [THIN, true], "lacrimal-left": [THIN, true],
+  "concha-right": ["Thin and curled. Its joints with the bones around it are drawn.", true],
+  "concha-left": ["Thin and curled. Its joints with the bones around it are drawn.", true],
+  vomer: ["A thin plate with drawn edges and an oval hole where the scan shows no bone.", true],
+};
+const TIER_C_EDGE = {
+  trapezoid: "Its joint with metacarpal 2 fades for about 5 mm at the back of the hand.",
+  "metacarpal-2": "Its joint with the trapezoid fades for about 5 mm at the back of the hand.",
+  "finger-5-middle-phalanx": LITTLE, "finger-5-distal-phalanx": LITTLE,
+  "palatine-right": "Few of its joints show in the scan.", "palatine-left": "Few of its joints show in the scan.",
+};
+/** Bones Mathew recorded as donor size variants (DECISIONS.md 2026-12-21), with the measurements that failed. */
+const VARIANT = {
+  talus: ["talus length", "talus width", "talus height"],
+  calcaneus: ["calcaneus axis length"],
+  cuboid: ["cuboid height"],
+  "medial-cuneiform": ["medial-cuneiform height"],
+};
+
+const NAMES = {
+  "own-ankle": { tibia: "Distal tibia", fibula: "Distal fibula" },
+  "own-pelvis-hip": { "hip-bone": "Right hip bone", "proximal-femur": "Proximal femur" },
+  "own-ribs-sternum": { "sternal-body": "Body of sternum with xiphoid" },
+};
+const FINGER = { 2: "Index finger", 3: "Middle finger", 4: "Ring finger", 5: "Little finger" };
+function nameOf(region, id) {
+  const fixed = NAMES[region]?.[id];
+  if (fixed) return fixed;
+  let m;
+  if ((m = id.match(/^rib(\d+)$/))) return `Rib ${m[1]}`;
+  if (/^[ctl]\d+$/.test(id)) return id.toUpperCase();
+  if ((m = id.match(/^finger-(\d)-(.+)$/))) return `${FINGER[m[1]]} ${m[2].replace(/-/g, " ")}`;
+  if ((m = id.match(/^thumb-sesamoid-(.+)$/))) return `Thumb sesamoid, ${m[1]}`;
+  if ((m = id.match(/^(.+)-(right|left)$/))) return `${m[2] === "right" ? "Right" : "Left"} ${m[1] === "concha" ? "inferior nasal concha" : `${m[1]}${/^(parietal|temporal|zygomatic|nasal|lacrimal|palatine)$/.test(m[1]) ? " bone" : ""}`}`;
+  const words = id.replace(/-/g, " ").replace("hyoid right horn", "right horn of the hyoid").replace("hyoid left horn", "left horn of the hyoid").replace("hyoid body", "body of the hyoid");
+  return words[0].toUpperCase() + words.slice(1);
+}
+
+const REGIONS = [
+  { id: "own-ankle", title: "Ankle bones", limb: true, credit: 2, note: "Right ankle as scanned, set to standing at the ankle. Only the lower ends of the tibia and fibula." },
+  { id: "own-hindfoot", title: "Hindfoot and midfoot", limb: true, foot: true, credit: 3, note: "Right foot, scanned lying down. This is not a standing arch." },
+  { id: "own-forefoot", title: "Forefoot and toes", limb: true, foot: true, credit: 4, note: "Right foot, scanned lying down with the toes bent up. Not a standing foot." },
+  { id: "own-leg", title: "Leg", limb: true, credit: 5, note: "Whole right tibia and fibula." },
+  { id: "own-patella", title: "Kneecap", limb: true, credit: 6, note: "Right patella. The wall behind its tip is uncertain by about 1 mm." },
+  { id: "own-thigh-knee", title: "Thigh and knee", limb: true, credit: 7, note: "Whole right femur, with the upper end of the tibia. The kneecap is a separate model." },
+  { id: "own-pelvis-hip", title: "Pelvis and hip", turned: true, credit: 8, note: "Both hip bones are from the scan. Turned and tilted as she lay, not a level standing pelvis. Where the wall of the sacrum is too thin to see, its surface is a best estimate." },
+  { id: "own-shoulder-arm", title: "Shoulder and arm", turned: true, credit: 9, note: "Right side, as she lay. The blade of the scapula is too thin for the scan, so its thickness is not real." },
+  { id: "own-elbow-forearm", title: "Elbow and forearm", turned: true, credit: 10, note: "Right side, bent and turned palm inward as she lay. Not a standing arm." },
+  { id: "own-wrist-hand", title: "Wrist and hand", turned: true, credit: 11, note: "Right hand with the fingers bent, as she lay. Not a flat hand." },
+  { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, note: "Right ribs only. Rib cartilage is not shown, so the ribs end in air." },
+  { id: "own-spine", title: "Spine", credit: 13, note: "All 24 vertebrae, as he lay on the scan table. The curves are not those of a standing spine." },
+  { id: "own-skull", title: "Skull", waiting: "Detailed skull is not ready yet.", note: "Skull, jaw and hyoid as scanned, with the jaw open." },
+];
+
+/** GLB header JSON, and each mesh node's triangles and box in metres. Handles the quantized app copies. */
+function readGlb(bytes) {
+  const g = JSON.parse(bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)));
+  const nodes = g.nodes.filter((n) => n.mesh !== undefined).map((n) => {
+    const prims = g.meshes[n.mesh].primitives;
+    const box = [0, 1, 2].map((k) => {
+      const ends = prims.flatMap((p) => {
+        const a = g.accessors[p.attributes.POSITION];
+        const unit = a.normalized ? { 5120: 127, 5122: 32767 }[a.componentType] ?? fail(`unexpected component type ${a.componentType}`) : 1;
+        return [a.min[k], a.max[k]].map((v) => (v / unit) * (n.scale?.[k] ?? 1) + (n.translation?.[k] ?? 0));
+      });
+      return [Math.min(...ends), Math.max(...ends)];
+    });
+    return { name: n.name, extras: n.extras, triangles: prims.reduce((s, p) => s + g.accessors[p.indices].count / 3, 0), box, matrix: n.matrix };
+  });
+  return { nodes };
+}
+const round = (v) => v.map((x) => +x.toFixed(4));
+const union = (boxes) => [0, 1, 2].map((k) => [Math.min(...boxes.map((b) => b[k][0])), Math.max(...boxes.map((b) => b[k][1]))]);
+const middle = (box) => box.map(([a, b]) => (a + b) / 2);
+
+/** Cameras that just fit the region. `turned` regions share the frozen leg's frame, about 30 degrees off her front (assembly.json legToBody). */
+function viewsFor(box, r) {
+  const target = middle(box);
+  const distance = (Math.hypot(...box.map(([a, b]) => b - a)) / 2) * 1.05 / Math.sin((17.5 * Math.PI) / 180);
+  const m = r.turned ? json(join(ROOT, "tools/own-model/assembly.json")).legToBody.flat() : null;
+  const row = (k) => (m ? [m[k], m[4 + k], m[8 + k]] : [0, 1, 2].map((i) => +(i === k)));
+  const front = row(2), right = row(0).map((v) => -v), back = front.map((v) => -v), left = right.map((v) => -v);
+  const dirs = [["front", "Front", front], ["right", r.limb ? "Outer side" : "Right side", right], ["back", "Back", back], ["left", r.limb ? "Inner side" : "Left side", left]];
+  if (r.foot) dirs.push(["top", "Top", [0, 0.985, 0.17]], ["sole", "Sole", [0, -0.985, 0.17]]);
+  return dirs.map(([id, label, d]) => ({ id, label, position: round(target.map((t, k) => t + d[k] * distance)), target: round(target), d }));
+}
+const bestView = (views, center, box) => {
+  const at = middle(box);
+  const score = (v) => v.d.reduce((s, x, k) => s + x * (center[k] - at[k]), 0);
+  return [...views].sort((a, b) => score(b) - score(a))[0].id;
+};
+
+function writeModel(region, bytes) {
+  const file = `${region}.${sha(bytes).slice(0, 10)}.glb`;
+  const dir = join(ROOT, "public/models");
+  for (const f of readdirSync(dir)) if (f.startsWith(`${region}.`) && f !== file) unlinkSync(join(dir, f));
+  writeFileSync(join(dir, file), bytes);
+  return `/models/${file}`;
+}
+const save = (region) => writeFileSync(join(ROOT, "content/anatomy", `${region.region}.json`), JSON.stringify(region, null, 2) + "\n");
+
+function variantOf(id, size) {
+  if (!VARIANT[id]) return undefined;
+  const parts = VARIANT[id].map((k) => {
+    const s = size[k] ?? fail(`no size "${k}"`);
+    const what = k.split(" ").slice(1).join(" ");
+    return `${what[0].toUpperCase()}${what.slice(1)} ${s.mm} mm, ${s.sd} SD above the published mean of ${s.published} mm (${s.source})`;
+  });
+  return { label: "Donor variant: larger than published averages", note: `${parts.join(". ")}.` };
+}
+
+const built = {};
+for (const r of REGIONS) {
+  const p = json(join(ROOT, "tools/own-model/provenance", `${r.id}.json`));
+  const master = readFileSync(join(CACHE, "frozen", p.file));
+  if (sha(master) !== p.sha256) fail(`${p.file}: frozen file does not match its provenance hash`);
+  const frozen = readGlb(master).nodes;
+  const male = /Visible Human Male/.test(p.source.donor);
+  const recordedC = Object.keys(p.tierC ?? {}).flatMap((k) => k.split(", "));
+  const structures = p.bones.map((b) => {
+    const triangles = p.qa.bones[b.id].triangles;
+    if (frozen.find((n) => n.name === b.node)?.triangles !== triangles) fail(`${b.node}: triangle count differs from provenance`);
+    const c = TIER_C[b.id], edge = TIER_C_EDGE[b.id];
+    if (recordedC.includes(b.id) !== Boolean(c || edge)) fail(`${b.id}: Tier C here and in provenance disagree`);
+    return {
+      id: b.id, name: nameOf(r.id, b.id), layer: "bone", view: "front", nodes: [b.node], side: b.side, triangles,
+      ...(c && { tier: "C", tierReason: c[0], ...(c[1] && { drawn: true }) }),
+      ...(edge && { tierCEdge: edge }),
+      ...(variantOf(b.id, p.qa.size) && { variant: variantOf(b.id, p.qa.size) }),
+      sources: [p.source.dataset], expertGate: true,
+    };
+  });
+  const untiered = structures.filter((s) => !s.tier).map((s) => s.id);
+  const region = {
+    region: r.id, title: r.title, packs: [], note: `${r.note} ${NOT_CURRENT}`, reviewStatus: "pending",
+    donor: { id: male ? "Visible Human Male" : "Visible Human Female", label: male ? HIM : HER, ...(p.donorVariant && { variant: { label: p.donorVariant.label, note: p.donorVariant.short } }) },
+    frozen: { file: p.file, sha256: p.sha256, triangles: structures.reduce((n, s) => n + s.triangles, 0), provenance: `tools/own-model/provenance/${r.id}.json` },
+    unsourced: [`Tier A or B: not recorded for any bone here (${untiered.length} without a tier).`, "Teaching lines and a source for each bone's name: none recorded."],
+  };
+  const tail = { context: [], structures, quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }] };
+  if (r.waiting) {
+    save({ ...region, waiting: r.waiting, ...tail });
+    built[r.id] = { structures };
+    continue;
+  }
+  const app = readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
+  const nodes = readGlb(app).nodes;
+  for (const n of nodes) {
+    const f = frozen.find((x) => x.name === n.name) ?? fail(`${n.name} is not in the frozen file`);
+    const mm = Math.max(...n.box.flatMap((e, k) => e.map((v, i) => Math.abs(v - f.box[k][i]) * 1000)));
+    if (n.triangles !== f.triangles || mm > 0.1) fail(`${n.name}: the compressed copy differs from the frozen bone (${mm} mm)`);
+  }
+  const box = union(nodes.map((n) => n.box));
+  const views = viewsFor(box, r);
+  for (const s of structures) s.view = bestView(views, middle(nodes.find((n) => n.name === s.nodes[0]).box), box);
+  const model = { src: writeModel(r.id, app), attributionId: `attr-3d-${String(r.credit).padStart(2, "0")}`, bytes: app.length, triangles: region.frozen.triangles };
+  save({ ...region, model, views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
+  built[r.id] = { model, structures };
+}
+
+// The body: the light model, 30 parts and the ghost. Each part opens the detailed regions that hold its bones.
+const light = json(join(ROOT, "tools/own-model/light-body.json"));
+const lightBytes = readFileSync(join(CACHE, "assembly", light.file.name));
+if (sha(lightBytes) !== light.file.sha256) fail("the light body does not match light-body.json");
+const FOOT = ["own-hindfoot", "own-forefoot", "own-ankle"];
+const structures = light.nodes.filter((n) => n.tappable).map((n) => {
+  const opens = (n.target === "foot" ? FOOT : [`own-${n.opens}`]).map((region) => {
+    const held = built[region].structures.map((s) => s.id);
+    if (!n.bones.some((b) => held.includes(b))) fail(`${n.name}: none of its bones are in ${region}`);
+    const r = REGIONS.find((x) => x.id === region);
+    return { region, title: r.title, ...(r.waiting ? { waiting: r.waiting } : { bytes: built[region].model.bytes }) };
+  });
+  const uncertain = [...n.tierC.map((b) => built[opens.map((o) => o.region).find((o) => built[o].structures.some((s) => s.id === b))].structures.find((s) => s.id === b).name)];
+  return {
+    id: n.name, name: n.ghost ? "Male spine" : n.label.split(". ")[0], layer: "bone", view: n.mirrored ? "left" : "front", nodes: [n.name], triangles: n.triangles,
+    ...(n.side && { side: n.side }),
+    ...(n.mirrored && { mirrored: "Mirrored from the right. This is not her real left bone, and detail is shown on the right side." }),
+    ...(uncertain.length && { holdsTierC: `Holds parts that are Explore only: ${uncertain.join(", ")}.` }),
+    ...(n.ghost && { ghost: { toggle: "Spine (different donor)", label: n.label, off: "Her own spine is not built.", card: "From a different person: a man, 38." } }),
+    opens, sources: [n.ghost ? "NLM Visible Human Male" : "NLM Visible Human Female"], expertGate: true,
+  };
+});
+const cam = (id, label, x, z) => ({ id, label, position: [x, -0.542, z], target: [0, -0.542, 0] });
+save({
+  region: "own-body", title: "Skeleton", packs: [], reviewStatus: "pending",
+  note: `Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg and ribs are mirrored. Not here: rib cartilage, her own spine, and the kneecaps. ${NOT_CURRENT}`,
+  donor: { id: "Visible Human Female", label: HER },
+  frozen: { file: light.file.name, sha256: light.file.sha256, triangles: light.triangles.drawn, provenance: "tools/own-model/light-body.json" },
+  unsourced: ["Teaching lines and a source for each bone's name: none recorded."],
+  model: { src: writeModel("own-body", lightBytes), attributionId: "attr-3d-14", bytes: lightBytes.length, triangles: light.triangles.drawn },
+  zoom: [0.3, 3.6],
+  views: [cam("front", "Front", 0, 3), cam("right", "Right side", -3, 0), cam("back", "Back", 0, -3), cam("left", "Left side", 3, 0)],
+  context: light.nodes.filter((n) => !n.tappable).map((n) => n.name),
+  structures, quiz: [],
+  sources: ["Female", "Male"].map((d) => ({ label: `NLM Visible Human ${d}`, url: `https://data.lhncbc.nlm.nih.gov/public/Visible-Human/${d}-Images/` })),
+});
+for (const [id, b] of Object.entries(built)) console.log(id, b.structures.length, "parts", b.model ? `${b.model.triangles} triangles, ${b.model.bytes} bytes, ${b.model.src}` : "no app copy");

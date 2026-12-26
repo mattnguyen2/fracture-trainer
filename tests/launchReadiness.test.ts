@@ -10,7 +10,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ReviewBanner, StructureCard, StructureList } from "@/components/AnatomyParts";
 import { DEFAULT_GROUPS, isUnreviewed, LAYER_GROUPS, nameOptions, shownIds, validateRegion } from "@/lib/anatomy";
-import { loadAnatomy } from "@/lib/content";
+import { loadAnatomy, loadPreviewAnatomy } from "@/lib/content";
 import { noFilmCases, pendingImageCases, type PackFile } from "@/lib/validateCases";
 
 /** Reviewed no-film cases: the question screen shows a text panel instead of a film. */
@@ -28,7 +28,7 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
   });
 
   // Release rule (Mathew, 2026-12-21): bones first. Parts waiting for an expert may ship, but only marked and unquizzed.
-  describe.each(loadAnatomy().map((r) => [r.region, r] as const))("3D region: %s", (_, r) => {
+  describe.each([...loadAnatomy(), ...loadPreviewAnatomy()].map((r) => [r.region, r] as const))("3D region: %s", (_, r) => {
     const gated = r.structures.filter(isUnreviewed);
     const count = (html: string) => html.split(">Unreviewed<").length - 1;
 
@@ -61,6 +61,7 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
     it("says it is under review until a review is recorded", () => {
       const banner = renderToStaticMarkup(createElement(ReviewBanner, { region: r }));
       if (r.reviewStatus === "pending") expect(banner).toMatch(/under review/);
+      if (r.donor) expect(banner).toMatch(/Source-checked · Not expert-reviewed/);
       expect(banner + r.note).not.toMatch(/has been reviewed|reviewed teaching model|validated|anatomically exact/i);
     });
   });

@@ -1,0 +1,307 @@
+{
+  "region": "own-ribs-sternum",
+  "title": "Ribs and sternum",
+  "packs": [],
+  "note": "Right ribs only. Rib cartilage is not shown, so the ribs end in air. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-ribs-sternum.9816f1b494.glb",
+    "sha256": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
+    "triangles": 56400,
+    "provenance": "tools/own-model/provenance/own-ribs-sternum.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (13 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-ribs-sternum.1cb92b0b26.glb",
+    "attributionId": "attr-3d-12",
+    "bytes": 271772,
+    "triangles": 56400
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.0494,
+        -0.1333,
+        0.7111
+      ],
+      "target": [
+        -0.0494,
+        -0.1333,
+        -0.0406
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.8011,
+        -0.1333,
+        -0.0406
+      ],
+      "target": [
+        -0.0494,
+        -0.1333,
+        -0.0406
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.0494,
+        -0.1333,
+        -0.7923
+      ],
+      "target": [
+        -0.0494,
+        -0.1333,
+        -0.0406
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.7023,
+        -0.1333,
+        -0.0406
+      ],
+      "target": [
+        -0.0494,
+        -0.1333,
+        -0.0406
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "rib1",
+      "name": "Rib 1",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_rib_1_right"
+      ],
+      "side": "right",
+      "triangles": 3200,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib2",
+      "name": "Rib 2",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_2_right"
+      ],
+      "side": "right",
+      "triangles": 3600,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib3",
+      "name": "Rib 3",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_3_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib4",
+      "name": "Rib 4",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_4_right"
+      ],
+      "side": "right",
+      "triangles": 4200,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib5",
+      "name": "Rib 5",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_5_right"
+      ],
+      "side": "right",
+      "triangles": 4400,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib6",
+      "name": "Rib 6",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_6_right"
+      ],
+      "side": "right",
+      "triangles": 4600,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib7",
+      "name": "Rib 7",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_7_right"
+      ],
+      "side": "right",
+      "triangles": 4600,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib8",
+      "name": "Rib 8",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_8_right"
+      ],
+      "side": "right",
+      "triangles": 4600,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib9",
+      "name": "Rib 9",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_rib_9_right"
+      ],
+      "side": "right",
+      "triangles": 4400,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib10",
+      "name": "Rib 10",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_rib_10_right"
+      ],
+      "side": "right",
+      "triangles": 4200,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib11",
+      "name": "Rib 11",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_rib_11_right"
+      ],
+      "side": "right",
+      "triangles": 3600,
+      "tier": "C",
+      "tierReason": "A dense tip about 10 mm long at the front is left out as calcified cartilage. It could be bone.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "rib12",
+      "name": "Rib 12",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_rib_12_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "manubrium",
+      "name": "Manubrium",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_manubrium"
+      ],
+      "side": "midline",
+      "triangles": 4000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "sternal-body",
+      "name": "Body of sternum with xiphoid",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_sternal_body"
+      ],
+      "side": "midline",
+      "triangles": 4400,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { RegionModes } from "@/components/AnatomyButton";
 import { TopBar } from "@/components/Menu";
 import { SharedTarget } from "@/components/Motion";
-import { HUB } from "@/lib/anatomy";
-import { loadAnatomy, loadCredits } from "@/lib/content";
+import { formatSize, HUB, PREVIEW, WAITING } from "@/lib/anatomy";
+import { loadAnatomy, loadCredits, loadPreviewAnatomy, showsPreview } from "@/lib/content";
 
 export const metadata = { title: "3D Identifier" };
 
@@ -11,6 +11,8 @@ export const metadata = { title: "3D Identifier" };
 export default function AnatomyHub() {
   const credits = loadCredits();
   const regions = loadAnatomy();
+  const preview = showsPreview() ? loadPreviewAnatomy() : [];
+  const previewCredits = Object.fromEntries(preview.map((r) => [r.model.attributionId, credits[r.model.attributionId]]));
   const soon = HUB.filter((h) => !h.region);
   return (
     <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
@@ -38,6 +40,28 @@ export default function AnatomyHub() {
           </section>
         );
       })}
+      {preview.length > 0 && (
+        <section aria-label="Preview, not released" className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Preview, not released</h2>
+          {PREVIEW.map((p) => {
+            const r = preview.find((x) => x.region === p.region)!;
+            return (
+              <section key={p.region} aria-label={p.title} className="rounded-2xl border border-line bg-surface p-4">
+                <h3 className="text-lg font-semibold">{p.title}</h3>
+                <p className="mt-1 mb-3 text-sm leading-snug text-muted">
+                  {r.donor!.label} {formatSize(r.model.bytes)}.
+                </p>
+                <RegionModes region={r.region} credits={previewCredits} exploreOnly={r.quiz.length === 0} />
+              </section>
+            );
+          })}
+          {WAITING.map((w) => (
+            <p key={w.region} className="rounded-xl border border-dashed border-line p-3 text-muted">
+              {w.title}: {w.why}
+            </p>
+          ))}
+        </section>
+      )}
       <section>
         <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Coming soon</h2>
         <ul className="mt-2 grid grid-cols-2 gap-2">

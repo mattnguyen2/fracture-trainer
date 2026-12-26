@@ -1,0 +1,534 @@
+{
+  "region": "own-wrist-hand",
+  "title": "Wrist and hand",
+  "packs": [],
+  "note": "Right hand with the fingers bent, as she lay. Not a flat hand. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-wrist-hand.f8a9030703.glb",
+    "sha256": "f8a9030703f2e3c53dfd2e20be355987f3baca8e20b411218612197a81e3953f",
+    "triangles": 70394,
+    "provenance": "tools/own-model/provenance/own-wrist-hand.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (29 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-wrist-hand.f503c96d0d.glb",
+    "attributionId": "attr-3d-11",
+    "bytes": 371060,
+    "triangles": 70394
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.1895,
+        0.8559,
+        0.342
+      ],
+      "target": [
+        0.0304,
+        0.8359,
+        0.0689
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.2421,
+        0.8779,
+        0.2246
+      ],
+      "target": [
+        0.0304,
+        0.8359,
+        0.0689
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.1287,
+        0.8158,
+        -0.2042
+      ],
+      "target": [
+        0.0304,
+        0.8359,
+        0.0689
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.3029,
+        0.7939,
+        -0.0869
+      ],
+      "target": [
+        0.0304,
+        0.8359,
+        0.0689
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "scaphoid",
+      "name": "Scaphoid",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_scaphoid_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "lunate",
+      "name": "Lunate",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_lunate_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "triquetrum",
+      "name": "Triquetrum",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_triquetrum_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "pisiform",
+      "name": "Pisiform",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_pisiform_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "trapezium",
+      "name": "Trapezium",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_trapezium_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "trapezoid",
+      "name": "Trapezoid",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_trapezoid_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "tierCEdge": "Its joint with metacarpal 2 fades for about 5 mm at the back of the hand.",
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "capitate",
+      "name": "Capitate",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_capitate_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "hamate",
+      "name": "Hamate",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_hamate_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "metacarpal-1",
+      "name": "Metacarpal 1",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_metacarpal_1_right"
+      ],
+      "side": "right",
+      "triangles": 3998,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "metacarpal-2",
+      "name": "Metacarpal 2",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_metacarpal_2_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
+      "tierCEdge": "Its joint with the trapezoid fades for about 5 mm at the back of the hand.",
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "metacarpal-3",
+      "name": "Metacarpal 3",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_metacarpal_3_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "metacarpal-4",
+      "name": "Metacarpal 4",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_metacarpal_4_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "metacarpal-5",
+      "name": "Metacarpal 5",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_metacarpal_5_right"
+      ],
+      "side": "right",
+      "triangles": 4000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "thumb-proximal-phalanx",
+      "name": "Thumb proximal phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_thumb_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "thumb-distal-phalanx",
+      "name": "Thumb distal phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_thumb_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-2-proximal-phalanx",
+      "name": "Index finger proximal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_finger_2_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-2-middle-phalanx",
+      "name": "Index finger middle phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_finger_2_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-2-distal-phalanx",
+      "name": "Index finger distal phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_finger_2_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-3-proximal-phalanx",
+      "name": "Middle finger proximal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_finger_3_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-3-middle-phalanx",
+      "name": "Middle finger middle phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_finger_3_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-3-distal-phalanx",
+      "name": "Middle finger distal phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_finger_3_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-4-proximal-phalanx",
+      "name": "Ring finger proximal phalanx",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_finger_4_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-4-middle-phalanx",
+      "name": "Ring finger middle phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_finger_4_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-4-distal-phalanx",
+      "name": "Ring finger distal phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_finger_4_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-5-proximal-phalanx",
+      "name": "Little finger proximal phalanx",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_finger_5_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2600,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-5-middle-phalanx",
+      "name": "Little finger middle phalanx",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_finger_5_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "tierCEdge": "The joint between the middle and end bone of the little finger hardly shows in the scan.",
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "finger-5-distal-phalanx",
+      "name": "Little finger distal phalanx",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_finger_5_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 2000,
+      "tierCEdge": "The joint between the middle and end bone of the little finger hardly shows in the scan.",
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "thumb-sesamoid-ulnar",
+      "name": "Thumb sesamoid, ulnar",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_thumb_sesamoid_ulnar_right"
+      ],
+      "side": "right",
+      "triangles": 798,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "thumb-sesamoid-radial",
+      "name": "Thumb sesamoid, radial",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_thumb_sesamoid_radial_right"
+      ],
+      "side": "right",
+      "triangles": 798,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

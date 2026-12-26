@@ -1,0 +1,125 @@
+{
+  "region": "own-elbow-forearm",
+  "title": "Elbow and forearm",
+  "packs": [],
+  "note": "Right side, bent and turned palm inward as she lay. Not a standing arm. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-elbow-forearm.d3b744cbd4.glb",
+    "sha256": "d3b744cbd4216ab25fca971123e24ecdc1da259e39d27f62f6273624b1a0a746",
+    "triangles": 16000,
+    "provenance": "tools/own-model/provenance/own-elbow-forearm.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (2 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-elbow-forearm.a11448597a.glb",
+    "attributionId": "attr-3d-10",
+    "bytes": 73056,
+    "triangles": 16000
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.1926,
+        1.0208,
+        0.4002
+      ],
+      "target": [
+        -0.0448,
+        0.9909,
+        -0.0071
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.4513,
+        1.0536,
+        0.2252
+      ],
+      "target": [
+        -0.0448,
+        0.9909,
+        -0.0071
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.2822,
+        0.961,
+        -0.4144
+      ],
+      "target": [
+        -0.0448,
+        0.9909,
+        -0.0071
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.3617,
+        0.9283,
+        -0.2394
+      ],
+      "target": [
+        -0.0448,
+        0.9909,
+        -0.0071
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "radius",
+      "name": "Radius",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_radius_right"
+      ],
+      "side": "right",
+      "triangles": 8000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the upper radius and ulna"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "ulna",
+      "name": "Ulna",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_ulna_right"
+      ],
+      "side": "right",
+      "triangles": 8000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the upper radius and ulna"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the upper radius and ulna",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

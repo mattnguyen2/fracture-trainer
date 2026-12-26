@@ -1,0 +1,450 @@
+{
+  "region": "own-forefoot",
+  "title": "Forefoot and toes",
+  "packs": [],
+  "note": "Right foot, scanned lying down with the toes bent up. Not a standing foot. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-forefoot.d5a3b8d725.glb",
+    "sha256": "d5a3b8d72572cd50f21d0cba260c8c1ded184f8dd9e6ecbdba301aa9082b02cd",
+    "triangles": 27598,
+    "provenance": "tools/own-model/provenance/own-forefoot.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (17 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-forefoot.d6508d7553.glb",
+    "attributionId": "attr-3d-04",
+    "bytes": 164824,
+    "triangles": 27598
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.0148,
+        -0.0573,
+        0.3982
+      ],
+      "target": [
+        0.0148,
+        -0.0573,
+        0.094
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Outer side",
+      "position": [
+        -0.2895,
+        -0.0573,
+        0.094
+      ],
+      "target": [
+        0.0148,
+        -0.0573,
+        0.094
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        0.0148,
+        -0.0573,
+        -0.2103
+      ],
+      "target": [
+        0.0148,
+        -0.0573,
+        0.094
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Inner side",
+      "position": [
+        0.319,
+        -0.0573,
+        0.094
+      ],
+      "target": [
+        0.0148,
+        -0.0573,
+        0.094
+      ]
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "position": [
+        0.0148,
+        0.2424,
+        0.1457
+      ],
+      "target": [
+        0.0148,
+        -0.0573,
+        0.094
+      ]
+    },
+    {
+      "id": "sole",
+      "label": "Sole",
+      "position": [
+        0.0148,
+        -0.357,
+        0.1457
+      ],
+      "target": [
+        0.0148,
+        -0.0573,
+        0.094
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "first-metatarsal",
+      "name": "First metatarsal",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_metatarsal_1_right"
+      ],
+      "side": "right",
+      "triangles": 3000,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "second-metatarsal",
+      "name": "Second metatarsal",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_metatarsal_2_right"
+      ],
+      "side": "right",
+      "triangles": 2500,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "third-metatarsal",
+      "name": "Third metatarsal",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_metatarsal_3_right"
+      ],
+      "side": "right",
+      "triangles": 2200,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fourth-metatarsal",
+      "name": "Fourth metatarsal",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_metatarsal_4_right"
+      ],
+      "side": "right",
+      "triangles": 2200,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fifth-metatarsal",
+      "name": "Fifth metatarsal",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_metatarsal_5_right"
+      ],
+      "side": "right",
+      "triangles": 2200,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "big-toe-proximal-phalanx",
+      "name": "Big toe proximal phalanx",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_toe_1_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 1600,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "big-toe-distal-phalanx",
+      "name": "Big toe distal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_1_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 1400,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "second-toe-proximal-phalanx",
+      "name": "Second toe proximal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_2_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 1100,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "second-toe-middle-phalanx",
+      "name": "Second toe middle phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_2_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "second-toe-distal-phalanx",
+      "name": "Second toe distal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_2_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "third-toe-proximal-phalanx",
+      "name": "Third toe proximal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_3_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 1100,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "third-toe-middle-phalanx",
+      "name": "Third toe middle phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_3_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 798,
+      "tier": "C",
+      "tierReason": "The scan shows no gap between the middle and end bone of this toe, so the line between them is drawn. They may be fused.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "third-toe-distal-phalanx",
+      "name": "Third toe distal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_3_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "tier": "C",
+      "tierReason": "The scan shows no gap between the middle and end bone of this toe, so the line between them is drawn. They may be fused.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fourth-toe-proximal-phalanx",
+      "name": "Fourth toe proximal phalanx",
+      "layer": "bone",
+      "view": "sole",
+      "nodes": [
+        "own_toe_4_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 1100,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fourth-toe-middle-phalanx",
+      "name": "Fourth toe middle phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_4_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "tier": "C",
+      "tierReason": "The scan shows no gap between the middle and end bone of this toe, so the line between them is drawn. They may be fused.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "fourth-toe-distal-phalanx",
+      "name": "Fourth toe distal phalanx",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_toe_4_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "tier": "C",
+      "tierReason": "The scan shows no gap between the middle and end bone of this toe, so the line between them is drawn. They may be fused.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "little-toe-proximal-phalanx",
+      "name": "Little toe proximal phalanx",
+      "layer": "bone",
+      "view": "sole",
+      "nodes": [
+        "own_toe_5_proximal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 1100,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "little-toe-middle-phalanx",
+      "name": "Little toe middle phalanx",
+      "layer": "bone",
+      "view": "sole",
+      "nodes": [
+        "own_toe_5_middle_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "little-toe-distal-phalanx",
+      "name": "Little toe distal phalanx",
+      "layer": "bone",
+      "view": "sole",
+      "nodes": [
+        "own_toe_5_distal_phalanx_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "medial-sesamoid",
+      "name": "Medial sesamoid",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_hallux_medial_sesamoid_right"
+      ],
+      "side": "right",
+      "triangles": 800,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "lateral-sesamoid",
+      "name": "Lateral sesamoid",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_hallux_lateral_sesamoid_right"
+      ],
+      "side": "right",
+      "triangles": 900,
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

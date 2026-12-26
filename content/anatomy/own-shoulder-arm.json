@@ -1,0 +1,140 @@
+{
+  "region": "own-shoulder-arm",
+  "title": "Shoulder and arm",
+  "packs": [],
+  "note": "Right side, as she lay. The blade of the scapula is too thin for the scan, so its thickness is not real. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-shoulder-arm.c317abb76e.glb",
+    "sha256": "c317abb76e5031e351ba93d4bd0f47df20c5ac6689b0e2fe3c10410e73c2f0f9",
+    "triangles": 36000,
+    "provenance": "tools/own-model/provenance/own-shoulder-arm.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (3 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-shoulder-arm.de3bd07ec3.glb",
+    "attributionId": "attr-3d-09",
+    "bytes": 160412,
+    "triangles": 36000
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        0.4011,
+        1.2588,
+        0.5226
+      ],
+      "target": [
+        0.0341,
+        1.2126,
+        -0.1072
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.5945,
+        1.3095,
+        0.252
+      ],
+      "target": [
+        0.0341,
+        1.2126,
+        -0.1072
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.3329,
+        1.1664,
+        -0.737
+      ],
+      "target": [
+        0.0341,
+        1.2126,
+        -0.1072
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.6627,
+        1.1157,
+        -0.4664
+      ],
+      "target": [
+        0.0341,
+        1.2126,
+        -0.1072
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "clavicle",
+      "name": "Clavicle",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_clavicle_right"
+      ],
+      "side": "right",
+      "triangles": 6000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the lower humerus"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "scapula",
+      "name": "Scapula",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_scapula_right"
+      ],
+      "side": "right",
+      "triangles": 16000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the lower humerus"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "humerus",
+      "name": "Humerus",
+      "layer": "bone",
+      "view": "right",
+      "nodes": [
+        "own_humerus_right"
+      ],
+      "side": "right",
+      "triangles": 14000,
+      "sources": [
+        "NLM Visible Human Female, normal CT, and colour cryosection photographs for the lower humerus"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the lower humerus",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

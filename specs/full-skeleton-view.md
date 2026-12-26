@@ -1,6 +1,6 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
-Spec only. Nothing is shipped or changed in the app.
+Nothing is released. **Update 2026-12-25, preview:** the regions and the body view are in the app behind `ANATOMY_PREVIEW=1`. The ghost is now off by default, and every own part is Unreviewed and out of games (DECISIONS.md 2026-12-25). Those two replace what sections 4 to 6 say.
 **Update 2026-12-25, last:** the ghost trim now covers all her bones, so 8 of his 24 vertebrae are left (section 14).
 **Update 2026-12-25, later:** the ghost is trimmed and the light body is built, both outside the app (section 14). How a tap swaps in a detailed region is designed in section 15. **The phone frame rate test is still the shipping gate, and it has not been run.**
 **Update 2026-12-25:** the matrix is confirmed and the whole skeleton is assembled and checked outside the app (section 13). It cannot ship yet: the blockers are listed there.

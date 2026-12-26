@@ -35,5 +35,21 @@
     {
       "title": "Spine"
     }
-  ]
+  ],
+  "preview": [
+    { "title": "Skeleton", "region": "own-body" },
+    { "title": "Ankle bones", "region": "own-ankle" },
+    { "title": "Hindfoot and midfoot", "region": "own-hindfoot" },
+    { "title": "Forefoot and toes", "region": "own-forefoot" },
+    { "title": "Leg", "region": "own-leg" },
+    { "title": "Kneecap", "region": "own-patella" },
+    { "title": "Thigh and knee", "region": "own-thigh-knee" },
+    { "title": "Pelvis and hip", "region": "own-pelvis-hip" },
+    { "title": "Shoulder and arm", "region": "own-shoulder-arm" },
+    { "title": "Elbow and forearm", "region": "own-elbow-forearm" },
+    { "title": "Wrist and hand", "region": "own-wrist-hand" },
+    { "title": "Ribs and sternum", "region": "own-ribs-sternum" },
+    { "title": "Spine", "region": "own-spine" }
+  ],
+  "waiting": [{ "title": "Skull", "region": "own-skull", "why": "Detailed skull is not ready yet." }]
 }

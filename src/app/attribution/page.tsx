@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { TopBar } from "@/components/Menu";
 import { APP_NAME } from "@/lib/brand";
-import { loadAnatomy, loadAttribution, loadCases } from "@/lib/content";
+import { OWN_LICENSE } from "@/lib/attribution";
+import { loadAnatomy, loadAttribution, loadCases, loadPreviewAnatomy, showsPreview } from "@/lib/content";
 import { hasPendingFilm, shippedAttributionIds } from "@/lib/films";
 
 export const metadata = { title: "Image credits" };
@@ -14,7 +15,7 @@ export const metadata = { title: "Image credits" };
 export default function AttributionPage() {
   const cases = loadCases();
   const byId = new Map(loadAttribution().map((r) => [r.attributionId, r]));
-  const ids = [...shippedAttributionIds(cases), ...loadAnatomy().map((r) => r.model.attributionId)];
+  const ids = [...shippedAttributionIds(cases), ...[...loadAnatomy(), ...(showsPreview() ? loadPreviewAnatomy() : [])].map((r) => r.model.attributionId)];
   const rows = ids.flatMap((id) => byId.get(id) ?? []);
   const pending = cases.filter(hasPendingFilm).length;
   return (
@@ -44,11 +45,17 @@ export default function AttributionPage() {
               <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-sky underline">
                 {r.sourceUrl}
               </a>
-              , licensed under{" "}
-              <a href={r.licenseUrl} target="_blank" rel="noopener noreferrer license" className="text-sky underline">
-                {r.license}
-              </a>
-              .
+              {r.license === OWN_LICENSE ? (
+                `. ${r.license}.`
+              ) : (
+                <>
+                  , licensed under{" "}
+                  <a href={r.licenseUrl} target="_blank" rel="noopener noreferrer license" className="text-sky underline">
+                    {r.license}
+                  </a>
+                  .
+                </>
+              )}
             </p>
             <p className="mt-1 text-muted">Changes: {r.changes}.</p>
           </li>
