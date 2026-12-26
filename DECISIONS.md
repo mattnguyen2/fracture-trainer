@@ -320,3 +320,6 @@ Dated one-line decision log. Newest at the bottom.
   - The tibial roof faces down, so with the bones on it cannot be tapped from a standard view. It can from the list, or with Bones off.
 - 2026-12-26: On the case reveal, "Why not the others" is closed until tapped, asked for by Mathew. In Browse, the history card goes away after the reveal when the case has key info, because that card shows the whole history.
   - Builder's choice: each question's list opens by itself, and the app remembers it per case in memory only. Nothing is saved, and a reload closes them all.
+- 2026-12-26: Femoral neck pack is in the Step 2 format (c958088). Two decisions are needed from Mathew:
+  - **Who reads the hip films.** femoral-neck-garden-003 keeps "Unclassifiable until advanced imaging". The approved rekey to "No fracture visible", with MRI as the next step, needs a mixed pack: at least 2 licensed normal films with pins, two recorded readers on every film (one qualified), and a fracture case last in the file. No hip film has a qualified reader yet.
+  - **Whether femoral-neck-garden-002 should become a woman.** The history is an 82-year-old man, but the film is a 44-year-old woman's pelvis. A woman of about 72 would fit the film better and keep both keys (Garden III, total hip arthroplasty). Her real age would change the treatment to reduction and fixation.
