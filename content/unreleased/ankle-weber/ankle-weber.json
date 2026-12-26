@@ -1,0 +1,1338 @@
+[
+  {
+    "id": "ankle-weber-001",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 1,
+    "lengthTier": "short",
+    "history": "A 26-year-old woman comes to urgent care 4 hours after rolling her left ankle inward on a trail run. She has pain and swelling over the outer ankle and can walk with a limp. She has no medical problems and takes an oral contraceptive. She is tender over the lateral malleolus. The medial ankle, midfoot and proximal fibula are nontender, and squeezing the calf does not hurt the ankle. The skin is closed, pulses are 2+, and sensation is intact. A mortise radiograph is shown.",
+    "keyInfo": [
+      "rolling her left ankle inward",
+      "tender over the lateral malleolus",
+      "The medial ankle, midfoot and proximal fibula are nontender",
+      "can walk with a limp"
+    ],
+    "image": {
+      "src": "/images/ankle-weber-001.webp",
+      "alt": "Mortise view, left ankle",
+      "views": [
+        {
+          "label": "AP mortise",
+          "src": "/images/ankle-weber-001.webp",
+          "alt": "Mortise view, left ankle",
+          "attributionId": "attr-0103"
+        }
+      ],
+      "attributionId": "attr-0103"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Given the exam, which structure needs the closest look?",
+        "options": [
+          "Distal fibula",
+          "Fifth metatarsal base",
+          "Medial malleolus",
+          "Proximal fibula",
+          "Syndesmosis"
+        ],
+        "correctIndex": 0,
+        "explanation": "Her tenderness sits over the lateral malleolus, which is the end of the fibula, so start there. The inward roll loads the outer side first.",
+        "distractors": [
+          {
+            "option": "Fifth metatarsal base",
+            "error": "Looks at the foot instead of the ankle",
+            "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
+          },
+          {
+            "option": "Medial malleolus",
+            "error": "Skips the exam",
+            "why": "The inner ankle is nontender, so it is checked second."
+          },
+          {
+            "option": "Proximal fibula",
+            "error": "Applies the whole-fibula rule without the exam",
+            "why": "It was pressed and does not hurt. Pressing it is right, but it is not where she points."
+          },
+          {
+            "option": "Syndesmosis",
+            "error": "Treats every twist as a high sprain",
+            "why": "The squeeze test does not hurt the ankle, so this is less likely."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best fits this film?",
+        "options": [
+          "Maisonneuve injury",
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "No fracture visible"
+        ],
+        "correctIndex": 1,
+        "explanation": "The fibula is broken below the syndesmosis, which is Weber A. The line runs across the lateral malleolus below the level of the joint surface.",
+        "distractors": [
+          {
+            "option": "Maisonneuve injury",
+            "error": "Expects a high fracture",
+            "why": "That is a proximal fibula fracture with a torn syndesmosis. Her proximal fibula is nontender and the medial side is quiet."
+          },
+          {
+            "option": "Weber B",
+            "error": "Misjudges the level",
+            "why": "Weber B starts at the level of the syndesmosis. This line is lower."
+          },
+          {
+            "option": "Weber C",
+            "error": "Reverses the letters",
+            "why": "Weber C is above the syndesmosis. The letters climb from A to C."
+          },
+          {
+            "option": "No fracture visible",
+            "error": "Stops before the tip",
+            "why": "Follow the outer edge of the fibula down to its tip. The line crosses it."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "MRI of the lateral ligaments",
+          "Non-weight-bearing cast for 12 weeks",
+          "Open reduction and internal fixation of the fibula",
+          "Syndesmotic screw fixation",
+          "Walking boot with weight-bearing as tolerated"
+        ],
+        "correctIndex": 4,
+        "explanation": "An isolated Weber A fracture with an even mortise and a nontender medial side is stable. A boot, walking as pain allows and follow-up are enough.",
+        "distractors": [
+          {
+            "option": "MRI of the lateral ligaments",
+            "error": "Images what will not change care",
+            "why": "The mortise is stable and the plan is the same whatever the ligaments show."
+          },
+          {
+            "option": "Non-weight-bearing cast for 12 weeks",
+            "error": "Overprotects a stable fracture",
+            "why": "Long casting adds stiffness without adding stability."
+          },
+          {
+            "option": "Open reduction and internal fixation of the fibula",
+            "error": "Treats every fracture as unstable",
+            "why": "Fixation is for an unstable or displaced ankle. Nothing here suggests that."
+          },
+          {
+            "option": "Syndesmotic screw fixation",
+            "error": "Confuses the level",
+            "why": "The syndesmosis sits above this fracture and the squeeze test does not hurt."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [
+        {
+          "x": 0.8,
+          "y": 0.57,
+          "label": "Fibula fracture below the syndesmosis"
+        },
+        {
+          "x": 0.33,
+          "y": 0.505,
+          "label": "Even joint space, talus centered"
+        }
+      ],
+      "scienceCard": {
+        "mechanism": "Supination-adduction, lateral structures fail in tension.",
+        "stability": "Lateral side only: medial side and syndesmosis intact, talus centered.",
+        "bloodSupply": "Distal fibula heals reliably.",
+        "healing": "About 6 weeks, early motion helps.",
+        "missRisk": "Calling it \"just a sprain\" without checking medial side and mortise."
+      },
+      "pearl": "A = below = stable, if isolated and mortise is congruent.",
+      "attendingTip": "Press the medial side and the whole fibula before you call it stable. The letter tells you the level; your thumb tells you whether the ankle is safe to walk on."
+    },
+    "tags": [
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Source 1 for Weber A, stable",
+        "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      },
+      {
+        "label": "Source 2 for Weber A, stable",
+        "url": "https://www.michiganfootdoctors.com/fibula-fracture-ankle/"
+      },
+      {
+        "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "Commune health station: no X-ray, the nearest film is a 2-hour bus ride that costs her a day of work, and no orthopedist.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "no-orthopedics",
+        "work-constraint"
+      ],
+      "stem": "Rewind to before any film: she is first seen here. She is tender at the tip of the lateral malleolus and takes four steps with a limp. Is the trip for an X-ray justified?",
+      "options": [
+        "No: a strong pulse makes a serious injury unlikely",
+        "No: she can bear weight, so the Ottawa rule is negative",
+        "No: swelling without deformity rules out a fracture",
+        "No: treat it as a sprain, with a film if pain lasts 2 weeks",
+        "Yes: malleolar tip tenderness makes the Ottawa rule positive"
+      ],
+      "correctIndex": 4,
+      "explanation": "The Ottawa ankle rule calls for films when there is malleolar pain plus bone tenderness at the posterior edge (lowest 6 cm) or tip of either malleolus, or inability to take four steps both right after the injury and when examined. One positive item is enough, so her tip tenderness justifies the trip even though she can walk. Walking only clears her if she is also nontender. Swelling and deformity are not part of the rule, and waiting 2 weeks on a positive rule means walking on a fracture nobody has seen.",
+      "fieldNotes": {
+        "changes": "The film costs a trip and a day of wages, so the exam decides who goes. A negative rule means sprain care at the station with no trip, with a topical NSAID as first-line pain relief.",
+        "unchanged": "A positive rule still means a film. Once the film shows an isolated Weber A with a congruent mortise, she needs a boot or splint and weight-bearing as tolerated, not a surgeon.",
+        "evidence": "Across 66 studies the Ottawa ankle rule was about 99% sensitive, so a negative rule nearly excludes fracture, but specificity was only about 35%, so a positive rule is a reason to film, not a diagnosis.",
+        "evidenceSource": 0,
+        "transferTrigger": "Same-day films that include the whole fibula, knee to ankle, if she cannot take four steps or is tender over the medial malleolus or the proximal fibula: proximal fibular pain can mean a Maisonneuve injury with an unstable mortise."
+      },
+      "evidenceGrade": "A",
+      "sources": [
+        {
+          "label": "Beckenkamp et al 2017, Ottawa ankle and midfoot rules, meta-analysis of 66 studies (PMID 27884861)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27884861/",
+          "pmid": "27884861",
+          "doi": "10.1136/bjsports-2016-096858"
+        },
+        {
+          "label": "Bachmann et al 2003, Ottawa ankle rules accuracy, systematic review (PMID 12595378)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12595378/",
+          "pmid": "12595378",
+          "doi": "10.1136/bmj.326.7386.417"
+        },
+        {
+          "label": "Stiell et al 1993, Ottawa ankle rules refinement and prospective validation (PMID 8433468)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8433468/",
+          "pmid": "8433468",
+          "doi": "10.1001/jama.269.9.1127"
+        },
+        {
+          "label": "Busse et al 2020, acute musculoskeletal injury pain, network meta-analysis (PMID 32805127)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32805127/",
+          "pmid": "32805127",
+          "doi": "10.7326/M19-3601"
+        },
+        {
+          "label": "Bessen et al 2009, Ottawa ankle rule criteria stated in full text (PMID 19675080)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19675080/",
+          "pmid": "19675080",
+          "doi": "10.1136/bmj.b3056"
+        },
+        {
+          "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324): Ottawa criteria and proximal fibula exam (PMID 31194464)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/",
+          "pmid": "31194464"
+        },
+        {
+          "label": "Taweel et al 2013, examine the proximal fibula in all ankle injuries: missed Maisonneuve fractures, case series (PMID 23079149)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23079149/",
+          "pmid": "23079149",
+          "doi": "10.1016/j.jemermed.2012.09.016"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "No: a strong pulse makes a serious injury unlikely",
+          "error": "Mixes up two questions",
+          "why": "A pulse tells you the foot has blood flow. It says nothing about the bone."
+        },
+        {
+          "option": "No: she can bear weight, so the Ottawa rule is negative",
+          "error": "Uses half of the rule",
+          "why": "Walking clears her if she is also nontender. One positive item is enough."
+        },
+        {
+          "option": "No: swelling without deformity rules out a fracture",
+          "error": "Waits for deformity",
+          "why": "Swelling and deformity are not part of the rule. Stable fractures keep their shape."
+        },
+        {
+          "option": "No: treat it as a sprain, with a film if pain lasts 2 weeks",
+          "error": "Delays on a positive rule",
+          "why": "She could walk for 2 weeks on a fracture nobody has seen."
+        }
+      ]
+    }
+  },
+  {
+    "id": "ankle-weber-004",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 1,
+    "lengthTier": "short",
+    "history": "A 24-year-old man comes to the emergency department 5 hours after landing on another player's foot and rolling his left ankle inward. He heard a pop and could not take four steps on the court or in triage. He has no medical problems and takes no medicines. The outer ankle is swollen and bruised. He is most tender just in front of the tip of the lateral malleolus. The medial ankle and proximal fibula are nontender, and the squeeze and external rotation tests are painless. The skin is closed, pulses are 2+, and sensation is intact. Mortise and AP radiographs are shown.",
+    "keyInfo": [
+      "could not take four steps",
+      "most tender just in front of the tip of the lateral malleolus",
+      "The medial ankle and proximal fibula are nontender",
+      "the squeeze and external rotation tests are painless"
+    ],
+    "image": {
+      "src": "/images/ankle-weber-004-mortise.webp",
+      "alt": "Mortise view, left ankle",
+      "views": [
+        {
+          "label": "Mortise",
+          "src": "/images/ankle-weber-004-mortise.webp",
+          "alt": "Mortise view, left ankle",
+          "attributionId": "attr-0136"
+        },
+        {
+          "label": "AP",
+          "src": "/images/ankle-weber-004-ap.webp",
+          "alt": "AP view, left ankle",
+          "attributionId": "attr-0136"
+        }
+      ],
+      "attributionId": "attr-0136"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Given the exam, which structure needs the closest look?",
+        "options": [
+          "Distal fibula",
+          "Fifth metatarsal base",
+          "Medial malleolus",
+          "Proximal fibula",
+          "Syndesmosis"
+        ],
+        "correctIndex": 0,
+        "explanation": "He is most tender beside the tip of the lateral malleolus, so trace the end of the fibula first, on both views.",
+        "distractors": [
+          {
+            "option": "Fifth metatarsal base",
+            "error": "Looks at the foot instead of the ankle",
+            "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
+          },
+          {
+            "option": "Medial malleolus",
+            "error": "Skips the exam",
+            "why": "The inner ankle is nontender, so it is checked second."
+          },
+          {
+            "option": "Proximal fibula",
+            "error": "Applies the whole-fibula rule without the exam",
+            "why": "It was pressed and does not hurt, so it is not the first place to look."
+          },
+          {
+            "option": "Syndesmosis",
+            "error": "Takes the pop as a high sprain",
+            "why": "A pop is common with any ligament tear. The squeeze and external rotation tests are painless."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best fits this film?",
+        "options": [
+          "Maisonneuve injury",
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "No fracture visible"
+        ],
+        "correctIndex": 4,
+        "explanation": "The edge of the fibula is unbroken from the shaft to the tip on both views, and the space around the talus is even. The bruising, the pop and the limp fit a torn lateral ligament.",
+        "distractors": [
+          {
+            "option": "Maisonneuve injury",
+            "error": "Fears the missed high fracture",
+            "why": "The ankle would show a widened medial or syndesmotic space, and his proximal fibula would be tender. Neither is present."
+          },
+          {
+            "option": "Weber A",
+            "error": "Lets the bruise read the film",
+            "why": "This would show a line across the fibula below the joint. The tip is smooth here."
+          },
+          {
+            "option": "Weber B",
+            "error": "Reads an overlap line as a fracture",
+            "why": "The tibia and fibula overlap at the syndesmosis. A fracture line would also break the outer edge of the bone."
+          },
+          {
+            "option": "Weber C",
+            "error": "Reads the shaft without tracing it",
+            "why": "The fibula above the syndesmosis has smooth edges on both views."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Ankle brace with early walking",
+          "Below-knee cast for 6 weeks",
+          "MRI of the lateral ligaments",
+          "Open repair of the lateral ligaments",
+          "Weight-bearing CT of both ankles"
+        ],
+        "correctIndex": 0,
+        "explanation": "The exam and the film agree: a lateral ligament sprain with a stable mortise. Two guidelines support a brace or tape, early weight-bearing and guided exercise. He should come back if he still cannot walk after several days.",
+        "distractors": [
+          {
+            "option": "Below-knee cast for 6 weeks",
+            "error": "Treats a sprain as a fracture",
+            "why": "A short rest of up to about 10 days can help a severe sprain. Six weeks brings stiffness without better function."
+          },
+          {
+            "option": "MRI of the lateral ligaments",
+            "error": "Images what will not change care",
+            "why": "A torn lateral ligament is still treated with a brace and exercise first."
+          },
+          {
+            "option": "Open repair of the lateral ligaments",
+            "error": "Operates too early",
+            "why": "Surgery is kept for ankles that stay unstable after thorough exercise treatment."
+          },
+          {
+            "option": "Weight-bearing CT of both ankles",
+            "error": "Scans a cleared syndesmosis",
+            "why": "The squeeze and external rotation tests are painless, so there is little to look for."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [
+        {
+          "x": 0.8,
+          "y": 0.6,
+          "label": "Fibula edge unbroken from shaft to tip",
+          "view": "Mortise"
+        },
+        {
+          "x": 0.685,
+          "y": 0.6,
+          "label": "Tibia and fibula sit close together",
+          "view": "Mortise"
+        },
+        {
+          "x": 0.235,
+          "y": 0.69,
+          "label": "Medial space matches the rest of the joint",
+          "view": "Mortise"
+        }
+      ],
+      "scienceCard": {
+        "mechanism": "Inward roll with the foot pointed down. The front lateral ligament (ATFL) is loaded first.",
+        "stability": "Stable to load: the medial side is nontender, the syndesmosis tests are painless and the talus is centered.",
+        "bloodSupply": "Little at stake. The distal fibula has a good supply and a missed tip fracture still tends to heal.",
+        "healing": "Pain and swelling settle over days to weeks. Balance and strength training lowers the risk of another sprain.",
+        "missRisk": "Fifth metatarsal base, talar dome and high fibula fractures. Return if walking is still impossible after several days."
+      },
+      "pearl": "Trace the fibula from the shaft to the tip on every view before you call it clear.",
+      "attendingTip": "Swelling does not grade the injury. Press the bone, then the ligament, then squeeze the calf. If the bone and the syndesmosis are quiet and the film is clean, get the patient moving."
+    },
+    "tags": [
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Vuurberg et al 2018, ankle sprain guideline: brace or tape with exercise, delayed exam at 4 to 5 days (PMID 29514819)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29514819/"
+      },
+      {
+        "label": "Martin et al 2021, lateral ankle sprain guideline: external support and progressive weight-bearing (PMID 33789434)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33789434/"
+      },
+      {
+        "label": "Beckenkamp et al 2017, Ottawa ankle rules, meta-analysis of 66 studies (PMID 27884861)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27884861/"
+      },
+      {
+        "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "Commune health station: no X-ray, ultrasound or MRI. The hospital that took his films is a 2-hour bus ride away.",
+      "constraints": [
+        "imaging-is-a-trip",
+        "no-orthopedics",
+        "work-constraint"
+      ],
+      "stem": "He is back in his village the next morning with his films and a brace. The ankle is too swollen and painful to test the ligaments, and he asks if one is torn. Which plan best answers him?",
+      "options": [
+        "Compare both ankles with a drawer test today",
+        "Immobilize the ankle in plaster until it can be tested",
+        "Repeat the ligament exam 4 to 5 days after the injury",
+        "Send him back to the hospital for an MRI this week",
+        "Tell him that a pop confirms a complete tear"
+      ],
+      "correctIndex": 2,
+      "explanation": "Swelling and guarding hide the ligaments in the first 2 days. In a study of 160 patients, an exam at about 5 days found ligament lesions with 96% sensitivity and 84% specificity. It costs one short visit to the station. He keeps the brace on and walks as pain allows until then.",
+      "distractors": [
+        {
+          "option": "Compare both ankles with a drawer test today",
+          "error": "Examines too early",
+          "why": "Pain and swelling in the first 48 hours make the test less accurate, above all for less experienced examiners."
+        },
+        {
+          "option": "Immobilize the ankle in plaster until it can be tested",
+          "error": "Rests a stable ankle",
+          "why": "Walking in a brace is safe and speeds recovery. Plaster also costs him work."
+        },
+        {
+          "option": "Send him back to the hospital for an MRI this week",
+          "error": "Pays for a scan that changes nothing",
+          "why": "The first treatment is the same with or without a complete tear."
+        },
+        {
+          "option": "Tell him that a pop confirms a complete tear",
+          "error": "Trusts one symptom",
+          "why": "A pop does not grade the ligament. The delayed exam does it better."
+        }
+      ],
+      "fieldNotes": {
+        "changes": "The second exam replaces the scan. Book it at 4 to 5 days and test tenderness, bruising and the drawer then.",
+        "unchanged": "A sprain with a stable mortise needs a brace or tape, early walking and exercises in either setting.",
+        "evidence": "Exam at about 5 days: sensitivity 96%, specificity 84% for an ankle ligament lesion, in 160 patients with surgical confirmation of positive findings.",
+        "evidenceSource": 0,
+        "transferTrigger": "Send him back if he cannot take four steps at the repeat exam, if the proximal fibula or medial ankle becomes tender, or if the foot turns numb or pale."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "van Dijk et al 1996, delayed physical examination of sprained ankles (PMID 8951015)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8951015/",
+          "pmid": "8951015",
+          "doi": "10.1302/0301-620x78b6.1283"
+        },
+        {
+          "label": "Vuurberg et al 2018, ankle sprain guideline (PMID 29514819)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29514819/",
+          "pmid": "29514819",
+          "doi": "10.1136/bjsports-2017-098106"
+        },
+        {
+          "label": "Martin et al 2021, lateral ankle sprain guideline (PMID 33789434)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33789434/",
+          "pmid": "33789434",
+          "doi": "10.2519/jospt.2021.0302"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ankle-weber-005",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 3,
+    "lengthTier": "extraction",
+    "history": "A 60-year-old woman comes to the clinic 6 days after her right ankle turned slightly as she stepped off a bus. She kept working as a cashier and says it hardly hurts, but the ankle no longer fits in her shoe. She tried ibuprofen and a cold pack, with little change. She has had type 2 diabetes for 18 years, high blood pressure and seasonal allergies. She takes metformin, insulin glargine, lisinopril and loratadine. Her last hemoglobin A1c was 9.4%. She had her gallbladder removed 10 years ago and does not smoke. Her temperature is 36.8 C (98.2 F), pulse 78, respirations 14 and blood pressure 138/82. The right ankle and hindfoot are red and swollen, most over the medial malleolus, and 3 C warmer than the left with a skin thermometer. The skin has no ulcer or blister. Pressing the medial malleolus causes mild discomfort, and the lateral malleolus and proximal fibula are nontender. The redness fades when the leg is raised. Sensation is reduced: she cannot feel a 10-g monofilament on either sole, and vibration sense is absent at both great toes. Dorsalis pedis and posterior tibial pulses are 2+. The calf is soft. An AP radiograph is shown.",
+    "keyInfo": [
+      "it hardly hurts",
+      "type 2 diabetes for 18 years",
+      "3 C warmer than the left",
+      "The skin has no ulcer or blister",
+      "she cannot feel a 10-g monofilament on either sole"
+    ],
+    "image": {
+      "src": "/images/ankle-weber-005.webp",
+      "alt": "AP view, right ankle",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/ankle-weber-005.webp",
+          "alt": "AP view, right ankle",
+          "attributionId": "attr-0137"
+        }
+      ],
+      "attributionId": "attr-0137"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Given the exam, which structure needs the closest look?",
+        "options": [
+          "Distal fibula",
+          "Fifth metatarsal base",
+          "Medial malleolus",
+          "Proximal fibula",
+          "Syndesmosis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Swelling and warmth are greatest over the medial malleolus. With numb feet, heat and swelling are better guides than pain, so look there first.",
+        "distractors": [
+          {
+            "option": "Distal fibula",
+            "error": "Goes to the usual site",
+            "why": "Most ankle twists hurt on the outside, but hers does not. The lateral malleolus is nontender."
+          },
+          {
+            "option": "Fifth metatarsal base",
+            "error": "Looks at the foot instead of the ankle",
+            "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
+          },
+          {
+            "option": "Proximal fibula",
+            "error": "Applies the whole-fibula rule without the exam",
+            "why": "It was pressed and does not hurt."
+          },
+          {
+            "option": "Syndesmosis",
+            "error": "Treats every twist as a high sprain",
+            "why": "The heat and swelling center on the inner ankle."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best fits this film?",
+        "options": [
+          "Maisonneuve injury",
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "No fracture visible"
+        ],
+        "correctIndex": 4,
+        "explanation": "Both malleoli have unbroken edges and the talus sits square under the tibia. The film is clean, but it does not explain a hot, swollen, numb ankle.",
+        "distractors": [
+          {
+            "option": "Maisonneuve injury",
+            "error": "Lets the medial swelling read the film",
+            "why": "The medial space would be widened. It is even here, and the proximal fibula is nontender."
+          },
+          {
+            "option": "Weber A",
+            "error": "Reads the tip as broken",
+            "why": "The tip of the fibula is smooth, and it is nontender."
+          },
+          {
+            "option": "Weber B",
+            "error": "Reads an overlap line as a fracture",
+            "why": "The tibia overlaps the fibula on this view. The outer edge of the fibula stays unbroken."
+          },
+          {
+            "option": "Weber C",
+            "error": "Reads the shaft without tracing it",
+            "why": "The fibula above the syndesmosis is smooth as far as the film shows."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Ankle brace with early walking exercises",
+          "CRP level to decide on treatment",
+          "Knee-high offloading cast while MRI is arranged",
+          "Oral antibiotics with a recheck in 1 week",
+          "Repeat radiographs in 3 weeks in her regular shoes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Diabetes, numb feet, closed skin and one hot, swollen ankle mean active Charcot disease until proven otherwise, and early films can look clean. The IWGDF guideline advises knee-high offloading as soon as it is suspected, and MRI when the radiographs show nothing.",
+        "distractors": [
+          {
+            "option": "Ankle brace with early walking exercises",
+            "error": "Calls it a sprain",
+            "why": "Walking on an active Charcot joint can lead to fracture, collapse and ulcers. Little pain is a warning here, not comfort."
+          },
+          {
+            "option": "CRP level to decide on treatment",
+            "error": "Looks for a blood test",
+            "why": "The guideline advises against CRP, ESR or white cell count to confirm or rule out Charcot disease."
+          },
+          {
+            "option": "Oral antibiotics with a recheck in 1 week",
+            "error": "Calls it cellulitis",
+            "why": "She has no fever, ulcer or skin break, and the redness fades when the leg is raised."
+          },
+          {
+            "option": "Repeat radiographs in 3 weeks in her regular shoes",
+            "error": "Waits for the film to turn",
+            "why": "By the time it shows on a film, the joint may already have collapsed."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [
+        {
+          "x": 0.6,
+          "y": 0.61,
+          "label": "Medial malleolus edge unbroken"
+        },
+        {
+          "x": 0.134,
+          "y": 0.62,
+          "label": "Fibula tip smooth"
+        },
+        {
+          "x": 0.39,
+          "y": 0.545,
+          "label": "Joint space even, talus square under the tibia"
+        }
+      ],
+      "scienceCard": {
+        "mechanism": "Numb feet do not protect themselves. A small twist can start intense inflammation that softens bone.",
+        "stability": "Unknown. A clean film does not show that bone is strong enough to load.",
+        "bloodSupply": "Pulses are present here. Check them before any closed cast on a diabetic foot.",
+        "healing": "Months of knee-high offloading, until temperature, swelling and imaging settle together.",
+        "missRisk": "Called a sprain, cellulitis, gout or a clot. Late signs are collapse, deformity and ulcers."
+      },
+      "pearl": "Hot, swollen, numb and barely painful: offload first, then prove it.",
+      "attendingTip": "When the exam is louder than the film, believe the exam. Compare the temperature of both feet with your hand or a thermometer in every diabetic patient with a swollen ankle."
+    },
+    "tags": [
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Wukich et al 2023, IWGDF guideline on active Charcot neuro-osteoarthropathy, recommendations 1, 5, 8, 10 and 15 to 19 (PMID 37218537)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37218537/"
+      },
+      {
+        "label": "IWGDF Charcot guideline 2023, full text",
+        "url": "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-2023-08-Charcot-Guideline.pdf"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, but no MRI, CT or orthopedist. The regional MRI has a 3-week wait and is 5 hours away.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "work-constraint"
+      ],
+      "stem": "She asks whether she can keep working until the scan, because she is paid by the day. What should happen during the 3-week wait?",
+      "options": [
+        "Compression stocking with usual work until the scan",
+        "Daily skin checks in a postoperative shoe until the scan",
+        "Plaster below the knee now, as if disease is active",
+        "Plaster later, if the ESR comes back raised",
+        "Weekly films, with plaster once a fracture shows"
+      ],
+      "correctIndex": 2,
+      "explanation": "Treatment starts on suspicion, not on proof. The guideline advises prompt knee-high immobilization while tests are pending, and plaster is on the shelf. The scan can wait 3 weeks; the unprotected joint cannot. Pad the cast well and recheck it within days, because she cannot feel it rub.",
+      "distractors": [
+        {
+          "option": "Compression stocking with usual work until the scan",
+          "error": "Treats the swelling",
+          "why": "Standing work loads the joint while the bone is weakest."
+        },
+        {
+          "option": "Daily skin checks in a postoperative shoe until the scan",
+          "error": "Offloads below the ankle",
+          "why": "The guideline advises against devices below the ankle, because they do not hold the joint still enough."
+        },
+        {
+          "option": "Plaster later, if the ESR comes back raised",
+          "error": "Looks for a blood test",
+          "why": "ESR neither confirms nor rules out Charcot disease."
+        },
+        {
+          "option": "Weekly films, with plaster once a fracture shows",
+          "error": "Waits for the film to turn",
+          "why": "A fracture on the film is the damage that early plaster tries to prevent."
+        }
+      ],
+      "fieldNotes": {
+        "changes": "No MRI for 3 weeks, so she is treated as confirmed. Add crutches, a written note for work and a cast check within days.",
+        "unchanged": "Knee-high immobilization starts on the day it is suspected, in either setting.",
+        "evidence": "IWGDF 2023: start knee-high immobilization promptly while further studies are done (strong recommendation, low certainty). If MRI is not available, consider a nuclear scan, CT or SPECT-CT.",
+        "evidenceSource": 0,
+        "transferTrigger": "Transfer now for a new ulcer, fever, spreading redness, lost pulses, visible deformity or a cast that cannot be checked."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Wukich et al 2023, IWGDF guideline on active Charcot neuro-osteoarthropathy (PMID 37218537)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37218537/",
+          "pmid": "37218537",
+          "doi": "10.1002/dmrr.3646"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ankle-weber-002",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "A 31-year-old man comes to the emergency department 3 hours after his right foot stayed planted while his body turned during a basketball game. He has asthma and uses an albuterol inhaler. He can take a few steps with a limp. The outer ankle is swollen and tender over the distal fibula, and there is bruising and mild tenderness below the medial malleolus. The proximal fibula is nontender. The skin is closed, the dorsalis pedis pulse is 2+, and sensation is intact. AP and lateral radiographs are shown.",
+    "keyInfo": [
+      "his right foot stayed planted while his body turned",
+      "tender over the distal fibula",
+      "bruising and mild tenderness below the medial malleolus",
+      "The proximal fibula is nontender"
+    ],
+    "image": {
+      "src": "/images/ankle-weber-002.webp",
+      "alt": "AP and lateral views, right ankle",
+      "views": [
+        {
+          "label": "AP / lateral",
+          "src": "/images/ankle-weber-002.webp",
+          "alt": "AP and lateral views, right ankle",
+          "attributionId": "attr-0104"
+        }
+      ],
+      "attributionId": "attr-0104"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Given the exam, which structure needs the closest look?",
+        "options": [
+          "Distal fibula",
+          "Fifth metatarsal base",
+          "Medial malleolus",
+          "Proximal fibula",
+          "Syndesmosis"
+        ],
+        "correctIndex": 0,
+        "explanation": "The twist and the greatest tenderness both point to the distal fibula. The medial bruise is the second place to look, because it bears on stability.",
+        "distractors": [
+          {
+            "option": "Fifth metatarsal base",
+            "error": "Looks at the foot instead of the ankle",
+            "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
+          },
+          {
+            "option": "Medial malleolus",
+            "error": "Follows the bruise",
+            "why": "The bruise matters for stability, but the greatest tenderness is on the outer side."
+          },
+          {
+            "option": "Proximal fibula",
+            "error": "Applies the whole-fibula rule without the exam",
+            "why": "Pressing it was right. It does not hurt."
+          },
+          {
+            "option": "Syndesmosis",
+            "error": "Names the neighbor",
+            "why": "It lies beside the tender bone. Trace the bone first, then judge the space."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best fits this film?",
+        "options": [
+          "Maisonneuve injury",
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "No fracture visible"
+        ],
+        "correctIndex": 2,
+        "explanation": "The fibula fracture starts at the level of the syndesmosis and runs up at an angle, which is Weber B.",
+        "distractors": [
+          {
+            "option": "Maisonneuve injury",
+            "error": "Expects a high fracture",
+            "why": "That breaks near the knee and leaves the distal fibula whole. Here the break is at the ankle."
+          },
+          {
+            "option": "Weber A",
+            "error": "Misjudges the level",
+            "why": "Weber A lies below the syndesmosis and tends to run straight across."
+          },
+          {
+            "option": "Weber C",
+            "error": "Follows the line too high",
+            "why": "Judge the level where the fracture starts at the joint, not where its tip ends."
+          },
+          {
+            "option": "No fracture visible",
+            "error": "Misses a nearly aligned fracture",
+            "why": "Trace the outer edge of the fibula. It steps at the level of the joint."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Discharge in a boot without repeat imaging",
+          "Non-weight-bearing cast for 12 weeks",
+          "Open reduction and internal fixation of the fibula",
+          "Stress or weight-bearing radiographs",
+          "Syndesmotic screw fixation"
+        ],
+        "correctIndex": 3,
+        "explanation": "In Weber B the medial side decides stability. Medial bruising raises concern for a deltoid injury but does not prove it, and an even mortise at rest does not rule it out. Load or stress the ankle, then choose.",
+        "distractors": [
+          {
+            "option": "Discharge in a boot without repeat imaging",
+            "error": "Assumes stability",
+            "why": "If the deltoid is torn, the talus can shift and wear out the joint."
+          },
+          {
+            "option": "Non-weight-bearing cast for 12 weeks",
+            "error": "Overtreats before testing",
+            "why": "A trial of stable Weber B fractures found 3 weeks of support no worse than 6 weeks in a cast."
+          },
+          {
+            "option": "Open reduction and internal fixation of the fibula",
+            "error": "Assumes instability",
+            "why": "Fixation is for a shifted talus or proven instability, not for the letter B."
+          },
+          {
+            "option": "Syndesmotic screw fixation",
+            "error": "Treats a finding that is not there",
+            "why": "A screw needs a syndesmosis that has been shown to open."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [
+        {
+          "x": 0.165,
+          "y": 0.4,
+          "label": "Fibula fracture at the level of the syndesmosis"
+        },
+        {
+          "x": 0.425,
+          "y": 0.52,
+          "label": "Check this medial space again under load"
+        }
+      ],
+      "scienceCard": {
+        "mechanism": "Supination-external rotation, talus rotates and drives fibula fracture spirally.",
+        "stability": "Variable, syndesmosis partly injured, medial side is tiebreaker.",
+        "bloodSupply": "Good.",
+        "healing": "Stable patterns may need shorter immobilization than traditional 6 weeks in selected patients.",
+        "missRisk": "Missed deltoid injury, talus shifts, early ankle arthritis."
+      },
+      "pearl": "B = at the joint = test it. The medial side decides.",
+      "attendingTip": "Weber B is a question, not an answer. Press the deltoid, then get a film under load before anyone books the operating room or sends the patient home."
+    },
+    "tags": [
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Source 1 for Weber B, test stability",
+        "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      },
+      {
+        "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"
+      },
+      {
+        "label": "Kortekangas et al 2019, 3 versus 6 weeks of immobilization for stable Weber B ankle fractures, RCT (PMID 30674451)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30674451/"
+      }
+    ]
+  },
+  {
+    "id": "ankle-weber-006",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "A 26-year-old woman comes to the emergency department 2 hours after a tackle twisted her planted right foot outward during a soccer match. She has no medical problems and takes no medicines. She cannot hop on the right leg, and the pain seems out of proportion to mild swelling. She is tender between the tibia and fibula just above the joint. Squeezing the calf and turning the foot outward both reproduce the pain. The malleoli and proximal fibula are nontender. The skin is closed, pulses are 2+, and sensation is intact. AP and lateral radiographs are shown.",
+    "keyInfo": [
+      "twisted her planted right foot outward",
+      "She cannot hop on the right leg",
+      "tender between the tibia and fibula just above the joint",
+      "Squeezing the calf and turning the foot outward both reproduce the pain"
+    ],
+    "image": {
+      "src": "/images/ankle-weber-006-ap.webp",
+      "alt": "AP view, right ankle",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/ankle-weber-006-ap.webp",
+          "alt": "AP view, right ankle",
+          "attributionId": "attr-0138"
+        },
+        {
+          "label": "Lateral",
+          "src": "/images/ankle-weber-006-lateral.webp",
+          "alt": "Lateral view, right ankle",
+          "attributionId": "attr-0138"
+        }
+      ],
+      "attributionId": "attr-0138"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Given the exam, which structure needs the closest look?",
+        "options": [
+          "Distal fibula",
+          "Fifth metatarsal base",
+          "Medial malleolus",
+          "Proximal fibula",
+          "Syndesmosis"
+        ],
+        "correctIndex": 4,
+        "explanation": "The tenderness between the bones, the squeeze test and the external rotation test all point to the syndesmosis, the ligaments that hold the tibia and fibula together.",
+        "distractors": [
+          {
+            "option": "Distal fibula",
+            "error": "Goes to the usual site",
+            "why": "The lateral malleolus is nontender. The pain is between the two bones, above it."
+          },
+          {
+            "option": "Fifth metatarsal base",
+            "error": "Looks at the foot instead of the ankle",
+            "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
+          },
+          {
+            "option": "Medial malleolus",
+            "error": "Follows the outward twist",
+            "why": "That twist can hurt the inner side, but hers is nontender."
+          },
+          {
+            "option": "Proximal fibula",
+            "error": "Stops at the squeeze test",
+            "why": "The squeeze hurt at the ankle, not at the calf. The proximal fibula was pressed and does not hurt."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best fits this film?",
+        "options": [
+          "Maisonneuve injury",
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "No fracture visible"
+        ],
+        "correctIndex": 4,
+        "explanation": "The fibula, both malleoli and the back edge of the tibia are unbroken, and the spaces are even at rest. A torn syndesmosis can look like this when the ankle is not loaded.",
+        "distractors": [
+          {
+            "option": "Maisonneuve injury",
+            "error": "Right worry, wrong finding",
+            "why": "It shares the torn syndesmosis, but it needs a proximal fibula fracture. Hers is nontender."
+          },
+          {
+            "option": "Weber A",
+            "error": "Reads the uneven tip as broken",
+            "why": "The texture at the fibula tip has no line that crosses the edge."
+          },
+          {
+            "option": "Weber B",
+            "error": "Reads an overlap line as a fracture",
+            "why": "The line where the tibia crosses the fibula does not break the edge of either bone."
+          },
+          {
+            "option": "Weber C",
+            "error": "Lets the exam read the film",
+            "why": "A torn syndesmosis makes you look for a break above it. The visible fibula shows none."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Brace with return to play in 1 week",
+          "MRI of the ankle with protected weight-bearing",
+          "Reconstruction of the lateral ligaments",
+          "Syndesmotic screw fixation this week",
+          "Walking cast for 6 weeks without any further imaging"
+        ],
+        "correctIndex": 1,
+        "explanation": "The exam is not cleared by the film. In a meta-analysis, plain radiographs found about half of syndesmosis injuries (sensitivity 53%) and MRI found 93%. Protect the ankle and get the MRI. Stress or weight-bearing views are also used to test stability.",
+        "distractors": [
+          {
+            "option": "Brace with return to play in 1 week",
+            "error": "Treats it as a common sprain",
+            "why": "High sprains recover more slowly, and a missed unstable one can wear out the joint."
+          },
+          {
+            "option": "Reconstruction of the lateral ligaments",
+            "error": "Picks the wrong ligament",
+            "why": "She is tender above the joint, not over the lateral ligaments."
+          },
+          {
+            "option": "Syndesmotic screw fixation this week",
+            "error": "Operates before proving instability",
+            "why": "The spaces are even at rest. Fixation needs instability on imaging, under stress or at arthroscopy."
+          },
+          {
+            "option": "Walking cast for 6 weeks without any further imaging",
+            "error": "Hides the question",
+            "why": "A cast without a diagnosis can miss an unstable joint that needs surgery."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [
+        {
+          "x": 0.42,
+          "y": 0.47,
+          "label": "Syndesmosis: even at rest, not tested under load",
+          "view": "AP"
+        },
+        {
+          "x": 0.33,
+          "y": 0.6,
+          "label": "Fibula edge unbroken",
+          "view": "AP"
+        },
+        {
+          "x": 0.72,
+          "y": 0.61,
+          "label": "Medial space matches the rest of the joint",
+          "view": "AP"
+        },
+        {
+          "x": 0.5,
+          "y": 0.44,
+          "label": "Back edge of the tibia unbroken",
+          "view": "Lateral"
+        }
+      ],
+      "scienceCard": {
+        "mechanism": "Outward twist on a planted foot. The talus pushes the fibula away from the tibia.",
+        "stability": "Unknown. Even spaces at rest do not show how the joint behaves under load.",
+        "bloodSupply": "No bone supply at stake. The risk is an unstable joint, not dead bone.",
+        "healing": "Slower than a lateral sprain. The plan depends on whether the joint is stable.",
+        "missRisk": "Called a simple sprain. An untreated unstable syndesmosis can lead to pain and arthritis."
+      },
+      "pearl": "Pain above the joint plus a positive squeeze or external rotation test: a clean film at rest does not clear it.",
+      "attendingTip": "No single test rules a high sprain in or out. Stack them: tenderness between the bones, squeeze, external rotation and a hop. If they agree with each other, keep looking."
+    },
+    "tags": [
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Sman et al 2015, accuracy of clinical tests for syndesmosis injury against MRI (PMID 24255766)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24255766/"
+      },
+      {
+        "label": "Sman et al 2013, systematic review of clinical tests for syndesmosis injury (PMID 23222193)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23222193/"
+      },
+      {
+        "label": "Chun et al 2019, radiographs, CT and MRI for syndesmosis injury, meta-analysis (PMID 31277316)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31277316/"
+      }
+    ]
+  },
+  {
+    "id": "ankle-weber-003",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 3,
+    "lengthTier": "extraction",
+    "history": "A 40-year-old woman is brought to the emergency department 90 minutes after her right foot caught on a curb and her body turned over it. She fell to the sidewalk and did not hit her head. She could not stand up and rates the pain 7 of 10. She has migraines and mild acid reflux, and she had a cesarean delivery 8 years ago. She takes sumatriptan and famotidine as needed and has no drug allergies. She works as a teacher and walks for exercise. Her temperature is 36.9 C (98.4 F), pulse 92, respirations 16 and blood pressure 134/80. The cervical spine, chest and pelvis are nontender. The right ankle is swollen, with bruising and marked tenderness on the inner side. The lateral malleolus is less tender than expected for the swelling. Squeezing the midcalf causes ankle pain, and pressing the outer leg below the knee makes her pull away. The knee has no effusion and a full range of motion. She can lift the foot and toes. The skin is closed, dorsalis pedis and posterior tibial pulses are 2+, and sensation is intact, including the first web space. The compartments are soft. Views of both ankles and the right lower leg are shown.",
+    "keyInfo": [
+      "her right foot caught on a curb and her body turned over it",
+      "bruising and marked tenderness on the inner side",
+      "The lateral malleolus is less tender than expected",
+      "pressing the outer leg below the knee makes her pull away",
+      "She can lift the foot and toes"
+    ],
+    "image": {
+      "src": "/images/ankle-weber-003-mortise.webp",
+      "alt": "Mortise view, right ankle",
+      "views": [
+        {
+          "label": "AP right ankle",
+          "src": "/images/ankle-weber-003-ap.webp",
+          "alt": "AP view, right ankle",
+          "attributionId": "attr-0117"
+        },
+        {
+          "label": "Contralateral left ankle",
+          "src": "/images/ankle-weber-003-contra.webp",
+          "alt": "AP view, left ankle, for comparison",
+          "attributionId": "attr-0117"
+        },
+        {
+          "label": "Lateral right ankle",
+          "src": "/images/ankle-weber-003-lateral.webp",
+          "alt": "Lateral view, right ankle",
+          "attributionId": "attr-0117"
+        },
+        {
+          "label": "Mortise right ankle",
+          "src": "/images/ankle-weber-003-mortise.webp",
+          "alt": "Mortise view, right ankle",
+          "attributionId": "attr-0117"
+        },
+        {
+          "label": "Full-length lower leg",
+          "src": "/images/ankle-weber-003-leg.webp",
+          "alt": "Full-length view, right lower leg",
+          "attributionId": "attr-0117"
+        }
+      ],
+      "attributionId": "attr-0117"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Given the exam, which structure needs the closest look?",
+        "options": [
+          "Distal fibula",
+          "Fifth metatarsal base",
+          "Medial malleolus",
+          "Proximal fibula",
+          "Syndesmosis"
+        ],
+        "correctIndex": 3,
+        "explanation": "She pulls away when the outer leg is pressed below the knee. That is far from the swollen ankle and easy to skip, so it needs the closest look.",
+        "distractors": [
+          {
+            "option": "Distal fibula",
+            "error": "Goes to the usual site",
+            "why": "The lateral malleolus is less tender than the swelling suggests. That mismatch should send you up the leg."
+          },
+          {
+            "option": "Fifth metatarsal base",
+            "error": "Looks at the foot instead of the ankle",
+            "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
+          },
+          {
+            "option": "Medial malleolus",
+            "error": "Stops at the first painful spot",
+            "why": "The inner ankle matters, but it is already on every ankle view. The upper leg is the part that gets missed."
+          },
+          {
+            "option": "Syndesmosis",
+            "error": "Stops at the squeeze test",
+            "why": "The squeeze points here too, but it does not explain sharp pain just below the knee."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best fits this film?",
+        "options": [
+          "Maisonneuve injury",
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "No fracture visible"
+        ],
+        "correctIndex": 0,
+        "explanation": "The full-length view shows a fracture of the upper fibula, and the right ankle has a wide medial space beside the left. Together that is a Maisonneuve injury.",
+        "distractors": [
+          {
+            "option": "Weber A",
+            "error": "Looks for the common pattern",
+            "why": "The fibula is whole below the syndesmosis."
+          },
+          {
+            "option": "Weber B",
+            "error": "Looks for the common pattern",
+            "why": "The fibula is whole at the level of the joint."
+          },
+          {
+            "option": "Weber C",
+            "error": "Close, but stops at the ankle",
+            "why": "It behaves like a Weber C. The name Maisonneuve marks a break in the upper fibula with ankle ligament injury."
+          },
+          {
+            "option": "No fracture visible",
+            "error": "Reads the ankle views alone",
+            "why": "The ankle bones look whole, but the medial space is wide. That should send you to the full-length view."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Isolated fixation of the proximal fibula",
+          "Knee brace with early walking",
+          "Non-weight-bearing cast with routine follow-up",
+          "Operative stabilization of the syndesmosis",
+          "Walking boot with weight-bearing as tolerated"
+        ],
+        "correctIndex": 3,
+        "explanation": "The wide medial space shows that the talus has shifted, so the ankle is unstable. Surgery restores the mortise and holds the syndesmosis. The fibula fracture itself does not need direct fixation.",
+        "distractors": [
+          {
+            "option": "Isolated fixation of the proximal fibula",
+            "error": "Fixes the bone, not the joint",
+            "why": "The upper fibula tends to heal by itself. The ankle would stay loose."
+          },
+          {
+            "option": "Knee brace with early walking",
+            "error": "Treats the wrong joint",
+            "why": "The knee is stable. The problem is at the ankle."
+          },
+          {
+            "option": "Non-weight-bearing cast with routine follow-up",
+            "error": "Trusts a cast to hold it",
+            "why": "A cast does not reliably hold a shifted talus in place."
+          },
+          {
+            "option": "Walking boot with weight-bearing as tolerated",
+            "error": "Treats it as a sprain",
+            "why": "Walking on a shifted talus wears out the joint."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [
+        {
+          "x": 0.57,
+          "y": 0.46,
+          "label": "Wide medial space: the talus has shifted",
+          "view": "Mortise right ankle"
+        },
+        {
+          "x": 0.236,
+          "y": 0.43,
+          "label": "Fibula fracture, far above the ankle",
+          "view": "Full-length lower leg"
+        }
+      ],
+      "scienceCard": {
+        "mechanism": "Pronation-external rotation, energy exits proximally.",
+        "stability": "Unstable mortise.",
+        "bloodSupply": "Bone heals; joint congruity is at stake.",
+        "healing": "Ligaments/syndesmosis need protected healing after stabilization.",
+        "missRisk": "Examining only the ankle and missing proximal fracture; chronic instability and arthritis."
+      },
+      "pearl": "Medial ankle injury + no distal fibula fracture = palpate and image the whole fibula.",
+      "attendingTip": "Follow the fibula to the knee with your thumb in every ankle injury. A wide medial space with a whole distal fibula means the break is somewhere you have not looked."
+    },
+    "tags": [
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Source 1 for Maisonneuve trap",
+        "url": "https://frcsorth.app/learn/ankle-fractures-weber-lauge-hansen-and-stability"
+      },
+      {
+        "label": "Stufkens SA et al. Evidence-based treatment of Maisonneuve fractures. J Foot Ankle Surg 2011;50:62-7",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21172642/"
+      },
+      {
+        "label": "Taweel et al 2013, missed Maisonneuve fractures, case series (PMID 23079149)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23079149/"
+      },
+      {
+        "label": "Hermena S, Slane VH. Ankle Fracture. StatPearls (NBK542324)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"
+      }
+    ]
+  }
+]

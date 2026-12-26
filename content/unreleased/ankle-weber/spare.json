@@ -1,0 +1,195 @@
+[
+  {
+    "id": "ankle-weber-007",
+    "pack": "ankle-weber",
+    "fractureType": "ankle",
+    "classificationSystem": "Danis-Weber",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "A 50-year-old man comes to urgent care 1 day after his left foot slid off a ladder rung and rolled inward. He had a deep vein thrombosis 2 months ago and takes apixaban. He walks with a limp. The outer ankle is swollen with a large bruise, and he is tender over the tip of the lateral malleolus and just in front of it. The medial ankle and proximal fibula are nontender, and the squeeze test is painless. The calf is soft, the skin is closed, pulses are 2+, and sensation is intact. Mortise and lateral radiographs are shown.",
+    "keyInfo": [
+      "takes apixaban",
+      "large bruise",
+      "tender over the tip of the lateral malleolus",
+      "The medial ankle and proximal fibula are nontender"
+    ],
+    "image": {
+      "src": "/images/ankle-weber-007-mortise.webp",
+      "alt": "Mortise view, left ankle",
+      "views": [
+        {
+          "label": "Mortise",
+          "src": "/images/ankle-weber-007-mortise.webp",
+          "alt": "Mortise view, left ankle",
+          "attributionId": "attr-0139"
+        },
+        {
+          "label": "Lateral",
+          "src": "/images/ankle-weber-007-lateral.webp",
+          "alt": "Lateral view, left ankle",
+          "attributionId": "attr-0139"
+        }
+      ],
+      "attributionId": "attr-0139"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Given the exam, which structure needs the closest look?",
+        "options": [
+          "Distal fibula",
+          "Fifth metatarsal base",
+          "Medial malleolus",
+          "Proximal fibula",
+          "Syndesmosis"
+        ],
+        "correctIndex": 0,
+        "explanation": "He is tender over the tip of the lateral malleolus, so trace the end of the fibula first.",
+        "distractors": [
+          {
+            "option": "Fifth metatarsal base",
+            "error": "Looks at the foot instead of the ankle",
+            "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
+          },
+          {
+            "option": "Medial malleolus",
+            "error": "Skips the exam",
+            "why": "The inner ankle is nontender, so it is checked second."
+          },
+          {
+            "option": "Proximal fibula",
+            "error": "Applies the whole-fibula rule without the exam",
+            "why": "It was pressed and does not hurt."
+          },
+          {
+            "option": "Syndesmosis",
+            "error": "Treats every twist as a high sprain",
+            "why": "The squeeze test is painless."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which classification best fits this film?",
+        "options": [
+          "Maisonneuve injury",
+          "Weber A",
+          "Weber B",
+          "Weber C",
+          "No fracture visible"
+        ],
+        "correctIndex": 4,
+        "explanation": "No line crosses the fibula, and the talus sits evenly in the mortise. The large bruise fits a sprain in a patient who takes a blood thinner.",
+        "distractors": [
+          {
+            "option": "Maisonneuve injury",
+            "error": "Fears the missed high fracture",
+            "why": "The medial space is even and the proximal fibula is nontender."
+          },
+          {
+            "option": "Weber A",
+            "error": "Lets the bruise read the film",
+            "why": "A line would cross the fibula below the joint. The small notch at the tip has smooth edges."
+          },
+          {
+            "option": "Weber B",
+            "error": "Reads an overlap line as a fracture",
+            "why": "The edge of the fibula is unbroken at the level of the joint."
+          },
+          {
+            "option": "Weber C",
+            "error": "Reads the shaft without tracing it",
+            "why": "The fibula above the syndesmosis has smooth edges."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Acetaminophen with a brace for early walking",
+          "Ibuprofen with a brace for early walking",
+          "Naproxen with a walking boot for 6 weeks",
+          "Stopping apixaban until the bruise fades",
+          "Tramadol with a cast for 4 weeks"
+        ],
+        "correctIndex": 0,
+        "explanation": "A sprain with a stable mortise needs a brace and early walking. The medicine list decides the pain relief: an oral NSAID with an anticoagulant about doubled bleeding in a large cohort of patients treated for clots.",
+        "distractors": [
+          {
+            "option": "Ibuprofen with a brace for early walking",
+            "error": "Skips the medicine list",
+            "why": "The brace is right. Ibuprofen with an anticoagulant raised bleeding by about 80% in the same cohort."
+          },
+          {
+            "option": "Naproxen with a walking boot for 6 weeks",
+            "error": "Two errors in one",
+            "why": "Naproxen carried a higher bleeding rate than ibuprofen, and 6 weeks in a boot is too long for a sprain."
+          },
+          {
+            "option": "Stopping apixaban until the bruise fades",
+            "error": "Treats the bruise",
+            "why": "His clot is 2 months old. Stopping now risks another one."
+          },
+          {
+            "option": "Tramadol with a cast for 4 weeks",
+            "error": "Overtreats the pain",
+            "why": "Tramadol did not beat placebo for acute injuries, and a cast adds clot risk and stiffness."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [
+        {
+          "x": 0.76,
+          "y": 0.53,
+          "label": "Fibula edge unbroken at the joint",
+          "view": "Mortise"
+        },
+        {
+          "x": 0.64,
+          "y": 0.42,
+          "label": "Syndesmosis even at rest",
+          "view": "Mortise"
+        },
+        {
+          "x": 0.35,
+          "y": 0.53,
+          "label": "Medial space matches the rest of the joint",
+          "view": "Mortise"
+        }
+      ],
+      "scienceCard": {
+        "mechanism": "Inward roll. The front lateral ligament (ATFL) is loaded first.",
+        "stability": "Stable to load: quiet medial side, painless squeeze test and a centered talus.",
+        "bloodSupply": "Little at stake in the bone. The bleeding risk comes from the medicine, not the fracture.",
+        "healing": "Days to weeks. A blood thinner can make the bruise larger and slower to fade.",
+        "missRisk": "Fibula tip and talar dome fractures. Return for a tense calf, new numbness or no progress in walking."
+      },
+      "pearl": "Read the medicine list before you write the pain prescription.",
+      "attendingTip": "A big bruise on a blood thinner tells you about the drug, not the bone. Clear the bone and the syndesmosis, then choose pain relief that does not add bleeding."
+    },
+    "tags": [
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Vuurberg et al 2018, ankle sprain guideline: brace or tape with exercise, delayed exam at 4 to 5 days (PMID 29514819)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29514819/"
+      },
+      {
+        "label": "Martin et al 2021, lateral ankle sprain guideline: external support and progressive weight-bearing (PMID 33789434)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33789434/"
+      },
+      {
+        "label": "Petersen et al 2025, NSAIDs with anticoagulants after venous thromboembolism, 51,794 patients (PMID 39551938)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39551938/"
+      },
+      {
+        "label": "Busse et al 2020, acute musculoskeletal injury pain, network meta-analysis (PMID 32805127)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32805127/"
+      }
+    ]
+  }
+]
