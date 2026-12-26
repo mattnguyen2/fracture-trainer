@@ -39,4 +39,5 @@ SHA-256 of the crops (first 16 characters): 006-ap `f005a13782506218`, 006-later
 3. Move `ankle-weber.json` over `content/cases/ankle-weber.json` and its films to `public/images/`.
 4. Remove "ankle-weber" from `STEP2_LEGACY_PACKS`, and delete `tests/ankleMixedPack.test.ts`.
 5. Update tests that describe today's live pack: packRules, field, step2Rules and caseSchema use ankle cases as fixtures.
-6. Show `keyInfo`, `distractors` and `attendingTip` in the app. No screen reads them yet.
+
+The app already shows `keyInfo`, `attendingTip` and `distractors` on the reveal (2026-12-26), so no screen work is left.

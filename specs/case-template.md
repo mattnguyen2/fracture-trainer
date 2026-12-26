@@ -75,12 +75,17 @@ The validator warns outside 50 to 120 and 130 to 280. Aim for the ranges above.
 
 ## 6. Reveal order
 
-1. **Key info**: the words in the stem that decide the answer. Two to four exact pieces.
+1. **Key info**: the words in the stem that decide the answer. Two to four exact pieces. The card shows the whole history with these pieces highlighted.
 2. **Attending tip**: 40 words at most. What a good attending says while walking to the next room. A habit, not a summary.
-3. **Explanation**: why the key is right, tied to a stem or film fact, then why each distractor is wrong.
+3. **Explanation**: why the key is right, tied to a stem or film fact. Under it, **Why not the others** opens with a tap and lists each distractor's error and why.
 4. Science card and pearl, unchanged.
 
-**Not on screen yet (2026-12-25).** The app does not draw `keyInfo`, `attendingTip` or `distractors`. Until it does, the explanation must cover every distractor by itself.
+**On screen since 2026-12-26** in Learn, the Rounds case review and Browse. A case without these fields keeps the older reveal.
+
+- **Why not the others** starts closed. Each question has its own list, and the app remembers an opened list for that case only, until it reloads. The next case starts closed.
+- Because the list starts closed, the explanation must make sense without it. It does not have to cover every distractor.
+- In Browse, the Key info card replaces the History card after the reveal, so the history shows once.
+- Key info pieces must not overlap each other, and each must appear once in the history. `tests/keyInfo.test.ts` checks that exactly these pieces are highlighted.
 
 ## 7. Fields
 

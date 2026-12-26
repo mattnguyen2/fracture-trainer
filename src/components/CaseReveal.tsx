@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { AnatomyButton } from "@/components/AnatomyButton";
 import { FilmViewer } from "@/components/FilmViewer";
+import { Icon } from "@/components/Icon";
 import { ResultRows } from "@/components/ResultRows";
 import { Sources } from "@/components/Sources";
 import { askedQuestions, contrastLine, isFieldQuestion, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
@@ -170,8 +172,9 @@ function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[];
 }
 
 /** The history with its deciding words marked. */
-function KeyInfo({ history, pieces }: { history: string; pieces: string[] }) {
-  const escaped = pieces.filter(Boolean).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+export function KeyInfo({ history, pieces }: { history: string; pieces: string[] }) {
+  // Longest first, so a piece that starts another one does not cut it short.
+  const escaped = pieces.filter(Boolean).sort((a, b) => b.length - a.length).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   // Splitting on one capture group puts the matches at the odd indexes.
   const parts = history.split(new RegExp(`(${escaped.join("|")})`));
   return (
@@ -204,7 +207,7 @@ function Explanations({ c, mode, withPrompts }: { c: Case; mode: DecideMode; wit
             {withPrompts && <p className="mt-1 text-sm text-muted">{q.prompt}</p>}
             <p className="mt-2 font-semibold text-primary">{q.options[q.correctIndex]}</p>
             <p className="mt-2 leading-snug text-ink">{q.explanation}</p>
-            {distractors?.length ? <Rationale items={distractors} /> : null}
+            {distractors?.length ? <Rationale key={`${c.id}:${i}`} id={`${c.id}:${i}`} items={distractors} /> : null}
           </li>
         );
       })}
@@ -212,11 +215,26 @@ function Explanations({ c, mode, withPrompts }: { c: Case; mode: DecideMode; wit
   );
 }
 
-function Rationale({ items }: { items: Distractor[] }) {
+/** Lists the learner opened, as "case id:question". Kept until the app reloads, so another case always starts closed. */
+const openLists = new Set<string>();
+
+/** Closed until tapped. The whole 44px row opens it. */
+function Rationale({ id, items }: { id: string; items: Distractor[] }) {
+  const [startOpen] = useState(() => openLists.has(id));
   return (
-    <div className="mt-4 border-t border-line pt-3">
-      <h4 className={LABEL}>Why not the others</h4>
-      <dl className="mt-2 flex flex-col gap-3">
+    <details
+      open={startOpen}
+      onToggle={(e) => {
+        if (e.currentTarget.open) openLists.add(id);
+        else openLists.delete(id);
+      }}
+      className="group mt-4 border-t border-line"
+    >
+      <summary className="-mb-2 flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        <h4 className={LABEL}>Why not the others</h4>
+        <Icon name="chevron-down" className="h-5 w-5 text-muted group-open:rotate-180" />
+      </summary>
+      <dl className="mt-3 flex flex-col gap-3">
         {items.map((d) => (
           <div key={d.option}>
             <dt className="font-medium leading-snug text-ink">{d.option}</dt>
@@ -226,7 +244,7 @@ function Rationale({ items }: { items: Distractor[] }) {
           </div>
         ))}
       </dl>
-    </div>
+    </details>
   );
 }
 

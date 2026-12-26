@@ -47,10 +47,13 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         </span>
       </div>
 
-      <section className="rounded-xl border border-line bg-surface p-4">
-        <p className="text-xs uppercase tracking-wider text-muted">History</p>
-        <p className="mt-1 text-lg leading-snug">{c.history}</p>
-      </section>
+      {/* The reveal's Key info card repeats the whole history, so only one of the two shows. */}
+      {!(revealed && c.keyInfo?.length) && (
+        <section className="rounded-xl border border-line bg-surface p-4">
+          <p className="text-xs uppercase tracking-wider text-muted">History</p>
+          <p className="mt-1 text-lg leading-snug">{c.history}</p>
+        </section>
+      )}
 
       {revealed ? (
         <div ref={revealRef} className="scroll-mt-4">

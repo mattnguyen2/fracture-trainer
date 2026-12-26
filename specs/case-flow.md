@@ -202,7 +202,8 @@ inject today).
     spoiler-free rows (first sentence of history, difficulty, last result,
     never the classification). /browse/case/<id> shows history and film,
     then one tap reveals each question's answer and explanation plus the
-    full reveal. Studying records nothing; "Quiz me" runs a normal Learn
+    full reveal. When the case has key info, its card replaces the history
+    card after the reveal. Studying records nothing; "Quiz me" runs a normal Learn
     review. "case" is reserved and can never be a system slug.
 - Compare: two films stacked on phone, one question, reveal explains the
   discriminating features. Data: `content/compare-pairs.json`, a list of

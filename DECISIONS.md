@@ -318,3 +318,5 @@ Dated one-line decision log. Newest at the bottom.
   - Builder's choice: Thigh and knee has a new "Knee joint" close-up, and a selected shell shows through the bones. Without both, the plateaus cannot be seen under the femur on a phone.
   - Builder's choice: the talus is in Foot too, but its cartilage shows only in Ankle.
   - The tibial roof faces down, so with the bones on it cannot be tapped from a standard view. It can from the list, or with Bones off.
+- 2026-12-26: On the case reveal, "Why not the others" is closed until tapped, asked for by Mathew. In Browse, the history card goes away after the reveal when the case has key info, because that card shows the whole history.
+  - Builder's choice: each question's list opens by itself, and the app remembers it per case in memory only. Nothing is saved, and a reload closes them all.
