@@ -181,17 +181,70 @@ Read the licence on the file, figure or dataset page itself, not on a mirror or 
 Every new film is read twice, separately, without seeing the source's label. For normals, one reader must be a radiologist, orthopaedic surgeon or senior resident, because a wrong "normal" teaches a miss. Both names or roles go in the "Classification reviewer" column of ATTRIBUTION.md. Claude and Mathew can shortlist, but neither counts as that reader. **There is no qualified reader yet, so no normal film can ship** (section 9).
 
 ### Where to look first
-Checked 2026-12-24 through each site's API, licence field only. **No film below has been looked at.**
+Checked 2026-12-24 through each site's API, licence field only. The normal films have since been screened by eye; the results are in the next subsection.
 
 | Source | Use | Licence |
 |---|---|---|
 | Commons, Mikael Häggström | Normal wrist (PA, lateral), ankle (frontal, lateral, oblique), knee (AP, lateral), shoulder (Grashey, Y view) | CC0 |
-| Commons, Dispe | Right ankle and foot, three views. Normality not stated | CC BY-SA 4.0 |
+| Commons, Dispe | **Dropped 2026-12-25.** The file page reports a small flake off the outer edge of the talus | CC BY-SA 4.0 |
 | Commons, Hellerhoff | Weber A (53W, 64W, 67M) and Weber B (45W; AP and lateral) | CC BY-SA 4.0, one 3.0 |
 | PlaTiF | Knee fractures, if Schatzker is swapped in | CC BY 4.0 (checked 2026-12-20) |
-| FracAtlas | Normals: 3,366 non-fractured films of hand, leg, hip and shoulder | **Blocked.** Figshare's licence field is empty. A mirror says CC BY 4.0 in one place and 2.5 in another. Use nothing from it until the authors confirm the licence in writing (section 9) |
-| GRAZPEDWRI-DX | Not for this batch: children's wrists | Figshare licence field is also empty |
+| FracAtlas | Normals: 3,366 non-fractured films of hand, leg, hip and shoulder. Two are shortlisted below | **Blocked.** Figshare's licence field is empty. A mirror says CC BY 4.0 in one place and 2.5 in another. Use nothing from it until the authors confirm the licence in writing (section 9) |
+| GRAZPEDWRI-DX | Children's wrists, so not used, except patient 4176 (age 17.1), shortlisted below | CC BY 4.0 in the paper's text. Figshare licence field is also empty |
 | Open-access articles (PMC) | Weber C, Barton, Garden II and IV, Maisonneuve | Check each article |
+
+### Normal films that survived the visual screen (2026-12-25)
+
+Two per pack. **This was a screen by eye, not a reading.** Every film still needs the qualified reader, and no mixed pack ships before that. Nothing has been imported: no image files and no ATTRIBUTION.md rows yet.
+
+Crops are in source pixels, left to right and top to bottom. Cropping a film to a normal final frame is approved (section 9).
+
+| Pack | Film and source | Size and crop | What the source says |
+|---|---|---|---|
+| **Ankle** | Häggström, 24M: [mortise](https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_15_degrees_internal_rotation.jpg) plus [frontal](https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_frontal.jpg), shown together | 775x1515 and 728x1631. No crop needed | "No injuries are seen", 3 weeks after a sprain |
+| **Ankle** | González-Gutiérrez et al., Cureus 2025, [PMC12585092](https://pmc.ncbi.nlm.nih.gov/articles/PMC12585092/) Fig. 13 panel A, right AP, 60F | Figure is 750x508. Crop x0-382, y30-508 (382x478). Removes panel B, its arrows and the letter A; the R side marker stays | "normal alignment and soft tissues" |
+| **Distal radius** | Häggström, left, 31M: [PA](https://commons.wikimedia.org/wiki/File:X-ray_of_normal_wrist_by_dorsoplantar_projection.jpg) and [lateral](https://commons.wikimedia.org/wiki/File:X-ray_of_normal_wrist_by_lateral_projection.jpg) | 690x2122 and 559x1756. Crop off the long forearm; coordinates not set | "normal anatomy and no injuries" |
+| **Distal radius** | [GRAZPEDWRI-DX](https://figshare.com/articles/dataset/GRAZPEDWRI-DX/14825193) patient 4176, right, male, age 17.1: `4176_0573671673_01_WRI-R1_M017` (PA) and `4176_0573671690_01_WRI-R2_M017` (lateral), in [image zip part 3](https://ndownloader.figshare.com/files/34268864) | 792x1098 and 774x1206. Tilted in a black frame, so straighten and crop; coordinates not set. The result must stay above the size floor | No fracture tag. The authors sorted films by their radiology reports |
+| **Femoral neck** | femoral-neck-garden-003, already in the app: Häggström, [right hip, 51-year-old](https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip.jpg) | 1263x1071. No crop needed | "Cropped image of normal contralateral hip". The other hip has avascular necrosis |
+| **Femoral neck** | [FracAtlas](https://figshare.com/articles/dataset/The_dataset/22363012) `IMG0000124`, right hip, in the [image zip](https://ndownloader.figshare.com/files/65518038) under `Non_fractured/` | 2304x2880. Crop x50-1050, y1300-2000 (1000x700) | Labelled non-fractured. No age or history |
+| **Tibial plateau** | Häggström, [right AP, 31M](https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_anteroposterior_projection.jpg). AP only: the shortlist noted a minimal osteophyte on the lateral | 1067x1913. No crop needed | "normal anatomy and no injuries" |
+| **Tibial plateau** | Hellerhoff, [AP, 55F](https://commons.wikimedia.org/wiki/File:Tuberculum_adductorium_femoris_55W_-_CR_ap_-_001.jpg). Not the "Annotation" version | 886x934. No crop needed | "Keine Pathologie" (no pathology) |
+| **Neer** | Häggström, [right Grashey, 31M](https://commons.wikimedia.org/wiki/File:Anteroposterior_glenoid_(Grashey_view)_X-ray_of_a_normal_shoulder.jpg) | 1193x1800. No crop needed | "no skeletal or soft tissue abnormalities", in a man with recurrent dislocation |
+| **Neer** | FracAtlas `IMG0000218`, AP, same zip and folder | 2304x2880. Crop x250-1140, y700-1590 (890x890). Leaves only a few edge ribs | Labelled non-fractured. No age or history |
+
+**Questions for the reader.** For every film: is there any fracture, and is anything else wrong that a learner could fairly report? Then:
+
+| Pack | Film | Ask |
+|---|---|---|
+| Ankle | Häggström 24M | Is the small overlapping outline beside the inner talus normal overlap? |
+| Ankle | PMC12585092 A | Are the overlapping lines at the medial malleolus tip normal? |
+| Distal radius | Häggström 31M | Is the carpal spacing on the PA normal? Is the lateral, slightly rotated, still good enough to judge? |
+| Distal radius | GRAZPEDWRI-DX 4176 | At age 17.1, are the growth plates fully fused? |
+| Femoral neck | garden-003 | Any early avascular necrosis or spurs? Is the line across the head only the growth plate scar? |
+| Femoral neck | IMG0000124 | What are the tiny dense specks between the trochanters? |
+| Tibial plateau | Hellerhoff 55F | Is the projection at the adductor tubercle normal, or an old ligament injury? Is the small step at the lateral tibial edge an avulsion? |
+| Tibial plateau | Häggström 31M | Nothing specific was seen. General questions only |
+| Neer | Häggström 31M | Is the contour step beside the greater tuberosity the normal groove, or an old dent from dislocation? Is the glenoid rim intact? |
+| Neer | IMG0000218 | Is the slightly irregular acromion edge normal? |
+
+**Licence evidence** (sources re-read 2026-12-25)
+
+| Source | Licence | Quoted |
+|---|---|---|
+| Häggström, all films above | CC0 1.0 | Commons licence field: "CC0" |
+| Hellerhoff 55F | CC BY-SA 4.0 | Commons licence field: "CC BY-SA 4.0" |
+| PMC12585092 | CC BY 4.0 | Article: "distributed under the terms of the Creative Commons Attribution License CC-BY 4.0." Caption: "Images belong to the authors; patient consent was obtained." |
+| FracAtlas | CC BY 4.0 in text, **figshare licence field empty** | Figshare description: "The dataset is licensed under a CC-BY 4.0 license." [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC10404222/): "The dataset is licensed under a Creative Commons "Attribution 4.0 International" license" |
+| GRAZPEDWRI-DX | CC BY 4.0 in text, **figshare licence field empty** | [Paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9122976/): "The dataset is licensed under a Creative Commons "Attribution 4.0 International" license (CC BY 4.0)" |
+
+- FracAtlas also warns of "the possibility of labeling errors", so its label does not replace the reader.
+- GRAZPEDWRI-DX prohibits any attempt to re-identify patients.
+
+**Limits of this list**
+- **The three deep packs are still short.** Section 2 needs at least 3 normals each for ankle, distal radius and femoral neck, and plans 4. Each has 2. Knee and shoulder meet their floor of 2 with no spare.
+- **PMC12585092 A does not say "no fracture"**, so it does not yet meet "someone qualified called it normal" above. The reader has to settle that. At 382 px wide it also needs the phone check.
+- The Häggström lateral wrist, 559 px wide, needs the phone check too.
+- Häggström is one of the two sources in every pack. The wrist, knee and shoulder films are all from a 31-year-old man, possibly the same one.
 
 **Expected hard spots**
 - **Weber C:** the only Commons film found is post-operative.
@@ -258,7 +311,16 @@ Ankle goes first because it has the best confirmed film supply.
 4. **Normal films wait for a qualified reader** (section 5). There is none yet, so none can ship.
 5. **FracAtlas:** an email asking the authors about the licence is drafted first, and Mathew approves it before anything is sent. No FracAtlas film is used until they confirm in writing.
 
+**Decided by Mathew, 2026-12-25**
+
+6. **Two normal films per pack are shortlisted** (section 5). Each still needs the qualified reader, and no mixed pack ships before that.
+7. **Cropping to a normal final frame is approved,** for example one hip from a pelvis film, or a shoulder from a frame that includes the chest.
+8. **The Dispe ankle films are dropped** for the talar flake.
+
 **Still open**
 
 - **Who the qualified reader is.** Until there is one, no pack can become mixed, because rule 7 needs at least 2 normals. That also holds back "No fracture visible", the new Locate wording and the femoral-neck-garden-003 change. The validator work and film shortlisting can go ahead.
-- **The FracAtlas email:** not drafted, not sent.
+- **The FracAtlas email:** not drafted, not sent. **Conflict:** the 2026-12-25 shortlist includes two FracAtlas films, but decision 5 bars them until the authors confirm in writing. The block stands until they do or Mathew lifts it. Without them, femoral neck and Neer drop to one normal each.
+- **GRAZPEDWRI-DX licence:** its figshare field is empty too, and no decision covers it. Accept the paper's statement, or ask those authors as well?
+- **Duplicate check, still owed:** compare every shortlisted film with the films already in the packs, and check that no FracAtlas patient appears twice.
+- **More normals for ankle, distal radius and femoral neck:** at least one more each to reach the floor of 3.
