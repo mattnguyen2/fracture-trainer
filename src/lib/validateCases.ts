@@ -278,7 +278,7 @@ export function fieldVariantCases(packs: PackFile[]): string[] {
 
 /** The per-pack flag: these packs are only reported. Remove a pack here in the commit that rewrites it. New packs fail by default. */
 export const STEP2_LEGACY_PACKS: readonly string[] = [
-  "distal-radius", "ankle-weber", "femoral-neck-garden", "proximal-humerus-neer", "clavicle-allman",
+  "ankle-weber", "femoral-neck-garden", "proximal-humerus-neer", "clavicle-allman",
   "tibial-plateau-schatzker", "hip-intertrochanteric", "scaphoid", "salter-harris", "open-fracture-gustilo",
 ];
 

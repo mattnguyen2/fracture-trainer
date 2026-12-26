@@ -5,7 +5,7 @@
     "fractureType": "distal-radius",
     "classificationSystem": "Colles vs Smith",
     "difficulty": 1,
-    "history": "A 68-year-old woman is evaluated in the emergency department after falling on her outstretched left hand at home. The wrist is swollen and deformed, and she has pain just proximal to the wrist joint. The skin is closed, fingers are pink with brisk capillary refill, and sensation is intact in all digits. She lives independently and has osteoporosis. PA and lateral wrist radiographs are shown. After closed reduction and splinting, post-reduction films show radial shortening under 3 mm, less than 10 degrees of dorsal tilt, and no articular step-off.",
+    "history": "A 68-year-old woman comes to the emergency department 2 hours after tripping at home and landing on her outstretched left hand. She has osteoporosis, lives independently, and takes no anticoagulants. The left wrist is swollen and deformed, with tenderness just proximal to the joint. The anatomic snuffbox is nontender and the skin is closed. The radial pulse is 2+, and sensation and strength are intact in the hand. PA and lateral radiographs are shown. After closed reduction, repeat films show 2 mm of radial shortening, 5 degrees of dorsal tilt, and no articular step-off.",
     "image": {
       "src": "/images/distal-radius-001.webp",
       "alt": "PA and lateral left wrist, distal radius fracture with dorsal displacement and ulnar styloid fracture",
@@ -24,37 +24,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Base of the thumb metacarpal",
-          "Scaphoid",
           "Distal radius",
-          "Distal ulna only"
+          "Fifth metacarpal",
+          "Lunate",
+          "Scaphoid",
+          "Triquetrum"
         ],
-        "correctIndex": 2,
-        "explanation": "A fall on an outstretched hand with swelling and a dinner-fork profile points to the distal radius. Scaphoid fracture causes anatomic snuffbox tenderness without this deformity. Isolated distal ulna or thumb metacarpal fractures localize to those structures."
+        "correctIndex": 0,
+        "explanation": "The fracture line crosses the distal radius just proximal to the joint, where she is tender. The tip of the ulnar styloid is broken too, a common companion. Her snuffbox is nontender and the scaphoid outline is smooth. The lunate and triquetrum sit distal to the break and are whole, and so is the fifth metacarpal.",
+        "distractors": [
+          {
+            "option": "Fifth metacarpal",
+            "error": "Stops at the ulnar side of the film",
+            "why": "The fifth metacarpal is whole, and her tenderness is proximal to the wrist joint."
+          },
+          {
+            "option": "Lunate",
+            "error": "Names the bone next to the fracture",
+            "why": "The lunate sits distal to the fracture line and its outline is whole."
+          },
+          {
+            "option": "Scaphoid",
+            "error": "Reflex answer after a fall on an outstretched hand",
+            "why": "The snuffbox is nontender and the scaphoid outline is smooth."
+          },
+          {
+            "option": "Triquetrum",
+            "error": "Mistakes the ulnar-sided fragment for a carpal chip",
+            "why": "The small ulnar fragment is the tip of the ulnar styloid, not the triquetrum."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Galeazzi fracture-dislocation",
-          "Smith fracture",
           "Barton fracture",
-          "Colles fracture"
+          "Chauffeur fracture",
+          "Colles fracture",
+          "Galeazzi fracture",
+          "Smith fracture"
         ],
-        "correctIndex": 3,
-        "explanation": "Dorsal displacement and angulation of the distal fragment define a Colles fracture. Smith fracture displaces volarly. Barton fracture is an intra-articular rim fracture with carpal subluxation. Galeazzi injury pairs a radial shaft fracture with distal radioulnar joint dislocation."
+        "correctIndex": 2,
+        "explanation": "On the lateral film the distal fragment is displaced and tilted dorsally, which defines a Colles fracture. Smith is the direction error: it displaces volarly. Barton is the joint error: a rim fragment shears off and the carpus moves with it. Chauffeur is the location error: it is a radial styloid fracture. Galeazzi is the level error: it pairs a radial shaft fracture with distal radioulnar joint dislocation.",
+        "distractors": [
+          {
+            "option": "Barton fracture",
+            "error": "Joint error",
+            "why": "A rim fragment shears off and the carpus moves with it. Here the whole distal end moved."
+          },
+          {
+            "option": "Chauffeur fracture",
+            "error": "Location error",
+            "why": "This is a fracture of the radial styloid alone."
+          },
+          {
+            "option": "Galeazzi fracture",
+            "error": "Level error",
+            "why": "This pairs a radial shaft fracture with distal radioulnar joint dislocation."
+          },
+          {
+            "option": "Smith fracture",
+            "error": "Direction error",
+            "why": "A Smith fracture displaces volarly."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
+          "Percutaneous pinning followed by a short arm cast",
+          "Removable wrist brace with early range of motion",
+          "Repeat closed reduction under general anesthesia",
           "Splint or cast with close radiographic follow-up",
-          "Discharge home without immobilization or follow-up",
-          "Buddy taping of the wrist to the adjacent finger",
-          "Immediate plate fixation of the distal radius"
+          "Volar plate fixation within the next 2 weeks"
         ],
-        "correctIndex": 0,
-        "explanation": "Post-reduction alignment is acceptable (radial shortening under 3 mm, less than 10 degrees of dorsal tilt, no articular step-off), so closed treatment with elevation and close radiographic follow-up to catch loss of reduction is appropriate. In patients 65 and older, plating does not improve long-term function over casting. Immediate plating is not required for every Colles fracture. Discharge without immobilization risks displacement and pain. Buddy taping does not immobilize the wrist."
+        "correctIndex": 3,
+        "explanation": "At 2 mm short, 5 degrees dorsal, and no step-off, the reduction is acceptable. Hold it, and use early repeat films to catch a slip. Volar plating and percutaneous pinning treat the film instead of the patient: at 65 and older, strong evidence shows no better long-term patient-reported outcomes with surgery. Repeat reduction chases a perfect film when the numbers are already within limits. A removable brace is undertreatment, because this fracture needed a reduction and a brace may not hold it.",
+        "distractors": [
+          {
+            "option": "Percutaneous pinning followed by a short arm cast",
+            "error": "Treats an acceptable reduction as an unstable one",
+            "why": "The position is acceptable, and surgery gives no better long-term patient-reported outcomes at 65 and older."
+          },
+          {
+            "option": "Removable wrist brace with early range of motion",
+            "error": "Treats a reduced fracture like a nondisplaced one",
+            "why": "This fracture needed a reduction, and a brace may not hold it."
+          },
+          {
+            "option": "Repeat closed reduction under general anesthesia",
+            "error": "Chases a perfect film",
+            "why": "Shortening, tilt, and joint surface are already within accepted limits."
+          },
+          {
+            "option": "Volar plate fixation within the next 2 weeks",
+            "error": "Treats the film instead of the patient",
+            "why": "At 65 and older, surgery does not improve long-term patient-reported outcomes over casting."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,13 +135,28 @@
         "healing": "Typically 6-8 weeks to clinical union in adults, remodeling limited.",
         "missRisk": "Median nerve compression, malunion with dinner-fork deformity, stiffness, late EPL tendon rupture."
       },
-      "pearl": "Colles = dorsal = dinner fork. Say the direction out loud on every wrist film."
+      "pearl": "Colles = dorsal = dinner fork. Say the direction out loud on every wrist film.",
+      "attendingTip": "Read the post-reduction numbers and the patient together. Past 65 with an acceptable reduction, the cast is the default and the plate is a conversation. Age stands in for demand, so ask what she does with that hand."
     },
-    "tags": [],
+    "tags": [
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for Classic Colles",
+        "label": "Kamal and Shapiro 2022, AAOS/ASSH guideline summary: management of distal radius fractures (PMID 35143462)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35143462/"
+      },
+      {
+        "label": "AAOS/ASSH 2020 guideline: management of distal radius fractures (full text)",
         "url": "https://aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.Pdf"
+      },
+      {
+        "label": "CROSSFIRE: Lawson et al 2021, plating versus closed reduction in patients 60 and older, randomized trial (PMID 33439250)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33439250/"
+      },
+      {
+        "label": "StatPearls: Distal Radius Fractures",
+        "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/20616"
       }
     ],
     "fieldVariant": {
@@ -82,15 +166,16 @@
         "transfer-delay",
         "telehealth-available"
       ],
-      "stem": "Her post-reduction films are acceptable and her hand is pink with normal sensation. Does she need the 3-hour transfer tonight?",
+      "stem": "Her hand is still pink with normal sensation after the reduction. Which of the following is the most appropriate next step in management?",
       "options": [
-        "No: splint, elevate, telehealth review of the films, and a repeat film",
-        "Yes: every displaced wrist fracture needs an orthopedist the same night",
-        "No: alignment is acceptable, so she needs no further films",
-        "Yes: transfer now so plate fixation can be done in the morning"
+        "Circumferential casting with a film in 6 weeks",
+        "Local splinting with repeat films for new numbness",
+        "Local splinting with telehealth review of repeat films",
+        "Morning transfer for volar plate fixation",
+        "Same-night transfer after telehealth review of her films"
       ],
-      "correctIndex": 0,
-      "explanation": "Nothing tonight needs a surgeon: the reduction is acceptable, perfusion and sensation are normal, and in patients 65 and older plating does not beat casting on long-term function. A telehealth review gets an orthopedic opinion without the drive, and a repeat film catches a reduction that slips in the splint. A same-night transfer adds cost and a night on the road without changing treatment, and stopping films would miss loss of reduction.",
+      "correctIndex": 2,
+      "explanation": "Nothing tonight needs a surgeon: the reduction is acceptable, and perfusion and sensation are normal. Splint and elevate here, send the films, and repeat them to catch a slip. Same-night transfer is the distance error: it adds a night on the road without changing treatment. Morning transfer for a plate treats the film instead of the patient, since surgery does not improve long-term patient-reported outcomes at 65 and older. Filming only for numbness watches the nerve but misses a quiet slip. A circumferential cast tonight ignores swelling, and a film at 6 weeks finds a slip too late.",
       "fieldNotes": {
         "changes": "The question shifts from cast versus plate to whether she must travel tonight. A telehealth review of the films can stand in for the drive, with a low threshold to see her in person, and the repeat film can be done here.",
         "unchanged": "Closed treatment for an acceptable reduction, elevation, and a repeat film to catch loss of reduction. Document perfusion and median nerve sensation before she leaves.",
@@ -118,8 +203,36 @@
           "pmid": "27241382",
           "doi": "10.1016/j.ocl.2016.03.005"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Circumferential casting with a film in 6 weeks",
+          "error": "Casts a fresh, swelling wrist",
+          "why": "A full cast leaves no room for swelling, and a film at 6 weeks finds a slip after it has healed."
+        },
+        {
+          "option": "Local splinting with repeat films for new numbness",
+          "error": "Watches the nerve and forgets the bone",
+          "why": "A reduction can slip without any numbness, so the repeat films cannot wait for symptoms."
+        },
+        {
+          "option": "Morning transfer for volar plate fixation",
+          "error": "Treats the film instead of the patient",
+          "why": "At 65 and older, surgery does not improve long-term patient-reported outcomes over casting."
+        },
+        {
+          "option": "Same-night transfer after telehealth review of her films",
+          "error": "Treats every displaced wrist as an emergency",
+          "why": "With an acceptable reduction and a normal hand, the drive tonight does not change treatment."
+        }
       ]
-    }
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "68-year-old",
+      "sensation and strength are intact",
+      "2 mm of radial shortening, 5 degrees of dorsal tilt, and no articular step-off"
+    ]
   },
   {
     "id": "distal-radius-002",
@@ -127,7 +240,7 @@
     "fractureType": "distal-radius",
     "classificationSystem": "Colles vs Smith",
     "difficulty": 2,
-    "history": "A 34-year-old man is evaluated in the emergency department after falling onto his flexed left wrist while skateboarding. He has a volar wrist prominence and numbness in the thumb, index, and middle fingers. The skin is closed, fingers are pink with brisk capillary refill, and finger motion is intact. He works as an electrician and is left-hand dominant. PA and lateral wrist radiographs are shown.",
+    "history": "A 34-year-old man comes to the emergency department 90 minutes after he fell while skateboarding and landed on the back of his flexed left hand. He was wearing a helmet, did not hit his head, and recalls the whole event. He has severe left wrist pain, and his thumb and first two fingers have felt numb since the fall. He has mild intermittent asthma and broke his right clavicle at age 19. He uses an albuterol inhaler about once a month and takes no other medications. His last tetanus booster was 3 years ago. He is left-hand dominant and works as an electrician. Temperature is 36.9 C, pulse is 96/min, respirations are 16/min, blood pressure is 134/82 mm Hg, and oxygen saturation is 98% on room air. The airway is patent, breath sounds are equal, and the abdomen and pelvis are nontender. There is a superficial abrasion over the left elbow, which moves fully without pain. The left wrist is swollen and deformed, and the skin over it is closed. The radial pulse is 2+, and capillary refill is under 2 seconds. Light touch is reduced over the palmar thumb, index, and middle fingers and normal over the small finger. He can flex and extend all fingers, and the forearm is soft. PA and lateral radiographs are shown. Closed reduction is performed and a splint is applied. One hour later, the numbness has not improved.",
     "image": {
       "src": "/images/distal-radius-002.webp",
       "alt": "lateral wrist, distal radius fracture, distal fragment volarly displaced",
@@ -146,37 +259,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Triquetrum",
           "Distal radius",
-          "Radial head and neck",
-          "Lunate"
+          "Lunate",
+          "Scaphoid",
+          "Triquetrum",
+          "Ulnar diaphysis"
         ],
-        "correctIndex": 1,
-        "explanation": "A fall onto a flexed wrist with volar prominence and median-nerve symptoms localizes to the distal radius. Lunate and triquetrum injuries center on the carpus without this deformity. Radial head fracture causes elbow pain and limited forearm rotation."
+        "correctIndex": 0,
+        "explanation": "The fracture crosses the distal radius just proximal to the joint, and the distal fragment has shifted. The lunate is tempting because a displaced lunate can also press on the median nerve, but here it sits in line between the radius and the capitate. The scaphoid outline is smooth. The ulnar shaft crosses the radius on the lateral, which can look like a break, but it is continuous on the PA. The triquetrum is whole.",
+        "distractors": [
+          {
+            "option": "Lunate",
+            "error": "Blames a lunate dislocation for the numbness",
+            "why": "The lunate sits in line between the radius and the capitate."
+          },
+          {
+            "option": "Scaphoid",
+            "error": "Reflex answer after a wrist fall",
+            "why": "The scaphoid outline is smooth, and the break is in the radius."
+          },
+          {
+            "option": "Triquetrum",
+            "error": "Looks for a carpal chip and misses the main break",
+            "why": "The triquetrum is whole, and the deformity is proximal to it."
+          },
+          {
+            "option": "Ulnar diaphysis",
+            "error": "Reads bone overlap as a fracture",
+            "why": "The ulna crosses the radius on the lateral but is continuous on the PA."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Monteggia fracture-dislocation",
+          "Barton fracture",
+          "Chauffeur fracture",
           "Colles fracture",
-          "Smith fracture",
-          "Chauffeur fracture"
+          "Galeazzi fracture",
+          "Smith fracture"
         ],
-        "correctIndex": 2,
-        "explanation": "Volar displacement and angulation of the distal fragment define a Smith, or reverse Colles, fracture. Colles displaces dorsally. Chauffeur fracture is a radial styloid fracture. Monteggia injury pairs an ulnar shaft fracture with radial head dislocation."
+        "correctIndex": 4,
+        "explanation": "On the lateral film the distal fragment is displaced and tilted volarly, which defines a Smith fracture, also called a reverse Colles. Colles is the direction error: it displaces dorsally. Barton is the joint error: a rim fragment shears off and the carpus moves with it, but here the whole distal end moved. Chauffeur is the location error: it is a radial styloid fracture. Galeazzi is the level error: it pairs a radial shaft fracture with distal radioulnar joint dislocation.",
+        "distractors": [
+          {
+            "option": "Barton fracture",
+            "error": "Joint error",
+            "why": "A rim fragment shears off and the carpus moves with it. Here the whole distal end moved."
+          },
+          {
+            "option": "Chauffeur fracture",
+            "error": "Location error",
+            "why": "This is a fracture of the radial styloid alone."
+          },
+          {
+            "option": "Colles fracture",
+            "error": "Direction error",
+            "why": "A Colles fracture displaces dorsally."
+          },
+          {
+            "option": "Galeazzi fracture",
+            "error": "Level error",
+            "why": "This pairs a radial shaft fracture with distal radioulnar joint dislocation."
+          }
+        ]
       },
       {
         "kind": "decide",
-        "prompt": "Which of the following is the most appropriate immediate next step in management?",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Removable wrist brace and immediate return to work",
-          "Reassurance that numbness is expected and needs no evaluation",
-          "Cast application with routine follow-up in 6 weeks",
+          "Electrodiagnostic testing of the median nerve in 3 weeks",
+          "Overnight elevation with reassessment in the hand clinic",
+          "Short arm cast with repeat radiographs in 1 week",
+          "Systemic corticosteroids with a neutral wrist splint",
           "Urgent hand surgery evaluation for likely plate fixation"
         ],
-        "correctIndex": 3,
-        "explanation": "Smith fractures are usually unstable after closed reduction, and median-nerve symptoms raise concern for acute carpal tunnel syndrome, so urgent orthopedic or hand evaluation is needed, for likely volar plate fixation with median nerve monitoring. Routine cast follow-up or a brace risks re-displacement and nerve injury. Reassurance alone ignores a potentially progressive neurologic deficit."
+        "correctIndex": 4,
+        "explanation": "Median nerve numbness that does not improve after reduction raises concern for acute carpal tunnel syndrome, where delay can damage the nerve for good. Smith fractures also tend to slip in a cast. The surgeon decides on nerve release and fixation together. A cast with films in 1 week follows the Colles pathway and ignores the nerve. Overnight elevation assumes a bruised nerve that will settle. Nerve testing in 3 weeks and corticosteroids with a neutral splint are for chronic carpal tunnel syndrome, not a nerve under acute pressure.",
+        "distractors": [
+          {
+            "option": "Electrodiagnostic testing of the median nerve in 3 weeks",
+            "error": "Works up acute compression as chronic",
+            "why": "Waiting for a nerve test delays release of a nerve that may be under pressure now."
+          },
+          {
+            "option": "Overnight elevation with reassessment in the hand clinic",
+            "error": "Assumes a bruised nerve that will settle",
+            "why": "The numbness has not improved after reduction, so it needs a surgeon tonight."
+          },
+          {
+            "option": "Short arm cast with repeat radiographs in 1 week",
+            "error": "Applies the Colles pathway to a Smith fracture",
+            "why": "Volar patterns tend to slip in a cast, and this plan ignores the nerve."
+          },
+          {
+            "option": "Systemic corticosteroids with a neutral wrist splint",
+            "error": "Treats acute compression as chronic carpal tunnel syndrome",
+            "why": "Steroids do not relieve pressure from an acute fracture and swelling."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -184,13 +366,17 @@
       "scienceCard": {
         "mechanism": "Fall on flexed wrist / blow to dorsum, reverse bending moment.",
         "stability": "Poor in cast, re-displacement common.",
-        "bloodSupply": "Good metaphyseal supply; the endangered structure is the median nerve at the carpal tunnel, not bone viability.",
+        "bloodSupply": "The endangered structure is the median nerve at the carpal tunnel, not bone viability.",
         "healing": "Bone heals in weeks; nerve recovery is the race.",
-        "missRisk": "Permanent median nerve injury, malunion, wrist arthritis."
+        "missRisk": "Median nerve injury, malunion, wrist arthritis."
       },
-      "pearl": "Smith = volar = garden spade = unstable + check the median nerve."
+      "pearl": "Smith = volar = garden spade = unstable + check the median nerve.",
+      "attendingTip": "In a long stem, find the finding that changes tonight's plan. Here it is one line: numb thumb, index, and middle fingers, no better after reduction. Test the median nerve before and after you reduce, and write down both."
     },
-    "tags": [],
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
     "sources": [
       {
         "label": "Schroeder JD, Varacallo MA. Smith Fracture Review. StatPearls (NBK547714)",
@@ -199,7 +385,18 @@
       {
         "label": "Gillig et al 2016, acute carpal tunnel syndrome review (PMID 27241382)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/27241382/"
+      },
+      {
+        "label": "StatPearls: Distal Radius Fractures",
+        "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/20616"
       }
+    ],
+    "lengthTier": "extraction",
+    "keyInfo": [
+      "landed on the back of his flexed left hand",
+      "thumb and first two fingers have felt numb since the fall",
+      "Light touch is reduced over the palmar thumb, index, and middle fingers",
+      "One hour later, the numbness has not improved"
     ]
   },
   {
@@ -208,7 +405,7 @@
     "fractureType": "distal-radius",
     "classificationSystem": "Colles vs Smith",
     "difficulty": 3,
-    "history": "A 45-year-old woman is evaluated after falling on her dominant right wrist. PA and lateral wrist radiographs are shown. Closed reduction was performed in the emergency department; post-reduction measurements show radial shortening of 4 mm, dorsal tilt of 14 degrees, and an intra-articular step-off of 3 mm. The skin is closed, fingers are pink, and sensation is intact in all digits. She works as a dental hygienist.",
+    "history": "A 45-year-old woman comes to the emergency department 3 hours after falling from her bicycle onto her outstretched right hand. She is right-hand dominant, works as a dental hygienist, and takes no medications. Pulse is 82/min, respirations are 14/min, and blood pressure is 126/78 mm Hg. The right wrist is swollen and deformed, and the skin is closed. The radial pulse is 2+, and sensation is intact in all digits. PA and lateral radiographs are shown. After closed reduction, repeat films show 4 mm of radial shortening, 14 degrees of dorsal tilt, and a 3 mm articular step-off.",
     "image": {
       "src": "/images/distal-radius-003.webp",
       "alt": "PA and lateral right wrist, intra-articular distal radius fracture with radial shortening and dorsal comminution",
@@ -227,37 +424,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
+          "Distal third of the radial shaft",
+          "Extra-articular distal radius",
           "Intra-articular distal radius",
-          "Extra-articular distal radius only",
-          "Extra-articular distal ulna",
+          "Lunate",
           "Scaphoid waist"
         ],
-        "correctIndex": 0,
-        "explanation": "The measurements describe the distal radius, and the articular step-off confirms intra-articular extension. The distal ulna and scaphoid are separate structures. Calling it extra-articular only ignores the joint-surface step-off."
+        "correctIndex": 2,
+        "explanation": "The fracture lines in the distal radius run into the joint surface, so this is intra-articular. Extra-articular is the common miss: the eye stops at the crushed metaphysis and never traces the joint line. The distal third of the shaft is too proximal. The lunate and scaphoid sit on the broken joint surface, but neither is the main injury.",
+        "distractors": [
+          {
+            "option": "Distal third of the radial shaft",
+            "error": "Reads the level too proximal",
+            "why": "The shaft is whole. The break is at the wide end of the bone, next to the joint."
+          },
+          {
+            "option": "Extra-articular distal radius",
+            "error": "Stops at the metaphysis",
+            "why": "Fracture lines continue into the joint surface."
+          },
+          {
+            "option": "Lunate",
+            "error": "Names the bone sitting on the fracture",
+            "why": "The lunate rests on the broken joint surface but keeps its outline."
+          },
+          {
+            "option": "Scaphoid waist",
+            "error": "Reflex answer after a fall on an outstretched hand",
+            "why": "The break is in the radius, just proximal to the scaphoid."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Smith pattern with volar displacement",
+          "Barton fracture with dorsal carpal subluxation",
+          "Colles pattern confined to the metaphysis",
           "Colles pattern with intra-articular extension",
-          "Barton fracture with carpal dislocation",
-          "Normal post-reduction alignment"
+          "Galeazzi injury with radioulnar dislocation",
+          "Smith pattern with intra-articular extension"
         ],
-        "correctIndex": 1,
-        "explanation": "Dorsal tilt with intra-articular extension is a Colles pattern; Colles does not guarantee extra-articular involvement. Smith displaces volarly. Barton fracture includes rim fracture with carpal subluxation or dislocation. Shortening, dorsal tilt, and step-off of this degree are not normal alignment."
+        "correctIndex": 2,
+        "explanation": "The distal fragment is displaced dorsally with dorsal comminution, a Colles pattern, and the fracture enters the joint. Confined to the metaphysis is the eponym error: Colles names a direction and does not rule out a joint fracture. Smith is the direction error, because it displaces volarly. Barton is a rim shear that carries the carpus with it, while here the whole distal end is broken. Galeazzi is the level error: it pairs a radial shaft fracture with distal radioulnar joint dislocation.",
+        "distractors": [
+          {
+            "option": "Barton fracture with dorsal carpal subluxation",
+            "error": "Takes any joint fracture for a rim shear",
+            "why": "The whole distal end is broken, not one rim fragment carrying the carpus."
+          },
+          {
+            "option": "Colles pattern confined to the metaphysis",
+            "error": "Assumes Colles means extra-articular",
+            "why": "Colles names the direction. This one also enters the joint."
+          },
+          {
+            "option": "Galeazzi injury with radioulnar dislocation",
+            "error": "Level error",
+            "why": "This needs a radial shaft fracture, and the shaft is whole."
+          },
+          {
+            "option": "Smith pattern with intra-articular extension",
+            "error": "Direction error",
+            "why": "A Smith pattern displaces volarly. This fragment is dorsal."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Removable brace with weight-bearing as tolerated",
-          "Accept the reduction and apply a cast",
+          "Casting in the current position for 6 weeks",
           "Operative fixation after shared decision-making",
-          "Repeat closed reduction weekly until alignment improves"
+          "Removable wrist brace with early range of motion",
+          "Repeat closed reduction at each weekly visit",
+          "Splinting with repeat radiographs in 3 weeks"
         ],
-        "correctIndex": 2,
-        "explanation": "She crosses all three AAOS post-reduction thresholds supporting operative consideration in non-geriatric patients: shortening greater than 3 mm, dorsal tilt greater than 10 degrees, and step-off greater than 2 mm. Accepting the reduction risks malunion and arthritis in a dominant, high-demand wrist. Weekly re-reduction adds swelling and nerve risk without durable fixation. A brace does not hold this reduction."
+        "correctIndex": 1,
+        "explanation": "Under 65, moderate evidence supports surgery when post-reduction shortening is over 3 mm, dorsal tilt is over 10 degrees, or step-off is over 2 mm. She passes all three, in her dominant hand. Casting in this position is the age error: it applies the older-adult answer to a younger, high-demand wrist. Waiting 3 weeks watches for a slip that has already happened. A removable brace moves a joint surface that is still out of place. Weekly re-reduction adds swelling and has no way to hold the joint surface.",
+        "distractors": [
+          {
+            "option": "Casting in the current position for 6 weeks",
+            "error": "Applies the older-adult answer",
+            "why": "Under 65, these numbers favor surgery over accepting the position."
+          },
+          {
+            "option": "Removable wrist brace with early range of motion",
+            "error": "Moves an unreduced joint",
+            "why": "A brace does not hold a joint surface that is out of place."
+          },
+          {
+            "option": "Repeat closed reduction at each weekly visit",
+            "error": "Repeats what already failed",
+            "why": "Each attempt adds swelling, and nothing holds the joint surface afterwards."
+          },
+          {
+            "option": "Splinting with repeat radiographs in 3 weeks",
+            "error": "Waits for a slip that has already happened",
+            "why": "The position is already past the limits, and bone starts to heal while you wait."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -269,18 +535,36 @@
         "healing": "Bone unites, but a 3 mm step loads cartilage unevenly.",
         "missRisk": "Post-traumatic wrist arthritis, weak grip, malunion."
       },
-      "pearl": "AAOS trio after reduction: >3 mm short, >10 degrees dorsal, >2 mm step. Younger patient, think fixation."
+      "pearl": "AAOS trio after reduction: >3 mm short, >10 degrees dorsal, >2 mm step. Younger patient, think fixation.",
+      "attendingTip": "Check three numbers after reduction: shortening, tilt, step-off. Under 65, any one past its limit starts the fixation talk. Then ask about the job and the dominant hand, because demand matters more than the birthday."
     },
-    "tags": [],
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for AAOS thresholds, age changes the answer",
+        "label": "Kamal and Shapiro 2022, AAOS/ASSH guideline summary: management of distal radius fractures (PMID 35143462)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35143462/"
+      },
+      {
+        "label": "AAOS/ASSH 2020 guideline: management of distal radius fractures (full text)",
         "url": "https://aaos.org/globalassets/quality-and-practice-resources/distal-radius/drfcpg.Pdf"
       },
       {
-        "label": "Source 2 for AAOS thresholds, age changes the answer",
-        "url": "https://www.aaos.org/aaos-home/newsroom/press-releases/management-of-distal-radius-fractures-clinical-practice-guidelines-cpg-fact-sheet/"
+        "label": "French et al 2021, source report for this film (PMID 33542874)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33542874/"
+      },
+      {
+        "label": "StatPearls: Distal Radius Fractures",
+        "url": "https://www.statpearls.com/ArticleLibrary/viewarticle/20616"
       }
+    ],
+    "lengthTier": "short",
+    "keyInfo": [
+      "45-year-old",
+      "right-hand dominant, works as a dental hygienist",
+      "4 mm of radial shortening, 14 degrees of dorsal tilt, and a 3 mm articular step-off"
     ]
   }
 ]
