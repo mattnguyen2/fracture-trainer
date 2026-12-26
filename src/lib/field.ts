@@ -136,18 +136,27 @@ export function standardCounts(progress: Progress, caseId: string): FieldProgres
   return track[caseId] ?? { attempts: 0, correctCount: 0 };
 }
 
-/** The contrast line on a paired reveal: same injury, different setting, different right answer because X. */
+/** A sentence as the clause after "Because": no closing punctuation, lower-case start. */
+function clause(s: string): string {
+  const bare = s.trim().replace(/[.!?]$/, "");
+  return /^[A-Z][a-z]/.test(bare) ? bare[0].toLowerCase() + bare.slice(1) : bare;
+}
+
+/** The contrast line on a paired reveal: same injury, different setting, then whether the right answer changes and why. */
 export function contrastLine(c: Case): string | null {
   const v = c.fieldVariant;
   if (!v) return null;
   const q = c.questions[2];
+  if (v.sameAnswerReason) {
+    return `Same injury, different setting, same right answer. Standard clinical and rural: ${q.options[q.correctIndex]}. Because ${clause(v.sameAnswerReason)}.`;
+  }
   const changes = v.fieldNotes.changes;
-  const first = (changes.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? changes).replace(/[.!?]$/, "");
-  const because = /^[A-Z][a-z]/.test(first) ? first[0].toLowerCase() + first.slice(1) : first;
+  const because = clause(changes.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? changes);
   return `Same injury, different setting, different right answer. Standard clinical: ${q.options[q.correctIndex]}. Rural: ${v.options[v.correctIndex]}. Because ${because}.`;
 }
 
-// Cosmetic-variant check (validator). A variant must teach a different decision, not reword Q3.
+// Cosmetic-variant check (validator). A variant must teach a different decision, not reword Q3,
+// unless sameAnswerReason marks it as a same-answer pair.
 
 const STOP = new Set(["the", "and", "for", "with", "then", "than", "from", "into", "that", "this", "are", "not", "but"]);
 
@@ -172,7 +181,12 @@ export function wordOverlap(a: string, b: string): number {
 /** Key wording this close to the standard key counts as the same decision. */
 export const COSMETIC_KEY_OVERLAP = 0.6;
 
-/** Reasons a variant is cosmetic (same reasoning as the standard Q3). Empty = it teaches something new. */
+const OR_MARK_IT = "use a different decision, or add sameAnswerReason and keep the key word for word";
+
+/**
+ * Reasons a variant is cosmetic (same reasoning as the standard Q3), or is wrongly marked as a
+ * same-answer pair. Each reads on from "fieldVariant". Empty = it teaches something new.
+ */
 export function cosmeticReasons(c: Case): string[] {
   const v = c.fieldVariant;
   if (!v) return [];
@@ -180,13 +194,19 @@ export function cosmeticReasons(c: Case): string[] {
   const out: string[] = [];
   const fieldKey = v.options[v.correctIndex] ?? "";
   const stdKey = q.options[q.correctIndex] ?? "";
-  if (norm(fieldKey) === norm(stdKey)) out.push("its key is the standard Q3 key");
+  if (v.sameAnswerReason !== undefined) {
+    if (fieldKey !== stdKey) out.push("sets sameAnswerReason but its key is not the standard Q3 key word for word");
+    const reason = norm(v.sameAnswerReason);
+    if ([v.explanation, q.explanation].some((e) => norm(e).includes(reason))) {
+      out.push("sameAnswerReason must say why the setting does not change the answer, not repeat an explanation");
+    }
+  } else if (norm(fieldKey) === norm(stdKey)) out.push(`is cosmetic: its key is the standard Q3 key; ${OR_MARK_IT}`);
   else if (wordOverlap(fieldKey, stdKey) >= COSMETIC_KEY_OVERLAP) {
-    out.push(`its key reuses the standard Q3 key's wording (overlap ${wordOverlap(fieldKey, stdKey).toFixed(2)})`);
+    out.push(`is cosmetic: its key reuses the standard Q3 key's wording (overlap ${wordOverlap(fieldKey, stdKey).toFixed(2)}); ${OR_MARK_IT}`);
   }
   const sameOptions = [...v.options].map(norm).sort().join("|") === [...q.options].map(norm).sort().join("|");
-  if (sameOptions) out.push("its options are the standard Q3 options");
-  if (norm(v.explanation) === norm(q.explanation)) out.push("its explanation is the standard Q3 explanation");
+  if (sameOptions) out.push("is cosmetic: its options are the standard Q3 options");
+  if (norm(v.explanation) === norm(q.explanation)) out.push("is cosmetic: its explanation is the standard Q3 explanation");
   return out;
 }
 
@@ -195,5 +215,5 @@ export function variantStrings(c: Case): string[] {
   const v = c.fieldVariant;
   if (!v) return [];
   const n = v.fieldNotes;
-  return [v.setting, v.stem, ...v.options, v.explanation, n.changes, n.unchanged, n.evidence, n.transferTrigger, ...v.sources.map((s) => s.label)];
+  return [v.setting, v.stem, ...v.options, v.explanation, ...(v.sameAnswerReason ? [v.sameAnswerReason] : []), n.changes, n.unchanged, n.evidence, n.transferTrigger, ...v.sources.map((s) => s.label)];
 }

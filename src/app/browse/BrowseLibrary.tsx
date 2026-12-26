@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLayoutEffect, useState } from "react";
+import { Icon } from "@/components/Icon";
 import { SharedTarget } from "@/components/Motion";
 import { browseHref, browseItems, parsePackFilter, studyHref, type BrowseItem, type CaseStatus, type PackRef } from "@/lib/browse";
 import { referenceHref } from "@/lib/reference";
@@ -43,7 +44,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
   const count = (id: string | null) => cases.filter((c) => !id || c.pack === id).length;
 
   return (
-    <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
+    <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
       <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         Home
       </Link>
@@ -69,7 +70,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
                   <span className="font-medium">{r.system}</span>
                   <span className="block text-sm text-muted">Criteria, pearls, pitfalls, sources</span>
                 </span>
-                <span aria-hidden className="text-xl text-primary">›</span>
+                <Icon name="chevron-right" className="h-5 w-5 text-primary" />
               </Link>
             </li>
           ))}
@@ -94,7 +95,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => choose(id)}
-              className={`min-h-11 shrink-0 rounded-full border px-4 text-sm ${
+              className={`press min-h-11 shrink-0 rounded-full border px-4 text-sm ${
                 on ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
               }`}
             >

@@ -1,21 +1,26 @@
 "use client";
 
 import { useRef } from "react";
+import { Icon } from "@/components/Icon";
+import { Badge } from "@/components/Motion";
 import { useAnswerFeedback } from "@/lib/motion";
+import { DURATION } from "@/lib/motionTokens";
 
 interface Props {
   /** In display order; id is the authored index. */
   options: { id: number; text: string }[];
   selected: number | null;
-  /** Authored index of the key. Null = not graded here (Rounds): the tap is only marked, never judged. */
+  /** Authored index of the key. Null = not graded here (Rounds) or not yet (Classify): the tap is only marked, never judged. */
   correct: number | null;
   /** tappedAt: the click's event.timeStamp, on the same clock as performance.now(). */
   onAnswer: (id: number, tappedAt: number) => void;
+  /** The pick can still change (Classify, before the confidence tap). */
+  changeable?: boolean;
   label?: string;
 }
 
-/** Answer buttons for every mode. Selecting locks them. The badge sits on the corner so the text never reflows. */
-export function AnswerOptions({ options, selected, correct, onAnswer, label = "Answer options" }: Props) {
+/** Answer buttons for every mode. Selecting locks them, unless `changeable`. The badge sits on the corner so the text never reflows. */
+export function AnswerOptions({ options, selected, correct, onAnswer, changeable = false, label = "Answer options" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   useAnswerFeedback(ref, selected, correct);
   const answered = selected !== null;
@@ -30,30 +35,29 @@ export function AnswerOptions({ options, selected, correct, onAnswer, label = "A
         if (isKey) style = "border-primary bg-primary/15 text-ink";
         else if (isMiss) style = "border-danger bg-danger/15 text-ink";
         else if (graded) style = "border-line bg-surface text-muted";
-        // Ungraded (Rounds): neither mint nor red, which would read as a verdict.
+        // Ungraded: neither mint nor red, which would read as a verdict.
         else if (chosen) style = "border-ink bg-raised text-ink";
         return (
           <button
             key={id}
             type="button"
             data-option={id}
-            disabled={answered}
+            disabled={answered && !changeable}
             aria-pressed={chosen}
             onClick={(e) => onAnswer(id, e.timeStamp)}
-            className={`press relative min-h-14 rounded-xl border px-4 py-3 text-left text-base leading-snug ${style}`}
+            className={`press relative min-h-14 scroll-mb-40 rounded-xl border px-4 py-3 text-left text-base leading-snug ${style}`}
           >
             {text}
             {isKey && <span className="sr-only"> (correct answer)</span>}
             {isMiss && <span className="sr-only"> (your answer, incorrect)</span>}
             {isKey && <span data-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-xl border-2 border-primary opacity-0" />}
             {(isKey || isMiss) && (
-              <span
-                data-badge
-                aria-hidden
-                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold text-on-primary ${isKey ? "bg-primary" : "bg-danger"}`}
+              <Badge
+                delay={isKey && !chosen ? DURATION.keyDelay : 0}
+                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-on-primary ${isKey ? "bg-primary" : "bg-danger"}`}
               >
-                {isKey ? "✓" : "✗"}
-              </span>
+                <Icon name={isKey ? "check" : "x"} className="h-4 w-4 stroke-3" />
+              </Badge>
             )}
           </button>
         );

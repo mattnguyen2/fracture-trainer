@@ -21,18 +21,17 @@ const r = (q1: boolean, q2: boolean, q3: boolean, confidence: Confidence): CaseR
 
 describe("scheduleCase: every correctness x confidence combination (new case)", () => {
   // Expected interval for a never-seen case.
-  // Case is "correct" when Q2 and Q3 are right. Confident-and-wrong = any wrong answer
-  // (Q1 included) with fairly sure / certain.
+  // Case is "correct" when Q2 and Q3 are right. Confident-and-wrong = Classify (Q2)
+  // wrong with fairly sure / certain; Locate and Decide never count.
   const rows: Array<[boolean, boolean, boolean, Confidence, number, boolean]> = [];
   for (const q1 of [true, false])
     for (const q2 of [true, false])
       for (const q3 of [true, false])
         for (const conf of C) {
           const core = q2 && q3;
-          const anyWrong = !(q1 && q2 && q3);
-          const confidentWrong = anyWrong && conf !== "guessed";
+          const confidentWrong = !q2 && conf !== "guessed";
           let interval: number;
-          if (!core || confidentWrong) interval = 1;
+          if (!core) interval = 1;
           else if (conf === "guessed") interval = 2;
           else interval = 3; // fairly sure or 1st certain: first ladder rung above "guessed"
           rows.push([q1, q2, q3, conf, interval, confidentWrong]);
@@ -53,7 +52,7 @@ describe("scheduleCase: every correctness x confidence combination (new case)", 
 
   it("spot checks from the spec", () => {
     expect(scheduleCase(undefined, r(true, false, true, "guessed"), TODAY).dueDate).toBe("2026-12-20"); // wrong -> tomorrow
-    expect(scheduleCase(undefined, r(true, true, false, "certain"), TODAY).dueDate).toBe("2026-12-20"); // confident wrong -> tomorrow
+    expect(scheduleCase(undefined, r(true, true, false, "certain"), TODAY).dueDate).toBe("2026-12-20"); // wrong decide -> tomorrow
     expect(scheduleCase(undefined, r(true, true, true, "guessed"), TODAY).dueDate).toBe("2026-12-21"); // correct guessed -> 2 days
   });
 });
@@ -72,6 +71,32 @@ function prog(over: Partial<CaseProgress>): CaseProgress {
     ...over,
   };
 }
+
+describe("confidence on Classify: the four combinations, from a 7-day interval", () => {
+  it.each([
+    ["confident and wrong", false, "certain", 1, true],
+    ["unsure and wrong", false, "guessed", 1, false],
+    ["confident and right", true, "certain", 14, false],
+    ["unsure and right", true, "guessed", 2, false],
+  ] as const)("%s", (_, classify, confidence, interval, danger) => {
+    const p = scheduleCase(prog({ intervalDays: 7 }), r(true, classify, true, confidence), TODAY);
+    expect([p.intervalDays, p.confidentWrong, p.confidence]).toEqual([interval, danger, confidence]);
+  });
+
+  it("a wrong Decide still comes back tomorrow, but is not confident and wrong", () => {
+    expect(scheduleCase(prog({ intervalDays: 7 }), r(true, true, false, "certain"), TODAY)).toMatchObject({ intervalDays: 1, confidentWrong: false });
+  });
+
+  it("unrecorded confidence follows the normal ladder: not low, not certain", () => {
+    expect(scheduleCase(prog({ intervalDays: 7, certainStreak: 2 }), { correct: [true, true, true], confidence: null }, TODAY)).toMatchObject({
+      intervalDays: 14,
+      certainStreak: 0,
+      confidence: null,
+      confidentWrong: false,
+    });
+    expect(scheduleCase(undefined, { correct: [true, false, true], confidence: null }, TODAY)).toMatchObject({ intervalDays: 1, confidentWrong: false });
+  });
+});
 
 describe("scheduleCase: progressions", () => {
   it("fairly sure walks the ladder 1 -> 3 -> 7 -> 14 and holds at 14", () => {

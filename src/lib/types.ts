@@ -123,6 +123,8 @@ export interface FieldVariant {
   /** The key: index into options in authored order. */
   correctIndex: number;
   explanation: string;
+  /** Set only on a same-answer pair: why the setting does not change the answer. The key is then the standard key word for word. */
+  sameAnswerReason?: string;
   fieldNotes: {
     changes: string;
     unchanged: string;
@@ -161,7 +163,8 @@ export type Confidence = "guessed" | "fairly-sure" | "certain";
 /** One finished attempt at a case: per-question correctness in Q1, Q2, Q3 order. */
 export interface CaseResult {
   correct: [boolean, boolean, boolean];
-  confidence: Confidence;
+  /** Tapped on Classify. Null = not asked (Walkthrough), which is not the same as "guessed". */
+  confidence: Confidence | null;
 }
 
 export interface CaseProgress {
@@ -169,7 +172,8 @@ export interface CaseProgress {
   /** Attempts where the case counted as correct (Q2 and Q3 right). */
   correctCount: number;
   lastCorrect: boolean;
-  confidence: Confidence;
+  /** Last attempt's confidence; null = unrecorded, never read as low confidence. */
+  confidence: Confidence | null;
   intervalDays: number;
   /** YYYY-MM-DD */
   dueDate: string;
@@ -177,7 +181,7 @@ export interface CaseProgress {
   lastSeen: string;
   /** Consecutive correct + certain attempts; 3 retires the case to 30-day maintenance. */
   certainStreak: number;
-  /** Last attempt was answered confidently but had a wrong answer (the danger zone). */
+  /** Last attempt got Classify wrong while fairly sure or certain (the danger zone). */
   confidentWrong: boolean;
 }
 

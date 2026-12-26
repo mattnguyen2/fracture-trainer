@@ -7,7 +7,9 @@ then both hip bones, sacrum, coccyx and the upper end of the femur (`pelvis-hip`
 then the clavicle, scapula and whole humerus (`shoulder-arm`),
 then the whole radius and ulna (`elbow-forearm`),
 then the 24 vertebrae of the male donor (`spine`),
-then the 12 right ribs and the sternum of the female donor (`ribs-sternum`).
+then the 12 right ribs and the sternum of the female donor (`ribs-sternum`),
+then the 29 bones of the right wrist and hand (`wrist-hand`),
+then the 25 pieces of the skull, jaw and hyoid (`skull`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -51,7 +53,11 @@ It needs no frozen file. It is the **male** donor: his slices are in `raw/male`,
 For the ribs and sternum, set `OWN_MODEL_REGION=ribs-sternum` and run `ingest.py`, then `ribs.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs no frozen file. `ribs.py build rib1 rib2` builds only those
 bones, so several runs can share the work. `ribs-tiles.py` draws the labels or the finished surfaces on zoomed CT, and `ribs-check.py` measures the surfaces against the scan. Both change nothing.
 
-- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json`, `shoulder-arm.json`, `elbow-forearm.json`, `spine.json` and `ribs-sternum.json`.
+For the wrist and hand, set `OWN_MODEL_REGION=wrist-hand` and run `ingest.py`, then `wrist.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh, elbow and pelvis files and the thigh's
+cached femur (`thigh.py`). `wrist.py` builds the carpals from the photographs, and calls `hand.py` (metacarpals) and `fingers.py` (phalanges, thumb sesamoids), which work on the CT.
+`wrist-check.py` looks for missing photographs, and `wrist-tiles.py` and `finger-tiles.py` draw the checkpoint pictures. These three change no mesh.
+
+- **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json`, `shoulder-arm.json`, `elbow-forearm.json`, `spine.json`, `ribs-sternum.json` and `wrist-hand.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
   what changed is rebuilt. CT, masks, meshes and renders stay there, never in git.
 - **Tools:** Python, VTK, SimpleITK and scipy as bundled in 3D Slicer 5.12.4. No trained model. Blender was downloaded but not needed.
@@ -66,7 +72,8 @@ bones, so several runs can share the work. `ribs-tiles.py` draws the labels or t
   Any left over are listed in `reports/HALT.md` with the cleanup commands.
 - **Halts** with `reports/HALT.md` on any failed check: QA, a bone at 1 hour, a blocker, an error or usage limit, no commit, a dirty tree, a timeout (150 minutes).
   The script checks provenance, mesh hash, renders and tests itself instead of trusting the report.
-- **Gated:** `wrist-hand` and `skull` never run unattended.
+- **Gated:** `wrist-hand` and `skull` never run unattended. Both are done.
+- **Skull steps:** For the skull, set `OWN_MODEL_REGION=skull`. `skullqa.py` builds what is missing and checks everything; `skullqa.py test` proves the check catches damage; `base-check.py` prints the openings, `base-check.py gaps` the joints; `export.py --draft` writes a draft manifest to `drafts/` and freezes nothing.
 - **Two lanes at once:** `run-regions.sh --lane a` and `--lane b` do the same from two git worktrees (`../fracture-trainer-lane-a`, `-b`), each with its own branch,
   queue file (`queue-lane-a.md`, `-b`), lock and logs. A lane cannot write the main repo's files, the other lane's worktree or its branch. The cache is shared: files are
   named by region, and each raw folder has one lane that may add to it. `lane-prompt.md` holds the extra rules. After both are merged, run the overlap
@@ -295,6 +302,60 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Pose: as she lay on the scan table. It is not a standing chest, and it does not follow the frozen pelvis.
 - **Still to do after the lanes are merged:** overlap check against the collar bone and shoulder blade of lane A, the same donor.
 - The live pilot has none of these bones, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: wrist and hand, 2026-12-24
+- **Bones:** 29, right side, female donor: 8 carpals, 5 metacarpals, 14 phalanges, 2 thumb sesamoids. Built by hand in stages with Mathew awake, not by the overnight loop.
+- **Time:** 47 minutes by the clock for the four working stages, scripting and machine time included, waits for a decision and the freeze left out. Single bones were not timed.
+- **Two sources:** the carpals' shapes come from the photographs, each row moved as one rigid block onto the CT. Everything else comes from the CT, with the photographs used to tell neighbours apart and to check joints.
+- **Finger joints:** the watershed took the marrow of these small bones for joint lines, so it only says which finger a voxel belongs to. Each of the 9 joints between phalanges is cut along a surface through hand-set points,
+  moved to the dark gap where the CT shows one.
+- **Mesh checks:** all pass. Closed, one piece, no self-crossing, no overlap with each other or the frozen radius, ulna, hip bone and upper femur. 70,394 triangles, 362 KB compressed.
+- **Size:** lengths are in the provenance file. No reference used.
+
+## Known limits: wrist and hand
+- **Tier C, one joint surface each, not the whole bone:** trapezoid to metacarpal 2 (back of the hand), and the little finger's end joint.
+- Drawn, not seen on the CT: the ring finger's end joint and both little finger joints, and parts of the other six. The walls of two metacarpals were bridged in one spot each (4, head; 5, base).
+- Fingers are missing from the photographs at the very end, so roughly the last 3 to 4 mm of bone at the lowest part of the middle, ring and little fingers is CT only.
+- Scaphoid and lunate: back edges sit up to 1.7 and 2.5 mm inside the CT bone in places.
+- Metacarpals 1 to 3 may be 0.6 to 0.9 mm thick at the base, finger bones up to about 0.45 mm all round. Not corrected.
+- Small notches about 1 mm deep: back of the base of metacarpal 2, edge of the base of the thumb's distal phalanx.
+- Sesamoids at the index and little finger are visible on the CT and not built.
+- The fingers are bent as the donor's were. This is not a flat hand.
+- The live pilot has none of these bones, so there is no side-by-side picture.
+- Nobody with anatomy training has looked at these bones yet.
+
+## Result: skull, 2026-12-25
+- **Bones:** 25 pieces, female donor, both sides as scanned: 21 skull bones, the jaw with its teeth, and the hyoid in three. Built by hand in stages, with a stop at every checkpoint.
+- **Source:** surfaces from the CT. The photographs helped find the vault sutures and check outlines.
+- **Mesh checks:** all pass. Closed, no face crossing another, no overlap in 300 pairs, all 23 checked openings open. 120,970 triangles, 564 KB compressed.
+- **Its own check:** `skullqa.py`. A skull bone may have tunnels and a temporal may have a separate styloid, but only as many as `skull.json` records. `qa.py` and its rule for other regions are unchanged.
+- **Stage 5, crossings:** 23 pairs cleared. In the ethmoid and left maxilla, smoothing had caused 53 more in the full surface; 65 points went back to where the scan has them. `mend.py` then holds those spots still while simplifying.
+- **Stage 5, canals:** six are now cut to the CT's own edge: right condylar, right hypoglossal, both foramina spinosa, both infraorbital.
+- **Size:** 141.5 mm wide, 160.9 mm tall, 190.4 mm long, as the head lay. No reference used.
+
+- **Frozen:** 2026-12-25 as `own-skull.d5f8e5aac8.glb`, approved by Mathew at 120,970 triangles with no decimation. The app copy of 80,000 triangles is a later task.
+
+| Narrowest width, mm | CT | Before stage 5 | Frozen |
+|---|---|---|---|
+| Condylar, right | 1.4 | 0.7 | 1.0 |
+| Infraorbital, right | 0.6 | closed | 0.6 |
+| Infraorbital, left | 0.7 | closed | 0.7 |
+| Foramen spinosum, right (400 HU) | 1.4 | 0.5 | 1.7 |
+| Foramen spinosum, left (400 HU) | 0.9 | closed | 1.1 |
+| Hypoglossal, right | 3.1 | 2.4 | 3.0 |
+
+An earlier check called the two left ones open. It had measured the open space beside them. The new one has to stay inside the canal the CT shows.
+
+## Known limits: skull
+- **Donor variant:** one 59-year-old woman. No upper teeth, 7 lower teeth. Both foramina spinosa open sideways into the gap beside the temporal bone; a wall too thin for the scan cannot be ruled out. Each styloid's lower part is a separate piece.
+- **Tier C, whole bone:** ethmoid, both lacrimals, both inferior conchae, vomer. **Edges only:** both palatines.
+- **Drawn walls:** parts of the orbits, nose and maxillary sinuses are too thin for the scan. Drawn 1 mm thick. Never teach that thickness.
+- **Drawn seams:** most seams of the face, and the fused spheno-occipital joint, are drawn, not seen.
+- **Holes that are not anatomy:** ethmoid 58 tunnels, sphenoid 31, maxillae 16 and 9. Only the named openings are checked as real.
+- **Canal widths:** the infraorbital canals are 0.6 and 0.7 mm at the narrowest, because the scan blurs them. Never teach the width. The left one has no visible wall for about 2 mm where it crosses the sinus.
+- **Known flaws, frozen in:** a hole of a few mm in the left orbit's inner wall, slits in both orbit floors, part of the left sphenoid sinus's front wall, a 3 mm flake of the right palatine.
+- Mastoid air cells and marrow are filled. The pterygoid canals are not built.
 - Nobody with anatomy training has looked at these bones yet.
 
 ## Result: lane merge, overlap check, 2026-12-24

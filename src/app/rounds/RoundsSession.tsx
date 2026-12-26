@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
-import { Celebration, CountUp, RiseIn, SharedTarget } from "@/components/Motion";
+import { Icon } from "@/components/Icon";
+import { Celebration, CountUp, RiseIn, SharedTarget, StepEnter } from "@/components/Motion";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
 import { teaserOf } from "@/lib/dashboard";
@@ -12,7 +13,6 @@ import { caseMode, decideModeOf, isFieldQuestion, stepLabel, type DecideMode } f
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
 import {
   buildRound,
-  caseGlyph,
   initRound,
   LAST_ROUND_KEY,
   parseStoredRound,
@@ -125,7 +125,7 @@ const CALLS: Record<DecideMode, string> = {
 
 function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode: DecideMode; someStandardOnly: boolean; onStart: () => void }) {
   return (
-    <main className="px-4 pt-6 pb-6">
+    <main className="px-4 pt-4 pb-6">
       <RiseIn className="flex flex-col gap-5">
         <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
           Home
@@ -217,17 +217,19 @@ function CaseScreen({
         </span>
       </div>
       <SoftTimer />
+      <StepEnter className="flex flex-col gap-3">
       <section className="rounded-xl border border-line bg-surface px-4 py-3">
         <p className="leading-snug">{c.history}</p>
       </section>
       <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
       <section ref={questionRef} className="flex scroll-mt-4 flex-col gap-2">
         {isFieldQuestion(mode, step + 1) && <RuralSetting setting={c.fieldVariant!.setting} />}
-        <RiseIn key={step} className="flex flex-col gap-2">
+        <StepEnter key={step} still={step === 0} className="flex flex-col gap-2">
           <h2 className="text-xl font-semibold leading-snug">{q.prompt}</h2>
           <AnswerOptions options={order[c.id][step].map((id) => ({ id, text: q.options[id] }))} selected={chosen} correct={null} onAnswer={tap} />
-        </RiseIn>
+        </StepEnter>
       </section>
+      </StepEnter>
     </main>
   );
 }
@@ -293,7 +295,7 @@ function Summary({
   };
 
   return (
-    <main className="relative px-4 pt-6 pb-6">
+    <main className="relative px-4 pt-4 pb-6">
       {fresh && s.casesCorrect * 2 >= s.cases && <Celebration />}
       <RiseIn className="flex flex-col gap-5">
         <div>
@@ -341,13 +343,13 @@ function Summary({
         <button
           type="button"
           onClick={onNewRound}
-          className="min-h-14 rounded-2xl border border-line px-6 text-lg font-medium active:bg-raised"
+          className="press min-h-14 rounded-2xl border border-line px-6 text-lg font-medium active:bg-raised"
         >
           New round
         </button>
         <Link
           href="/"
-          className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-ink active:bg-raised"
+          className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-ink active:bg-raised"
         >
           Home
         </Link>
@@ -368,13 +370,21 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   );
 }
 
+/** On-screen twin of caseGlyph, whose colored squares are kept for the shared text: all right, some right, none right. */
+function CaseMark({ correct }: { correct: boolean[] }) {
+  const cls = "inline-block h-5 w-5 align-text-bottom stroke-3";
+  if (correct.every(Boolean)) return <Icon name="check" className={`${cls} text-primary`} />;
+  if (correct.some(Boolean)) return <Icon name="minus" className={`${cls} text-accent`} />;
+  return <Icon name="x" className={`${cls} text-danger`} />;
+}
+
 function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Case }) {
   const questions = roundQuestions(c, r.mode);
   return (
     <li className="rounded-2xl border border-line p-4">
       <div className="flex items-baseline justify-between gap-3">
         <span className="font-semibold">
-          {index + 1}. {c.classificationSystem} <span aria-hidden>{caseGlyph(r)}</span>
+          {index + 1}. {c.classificationSystem} <CaseMark correct={r.correct} />
         </span>
         <span className={`shrink-0 text-sm tabular-nums ${r.seconds > SOFT_LIMIT_SECONDS ? "text-danger" : "text-muted"}`}>
           {r.seconds}s
@@ -388,7 +398,7 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
             <div key={k}>
               <dt className="text-xs uppercase tracking-wider text-muted">{stepLabel(r.mode, k + 1)}</dt>
               <dd className="mt-0.5 flex gap-2">
-                <span className={right ? "text-primary" : "text-danger"}>{right ? "✓" : "✗"}</span>
+                <Icon name={right ? "check" : "x"} className={`mt-0.5 h-4 w-4 stroke-3 ${right ? "text-primary" : "text-danger"}`} />
                 <span>
                   <span className={right ? "" : "text-muted line-through"}>{q.options[r.answers[k]]}</span>
                   <span className="sr-only">{right ? " (correct)" : " (your answer, incorrect)"}</span>
@@ -412,7 +422,7 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
       </details>
       <Link
         href={revealHref(r)}
-        className="mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
+        className="press mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
       >
         Review case: film, science card, pearl
       </Link>

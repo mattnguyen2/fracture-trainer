@@ -58,13 +58,13 @@ export function StatsPanel() {
   };
 
   return (
-    <main className="flex flex-col gap-7 px-4 pt-6 pb-6">
+    <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
       <h1 className="text-2xl font-semibold">Stats</h1>
       {view.at === "loading" && <p className="text-muted">Loading…</p>}
       {view.at === "error" && (
         <>
           <p role="alert" className="text-ink">{view.message}</p>
-          <button type="button" onClick={async () => setView(await load())} className="min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
+          <button type="button" onClick={async () => setView(await load())} className="press min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
             Try again
           </button>
         </>
@@ -86,7 +86,7 @@ export function StatsPanel() {
             required
             className="min-h-14 rounded-2xl border border-line bg-surface px-4 text-lg"
           />
-          <button type="submit" disabled={busy} className="min-h-14 rounded-2xl bg-primary text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-60">
+          <button type="submit" disabled={busy} className="press min-h-14 rounded-2xl bg-primary text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-60">
             {busy ? "Checking…" : "Open stats"}
           </button>
           {view.message && <p role="alert" className="text-danger">{view.message}</p>}
@@ -116,7 +116,7 @@ function Report({ report, onSignOut }: { report: StatsReport; onSignOut: () => v
       <DailyViews days={report.days} />
       <Ranking title="Top pages" rows={report.pages} empty="No page views yet." />
       <Ranking title="Referrers" rows={report.referrers} empty="No referrers yet." />
-      <button type="button" onClick={onSignOut} className="min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
+      <button type="button" onClick={onSignOut} className="press min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
         Sign out
       </button>
     </>

@@ -4,19 +4,21 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { ContrastCard, SCIENCE_ROWS } from "@/components/CaseReveal";
+import { Icon } from "@/components/Icon";
 import { ResultRows } from "@/components/ResultRows";
 import { FilmViewer } from "@/components/FilmViewer";
-import { Celebration, RevealStage, RiseIn } from "@/components/Motion";
+import { AnswerReveal, Celebration, RevealStage, RiseIn, StepEnter } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
+import { Sources } from "@/components/Sources";
 import { localDay } from "@/lib/dates";
 import { decideModeOf, type DecideMode } from "@/lib/field";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
 import { permutation } from "@/lib/shuffle";
 import { readProgress, writeProgress } from "@/lib/storage";
-import type { Case, Confidence, FieldSource } from "@/lib/types";
+import type { Case, FieldSource } from "@/lib/types";
 import {
   caseQuestion,
   filmsVisibleAt,
@@ -50,12 +52,6 @@ interface Props {
 const PRIMARY =
   "press flex min-h-14 w-full items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
 const LABEL = "text-xs font-semibold uppercase tracking-wider text-muted";
-
-const CONFIDENCE: { value: Confidence; label: string }[] = [
-  { value: "guessed", label: "Guessed" },
-  { value: "fairly-sure", label: "Fairly sure" },
-  { value: "certain", label: "Certain" },
-];
 
 interface Session {
   flow: WFlowState;
@@ -100,20 +96,21 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   if (!session) return <PageSkeleton label="Loading the patient" blocks={["h-11", "h-1", "h-[101px]", "h-48", "h-80", "h-80"]} />;
 
   const { flow } = session;
-  // One step's content, remounted per step so each new question rises in. The summary turns over like the Learn reveal.
-  const Stage = flow.phase === "summary" ? RevealStage : RiseIn;
+  // One step's content, remounted per step so each new question slides in. The summary turns over like the Learn reveal.
+  const Stage = flow.phase === "summary" ? RevealStage : StepEnter;
+  const step = flow.phase === "step" ? flow.steps[flow.pos] : null;
   const dispatch = (a: WAction) => setSession((s) => (s ? { ...s, flow: walkReducer(s.flow, a) } : s));
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
   const pres = w.steps[0].type === "presentation" ? w.steps[0] : null;
   const mode = walkthroughMode(w, session.setting);
 
-  const chooseConfidence = (confidence: Confidence) => {
-    const next = walkReducer(flow, { type: "confidence", confidence });
+  const goOn = () => {
+    const next = walkReducer(flow, { type: "continue" });
+    if (next.phase !== "summary") return setSession({ ...session, flow: next });
     const result = walkResult(next, c);
-    const today = localDay(new Date());
     // Walkthroughs are stored in their own map: Learn stats and the daily set never see them.
-    writeProgress(recordWalkthrough(readProgress(), w.id, result, confidence, today));
+    writeProgress(recordWalkthrough(readProgress(), w.id, result, localDay(new Date())));
     setSession({ ...session, flow: next, result });
   };
 
@@ -126,13 +123,16 @@ export function WalkthroughSession({ w, c, credits }: Props) {
         <span className="text-right">
           {flow.phase === "step"
             ? `Step ${flow.pos + 1} of ${flow.steps.length} · ${stepTitle(flow.steps[flow.pos])}`
-            : flow.phase === "confidence"
-              ? "Confidence"
-              : "Summary"}
+            : "Summary"}
         </span>
       </div>
 
       <Bar slim value={flow.phase === "step" ? flow.pos / flow.steps.length : 1} label="Progress through this walkthrough" />
+
+      {/* Outside the stage: one film stays put, with its zoom, while the questions about it change. */}
+      {step && (isQuestionStep(step) || step.type === "info") && filmsVisibleAt(flow.steps, flow.pos) && (
+        <FilmViewer key={`${c.id}-q`} films={films} initialIndex={first} credits={credits} compact />
+      )}
 
       <Stage key={key}>
         {flow.phase === "step" && (
@@ -140,7 +140,6 @@ export function WalkthroughSession({ w, c, credits }: Props) {
             w={w}
             c={c}
             step={flow.steps[flow.pos]}
-            showFilm={filmsVisibleAt(flow.steps, flow.pos)}
             selected={flow.answers[flow.pos]}
             order={session.order[flow.pos]}
             examined={examined}
@@ -152,27 +151,8 @@ export function WalkthroughSession({ w, c, credits }: Props) {
             credits={credits}
             result={flow.steps[flow.pos].type === "outcome" ? walkResult(flow, c) : null}
             onAnswer={(i) => dispatch({ type: "answer", authoredIndex: i })}
-            onContinue={() => dispatch({ type: "continue" })}
+            onContinue={goOn}
           />
-        )}
-
-        {flow.phase === "confidence" && (
-          <section className="flex flex-col gap-3 pt-6">
-            <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
-            <p className="text-muted">Be honest. Confident and wrong comes back soonest.</p>
-            <div className="mt-2 flex flex-col gap-3">
-              {CONFIDENCE.map((o) => (
-                <button
-                  key={o.value}
-                  type="button"
-                  onClick={() => chooseConfidence(o.value)}
-                  className="press min-h-16 rounded-2xl border border-line bg-surface px-4 text-lg font-medium active:bg-raised"
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </section>
         )}
 
         {flow.phase === "summary" && session.result && (
@@ -188,7 +168,6 @@ function StepView(props: {
   w: Walkthrough;
   c: Case;
   step: Step;
-  showFilm: boolean;
   selected: number | null;
   order: number[];
   examined: number[];
@@ -203,10 +182,7 @@ function StepView(props: {
   onAnswer: (authoredIndex: number) => void;
   onContinue: () => void;
 }) {
-  const { w, c, step, showFilm, films, first, credits, patient } = props;
-  const compactFilm = showFilm && step.type !== "imaging" && (
-    <FilmViewer key={`${c.id}-q`} films={films} initialIndex={first} credits={credits} compact />
-  );
+  const { w, c, step, films, first, credits, patient } = props;
   const patientCard = patient && patient.length > 0 && (
     <details className="rounded-2xl border border-line px-4 py-2">
       <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Patient so far</summary>
@@ -244,7 +220,7 @@ function StepView(props: {
                     type="button"
                     aria-expanded={open}
                     onClick={() => props.onExamine(i)}
-                    className={`min-h-14 rounded-xl border px-4 py-3 text-left leading-snug ${
+                    className={`press min-h-14 rounded-xl border px-4 py-3 text-left leading-snug ${
                       open ? "border-line bg-surface" : "border-line active:bg-raised"
                     }`}
                   >
@@ -282,7 +258,6 @@ function StepView(props: {
     case "info":
       return (
         <>
-          {compactFilm}
           <section className="rounded-2xl border border-line bg-surface p-4">
             <p className={LABEL}>{step.title}</p>
             <p className="mt-1 leading-snug text-ink">{step.text}</p>
@@ -337,7 +312,6 @@ function StepView(props: {
       const tierLine = step.type === "manage" ? step.tierLine : undefined;
       return (
         <>
-          {compactFilm}
           {step.type !== "locate" && step.type !== "classify" && patientCard}
           {step.type === "manage" && tierLine && <TierBanner tier={TIER_LABEL[step.tier]} line={tierLine} />}
           {step.type === "hardStop" && (
@@ -357,10 +331,7 @@ function StepView(props: {
                   <p className="mt-1 leading-snug text-ink">{step.fail.detail}</p>
                 </section>
               )}
-              <div className={`rounded-2xl border-l-4 bg-surface px-4 py-3 ${right ? "border-primary" : "border-danger"}`}>
-                <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
-                <p className="mt-1 leading-snug text-ink">{cq ? cq.explanation : authored!.explanation}</p>
-              </div>
+              <AnswerReveal right={right}>{cq ? cq.explanation : authored!.explanation}</AnswerReveal>
               {authored && (
                 <ul aria-label="Why each option" className="flex flex-col gap-2">
                   {props.order.map((i) => {
@@ -371,9 +342,12 @@ function StepView(props: {
                         key={i}
                         className={`rounded-xl border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-primary/50 bg-primary/15" : "border-line"}`}
                       >
-                        <p className={isKey ? "font-semibold text-primary" : i === props.selected ? "font-semibold text-danger" : "text-muted"}>
-                          {isKey ? "✓ " : "✗ "}
-                          {o.text}
+                        <p className={`flex gap-2 ${isKey ? "font-semibold text-primary" : i === props.selected ? "font-semibold text-danger" : "text-muted"}`}>
+                          <Icon name={isKey ? "check" : "x"} className="mt-0.5 h-4 w-4 stroke-3" />
+                          <span>
+                            <span className="sr-only">{isKey ? "Right: " : "Wrong: "}</span>
+                            {o.text}
+                          </span>
                         </p>
                         <p className="mt-1 text-ink">{o.why}</p>
                       </li>
@@ -382,7 +356,7 @@ function StepView(props: {
                 </ul>
               )}
               {authored && <Claims claims={authored.claims} sources={w.sources} />}
-              <button type="button" onClick={props.onContinue} className={PRIMARY}>
+              <button type="button" data-steady onClick={props.onContinue} className={PRIMARY}>
                 {step.type === "hardStop" && !right ? "Case stopped: see summary" : "Continue"}
               </button>
             </RiseIn>
@@ -539,25 +513,14 @@ function Summary(props: {
         </section>
       )}
 
-      <details className="rounded-2xl border border-line px-4 py-3">
-        <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Sources ({sources.length})</summary>
-        <ul className="mt-2 flex flex-col gap-2 text-sm">
-          {sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
+      <Sources sources={sources} />
 
       <button type="button" onClick={props.onRestart} className={PRIMARY}>
         Walk through again
       </button>
       <Link
         href="/walkthrough"
-        className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+        className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
       >
         All walkthroughs
       </Link>

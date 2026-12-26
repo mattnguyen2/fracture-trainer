@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AnatomyButton } from "@/components/AnatomyButton";
+import { Icon } from "@/components/Icon";
 import { studyHref } from "@/lib/browse";
 import { loadAnatomy, loadCases, loadCredits, loadComparePairs, loadReferences } from "@/lib/content";
 import { compareHref, humanizeKey, sourceNumbers, type ReferenceSystem } from "@/lib/reference";
@@ -48,7 +49,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
   const [, ...cols] = r.criteriaTable.columns; // first column is the row name
 
   return (
-    <main className="flex flex-col gap-7 px-4 pt-6 pb-6">
+    <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
       <Link href="/browse" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         All references and cases
       </Link>
@@ -159,15 +160,13 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
             <li key={e.id}>
               <Link
                 href={studyHref(e.id)}
-                className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2 active:bg-raised"
+                className="press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2 active:bg-raised"
               >
                 <span>
                   <span className="font-medium">{e.classification}</span>
                   <span className="block text-sm text-muted">Case {e.position}: film, answers, science card</span>
                 </span>
-                <span aria-hidden className="text-xl text-primary">
-                  ›
-                </span>
+                <Icon name="chevron-right" className="h-5 w-5 text-primary" />
               </Link>
             </li>
           ))}
@@ -175,7 +174,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
         <div className="mt-3 flex flex-col gap-2">
           <Link
             href={`/browse?pack=${r.pack}`}
-            className="flex min-h-12 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
+            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
           >
             All cases in this pack
           </Link>
@@ -183,7 +182,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
             <Link
               key={p.id}
               href={compareHref(p.id)}
-              className="flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
+              className="press flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
             >
               Compare: {p.title}
             </Link>

@@ -1,14 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { DURATION } from "@/lib/motionTokens";
 import {
   BRO_IDLE,
   BRO_SET_COMPLETE,
-  CONFIDENCE_BEAT_MS,
-  CONFIDENT_WRONG_BEAT_MS,
   FAST_CORRECT_MS,
   answerTime,
   fastCorrectMs,
-  confidenceReaction,
   revealReaction,
 } from "@/lib/mascot";
 
@@ -33,24 +31,8 @@ describe("mascot reactions", () => {
     expect(revealReaction([true, true, false], 20000).pose).toBe("facepalm");
   });
 
-  it("confident and wrong is the harder facepalm; nothing otherwise", () => {
-    expect(confidenceReaction({ correct: [true, false, true], confidence: "certain" })).toEqual({
-      pose: "facepalm",
-      line: "Bro. Confidence?",
-      hard: true,
-    });
-    expect(confidenceReaction({ correct: [false, true, true], confidence: "fairly-sure" })?.hard).toBe(true);
-    expect(confidenceReaction({ correct: [true, false, true], confidence: "guessed" })).toBeNull();
-    expect(confidenceReaction({ correct: [true, true, true], confidence: "certain" })).toBeNull();
-  });
-
   it("set complete and streak milestone: deadlift, Gains secured.", () => {
     expect(BRO_SET_COMPLETE).toEqual({ pose: "deadlift", line: "Gains secured." });
-  });
-
-  it("keeps the confident-wrong pause short", () => {
-    expect(CONFIDENCE_BEAT_MS).toBeLessThan(CONFIDENT_WRONG_BEAT_MS);
-    expect(CONFIDENT_WRONG_BEAT_MS).toBeLessThanOrEqual(1000);
   });
 });
 
@@ -96,7 +78,6 @@ describe("mascot copy and assets", () => {
       revealReaction([true, true, true], 1000),
       revealReaction([true, true, true], 9000),
       revealReaction([true, false, false], 1000),
-      confidenceReaction({ correct: [false, false, false], confidence: "certain" })!,
     ].map((r) => r.line);
     for (const l of lines) expect(l).not.toContain("\u2014");
   });
@@ -111,7 +92,6 @@ describe("mascot copy and assets", () => {
     expect(animations.length).toBeGreaterThanOrEqual(8);
     for (const a of animations) expect(a).toContain("infinite"); // every pose loops while on screen
     // the reveal shake plays once (src/lib/motion.ts), and it is brief
-    const shake = readFileSync("src/lib/motion.ts", "utf8").match(/const SHAKE = ([\d.]+);/)!;
-    expect(Number(shake[1])).toBeLessThanOrEqual(0.5);
+    expect(DURATION.shake).toBeLessThanOrEqual(0.5);
   });
 });

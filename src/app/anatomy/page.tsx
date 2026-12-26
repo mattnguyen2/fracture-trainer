@@ -13,7 +13,7 @@ export default function AnatomyHub() {
   const regions = loadAnatomy();
   const soon = HUB.filter((h) => !h.region);
   return (
-    <main className="flex flex-col gap-5 px-4 pt-2 pb-6">
+    <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
@@ -31,7 +31,7 @@ export default function AnatomyHub() {
         const region = regions.find((r) => r.region === h.region);
         if (!region) return null;
         return (
-          <section key={h.title} aria-label={h.title} className="rounded-2xl border border-l-4 border-line border-l-gold bg-surface p-4">
+          <section key={h.title} aria-label={h.title} className="rounded-2xl border border-line bg-surface p-4">
             <h2 className="text-lg font-semibold">{h.title}</h2>
             <p className="mt-1 mb-3 text-sm leading-snug text-muted">{h.blurb}</p>
             <RegionModes region={region.region} credits={{ [region.model.attributionId]: credits[region.model.attributionId] }} />

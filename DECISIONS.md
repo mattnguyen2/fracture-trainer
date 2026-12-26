@@ -186,3 +186,66 @@ Dated one-line decision log. Newest at the bottom.
   - Tier C (Explore only, not in games) is accepted for T5, T6 and rib 11. T5 and T6: a few millimetres of the left upper facet of T6 are given to T5. Rib 11: the dense 10 mm front tip is left out as calcified cartilage and could be bone. None is rebuilt. This settles the "waits for Mathew" lines for these three bones above, in the own-model README and in the frozen provenance files, which are not edited.
   - The elbow gap, 1 to 2 mm too wide (3.8 mm ulna and 5.0 mm radius to the humerus, against 2.7 and 2.9 mm in the photographs), is accepted as a known limit. The humerus is not rebuilt.
   - The two lane worktrees and lane queue files stay until preview-own-ankle is pushed to main. Supersedes the README line that deletes the queues after the merge.
+- 2026-12-24: Own-model wrist and hand built with Mathew supervising, 29 right bones from the Visible Human female: 8 carpals (shapes from the photographs), 5 metacarpals, 14 phalanges and 2 thumb sesamoids (from the CT). Mesh checks pass, no overlap with the frozen radius, ulna, hip bone or upper femur. Tier C, decided by Mathew, for one joint surface each: trapezoid to metacarpal 2, and the little finger's end joint (middle to distal phalanx). Other known flaws are accepted as logged in reports/wrist-hand.md. No sourced sizes are in the repo, so size was not judged. Nothing ships.
+- 2026-12-24: Design polish from specs/unslop-audit-2026-12-24.md on branch design-unslop-polish, items 2 to 10, decided by Mathew. Two amend entries of 2026-12-21:
+  - Cards have no thick colored edge. Each mode's color sits on its chevron; 3D Identifier keeps gold on its chevrons and in the menu. Answer feedback cards have a full thin mint or red border.
+  - The right answer no longer wobbles (elastic ease). It settles on the shared ease-out; its badge still pops.
+- 2026-12-24: Interface icons are Lucide shapes copied into src/components/Icon.tsx, no new dependency. The colored squares stay in the shared Rounds score text only.
+- 2026-12-24: Learning science decisions, made by Mathew from specs/learning-science-evidence.md. Recorded only, nothing is built yet:
+  - The confidence tap moves before feedback, because a rating given after the answer is shown is skewed by it. Will supersede the REVEAL then CONFIDENCE order in specs/case-flow.md section 2 when built; until then the app and that spec stay as they are.
+  - Some paired cases may keep the same answer in the rural setting, so learners do not assume "rural" means "pick the other one". The validator will be relaxed to allow it. Will supersede the rule in specs/case-flow.md section 1 and specs/paired-decide.md that a field key must differ from the standard one.
+  - On Body starts camera-free: name a landmark, the learner finds it, then checks. Camera AR may come later as an enhancement. No claim that On Body or AR teaches better than other methods, because the evidence does not support one. It still needs its own spec before building.
+- 2026-12-24: Learning science decisions, details settled by Mathew. Adds to the entry above. Recorded only, nothing is built yet:
+  - Confidence tap: on Classify only, after the learner picks an answer and before right or wrong shows. Every question keeps its immediate explanation. "Confident and wrong" will be judged on Classify alone; today a miss on any question counts.
+  - Same-answer rural pairs: the author marks the pair as deliberate and explains why the setting does not change the answer. The validator still rejects unmarked copies and simple rewording.
+  - On Body: a short spec comes next, camera-free version only, starting with ankle landmarks.
+  - Next content batch goes deeper, with more cases in a few look-alike systems, because 3 cases per type lets a repeat test memory of the film.
+  - The same batch adds a small set of normal films per region, instead of a statement that the app does not teach detection. No detection claim until they ship. Each film needs its ATTRIBUTION.md line as usual.
+- 2026-12-24: On Body, open points in specs/on-body-camera-free.md, decided by Mathew. Recorded only, nothing is built yet:
+  - On Body waits until the own-model ankle is in the app. It does not launch on the interim Open3DModel ankle, because zones placed on one model do not fit the other.
+  - It lives inside 3D Identifier as a Model / On Body toggle, not as its own home card.
+  - Before release, the 3D ankle's reviewer checks all six targets and their feel cues on a real ankle.
+  - Each feel cue needs two agreeing sources before it ships. The cues in the spec are unsourced drafts.
+- 2026-12-24: Fluidity Phase 0 and 1 on branch design-unslop-polish. Amends the motion entries of 2026-12-21; their other rules stand (transforms and opacity only, no exit animations, nothing waits, nothing runs under reduced motion):
+  - Motion added (motion 15.0.3, MIT), next to GSAP. Motion runs question changes, the opening explanation, answer badges and progress bars; GSAP keeps the rest. It uses LazyMotion with domAnimation; domMax is not needed, because the explanation opens with two opposite slides inside a clip instead of layout projection. Features load with the page, not on demand, so a question is never hidden waiting for a script.
+  - Size: Motion adds about 34 kB gz of script to every page, under the 40 kB ceiling. With GSAP both libraries together are above 40 kB.
+  - Lengths, curves and springs live in src/lib/motionTokens.ts. Press is 0.97 over 120 ms on every card and button (text links excepted). The next question or case comes in from the right in 220 ms. Walkthrough keeps one film mounted between questions, as Learn does. Compare fetches the next pair's films ahead.
+  - Progress fills have a square end, because scaling a round one squashes it.
+- 2026-12-24: Full skeleton view (specs/full-skeleton-view.md), decided by Mathew. Nothing is built yet:
+  - Triangles: a region with only our own bones may open at up to 80,000 triangles instead of 40,000, on condition that it passes the frame rate test (30 fps while turning) on one real iPhone and one mid-range Android. Until then the 40,000 limit holds. Regions with other layers keep 40,000 on opening.
+  - Tier C (Explore only, not in games) is accepted for the middle and distal phalanges of the third and fourth toes, four bones. The scan shows no gap between them, so they may be fused. This settles the "waits for Mathew" line in the forefoot entry; the frozen provenance file is not edited.
+  - Our own meshes stay in the public repo, all rights reserved. Anyone can download them, and that is accepted.
+  - The male spine is shown in the body view as a labelled, see-through ghost. It is never joined to the female bones, so the 2026-12-23 rule stands.
+  - Trapezoid, metacarpal 2 and the little finger's middle and distal phalanges are allowed in name-the-bone games, because the doubt is about one joint edge, not which bone it is. They are left out of any question about that edge.
+  - The skull's triangle cap is decided at its freeze checkpoint.
+- 2026-12-24: Next content batch (specs/content-batch-next.md), decided by Mathew. Recorded only, nothing is built yet:
+  - Three systems go deeper: ankle (Weber), distal radius (Colles / Smith / Barton) and femoral neck (Garden). Schatzker is the reserve if one cannot meet its film floor.
+  - In packs with normal films, Locate asks which structure needs the closest look, not which is fractured, because the old wording gives normal films away. Will supersede the Locate wording in specs/case-flow.md section 1 and specs/shelf-style-guide.md when built.
+  - femoral-neck-garden-003 is rekeyed: Classify becomes "No fracture visible" (was "Unclassifiable until advanced imaging"). MRI stays the next step. The live case is unchanged until its pack is built.
+  - No normal film ships until a qualified reader (radiologist, orthopaedic surgeon or senior resident) has read it. There is no such reader yet.
+  - FracAtlas: its licence field is empty, so an email to the authors will be drafted for Mathew to approve before it is sent. None of its films are used until they confirm in writing.
+- 2026-12-24: Fluidity Phase 2 on branch design-unslop-polish: GSAP and @gsap/react removed, all app motion runs on Motion. Supersedes the GSAP parts of the 2026-12-21 entries and "GSAP keeps the rest" above; the motion rules stand:
+  - The m components, LazyMotion and domAnimation from Phase 1 are gone too. With them the animation code was about 45 kB gz, over the 40 kB ceiling. Everything now goes through one helper in src/lib/motion.ts on motion/mini (the browser's own animation engine), plus Motion's value driver for film zoom and score count-up. The whole animation chunk is 18.4 kB gz, was 65.6, and every page loads about 46.5 kB gz less script.
+  - Lengths, distances and springs are unchanged. The larger moves' curves are now tokens (EASE in motionTokens.ts), matched to the GSAP ones.
+  - Next case and Next pair come in from the right like the next question (24 px, 220 ms). Previous case comes in from the left. The browser's own back button between two cases still slides from the right.
+- 2026-12-25: Skull stage 5, decided by Mathew:
+  - It was finished on design-unslop-polish, not preview-own-ankle. design-unslop-polish holds everything on preview-own-ankle plus 13 commits.
+  - Checkpoint 4 accepted. Tier C for the whole bone: ethmoid, both lacrimals, both inferior conchae, vomer. Tier C for edges only: both palatines.
+  - Thin walls the scan loses are drawn 1 mm thick and documented. Their thickness is never taught.
+  - The skull has its own mesh check, which allows separate styloids and recorded tunnels. The standard check is unchanged.
+  - Known flaws are frozen in and listed in the provenance file: a hole in the left orbit's inner wall, slits in both orbit floors, a partly missing front wall of the left sphenoid sinus, a 3 mm flake missing from the right palatine, and small holes in thin walls, mostly ethmoid and sphenoid.
+  - Triangle cap: the master is frozen at 120,970 with no decimation, `own-skull.d5f8e5aac8.glb`, 564 KB compressed. An app copy of 80,000 triangles, about 389 KB, is made later, after the frame rate test on two phones. The 40,000 limit on opening holds until then. Settles "the skull's triangle cap is decided at its freeze checkpoint" (2026-12-24).
+- 2026-12-25: Content validator rules for normal-film packs, decided by Mathew. Rule code and test fixtures only; no live case changed. Replaces the 9-rule table in specs/content-batch-next.md section 6:
+  - Mixed packs only: (1) every case offers "No fracture visible"; (2) same Classify options and prompt; (4) history, alt text and the Locate explanation do not read the film; (5) no second place to answer "normal"; (6) no more than 2 normals in a row, none last, and missing rural versions do not mark them; (7) at least 2 licensed normal films, at most half the pack; (10) Locate asks for the closest look and names structures only.
+  - All packs: (3) exact wording; (8) a normal has a film and a pin; (11) same-answer rural pairs; (13) Classify takes 4 or 5 options and the key must exist. (12) is a content test for the femoral-neck-garden-003 rekey.
+  - (9) Two recorded readers, one qualified, for every film in a mixed pack or one with more than 3 cases, existing cases included. The spec asked for a qualified reader on normals only.
+  - Rule 3 does not ban "normal", because distal-radius-003 offers "Normal post-reduction alignment". Rule 4 allows "normal" in histories, for exam findings, but not in alt text or the Locate explanation, which Learn shows before Classify.
+  - femoral-neck-garden-003 counts toward its pack's two normals once it is read, pinned and moved off the end of the file. Its rekey waits for the pack.
+  - A rural version may keep the standard answer if `fieldVariant.sameAnswerReason` says why. The Mixed reveal then says "same right answer".
+- 2026-12-25: Confidence tap built as decided 2026-12-24: on Classify only, before right or wrong shows. Supersedes the end-of-case tap (specs/case-flow.md section 2 updated) and the 2026-12-19 rule that any wrong answer, Q1 included, counts as "confident and wrong":
+  - The Classify pick can change until the confidence tap. Other questions still lock on the first tap.
+  - "Confident and wrong" is Classify wrong while fairly sure or certain. It comes back the next day, like every wrong Classify or Decide: one day is already the shortest gap, so the tap adds the danger zone entry and a direct correction, not an earlier date. A miss on Locate alone no longer shortens the interval.
+  - A case is saved when the learner taps Continue on the reveal, where the end tap used to come next.
+  - Walkthrough's own end-of-case tap is removed. Its results are stored with confidence unrecorded. Nothing on screen used it.
+  - Stored progress with no confidence loads as unrecorded, never as "guessed". Danger zone entries saved under the old rule stay until the case is answered again.
+  - The mascot's "Bro. Confidence?" facepalm played only on the removed end tap, so it no longer appears. The mascot itself is unchanged.

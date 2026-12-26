@@ -20,6 +20,12 @@ for _i, _v in enumerate([f"{a}{k}" for a, n in (("c", 7), ("t", 12), ("l", 5)) f
 for _i in range(1, 13):  # ribs
     COLOR[f"rib{_i}"] = _SIX[_i % 6]
 COLOR["manubrium"], COLOR["sternal-body"] = _SIX[1], _SIX[0]
+for _i, _v in enumerate(["scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"] + [f"metacarpal-{k}" for k in range(1, 6)]):  # hand
+    COLOR[_v] = _SIX[_i % 6]
+for _i, _v in enumerate(("thumb", "finger-2", "finger-3", "finger-4", "finger-5")):
+    for _j, _part in enumerate(("proximal", "middle", "distal"), 2):
+        COLOR[f"{_v}-{_part}-phalanx"] = _SIX[(_i + _j) % 6]
+COLOR["thumb-sesamoid-ulnar"], COLOR["thumb-sesamoid-radial"] = _SIX[4], _SIX[3]
 # view name ->(direction from the bone to the camera, up). Right side: medial is +x (the donor's left).
 VIEWS = {"front": ((0, 0, 1), (0, 1, 0)), "back": ((0, 0, -1), (0, 1, 0)), "medial": ((1, 0, 0), (0, 1, 0)),
          "lateral": ((-1, 0, 0), (0, 1, 0)), "top": ((0, 1, 0), (0, 0, 1)), "bottom": ((0, -1, 0), (0, 0, 1))}

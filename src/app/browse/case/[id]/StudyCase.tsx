@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
+import { Icon } from "@/components/Icon";
 import { RevealStage } from "@/components/Motion";
 import { browseHref, studyHref, type PackRef } from "@/lib/browse";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
+import { goBackTo } from "@/lib/motion";
 import type { Case } from "@/lib/types";
 
 interface Props {
@@ -57,7 +59,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           {reference && (
             <Link
               href={reference.href}
-              className="flex min-h-14 items-center justify-center rounded-2xl border border-line px-4 text-center font-medium active:bg-raised"
+              className="press flex min-h-14 items-center justify-center rounded-2xl border border-line px-4 text-center font-medium active:bg-raised"
             >
               {reference.system} reference: criteria, pearls, pitfalls
             </Link>
@@ -77,7 +79,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           </button>
           <Link
             href={`/learn?review=${encodeURIComponent(c.id)}`}
-            className="flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+            className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
           >
             Quiz me on this case
           </Link>
@@ -88,10 +90,12 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         {position.prev ? (
           <Link
             href={studyHref(position.prev)}
+            onNavigate={() => goBackTo(studyHref(position.prev!))}
             prefetch
-            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
+            className="press flex min-h-12 items-center justify-center gap-1 rounded-xl border border-line text-sm active:bg-raised"
           >
-            ‹ Previous case
+            <Icon name="chevron-left" className="h-4 w-4" />
+            Previous case
           </Link>
         ) : (
           <span />
@@ -100,9 +104,10 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           <Link
             href={studyHref(position.next)}
             prefetch
-            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
+            className="press flex min-h-12 items-center justify-center gap-1 rounded-xl border border-line text-sm active:bg-raised"
           >
-            Next case ›
+            Next case
+            <Icon name="chevron-right" className="h-4 w-4" />
           </Link>
         ) : (
           <span />

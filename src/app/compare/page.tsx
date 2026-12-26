@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { SharedTarget } from "@/components/Motion";
 import { loadCases, loadComparePairs, loadPacks } from "@/lib/content";
 import { compareHref } from "@/lib/reference";
@@ -12,7 +13,7 @@ export default function ComparePage() {
   const packs = loadPacks();
   const packOf = (caseId: string) => cases.find((c) => c.id === caseId)?.pack;
   return (
-    <main className="flex flex-col gap-5 px-4 pt-6 pb-6">
+    <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
       <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         Home
       </Link>
@@ -47,9 +48,7 @@ export default function ComparePage() {
                 </span>
                 <span className="block leading-snug">{p.title}</span>
               </span>
-              <span aria-hidden className="text-xl text-primary">
-                ›
-              </span>
+              <Icon name="chevron-right" className="h-5 w-5 text-primary" />
             </Link>
           </li>
         ))}

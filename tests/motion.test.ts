@@ -1,40 +1,72 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clampView, FIT, MAX_SCALE, zoomAbout } from "@/lib/filmZoom";
-import { flowProgress, flowReducer, initFlow, type FlowAction } from "@/lib/learnFlow";
+import { DURATION, EASE_OUT, PRESS_SCALE, SPRING } from "@/lib/motionTokens";
+import { CLASSIFY, flowProgress, flowReducer, initFlow, type FlowAction } from "@/lib/learnFlow";
 
 const files = (readdirSync("src", { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f));
 const read = (f: string) => readFileSync(`src/${f}`, "utf8");
 const src = read("lib/motion.ts");
 
 describe("motion", () => {
-  it("keeps GSAP in one module, without ScrollTrigger or other plugins", () => {
-    const importers = files.filter((f) => /from "(gsap|@gsap\/)/.test(read(f)));
+  it("runs on Motion alone", () => {
+    expect(readFileSync("package.json", "utf8")).not.toMatch(/gsap/i);
+    for (const f of files) expect(read(f), f).not.toMatch(/gsap/i);
+    const importers = files.filter((f) => /from "(motion|framer-motion)|import\("(motion|framer-motion)/.test(read(f)));
     expect(importers).toEqual(["lib/motion.ts"]);
-    expect(src).not.toMatch(/from "gsap\//);
+    // Under 40 kB gz in all: the browser-engine animate() and the value driver, never the m components or the full animate().
+    expect(src).toContain('import { animateValue, spring } from "motion";');
+    expect(src).toContain('import { animate } from "motion/mini";');
   });
 
-  it("starts every tween inside the reduced-motion check", () => {
-    const hooks = src.split("useGSAP(\n").slice(1).map((h) => h.split("\nexport function")[0]);
-    expect(hooks.length).toBe(12);
-    for (const h of hooks) {
-      const guard = h.indexOf("matchMedia().add(MOTION_OK");
-      const tween = h.search(/\.(from|to|fromTo)\(|\.timeline\(|\brise\(/);
-      expect(guard).toBeGreaterThan(-1);
-      expect(tween).toBeGreaterThan(guard);
-    }
+  it("starts nothing without the reduced-motion check", () => {
     expect(src).toContain('MOTION_OK = "(prefers-reduced-motion: no-preference)"');
-    // Film zoom starts from a tap, not a render, so it checks for itself.
-    expect(src).toMatch(/if \(motionOK\(\)\) \{\s*gsap\.to\(/);
+    const code = src.replace(/typeof animate/g, "");
+    // Elements move through play(), which checks first. The opening card's ghost is the one other call, made after the check.
+    expect(code.match(/\banimate\(/g)).toHaveLength(2);
+    expect(code).toMatch(/function play\([^\n]*\n  if \(!motionOK\(\)\) return/);
+    expect(code).toMatch(/swipedAt < 1000 \|\| !motionOK\(\)\) return;[\s\S]*openSurface\(/);
+    // The score and the film.
+    expect(code.match(/\banimateValue\(/g)).toHaveLength(2);
+    expect(code).toMatch(/value <= 0 \|\| !motionOK\(\)\) return;/);
+    expect(code).toMatch(/if \(motionOK\(\)\) \{[^}]*animateValue\(/);
   });
 
-  it("animates opacity and transforms only, so layout never moves", () => {
-    const tweens = src.replace(/Object\.assign\(ghost\.style, \{.*\}\);/, ""); // the ghost's fixed box, set once
-    expect(tweens).not.toMatch(/\b(height|width|margin|padding|top|left|autoAlpha|visibility): /);
+  it("brings the previous case in from the left", () => {
+    expect(read("app/browse/case/[id]/StudyCase.tsx")).toMatch(/href=\{studyHref\(position\.prev\)\}\s*onNavigate=\{\(\) => goBackTo\(studyHref\(position\.prev!\)\)\}/);
+    expect(src).toMatch(/back \|\| depth\(pathname\) < depth\(from\) \? -NEXT_SHIFT : NEXT_SHIFT/);
   });
 
-  it("states both ends of every entrance, so an interrupted one cannot end half faded", () => {
-    expect(src).not.toMatch(/\b(gsap|tl)\.from\(|^\s*\.from\(/m);
+  it("holds the agreed tokens, and the stylesheet's press matches them", () => {
+    expect([PRESS_SCALE, DURATION.press, DURATION.feedback, DURATION.next]).toEqual([0.97, 0.12, 0.18, 0.22]);
+    expect(SPRING.badge).toMatchObject({ stiffness: 320, damping: 28 });
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain(`transition: scale ${DURATION.press * 1000}ms cubic-bezier(${EASE_OUT.join(", ")});`);
+    expect(css).toContain(`scale: ${PRESS_SCALE};`);
+  });
+
+  it("gives every card and button press feedback", () => {
+    for (const f of files) {
+      const s = read(f);
+      // Up to the next tag: the element's own class, if it is written in place.
+      for (const m of s.matchAll(/<(?:button|Link|label)\b(?:(?!<\w)[\s\S])*?className=(?:"|\{`)([^\n]*)/g)) {
+        if (m[1].includes("rounded")) expect(m[1], f).toMatch(/^press /);
+      }
+    }
+  });
+
+  it("animates opacity and transforms only, so layout never moves, and states both ends", () => {
+    const calls = [...src.matchAll(/\b(?:play|animate)\([\w.]+, \{(.*?)\}, (?:\{|pace)/g)].map((m) => m[1]);
+    expect(calls.length).toBe((src.match(/\b(?:play|animate)\((?!el: Element|el, keyframes)/g) ?? []).length);
+    for (const c of calls) {
+      const props = [...c.matchAll(/(?:^|, | )(\w+): (?=(\S+))/g)];
+      expect(props.length, c).toBeGreaterThan(0);
+      for (const [, name, value] of props) {
+        expect(["opacity", "transform", "translate"], c).toContain(name);
+        // A list of keyframes, never a lone end.
+        expect(value, c).toMatch(/^(\[|open|shake|steps)/);
+      }
+    }
   });
 
   it("animates nothing in CSS but transforms and opacity", () => {
@@ -46,12 +78,13 @@ describe("motion", () => {
     for (const f of files) expect(read(f), f).not.toMatch(/\btransition-(colors|all|shadow)\b|"transition /);
   });
 
-  it("clears the pause timers when a screen is left, so an old tap cannot move it later", () => {
-    for (const f of ["app/learn/LearnSession.tsx", "app/rounds/RoundsSession.tsx"]) expect(read(f), f).toContain("clearTimeout(beat.current)");
+  it("clears the pause timer when Rounds is left, so an old tap cannot move it later", () => {
+    expect(read("app/rounds/RoundsSession.tsx")).toContain("clearTimeout(beat.current)");
+    expect(read("app/learn/LearnSession.tsx")).not.toContain("setTimeout"); // Learn has no pause to clear
   });
 
-  it("never tweens perspective, which would warp a flipping card and then drop its transform", () => {
-    for (const from of src.matchAll(/\.from\([^;]*/g)) expect(from[0]).not.toContain("transformPerspective");
+  it("holds perspective still while a card flips, or it would warp", () => {
+    expect([...src.matchAll(/perspective\((\d+)px\)/g)].map((m) => m[1])).toEqual(["900", "900"]);
   });
 
   it("never grades an answer in Rounds", () => {
@@ -95,10 +128,10 @@ describe("set progress", () => {
         go({ type: "begin", mode });
         for (let q = 0; q < s.answers.length; q++) {
           go({ type: "answer", authoredIndex: 0 });
+          if (q === CLASSIFY) go({ type: "confidence", confidence: "certain" });
           go({ type: "continue" });
         }
         go({ type: "continue" });
-        go({ type: "confidence", confidence: "certain" });
       }
       expect(seen[0]).toBe(0);
       expect(seen).toEqual([...seen].sort((a, b) => a - b));

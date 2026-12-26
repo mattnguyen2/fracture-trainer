@@ -4,6 +4,12 @@ shares its row with the still picture rendered from it.
 Verify exact license/version on the live file page; record date accessed.
 Inspect for identifiers (name/date/accession/face/tattoo/logo); strip EXIF.
 
+**Classification reviewer cell.** Once a pack has more than 3 cases, or offers "No fracture visible", every film in it
+(older cases included) needs two readers who read it separately, split by a semicolon: `Name, role; Name, role`.
+One role must be radiologist, orthopaedic surgeon or senior resident, written in those words. No "TBD". A role alone is
+fine if the reader does not want to be named. Example: `Reader A, radiologist; Reader B, medical student`. The validator
+checks that the record exists, not that the reading is right.
+
 | attributionId | App file | Title / description | Author / contributor | Source URL | License (name + version) | License URL | Changes made | Classification reviewer | Date verified |
 |---|---|---|---|---|---|---|---|---|---|
 | attr-0001 | /images/example.webp | EXAMPLE — replace | Author Name | https://example.org/file | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | Cropped, contrast adjusted, arrows added on reveal overlay only | Mathew / faculty TBD | YYYY-MM-DD |
@@ -61,3 +67,26 @@ for teaching by Fracturely; no endorsement implied.
 - PMC/Open-i: record article, PMCID/DOI, figure number, article license,
   figure credit, third-party flag. Avoid ND for annotated use.
 - MURA: excluded from public app absent Stanford written permission.
+
+## Our own bone models, frozen, not in the app yet
+- `own-skull.d5f8e5aac8.glb`: 25 skull bones made by Mathew Nguyen from NLM Visible Human Female CT and photographs. (c) 2026 Mathew Nguyen, all rights reserved. Courtesy of the U.S. National Library of Medicine. Source: https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/. Does not reflect the most current or accurate data available from NLM.
+
+## Design and code credits
+- Design polish guided by unslop by Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop
+- Interface icons in src/components/Icon.tsx: shapes from Lucide 1.96.0, https://lucide.dev. The chevrons, check, cross,
+  plus and minus come from the Feather project and carry the MIT License:
+
+  > Copyright (c) 2013-present Cole Bemis
+  >
+  > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  > documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+  > rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+  > persons to whom the Software is furnished to do so, subject to the following conditions:
+  >
+  > The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+  > Software.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+  > WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  > COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  > OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

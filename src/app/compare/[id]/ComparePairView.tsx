@@ -5,7 +5,9 @@ import { useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
 import { RiseIn } from "@/components/Motion";
+import { Sources } from "@/components/Sources";
 import { studyHref } from "@/lib/browse";
+import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { motionOK } from "@/lib/motion";
 import { compareHref, correctIndex, type ComparePair } from "@/lib/reference";
@@ -17,6 +19,8 @@ interface Props {
   cases: [Case, Case];
   credits: Record<string, string>;
   position: { index: number; total: number; next: string | null };
+  /** The next pair's two films, fetched ahead. */
+  nextFilms: string[];
   reference: { href: string; system: string } | null;
 }
 
@@ -31,10 +35,12 @@ function neutral(films: Film[], label: string): Film[] {
   return films.map((f) => ({ ...f, alt: films.length > 1 && f.label ? `${label}, ${f.label} view` : label }));
 }
 
-export function ComparePairView({ pair, cases, credits, position, reference }: Props) {
+export function ComparePairView({ pair, cases, credits, position, nextFilms, reference }: Props) {
   const [choice, setChoice] = useState<number | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const answer = correctIndex(pair);
+  usePreloadFilm(nextFilms[0] ?? null);
+  usePreloadFilm(nextFilms[1] ?? null);
   const answered = choice !== null;
 
   const choose = (i: number) => {
@@ -79,7 +85,7 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
             {answered && (
               <Link
                 href={studyHref(c.id)}
-                className="flex min-h-11 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
+                className="press flex min-h-11 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
               >
                 Study this case: {c.classificationSystem}
               </Link>
@@ -129,23 +135,12 @@ export function ComparePairView({ pair, cases, credits, position, reference }: P
               <p className="mt-1 text-lg font-medium leading-snug">{pair.pearl}</p>
             </section>
 
-            <details className="rounded-2xl border border-line px-4 py-3">
-              <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Sources ({pair.sources.length})</summary>
-              <ul className="mt-2 flex flex-col gap-2 text-sm">
-                {pair.sources.map((s) => (
-                  <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-sky underline">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <Sources sources={pair.sources} />
 
             {reference && (
               <Link
                 href={reference.href}
-                className="flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
+                className="press flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
               >
                 {reference.system} reference
               </Link>

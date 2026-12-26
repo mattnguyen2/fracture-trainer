@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { Icon } from "@/components/Icon";
 import { isDoubleTap, throwSpeed, type Tap } from "@/lib/filmZoom";
 import type { Film } from "@/lib/films";
 import { isDecoded, markDecoded } from "@/lib/filmPreload";
@@ -54,7 +55,7 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
               role="tab"
               aria-selected={i === index}
               onClick={() => setIndex(i)}
-              className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm ${
+              className={`press min-h-11 shrink-0 rounded-lg border px-4 text-sm ${
                 i === index ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
               }`}
             >
@@ -198,7 +199,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
   const adjusted = brightness !== 100 || contrast !== 100;
 
   const btn =
-    "min-h-11 min-w-11 rounded-lg border border-line bg-surface px-3 text-sm text-ink active:bg-raised";
+    "press min-h-11 min-w-11 rounded-lg border border-line bg-surface px-3 text-sm text-ink active:bg-raised";
 
   return (
     <figure className="flex flex-col gap-2">
@@ -251,10 +252,10 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
 
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={btn} onClick={() => zoom.zoomBy(1.5)} aria-label="Zoom in">
-          +
+          <Icon name="plus" className="mx-auto h-4 w-4" />
         </button>
         <button type="button" className={btn} onClick={() => zoom.zoomBy(1 / 1.5)} aria-label="Zoom out">
-          −
+          <Icon name="minus" className="mx-auto h-4 w-4" />
         </button>
         {zoomed && (
           <button type="button" className={btn} onClick={zoom.reset}>

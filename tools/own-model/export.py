@@ -1,4 +1,5 @@
-"""Runs QA, then writes the frozen GLB, the QA report and the provenance manifest. Refuses to export if a mesh check fails."""
+"""Runs QA, then writes the frozen GLB, the QA report and the provenance manifest. Refuses to export if a mesh check fails.
+With --draft nothing is frozen: the GLB stays in the cache's work folder and the manifest goes to drafts/, marked as a draft."""
 import datetime, json, os, struct, subprocess, sys
 import numpy as np
 from common import CACHE, CFG, CFG_FILE, HERE, sha_file
@@ -50,33 +51,35 @@ if open_:
 tmp = os.path.join(CACHE, "work", CFG["region"] + ".tmp.glb")
 glb(P, tmp)
 sha = sha_file(tmp)
-out = os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.glb")
+DRAFT = "--draft" in sys.argv
+out = os.path.join(CACHE, "work", f"{CFG['region']}.draft.glb") if DRAFT else os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.glb")
 os.replace(tmp, out)
 S = CFG["source"]
 date = datetime.date.today().isoformat()
 man = {
-    "file": os.path.basename(out), "sha256": sha, "bytes": os.path.getsize(out), "frozen": date,
+    "file": os.path.basename(out), "sha256": sha, "bytes": os.path.getsize(out), "frozen": None if DRAFT else date,
     "rights": "All rights reserved for now (Mathew, 2026-12-21)", "credit": S["credit"],
     "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
     "openModelUsed": False, "comparedWithOpenModelBeforeFreeze": False,
-    "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+    "status": ("DRAFT, NOT FROZEN; " if DRAFT else "") + "experiment, not shipped, not reviewed by a person with anatomy training",
     "source": {"dataset": S["dataset"], "donor": S["donor"], "files": S.get("fileName", "c_vf{}.fre.Z").format(f"{CFG['crop']['slices'][0]}-{CFG['crop']['slices'][1] - 1}"), "from": S["baseUrl"],
                "manifestSha256": sha_file(f"{CACHE}/raw/{S.get('pin', 'ct-sha256.json')}"), "terms": S["termsUrl"], "termsCopySha256": sha_file(f"{CACHE}/licences/nlm-terms.html")},
     "tools": [{"name": "3D Slicer", "version": "5.12.4", "use": "its bundled Python, VTK, SimpleITK and scipy", "licence": "3D Slicer licence (BSD-style)"},
               {"name": "tools/own-model", "configSha256": sha_file(CFG_FILE), "licence": "MIT"}],
     "automation": "classical image processing only; no trained model",
     "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
-    "handPlaced": {"seedPoints": sum(map(len, CFG["seeds"].values())), "cuts": [f"{'/'.join(c['between'])}: {c['why']}" for c in CFG["cuts"]]},
-    **{k: CFG[k] for k in ("follow", "neighbours", "wallFill", "dispositions", "tierC", "time", "notes") if k in CFG},
+    "handPlaced": CFG.get("handPlaced") or {"seedPoints": sum(map(len, CFG["seeds"].values())), "cuts": [f"{'/'.join(c['between'])}: {c['why']}" for c in CFG["cuts"]]},
+    **{k: CFG[k] for k in ("follow", "neighbours", "wallFill", "dispositions", "donorVariant", "tierC", "drawnWalls", "canals", "knownFlaws", "time", "notes") if k in CFG},
     "pose": poseLog,
     "bones": [{"id": b, "side": CFG["bones"][b].get("side", CFG["side"]), "node": CFG["bones"][b]["node"], "variant": S["donor"], "stageKey": keys[b], "repairs": [str(x) for x in M[b]["log"]]} for b in P],
     "qa": r,
 }
 if "photos" in S:  # a region that also uses the colour photographs
     H = S["photos"]
-    man["source"]["photographs"] = {"files": f"avf{H['slices'][0]}-{H['slices'][1]}, letters {H['letters']}, .raw.Z", "from": H["baseUrl"], "manifestSha256": sha_file(f"{CACHE}/raw/{H['pin']}"), "used": CFG["photo"]["blocks"]}
-    man["handPlaced"]["photoMarks"] = {"inside": len(CFG["photo"]["inside"]), "outside": len(CFG["photo"]["outside"]), "added": len(CFG["photo"]["add"]), "plate": CFG["photo"]["plate"]["why"]}
-for p in (os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.json"), os.path.join(HERE, "provenance", f"{CFG['region']}.json")):
+    man["source"]["photographs"] = {"files": f"avf{H['slices'][0]}-{H['slices'][1]}, letters {H['letters']}, .raw.Z", "from": H["baseUrl"], "manifestSha256": sha_file(f"{CACHE}/raw/{H['pin']}"), "used": CFG["photo"].get("blocks", [CFG["photo"].get("slices")])}
+    if "inside" in CFG["photo"]:
+        man["handPlaced"]["photoMarks"] = {"inside": len(CFG["photo"]["inside"]), "outside": len(CFG["photo"]["outside"]), "added": len(CFG["photo"]["add"]), "plate": CFG["photo"]["plate"]["why"]}
+for p in [os.path.join(HERE, "drafts", f"{CFG['region']}.provenance.json")] if DRAFT else (os.path.join(CACHE, "frozen", f"{CFG['region']}.{sha[:10]}.json"), os.path.join(HERE, "provenance", f"{CFG['region']}.json")):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(man, open(p, "w"), indent=1, ensure_ascii=False)
     open(p, "a").write("\n")

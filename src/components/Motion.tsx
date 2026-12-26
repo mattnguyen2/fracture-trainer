@@ -2,9 +2,20 @@
 
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { useBurst, useCountUp, usePageEnter, useReveal, useRiseIn, useSharedArrival } from "@/lib/motion";
+import {
+  useBadgePop,
+  useBarFill,
+  useBurst,
+  useCountUp,
+  useOpening,
+  usePageEnter,
+  useReveal,
+  useRiseIn,
+  useSharedArrival,
+  useStepEnter,
+} from "@/lib/motion";
 
-// Thin wrappers that put the hooks in src/lib/motion.ts on screen. Remount (key) one to play it again.
+// What moves, as components around the hooks in src/lib/motion.ts, which has the rules. Remount (key) one to play it again.
 
 interface Wrap {
   children: React.ReactNode;
@@ -24,12 +35,61 @@ export function PageMotion({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The next question or case comes in from the right. `still`: already carried in by something around it. */
+export function StepEnter({ children, className = "flex flex-col gap-4", still = false }: Wrap & { still?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useStepEnter(ref, still);
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * The explanation card opens downward from under the answers. Its space is there from the first frame, so the button
+ * below never moves.
+ */
+export function AnswerReveal({ right, children }: { right: boolean; children: React.ReactNode }) {
+  const card = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLDivElement>(null);
+  useOpening(card, text);
+  return (
+    <div data-steady className="overflow-hidden rounded-2xl">
+      <div ref={card} className={`overflow-hidden rounded-2xl border bg-surface ${right ? "border-primary" : "border-danger"}`}>
+        <div ref={text} className="px-4 py-3">
+          <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
+          <p className="mt-1 leading-snug text-ink">{children}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The mark on a graded answer pops. `delay`: the key's, after a miss. */
+export function Badge({ children, className, delay = 0 }: Wrap & { delay?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useBadgePop(ref, delay);
+  return (
+    <span ref={ref} aria-hidden className={className}>
+      {children}
+    </span>
+  );
+}
+
+/** A bar's fill, `value` from 0 to 1. Square end: scaling would squash a round one. */
+export function BarFill({ value }: { value: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useBarFill(ref, value);
+  return <div ref={ref} className="h-full origin-left transform-[scaleX(var(--fill))] bg-primary" style={{ "--fill": value } as React.CSSProperties} />;
+}
+
 /** Where a Home card lands when it opens `path` (see departFrom in HomeScreen). */
 export function SharedTarget({ path, children, className }: Wrap & { path: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useSharedArrival(ref, path);
   return (
-    <div ref={ref} data-shared-target={path} className={className}>
+    <div ref={ref} data-shared-target={path} className={`origin-top-left ${className ?? ""}`}>
       {children}
     </div>
   );

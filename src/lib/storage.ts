@@ -22,7 +22,7 @@ function migrateCase(raw: unknown): CaseProgress | null {
   const confidence =
     r.confidence === "guessed" || r.confidence === "fairly-sure" || r.confidence === "certain"
       ? r.confidence
-      : "guessed";
+      : null; // unrecorded, not low confidence
   return {
     attempts,
     correctCount: typeof r.correctCount === "number" ? r.correctCount : lastCorrect ? 1 : 0,

@@ -31,7 +31,7 @@ export function DecideModeSelector({
             role="radio"
             aria-checked={mode === m}
             onClick={() => onChange(m)}
-            className={`flex min-h-14 items-center justify-center rounded-xl px-1 text-center text-base font-medium leading-tight ${
+            className={`press flex min-h-14 items-center justify-center rounded-xl px-1 text-center text-base font-medium leading-tight ${
               mode === m ? "bg-primary text-on-primary" : "text-ink active:bg-raised"
             }`}
           >

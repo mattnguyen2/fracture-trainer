@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/Menu";
 import { APP_NAME } from "@/lib/brand";
 import { departFrom, useCardEntrance, useSwapIn } from "@/lib/motion";
@@ -16,12 +17,12 @@ interface Props {
   packs: PackSummary[];
 }
 
-const MODES: { name: string; blurb: string; href: string; edge: string; tint: string }[] = [
-  { name: "Walkthrough", blurb: "One patient from first look to outcome, setting by setting", href: "/walkthrough", edge: "border-l-primary", tint: "text-primary" },
-  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds", edge: "border-l-accent", tint: "text-accent" },
-  { name: "Browse", blurb: "Classification references and every case", href: "/browse", edge: "border-l-sky", tint: "text-sky" },
-  { name: "Compare", blurb: "Two films, one question", href: "/compare", edge: "border-l-violet", tint: "text-violet" },
-  { name: "3D Identifier", blurb: "Turn the ankle and foot, and name every bone", href: "/anatomy", edge: "border-l-gold", tint: "text-gold" },
+const MODES: { name: string; blurb: string; href: string; tint: string }[] = [
+  { name: "Walkthrough", blurb: "One patient from first look to outcome, setting by setting", href: "/walkthrough", tint: "text-primary" },
+  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds", tint: "text-accent" },
+  { name: "Browse", blurb: "Classification references and every case", href: "/browse", tint: "text-sky" },
+  { name: "Compare", blurb: "Two films, one question", href: "/compare", tint: "text-violet" },
+  { name: "3D Identifier", blurb: "Turn the ankle and foot, and name every bone", href: "/anatomy", tint: "text-gold" },
 ];
 
 /** Home screen (specs/case-flow.md §6). Static shell; progress fills in after mount. */
@@ -34,7 +35,7 @@ export function HomeScreen({ cases, packs }: Props) {
   const labelOf = (type: string) => s?.byType.find((r) => r.fractureType === type)?.label ?? type;
 
   return (
-    <main ref={mainRef} className="flex flex-1 flex-col gap-5 px-4 pt-2 pb-4">
+    <main ref={mainRef} className="flex flex-1 flex-col gap-5 px-4 pt-4 pb-4">
       <header>
         <TopBar>
           <h1 className="whitespace-nowrap text-[1.3125rem] font-bold uppercase leading-none tracking-widest text-primary">{APP_NAME}</h1>
@@ -51,11 +52,11 @@ export function HomeScreen({ cases, packs }: Props) {
                 <Link
                   href={m.href}
                   onClick={(e) => departFrom(e.currentTarget, m.href)}
-                  className={`press block h-full rounded-2xl border border-l-4 border-line bg-surface px-3 py-2.5 text-muted active:bg-raised ${m.edge}`}
+                  className="press block h-full rounded-2xl border border-line bg-surface px-3 py-2.5 text-muted active:bg-raised"
                 >
                   <span className="flex items-center justify-between gap-2">
                     <span data-shared-title className="block w-fit font-medium text-ink">{m.name}</span>
-                    <span aria-hidden className={`shrink-0 text-xl leading-none ${m.tint}`}>›</span>
+                    <Icon name="chevron-right" className={`h-5 w-5 ${m.tint}`} />
                   </span>
                   <span className="mt-0.5 block text-sm leading-snug">{m.blurb}</span>
                 </Link>
@@ -96,7 +97,7 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
     }
   }
   return (
-    <section className="rounded-3xl border border-line bg-surface p-4">
+    <section className="rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-medium uppercase tracking-wider text-muted">Today</p>
         <StreakPill s={s} />

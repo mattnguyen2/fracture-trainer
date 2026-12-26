@@ -69,9 +69,9 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
   };
 
   return (
-    <main className="flex flex-col gap-6 px-4 pt-6 pb-6">
+    <main className="flex flex-col gap-6 px-4 pt-4 pb-6">
       <TopBar>
-        <Link href="/" className="min-h-11 py-3 text-sm text-ink underline underline-offset-2">
+        <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
         </Link>
       </TopBar>
@@ -109,12 +109,12 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
         <button
           type="button"
           onClick={doExport}
-          className="min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+          className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
         >
           Export progress
         </button>
 
-        <label className="flex min-h-14 cursor-pointer items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary">
+        <label className="press flex min-h-14 cursor-pointer items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary">
           Import progress
           <input
             ref={fileRef}
@@ -149,14 +149,14 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
               <button
                 type="button"
                 onClick={() => setPending(null)}
-                className="min-h-12 rounded-xl border border-line font-medium active:bg-raised"
+                className="press min-h-12 rounded-xl border border-line font-medium active:bg-raised"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={confirmImport}
-                className="min-h-12 rounded-xl bg-primary font-semibold text-on-primary active:bg-primary-press"
+                className="press min-h-12 rounded-xl bg-primary font-semibold text-on-primary active:bg-primary-press"
               >
                 Replace
               </button>

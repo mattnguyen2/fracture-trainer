@@ -2,10 +2,9 @@
 
 // Small presentational pieces shared by the home screen, dashboard and sessions.
 
-import { useRef } from "react";
+import { BarFill } from "@/components/Motion";
 import type { TypeRow } from "@/lib/dashboard";
 import { MIN_ATTEMPTS_FOR_PERCENT } from "@/lib/dashboard";
-import { useBarGrow } from "@/lib/motion";
 
 export function pct(x: number): string {
   return `${Math.round(x * 100)}%`;
@@ -13,9 +12,6 @@ export function pct(x: number): string {
 
 /** Grows from its last value. `slim`: the session progress line under a header. */
 export function Bar({ value, label, slim = false }: { value: number; label: string; slim?: boolean }) {
-  const fill = useRef<HTMLDivElement>(null);
-  const shown = Math.min(1, value);
-  useBarGrow(fill, shown);
   return (
     <div
       className={`overflow-hidden rounded-full bg-raised ${slim ? "h-1" : "h-2"}`}
@@ -25,7 +21,7 @@ export function Bar({ value, label, slim = false }: { value: number; label: stri
       aria-valuemax={100}
       aria-valuenow={Math.round(value * 100)}
     >
-      <div ref={fill} className="h-full rounded-full bg-primary" style={{ width: `${shown * 100}%` }} />
+      <BarFill value={Math.min(1, value)} />
     </div>
   );
 }

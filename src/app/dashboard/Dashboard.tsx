@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/Menu";
 import { reviewHref, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
 import { daysBetween } from "@/lib/dates";
@@ -21,7 +22,7 @@ export function Dashboard({ cases, packs }: Props) {
   return (
     <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
       <TopBar>
-        <Link href="/" className="min-h-11 py-3 text-sm text-ink underline underline-offset-2">
+        <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
         </Link>
       </TopBar>
@@ -109,12 +110,12 @@ export function Dashboard({ cases, packs }: Props) {
       )}
       <Link
         href="/settings"
-        className="flex min-h-14 items-center justify-between rounded-2xl border border-line px-4 text-ink active:bg-raised"
+        className="press flex min-h-14 items-center justify-between rounded-2xl border border-line px-4 text-ink active:bg-raised"
       >
         <span>
           Settings <span className="block text-sm text-muted">Export or import your progress</span>
         </span>
-        <span aria-hidden className="text-xl text-muted">›</span>
+        <Icon name="chevron-right" className="h-5 w-5 text-muted" />
       </Link>
     </main>
   );
@@ -151,7 +152,7 @@ function Targeting({ s }: { s: Summary }) {
     );
   }
   return (
-    <section className="rounded-2xl border border-accent/40 bg-accent/5 p-4">
+    <section className="rounded-2xl border border-line bg-surface p-4">
       <SectionTitle>Weakness targeting</SectionTitle>
       <p className="mt-2 text-ink">{body}</p>
     </section>
@@ -209,7 +210,7 @@ function DangerZone({ s }: { s: Summary }) {
     <section id="danger-zone" className="scroll-mt-4">
       <SectionTitle>Confident and wrong</SectionTitle>
       <p className="mt-1 text-sm text-muted">
-        Cases you missed while fairly sure or certain. These come back soonest. Tap one to review it now.
+        Cases you classified wrong while fairly sure or certain. These come back soonest. Tap one to review it now.
       </p>
       {s.dangerZone.length === 0 ? (
         <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">
@@ -222,7 +223,7 @@ function DangerZone({ s }: { s: Summary }) {
               <li key={d.caseId}>
                 <Link
                   href={reviewHref([d.caseId])}
-                  className="flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
+                  className="press flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
                 >
                   <span className="min-w-0">
                     <span className="block font-medium">{d.packTitle}</span>
@@ -237,7 +238,7 @@ function DangerZone({ s }: { s: Summary }) {
           {s.dangerZone.length > 1 && (
             <Link
               href={reviewHref(s.dangerZone.map((d) => d.caseId))}
-              className="mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+              className="press mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
             >
               Review all {s.dangerZone.length}
             </Link>

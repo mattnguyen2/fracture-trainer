@@ -137,10 +137,14 @@ export function summarizeField(cases: CaseSummary[], typeLabel: Map<string, stri
   };
 }
 
-/** First sentence of a history, capped so it fits one or two lines on a phone. */
+/** First sentence of a history, capped at a word boundary so it fits one or two lines on a phone. */
 export function teaserOf(history: string, max = 90): string {
   const first = history.split(/(?<=\.)\s/)[0] ?? history;
-  return first.length <= max ? first : `${first.slice(0, max - 1).trimEnd()}…`;
+  if (first.length <= max) return first;
+  const cut = first.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  // One word longer than the cap has no boundary to cut at.
+  return `${cut.slice(0, space > 0 ? space : max - 1).replace(/[\s,;:]+$/, "")}…`;
 }
 
 export function summarize(
