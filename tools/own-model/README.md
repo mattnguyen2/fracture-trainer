@@ -9,7 +9,8 @@ then the whole radius and ulna (`elbow-forearm`),
 then the 24 vertebrae of the male donor (`spine`),
 then the 12 right ribs and the sternum of the female donor (`ribs-sternum`),
 then the 29 bones of the right wrist and hand (`wrist-hand`),
-then the 25 pieces of the skull, jaw and hyoid (`skull`).
+then the 25 pieces of the skull, jaw and hyoid (`skull`),
+then the right kneecap (`patella`).
 Nothing here ships. The scripts are MIT. The meshes are not: all rights reserved for now.
 Credit, always: **Courtesy of the U.S. National Library of Medicine.**
 
@@ -56,6 +57,8 @@ bones, so several runs can share the work. `ribs-tiles.py` draws the labels or t
 For the wrist and hand, set `OWN_MODEL_REGION=wrist-hand` and run `ingest.py`, then `wrist.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen thigh, elbow and pelvis files and the thigh's
 cached femur (`thigh.py`). `wrist.py` builds the carpals from the photographs, and calls `hand.py` (metacarpals) and `fingers.py` (phalanges, thumb sesamoids), which work on the CT.
 `wrist-check.py` looks for missing photographs, and `wrist-tiles.py` and `finger-tiles.py` draw the checkpoint pictures. These three change no mesh.
+
+For the patella, set `OWN_MODEL_REGION=patella` and run `patella.py` in place of `segment.py`, `mesh.py` and `qa.py`. It needs the frozen leg and thigh files and the leg's cached tibia (`leg.py`). It downloads nothing.
 
 - **Data, not code:** thresholds, seed points, cut surfaces, node names and pose are in `ankle.json`, `hindfoot.json`, `forefoot.json`, `leg.json`, `thigh-knee.json`, `pelvis-hip.json`, `shoulder-arm.json`, `elbow-forearm.json`, `spine.json`, `ribs-sternum.json` and `wrist-hand.json`.
 - **Cache:** `~/Desktop/fracturely-own-model-cache` (or `OWN_MODEL_CACHE`). Steps are stored by a hash of code, settings and input, so only
@@ -172,7 +175,7 @@ one was needed, a sphere through 21 joint-line points between talus and navicula
 - Head-neck junction, top and back: the wall is thinner than the scan can show, so that surface depends on the box and is uncertain by 1 to 2 mm.
 - The hip end has coarser pixels (0.94 mm) than the knee end (0.72 mm).
 - Rough edges on the trochanters are kept as scanned. The knee is as it lay in the scanner, unloaded.
-- The patella is in no region of the queue so far.
+- The patella is its own region, built later (`patella`).
 - The live pilot has no femur, so there is no side-by-side picture.
 - Nobody with anatomy training has looked at these bones yet.
 
@@ -357,6 +360,27 @@ An earlier check called the two left ones open. It had measured the open space b
 - **Known flaws, frozen in:** a hole of a few mm in the left orbit's inner wall, slits in both orbit floors, part of the left sphenoid sinus's front wall, a 3 mm flake of the right palatine.
 - Mastoid air cells and marrow are filled. The pterygoid canals are not built.
 - Nobody with anatomy training has looked at these bones yet.
+
+## Result: patella, 2026-12-25
+- **Bones:** 1, the right kneecap, frozen as `own-patella.4584936f09.glb`. Volume, seeds and labels are those of the frozen thigh and knee, where it was already marked as a neighbour. It takes the same rigid move as the femur.
+- **Time:** 8 minutes by the clock, scripting and machine time included.
+- **Traced, not Tier C.** Two-thirds rule: spread points evenly over the surface and count those where the scan shows the edge. Two-thirds or more is traced, less is drawn and Tier C. Here the CT shows it at 88% of 600 points. Nearly all the rest lie behind the apex.
+- **Thin wall:** behind the apex the wall fades to 40 to 250 HU between marrow and fat. Two hand-set boxes take the surface at 130 and 20 HU there (`thinWall` in `patella.json`).
+- **Fixed before the freeze:** false pits behind the apex. The mesh checks passed with them: CT overlays and renders showed them.
+- **Mesh checks:** all pass, also against the frozen femur, tibia and fibula. Closest gaps 1.64 mm to the femur, 23.1 mm to the tibia, 72.8 mm to the fibula. 4,000 triangles, 20 KB compressed, so no app copy is needed.
+- **Place:** centre at 19.7, 384.0, 38.0 mm in the leg frame. The body frame position is in the provenance file.
+- **Photographs:** a shape check only. Fitted on its own, the outline lies 0.26 to 0.31 mm from the photographed edge at the front, top and outer side.
+- **Threshold:** 200 or 300 HU instead of 250 moves the surface 0.12 to 0.13 mm on average, 0.5 mm or less for 99 in 100 points, measured along rays. No 250 HU edge within 2 mm: 9.5% of points.
+- **Size:** 46.4 mm high, 45.8 mm wide, 24.0 mm thick along its own axes. No reference used: the repo has no sourced values.
+- Pictures: `renders/4584936f09/` and `patella/pics/` in the cache (`seated.png`, `knee.png`).
+
+## Known limits: patella
+- Behind the apex the surface is uncertain by about 1 mm. The photographs cannot help: marrow and fat pad have the same colour. Never teach that wall's thickness.
+- A pale band, 1.6 mm thick at the median, covers the joint side in the photographs but lies inside the CT bone outline. A reviewer must say what it is. The knee cartilage test has the same open question.
+- Small spurs at the upper front edge and a thin forked tip at the medial edge are kept as scanned.
+- The knee lay within about 3 degrees of straight, unloaded. Do not teach patellar height or tilt from it.
+- Cartilage is not built. The full skeleton and the light body were made before this bone and do not hold it yet.
+- Nobody with anatomy training has looked at this bone yet.
 
 ## Result: lane merge, overlap check, 2026-12-24
 - **Tested:** the five lane A bones against the 14 ribs and sternum bones, 70 pairs, same donor. No overlap and no crossing triangles.

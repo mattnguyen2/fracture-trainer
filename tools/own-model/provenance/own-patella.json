@@ -1,0 +1,205 @@
+{
+ "file": "own-patella.4584936f09.glb",
+ "sha256": "4584936f095c93f403a2f407b19fdfff15bb1d6d993895b5c5a6461abce25e15",
+ "bytes": 73136,
+ "frozen": "2026-12-25",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1800-2299.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "b26ea79e26f67c38ca192a5e910e157fa497e9cc5d6972b9ee43ce2bec6e5593",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3",
+  "photographs": {
+   "files": "avf2195-2285, letters abc, .raw.Z",
+   "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "manifestSha256": "a2bf0ce946882a542148eecd1c4e074b388896df0588139e14d9cc0cb494a6f5",
+   "used": [
+    [
+     2195,
+     2285
+    ]
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "f576efbc32a54132e41e8336d99a3103b860cc9c925784a7cc99d0bd39ef76fe",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 16,
+  "cuts": [],
+  "thinWallBoxes": 2
+ },
+ "follow": {
+  "region": "own-leg",
+  "why": "the patella takes the frozen tibia's rigid move, the same one the frozen femur took, so the whole knee stays as scanned"
+ },
+ "time": {
+  "totalMinutes": 8,
+  "how": "clock time from the start of the build (21:01) to the freeze (21:09), with scripting, machine time and looking at pictures. Reading the pipeline before that is not counted"
+ },
+ "notes": [
+  "Traced, not Tier C, by the two-thirds visibility rule: the CT shows the bone edge at 88 in 100 evenly spread points. Nearly all the rest lie behind the apex.",
+  "Behind the apex, below the joint surface, the wall is thinner than the scan can show. It is held by two hand-set boxes with lower thresholds and is uncertain by about 1 mm. Never teach its thickness.",
+  "A pale band, 1.6 mm thick at the median (0.6 to 2.5), on the joint side of the photographs lies inside the CT bone outline, where the CT reads as bone. A reviewer must say what it is. The knee cartilage test left the same question open.",
+  "Small spurs at the upper front edge and a thin forked tip at the medial edge are kept as scanned.",
+  "Volume, seeds and labels are those of the frozen thigh and knee, checked identical. The bone lies in slices 2198 to 2245.",
+  "The knee is as scanned, lying down, within about 3 degrees of straight and unloaded. This is not a standing kneecap position, so do not teach patellar height or tilt from it.",
+  "Cartilage is not built. The gap to the femur is what the cartilage of both bones fills."
+ ],
+ "pose": [
+  "patella: moved with the frozen tibia of own-leg.d1edc9ff15.glb as one rigid block, like the femur of own-thigh-knee.804d8005bb.glb, so the knee stays as scanned"
+ ],
+ "bones": [
+  {
+   "id": "patella",
+   "side": "right",
+   "node": "own_patella_right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "6b48b1aadc7e1899",
+   "repairs": [
+    "thin wall behind the apex taken at 130 and 20 HU inside 2 hand-set boxes",
+    "dropped 9 loose pieces, 0.00 ml in all, largest 0.00 ml",
+    "closing 1.2 mm added 1.51 ml",
+    "filled 0.21 ml of enclosed marrow space",
+    "thin cortex: 0.79 ml filled from the 160 HU copy, set in 0.4 mm",
+    "thin flaps under about 2 mm removed: 0.084 ml",
+    "clearance beside touching neighbours: 0.00 ml taken off",
+    "smoothing moved the surface by 0.011 mm on average, 0.05 mm at the 99th percentile, 0.09 mm at most; volume 23.00 -> 22.99 ml",
+    "simplified 82524 -> 4000 triangles; error 0.013 mm mean, 0.11 mm max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "patella": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 22.98,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.108
+   }
+  },
+  "pairs": {
+   "patella/femur": {
+    "closestMm": 1.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/tibia": {
+    "closestMm": 23.06,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "patella/fibula": {
+    "closestMm": 72.82,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pairsNote": "against the frozen femur, tibia and fibula. The gap to the femur holds the cartilage of both bones, which is not built",
+  "visibility": {
+   "ct": {
+    "points": 600,
+    "edgeSeenShare": 0.878,
+    "rule": "two-thirds or more is traced",
+    "call": "traced",
+    "surfaceToEdgeMm": {
+     "median": 0.08,
+     "p95": 0.47
+    },
+    "unseenBelowSlice2227Share": 0.96
+   },
+   "photographs": {
+    "use": "shape check only, no surface comes from them. The patella was fitted on its own, starting from the femur's fit",
+    "edgeWithin1mmShare": 0.61,
+    "bySide": {
+     "front": 0.93,
+     "lateral": 0.86,
+     "top": 0.77,
+     "medial": 0.45,
+     "joint side": 0.31,
+     "back of the apex": 0.04
+    },
+    "meanMmWhereSeen": {
+     "front": 0.26,
+     "lateral": 0.29,
+     "top": 0.31,
+     "medial": 0.43,
+     "joint side": 0.4
+    },
+    "why": "on the joint side the finder stops at the inner edge of a pale band that lies inside the CT bone outline. Behind the apex, marrow and fat pad have the same colour",
+    "fit": "starts up to 2 mm apart ended within 0.4 mm and 2.3 degrees of each other. It lies 1.6 mm and about 1 degree off the femur's fit, so the kneecap sat slightly differently in the photographs. The mesh keeps the CT position"
+   }
+  },
+  "placeMm": {
+   "legFrame": [
+    19.8,
+    384.5,
+    38.2
+   ],
+   "bodyFrame": [
+    -92.9,
+    -908.2,
+    -5.6
+   ],
+   "what": "mean of the corners. The body frame uses legToBody from assembly.json"
+  },
+  "side": {
+   "inFrontOfFemur": true,
+   "aboveTibia": true,
+   "betweenCondyles": true,
+   "apexPointsDown": true,
+   "jointRidgeMedialOfMiddle": true
+  },
+  "size": {
+   "patella height, along its own axis": {
+    "mm": 46.4,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "patella width, along its own axis": {
+    "mm": 45.8,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   },
+   "patella thickness, along its own axis": {
+    "mm": 24.0,
+    "published": null,
+    "sd": null,
+    "verdict": null,
+    "source": "no reference used"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}

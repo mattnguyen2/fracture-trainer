@@ -1,0 +1,132 @@
+{
+ "region": "own-patella",
+ "side": "right",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "slices": [1780, 2400],
+  "pin": "ct-sha256-1780.json",
+  "termsUrl": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "credit": "Courtesy of the U.S. National Library of Medicine",
+  "headerBytes": 3416,
+  "huOffset": -1024,
+  "pixelMm": 0.722656,
+  "sliceMm": 1.0,
+  "originLeftMm": -185.0,
+  "originPosteriorMm": -185.0,
+  "photos": {
+   "slices": [2195, 2285],
+   "letters": "abc",
+   "baseUrl": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "pin": "photo-sha256-knee-cartilage.json"
+  }
+ },
+ "code": "patella",
+ "follow": {
+  "region": "own-leg",
+  "why": "the patella takes the frozen tibia's rigid move, the same one the frozen femur took, so the whole knee stays as scanned"
+ },
+ "beside": "own-thigh-knee",
+ "crop": {
+  "slices": [1800, 2300],
+  "rows": [180, 335],
+  "cols": [15, 235]
+ },
+ "upsample": 2,
+ "seam": {
+  "firstSliceBelow": 1986,
+  "femurBelowMm": [-119.66, -4.96],
+  "femurAboveMm": [-125.7, -1.86],
+  "rollRad": -0.0088,
+  "why": "slices up to 1985 and from 1986 on are two scan series, and the body was moved between them. The upper series is slid and rolled as one rigid piece so the right femur runs on. Slide from the femur's centre on both sides of the seam, roll from both thighs together. No tilt was found beyond about half a degree, so none is applied",
+  "lostLengthMm": "0.7 to 1 mm more change across the seam than one slice explains; not added back"
+ },
+ "thresholdHu": 250,
+ "separation": {
+  "coreHu": 150,
+  "valleySigmaMm": 0.9,
+  "valleyMax": 40,
+  "erodeMm": 1.6,
+  "domainHu": 100
+ },
+ "seedSearchMm": 1.0,
+ "seedBallMm": 1.0,
+ "seeds": {
+  "femur": [
+   [1850, 232, 116],
+   [2000, 247, 108],
+   [2234, 265, 110],
+   [2234, 245, 185],
+   [2225, 285, 120],
+   [2235, 285, 190]
+  ],
+  "hip-bone": [
+   [1850, 202, 172],
+   [1850, 275, 152],
+   [1880, 285, 152]
+  ],
+  "tendon-calcium": [
+   [1842, 261, 48.5]
+  ],
+  "patella": [
+   [2220, 205, 125]
+  ],
+  "tibia": [
+   [2254, 267, 180],
+   [2262, 283, 120],
+   [2262, 270, 185]
+  ],
+  "fibula": [
+   [2272, 323, 115],
+   [2290, 328, 113]
+  ]
+ },
+ "cuts": [],
+ "bones": {
+  "patella": {
+   "node": "own_patella_right",
+   "triangles": 4000
+  }
+ },
+ "thinWall": {
+  "rampMm": 1.5,
+  "boxes": [
+   { "hu": 130, "slices": [2227, 2245], "rows": [203, 226], "cols": [96, 158] },
+   { "hu": 20, "slices": [2228, 2237], "rows": [212, 225], "cols": [110, 143] }
+  ],
+  "why": "behind the apex, below the joint surface, the wall is thinner than the scan can show, with fat at about -100 HU on both sides. In the first box it peaks at 135 to 250 HU and the surface is taken at 130 HU. In the small second box it fades to 40 to 100 HU and the surface is taken at 20 HU. Both fade back to 250 HU over the ramp. Tendon at the apex peaks near 113 HU and lies outside the second box"
+ },
+ "closeMm": 1.2,
+ "smooth": {
+  "iterations": 30,
+  "passBand": 0.12
+ },
+ "fieldSigmaMm": 0.25,
+ "fillHu": 160,
+ "fillInsetMm": 0.4,
+ "contactGapVoxels": 1,
+ "photo": { "slices": [2195, 2285] },
+ "photoCheck": {
+  "use": "shape check only, no surface comes from them. The patella was fitted on its own, starting from the femur's fit",
+  "edgeWithin1mmShare": 0.61,
+  "bySide": { "front": 0.93, "lateral": 0.86, "top": 0.77, "medial": 0.45, "joint side": 0.31, "back of the apex": 0.04 },
+  "meanMmWhereSeen": { "front": 0.26, "lateral": 0.29, "top": 0.31, "medial": 0.43, "joint side": 0.4 },
+  "why": "on the joint side the finder stops at the inner edge of a pale band that lies inside the CT bone outline. Behind the apex, marrow and fat pad have the same colour",
+  "fit": "starts up to 2 mm apart ended within 0.4 mm and 2.3 degrees of each other. It lies 1.6 mm and about 1 degree off the femur's fit, so the kneecap sat slightly differently in the photographs. The mesh keeps the CT position"
+ },
+ "handPlaced": { "seedPoints": 16, "cuts": [], "thinWallBoxes": 2 },
+ "time": {
+  "totalMinutes": 8,
+  "how": "clock time from the start of the build (21:01) to the freeze (21:09), with scripting, machine time and looking at pictures. Reading the pipeline before that is not counted"
+ },
+ "notes": [
+  "Traced, not Tier C, by the two-thirds visibility rule: the CT shows the bone edge at 88 in 100 evenly spread points. Nearly all the rest lie behind the apex.",
+  "Behind the apex, below the joint surface, the wall is thinner than the scan can show. It is held by two hand-set boxes with lower thresholds and is uncertain by about 1 mm. Never teach its thickness.",
+  "A pale band, 1.6 mm thick at the median (0.6 to 2.5), on the joint side of the photographs lies inside the CT bone outline, where the CT reads as bone. A reviewer must say what it is. The knee cartilage test left the same question open.",
+  "Small spurs at the upper front edge and a thin forked tip at the medial edge are kept as scanned.",
+  "Volume, seeds and labels are those of the frozen thigh and knee, checked identical. The bone lies in slices 2198 to 2245.",
+  "The knee is as scanned, lying down, within about 3 degrees of straight and unloaded. This is not a standing kneecap position, so do not teach patellar height or tilt from it.",
+  "Cartilage is not built. The gap to the femur is what the cartilage of both bones fills."
+ ]
+}
