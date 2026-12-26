@@ -204,6 +204,8 @@ Shortlist in `content/wave2/IMAGE-CANDIDATES.md` under a new heading. Name files
 
 ## 6. Validator rules
 
+**Built 2026-12-25 as 13 rules** in `src/lib/validateCases.ts` (tests in `tests/packRules.test.ts` and `tests/field.test.ts`). Where they differ from the table below, the built rules win. The numbering and differences are in DECISIONS.md 2026-12-25.
+
 The only schema change: Classify may have 4 or 5 options (Locate, Decide and the rural question stay at 4). No new field: a case is normal when its Classify key is exactly "No fracture visible". A pack is **mixed** when any of its cases offers that text.
 
 | # | Rule for a mixed pack | Stops |

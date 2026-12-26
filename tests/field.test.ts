@@ -237,6 +237,7 @@ describe("paired reveal contrast line", () => {
       const line = contrastLine(c)!;
       const q = c.questions[2];
       const v = c.fieldVariant!;
+      if (v.sameAnswerReason) continue; // worded differently, tested below
       expect(line).toMatch(/^Same injury, different setting, different right answer\./);
       expect(line).toContain(`Standard clinical: ${q.options[q.correctIndex]}.`);
       expect(line).toContain(`Rural: ${v.options[v.correctIndex]}.`);
@@ -244,6 +245,16 @@ describe("paired reveal contrast line", () => {
       expect(line).not.toContain("\u2014");
       expect(line).not.toMatch(/\.\.$/);
     }
+  });
+
+  it("a same-answer pair says the answer is the same, names it once, and gives the written reason", () => {
+    const c = structuredClone(ankle);
+    const key = c.questions[2].options[c.questions[2].correctIndex];
+    c.fieldVariant!.options[c.fieldVariant!.correctIndex] = key;
+    c.fieldVariant!.sameAnswerReason = "The boot is on the clinic shelf.";
+    expect(contrastLine(c)).toBe(
+      `Same injury, different setting, same right answer. Standard clinical and rural: ${key}. Because the boot is on the clinic shelf.`,
+    );
   });
 
   it("is null for a case with no field variant", () => expect(contrastLine(noVariant)).toBeNull());
@@ -443,4 +454,30 @@ describe("validator rejections", () => {
 
   it("cosmetic: copied explanation", () =>
     expect(mutate((v, c) => (v.explanation = c.questions[2].explanation))).toMatch(/cosmetic: its explanation/));
+
+  describe("same-answer pair (sameAnswerReason, pack rule 11)", () => {
+    const marked = (fn: (v: any, c: any) => void = () => {}) =>
+      mutate((v, c) => {
+        v.options[v.correctIndex] = c.questions[2].options[c.questions[2].correctIndex];
+        v.sameAnswerReason = "The boot is on the clinic shelf, so distance changes nothing.";
+        fn(v, c);
+      });
+
+    it("a marked pair with the standard key word for word is valid", () => expect(marked()).toBe(""));
+    it("the unmarked error says how to mark it", () =>
+      expect(marked((v) => delete v.sameAnswerReason)).toMatch(/standard Q3 key; use a different decision, or add sameAnswerReason/));
+    it("a reworded key", () =>
+      expect(marked((v) => (v.options[v.correctIndex] = v.options[v.correctIndex].toLowerCase()))).toMatch(/not the standard Q3 key word for word/));
+    it("a different key", () => expect(mutate((v) => (v.sameAnswerReason = "Distance changes nothing."))).toMatch(/not the standard Q3 key word for word/));
+    it("copied options are still rejected", () =>
+      expect(marked((v, c) => ((v.options = [...c.questions[2].options]), (v.correctIndex = c.questions[2].correctIndex)))).toMatch(/cosmetic: its options/));
+    it("a copied explanation is still rejected", () =>
+      expect(marked((v, c) => (v.explanation = c.questions[2].explanation))).toMatch(/cosmetic: its explanation/));
+    it("a reason that repeats either explanation, or a sentence of it", () => {
+      expect(marked((v, c) => (v.sameAnswerReason = c.questions[2].explanation))).toMatch(/not repeat an explanation/);
+      expect(marked((v) => (v.sameAnswerReason = v.explanation.split(". ")[0]))).toMatch(/not repeat an explanation/);
+    });
+    it("an empty reason", () => expect(marked((v) => (v.sameAnswerReason = ""))).toMatch(/sameAnswerReason/));
+    it("an em dash in the reason", () => expect(marked((v) => (v.sameAnswerReason = "Shelf stock \u2014 no trip"))).toMatch(/em dash/));
+  });
 });

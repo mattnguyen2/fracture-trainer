@@ -4,6 +4,12 @@ shares its row with the still picture rendered from it.
 Verify exact license/version on the live file page; record date accessed.
 Inspect for identifiers (name/date/accession/face/tattoo/logo); strip EXIF.
 
+**Classification reviewer cell.** Once a pack has more than 3 cases, or offers "No fracture visible", every film in it
+(older cases included) needs two readers who read it separately, split by a semicolon: `Name, role; Name, role`.
+One role must be radiologist, orthopaedic surgeon or senior resident, written in those words. No "TBD". A role alone is
+fine if the reader does not want to be named. Example: `Reader A, radiologist; Reader B, medical student`. The validator
+checks that the record exists, not that the reading is right.
+
 | attributionId | App file | Title / description | Author / contributor | Source URL | License (name + version) | License URL | Changes made | Classification reviewer | Date verified |
 |---|---|---|---|---|---|---|---|---|---|
 | attr-0001 | /images/example.webp | EXAMPLE — replace | Author Name | https://example.org/file | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | Cropped, contrast adjusted, arrows added on reveal overlay only | Mathew / faculty TBD | YYYY-MM-DD |

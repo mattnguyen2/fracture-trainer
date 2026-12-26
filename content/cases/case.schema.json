@@ -36,11 +36,11 @@
         "options": {
           "type": "array",
           "minItems": 4,
-          "maxItems": 4,
+          "maxItems": 5,
           "uniqueItems": true,
           "items": { "$ref": "#/definitions/nonEmpty" }
         },
-        "correctIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "correctIndex": { "description": "Upper bound is the option count, checked in src/lib/validateCases.ts.", "type": "integer", "minimum": 0 },
         "explanation": { "$ref": "#/definitions/nonEmpty" }
       }
     },
@@ -101,9 +101,9 @@
           "minItems": 3,
           "maxItems": 3,
           "items": [
-            { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "locate" } } }] },
+            { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "locate" }, "options": { "type": "array", "maxItems": 4 } } }] },
             { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "classify" } } }] },
-            { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "decide" } } }] }
+            { "allOf": [{ "$ref": "#/definitions/question" }, { "type": "object", "properties": { "kind": { "const": "decide" }, "options": { "type": "array", "maxItems": 4 } } }] }
           ]
         },
         "reveal": {
@@ -207,6 +207,10 @@
         "options": { "type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/definitions/nonEmpty" } },
         "correctIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
         "explanation": { "$ref": "#/definitions/nonEmpty" },
+        "sameAnswerReason": {
+          "description": "Marks a deliberate same-answer pair and says why the setting does not change the answer. The key must then be the standard Q3 key word for word.",
+          "$ref": "#/definitions/nonEmpty"
+        },
         "fieldNotes": {
           "type": "object",
           "additionalProperties": false,

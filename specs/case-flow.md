@@ -5,6 +5,9 @@ Version 0.3 — Dec 19, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse =
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
 Validate at build time (Vitest schema test): required fields present,
 exactly one correct option per question, image attribution present.
+Classify has 4 or 5 options; Locate, Decide and the rural question have 4.
+Packs that offer "No fracture visible" follow extra rules
+(src/lib/validateCases.ts, packRuleErrors; none ship yet).
 
 ```jsonc
 {
@@ -76,6 +79,7 @@ specs/underserved-field-setting.md Phase 1): the same patient in a
 resource-limited setting. Fields: `setting` (one line), `constraints`
 (explicit tags such as no-orthopedics, transfer-delay, imaging-is-a-trip),
 `stem`, four `options`, `correctIndex` (the key), `explanation`,
+optional `sameAnswerReason` (below),
 `fieldNotes` { changes, unchanged, evidence, evidenceSource (index into
 sources), transferTrigger }, `evidenceGrade` A-D (as graded in
 specs/underserved-ortho-research.md), and `sources`, each with a PMID or
@@ -84,13 +88,18 @@ out-of-range evidenceSource, or a cosmetic key: the field key, options or
 explanation copying or rewording the standard Q3 (src/lib/field.ts,
 cosmeticReasons).
 
+Same-answer pairs: when the setting truly does not change the answer, set
+`sameAnswerReason` to one sentence saying why. The field key must then be
+the standard key word for word. Copied option sets and explanations are
+still rejected, and the reason cannot repeat either explanation.
+
 ## 2. Case screen flow (Learn mode, the core loop)
 States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
 1. FILM: X-ray fills width; pinch zoom + pan; brightness/contrast sliders
    (CSS filters); history card above; view switcher if multiple views.
    "Begin questions" button. No timer in Learn mode.
 2. Q1/Q2/Q3: one question per screen, film stays visible (shrinks to top
-   half on phone). Four options, large tap targets. Selecting locks the
+   half on phone). Four options (Classify may have five), large tap targets. Selecting locks the
    answer, shows correct/incorrect + one-line explanation, then Continue.
    No going back (retrieval practice; changing answers teaches guessing).
 3. REVEAL: annotated film (annotation pins toggleable), then the teaching
@@ -110,7 +119,8 @@ version is coming. The mode is fixed when "Begin questions" is tapped.
   setting line (fixed order). One confidence tap after Q3b. The REVEAL adds
   a contrast line (same injury, different setting, different right answer:
   both keys and why, built from the variant's first "what changes"
-  sentence) and the Field notes card.
+  sentence) and the Field notes card. A same-answer pair says "same right
+  answer", the shared key, and its `sameAnswerReason` instead.
 - Field: Q1, Q2, then the field decide question in place of Q3; the REVEAL
   adds the Field notes card.
 Scheduling uses the weaker of the two decide results in Paired, so a miss on

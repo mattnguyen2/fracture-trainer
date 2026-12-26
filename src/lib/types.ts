@@ -123,6 +123,8 @@ export interface FieldVariant {
   /** The key: index into options in authored order. */
   correctIndex: number;
   explanation: string;
+  /** Set only on a same-answer pair: why the setting does not change the answer. The key is then the standard key word for word. */
+  sameAnswerReason?: string;
   fieldNotes: {
     changes: string;
     unchanged: string;
