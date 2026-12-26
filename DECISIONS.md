@@ -228,3 +228,10 @@ Dated one-line decision log. Newest at the bottom.
   - The m components, LazyMotion and domAnimation from Phase 1 are gone too. With them the animation code was about 45 kB gz, over the 40 kB ceiling. Everything now goes through one helper in src/lib/motion.ts on motion/mini (the browser's own animation engine), plus Motion's value driver for film zoom and score count-up. The whole animation chunk is 18.4 kB gz, was 65.6, and every page loads about 46.5 kB gz less script.
   - Lengths, distances and springs are unchanged. The larger moves' curves are now tokens (EASE in motionTokens.ts), matched to the GSAP ones.
   - Next case and Next pair come in from the right like the next question (24 px, 220 ms). Previous case comes in from the left. The browser's own back button between two cases still slides from the right.
+- 2026-12-25: Skull stage 5, decided by Mathew:
+  - It was finished on design-unslop-polish, not preview-own-ankle. design-unslop-polish holds everything on preview-own-ankle plus 13 commits.
+  - Checkpoint 4 accepted. Tier C for the whole bone: ethmoid, both lacrimals, both inferior conchae, vomer. Tier C for edges only: both palatines.
+  - Thin walls the scan loses are drawn 1 mm thick and documented. Their thickness is never taught.
+  - The skull has its own mesh check, which allows separate styloids and recorded tunnels. The standard check is unchanged.
+  - Known flaws are frozen in and listed in the provenance file: a hole in the left orbit's inner wall, slits in both orbit floors, a partly missing front wall of the left sphenoid sinus, a 3 mm flake missing from the right palatine, and small holes in thin walls, mostly ethmoid and sphenoid.
+  - Triangle cap: the master is frozen at 120,970 with no decimation, `own-skull.d5f8e5aac8.glb`, 564 KB compressed. An app copy of 80,000 triangles, about 389 KB, is made later, after the frame rate test on two phones. The 40,000 limit on opening holds until then. Settles "the skull's triangle cap is decided at its freeze checkpoint" (2026-12-24).

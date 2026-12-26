@@ -10,7 +10,7 @@ Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6
 ## 1. In short
 
 1. **One frame fix covers nine of the eleven frozen files.** Arm and hand are not the only ones carrying the stored move: pelvis, thigh, leg and foot carry the same one. Undo it on all of them together, or the arm fits the ribs and the pelvis does not.
-2. **Two levels of detail.** A light body (35,000 triangles, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull.
+2. **Two levels of detail.** A light body (35,000 triangles, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull, whose master adds 120,970.
 3. **The male spine does not fit the female body.** It is shown as a labelled ghost in her trunk, never as a joined part.
 4. **Tier C bones stay visible but are never asked, offered or marked as an answer.** Bones with one doubtful joint edge can be named, but that edge is never asked about.
 5. **Ankle first,** in the viewer we already have. The body view comes after it.
@@ -31,7 +31,7 @@ Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6
 | own-ribs-sternum | 14 | 56,400 | 265 KB | Female |
 | own-spine | 24 | 76,000 | 386 KB | **Male** |
 | **Total** | **111** | **399,388** | **1.9 MB** | |
-| own-skull | Not frozen | 107,400 set in `skull.json` today | Unknown | Female |
+| own-skull (`d5f8e5aac8`, master, not in the total) | 25 | 120,970 | 564 KB | Female |
 
 **Four bones are in two files.** The body uses each bone once, which leaves 107 bones and 379,388 triangles:
 
@@ -117,7 +117,7 @@ She also has six lumbar vertebrae, and he has five.
 | Body view and every female region | "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average." |
 | Spine region | "Donor: one man, 38 (Visible Human Male). Not the same person as the other regions." |
 | Talus, calcaneus, cuboid, medial cuneiform | "Donor variant: larger than published averages", with z-scores on the evidence sheet |
-| Skull | "Donor variant: this is one 59-year-old woman's skull, not a typical young skull", plus its findings, such as missing teeth |
+| Skull | "Donor variant: this is one 59-year-old woman's skull, not a typical young skull", plus its findings: no upper teeth, 7 lower teeth, and a foramen spinosum that opens sideways on both sides (a wall too thin for the scan cannot be ruled out) |
 | Tier C bones | "Explore only", plus the reason in one sentence |
 | Bones with one Tier C joint edge | "One joint edge is uncertain", plus which one |
 | Every own bone | "Source-checked · Not expert-reviewed", linked to the evidence sheet |
@@ -134,7 +134,8 @@ She also has six lumbar vertebrae, and he has five.
 | T5, T6, rib 11 | Accepted, whole bone (2026-12-24) | Out |
 | Third and fourth toes, middle and distal phalanges (4 bones) | Accepted, whole bone (2026-12-24). The scan shows no gap, so they may be fused | Out |
 | Trapezoid, metacarpal 2, little finger middle and distal phalanges | Accepted for **one joint surface** each | **In** for naming and finding the whole bone. Out of any question about that joint edge |
-| Skull bones | None recorded yet | Set at the freeze |
+| Ethmoid, both lacrimals, both inferior conchae, vomer | Accepted, whole bone (2026-12-25) | Out |
+| Both palatines | Accepted for their **edges** only (2026-12-25) | **In** for naming and finding the whole bone. Out of any question about an edge |
 
 - **Take tiers from the region JSON, not the provenance files.** Those are frozen and still say "Proposed" for T5, T6, rib 11 and the four toe bones.
 - **Never a question, an answer option or a wrong-answer choice.** One shared check, `inGames(structure)`: not unreviewed and not Tier C as a whole bone. `nameOptions`, `validateRegion` and the tap handler all use it.
@@ -198,7 +199,7 @@ At 390 px the whole skeleton is about 500 px tall, so a rib is roughly 7 px from
 | Wrist and hand | own-wrist-hand | 70,394 | 362 KB | scaphoid |
 | Spine | own-spine | 76,000 | 386 KB | None |
 | Ribs and sternum | own-ribs-sternum | 56,400 | 265 KB | None |
-| Skull | own-skull, when frozen | Decided at its freeze (80,000 placeholder) | 400 KB placeholder | None |
+| Skull | App copy of own-skull, not made yet | 80,000 target | About 389 KB [trial] | None |
 
 `salter-harris` gets no button: our donor is an adult, with no growth plates.
 
@@ -236,7 +237,8 @@ Everything saved comes to about 2.9 MB: 1.9 MB of detail, up to 0.4 MB of skull,
 Five own regions pass today's 40,000 opening limit: ankle, pelvis, hand, ribs and spine. All are under the 80,000 limit for everything switched on. That lower limit left room for layers these files do not have. **So a bones-only region may open at up to 80,000, on one condition: it passes the frame rate test below on both phones** (decided 2026-12-24). Until it passes, the region does not ship over 40,000.
 If it fails, simplify the app copy within 0.5 mm for hand and foot and 1 mm elsewhere. Never touch the frozen file.
 
-The skull is set to 107,400 today. **Its triangle cap is decided at the skull's freeze checkpoint,** not here. The 80,000 in section 7 is a placeholder until then.
+**The skull's master is frozen at 120,970 triangles, 564 KB compressed** (decided 2026-12-25). The app never loads it. An app copy of 80,000 triangles, about 389 KB, is made after the frame rate test below. Until that test passes on both phones, the 40,000 opening limit holds and the skull does not ship.
+In the trial copy, bones touched along their joints and the right condylar canal narrowed to 0.9 mm. So the real copy needs the gap step again and a full `skullqa.py` pass. Its thin walls are drawn 1 mm thick; never teach that thickness.
 
 ### iPhone Safari
 
@@ -283,7 +285,7 @@ One phase per session. Each ends with tests, a look at 390 px and a commit. Push
 | **3. Body view, lower half** | Skeleton card, light files, matrix, body to region and back | Phone pass marks met. Title says "Skeleton, lower half" |
 | **4. Arm and chest** | Shoulder, forearm, hand, ribs. First phase where leg and chest frames meet | The three gap checks pass, and the shoulder looks right from four sides |
 | **5. Spine** | Spine region, then the ghost in the body | Label on screen at all times, no body question touches it |
-| **6. Skull** | After the freeze | Triangle cap set at the freeze checkpoint. Frame, size, tiers and donor findings recorded |
+| **6. Skull** | Master frozen 2026-12-25. Waits for the frame rate test | App copy of 80,000 triangles made and passed by `skullqa.py`. Frame checked. Tiers and donor findings shown |
 | **7. Left side** | Mirroring, own plane for the chest | No overlaps. Title becomes "Full skeleton", with the missing bones listed |
 
 - **Stop rule:** if phase 1 misses the phone pass marks, fix that before phase 2. Later regions are larger.
@@ -307,7 +309,7 @@ One phase per session. Each ends with tests, a look at 390 px and a commit. Push
 3. **Trapezoid, metacarpal 2 and the little finger's middle and distal phalanges:** allowed in name-the-bone games, left out of joint-edge questions.
 4. **Third and fourth toes, middle and distal phalanges:** Tier C accepted, out of games.
 5. **Our meshes** stay in the public repo, all rights reserved.
-6. **Skull triangle cap:** decided at its freeze checkpoint.
+6. **Skull triangle cap:** master frozen at 120,970. App copy of 80,000 after the frame rate test.
 
 Nothing here blocks phase 1 any more. Shipping it still needs the phone tests.
 

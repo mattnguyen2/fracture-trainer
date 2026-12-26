@@ -62,6 +62,9 @@ for teaching by Fracturely; no endorsement implied.
   figure credit, third-party flag. Avoid ND for annotated use.
 - MURA: excluded from public app absent Stanford written permission.
 
+## Our own bone models, frozen, not in the app yet
+- `own-skull.d5f8e5aac8.glb`: 25 skull bones made by Mathew Nguyen from NLM Visible Human Female CT and photographs. (c) 2026 Mathew Nguyen, all rights reserved. Courtesy of the U.S. National Library of Medicine. Source: https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/. Does not reflect the most current or accurate data available from NLM.
+
 ## Design and code credits
 - Design polish guided by unslop by Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop
 - Interface icons in src/components/Icon.tsx: shapes from Lucide 1.96.0, https://lucide.dev. The chevrons, check, cross,

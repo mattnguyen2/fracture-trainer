@@ -1,0 +1,1581 @@
+{
+ "file": "own-skull.d5f8e5aac8.glb",
+ "sha256": "d5f8e5aac8080190e2c5d733b4ff1233cb0d2032cdb48ade7cf235f0f20bfae5",
+ "bytes": 2264064,
+ "frozen": "2026-12-25",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1001-1223.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "7214c1a1573e28c3ede6dc593d9ddcf7aa846360affe2e8d3c7c67b1abe2944f",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3",
+  "photographs": {
+   "files": "avf1001-1240, letters abc, .raw.Z",
+   "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+   "manifestSha256": "5273e3f09400433b739cf510004a6be450f4f5dced57a67739d4e4e8556f0fdb",
+   "used": [
+    [
+     1001,
+     1240
+    ]
+   ]
+  }
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "b68df453956ae1e47db4cbefbe28fe3be33e83559b5f04a5650e492533d7ca91",
+   "licence": "MIT"
+  }
+ ],
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "handPlaced": {
+  "seedPoints": 249,
+  "suturePathPoints": 77,
+  "guidePoints": 897,
+  "canalPoints": 94,
+  "spaceSeeds": 55,
+  "faintWallSpots": 4,
+  "cuts": [
+   "occipital/temporal-right: guide occipitomastoid-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "occipital/temporal-left: guide occipitomastoid-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "occipital/temporal-right: guide petro-occipital-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "occipital/temporal-left: guide petro-occipital-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/temporal-right: guide sphenopetrosal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/temporal-left: guide sphenopetrosal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/temporal-right: guide sphenosquamous-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/temporal-left: guide sphenosquamous-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/occipital: guide spheno-occipital, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "front/temporal-right: guide zygomaticotemporal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "front/temporal-left: guide zygomaticotemporal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/front: guide sphenofrontal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/front: guide sphenofrontal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/front: guide sphenozygomatic-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/front: guide sphenozygomatic-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/front: guide sphenoethmoidal, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/front: guide pterygoid-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "sphenoid/front: guide pterygoid-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/zygomatic-right: guide frontozygomatic-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/zygomatic-left: guide frontozygomatic-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/nasal-right: guide frontonasal, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/maxilla-right: guide frontomaxillary-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/maxilla-left: guide frontomaxillary-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "nasal-right/maxilla-right: guide nasomaxillary-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "nasal-left/maxilla-left: guide nasomaxillary-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "nasal-right/nasal-left: guide internasal, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "ethmoid/frontal: guide crista-frontal, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/ethmoid: guide frontoethmoidal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/ethmoid: guide frontoethmoidal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "lacrimal-right/maxilla-right: guide lacrimomaxillary-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "lacrimal-left/maxilla-left: guide lacrimomaxillary-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "lacrimal-right/ethmoid: guide lacrimoethmoidal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "lacrimal-left/ethmoid: guide lacrimoethmoidal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/lacrimal-right: guide frontolacrimal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "frontal/lacrimal-left: guide frontolacrimal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "ethmoid/maxilla-right: guide ethmoidomaxillary-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "ethmoid/maxilla-left: guide ethmoidomaxillary-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "concha-right/maxilla-right: guide conchomaxillary-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "concha-left/maxilla-left: guide conchomaxillary-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "concha-right/ethmoid: guide conchoethmoidal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "concha-left/ethmoid: guide conchoethmoidal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "vomer/ethmoid: guide vomeroethmoidal, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "vomer/maxilla-right: guide vomer-palate, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "maxilla-right/maxilla-left: guide intermaxillary, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "palatine-right/palatine-left: guide interpalatine, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "palatine-right/maxilla-right: guide palatomaxillary-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "palatine-left/maxilla-left: guide palatomaxillary-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "palatine-right/ethmoid: guide palatoethmoidal-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "palatine-left/ethmoid: guide palatoethmoidal-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "zygomatic-right/maxilla-right: guide zygomaticomaxillary-right, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "zygomatic-left/maxilla-left: guide zygomaticomaxillary-left, set by hand on the CT, then moved to the dark line where the CT shows one",
+   "parietals: traced between hand-named points on the vault along the darkest line of CT and photographs"
+  ]
+ },
+ "donorVariant": {
+  "label": "Donor variant: this is one 59-year-old woman's skull, not a typical young skull",
+  "findings": [
+   "Upper jaw: no teeth seen on the CT",
+   "Lower jaw: exactly 7 teeth left, all at the front, counted on CT slices 1182 to 1188. By position they are the right canine, four incisors, left canine and left first premolar",
+   "The left lower canine has a hole in its crown, open at the front (CT 1182 to 1186). Decay or damage, cannot be told apart",
+   "Left frontal sinus: partly filled on the CT, not air as on the right",
+   "Both maxillary sinuses: a fluid level on the CT. It may have formed after death",
+   "Both foramina spinosa open sideways into the gap between sphenoid and temporal on the CT, instead of being closed rings. A thin wall below the scan's resolution cannot be ruled out",
+   "The left infraorbital canal crosses the maxillary sinus for about 2 mm (CT 1129 to 1131) with no bony wall the CT can show",
+   "The lower part of each styloid process is a separate piece, with no bone on the CT between it and the skull"
+  ],
+  "status": "source-checked, not expert-reviewed",
+  "neverTaught": "Tooth count, sinus contents, the open foramina spinosa and the separate styloids are this donor's. Never teach them as typical.",
+  "short": "No upper teeth. 7 lower teeth. Foramen spinosum opens sideways on both sides; a wall too thin for the scan cannot be ruled out."
+ },
+ "tierC": {
+  "ethmoid": "Tier C for the whole bone, decided by Mathew 2026-12-25: its plates are thinner than the scan can show and most of its edges are drawn.",
+  "lacrimal-right": "Tier C for the whole bone, decided by Mathew 2026-12-25: a paper-thin bone; its edges are drawn.",
+  "lacrimal-left": "Tier C for the whole bone, decided by Mathew 2026-12-25: a paper-thin bone; its edges are drawn.",
+  "concha-right": "Tier C for the whole bone, decided by Mathew 2026-12-25: thin and curled; its joints with the maxilla, palatine and ethmoid are drawn.",
+  "concha-left": "Tier C for the whole bone, decided by Mathew 2026-12-25: thin and curled; its joints with the maxilla, palatine and ethmoid are drawn.",
+  "vomer": "Tier C for the whole bone, decided by Mathew 2026-12-25: a thin plate with an oval hole where the CT shows no bone, a gap in front of up to 4 mm, and drawn edges.",
+  "palatine-right": "Tier C for its edges only, decided by Mathew 2026-12-25: few of its joints show on either source. The body of the bone is not Tier C.",
+  "palatine-left": "Tier C for its edges only, decided by Mathew 2026-12-25: few of its joints show on either source. The body of the bone is not Tier C."
+ },
+ "drawnWalls": {
+  "rule": "Drawn 1 mm thick. The thickness is ours, not the donor's. Never teach it, measure it or ask about it.",
+  "why": "Anatomy needs a wall there and the CT shows it too thin to reach the bone cutoff. Drawn 1 mm thick; the thickness must not be taught. The natural openings of the maxillary sinuses only get what the CT shows.",
+  "walls": {
+   "medial wall of the right orbit": {
+    "mm2": 242,
+    "faintLinePct": 45,
+    "airEdgePct": 42,
+    "drawnNotSeenPct": 13
+   },
+   "medial wall of the left orbit": {
+    "mm2": 233,
+    "faintLinePct": 44,
+    "airEdgePct": 43,
+    "drawnNotSeenPct": 13
+   },
+   "floor of the right orbit": {
+    "mm2": 91,
+    "faintLinePct": 75,
+    "airEdgePct": 25,
+    "drawnNotSeenPct": 0
+   },
+   "floor of the left orbit": {
+    "mm2": 155,
+    "faintLinePct": 53,
+    "airEdgePct": 47,
+    "drawnNotSeenPct": 0
+   },
+   "roof of the nose": {
+    "mm2": 397,
+    "faintLinePct": 52,
+    "airEdgePct": 39,
+    "drawnNotSeenPct": 10
+   },
+   "outer walls of the right maxillary sinus": {
+    "mm2": 66,
+    "faintLinePct": 81,
+    "airEdgePct": 19,
+    "drawnNotSeenPct": 0
+   },
+   "outer walls of the left maxillary sinus": {
+    "mm2": 386,
+    "faintLinePct": 73,
+    "airEdgePct": 27,
+    "drawnNotSeenPct": 0
+   },
+   "nose wall of the right maxillary sinus": {
+    "mm2": 172,
+    "faintLinePct": 52,
+    "airEdgePct": 48,
+    "drawnNotSeenPct": 0
+   },
+   "nose wall of the left maxillary sinus": {
+    "mm2": 428,
+    "faintLinePct": 80,
+    "airEdgePct": 20,
+    "drawnNotSeenPct": 0
+   },
+   "greater wing, back wall of the right orbit": {
+    "mm3": 16,
+    "faintLinePct": 100
+   },
+   "greater wing, back wall of the left orbit": {
+    "mm3": 12,
+    "faintLinePct": 100
+   },
+   "roof of the right orbit": {
+    "mm3": 29,
+    "faintLinePct": 100
+   },
+   "roof of the left orbit": {
+    "mm3": 20,
+    "faintLinePct": 100
+   }
+  }
+ },
+ "canals": {
+  "likeCt": "Cut to the CT's own edge in stage 5: condylar right, hypoglossal right, foramen spinosum right and left, infraorbital right and left.",
+  "spinosumCutoff": "400 HU instead of 250: the canal is about 1 mm wide between walls of 1000 to 1600 HU, so blur lifts its middle to 160 to 350 HU.",
+  "infraorbital": "About 0.6 mm (right) and 0.7 mm (left) at the narrowest, as on the CT at 250 HU. The real canals are wider than the scan can show. Never teach the width.",
+  "tunnels": "The shape list counts every tunnel through each bone. Only the named openings are checked as anatomy. The rest, most of them in ethmoid, sphenoid and maxillae, are holes in walls too thin for the scan. Never teach them."
+ },
+ "knownFlaws": [
+  "Left orbit: a hole of a few mm in the inner wall",
+  "Both orbit floors: small slits",
+  "Left sphenoid sinus: the front wall is only partly there",
+  "Right palatine: a thin flake of about 3 mm is missing",
+  "Many small holes in thin walls, mostly in the ethmoid and sphenoid. They are not anatomy. Never teach them"
+ ],
+ "time": {
+  "totalMinutes": null,
+  "how": "not timed for the whole skull"
+ },
+ "notes": [
+  "All bone surfaces come from the CT. The photographs were used to find the vault sutures and to check outlines.",
+  "Most seams of the face are drawn, not seen: they show no more often than plain bone does by chance. The nasal to maxilla seams show best (38% right, 59% left).",
+  "The spheno-occipital joint is fused in this donor. That cut is wholly drawn.",
+  "Gaps between bones: 0.4 to 0.9 mm in the middle for most joints, wider where thin plates meet (vomer, right lacrimal, right nasal to ethmoid), 4.6 mm at one spot between right palatine and ethmoid.",
+  "Mastoid air cells and marrow are filled. The full surface keeps a stray string of cells in the right mastoid (CT 1115 to 1126); the finished surface fills it, which is why its largest simplification error reads 8.3 mm.",
+  "Pterygoid (vidian) canals are too narrow for the CT to show open and are not built."
+ ],
+ "pose": [
+  "kept exactly where the scanner had it: no turn, no scaling, no mirroring. Only moved to the frozen ribs' origin"
+ ],
+ "bones": [
+  {
+   "id": "parietal-right",
+   "side": "right",
+   "node": "parietal-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "smoothing moved points 0.083 mm on average, 0.22 at most; volume 98.09 to 98.03 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 364040 to 13350 triangles; error 0.042 mm mean, 0.23 for 99 in 100, 0.50 max",
+    "corners put back on their own side of the cut: 584, 0.56 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "parietal-left",
+   "side": "left",
+   "node": "parietal-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "smoothing moved points 0.083 mm on average, 0.25 at most; volume 95.92 to 95.86 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 352052 to 13350 triangles; error 0.041 mm mean, 0.21 for 99 in 100, 0.51 max",
+    "corners put back on their own side of the cut: 633, 0.98 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "occipital",
+   "side": "midline",
+   "node": "occipital",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 12, 6 mm3, largest 4",
+    "smoothing moved points 0.088 mm on average, 0.22 at most; volume 100.05 to 99.98 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 132",
+    "simplified 430910 to 9004 triangles; error 0.084 mm mean, 0.38 for 99 in 100, 1.76 max",
+    "corners put back on their own side of the cut: 392, 0.65 mm at most; triangles still short of it: 0",
+    "corners put back on their own side of the cut: 410, 0.58 mm at most; triangles still short of it: 0",
+    "simplified again with 215 points held still: crossings left 0, 9004 triangles; error 0.091 mm mean, 0.42 for 99 in 100, 1.79 max"
+   ]
+  },
+  {
+   "id": "temporal-right",
+   "side": "right",
+   "node": "temporal-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 10, 7 mm3, largest 4",
+    "smoothing moved points 0.084 mm on average, 0.24 at most; volume 44.78 to 44.74 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 42",
+    "simplified 187722 to 12746 triangles; error 0.107 mm mean, 2.94 for 99 in 100, 8.32 max",
+    "corners put back on their own side of the cut: 247, 0.47 mm at most; triangles still short of it: 0",
+    "lower styloid process added as its own piece: 300 triangles, 14.2 mm tall"
+   ]
+  },
+  {
+   "id": "temporal-left",
+   "side": "left",
+   "node": "temporal-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 2, 0 mm3, largest 0",
+    "smoothing moved points 0.082 mm on average, 0.22 at most; volume 44.84 to 44.81 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 298",
+    "simplified 182296 to 13012 triangles; error 0.051 mm mean, 0.23 for 99 in 100, 2.65 max",
+    "corners put back on their own side of the cut: 217, 0.33 mm at most; triangles still short of it: 0",
+    "lower styloid process added as its own piece: 300 triangles, 11.4 mm tall"
+   ]
+  },
+  {
+   "id": "sphenoid",
+   "side": "midline",
+   "node": "sphenoid",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 13, 5 mm3, largest 1",
+    "smoothing moved points 0.086 mm on average, 0.23 at most; volume 30.36 to 30.32 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 199",
+    "simplified 242800 to 13886 triangles; error 0.086 mm mean, 0.34 for 99 in 100, 3.62 max",
+    "corners put back on their own side of the cut: 313, 0.32 mm at most; triangles still short of it: 0",
+    "corners put back on their own side of the cut: 315, 0.40 mm at most; triangles still short of it: 0",
+    "simplified again with 169 points held still: crossings left 0, 13884 triangles; error 0.088 mm mean, 0.35 for 99 in 100, 3.62 max"
+   ]
+  },
+  {
+   "id": "frontal",
+   "side": "midline",
+   "node": "frontal",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 18, 3 mm3, largest 1",
+    "smoothing moved points 0.086 mm on average, 0.27 at most; volume 100.99 to 100.91 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 183",
+    "simplified 468380 to 5944 triangles; error 0.107 mm mean, 0.55 for 99 in 100, 1.24 max",
+    "corners put back on their own side of the cut: 312, 0.94 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "zygomatic-right",
+   "side": "right",
+   "node": "zygomatic-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 2, 0 mm3, largest 0",
+    "smoothing moved points 0.084 mm on average, 0.22 at most; volume 5.17 to 5.16 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 35084 to 1000 triangles; error 0.089 mm mean, 0.36 for 99 in 100, 0.70 max",
+    "corners put back on their own side of the cut: 45, 0.13 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "zygomatic-left",
+   "side": "left",
+   "node": "zygomatic-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 2, 0 mm3, largest 0",
+    "smoothing moved points 0.082 mm on average, 0.21 at most; volume 4.78 to 4.77 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 32904 to 1000 triangles; error 0.087 mm mean, 0.37 for 99 in 100, 0.80 max",
+    "corners put back on their own side of the cut: 52, 0.23 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "nasal-right",
+   "side": "right",
+   "node": "nasal-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 0, 0 mm3, largest 0",
+    "smoothing moved points 0.088 mm on average, 0.23 at most; volume 0.40 to 0.40 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 6088 to 260 triangles; error 0.097 mm mean, 0.41 for 99 in 100, 0.53 max",
+    "corners put back on their own side of the cut: 4, 0.19 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "nasal-left",
+   "side": "left",
+   "node": "nasal-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 0, 0 mm3, largest 0",
+    "smoothing moved points 0.085 mm on average, 0.21 at most; volume 0.39 to 0.39 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 4",
+    "simplified 5848 to 258 triangles; error 0.101 mm mean, 0.39 for 99 in 100, 0.52 max",
+    "corners put back on their own side of the cut: 11, 0.07 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "maxilla-right",
+   "side": "right",
+   "node": "maxilla-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 6, 2 mm3, largest 1",
+    "smoothing moved points 0.082 mm on average, 0.25 at most; volume 12.10 to 12.08 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 325",
+    "simplified 148220 to 3604 triangles; error 0.128 mm mean, 0.52 for 99 in 100, 1.34 max",
+    "corners put back on their own side of the cut: 171, 1.12 mm at most; triangles still short of it: 0",
+    "simplified again with 164 points held still: crossings left 0, 3582 triangles; error 0.139 mm mean, 0.57 for 99 in 100, 1.45 max"
+   ]
+  },
+  {
+   "id": "maxilla-left",
+   "side": "left",
+   "node": "maxilla-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 11, 2 mm3, largest 0",
+    "smoothing moved points 0.084 mm on average, 0.25 at most; volume 11.23 to 11.21 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 509",
+    "simplified 143162 to 4156 triangles; error 0.117 mm mean, 0.48 for 99 in 100, 1.50 max",
+    "full surface, faces of thin walls crossing: 35 pairs, 0 after putting 39 points back where the scan has them",
+    "corners put back on their own side of the cut: 177, 0.62 mm at most; triangles still short of it: 0",
+    "simplified again with 61 points held still: crossings left 0, 4154 triangles; error 0.126 mm mean, 0.51 for 99 in 100, 1.50 max"
+   ]
+  },
+  {
+   "id": "lacrimal-right",
+   "side": "right",
+   "node": "lacrimal-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 1, 0 mm3, largest 0",
+    "smoothing moved points 0.086 mm on average, 0.26 at most; volume 0.10 to 0.10 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 2260 to 220 triangles; error 0.098 mm mean, 0.35 for 99 in 100, 0.46 max",
+    "corners put back on their own side of the cut: 5, 0.46 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "lacrimal-left",
+   "side": "left",
+   "node": "lacrimal-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 2, 1 mm3, largest 0",
+    "smoothing moved points 0.091 mm on average, 0.23 at most; volume 0.11 to 0.11 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 6",
+    "simplified 2462 to 232 triangles; error 0.108 mm mean, 0.36 for 99 in 100, 0.54 max",
+    "corners put back on their own side of the cut: 0, 0.00 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "palatine-right",
+   "side": "right",
+   "node": "palatine-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 11, 54 mm3, largest 30",
+    "smoothing moved points 0.086 mm on average, 0.22 at most; volume 2.41 to 2.40 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 115",
+    "simplified 30220 to 1190 triangles; error 0.145 mm mean, 0.83 for 99 in 100, 3.04 max",
+    "corners put back on their own side of the cut: 72, 0.38 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "palatine-left",
+   "side": "left",
+   "node": "palatine-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 5, 7 mm3, largest 6",
+    "smoothing moved points 0.082 mm on average, 0.23 at most; volume 2.24 to 2.23 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 238",
+    "simplified 28588 to 1216 triangles; error 0.121 mm mean, 0.47 for 99 in 100, 0.73 max",
+    "corners put back on their own side of the cut: 91, 0.36 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "concha-right",
+   "side": "right",
+   "node": "concha-right",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 1, 15 mm3, largest 15",
+    "smoothing moved points 0.091 mm on average, 0.22 at most; volume 0.75 to 0.75 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 107",
+    "simplified 11304 to 704 triangles; error 0.076 mm mean, 0.34 for 99 in 100, 0.66 max",
+    "corners put back on their own side of the cut: 4, 0.03 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "concha-left",
+   "side": "left",
+   "node": "concha-left",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 4, 53 mm3, largest 46",
+    "smoothing moved points 0.091 mm on average, 0.22 at most; volume 0.53 to 0.53 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 8488 to 700 triangles; error 0.070 mm mean, 0.26 for 99 in 100, 0.59 max",
+    "corners put back on their own side of the cut: 4, 0.02 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "vomer",
+   "side": "midline",
+   "node": "vomer",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 10, 1 mm3, largest 0",
+    "smoothing moved points 0.084 mm on average, 0.23 at most; volume 1.42 to 1.42 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 6",
+    "simplified 20428 to 904 triangles; error 0.152 mm mean, 0.59 for 99 in 100, 0.81 max",
+    "corners put back on their own side of the cut: 28, 0.13 mm at most; triangles still short of it: 0"
+   ]
+  },
+  {
+   "id": "ethmoid",
+   "side": "midline",
+   "node": "ethmoid",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "8168f419ce24394d",
+   "repairs": [
+    "loose bits left out: 40, 27 mm3, largest 10",
+    "smoothing moved points 0.091 mm on average, 0.28 at most; volume 7.56 to 7.55 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 614",
+    "simplified 132512 to 6346 triangles; error 0.137 mm mean, 0.56 for 99 in 100, 1.91 max",
+    "full surface, faces of thin walls crossing: 18 pairs, 0 after putting 26 points back where the scan has them",
+    "corners put back on their own side of the cut: 112, 0.51 mm at most; triangles still short of it: 0",
+    "corners put back on their own side of the cut: 111, 0.51 mm at most; triangles still short of it: 0",
+    "corners put back on their own side of the cut: 120, 1.47 mm at most; triangles still short of it: 0",
+    "corners put back on their own side of the cut: 128, 0.51 mm at most; triangles still short of it: 0",
+    "corners put back on their own side of the cut: 125, 0.43 mm at most; triangles still short of it: 0",
+    "simplified again with 587 points held still: crossings left 0, 6260 triangles; error 0.154 mm mean, 0.62 for 99 in 100, 1.92 max"
+   ]
+  },
+  {
+   "id": "mandible",
+   "side": "midline",
+   "node": "mandible",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "5c28cfa4df08083d",
+   "repairs": [
+    "sealed spaces filled: 1.47 ml; large air spaces left hollow though sealed: []",
+    "marrow behind thin places filled: 1.34 ml",
+    "marrow filled in slices: 2.51 ml",
+    "loose pieces dropped: 0.000 ml",
+    "walls drawn at about 1 mm because the scan shows them thinner: 0.00 ml",
+    "stepped back beside touching neighbours: 0.01 ml",
+    "smoothing moved points 0.083 mm on average, 0.22 at most; volume 50.77 to 50.74 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 202472 to 14000 triangles; error 0.044 mm mean, 0.19 for 99 in 100, 0.41 max"
+   ]
+  },
+  {
+   "id": "hyoid-body",
+   "side": "midline",
+   "node": "hyoid-body",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "81681e7631b797a8",
+   "repairs": [
+    "sealed spaces filled: 0.00 ml; large air spaces left hollow though sealed: []",
+    "marrow behind thin places filled: 0.00 ml",
+    "marrow filled in slices: 0.07 ml",
+    "loose pieces dropped: 0.000 ml",
+    "walls drawn at about 1 mm because the scan shows them thinner: 0.00 ml",
+    "stepped back beside touching neighbours: 0.00 ml",
+    "smoothing moved points 0.086 mm on average, 0.20 at most; volume 0.79 to 0.79 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 7736 to 1600 triangles; error 0.027 mm mean, 0.13 for 99 in 100, 0.19 max"
+   ]
+  },
+  {
+   "id": "hyoid-right-horn",
+   "side": "right",
+   "node": "hyoid-right-horn",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "110905d0b6b42089",
+   "repairs": [
+    "sealed spaces filled: 0.00 ml; large air spaces left hollow though sealed: []",
+    "marrow behind thin places filled: 0.00 ml",
+    "marrow filled in slices: 0.03 ml",
+    "loose pieces dropped: 0.000 ml",
+    "walls drawn at about 1 mm because the scan shows them thinner: 0.00 ml",
+    "stepped back beside touching neighbours: 0.00 ml",
+    "smoothing moved points 0.088 mm on average, 0.20 at most; volume 0.24 to 0.24 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 4440 to 900 triangles; error 0.040 mm mean, 0.17 for 99 in 100, 0.22 max"
+   ]
+  },
+  {
+   "id": "hyoid-left-horn",
+   "side": "left",
+   "node": "hyoid-left-horn",
+   "variant": "Visible Human Female (female, 59 years)",
+   "stageKey": "dd141e13b5aa9161",
+   "repairs": [
+    "sealed spaces filled: 0.00 ml; large air spaces left hollow though sealed: []",
+    "marrow behind thin places filled: 0.00 ml",
+    "marrow filled in slices: 0.03 ml",
+    "loose pieces dropped: 0.000 ml",
+    "walls drawn at about 1 mm because the scan shows them thinner: 0.00 ml",
+    "stepped back beside touching neighbours: 0.00 ml",
+    "smoothing moved points 0.085 mm on average, 0.20 at most; volume 0.24 to 0.24 ml",
+    "places where simplifying pinched two walls together, parted again by 0.04 mm: 0",
+    "simplified 4172 to 900 triangles; error 0.037 mm mean, 0.17 for 99 in 100, 0.27 max"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "parietal-right": {
+    "triangles": 13350,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 97.53,
+    "partsMl": [
+     97.53
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.5
+   },
+   "parietal-left": {
+    "triangles": 13350,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 95.34,
+    "partsMl": [
+     95.34
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.511
+   },
+   "occipital": {
+    "triangles": 9004,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -12,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 99.03,
+    "partsMl": [
+     99.03
+    ],
+    "tunnels": 7,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 1.792
+   },
+   "temporal-right": {
+    "triangles": 13046,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 2,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 44.72,
+    "partsMl": [
+     44.66,
+     0.06
+    ],
+    "tunnels": 1,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 8.316
+   },
+   "temporal-left": {
+    "triangles": 13312,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 2,
+    "euler": -6,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 44.71,
+    "partsMl": [
+     44.66,
+     0.05
+    ],
+    "tunnels": 5,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 2.646
+   },
+   "sphenoid": {
+    "triangles": 13884,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -60,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 30.16,
+    "partsMl": [
+     30.16
+    ],
+    "tunnels": 31,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 3.623
+   },
+   "frontal": {
+    "triangles": 5944,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -10,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 100.28,
+    "partsMl": [
+     100.28
+    ],
+    "tunnels": 6,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 1.241
+   },
+   "zygomatic-right": {
+    "triangles": 1000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 5.05,
+    "partsMl": [
+     5.05
+    ],
+    "tunnels": 1,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.698
+   },
+   "zygomatic-left": {
+    "triangles": 1000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 4.66,
+    "partsMl": [
+     4.66
+    ],
+    "tunnels": 1,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.795
+   },
+   "nasal-right": {
+    "triangles": 260,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.37,
+    "partsMl": [
+     0.37
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.529
+   },
+   "nasal-left": {
+    "triangles": 258,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.36,
+    "partsMl": [
+     0.36
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.517
+   },
+   "maxilla-right": {
+    "triangles": 3582,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -30,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 11.89,
+    "partsMl": [
+     11.89
+    ],
+    "tunnels": 16,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 1.45
+   },
+   "maxilla-left": {
+    "triangles": 4154,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -16,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 11.13,
+    "partsMl": [
+     11.13
+    ],
+    "tunnels": 9,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 1.501
+   },
+   "lacrimal-right": {
+    "triangles": 220,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.09,
+    "partsMl": [
+     0.09
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.464
+   },
+   "lacrimal-left": {
+    "triangles": 232,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.1,
+    "partsMl": [
+     0.1
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.537
+   },
+   "palatine-right": {
+    "triangles": 1190,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.29,
+    "partsMl": [
+     2.29
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 3.045
+   },
+   "palatine-left": {
+    "triangles": 1216,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 2.15,
+    "partsMl": [
+     2.15
+    ],
+    "tunnels": 2,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.733
+   },
+   "concha-right": {
+    "triangles": 704,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.73,
+    "partsMl": [
+     0.73
+    ],
+    "tunnels": 1,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.661
+   },
+   "concha-left": {
+    "triangles": 700,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.51,
+    "partsMl": [
+     0.51
+    ],
+    "tunnels": 1,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.589
+   },
+   "vomer": {
+    "triangles": 904,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 1.32,
+    "partsMl": [
+     1.32
+    ],
+    "tunnels": 2,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.808
+   },
+   "ethmoid": {
+    "triangles": 6260,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -114,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 7.17,
+    "partsMl": [
+     7.17
+    ],
+    "tunnels": 58,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 1.915
+   },
+   "mandible": {
+    "triangles": 14000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 50.39,
+    "partsMl": [
+     50.39
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.415
+   },
+   "hyoid-body": {
+    "triangles": 1600,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.78,
+    "partsMl": [
+     0.78
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.194
+   },
+   "hyoid-right-horn": {
+    "triangles": 900,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.23,
+    "partsMl": [
+     0.23
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.217
+   },
+   "hyoid-left-horn": {
+    "triangles": 900,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.23,
+    "partsMl": [
+     0.23
+    ],
+    "tunnels": 0,
+    "selfIntersections": 0,
+    "simplifyMaxMm": 0.274
+   }
+  },
+  "pairs": {
+   "parietal-right/parietal-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.18
+   },
+   "parietal-right/occipital": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.2
+   },
+   "parietal-right/temporal-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.18
+   },
+   "parietal-right/sphenoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.29
+   },
+   "parietal-right/frontal": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.21
+   },
+   "parietal-left/occipital": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.24
+   },
+   "parietal-left/temporal-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.21
+   },
+   "parietal-left/sphenoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.26
+   },
+   "parietal-left/frontal": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.19
+   },
+   "occipital/temporal-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.25
+   },
+   "occipital/temporal-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.22
+   },
+   "occipital/sphenoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.26
+   },
+   "temporal-right/sphenoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.24
+   },
+   "temporal-right/zygomatic-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.28
+   },
+   "temporal-right/mandible": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.66
+   },
+   "temporal-left/sphenoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.21
+   },
+   "temporal-left/zygomatic-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.29
+   },
+   "temporal-left/mandible": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.85
+   },
+   "sphenoid/frontal": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.28
+   },
+   "sphenoid/zygomatic-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.35
+   },
+   "sphenoid/zygomatic-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.37
+   },
+   "sphenoid/maxilla-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.39
+   },
+   "sphenoid/maxilla-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.3
+   },
+   "sphenoid/palatine-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.31
+   },
+   "sphenoid/palatine-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.26
+   },
+   "sphenoid/vomer": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.3
+   },
+   "sphenoid/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.3
+   },
+   "sphenoid/mandible": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 3.43
+   },
+   "frontal/zygomatic-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.37
+   },
+   "frontal/zygomatic-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.33
+   },
+   "frontal/nasal-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.33
+   },
+   "frontal/nasal-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.38
+   },
+   "frontal/maxilla-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.36
+   },
+   "frontal/maxilla-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.41
+   },
+   "frontal/lacrimal-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.8
+   },
+   "frontal/lacrimal-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.92
+   },
+   "frontal/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.34
+   },
+   "zygomatic-right/maxilla-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.3
+   },
+   "zygomatic-left/maxilla-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.27
+   },
+   "nasal-right/nasal-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.32
+   },
+   "nasal-right/maxilla-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.43
+   },
+   "nasal-right/maxilla-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 2.6
+   },
+   "nasal-right/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.69
+   },
+   "nasal-left/maxilla-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 4.31
+   },
+   "nasal-left/maxilla-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.4
+   },
+   "nasal-left/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.32
+   },
+   "maxilla-right/maxilla-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.31
+   },
+   "maxilla-right/lacrimal-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.69
+   },
+   "maxilla-right/palatine-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.29
+   },
+   "maxilla-right/palatine-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 1.47
+   },
+   "maxilla-right/concha-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.28
+   },
+   "maxilla-right/vomer": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.6
+   },
+   "maxilla-right/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.37
+   },
+   "maxilla-left/lacrimal-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.39
+   },
+   "maxilla-left/palatine-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 1.08
+   },
+   "maxilla-left/palatine-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.33
+   },
+   "maxilla-left/concha-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.24
+   },
+   "maxilla-left/vomer": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 1.22
+   },
+   "maxilla-left/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.3
+   },
+   "lacrimal-right/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.34
+   },
+   "lacrimal-left/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.43
+   },
+   "palatine-right/palatine-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.27
+   },
+   "palatine-right/concha-right": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 2.42
+   },
+   "palatine-right/vomer": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 1.62
+   },
+   "palatine-right/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.38
+   },
+   "palatine-left/concha-left": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 1.22
+   },
+   "palatine-left/vomer": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.7
+   },
+   "palatine-left/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.45
+   },
+   "concha-right/vomer": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 2.79
+   },
+   "concha-right/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.56
+   },
+   "concha-left/vomer": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 2.84
+   },
+   "concha-left/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.9
+   },
+   "vomer/ethmoid": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 0.3
+   },
+   "hyoid-body/hyoid-right-horn": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 1.28
+   },
+   "hyoid-body/hyoid-left-horn": {
+    "verticesInside": 0,
+    "trianglesCrossing": 0,
+    "closestMm": 1.07
+   }
+  },
+  "pairsTested": 300,
+  "pairsNote": "all pairs tested; only those closer than 5 mm are listed",
+  "openings": {
+   "hypoglossal-right": {
+    "ct": 3.1,
+    "cutHu": 250,
+    "full": 3.2,
+    "finished": 3.0
+   },
+   "hypoglossal-left": {
+    "ct": 3.6,
+    "cutHu": 250,
+    "full": 3.6,
+    "finished": 3.3
+   },
+   "condylar-right": {
+    "ct": 1.4,
+    "cutHu": 250,
+    "full": 1.5,
+    "finished": 1.0
+   },
+   "optic-right": {
+    "ct": 4.2,
+    "cutHu": 250,
+    "full": 3.4,
+    "finished": 3.0
+   },
+   "optic-left": {
+    "ct": 3.3,
+    "cutHu": 250,
+    "full": 3.3,
+    "finished": 3.1
+   },
+   "rotundum-right": {
+    "ct": 2.9,
+    "cutHu": 250,
+    "full": 2.9,
+    "finished": 3.0
+   },
+   "rotundum-left": {
+    "ct": 1.8,
+    "cutHu": 250,
+    "full": 1.8,
+    "finished": 1.7
+   },
+   "ovale-right": {
+    "ct": 6.1,
+    "cutHu": 250,
+    "full": 5.8,
+    "finished": 5.9
+   },
+   "ovale-left": {
+    "ct": 4.5,
+    "cutHu": 250,
+    "full": 4.4,
+    "finished": 4.4
+   },
+   "spinosum-left": {
+    "ct": 0.9,
+    "cutHu": 400,
+    "full": 1.1,
+    "finished": 1.1
+   },
+   "carotid-right": {
+    "ct": 3.0,
+    "cutHu": 250,
+    "full": 2.9,
+    "finished": 2.7
+   },
+   "carotid-left": {
+    "ct": 3.4,
+    "cutHu": 250,
+    "full": 3.2,
+    "finished": 2.9
+   },
+   "jugular-right": {
+    "ct": 9.9,
+    "cutHu": 250,
+    "full": 9.9,
+    "finished": 9.7
+   },
+   "jugular-left": {
+    "ct": 2.9,
+    "cutHu": 250,
+    "full": 3.0,
+    "finished": 2.9
+   },
+   "ear-canal-right": {
+    "ct": 5.6,
+    "cutHu": 250,
+    "full": 5.8,
+    "finished": 5.7
+   },
+   "ear-canal-left": {
+    "ct": 4.7,
+    "cutHu": 250,
+    "full": 4.8,
+    "finished": 4.8
+   },
+   "spinosum-right": {
+    "ct": 1.4,
+    "cutHu": 400,
+    "full": 1.6,
+    "finished": 1.7
+   },
+   "tear-duct-right": {
+    "ct": 4.2,
+    "cutHu": 250,
+    "full": 3.9,
+    "finished": 3.5
+   },
+   "tear-duct-left": {
+    "ct": 3.7,
+    "cutHu": 250,
+    "full": 3.3,
+    "finished": 2.9
+   },
+   "infraorbital-right": {
+    "ct": 0.6,
+    "cutHu": 250,
+    "full": 0.7,
+    "finished": 0.6
+   },
+   "infraorbital-left": {
+    "ct": 0.7,
+    "cutHu": 250,
+    "full": 0.7,
+    "finished": 0.7
+   },
+   "maxillary-sinus-right": {
+    "ct": 8.7,
+    "cutHu": 250,
+    "full": 13.9,
+    "finished": 14.1
+   },
+   "maxillary-sinus-left": {
+    "ct": 10.0,
+    "cutHu": 250,
+    "full": 15.9,
+    "finished": 15.9
+   }
+  },
+  "side": {
+   "parietalRightIsRight": true,
+   "temporalRightIsRight": true,
+   "zygomaticRightIsRight": true,
+   "nasalRightIsRight": true,
+   "maxillaRightIsRight": true,
+   "lacrimalRightIsRight": true,
+   "palatineRightIsRight": true,
+   "conchaRightIsRight": true,
+   "noseInFrontOfOccipital": true,
+   "jawBelowFrontal": true,
+   "hyoidBelowJaw": true
+  },
+  "triangles": 120970,
+  "size": {
+   "skull, widest side to side": {
+    "mm": 141.5,
+    "published": null,
+    "sd": null,
+    "source": "no reference used; as the head lay in the scanner"
+   },
+   "skull, tallest": {
+    "mm": 160.9,
+    "published": null,
+    "sd": null,
+    "source": "no reference used; as the head lay in the scanner"
+   },
+   "skull, longest front to back": {
+    "mm": 190.4,
+    "published": null,
+    "sd": null,
+    "source": "no reference used; as the head lay in the scanner"
+   }
+  },
+  "sizeNeedsDisposition": [],
+  "fails": []
+ }
+}
