@@ -5,7 +5,7 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 1,
-    "history": "A 70-year-old woman comes to the emergency department 4 hours after tripping on a rug at home and landing on her right shoulder. She did not hit her head. She has osteoporosis, lives alone, manages her own housework, and takes no anticoagulants. The lateral shoulder is swollen and tender, and she holds the arm against her body. The skin is closed. The radial pulse is 2+, sensation over the lateral deltoid is intact, and the deltoid contracts. She can move all her fingers. An AP shoulder radiograph is shown.",
+    "history": "A 48-year-old man comes to the emergency department 4 hours after tripping on a curb and landing on his right shoulder. He did not hit his head. He has no chronic illnesses, lives alone, works at a desk, and takes no anticoagulants. The lateral shoulder is swollen and tender, and he holds the arm against his body. The skin is closed. The radial pulse is 2+, sensation over the lateral deltoid is intact, and the deltoid contracts. He can move all his fingers. An AP shoulder radiograph is shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-001.webp",
       "alt": "AP right shoulder, greater tuberosity fracture line with minimal displacement",
@@ -31,7 +31,7 @@
           "Proximal humerus"
         ],
         "correctIndex": 4,
-        "explanation": "A fracture line separates the greater tuberosity from the humeral head, at the top outer corner of the proximal humerus, where she is tender. The acromion above it and the distal clavicle are whole. The ring beside the glenoid is the coracoid seen end on, not a fracture. The glenoid rim is smooth.",
+        "explanation": "A fracture line separates the greater tuberosity from the humeral head, at the top outer corner of the proximal humerus, where he is tender. The acromion above it and the distal clavicle are whole. The ring beside the glenoid is the coracoid seen end on, not a fracture. The glenoid rim is smooth.",
         "distractors": [
           {
             "option": "Acromion process",
@@ -46,7 +46,7 @@
           {
             "option": "Distal clavicle",
             "error": "Blames the end of the clavicle after a fall on the shoulder",
-            "why": "The distal clavicle is whole, and she is tender over the lateral shoulder below it."
+            "why": "The distal clavicle is whole, and he is tender over the lateral shoulder below it."
           },
           {
             "option": "Glenoid rim",
@@ -101,7 +101,7 @@
           "Sling immobilization with early mobilization"
         ],
         "correctIndex": 4,
-        "explanation": "The fragment has barely moved, so she needs comfort first and motion soon: a sling, then gentle exercises in the first 1 to 2 weeks. Six weeks in a sling without motion waits for union and invites stiffness. Closed reduction with pinning has nothing to reduce. Open fixation is for displaced or unstable patterns. Reverse arthroplasty is considered for displaced fractures that are hard to rebuild, and age with osteoporosis is not a reason by itself.",
+        "explanation": "The fragment has barely moved, so he needs comfort first and motion soon: a sling, then gentle exercises in the first 1 to 2 weeks. Six weeks in a sling without motion waits for union and invites stiffness. Closed reduction with pinning has nothing to reduce. Open fixation is for displaced or unstable patterns, and being younger is not a reason by itself. Reverse arthroplasty is considered for displaced fractures that are hard to rebuild.",
         "distractors": [
           {
             "option": "Closed reduction with percutaneous pinning",
@@ -115,8 +115,8 @@
           },
           {
             "option": "Reverse shoulder arthroplasty",
-            "error": "Treats age and osteoporosis as the indication",
-            "why": "Replacement is considered for displaced patterns that are hard to rebuild. This joint is intact."
+            "error": "Replaces a joint that is intact",
+            "why": "Replacement is considered for displaced patterns that are hard to rebuild. This fragment has barely moved."
           },
           {
             "option": "Sling immobilization for 6 weeks without motion",
@@ -129,14 +129,14 @@
     "reveal": {
       "annotations": [],
       "scienceCard": {
-        "mechanism": "Fall, osteoporotic metaphysis fails.",
+        "mechanism": "Fall directly onto the shoulder.",
         "stability": "Soft-tissue hinge intact, segments in continuity.",
         "bloodSupply": "Head perfusion largely preserved.",
-        "healing": "Metaphyseal bone heals in about 6 weeks.",
+        "healing": "Usually heals in about 6 to 12 weeks.",
         "missRisk": "Axillary nerve injury (deltoid + regimental badge sensation), stiffness."
       },
       "pearl": "Neer counts displaced parts (>1 cm or >45 degrees), never lines.",
-      "attendingTip": "Before you call a tuberosity fracture minimally displaced, get an axillary or Y view, because it slides backward where the AP hides it. Then tell her the day she starts moving, not just the day the sling comes off."
+      "attendingTip": "Before you call a tuberosity fracture minimally displaced, get an axillary or Y view, because it slides backward where the AP hides it. Then tell him the day he starts moving, not just the day the sling comes off."
     },
     "tags": [
       "homogeneous-options"
@@ -153,16 +153,28 @@
       {
         "label": "Handoll et al 2022, interventions for proximal humeral fractures, Cochrane review update (PMID 35727196)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/35727196/"
+      },
+      {
+        "label": "Wiedemann and Schweiberer 1992, closed treatment of humeral head fractures, review in German (union at 6 to 8 weeks, PMID 1594230)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1594230/"
+      },
+      {
+        "label": "York Teaching Hospital, greater tuberosity fracture patient leaflet (healing in 6 to 12 weeks)",
+        "url": "https://www.yorkhospitals.nhs.uk/seecmsfile/?id=6546"
+      },
+      {
+        "label": "Whittington Health, minimally displaced greater tuberosity fracture patient leaflet (healing in 6 to 12 weeks)",
+        "url": "https://www.whittington.nhs.uk/document.ashx?id=15038"
       }
     ],
     "fieldVariant": {
-      "setting": "Commune health station: no physiotherapist, the orthopedic clinic is a 3-hour trip, and she lives alone.",
+      "setting": "Commune health station: no physiotherapist, the orthopedic clinic is a 3-hour trip, and he lives alone.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "Her shoulder needs weeks of rehabilitation, and there is nobody local to supervise it. Which of the following is the most appropriate next step in management?",
+      "stem": "His shoulder needs weeks of rehabilitation, and there is nobody local to supervise it. Which of the following is the most appropriate next step in management?",
       "options": [
         "Home exercises with gentle motion from about 1 week",
         "Sling immobilization for 6 weeks without motion",
@@ -171,9 +183,9 @@
         "Weekly 3-hour trips for supervised physiotherapy"
       ],
       "correctIndex": 0,
-      "explanation": "Teach the exercises before she leaves. In small trials, moving at about 1 week gave better early recovery and less pain than waiting, and home exercises did about as well as supervised physiotherapy. The certainty is low, but nothing favors waiting for a therapist. Six weeks in a sling without motion lets the missing therapist cancel the therapy. Weekly trips are the distance error: they cost her a day and may add little. Unrestricted lifting confuses motion with loading. Transfer for a plate uses surgery to solve a rehabilitation problem.",
+      "explanation": "Teach the exercises before he leaves. In small trials, moving at about 1 week gave better early recovery and less pain than waiting, and home exercises did about as well as supervised physiotherapy. The certainty is low, but nothing favors waiting for a therapist. Six weeks in a sling without motion lets the missing therapist cancel the therapy. Weekly trips are the distance error: they cost him a day and may add little. Unrestricted lifting confuses motion with loading. Transfer for a plate uses surgery to solve a rehabilitation problem.",
       "fieldNotes": {
-        "changes": "No therapist, so you become the therapist: teach the exercises before she leaves and check her motion locally. The trip is for problems, not routine visits.",
+        "changes": "No therapist, so you become the therapist: teach the exercises before he leaves and check his motion locally. The trip is for problems, not routine visits.",
         "unchanged": "Minimally displaced means a sling and early motion, not surgery.",
         "evidence": "A Cochrane review found some evidence that mobilizing at about 1 week gave better recovery and less pain than waiting 3 weeks, and that home exercise instruction did about as well as supervised physiotherapy; the trials were small, and the 2022 update rates the timing evidence very low certainty.",
         "evidenceSource": 0,
@@ -198,12 +210,12 @@
         {
           "option": "Sling immobilization for 6 weeks without motion",
           "error": "Lets the missing therapist cancel the therapy",
-          "why": "It delays the motion she needs, and she can be taught to do it herself."
+          "why": "It delays the motion he needs, and he can be taught to do it himself."
         },
         {
           "option": "Transfer for plate fixation followed by inpatient therapy",
           "error": "Uses surgery to solve a rehabilitation problem",
-          "why": "The fragment has barely moved, and she would still need rehabilitation afterward."
+          "why": "The fragment has barely moved, and he would still need rehabilitation afterward."
         },
         {
           "option": "Unrestricted lifting at home from about 1 week",
@@ -219,8 +231,8 @@
     },
     "lengthTier": "short",
     "keyInfo": [
-      "landing on her right shoulder",
-      "lives alone, manages her own housework",
+      "landing on his right shoulder",
+      "lives alone, works at a desk",
       "the deltoid contracts"
     ]
   },
