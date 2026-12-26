@@ -336,20 +336,21 @@ function step2Schema(base: object): object {
 }
 
 export const LEAD_INS: readonly string[] = [
+  // The five approved for new questions (specs/case-template.md section 3).
+  "Which of the following is the most appropriate next step in management?",
+  "Which of the following is the most likely diagnosis?",
+  "Which of the following is the most appropriate next step in diagnosis?",
+  "Which of the following is the strongest risk factor for this injury?",
+  "Which of the following laboratory findings is most likely in this patient?",
+  // Already used by cases in content/. Do not add wording here without approval.
   "Which structure is fractured?",
   "Which structure is injured?",
   "Which of the following best describes the injury?",
-  "Which of the following best describes the injury shown?",
-  "The radiograph most likely shows a fracture of which structure?",
   MIXED_LOCATE_PROMPT,
   "Which classification best applies?",
   "Which classification best applies to this injury?",
   MIXED_CLASSIFY_PROMPT,
-  "Which of the following is the most likely diagnosis?",
-  "Which of the following is the most appropriate next step in diagnosis?",
-  "Which of the following is the most appropriate next step in management?",
   "Which of the following is the most appropriate immediate next step in management?",
-  "Which of the following is the most appropriate initial management?",
   "Which of the following is the most appropriate definitive management?",
 ];
 

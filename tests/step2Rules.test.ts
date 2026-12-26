@@ -32,7 +32,7 @@ function fixture(id = "new-1"): any {
     keyInfo: ["Mortise and lateral radiographs"],
     image: { src: "/images/new.webp", alt: "Mortise view", views: [], attributionId: "placeholder-do-not-ship" },
     questions: [
-      question("locate", LEAD_INS[0], ["Calcaneus", "Cuboid bone", "Distal fibula", "Distal tibia", "Talar dome"], 2),
+      question("locate", "Which structure is fractured?", ["Calcaneus", "Cuboid bone", "Distal fibula", "Distal tibia", "Talar dome"], 2),
       question("classify", "Which classification best applies?", ["Maisonneuve", "Pilon type", "Weber A", "Weber B", "Weber C"], 3),
       question("decide", "Which of the following is the most appropriate next step in management?",
         ["CT of the foot", "Long leg cast", "Screw fixation", "Stress views", "Walking boot"], 3),
@@ -156,6 +156,38 @@ describe("Step 2 rules", () => {
     const messages = step2Findings("new", [broken((c) => (c.fieldVariant = rural))]).filter((f) => f.rule === "five-options").map((f) => f.message);
     expect(messages).toEqual(["rural has 4 options; needs exactly 5"]);
   });
+});
+
+describe("approved lead-ins", () => {
+  // Spelled out so that adding or rewording a lead-in fails here until it is approved.
+  const APPROVED = [
+    "Which of the following is the most appropriate next step in management?",
+    "Which of the following is the most likely diagnosis?",
+    "Which of the following is the most appropriate next step in diagnosis?",
+    "Which of the following is the strongest risk factor for this injury?",
+    "Which of the following laboratory findings is most likely in this patient?",
+  ];
+  const SHIPPED = [
+    "Which structure is fractured?",
+    "Which structure is injured?",
+    "Which of the following best describes the injury?",
+    "Given the exam, which structure needs the closest look?",
+    "Which classification best applies?",
+    "Which classification best applies to this injury?",
+    "Which classification best fits this film?",
+    "Which of the following is the most appropriate immediate next step in management?",
+    "Which of the following is the most appropriate definitive management?",
+  ];
+  const withPrompt = (prompt: string) => broken((c) => (c.questions[2].prompt = prompt));
+
+  it("the list is exactly the five approved plus the shipped ones", () => expect([...LEAD_INS].sort()).toEqual([...APPROVED, ...SHIPPED].sort()));
+  it.each([...APPROVED, ...SHIPPED])("passes: %s", (prompt) => expect(step2Findings("new", [withPrompt(prompt)])).toEqual([]));
+  it.each([
+    "Which of the following best describes the injury shown?",
+    "The radiograph most likely shows a fracture of which structure?",
+    "Which of the following is the most appropriate initial management?",
+  ])("removed, now blocked: %s", (prompt) =>
+    expect(validatePacks([{ name: "new", data: [withPrompt(prompt)] }], ctx()).join("\n")).toContain("[lead-in-approved]"));
 });
 
 describe("the per-pack flag", () => {

@@ -40,11 +40,11 @@ The brief approves these five:
 2. Which of the following is the most likely diagnosis?
 3. Which of the following is the most appropriate next step in diagnosis?
 4. Which of the following is the strongest risk factor for this injury?
-5. Which of the following laboratory findings is most likely?
+5. Which of the following laboratory findings is most likely in this patient?
 
 Use 1 for Decide and 2 for Classify. Locate keeps "Which structure is fractured?", because it is a film-reading warm-up and no approved lead-in fits it.
 
-The validator's list (`LEAD_INS`) is longer, and it does not have 4 and 5 yet. A case that needs either one must add it there first.
+The validator's list (`LEAD_INS`) holds these five plus the wordings that cases in `content/` already used. Do not write new questions with the older management or diagnosis wordings, and do not add a wording without Mathew's approval.
 
 No EXCEPT, NOT or LEAST. One task per lead-in.
 
