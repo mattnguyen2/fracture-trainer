@@ -1,61 +1,4 @@
 {
- "ghost": {
-  "hidden": [
-   "c1",
-   "c2",
-   "c4"
-  ],
-  "shown": 21,
-  "cuts": {
-   "c1/occipital": {
-    "closestMm": -5.21,
-    "verticesInside": 97,
-    "trianglesCrossing": 142
-   },
-   "c1/mandible": {
-    "closestMm": -4.06,
-    "verticesInside": 174,
-    "trianglesCrossing": 260
-   },
-   "c4/hyoid-right-horn": {
-    "closestMm": -3.83,
-    "verticesInside": 208,
-    "trianglesCrossing": 69
-   },
-   "c2/mandible": {
-    "closestMm": -2.96,
-    "verticesInside": 40,
-    "trianglesCrossing": 68
-   },
-   "c1/temporal-right": {
-    "closestMm": -2.46,
-    "verticesInside": 74,
-    "trianglesCrossing": 143
-   },
-   "c2/temporal-right": {
-    "closestMm": -1.45,
-    "verticesInside": 11,
-    "trianglesCrossing": 21
-   },
-   "c1/sphenoid": {
-    "closestMm": -0.5,
-    "verticesInside": 3,
-    "trianglesCrossing": 19
-   }
-  },
-  "deepestCutRemovedMm": 5.21,
-  "closestLeft": {
-   "c3/hyoid-right-horn": 0.09
-  },
-  "cutsThatStay": {
-   "her own bones": {
-    "places": 20,
-    "deepestMm": 8.11,
-    "at": "l5/sacrum"
-   }
-  },
-  "lightCrossingsWithSkull": {}
- },
  "mirror": {
   "hip": {
    "normal": [
@@ -161,6 +104,187 @@
    }
   }
  },
+ "ghost": {
+  "hidden": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "t1",
+   "t2",
+   "t3",
+   "t4",
+   "t5",
+   "t6",
+   "t7",
+   "t8",
+   "t9",
+   "t10",
+   "t11",
+   "l5"
+  ],
+  "hiddenThoughClear": [
+   "c3"
+  ],
+  "shown": [
+   "c5",
+   "c6",
+   "c7",
+   "t12",
+   "l1",
+   "l2",
+   "l3",
+   "l4"
+  ],
+  "cuts": {
+   "l5/sacrum": {
+    "closestMm": -8.11,
+    "verticesInside": 324,
+    "trianglesCrossing": 356
+   },
+   "t8/rib9": {
+    "closestMm": -8.05,
+    "verticesInside": 486,
+    "trianglesCrossing": 390
+   },
+   "t6/rib7": {
+    "closestMm": -7.74,
+    "verticesInside": 195,
+    "trianglesCrossing": 215
+   },
+   "t9/rib10": {
+    "closestMm": -6.49,
+    "verticesInside": 447,
+    "trianglesCrossing": 402
+   },
+   "t7/rib8": {
+    "closestMm": -6.47,
+    "verticesInside": 316,
+    "trianglesCrossing": 379
+   },
+   "t10/rib11": {
+    "closestMm": -6.22,
+    "verticesInside": 328,
+    "trianglesCrossing": 250
+   },
+   "t3/rib3": {
+    "closestMm": -5.39,
+    "verticesInside": 124,
+    "trianglesCrossing": 143
+   },
+   "c1/occipital": {
+    "closestMm": -5.21,
+    "verticesInside": 97,
+    "trianglesCrossing": 142
+   },
+   "t11/rib12": {
+    "closestMm": -5.14,
+    "verticesInside": 226,
+    "trianglesCrossing": 207
+   },
+   "t2/rib2": {
+    "closestMm": -4.6,
+    "verticesInside": 80,
+    "trianglesCrossing": 116
+   },
+   "t5/rib6": {
+    "closestMm": -4.54,
+    "verticesInside": 129,
+    "trianglesCrossing": 189
+   },
+   "c1/mandible": {
+    "closestMm": -4.06,
+    "verticesInside": 174,
+    "trianglesCrossing": 260
+   },
+   "t4/rib4": {
+    "closestMm": -3.99,
+    "verticesInside": 94,
+    "trianglesCrossing": 140
+   },
+   "c4/hyoid-right-horn": {
+    "closestMm": -3.83,
+    "verticesInside": 208,
+    "trianglesCrossing": 69
+   },
+   "t8/rib8": {
+    "closestMm": -3.82,
+    "verticesInside": 28,
+    "trianglesCrossing": 65
+   },
+   "t7/rib7": {
+    "closestMm": -3.7,
+    "verticesInside": 69,
+    "trianglesCrossing": 119
+   },
+   "t2/rib1": {
+    "closestMm": -3.57,
+    "verticesInside": 103,
+    "trianglesCrossing": 178
+   },
+   "t1/rib1": {
+    "closestMm": -3.12,
+    "verticesInside": 86,
+    "trianglesCrossing": 152
+   },
+   "t5/rib5": {
+    "closestMm": -3.08,
+    "verticesInside": 93,
+    "trianglesCrossing": 202
+   },
+   "t4/rib5": {
+    "closestMm": -2.99,
+    "verticesInside": 37,
+    "trianglesCrossing": 79
+   },
+   "c2/mandible": {
+    "closestMm": -2.96,
+    "verticesInside": 40,
+    "trianglesCrossing": 68
+   },
+   "t6/rib6": {
+    "closestMm": -2.94,
+    "verticesInside": 86,
+    "trianglesCrossing": 182
+   },
+   "c1/temporal-right": {
+    "closestMm": -2.46,
+    "verticesInside": 74,
+    "trianglesCrossing": 143
+   },
+   "c2/temporal-right": {
+    "closestMm": -1.45,
+    "verticesInside": 11,
+    "trianglesCrossing": 21
+   },
+   "t10/rib10": {
+    "closestMm": -0.75,
+    "verticesInside": 5,
+    "trianglesCrossing": 28
+   },
+   "c1/sphenoid": {
+    "closestMm": -0.5,
+    "verticesInside": 3,
+    "trianglesCrossing": 19
+   },
+   "t3/rib4": {
+    "closestMm": -0.22,
+    "verticesInside": 3,
+    "trianglesCrossing": 16
+   }
+  },
+  "deepestCutRemovedMm": 8.11,
+  "deepestCutAt": "l5/sacrum",
+  "closestLeft": {
+   "t12/rib12": 2.3
+  },
+  "gapsMm": {
+   "occipital/c5": 54.51,
+   "c7/t12": 262.04,
+   "l4/sacrum": 8.18
+  },
+  "lightCrossings": {}
+ },
  "overlaps": {
   "pairsTouchingAfterSimplifying": 35,
   "ofThoseFromMirroring": 0,
@@ -259,8 +383,8 @@
    "worstBone": "temporal-right"
   },
   "spine": {
-   "fullTriangles": 66000,
-   "lightTriangles": 4010,
+   "fullTriangles": 26200,
+   "lightTriangles": 1698,
    "meanMm": 0.83,
    "p95Mm": 2.32,
    "maxMm": 6.4,
@@ -351,13 +475,10 @@
    "nonManifoldEdges": 2,
    "misorientedEdges": 4
   },
-  "c3": {
-   "nonManifoldEdges": 3,
-   "misorientedEdges": 6
-  },
   "c5": {
    "nonManifoldEdges": 4,
-   "misorientedEdges": 8
+   "misorientedEdges": 8,
+   "selfIntersections": 4
   },
   "c6": {
    "nonManifoldEdges": 2,
@@ -367,18 +488,6 @@
   "c7": {
    "nonManifoldEdges": 5,
    "misorientedEdges": 10
-  },
-  "t2": {
-   "nonManifoldEdges": 1,
-   "misorientedEdges": 2
-  },
-  "t3": {
-   "nonManifoldEdges": 2,
-   "misorientedEdges": 4
-  },
-  "t7": {
-   "nonManifoldEdges": 1,
-   "misorientedEdges": 2
   },
   "l4": {
    "nonManifoldEdges": 5,
@@ -1098,14 +1207,30 @@
   },
   {
    "name": "spine",
-   "triangles": 4010,
+   "triangles": 1698,
    "target": "spine",
    "opens": "spine",
    "bones": [
-    "c3",
     "c5",
     "c6",
     "c7",
+    "t12",
+    "l1",
+    "l2",
+    "l3",
+    "l4"
+   ],
+   "tierC": [],
+   "tierCEdge": [],
+   "tappable": true,
+   "label": "Male spine, see-through. Vertebrae hidden where they do not fit her body.",
+   "mirrored": false,
+   "ghost": true,
+   "hidden": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
     "t1",
     "t2",
     "t3",
@@ -1117,45 +1242,26 @@
     "t9",
     "t10",
     "t11",
-    "t12",
-    "l1",
-    "l2",
-    "l3",
-    "l4",
     "l5"
-   ],
-   "tierC": [
-    "t5",
-    "t6"
-   ],
-   "tierCEdge": [],
-   "tappable": true,
-   "label": "Male spine, see-through. Top vertebrae hidden where they do not fit.",
-   "mirrored": false,
-   "ghost": true,
-   "hidden": [
-    "c1",
-    "c2",
-    "c4"
    ],
    "donor": "Visible Human Male"
   }
  ],
  "file": {
-  "name": "light-body.15146c503d.glb",
-  "sha256": "15146c503dcaca8f90ead8ee70248ca638f8e9155232d81288ffee8123fc57dd",
-  "bytes": 162884,
+  "name": "light-body.b4f99c2463.glb",
+  "sha256": "b4f99c2463d7f16405013260730a93aa625f257cdb67ac98cc7e355ff43f07f7",
+  "bytes": 152452,
   "drawCalls": 30,
   "meshes": 19,
-  "drawnTriangles": 39908,
-  "packingMovedMm": 0.014
+  "drawnTriangles": 37596,
+  "packingMovedMm": 0.01
  },
  "triangles": {
-  "stored": 26426,
+  "stored": 24114,
   "drawnRightAndMiddle": 22416,
   "drawnMirrored": 13482,
-  "drawnGhost": 4010,
-  "drawn": 39908,
+  "drawnGhost": 1698,
+  "drawn": 37596,
   "limit": 40000
  },
  "boundsMm": {

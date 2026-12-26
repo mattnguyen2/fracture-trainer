@@ -1,6 +1,7 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
 Spec only. Nothing is shipped or changed in the app.
+**Update 2026-12-25, last:** the ghost trim now covers all her bones, so 8 of his 24 vertebrae are left (section 14).
 **Update 2026-12-25, later:** the ghost is trimmed and the light body is built, both outside the app (section 14). How a tap swaps in a detailed region is designed in section 15. **The phone frame rate test is still the shipping gate, and it has not been run.**
 **Update 2026-12-25:** the matrix is confirmed and the whole skeleton is assembled and checked outside the app (section 13). It cannot ship yet: the blockers are listed there.
 **Update 2026-12-24:** the open decisions are settled by Mathew (section 12 and DECISIONS.md).
@@ -12,8 +13,8 @@ Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6
 ## 1. In short
 
 1. **One frame fix covers nine of the eleven frozen files.** Arm and hand are not the only ones carrying the stored move: pelvis, thigh, leg and foot carry the same one. Undo it on all of them together, or the arm fits the ribs and the pelvis does not.
-2. **Two levels of detail.** A light body (39,908 triangles drawn, left side and ghost included, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull, whose master adds 120,970.
-3. **The male spine does not fit the female body.** It is shown as a labelled ghost in her trunk, never as a joined part.
+2. **Two levels of detail.** A light body (37,596 triangles drawn, left side and ghost included, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull, whose master adds 120,970.
+3. **The male spine does not fit the female body.** The 8 vertebrae that clear her bones are shown as a labelled ghost, never as a joined part.
 4. **Tier C bones stay visible but are never asked, offered or marked as an answer.** Bones with one doubtful joint edge can be named, but that edge is never asked about.
 5. **Ankle first,** in the viewer we already have. The body view comes after it.
 
@@ -110,12 +111,13 @@ Without it the clavicle sits about 1.3 m from where it belongs.
 She also has six lumbar vertebrae, and he has five.
 
 - **Body view:** see-through and in its own tint, placed by that best shift, behind a switch: **Spine (different donor)**, on by default.
-- **Trimmed (decided 2026-12-25):** every vertebra that cuts into her skull, jaw or hyoid is hidden. That is C1, C2 and C4 (section 14). The Spine region itself still shows all 24.
+- **Trimmed (decided 2026-12-25):** C3 and every vertebra that cuts into any of her bones are hidden. 16 are hidden and 8 stay: C5 to C7 and T12 to L4 (section 14). The Spine region itself still shows all 24.
 - **No scaling or bending to make it fit.**
-- **Always visible while it is on:** "Male spine, see-through. Top vertebrae hidden where they do not fit." The card adds: "From a different person: a man, 38."
+- **Always visible while it is on:** "Male spine, see-through. Vertebrae hidden where they do not fit her body." The card adds: "From a different person: a man, 38."
 - **Tap:** opens the Spine region, where it is solid and correct on its own.
 - **Never taught or asked in the body view:** rib-to-vertebra joints, L5 to sacrum, C1 to skull, or the number of lumbar vertebrae.
-- With the switch off, the trunk shows a gap and says "Her own spine is not built".
+- **Gaps show with the switch on too:** no C1 to C4, no T1 to T11, no L5.
+- With the switch off, the trunk shows one long gap and says "Her own spine is not built".
 
 ### Text shown
 
@@ -147,7 +149,7 @@ She also has six lumbar vertebrae, and he has five.
 - **Take tiers from the region JSON, not the provenance files.** Those are frozen and still say "Proposed" for T5, T6, rib 11 and the four toe bones.
 - **Never a question, an answer option or a wrong-answer choice.** One shared check, `inGames(structure)`: not unreviewed and not Tier C as a whole bone. `nameOptions`, `validateRegion` and the tap handler all use it.
 - **One doubtful edge is a separate field,** `tierCEdge`, naming the joint and the reason. It does not affect `inGames`. No joint-edge question exists today; any added later must skip these edges: trapezoid to metacarpal 2, and the little finger's end joint.
-- **Stay on screen in games.** This differs from unreviewed nerves, which are hidden. Hiding T5, T6 or rib 11 would make learners miscount every level below.
+- **Stay on screen in games.** This differs from unreviewed nerves, which are hidden. Hiding T5, T6 or rib 11 would make learners miscount every level below. **Exception:** the ghost trim hides T5 and T6 in the body view, where the spine is never asked and levels cannot be counted (section 14).
 - **Tapped during Find it:** "That one is Explore only. Try another." It is not named and not counted as a miss.
 - A test pins both lists, so removing a bone from it is always deliberate.
 
@@ -183,7 +185,7 @@ At 390 px the whole skeleton is about 500 px tall, so a rib is roughly 7 px from
 | File | When | Limit |
 |---|---|---|
 | Viewer code | On tap, as now | Unchanged |
-| `body.json` and one light body file | When Skeleton opens | 300 KB for both. The light body is 159 KB |
+| `body.json` and one light body file | When Skeleton opens | 300 KB for both. The light body is 149 KB |
 | One detailed file | When that region opens | 400 KB each |
 | Fallback picture | Only without WebGL | |
 
@@ -221,7 +223,7 @@ Everything saved comes to about 2.9 MB: 1.9 MB of detail, up to 0.4 MB of skull,
 
 ### Body budget
 
-**Built 2026-12-25: 39,908 drawn, under the 40,000 opening limit with the left side and the ghost counted** (section 14). This replaces the earlier plan of 35,000 stored, about 54,500 drawn and a separate 60,000 limit for the body.
+**Built 2026-12-25: 37,596 drawn, under the 40,000 opening limit with the left side and the ghost counted** (section 14). This replaces the earlier plan of 35,000 stored, about 54,500 drawn and a separate 60,000 limit for the body.
 
 - **Draw calls:** 30, with the left side and the hyoid. The limit is 100.
 - The light file is for the body view only, and never for a question about a bone's shape.
@@ -374,8 +376,8 @@ The body of the sternum sits about 6 mm left of the manubrium's middle. All of t
 
 ### What would look broken to a learner
 
-1. **Three floating blocks** with the spine off: skull, chest with arm, pelvis with leg. The ghost is all that ties them together, and it does not fit.
-2. **The ghost cuts through her bones** at the skull base, jaw, hyoid, ribs and sacrum. It shows at the skull base and sacrum even when see-through.
+1. **Three floating blocks** with the spine off: skull, chest with arm, pelvis with leg. The trimmed ghost does not tie them together: it adds two loose pieces, with an empty neck top and an empty chest behind the ribs (section 14).
+2. **The untrimmed ghost cuts through her bones** at the skull base, jaw, hyoid, ribs and sacrum. The light body hides every vertebra that does.
 3. **One-sided:** no left arm, leg or ribs. Only the pelvis and skull are whole.
 4. **Sternum floats:** no rib cartilage, so ribs 1 to 7 end in air.
 5. **No patella,** so the knee looks empty from the front.
@@ -389,11 +391,11 @@ Tier C is unchanged. A clean fit says where a bone sits, not that its doubtful p
 | Blocker | Status |
 |---|---|
 | **Frame rate test** on one real iPhone and one mid-range Android | **Not run. This is the shipping gate: nothing in this spec ships until it passes on both phones.** No phone has been tested, not even for the live ankle |
-| **40,000 triangles on opening** | **Solved for the body view:** the light body draws 39,908. Still over 40,000 on their own, so they wait for the frame rate test: ankle with foot and leg 66,598, pelvis 52,998, ribs 56,400, hand 70,394, spine 76,000, skull 120,970 |
+| **40,000 triangles on opening** | **Solved for the body view:** the light body draws 37,596. Still over 40,000 on their own, so they wait for the frame rate test: ankle with foot and leg 66,598, pelvis 52,998, ribs 56,400, hand 70,394, spine 76,000, skull 120,970 |
 | **Light body** | **Built** (section 14). Not in the app or the repo |
 | **Skull app copy** of 80,000 | Not made. Waits for the frame rate test |
-| **Ghost against her skull** | **Solved:** C1, C2 and C4 hidden (section 14) |
-| **Ghost against her trunk** | Accepted, not solved. 20 cuts stay, at the ribs and sacrum. The label covers them |
+| **Ghost against her skull** | **Solved:** C1 to C4 hidden (section 14) |
+| **Ghost against her trunk** | **Solved by hiding:** T1 to T11 and L5 hidden, no cut stays. The price is a 262 mm gap behind the ribs |
 | **Phases 1 and 2** | Not started. No own region is in the app |
 | **Left side** | **Solved in the light body.** The detailed regions stay right side only |
 | **Body view in the app** | Not started: `body.json`, the swap (section 15), labels, camera limits |
@@ -402,22 +404,45 @@ Tier C is unchanged. A clean fit says where a bone sits, not that its doubtful p
 ## 14. Light body and ghost trim, 2026-12-25 [measured]
 
 Built by `tools/own-model/step.sh pelvis-hip light.py` (about 20 seconds, same bytes every run). Numbers are in `tools/own-model/light-body.json`, checked by `tests/lightBody.test.ts`.
-The file is `light-body.15146c503d.glb` in the cache's `assembly/` folder, not in git, like the frozen files. All 12 frozen files still match their SHA-256.
+The file is `light-body.b4f99c2463.glb` in the cache's `assembly/` folder, not in git, like the frozen files. All 12 frozen files still match their SHA-256.
 
 ### Ghost trim
 
-All 24 vertebrae were tested against all 25 skull pieces, in full detail. Hidden: **C1, C2 and C4.** 21 stay.
+**Rule (Mathew, 2026-12-25, replaces the skull-only rule of the same day):** hide C3 and every ghost vertebra that cuts into any of her bones, ribs and sacrum included. All 24 were tested in full detail against all her bones, mirrored left side included.
+
+**16 hidden, 8 stay: C5, C6, C7, T12, L1, L2, L3, L4.** Three of the 16 (C1, C2, C4) were already hidden. This pass tested the other 21 and hid 13 more.
 
 | Hidden | Cuts into | Deepest |
 |---|---|---|
-| C1 | Occipital, mandible, right temporal, sphenoid | **5.2 mm** (occipital) |
+| C1 | Occipital, mandible, right temporal, sphenoid | 5.2 mm |
 | C2 | Mandible, right temporal | 3.0 mm |
+| C3 | Nothing. Clears the hyoid by 0.09 mm, hidden by decision because it would float alone | None |
 | C4 | Right horn of the hyoid | 3.8 mm |
+| T1 | Rib 1 | 3.1 mm |
+| T2 | Ribs 1, 2 | 4.6 mm |
+| T3 | Ribs 3, 4 | 5.4 mm |
+| T4 | Ribs 4, 5 | 4.0 mm |
+| T5 | Ribs 5, 6 | 4.5 mm |
+| T6 | Ribs 6, 7 | 7.7 mm |
+| T7 | Ribs 7, 8 | 6.5 mm |
+| T8 | Ribs 8, 9 | 8.1 mm |
+| T9 | Rib 10 | 6.5 mm |
+| T10 | Ribs 10, 11 | 6.2 mm |
+| T11 | Rib 12 | 5.1 mm |
+| L5 | Sacrum | **8.1 mm**, the deepest cut removed |
 
-- **C3 stays, alone.** It clears the hyoid by 0.09 mm, so the rule keeps it. It floats between two gaps and looks odd from the side.
-- Section 13 listed only the occipital, mandible and hyoid. The temporal and sphenoid cuts are new, but they are from C1 and C2 too.
-- **20 cuts stay** at the ribs and sacrum, up to 8.1 mm (L5 to sacrum). None are against mirrored bones.
-- See-through and never joined, as decided.
+- **No cut stays,** in full detail or in the light body. The closest vertebra left is T12, 2.3 mm from rib 12.
+- **What is left is two loose pieces, not a spine:** C5 to C7 in the neck, and T12 to L4 in the lower back.
+
+| Gap | Nearest points | What is missing |
+|---|---|---|
+| Neck: skull to C5 | 54.5 mm | C1 to C4 |
+| Trunk: C7 to T12 | **262.0 mm** | T1 to T11, so nothing stands behind the ribs |
+| Low back: L4 to sacrum | 8.2 mm | L5. The gap looks small, so a learner could take L4 for L5 |
+
+- **Nobody can count vertebrae here,** and the ribs meet no spine. Never use the body view to teach levels, rib joints or spinal curves. The Spine region still shows all 24, solid.
+- T5 and T6 (Tier C) are hidden with the rest. They stay Tier C in the Spine region.
+- See-through and never joined, as decided. Label: "Male spine, see-through. Vertebrae hidden where they do not fit her body."
 
 ### Mirror planes
 
@@ -447,11 +472,11 @@ Points with `normal . p = offset`, body frame, mm (x is her left). Ready-made ma
 |---|---|
 | Right side and middle | 22,416 |
 | Left side, mirrored | 13,482 |
-| Ghost, 21 vertebrae | 4,010 |
-| **Drawn** | **39,908, limit 40,000** |
-| Stored in the file | 26,426 |
+| Ghost, 8 vertebrae | 1,698 |
+| **Drawn** | **37,596, limit 40,000** |
+| Stored in the file | 24,114 |
 
-**162,884 bytes (159 KB)** compressed, 30 draw calls. The left side is a second node on the same mesh, so it adds almost nothing to the file.
+**152,452 bytes (149 KB)** compressed, 30 draw calls. The left side is a second node on the same mesh, so it adds almost nothing to the file.
 
 ### Loss per region
 
@@ -470,18 +495,18 @@ Distance between the full and the light surface, both ways.
 | Wrist and hand | 70,394 | 3,276 | 0.29 | 0.77 | 1.58 | Metacarpal 2 |
 | Ribs and sternum | 56,400 | 3,278 | 0.53 | 1.46 | 3.52 | Rib 4 |
 | Skull | 120,970 | 5,598 | 0.70 | 2.12 | 7.57 | Right temporal |
-| Spine, ghost | 66,000 | 4,010 | 0.83 | 2.32 | 6.40 | L1 |
+| Spine, ghost (8 vertebrae) | 26,200 | 1,698 | 0.83 | 2.32 | 6.40 | L1 |
 
 At 390 px one screen pixel is about 3 mm of body, so most of the loss is under a pixel until the learner zooms in.
 
-**Tier C is unchanged.** All 13 whole-bone and 6 edge-only bones carry their tier in the file, on both sides. Simplifying removes detail; it never makes a bone more certain.
+**Tier C is unchanged.** 11 of the 13 whole-bone and all 6 edge-only bones carry their tier in the file, on both sides. The other two, T5 and T6, are hidden. Simplifying removes detail; it never makes a bone more certain.
 
 ### Checks
 
 - **Mirroring adds no overlap,** in full detail or in the light body.
 - **Simplifying made 35 pairs of neighbours touch.** Every joint was nudged clear. 17 pairs of skull plates still touch along their seams, inside one tap target.
 - **Every mirrored part is labelled** in the file: "Mirrored from the right", with its plane.
-- **Not clean enough for measuring:** 27 light bones, mostly skull and vertebrae, have pinched edges or small folds. None has a hole. Fine to look at. Never use the light body for a gap, a size or On Body.
+- **Not clean enough for measuring:** 23 light bones, mostly skull, have pinched edges or small folds. None has a hole. Fine to look at. Never use the light body for a gap, a size or On Body.
 - The styloid tips are loose pieces in the skull master and are kept.
 - Still visible: no patella, no rib cartilage, open jaw, wide elbow gap (section 13).
 
@@ -506,12 +531,12 @@ Region views keep today's limits.
 
 | Step | What happens | Drawn | In memory |
 |---|---|---|---|
-| 1. Body open | Light body only | 39,908 | 26,426 |
-| 2. First tap | Highlight and card: name, labels, size, **Open in detail**. No download | 39,908 | 26,426 |
-| 3. Open | Camera moves in on the light part while the file loads. Progress on screen | 39,908 | 26,426 |
-| 4. Loaded | File is parsed and compiled while hidden | 39,908 | 26,426 + region |
-| 5. Swap | In one frame: hide the light body, show the region in its own frame, camera set to match | Region only, 80,000 at most | 26,426 + region |
-| 6. Back | In one frame: show the light body, hide the region. Then free the region | 39,908 | 26,426 |
+| 1. Body open | Light body only | 37,596 | 24,114 |
+| 2. First tap | Highlight and card: name, labels, size, **Open in detail**. No download | 37,596 | 24,114 |
+| 3. Open | Camera moves in on the light part while the file loads. Progress on screen | 37,596 | 24,114 |
+| 4. Loaded | File is parsed and compiled while hidden | 37,596 | 24,114 + region |
+| 5. Swap | In one frame: hide the light body, show the region in its own frame, camera set to match | Region only, 80,000 at most | 24,114 + region |
+| 6. Back | In one frame: show the light body, hide the region. Then free the region | 37,596 | 24,114 |
 
 - **The region keeps its own frame** (section 3). For regions in the leg frame, the body matrix moves the camera at the swap, not the mesh, so nothing jumps. Then the camera eases to the region's first view, or cuts there under reduced motion.
 - **Leaving during 3 or 4** cancels the download and throws away anything parsed. Only the latest tap counts.

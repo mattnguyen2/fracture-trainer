@@ -256,3 +256,9 @@ Dated one-line decision log. Newest at the bottom.
   - Builder's reading: the 40,000 opening limit counts everything drawn, so the mirrored left side and the ghost are inside it. The light body draws 39,908 triangles, 159 KB. This replaces the 35,000 stored, 54,500 drawn plan and its 60,000 body limit.
   - Builder's choice: the chest mirror plane takes its direction from the hips and only its sideways position from the sternum. Her sternum leans about 5 degrees, and following it puts the left hand 65 mm from her real one in the CT instead of 22 mm.
   - Builder's choice: one light file, not one per region, because the whole body is 159 KB.
+- 2026-12-25: Ghost trim widened (specs/full-skeleton-view.md section 14). Replaces the skull, jaw and hyoid rule in the entry above. Built outside the app, nothing wired in, phone frame rate test still not run:
+  - Decided by Mathew: hide C3 and every ghost vertebra that cuts into any of her bones, ribs and sacrum included. Label: "Male spine, see-through. Vertebrae hidden where they do not fit her body."
+  - Hidden, 16: C1 to C4, T1 to T11, L5. Left, 8: C5 to C7 and T12 to L4. Deepest cut removed: 8.1 mm (L5 into the sacrum). C3 cuts nothing and is hidden by decision.
+  - Cost, accepted with the rule: the ghost is now two loose pieces. The neck is empty from the skull to C5 (54.5 mm) and the trunk from C7 to T12 (262.0 mm), so no vertebra stands behind the ribs. Levels cannot be counted in the body view.
+  - T5 and T6 (Tier C) are hidden here, an exception to "Tier C stays on screen" (section 5). Their tier is unchanged in the Spine region.
+  - The light body draws 37,596 triangles, 149 KB, down from 39,908 and 159 KB. Her own bones did not change.

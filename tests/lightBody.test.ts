@@ -16,15 +16,16 @@ describe("light body", () => {
     expect(body.file.bytes).toBeLessThan(300 * 1024);
   });
 
-  it("hides exactly the ghost vertebrae that cut into her skull, jaw or hyoid", () => {
-    const cutting = [...new Set(Object.keys(body.ghost.cuts).map((k) => k.split("/")[0]))].sort();
-    expect(body.ghost.hidden).toEqual(cutting);
-    expect(cutting).toEqual(["c1", "c2", "c4"]);
+  it("hides C3 and every ghost vertebra that cuts into any of her bones", () => {
+    const cutting = new Set(Object.keys(body.ghost.cuts).map((k) => k.split("/")[0]));
+    expect(cutting.has("c3")).toBe(false); // hidden by decision, not because it cuts
+    expect([...body.ghost.hidden].sort()).toEqual([...cutting, "c3"].sort());
+    expect(body.ghost.lightCrossings).toEqual({});
     const ghost = nodes.filter((n) => n.ghost);
     expect(ghost).toHaveLength(1);
-    expect(ghost[0].bones).toHaveLength(21);
-    expect(ghost[0].bones.filter((b) => cutting.includes(b))).toEqual([]);
-    expect(ghost[0].label).toMatch(/male spine.*see-through.*hidden where they do not fit/i);
+    expect(ghost[0].bones).toEqual(["c5", "c6", "c7", "t12", "l1", "l2", "l3", "l4"]);
+    expect(ghost[0].bones.filter((b) => body.ghost.hidden.includes(b))).toEqual([]);
+    expect(ghost[0].label).toBe("Male spine, see-through. Vertebrae hidden where they do not fit her body.");
   });
 
   it("labels every mirrored bone and never mirrors the ghost, the skull or the real left hip bone", () => {
@@ -63,7 +64,9 @@ describe("light body", () => {
       expect(n.tierCEdge).toEqual(n.bones.filter((b) => edge.includes(b)));
     }
     const all = nodes.flatMap((n) => n.bones);
-    for (const b of [...whole, ...edge]) expect(all).toContain(b);
+    const trimmed = ["t5", "t6"]; // hidden with the ghost trim, still Tier C in the Spine region
+    for (const b of trimmed) expect(body.ghost.hidden).toContain(b);
+    for (const b of [...whole, ...edge]) expect(all.includes(b)).toBe(!trimmed.includes(b));
   });
 
   it("was built from the frozen files", () => {

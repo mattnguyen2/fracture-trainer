@@ -12,7 +12,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy
 import qa
-from assemble import CHEST, LEG, OUT, TWICE, between, slice_reader
+from assemble import CHEST, LEG, OUT, TWICE, between, pair, slice_reader
 from common import CACHE, HERE, sha_file
 from forefoot import read_frozen
 from mesh import poly
@@ -39,8 +39,9 @@ T = {
     "tibia": ("Tibia", "leg", ["tibia"], 640, "hip"),
     "fibula": ("Fibula", "leg", ["fibula"], 360, "hip"),
     "foot": ("Foot", "leg", None, 2800, "hip"),
-    "spine": ("Spine", "spine", None, 4000, None),
+    "spine": ("Spine", "spine", None, 1700, None),  # for the few vertebrae the trim leaves, about 200 each
 }
+HIDE = ["c3"]  # Mathew, 2026-12-25: it clears the hyoid by 0.09 mm but would float alone, so it goes with its neighbours
 HOME = {"cranium": ["skull"], "hand": ["wrist-hand"], "foot": ["ankle", "hindfoot", "forefoot"], "spine": ["spine"]}
 # Tiers as Mathew accepted them (spec section 5), not the frozen files' "Proposed".
 TIER_C = ["t5", "t6", "rib11", "third-toe-middle-phalanx", "third-toe-distal-phalanx", "fourth-toe-middle-phalanx", "fourth-toe-distal-phalanx",
@@ -216,15 +217,9 @@ def main():
     side = {n: T[t][4] for t, b in held.items() for n in b}
     her = {n: m for n, m in M.items() if n not in R["spine"]}
 
-    # 1. Ghost trim, on the full-detail bones
-    touch = [(k, x) for k, x in between(R["spine"], R["skull"]) if x["verticesInside"] or x["trianglesCrossing"]]
-    hidden = sorted({k.split("/")[0] for k, _ in touch})
-    kept = {n: m for n, m in R["spine"].items() if n not in hidden}
-    next_ = between(kept, R["skull"])[0]
-    assert next_[1]["trianglesCrossing"] == 0 and next_[1]["verticesInside"] == 0
-    out = {"ghost": {"hidden": hidden, "shown": len(kept), "cuts": dict(touch), "deepestCutRemovedMm": -touch[0][1]["closestMm"], "closestLeft": {next_[0]: next_[1]["closestMm"]}}}
+    out = {}
 
-    # 2. Mirror planes, on the full-detail bones
+    # 1. Mirror planes, on the full-detail bones
     hn, hd, hr = fit([M["hip-bone"]], [M["left-hip-bone"]])
     breast = [M["manubrium"], M["sternal-body"]]
     own = fit(breast, breast)
@@ -241,10 +236,21 @@ def main():
         full[s] = {"overlaps": {k: x for k, x in q if x["verticesInside"] or x["trianglesCrossing"]}, "closest": {k: x["closestMm"] for k, x in q[:3]}}
     out["mirror"]["fullDetailCheck"] = full
     assert not any(x["overlaps"] for x in full.values()), "the mirrored full-detail bones overlap"
-    body = {n: m for n, m in her.items() if n not in R["skull"]}
-    stay = {"her own bones": body, "mirrored bones": {n + " (left)": reflect(m, planes[side[n]]) for n, m in body.items() if side[n]}}
-    out["ghost"]["cutsThatStay"] = {k: {"places": len(q), "deepestMm": -q[0][1]["closestMm"], "at": q[0][0]} for k, G in stay.items()
-                                    if (q := [x for x in between(kept, G) if x[1]["verticesInside"] or x[1]["trianglesCrossing"]])}
+
+    # 2. Ghost trim, on the full-detail bones: every vertebra that cuts into any bone drawn as hers, mirrored ones included
+    hers = {**her, **{n + " (left)": reflect(m, planes[side[n]]) for n, m in her.items() if side[n]}}
+    cut = lambda x: x["verticesInside"] or x["trianglesCrossing"]
+    touch = [(k, x) for k, x in between(R["spine"], hers) if cut(x)]
+    cutting = {k.split("/")[0] for k, _ in touch}
+    hidden = [n for n in R["spine"] if n in cutting or n in HIDE]
+    kept = {n: m for n, m in R["spine"].items() if n not in hidden}
+    left_ = between(kept, hers)
+    assert not any(cut(x) for _, x in left_), "a vertebra that stays cuts into her"
+    run = ["occipital", *kept, "sacrum"]  # top to bottom
+    order = ["occipital", *R["spine"], "sacrum"]
+    ends = [(a, b) for a, b in zip(run, run[1:]) if order.index(b) - order.index(a) > 1]
+    out["ghost"] = {"hidden": hidden, "hiddenThoughClear": [n for n in HIDE if n not in cutting], "shown": list(kept), "cuts": dict(touch), "deepestCutRemovedMm": -touch[0][1]["closestMm"], "deepestCutAt": touch[0][0],
+                    "closestLeft": {left_[0][0]: left_[0][1]["closestMm"]}, "gapsMm": {f"{a}/{b}": pair(M[a], M[b])["closestMm"] for a, b in ends}}
 
     # 3. Simplify: within a target each bone's share follows the square root of its area
     want = {}
@@ -264,8 +270,9 @@ def main():
     assert not any(a[1] or b[1] for a, b in after), "mirroring made bones overlap"  # so every pair left is two right or middle bones
     out["overlaps"] = {"pairsTouchingAfterSimplifying": len(before), "ofThoseFromMirroring": sum(a[1] or b[1] for a, b in before), "roundsOfNudging": rounds,
                        "left": {name(p): {"trianglesCrossing": c, "deepestMm": max(0.0, deep(p))} for p, c in after.items() if p not in seams}, "skullPlatesTouchingAtSeams": len(seams), "leftFromMirroring": sum(a[1] or b[1] for a, b in after)}
-    skull = {n: L[n] for n in R["skull"]}
-    out["ghost"]["lightCrossingsWithSkull"] = {f"{a}/{b}": c for a in ghost for b in skull if (c := crossing(ghost[a], skull[b]))}
+    light = {**L, **{n + " (left)": reflect(m, planes[side[n]]) for n, m in L.items() if side[n]}}
+    out["ghost"]["lightCrossings"] = {f"{a}/{b}": c for a in ghost for b in light if (c := crossing(ghost[a], light[b]))}
+    assert not out["ghost"]["lightCrossings"], "simplifying made the ghost cut into her"
     L |= ghost
 
     # 4. Numbers per target and per region
@@ -281,7 +288,7 @@ def main():
                        "worstBone": max((n for n in R[r] if n in L), key=lambda n: miss[n].max())} for r in R}
     out["meshFlaws"] = form
     out["tierC"], out["tierCEdge"] = TIER_C, TIER_C_EDGE
-    assert set(TIER_C + TIER_C_EDGE) <= set(L), "a Tier C bone is missing"
+    assert set(TIER_C + TIER_C_EDGE) <= set(L) | set(hidden), "a Tier C bone is missing"
 
     # 5. One file: the left side is a second node on the same mesh, so it adds almost no bytes
     meshes, nodes = {}, []
@@ -292,7 +299,7 @@ def main():
                      "f": np.vstack([L[n]["f"] + o for n, o in zip(b, off)]).ravel().tolist()}
         base = {"target": t, "opens": opens, "bones": b, "tierC": [n for n in b if n in TIER_C], "tierCEdge": [n for n in b if n in TIER_C_EDGE], "tappable": t != "hyoid"}
         if t == "spine":
-            nodes.append({"name": t, "mesh": t, "extras": {**base, "label": "Male spine, see-through. Top vertebrae hidden where they do not fit.", "mirrored": False, "ghost": True, "hidden": hidden, "donor": "Visible Human Male"}})
+            nodes.append({"name": t, "mesh": t, "extras": {**base, "label": "Male spine, see-through. Vertebrae hidden where they do not fit her body.", "mirrored": False, "ghost": True, "hidden": hidden, "donor": "Visible Human Male"}})
             continue
         her_ = {**base, "ghost": False, "donor": "Visible Human Female"}
         nodes.append({"name": t, "mesh": t, "extras": {**her_, "label": label, "mirrored": False, **({"side": "right"} if plane else {})}})
