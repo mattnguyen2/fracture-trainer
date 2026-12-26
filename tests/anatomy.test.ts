@@ -8,7 +8,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { describe, expect, it } from "vitest";
 import {
   allRegions,
-  DEFAULT_GROUPS,
+  comingSoon,
   HUB,
   inGames,
   isUnreviewed,
@@ -16,7 +16,9 @@ import {
   MAX_MODEL_BYTES,
   MAX_TRIANGLES,
   MAX_TRIANGLES_DEFAULT,
+  modelFiles,
   nameOptions,
+  openingGroups,
   regionForPack,
   resolveTap,
   shownIds,
@@ -33,6 +35,8 @@ const regions = loadAnatomy();
 const own = regions.filter((r) => r.donor);
 const ankle = regions.find((r) => r.region === "ankle")!;
 const readJson = (f: string) => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
+/** Parts in the region's first file. Our own ligaments are in a second one. */
+const inFirstFile = (r: AnatomyRegion) => r.structures.filter((s) => !(r.ligamentModel && s.layer === "ligament"));
 const clone = (r: AnatomyRegion): AnatomyRegion => structuredClone(r);
 
 interface Gltf {
@@ -79,12 +83,12 @@ describe("content/anatomy", () => {
 describe.each(regions.map((r) => [r.region, r] as const))("model file: %s", (_, r) => {
   const gltf = readGlb(r.model.src);
   const meshNodes = gltf.nodes.filter((n) => n.mesh !== undefined);
-  const byNode = new Map(r.structures.flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])));
+  const byNode = new Map(inFirstFile(r).flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])));
   // Our own files are matched by mesh name; the interim model carries the id in its extras.
   const idOf = (n: (typeof meshNodes)[number]) => (r.donor ? (byNode.get(n.name) ?? "") : n.extras!.structure!);
 
   it("holds exactly the meshes the JSON names, tagged with the right structure", () => {
-    const expected = [...r.structures.flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])), ...r.context.map((n) => [n, ""])];
+    const expected = [...inFirstFile(r).flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])), ...r.context.map((n) => [n, ""])];
     expect(meshNodes.map((n) => [r.donor ? n.name : n.extras!.source, idOf(n)]).sort()).toEqual(expected.sort());
   });
 
@@ -100,7 +104,7 @@ describe.each(regions.map((r) => [r.region, r] as const))("model file: %s", (_, 
       expect(bytes).toBeLessThanOrEqual(MAX_MODEL_BYTES);
       expect(tris).toBeLessThanOrEqual(MAX_TRIANGLES);
     }
-    const shown = shownIds(r, DEFAULT_GROUPS, false, true); // the ghost counts, though it opens hidden
+    const shown = shownIds(r, openingGroups(r), false, true); // the ghost counts, though it opens hidden
     const onOpening = meshNodes.filter((n) => idOf(n) === "" || shown.has(idOf(n)));
     const openingTris = onOpening.flatMap((n) => gltf.meshes[n.mesh!].primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
     if (!HEAVY.includes(r.region)) expect(openingTris).toBeLessThanOrEqual(MAX_TRIANGLES_DEFAULT);
@@ -124,7 +128,7 @@ const HEAVY = ["own-foot", "own-skull", "own-pelvis-hip", "own-wrist-hand", "own
 
 describe("our own bones", () => {
   const tierC = (key: "tier" | "tierCEdge") =>
-    own.flatMap((r) => r.structures.filter((s) => s[key]).map((s) => s.id));
+    own.flatMap((r) => inFirstFile(r).filter((s) => s[key]).map((s) => s.id));
 
   it("are released: 12 regions, the skeleton first, and no case pack opens one", () => {
     expect(own.map((r) => r.region).sort()).toEqual([
@@ -164,7 +168,7 @@ describe("our own bones", () => {
       expect(more).toHaveLength({ "own-ribs-sternum": 1, "own-thigh-knee": 1, "own-foot": 2 }[region] ?? 0);
       expect(p.source.donor).toContain(r.donor.id);
       type Bone = { id: string; node: string; side: string };
-      expect(r.structures.map((s: AnatomyStructureRow) => [s.id, s.nodes[0], s.side, s.triangles])).toEqual(
+      expect(inFirstFile(r).map((s) => s as unknown as AnatomyStructureRow).map((s) => [s.id, s.nodes[0], s.side, s.triangles])).toEqual(
         [p, ...more].flatMap((m) => m.bones.map((b: Bone) => [b.id, b.node, b.side, m.qa.bones[b.id].triangles])),
       );
     }
@@ -184,7 +188,7 @@ describe("our own bones", () => {
       const cartilage = r.structures.filter((s) => s.layer === "cartilage");
       expect(cartilage).toHaveLength(id === "own-body" ? 2 : 10);
       for (const s of cartilage) {
-        expect(shownIds(r, DEFAULT_GROUPS, false).has(s.id)).toBe(true);
+        expect(shownIds(r, openingGroups(r), false).has(s.id)).toBe(true);
         expect(inGames({ ...s, tier: undefined, certified: { by: "x", date: "x" } })).toBe(false);
       }
       expect(r.note).not.toMatch(/not shown|end in air|not here: rib/i);
@@ -195,10 +199,10 @@ describe("our own bones", () => {
     const body = own.find((r) => r.region === "own-body")!;
     const ghost = body.structures.filter((s) => s.ghost);
     expect(ghost.map((s) => [s.id, s.ghost!.label])).toEqual([["spine", "Male spine, see-through. Vertebrae hidden where they do not fit her body."]]);
-    expect(shownIds(body, DEFAULT_GROUPS, false).has("spine")).toBe(false);
-    expect(shownIds(body, DEFAULT_GROUPS, false, true).has("spine")).toBe(true);
+    expect(shownIds(body, openingGroups(body), false).has("spine")).toBe(false);
+    expect(shownIds(body, openingGroups(body), false, true).has("spine")).toBe(true);
     ghost[0].certified = { by: "x", date: "x" };
-    expect(shownIds(body, DEFAULT_GROUPS, true, true).has("spine")).toBe(false);
+    expect(shownIds(body, openingGroups(body), true, true).has("spine")).toBe(false);
     delete ghost[0].certified;
   });
 
@@ -206,6 +210,78 @@ describe("our own bones", () => {
     const opens = own.flatMap((r) => r.structures.flatMap((s) => s.opens ?? []));
     for (const o of opens) expect(own.find((r) => r.region === o.region)?.model.bytes, o.region).toBe(o.bytes);
     expect(new Set(opens.map((o) => o.region)).size).toBe(own.length - 1);
+  });
+});
+describe("our own ankle ligaments", () => {
+  const region = (id: string) => own.find((r) => r.region === id)!;
+  const ligs = (r: AnatomyRegion) => r.structures.filter((s) => s.layer === "ligament");
+  const made = readJson("tools/own-model/provenance/own-ankle-ligaments.json");
+  type Made = { id: string; node: string; triangles: number };
+  const DRAWN = ["interosseous-ligament", "interosseous-membrane", "superficial-deltoid", "superficial-pitfl"];
+
+  it("ten in Ankle, and in Foot the five that touch a foot bone, all from one file", () => {
+    expect(own.filter((r) => ligs(r).length).map((r) => r.region).sort()).toEqual(["own-ankle", "own-foot"]);
+    expect(ligs(region("own-ankle")).map((s) => [s.id, s.nodes![0], (s as unknown as AnatomyStructureRow).triangles])).toEqual(
+      made.structures.map((s: Made) => [s.id.toLowerCase(), s.node, s.triangles]),
+    );
+    const touching = made.structures.filter((s: { contact: object }) => ["talus", "calcaneus", "navicular"].some((b) => b in s.contact));
+    expect(ligs(region("own-foot")).map((s) => s.id)).toEqual(touching.map((s: Made) => s.id.toLowerCase()));
+    expect(touching).toHaveLength(5);
+    expect(region("own-foot").ligamentModel!.src).toBe(region("own-ankle").ligamentModel!.src);
+  });
+
+  it("the file matches its record and has a credited ATTRIBUTION.md row", () => {
+    const m = region("own-ankle").ligamentModel!;
+    const gltf = readGlb(m.src);
+    expect(gltf.nodes.filter((n) => n.mesh !== undefined).map((n) => n.name).sort()).toEqual(made.structures.map((s: Made) => s.node).sort());
+    expect([gltf.images, gltf.textures, gltf.materials]).toEqual([undefined, undefined, undefined]);
+    expect(gltf.asset.copyright).toMatch(/Mathew Nguyen.*National Library of Medicine/);
+    const tris = gltf.meshes.flatMap((x) => x.primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
+    expect([m.bytes, m.triangles, tris, made.triangles]).toEqual([statSync(join(PUBLIC, m.src)).size, 8400, 8400, 8400]);
+    expect((m as unknown as { frozen: object }).frozen).toMatchObject({ file: "own-ankle-ligaments.a0b6980121.glb", sha256: made.sha256 });
+    const row = loadAttribution().find((a) => a.attributionId === m.attributionId);
+    expect([row?.files, row?.license]).toEqual([[m.src], "All rights reserved"]);
+    expect(loadCredits()[m.attributionId]).toMatch(/Courtesy of the U\.S\. National Library of Medicine.*not reflect the most current/);
+  });
+
+  it("starts off, and stays within the triangle limit when on", () => {
+    for (const r of [region("own-ankle"), region("own-foot")]) {
+      expect(ligs(r).filter((s) => shownIds(r, openingGroups(r), false).has(s.id))).toEqual([]);
+      expect(ligs(r).filter((s) => shownIds(r, new Set(["ligaments"]), false).has(s.id))).toEqual(ligs(r));
+      expect(comingSoon(r)).toEqual(["Cartilage"]);
+      expect(r.model.triangles + r.ligamentModel!.triangles).toBeLessThanOrEqual(MAX_TRIANGLES);
+    }
+    expect(comingSoon(region("own-leg"))).toEqual(["Ligaments", "Cartilage"]);
+    expect(comingSoon(ankle)).toEqual([]);
+  });
+
+  it("marks the four drawn ones, and says on every card that the thickness is not real", () => {
+    expect(ligs(region("own-ankle")).filter((s) => s.tier === "C" && s.drawn).map((s) => s.id).sort()).toEqual(DRAWN);
+    for (const s of [region("own-ankle"), region("own-foot")].flatMap(ligs)) expect(s.shapeNote).toMatch(/thickness is not real/);
+  });
+
+  it("no game pool holds one: not by name, not as an answer, and a quiz that asks one is rejected", () => {
+    const mine = [region("own-ankle"), region("own-foot")].flatMap(ligs);
+    const pool = regions.flatMap((r) =>
+      r.quiz.flatMap((q) => [r.structures.find((s) => s.id === q.target)!, ...[0, 0.3, 0.6, 0.999].flatMap((seed) => nameOptions(r, q.target, () => seed))]),
+    );
+    expect(pool.length).toBeGreaterThan(0);
+    const names = new Set(pool.map((s) => s.name));
+    const nodes = new Set(pool.flatMap((s) => s.nodes ?? []));
+    // Every unreviewed ligament, the older model's syndesmosis included.
+    for (const s of [...mine, ...regions.flatMap(ligs).filter(isUnreviewed)]) {
+      expect(names.has(s.name), s.name).toBe(false);
+      expect(nodes.has(s.nodes![0]), s.name).toBe(false);
+    }
+    for (const id of ["own-ankle", "own-foot"]) {
+      for (const s of ligs(region(id))) {
+        const r = clone(region(id));
+        r.quiz = [{ type: "find", target: s.id }, { type: "name", target: s.id }];
+        expect(validateRegion(r).join("\n")).toContain(`quiz target "${s.id}" is unreviewed`);
+        expect(nameOptions(r, s.id, () => 0)).toEqual([]);
+        expect(shownIds(r, new Set(["bones", "ligaments"]), true).has(s.id)).toBe(false);
+      }
+    }
   });
 });
 interface AnatomyStructureRow { id: string; nodes: string[]; side: string; triangles: number }
@@ -269,7 +345,7 @@ describe("3D Identifier page", () => {
   });
 
   it("the merged regions hold the kneecap and every foot bone", () => {
-    const ids = (region: string) => own.find((r) => r.region === region)!.structures.map((s) => s.id);
+    const ids = (region: string) => inFirstFile(own.find((r) => r.region === region)!).map((s) => s.id);
     expect(ids("own-thigh-knee")).toEqual(["femur", "proximal-tibia", "patella"]);
     const foot = ankle.structures.filter((s) => s.layer === "bone" && !["tibia", "fibula"].includes(s.id)).map((s) => s.id);
     expect(foot).toHaveLength(28);
@@ -292,7 +368,7 @@ describe("3D Identifier page", () => {
 describe("public/models", () => {
   it("has no leftover files and stays within the total budget", () => {
     const files = readdirSync(join(PUBLIC, "models"));
-    expect(files.map((f) => `/models/${f}`).sort()).toEqual(regions.map((r) => r.model.src).sort());
+    expect(files.map((f) => `/models/${f}`).sort()).toEqual(modelFiles(regions).map((m) => m.src).sort());
     expect(files.reduce((n, f) => n + statSync(join(PUBLIC, "models", f)).size, 0)).toBeLessThanOrEqual(MAX_ALL_MODELS_BYTES);
   });
 });

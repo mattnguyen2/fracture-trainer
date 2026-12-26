@@ -20,7 +20,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { AnatomyLayer, AnatomyRegion, Tap } from "./anatomy";
 
-const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ghost", number> = {
+const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ligamentTierC" | "ghost", number> = {
   bone: 0xe8dcc0,
   cartilage: 0x9db4c0,
   landmark: 0xff8a70,
@@ -28,6 +28,7 @@ const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ghost", n
   nerve: 0xfacc15,
   artery: 0xe5383b,
   tierC: 0xffffff,
+  ligamentTierC: 0xc4f0e6,
   ghost: 0xa9a3e0,
   context: 0x8f8876,
   selected: 0x7dd3fc,
@@ -40,6 +41,8 @@ const TAP_RINGS_PX = [8, 16, 22];
 const TAP_MOVE_PX = 8;
 
 export interface AnatomyScene {
+  /** Add the region's ligament file. Meshes the region does not name are left out. */
+  addLigaments(model: ArrayBuffer): Promise<void>;
   setView(id: string): void;
   /** Show these structures and hide the rest. Unnamed context parts follow the bones. */
   setShown(ids: ReadonlySet<string>): void;
@@ -61,7 +64,8 @@ export async function createAnatomyScene(
   model: ArrayBuffer,
   onLost: () => void,
 ): Promise<AnatomyScene> {
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model, "");
+  const parse = (file: ArrayBuffer) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(file, "");
+  const gltf = await parse(model);
   const scene = new Scene();
   const camera = new PerspectiveCamera(35, 1, 0.01, 10);
   scene.add(new AmbientLight(0xffffff, 1.4));
@@ -75,20 +79,25 @@ export async function createAnatomyScene(
   const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial; color: number; opacity: number }[] = [];
   const addPart = (mesh: Mesh, id: string) => {
     const s = byId.get(id);
-    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" ? "tierC" : s.layer];
+    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" ? (s.layer === "ligament" ? "ligamentTierC" : "tierC") : s.layer];
     const opacity = s?.ghost ? GHOST_OPACITY : 1;
     const material = new MeshStandardMaterial({ color, roughness: 0.75, opacity, transparent: opacity < 1, depthWrite: opacity === 1 });
     mesh.material = material;
     parts.push({ mesh, id, material, color, opacity });
   };
-  gltf.scene.traverse((o) => {
-    if (!(o instanceof Mesh)) return;
-    // A mesh with several primitives becomes a group; the structure id is then on the parent.
-    // Our own files are matched by mesh name, which the loader keeps in userData.
-    let holder: Object3D | null = o;
-    while (holder && holder.userData.structure === undefined && !byNode.has(holder.userData.name)) holder = holder.parent;
-    addPart(o, (holder && (byNode.get(holder.userData.name) ?? (holder.userData.structure as string))) ?? "");
-  });
+  const meshesOf = (root: Object3D) => {
+    const found: { mesh: Mesh; id: string }[] = [];
+    root.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      // A mesh with several primitives becomes a group; the structure id is then on the parent.
+      // Our own files are matched by mesh name, which the loader keeps in userData.
+      let holder: Object3D | null = o;
+      while (holder && holder.userData.structure === undefined && !byNode.has(holder.userData.name)) holder = holder.parent;
+      found.push({ mesh: o, id: (holder && (byNode.get(holder.userData.name) ?? (holder.userData.structure as string))) ?? "" });
+    });
+    return found;
+  };
+  for (const { mesh, id } of meshesOf(gltf.scene)) addPart(mesh, id);
   const pin = new SphereGeometry(PIN_RADIUS_M, 20, 14);
   for (const s of region.structures) {
     if (!s.position) continue;
@@ -160,7 +169,19 @@ export async function createAnatomyScene(
   canvas.addEventListener("pointerup", pointerUp);
   canvas.addEventListener("webglcontextlost", lost);
 
+  let disposed = false;
   const api: AnatomyScene = {
+    async addLigaments(file) {
+      const added = await parse(file);
+      for (const { mesh, id } of meshesOf(added.scene)) {
+        if (id && !disposed) addPart(mesh, id);
+        else {
+          mesh.removeFromParent();
+          mesh.geometry.dispose();
+        }
+      }
+      if (!disposed) scene.add(added.scene);
+    },
     setView(id) {
       const v = region.views.find((x) => x.id === id) ?? region.views[0];
       camera.position.set(...v.position);
@@ -191,6 +212,7 @@ export async function createAnatomyScene(
       onTap = fn;
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
       controls.dispose();

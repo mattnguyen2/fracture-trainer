@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GameButtons, RegionCard } from "@/components/AnatomyButton";
 import { TopBar } from "@/components/Menu";
 import { SharedTarget } from "@/components/Motion";
-import { formatSize, HUB, type AnatomyRegion, type HubEntry } from "@/lib/anatomy";
+import { formatSize, HUB, modelFiles, type AnatomyRegion, type HubEntry } from "@/lib/anatomy";
 import { loadAnatomy, loadCredits } from "@/lib/content";
 
 export const metadata = { title: "3D Identifier" };
@@ -15,7 +15,7 @@ export default function AnatomyHub() {
   // The skeleton opens other regions in the same viewer, so it needs their credits too.
   const creditsFor = (r: AnatomyRegion) => {
     const shown = [r.region, ...r.structures.flatMap((s) => s.opens?.map((o) => o.region) ?? [])];
-    return Object.fromEntries(regions.filter((x) => shown.includes(x.region)).map((x) => [x.model.attributionId, credits[x.model.attributionId]]));
+    return Object.fromEntries(modelFiles(regions.filter((x) => shown.includes(x.region))).map((m) => [m.attributionId, credits[m.attributionId]]));
   };
   const card = (h: HubEntry, image?: string) => {
     const r = regionOf(h.region);

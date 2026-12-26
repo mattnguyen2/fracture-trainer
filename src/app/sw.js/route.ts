@@ -3,6 +3,7 @@
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { modelFiles } from "@/lib/anatomy";
 import { loadAnatomy, loadCases, loadComparePairs, loadReferences, loadWalkthroughs } from "@/lib/content";
 import { precacheUrls } from "@/lib/offline";
 import { compareHref, referenceHref } from "@/lib/reference";
@@ -16,7 +17,7 @@ export function GET() {
     ...loadWalkthroughs().map((w) => walkthroughHref(w.id)),
   ];
   const precache = precacheUrls(loadCases(), (p) => existsSync(join(process.cwd(), "public", p)), pages);
-  const script = buildServiceWorker({ version: process.env.SW_VERSION ?? "dev", precache, models: loadAnatomy().map((r) => r.model.src) });
+  const script = buildServiceWorker({ version: process.env.SW_VERSION ?? "dev", precache, models: modelFiles(loadAnatomy()).map((m) => m.src) });
   return new Response(script, {
     headers: {
       "Content-Type": "application/javascript; charset=utf-8",

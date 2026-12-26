@@ -1,3 +1,4 @@
+import { modelFiles } from "@/lib/anatomy";
 import { loadAnatomy, loadCases } from "@/lib/content";
 import { SettingsPanel } from "./SettingsPanel";
 
@@ -7,7 +8,7 @@ export default function SettingsPage() {
   return (
     <SettingsPanel
       caseIds={loadCases().map((c) => c.id)}
-      models={loadAnatomy().map((r) => ({ src: r.model.src, bytes: r.model.bytes }))}
+      models={modelFiles(loadAnatomy()).map(({ src, bytes }) => ({ src, bytes }))}
     />
   );
 }

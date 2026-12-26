@@ -22,7 +22,7 @@ const MODES: { name: string; blurb: string; href: string; tint: string }[] = [
   { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds", tint: "text-accent" },
   { name: "Browse", blurb: "Classification references and every case", href: "/browse", tint: "text-sky" },
   { name: "Compare", blurb: "Two films, one question", href: "/compare", tint: "text-violet" },
-  { name: "3D Identifier", blurb: "Turn the ankle and foot, and name every bone", href: "/anatomy", tint: "text-gold" },
+  { name: "3D Identifier", blurb: "The skeleton and its regions in 3D, bone by bone", href: "/anatomy", tint: "text-gold" },
 ];
 
 /** Home screen (specs/case-flow.md §6). Static shell; progress fills in after mount. */

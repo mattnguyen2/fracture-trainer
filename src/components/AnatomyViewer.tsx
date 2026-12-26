@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  COMING_SOON,
-  DEFAULT_GROUPS,
+  comingSoon,
   formatSize,
   groupOf,
   LAYER_GROUPS,
   nameOptions,
+  openingGroups,
   resolveTap,
   shownIds,
   tapFinds,
@@ -80,7 +80,9 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   const [status, setStatus] = useState<Status>("loading");
   const [attempt, setAttempt] = useState(0);
   const [mode, setMode] = useState<AnatomyMode>("explore");
-  const [layers, setLayers] = useState(DEFAULT_GROUPS);
+  const [layers, setLayers] = useState<ReadonlySet<LayerGroup>>(new Set());
+  /** The second file of a region with our own ligaments. */
+  const [ligaments, setLigaments] = useState<"none" | "loading" | "ready" | "failed">("none");
   const [ghostOn, setGhostOn] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -105,6 +107,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       const r = await loadRegion(regionId);
       if (!live) return;
       setRegion(r);
+      setLayers(openingGroups(r));
+      setLigaments("none");
       let renderer;
       try {
         renderer = createRenderer();
@@ -157,7 +161,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
     if (status !== "ready" || !region) return;
     sceneRef.current?.setShown(shownIds(region, layers, mode !== "explore", ghostOn));
     sceneRef.current?.highlight(lit, solo);
-  }, [status, region, mode, layers, ghostOn, lit, solo]);
+  }, [status, region, mode, layers, ligaments, ghostOn, lit, solo]);
 
   const onTap = useCallback(
     (tap: Tap) => {
@@ -186,6 +190,30 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   };
   const ghost = region?.structures.find((s) => s.ghost);
 
+  const showGroup = (group: LayerGroup) => {
+    setLayers((now) => new Set([...now, group]));
+    if (group === "ligaments") void loadLigaments();
+  };
+  const loadLigaments = async () => {
+    const scene = sceneRef.current;
+    const file = region?.ligamentModel;
+    if (!scene || !file || ligaments === "loading" || ligaments === "ready") return;
+    setLigaments("loading");
+    let ok = false;
+    try {
+      const res = await fetch(file.src);
+      if (res.ok) {
+        await scene.addLigaments(await res.arrayBuffer());
+        ok = true;
+      }
+    } catch {
+      // offline: said below the switches
+    }
+    if (sceneRef.current !== scene) return; // another region is open by now
+    setLigaments(ok ? "ready" : "failed");
+    if (!ok) setLayers((now) => new Set([...now].filter((g) => g !== "ligaments")));
+  };
+
   const view = (id: string) => sceneRef.current?.setView(id);
 
   const ask = (m: "find" | "name", i: number) => {
@@ -204,7 +232,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   };
   const select = (s: AnatomyStructure) => {
     if (s.ghost) setGhostOn(true);
-    if (!layers.has(groupOf(s.layer))) setLayers(new Set([...layers, groupOf(s.layer)]));
+    if (!layers.has(groupOf(s.layer))) showGroup(groupOf(s.layer));
     setSelected(s.id);
     view(s.view);
     dialogRef.current?.scrollTo({ top: 0 });
@@ -322,9 +350,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                         type="button"
                         aria-pressed={on}
                         onClick={() => {
-                          const next = new Set(layers);
-                          if (!next.delete(l.id)) next.add(l.id);
-                          setLayers(next);
+                          if (on) setLayers(new Set([...layers].filter((g) => g !== l.id)));
+                          else showGroup(l.id);
                           const now = byId(selected);
                           if (on && now && groupOf(now.layer) === l.id) setSelected(null);
                         }}
@@ -335,15 +362,14 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                       </button>
                     );
                   })}
-                  {region.donor &&
-                    COMING_SOON.map((label) => (
-                      <button key={label} type="button" disabled className={`${CHIP} justify-center border-dashed border-line px-2 text-muted`}>
-                        <span className="leading-tight">
-                          {label}
-                          <span className="block text-xs">coming soon</span>
-                        </span>
-                      </button>
-                    ))}
+                  {comingSoon(region).map((label) => (
+                    <button key={label} type="button" disabled className={`${CHIP} justify-center border-dashed border-line px-2 text-muted`}>
+                      <span className="leading-tight">
+                        {label}
+                        <span className="block text-xs">coming soon</span>
+                      </span>
+                    </button>
+                  ))}
                   {ghost?.ghost && (
                     <button
                       type="button"
@@ -359,6 +385,13 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                     </button>
                   )}
                 </div>
+              )}
+              {region.ligamentModel && (
+                <p role="status" className="text-sm leading-snug text-muted empty:hidden">
+                  {ligaments === "failed"
+                    ? "The ligaments could not load. Check your connection, then tap Ligaments again."
+                    : layers.has("ligaments") && (ligaments === "loading" ? `Loading ligaments (${formatSize(region.ligamentModel.bytes)})\u2026` : region.ligamentModel.note)}
+                </p>
               )}
               {ghost?.ghost && <p className="text-sm leading-snug text-muted">{ghostOn ? ghost.ghost.label : ghost.ghost.off}</p>}
               <div aria-live="polite">
@@ -446,6 +479,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
               <p>{region.note}</p>
               <p>Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.</p>
               <p className="[overflow-wrap:anywhere]">{credits[region.model.attributionId]}</p>
+              {region.ligamentModel && layers.has("ligaments") && <p className="[overflow-wrap:anywhere]">{credits[region.ligamentModel.attributionId]}</p>}
               <p>
                 <a href="/attribution#models" target="_blank" className="inline-block py-1 text-sky underline">
                   How the 3D models were made, and their limits

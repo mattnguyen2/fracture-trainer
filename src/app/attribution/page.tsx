@@ -3,6 +3,7 @@ import { TopBar } from "@/components/Menu";
 import { ModelNotes } from "@/components/ModelNotes";
 import { APP_NAME } from "@/lib/brand";
 import { OWN_LICENSE } from "@/lib/attribution";
+import { modelFiles } from "@/lib/anatomy";
 import { loadAnatomy, loadAttribution, loadCases } from "@/lib/content";
 import { hasPendingFilm, shippedAttributionIds } from "@/lib/films";
 
@@ -17,7 +18,7 @@ export default function AttributionPage() {
   const cases = loadCases();
   const byId = new Map(loadAttribution().map((r) => [r.attributionId, r]));
   const models = loadAnatomy();
-  const ids = [...shippedAttributionIds(cases), ...models.map((r) => r.model.attributionId)];
+  const ids = [...shippedAttributionIds(cases), ...modelFiles(models).map((m) => m.attributionId)];
   const rows = ids.flatMap((id) => byId.get(id) ?? []);
   const pending = cases.filter(hasPendingFilm).length;
   return (

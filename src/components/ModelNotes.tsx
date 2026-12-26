@@ -31,6 +31,7 @@ export function ModelNotes({ region }: { region: AnatomyRegion }) {
         </p>
       )}
       {region.limits && <p className="mt-1 text-muted">{region.limits}</p>}
+      {region.ligamentModel && <p className="mt-1 text-muted">{region.ligamentModel.limits}</p>}
       {noted.length > 0 && (
         <ul className="mt-2 flex flex-col gap-1 text-muted">
           {noted.map(({ s, note }) => (

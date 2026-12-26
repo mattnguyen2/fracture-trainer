@@ -305,3 +305,9 @@ Dated one-line decision log. Newest at the bottom.
   - Foot opens at 51,598 triangles, over the 40,000 opening limit, as a result of the merge. Heavier released regions ran at 60 fps in the phone test, but this file was not timed on a phone.
   - Our own regions show Bones, with Ligaments and Cartilage disabled as coming soon. Rib cartilage still shows with the bones.
   - Builder's reading: the older ankle model with ligaments, nerves and vessels has no row of its own now. It opens from the games and from "See it in 3D" on Weber pages, and keeps its switches. Games did not change: `expertGate` parts stay out.
+- 2026-12-26: Our own ankle ligaments are in the app, asked for by Mathew. Frozen file own-ankle-ligaments.a0b6980121.glb, ten structures, 8,400 triangles, Explore only:
+  - Ankle and Foot open with bones only. Turning on Ligaments loads one second file (55 KB) that both regions share.
+  - Builder's choice: Ankle shows all ten. Foot shows the five that touch a foot bone (both deltoid layers, ATFL, CFL, PTFL). The other five join only the tibia and fibula, which Foot does not have.
+  - The four drawn ones are paler. Every card says the thickness is not real. Drawn and review labels are on the credits page only.
+  - `expertGate` keeps all ten out of the games. The games still run on the older ankle model, whose ATFL, CFL, PTFL and deltoid are still asked, as decided 2026-12-21.
+  - Not built: highlighting ligaments after a Classify answer. The reveal opens 3D but cannot point at a structure.

@@ -10,8 +10,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StructureCard, StructureList } from "@/components/AnatomyParts";
 import { ModelNotes } from "@/components/ModelNotes";
-import { DEFAULT_GROUPS, isUnreviewed, LAYER_GROUPS, nameOptions, shownIds, validateRegion } from "@/lib/anatomy";
-import { loadAnatomy } from "@/lib/content";
+import { isUnreviewed, LAYER_GROUPS, nameOptions, openingGroups, shownIds, validateRegion } from "@/lib/anatomy";
+import { loadAnatomy, loadCredits } from "@/lib/content";
 import { noFilmCases, pendingImageCases, STEP2_LEGACY_PACKS, step2Report, type PackFile } from "@/lib/validateCases";
 
 /** Reviewed no-film cases: the question screen shows a text panel instead of a film. */
@@ -30,7 +30,7 @@ function checkNotes(r: Noted) {
   if (r.donor) expect(html).toMatch(/Source-checked · Not expert-reviewed/);
   else for (const s of r.structures.filter(isUnreviewed)) expect(html).toContain(s.name);
   const variant = r.donor?.variant;
-  for (const t of [r.donor?.label, variant?.label, variant?.note, r.limits]) if (t) expect(html).toContain(t);
+  for (const t of [r.donor?.label, variant?.label, variant?.note, r.limits, r.ligamentModel?.limits]) if (t) expect(html).toContain(t);
   for (const s of r.structures) {
     for (const t of [s.tierReason, s.tierCEdge, s.variant?.label, s.variant?.note, s.holdsTierC, s.ghost?.card, s.ghost?.label]) if (t) expect(html, s.id).toContain(t);
     if (s.drawn) expect(html).toContain(`${s.name}:</span> Drawn`);
@@ -58,7 +58,7 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
       const list = renderToStaticMarkup(createElement(StructureList, { region: r, selected: null, onSelect: () => {} }));
       expect(cards.join("").length).toBeGreaterThan(0);
       // Source links name the dataset, so only the words are checked.
-      expect([...cards, list, r.note].join("\n")).not.toMatch(/review|source-checked|expert|donor|variant|drawn|uncertain|explore only|tier\b/i);
+      expect([...cards, list, r.note, r.ligamentModel?.note, r.ligamentModel && loadCredits()[r.ligamentModel.attributionId]].join("\n")).not.toMatch(/review|source-checked|expert|donor|variant|drawn|uncertain|explore only|tier\b/i);
     });
 
     it("says all of it on the credits page", () => checkNotes(r));
@@ -72,7 +72,7 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
     });
 
     it("opens with nerves and vessels off", () => {
-      const shown = shownIds(r, DEFAULT_GROUPS, false);
+      const shown = shownIds(r, openingGroups(r), false);
       expect(r.structures.filter((s) => (s.layer === "nerve" || s.layer === "artery") && shown.has(s.id))).toEqual([]);
     });
 

@@ -22,9 +22,12 @@ export const LAYER_GROUPS: { id: LayerGroup; label: string; layers: AnatomyLayer
   { id: "ligaments", label: "Ligaments", layers: ["ligament"] },
   { id: "nerves-vessels", label: "Nerves & vessels", layers: ["nerve", "artery"] },
 ];
-/** Our own regions have bones only so far. These show as disabled switches beside Bones. */
-export const COMING_SOON = ["Ligaments", "Cartilage"];
-export const DEFAULT_GROUPS: ReadonlySet<LayerGroup> = new Set<LayerGroup>(["bones", "ligaments"]);
+const DEFAULT_GROUPS: ReadonlySet<LayerGroup> = new Set<LayerGroup>(["bones", "ligaments"]);
+const BONES_ONLY: ReadonlySet<LayerGroup> = new Set<LayerGroup>(["bones"]);
+/** Switches that are on when a region opens. Ligaments in a second file start off, so only the bones load. */
+export const openingGroups = (r: AnatomyRegion): ReadonlySet<LayerGroup> => (r.ligamentModel ? BONES_ONLY : DEFAULT_GROUPS);
+/** Disabled switches beside Bones, for what our own regions do not have yet. */
+export const comingSoon = (r: AnatomyRegion): string[] => (!r.donor ? [] : r.ligamentModel ? ["Cartilage"] : ["Ligaments", "Cartilage"]);
 export const groupOf = (layer: AnatomyLayer): LayerGroup => LAYER_GROUPS.find((g) => g.layers.includes(layer))!.id;
 
 type Vec3 = [number, number, number];
@@ -57,6 +60,8 @@ export interface AnatomyStructure {
   /** One joint edge is uncertain, the rest of the bone is not. */
   tierCEdge?: string;
   variant?: Variant;
+  /** What not to read from the shape. On the card, unlike tiers and review status. */
+  shapeNote?: string;
   /** Body view only. */
   mirrored?: string;
   holdsTierC?: string;
@@ -106,6 +111,13 @@ export interface AnatomyQuizItem {
   target: string;
 }
 
+export interface ModelFile {
+  src: string;
+  attributionId: string;
+  bytes: number;
+  triangles: number;
+}
+
 export interface AnatomyRegion {
   region: string;
   title: string;
@@ -117,7 +129,10 @@ export interface AnatomyRegion {
   reviewStatus: "pending" | "reviewed";
   /** Set on every region made of our own meshes. Requires expertGate on all of its parts. */
   donor?: { id: string; label: string; variant?: Variant };
-  model: { src: string; attributionId: string; bytes: number; triangles: number };
+  model: ModelFile;
+  /** Our own ligaments, loaded when their switch is first turned on. Regions may share the file, so it can hold meshes a region does not name.
+   * `note` shows while they are on. `limits` is for the credits page only. */
+  ligamentModel?: ModelFile & { note: string; limits: string };
   /** Shown without WebGL. */
   fallbackImage: { src: string; alt: string };
   /** Camera distance limits in metres, when the usual ones do not fit. */
@@ -166,6 +181,11 @@ export function regionForPack(pack: string): string | null {
 /** Every released region. From the hub as well as the packs: a region with no case pack is still a region. */
 export const allRegions = (index: HubIndex = HUB): string[] => [
   ...new Set([index.hero.region, ...index.groups.flatMap((g) => g.regions.map((h) => h.region)), index.games.region, ...Object.values(index.packs)]),
+];
+
+/** Every model file these regions load, once each. */
+export const modelFiles = (regions: AnatomyRegion[]): ModelFile[] => [
+  ...new Map(regions.flatMap((r) => [r.model, ...(r.ligamentModel ? [r.ligamentModel] : [])]).map((m) => [m.src, m])).values(),
 ];
 
 export const formatSize = (bytes: number): string =>

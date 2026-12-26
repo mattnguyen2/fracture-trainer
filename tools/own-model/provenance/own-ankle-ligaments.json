@@ -1,0 +1,1617 @@
+{
+ "file": "own-ankle-ligaments.a0b6980121.glb",
+ "sha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+ "bytes": 159888,
+ "frozen": "2026-12-25",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, colour cryosection photographs; bones from the normal CT through the frozen files",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "avf2488-2625, letters a b c, .raw.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/",
+  "pins": [
+   {
+    "manifest": "raw/photo-sha256-ankle-ligaments.json",
+    "sha256": "2237a901753230f7473051fb2c257256015f384c3afd807c6764b2f2a9d1529f"
+   },
+   {
+    "manifest": "raw/photo-sha256-ankle-membrane.json",
+    "sha256": "ddb1eeba6fc5a1c60adaae0ed299ec1c901536373af4e73db7c45375e7ac222b"
+   }
+  ],
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "neighbours": {
+  "own-leg": "own-leg.d1edc9ff15.glb",
+  "own-ankle": "own-ankle.4d3cf895fa.glb",
+  "own-hindfoot": "own-hindfoot.6563c8a852.glb"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  }
+ ],
+ "scripts": {
+  "stage2/scripts/chk.py": "d5bf759e88fe11a2448983e2e62849b68b91c0f0dd4fbb95a91e7e6ab52eb119",
+  "stage2/scripts/clearance.py": "37890b97ae27f582651bc28ddf70c8e1b445023e47d732d78a0f58e2f494d927",
+  "stage2/scripts/dist.py": "002f4cad3a74366792e57dd9f481cd6f3d6e80ee8ec8db1db430b1cf0f60c4b9",
+  "stage2/scripts/evid.py": "496497265ef14b823397a60a40f7658fbe95500b3e46bc3c8cc21aedc2f6ea9b",
+  "stage2/scripts/foot.py": "564d9d870f61a0a2d74ac6cd948c799cfc32e36eb8e6edeb097771c361679b7e",
+  "stage2/scripts/get2.py": "396074ab1d3564aa6f4d739448ee4739fda187f25a0710c1105f2d049ffcd37d",
+  "stage2/scripts/load2.py": "f47ad12860b707ea6fd881f4b5ffb1cabe0009a59153f05703a4666328654199",
+  "stage2/scripts/marks_lm.py": "f89559c56f9d35eb3ead368d26680acdb16ceada9550119c945b09b26dea71f2",
+  "stage2/scripts/pl.py": "011c4b6c0acd2b9303762413c045d662efe63a31d202ff316917388b72ee0b5f",
+  "stage2/scripts/record.py": "8fbec005d2533dc39e359033b2cc0f63058ae9642f4c3e3f29067e1ce74cf878",
+  "stage2/scripts/refit.py": "4ec75faffa2c101300d9650f68b3c4bb513933cffacbad9f52268172f6ae18cb",
+  "stage2/scripts/s2.py": "454a890e3b4ed88df1d9606867effa09ccc809df9af82f92fe3d2f220e09dd26",
+  "stage2/scripts/see3.py": "334a705706bf5e5c4bc5bc66bb47b4a729c20c144b631bbd4d58d642a0fecb2c",
+  "stage2/scripts/span.py": "1ebfefaa0b9afbb694d7fa7f1bb185fd1e9d7844acdfad498dee13f560019a9b",
+  "stage3/scripts/build.py": "2054142c0bab74a7ff7af65d1f03ec648d03a7ef3c15c84eb1a255080e1e6253",
+  "stage3/scripts/dbg.py": "44e92251e7539bbd09e95a364d0eb0ac86e22cd33f3fe278e85855ecc93fc946",
+  "stage3/scripts/gap.py": "3b0b2adcfb558c48d42e7f00563d6325ac10969e508728c928632b0c19db5cd7",
+  "stage3/scripts/look.py": "21cd8148c1e2e7eef5e2787758de75f24f435803a63b6104b682cbdede2f0c16",
+  "stage3/scripts/overlay.py": "26d147f66bdb5a1c74a6afb7189ce7903d1c71d42d26f2dcea10b609954c4e81",
+  "stage3/scripts/qa3.py": "aa6d9b743bea5c7b8a3b634fae993f3d8b98a47cfb2bfb06926c8f3173838143",
+  "stage3/scripts/record3.py": "dca66f5e8918c2dd13392138f7dd35d8bdab8e5efab1a4a690a8538918cbf0a6",
+  "stage3/scripts/view3d.py": "9d4c68745607ebb9b99887f72a7ba255d78e63e7c7b499f307ceacba7178a9b0",
+  "stage4/scripts/build4.py": "185d4efda17d733f8831e2c8dee4fd157dd5fc4c7ad2beb24495808db4dbbc10",
+  "stage4/scripts/fold.py": "e848b581d65e5f164098e6ec5ed418ae1bc17c51d9997748a9737f3cb66ada66",
+  "stage4/scripts/front.py": "079cf3efd946a2e11f16f87677d4719c457c084adad3e1087c1ce22d1064d05f",
+  "stage4/scripts/look4.py": "33a026f9cee37320a1375ce362f189c0ef09d503db97ce9093cbac29469ab267",
+  "stage4/scripts/miss.py": "a72be71ff01ccf54e12217e7063b688ddad3e61c5d27a380cfee13295eb0d146",
+  "stage4/scripts/mk.py": "775e62bad1a4745f4da5589d9e6aa7b8913a475af211895ed2cf135e45cbae04",
+  "stage4/scripts/overlay4.py": "4e6f1367e8dec33a196f91cd3250fb9890d38d4c219b93b567d2c67f8c0e39d8",
+  "stage4/scripts/pair.py": "02f487570f195e8063472ea380f85ebc02b839cb5c64cd32676176574ad3876d",
+  "stage4/scripts/qa4.py": "561f776a20b22abd42a1aa8cb649f2efc6f94a988b521307a70a6c6e1c665c26",
+  "stage4/scripts/record4.py": "30824906d6a80ca510bb0c7bc0aeda37b1c97cea7e1d12ba3b7ccac0c6e2db38",
+  "stage4/scripts/sum.py": "4f892f5e30e163e3438b7078aeec1b8c3dc38fb972ac49c3eeb9702351e38476",
+  "stage4/scripts/try.py": "a0201f4ae7f7f10154a883dc596b2913e402d7cb207cedf8ce066121a487d6ad",
+  "stage4/scripts/vein.py": "062f74a8aeecc845d45e49982d8ffd153dcedc80d154e83e68a4b8e07d2eeb12",
+  "stage4/scripts/view4.py": "9304da37172a31f457e0605f155e9a93dc65bd14e4c5af420b0c0110700a26d9",
+  "stage5/scripts/freeze5.py": "928be852c6ac033f5e963da10c0bd38292f0cc4870de4a70148537bf9ae60760"
+ },
+ "masksSha256": "78d194ab1f923e9a9b7ea59168a435d29d5dcf0c748261453535f3756bfc8fbd",
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; borders and depth points read by eye by one reader",
+ "frame": "leg frame, frozen pose, mm: x toward her left, y up, z front",
+ "pose": "right side, frozen pose; foot bones carry the 13.6 degree turn",
+ "thickness": "not real, the card must say so",
+ "tierC": {
+  "superficial-PITFL": "Drawn. Render paler.",
+  "interosseous-ligament": "Drawn. Render paler.",
+  "interosseous-membrane": "Drawn. Render paler.",
+  "superficial-deltoid": "Drawn. Render paler."
+ },
+ "triangles": 8400,
+ "lengthCaveat": "Straight is centre to centre. Surface is the shortest path over the outside of the mesh between the same centres. Published lengths are measured on dissected fibres.",
+ "cartilage": "Ligament wins; six stage 2 trim notes stand. Not tested against the cartilage shells.",
+ "shellTrimNotes": [
+  {
+   "cartilage": "roof",
+   "ligament": "AITFL|tibia",
+   "trimMm2": 2.0,
+   "overlapDepthMm": 0.79,
+   "where": [
+    [
+     -18.0,
+     20.4,
+     8.2
+    ],
+    [
+     -16.8,
+     21.2,
+     10.2
+    ]
+   ]
+  },
+  {
+   "cartilage": "roof",
+   "ligament": "deep deltoid|tibia",
+   "trimMm2": 13.9,
+   "overlapDepthMm": 2.14,
+   "where": [
+    [
+     8.8,
+     18.3,
+     -10.9
+    ],
+    [
+     13.8,
+     20.9,
+     -6.4
+    ]
+   ]
+  },
+  {
+   "cartilage": "medmal",
+   "ligament": "deep deltoid|tibia",
+   "trimMm2": 11.4,
+   "overlapDepthMm": 1.57,
+   "where": [
+    [
+     11.6,
+     16.6,
+     -7.1
+    ],
+    [
+     14.3,
+     20.3,
+     0.3
+    ]
+   ]
+  },
+  {
+   "cartilage": "medmal",
+   "ligament": "superficial deltoid|tibia",
+   "trimMm2": 3.6,
+   "overlapDepthMm": 0.85,
+   "where": [
+    [
+     15.0,
+     10.5,
+     5.3
+    ],
+    [
+     16.2,
+     11.1,
+     8.7
+    ]
+   ]
+  },
+  {
+   "cartilage": "latmal",
+   "ligament": "AITFL|fibula",
+   "trimMm2": 0.6,
+   "overlapDepthMm": 0.0,
+   "where": [
+    [
+     -22.6,
+     22.0,
+     3.5
+    ],
+    [
+     -21.6,
+     23.0,
+     4.6
+    ]
+   ]
+  },
+  {
+   "cartilage": "latmal",
+   "ligament": "PTFL|fibula",
+   "trimMm2": 2.2,
+   "overlapDepthMm": 0.24,
+   "where": [
+    [
+     -18.2,
+     7.3,
+     -11.3
+    ],
+    [
+     -15.0,
+     16.2,
+     -7.5
+    ]
+   ]
+  }
+ ],
+ "decisions": [
+  "ATFL and CFL strip split accepted by Mathew 2026-12-25 as a mesh choice, low confidence border",
+  "PTFL fibular footprint kept at the donor position, reviewer must decide",
+  "Superficial PITFL: tibial end from 2565, fibular end from 2571",
+  "Superficial deltoid improved once before the freeze"
+ ],
+ "structures": [
+  {
+   "structure": "AITFL",
+   "id": "AITFL",
+   "node": "own_aitfl_right",
+   "basis": "traced",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "cab671ff45922aef5168685bea7b9e34aae2ecfdcce3c7cb82f3084d58bff285",
+   "maxShiftFromStageMeshMm": 2e-06,
+   "sameTriangles": true,
+   "triangles": 950,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 0.29,
+   "selfCrossings": 0,
+   "samples": 107699,
+   "bones": {
+    "tibia": {
+     "nearestMm": 0.099,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 115,
+     "deepestFullDetailMm": -0.04
+    },
+    "fibula": {
+     "nearestMm": 0.11,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "talus": {
+     "nearestMm": 1.382,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "calcaneus": {
+     "nearestMm": 26.889,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "navicular": {
+     "nearestMm": 37.805,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 41.307,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 62.007,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "tibia": {
+     "asMarked": 99.8,
+     "owned": 99.8
+    },
+    "fibula": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "superficial PITFL": {
+     "nearestMm": 15.19,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 17.22,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 3.4,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 16.92,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 29.76,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 32.46,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 16.45,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 23.23,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 13.61,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "TIBIAL FOOTPRINT MAY BE TOO LOW, upper fibres may be missing. Built as marked, not extended.",
+    "The tibial footprint runs along the front lower edge as a thin finger.",
+    "At photograph 2578 the back border strays into the joint space, where the two bone maps are blended."
+   ],
+   "lengthMm": {
+    "straightCentreToCentre": 3.5,
+    "fibreMean": 4.4,
+    "fibreBackEdge": 3.3,
+    "fibreFrontEdge": 6.9,
+    "fibreShortest": 1.0,
+    "fibreLongest": 12.3,
+    "aroundOuterSurface": 9.2,
+    "published": [
+     6.5,
+     16.9
+    ]
+   },
+   "carriedAcross": "Tibia and fibula do not move against each other in the frozen pose, so no turn applies."
+  },
+  {
+   "structure": "superficial PITFL",
+   "id": "superficial-PITFL",
+   "node": "own_superficial_pitfl_right",
+   "basis": "drawn, Tier C",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "eaf1a44fe4f2524466bbe2da338a065cc1a8e6203627d4b34fc3b7d3cebf44cf",
+   "maxShiftFromStageMeshMm": 2e-06,
+   "sameTriangles": true,
+   "triangles": 500,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 0.18,
+   "selfCrossings": 0,
+   "samples": 82493,
+   "bones": {
+    "tibia": {
+     "nearestMm": 0.098,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "fibula": {
+     "nearestMm": 0.118,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "talus": {
+     "nearestMm": 9.831,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "calcaneus": {
+     "nearestMm": 20.402,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "navicular": {
+     "nearestMm": 58.532,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 58.358,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 75.734,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "tibia": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    },
+    "fibula": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 15.19,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 0.24,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 4.16,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 21.3,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 21.98,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 37.27,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 25.09,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 23.79,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 6.0,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Drawn, Tier C, render paler.",
+    "Tibial end from photograph 2565, fibular end from 2571, by Mathew's decision. stage2/footprints.json was corrected to match on 2026-12-25; the mesh already used this mask.",
+    "The straight fill between the bones takes in dark red tissue at 2570 to 2576 that may not be ligament."
+   ],
+   "lengthMm": {
+    "straightCentreToCentre": 6.6,
+    "fibreMean": 6.9,
+    "fibreBackEdge": 8.6,
+    "fibreFrontEdge": 5.6,
+    "fibreShortest": 4.4,
+    "fibreLongest": 10.3,
+    "aroundOuterSurface": 11.4,
+    "published": [
+     8.6,
+     17.0
+    ]
+   },
+   "carriedAcross": "Tibia and fibula do not move against each other in the frozen pose, so no turn applies."
+  },
+  {
+   "structure": "deep PITFL",
+   "id": "deep-PITFL",
+   "node": "own_deep_pitfl_right",
+   "basis": "traced",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "8440cfa955fde9412f0ac8e89944f3270c55147b94772b78bc8245a0284a97f3",
+   "maxShiftFromStageMeshMm": 1e-06,
+   "sameTriangles": true,
+   "triangles": 950,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 0.28,
+   "selfCrossings": 0,
+   "samples": 108407,
+   "bones": {
+    "tibia": {
+     "nearestMm": 0.097,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 6,
+     "deepestFullDetailMm": -0.003
+    },
+    "fibula": {
+     "nearestMm": 0.139,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "talus": {
+     "nearestMm": 1.835,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "calcaneus": {
+     "nearestMm": 14.49,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "navicular": {
+     "nearestMm": 50.993,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 51.063,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 67.035,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "tibia": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    },
+    "fibula": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 17.22,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 0.24,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 13.81,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 31.59,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 9.02,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 25.53,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 19.64,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 19.17,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 0.22,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Border is by eye. Dark red tissue between the band and the fibula at 2577 to 2579 was read as part of the band's path at 2578 and below."
+   ],
+   "lengthMm": {
+    "straightCentreToCentre": 10.8,
+    "fibreMean": 11.5,
+    "fibreBackEdge": 11.2,
+    "fibreFrontEdge": 10.9,
+    "fibreShortest": 3.6,
+    "fibreLongest": 15.7,
+    "aroundOuterSurface": 15.0,
+    "published": null
+   },
+   "carriedAcross": "Tibia and fibula do not move against each other in the frozen pose, so no turn applies."
+  },
+  {
+   "structure": "interosseous ligament",
+   "id": "interosseous-ligament",
+   "node": "own_interosseous_ligament_right",
+   "basis": "drawn, Tier C",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "5011fb0377ac07330146ece57d91648c9250c921fba60b0580323ebe8398fedb",
+   "maxShiftFromStageMeshMm": 2e-06,
+   "sameTriangles": true,
+   "triangles": 850,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 0.3,
+   "selfCrossings": 0,
+   "samples": 131845,
+   "bones": {
+    "tibia": {
+     "nearestMm": 0.12,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "fibula": {
+     "nearestMm": 0.122,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "talus": {
+     "nearestMm": 14.804,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "calcaneus": {
+     "nearestMm": 33.415,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "navicular": {
+     "nearestMm": 57.644,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 60.283,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 79.744,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "tibia": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    },
+    "fibula": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 3.4,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 4.16,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 13.81,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 0.14,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 28.57,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 41.76,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 32.58,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 35.29,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 16.65,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Drawn, Tier C, render paler.",
+    "At 2557 to 2563 the fitted bone outlines touch or overlap in the photographs, so the overlay there cannot confirm its shape."
+   ],
+   "lengthMm": {
+    "straightCentreToCentre": 3.3,
+    "fibreMean": 3.7,
+    "fibreBackEdge": 4.6,
+    "fibreFrontEdge": 3.4,
+    "fibreShortest": 2.4,
+    "fibreLongest": 7.5,
+    "aroundOuterSurface": 15.1,
+    "published": null
+   },
+   "carriedAcross": "Tibia and fibula do not move against each other in the frozen pose, so no turn applies."
+  },
+  {
+   "structure": "interosseous membrane",
+   "id": "interosseous-membrane",
+   "node": "own_interosseous_membrane_right",
+   "basis": "drawn, Tier C",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "21304fc0673c672b73dcc99e8a9fbb6a175e321f9511fa1486e0ff60cc9b77c2",
+   "maxShiftFromStageMeshMm": 4e-06,
+   "sameTriangles": true,
+   "triangles": 850,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 1.09,
+   "selfCrossings": 0,
+   "samples": 450607,
+   "bones": {
+    "tibia": {
+     "nearestMm": 0.084,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 157,
+     "deepestFullDetailMm": -0.011
+    },
+    "fibula": {
+     "nearestMm": 0.081,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "talus": {
+     "nearestMm": 29.407,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "calcaneus": {
+     "nearestMm": 50.701,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "navicular": {
+     "nearestMm": 67.291,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 73.498,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 91.221,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "tibia": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    },
+    "fibula": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 16.92,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 21.3,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 31.59,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 0.14,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 41.54,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 52.21,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 47.67,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 50.32,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 33.95,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Drawn, Tier C, render paler. Lower third only, cut flat at photograph 2488.",
+    "Rebuilt 2026-12-25 with the lowest fibular strip restored, all 959 marked points. The strip sits forward of the main patch, so the fibular edge steps near y 58.5."
+   ],
+   "lengthMm": {
+    "straightCentreToCentre": 11.4,
+    "fibreMean": 10.8,
+    "fibreBackEdge": 10.5,
+    "fibreFrontEdge": 11.4,
+    "fibreShortest": 5.1,
+    "fibreLongest": 14.6,
+    "aroundOuterSurface": 15.5,
+    "published": null
+   },
+   "carriedAcross": "Tibia and fibula do not move against each other in the frozen pose, so no turn applies."
+  },
+  {
+   "structure": "deep deltoid",
+   "id": "deep-deltoid",
+   "node": "own_deep_deltoid_right",
+   "basis": "traced",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "75db259941f8ff6e0dac1b5034b80ba3d78e8d4324de236f2df971d7648b539f",
+   "maxShiftFromStageMeshMm": 1e-06,
+   "sameTriangles": true,
+   "triangles": 950,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 1.0,
+   "selfCrossings": 0,
+   "samples": 171920,
+   "bones": {
+    "tibia": {
+     "nearestMm": 0.131,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 57,
+     "deepestFullDetailMm": -0.017
+    },
+    "fibula": {
+     "nearestMm": 23.277,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "talus": {
+     "nearestMm": 0.098,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "calcaneus": {
+     "nearestMm": 7.122,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "navicular": {
+     "nearestMm": 27.942,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 39.046,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 45.56,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "tibia": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    },
+    "talus": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 29.76,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 21.98,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 9.02,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 28.57,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 41.54,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 0.19,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 31.92,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 38.09,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 18.63,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Border with the superficial layer is by eye, no clear plane at 2582 to 2586.",
+    "Keeps the 3.2 mm2 tibial strip it shared with the superficial deltoid."
+   ],
+   "lengthMm": {
+    "talus": {
+     "straightCentreToCentre": 8.5,
+     "alongSurface": 14.9,
+     "nearestEdges": 3.6,
+     "farthestEdges": 18.4,
+     "published": [
+      15.0,
+      22.4
+     ],
+     "straightInRange": false,
+     "surfaceInRange": false
+    }
+   },
+   "carriedAcross": "Border traced on the photographs. Each mesh point near the tibia was read through the tibia's own move and near the talus through the talus's, which undoes the 13.6 degree turn on the talus side. Between them the two maps are blended by nearness, smoothed 0.6 mm. Footprints stay on their bones."
+  },
+  {
+   "structure": "superficial deltoid",
+   "id": "superficial-deltoid",
+   "node": "own_superficial_deltoid_right",
+   "basis": "drawn, Tier C",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "9158185ca6aa3b1f6d756fe8a953cf59d425d0da8d0f49afa35332efce26facc",
+   "maxShiftFromStageMeshMm": 2e-06,
+   "sameTriangles": true,
+   "triangles": 1100,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 0.87,
+   "selfCrossings": 0,
+   "samples": 544925,
+   "bones": {
+    "tibia": {
+     "nearestMm": 0.071,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "fibula": {
+     "nearestMm": 32.198,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "talus": {
+     "nearestMm": 0.086,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "calcaneus": {
+     "nearestMm": 0.095,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "navicular": {
+     "nearestMm": 0.08,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "cuboid": {
+     "nearestMm": 20.948,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 11.75,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "tibia": {
+     "asMarked": 89.1,
+     "owned": 91.9
+    },
+    "navicular": {
+     "asMarked": 94.3,
+     "owned": 94.3
+    },
+    "calcaneus": {
+     "asMarked": 99.1,
+     "owned": 99.1
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 32.46,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 37.27,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 25.53,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 41.76,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 52.21,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 0.19,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 31.79,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 34.45,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 27.08,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Drawn, Tier C, render paler.",
+    "Gives up the shared 3.2 mm2 tibial strip.",
+    "Middle fibres end on a free edge between navicular and calcaneus, where the spring ligament would be. No spring ligament is modelled.",
+    "Pass 2, 2026-12-25: front rerouted deep to the veins, creases eased. 27 depth points added at the front; the two front points of pass 1 at 2592 and 2600 were misread into fat and are replaced.",
+    "Depth follows 44 points within 0.6 mm; elsewhere it is a smooth fill. It ends in front of 2584 at the edge of a vein: at 2582 the front corner still touches one.",
+    "The back edge runs close beside the tibialis posterior tendon at 2584 to 2590."
+   ],
+   "lengthMm": {
+    "navicular": {
+     "straightCentreToCentre": 33.8,
+     "alongSurface": 38.2,
+     "nearestEdges": 26.4,
+     "farthestEdges": 43.4,
+     "published": [
+      31.4,
+      45.7
+     ],
+     "straightInRange": true,
+     "surfaceInRange": true
+    },
+    "calcaneus": {
+     "straightCentreToCentre": 25.5,
+     "alongSurface": 32.0,
+     "nearestEdges": 18.8,
+     "farthestEdges": 37.7,
+     "published": [
+      21.4,
+      47.2
+     ],
+     "straightInRange": true,
+     "surfaceInRange": true
+    }
+   },
+   "carriedAcross": "Not carried across as a body. Rebuilt on the turned foot: fibres run from the tibial footprint to the navicular and calcaneal footprints as a sheet that resists bending, held off the frozen bones and the deep deltoid. 44 depth points read on photographs 2584 to 2608 were carried across with the bones."
+  },
+  {
+   "structure": "ATFL",
+   "id": "ATFL",
+   "node": "own_atfl_right",
+   "basis": "traced",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "f531bb455b131d6cd9c6d5f0995746593c602ac84032c2824997476ae729c59d",
+   "maxShiftFromStageMeshMm": 1e-06,
+   "sameTriangles": true,
+   "triangles": 650,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 0.21,
+   "selfCrossings": 0,
+   "samples": 91943,
+   "bones": {
+    "tibia": {
+     "nearestMm": 16.065,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "fibula": {
+     "nearestMm": 0.1,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 8,
+     "deepestFullDetailMm": -0.013
+    },
+    "talus": {
+     "nearestMm": 0.109,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "calcaneus": {
+     "nearestMm": 7.263,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "navicular": {
+     "nearestMm": 20.256,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 19.151,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 43.459,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "fibula": {
+     "asMarked": 89.4,
+     "owned": 99.4
+    },
+    "talus": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 16.45,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 25.09,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 19.64,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 32.58,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 47.67,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 31.92,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 31.79,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 0.18,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 0.22,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Shared fibular strip split with the CFL by nearness. Accepted by Mathew 2026-12-25 as a mesh choice, not anatomy. Border low confidence.",
+    "Lies within 0.3 mm of the talar neck for up to 8.6 mm past its footprint."
+   ],
+   "lengthMm": {
+    "talus": {
+     "straightCentreToCentre": 18.8,
+     "alongSurface": 20.7,
+     "nearestEdges": 12.1,
+     "farthestEdges": 25.6,
+     "published": [
+      12,
+      24.8
+     ],
+     "straightInRange": true,
+     "surfaceInRange": true
+    }
+   },
+   "carriedAcross": "Border traced on the photographs. Each mesh point near the fibula was read through the fibula's own move and near the talus through the talus's, which undoes the 13.6 degree turn on the talus side. Between them the two maps are blended by nearness, smoothed 0.6 mm. Footprints stay on their bones."
+  },
+  {
+   "structure": "CFL",
+   "id": "CFL",
+   "node": "own_cfl_right",
+   "basis": "traced",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "9a16deea1c465acb81d70a1c48b9c063e1f18036eaa88305560b66eec439759a",
+   "maxShiftFromStageMeshMm": 1e-06,
+   "sameTriangles": true,
+   "triangles": 650,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 0.15,
+   "selfCrossings": 0,
+   "samples": 77339,
+   "bones": {
+    "tibia": {
+     "nearestMm": 25.909,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "fibula": {
+     "nearestMm": 0.143,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "talus": {
+     "nearestMm": 2.098,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "calcaneus": {
+     "nearestMm": 0.117,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "navicular": {
+     "nearestMm": 39.814,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 32.24,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 56.296,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "fibula": {
+     "asMarked": 69.5,
+     "owned": 92.7
+    },
+    "calcaneus": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 23.23,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 23.79,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 19.17,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 35.29,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 50.32,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 38.09,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 34.45,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 0.18,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "PTFL": {
+     "nearestMm": 0.71,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "Shared fibular strip split with the ATFL by nearness, so only the part it owns can touch bone. Accepted by Mathew 2026-12-25 as a mesh choice, not anatomy.",
+    "Border with the ATFL at 2599 to 2601 is low confidence.",
+    "Lies within 0.3 mm of the calcaneus for up to 6.8 mm past its footprint."
+   ],
+   "lengthMm": {
+    "calcaneus": {
+     "straightCentreToCentre": 16.3,
+     "alongSurface": 21.1,
+     "nearestEdges": 11.3,
+     "farthestEdges": 23.5,
+     "published": [
+      18.5,
+      35.8
+     ],
+     "straightInRange": false,
+     "surfaceInRange": true
+    }
+   },
+   "carriedAcross": "Border traced on the photographs. Each mesh point near the fibula was read through the fibula's own move and near the calcaneus through the calcaneus's, which undoes the 13.6 degree turn on the calcaneus side. Between them the two maps are blended by nearness, smoothed 0.6 mm. Footprints stay on their bones."
+  },
+  {
+   "structure": "PTFL",
+   "id": "PTFL",
+   "node": "own_ptfl_right",
+   "basis": "traced",
+   "packedSha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+   "geometrySha256": "3fb47beb4812473dbdaf50dff8e222bcc7202a3d7f841325e8aa7c876d6f9fec",
+   "maxShiftFromStageMeshMm": 1e-06,
+   "sameTriangles": true,
+   "triangles": 950,
+   "openEdges": 0,
+   "nonManifoldEdges": 0,
+   "misorientedEdges": 0,
+   "pieces": 1,
+   "euler": 2,
+   "zeroAreaTriangles": 0,
+   "volumeMl": 1.19,
+   "selfCrossings": 0,
+   "samples": 168821,
+   "bones": {
+    "tibia": {
+     "nearestMm": 5.159,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "fibula": {
+     "nearestMm": 0.094,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "talus": {
+     "nearestMm": 0.104,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "calcaneus": {
+     "nearestMm": 0.149,
+     "inside": 0,
+     "trianglesCrossing": 0,
+     "insideFullDetail": 0,
+     "deepestFullDetailMm": 0.0
+    },
+    "navicular": {
+     "nearestMm": 39.77,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "cuboid": {
+     "nearestMm": 34.525,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "medial-cuneiform": {
+     "nearestMm": 59.092,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "contact": {
+    "fibula": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    },
+    "talus": {
+     "asMarked": 100.0,
+     "owned": 100.0
+    }
+   },
+   "neighbours": {
+    "AITFL": {
+     "nearestMm": 13.61,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial PITFL": {
+     "nearestMm": 6.0,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep PITFL": {
+     "nearestMm": 0.22,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous ligament": {
+     "nearestMm": 16.65,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "interosseous membrane": {
+     "nearestMm": 33.95,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "deep deltoid": {
+     "nearestMm": 18.63,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "superficial deltoid": {
+     "nearestMm": 27.08,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "ATFL": {
+     "nearestMm": 0.22,
+     "inside": 0,
+     "trianglesCrossing": 0
+    },
+    "CFL": {
+     "nearestMm": 0.71,
+     "inside": 0,
+     "trianglesCrossing": 0
+    }
+   },
+   "flags": [
+    "REVIEWER MUST DECIDE. Fibular footprint kept at the donor position, centre 12.3 mm above the tip against 4.8 published.",
+    "The turn narrows the space behind the fibula: median local volume is 0.65 of the photographs."
+   ],
+   "lengthMm": {
+    "talus": {
+     "straightCentreToCentre": 10.8,
+     "alongSurface": 15.4,
+     "nearestEdges": 5.7,
+     "farthestEdges": 21.4,
+     "published": [
+      14.3,
+      27.5
+     ],
+     "straightInRange": false,
+     "surfaceInRange": true
+    }
+   },
+   "carriedAcross": "Border traced on the photographs. Each mesh point near the fibula was read through the fibula's own move and near the talus through the talus's, which undoes the 13.6 degree turn on the talus side. Between them the two maps are blended by nearness, smoothed 0.6 mm. Footprints stay on their bones."
+  }
+ ],
+ "reviewerQuestions": [
+  "PTFL, fibula: MUST DECIDE. The patch sits at the donor position, centre 12.3 mm above the tip against 4.8 published. Is the whole fossa patch PTFL, or do its top fibres belong to the deep PITFL or intermalleolar ligament?",
+  "ATFL and CFL, fibula: where does one end and the other begin on the front lower edge of the tip? They share a 6.2 mm2 strip. The model splits it by nearness, which is a mesh choice.",
+  "ATFL, fibula: is an upper band missing? The brown wedge at 2586 to 2596 was read as joint recess and fat.",
+  "AITFL, tibia: do more fibres attach higher on the tibia than photograph 2567? Its top is 10.6 mm above the cartilage against 22.7 published.",
+  "AITFL, fibula: accept a centre 29 mm above the tip for this donor?",
+  "Superficial PITFL, fibula: is a start at photograph 2571 right, given fibres were followed from 2567? The tibial end starts at 2565.",
+  "Superficial PITFL: is the dark red tissue between the bones at 2570 to 2576 ligament?",
+  "Deep PITFL: is the dark red tissue between the band and the fibula at 2577 to 2579 part of the band?",
+  "Superficial deltoid, tibia: is the forward extension on the anterior colliculus correct?",
+  "Superficial deltoid, body: is the brown band under the veins at 2584 to 2596 the front of this ligament? The sheet now follows it.",
+  "Superficial deltoid, lower edge: is a free edge between navicular and calcaneus acceptable with no spring ligament shown?",
+  "Deltoid: where is the border between the deep and superficial layers at 2582 to 2586? No clear plane was seen, and the 3.2 mm2 they shared on the tibia was given to the deep layer.",
+  "Deep deltoid, tibia: does the ligament really overlap the cartilage border by up to 2.1 mm, or is one of the two borders wrong?",
+  "AITFL, superficial PITFL, deep deltoid, CFL and PTFL: straight spans are shorter than dissected lengths. Are the footprints right, or is it the way length is measured?",
+  "Interosseous membrane, fibula: does the edge really step forward at the lowest strip, below about y 58.5?",
+  "Peroneal tubercle and intercollicular groove: neither is distinct on this donor. Please point to them."
+ ]
+}

@@ -15,6 +15,7 @@ export function StructureCard({ s, region, onOpen }: CardProps) {
     <section data-testid="structure-card" className="rounded-2xl border border-sky/50 bg-sky/10 p-4">
       <h3 className="text-lg font-semibold leading-snug text-sky">{s.name}</h3>
       <p className={`mt-1 leading-snug ${s.whyItMatters ? "text-ink" : "text-muted"}`}>{s.whyItMatters ?? "Name only. No sourced teaching point yet."}</p>
+      {s.shapeNote && <p className="mt-1 text-sm leading-snug text-ink">{s.shapeNote}</p>}
       {s.mirrored && <p className="mt-1 text-sm leading-snug text-ink">{s.mirrored}</p>}
       <p className="mt-2 text-xs text-muted">
         {s.sources.map((label, i) => (

@@ -89,6 +89,28 @@ const REGIONS = [
   { id: "own-skull", title: "Skull", credit: 15, note: "Skull, jaw and hyoid as scanned, with the jaw open." },
 ];
 
+/** Our ankle ligaments: one frozen file, in the frame of the ankle and hindfoot files, that both regions load when their switch is turned on.
+ * [name, best view in Ankle, best view in Foot or null when it touches no foot bone, why it is Tier C]. */
+const LIGAMENTS = {
+  AITFL: ["Anterior inferior tibiofibular ligament (AITFL)", "front", null],
+  "superficial-PITFL": ["Posterior inferior tibiofibular ligament (PITFL), superficial part", "back", null, "The fill between the bones may take in tissue that is not ligament."],
+  "deep-PITFL": ["Posterior inferior tibiofibular ligament (PITFL), deep part", "back", null],
+  "interosseous-ligament": ["Interosseous tibiofibular ligament", "front", null, "The bone outlines touch in the photographs here, so they cannot confirm its shape."],
+  "interosseous-membrane": ["Interosseous membrane, lowest part", "front", null, "Only its lower third is here, cut flat at the top."],
+  "deep-deltoid": ["Deltoid ligament, deep part", "back", "back"],
+  "superficial-deltoid": ["Deltoid ligament, superficial part", "left", "left", "Its depth is a smooth fill between the points that could be read. The spring ligament at its lower edge is not modeled."],
+  ATFL: ["Anterior talofibular ligament (ATFL)", "right", "right"],
+  CFL: ["Calcaneofibular ligament (CFL)", "right", "right"],
+  PTFL: ["Posterior talofibular ligament (PTFL)", "back", "back"],
+};
+const LIGAMENT_REGIONS = {
+  "own-ankle": { view: 1, note: "Two of these end on the heel bone or navicular, which are shown in Foot." },
+  "own-foot": { view: 2, note: "These run up to the tibia and fibula, which are shown in Ankle." },
+};
+const LIGAMENT_SOURCE = "NLM Visible Human Female, color photographs";
+const LIGAMENT_LIMITS =
+  "Ligaments: thickness is not real. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: the PTFL meets the fibula higher than published; the borders between the ATFL and CFL, and between the two deltoid layers, are a choice; the AITFL may be missing its upper fibers.";
+
 /** GLB header JSON, and each mesh node's triangles and box in metres. Handles the quantized app copies. */
 function readGlb(bytes) {
   const g = JSON.parse(bytes.toString("utf8", 20, 20 + bytes.readUInt32LE(12)));
@@ -170,6 +192,15 @@ async function joined(files, keep) {
   return Buffer.from(await io.writeBinary(doc));
 }
 
+/** Stops when an app copy differs from the frozen meshes. */
+function checkCopy(nodes, frozen) {
+  for (const n of nodes) {
+    const f = frozen.find((x) => x.name === n.name) ?? fail(`${n.name} is not in the frozen file`);
+    const mm = Math.max(...n.box.flatMap((e, k) => e.map((v, i) => Math.abs(v - f.box[k][i]) * 1000)));
+    if (n.triangles !== f.triangles || mm > 0.1) fail(`${n.name}: the compressed copy differs from the frozen mesh (${mm} mm)`);
+  }
+}
+
 /** A frozen file and its record. Stops when they do not match. */
 function frozenFile([id, only]) {
   const provenance = `tools/own-model/provenance/${id}.json`;
@@ -179,6 +210,34 @@ function frozenFile([id, only]) {
   const bones = p.bones.filter((b) => !only || only.includes(b.id));
   if (only && bones.length !== only.length) fail(`${id}: a bone to keep is not in it`);
   return { p, provenance, only, bones, bytes, layer: id === "own-rib-cartilage" ? "cartilage" : "bone" };
+}
+
+const ligamentFile = (() => {
+  const p = json(join(ROOT, "tools/own-model/provenance/own-ankle-ligaments.json"));
+  const bytes = readFileSync(join(CACHE, "frozen", p.file));
+  if (sha(bytes) !== p.sha256) fail(`${p.file}: frozen file does not match its provenance hash`);
+  const app = readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
+  checkCopy(readGlb(app).nodes, readGlb(bytes).nodes);
+  for (const s of p.structures) if (Boolean(p.tierC[s.id]) !== Boolean((LIGAMENTS[s.id] ?? fail(`${s.id} has no name`))[3])) fail(`${s.id}: Tier C here and in provenance disagree`);
+  const src = writeModel("own-ankle-ligaments", app);
+  return { p, model: { src, attributionId: "attr-3d-16", bytes: app.length, triangles: p.triangles } };
+})();
+/** The second file of a region and its structures, or nothing. */
+function ligamentsOf(id) {
+  const at = LIGAMENT_REGIONS[id];
+  if (!at) return { structures: [], sources: [] };
+  const { p, model } = ligamentFile;
+  return {
+    ligamentModel: { ...model, note: at.note, limits: LIGAMENT_LIMITS, frozen: { file: p.file, sha256: p.sha256, provenance: "tools/own-model/provenance/own-ankle-ligaments.json" } },
+    structures: p.structures.filter((s) => LIGAMENTS[s.id][at.view]).map((s) => {
+      const [name, , , why] = LIGAMENTS[s.id];
+      return {
+        id: s.id.toLowerCase(), name, layer: "ligament", view: LIGAMENTS[s.id][at.view], nodes: [s.node], side: "right", triangles: s.triangles,
+        shapeNote: "Its thickness is not real.", ...(why && { tier: "C", tierReason: why, drawn: true }), sources: [LIGAMENT_SOURCE], expertGate: true,
+      };
+    }),
+    sources: [{ label: LIGAMENT_SOURCE, url: p.source.from }],
+  };
 }
 
 const built = {};
@@ -209,19 +268,16 @@ for (const r of REGIONS) {
       ...(files[1] && { with: files.slice(1).map((f) => ({ file: f.p.file, sha256: f.p.sha256, provenance: f.provenance, ...(f.only && { only: f.only }) })) }) },
     unsourced: [`Tier A or B: not recorded for any bone here (${untiered.length} without a tier).`, "Teaching lines and a source for each bone's name: none recorded."],
   };
-  const tail = { context: [], structures, quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }] };
+  const lig = ligamentsOf(r.id);
+  const tail = { context: [], structures: [...structures, ...lig.structures], quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }, ...lig.sources] };
   const app = files[1] ? await joined(files.map((f) => f.bytes), new Set(structures.map((s) => s.nodes[0]))) : readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
   const nodes = readGlb(app).nodes;
-  for (const n of nodes) {
-    const f = frozen.find((x) => x.name === n.name) ?? fail(`${n.name} is not in the frozen file`);
-    const mm = Math.max(...n.box.flatMap((e, k) => e.map((v, i) => Math.abs(v - f.box[k][i]) * 1000)));
-    if (n.triangles !== f.triangles || mm > 0.1) fail(`${n.name}: the compressed copy differs from the frozen bone (${mm} mm)`);
-  }
+  checkCopy(nodes, frozen);
   const box = union(nodes.map((n) => n.box));
   const views = viewsFor(box, r);
   for (const s of structures) s.view = bestView(views, middle(nodes.find((n) => n.name === s.nodes[0]).box), box);
   const model = { src: writeModel(r.id, app), attributionId: `attr-3d-${String(r.credit).padStart(2, "0")}`, bytes: app.length, triangles: region.frozen.triangles };
-  save({ ...region, model, fallbackImage: still(r.id, r.title), views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
+  save({ ...region, model, ...(lig.ligamentModel && { ligamentModel: lig.ligamentModel }), fallbackImage: still(r.id, r.title), views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
   built[r.id] = { model, structures };
 }
 

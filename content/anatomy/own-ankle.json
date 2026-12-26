@@ -24,6 +24,19 @@
     "bytes": 58196,
     "triangles": 12000
   },
+  "ligamentModel": {
+    "src": "/models/own-ankle-ligaments.c8ee173995.glb",
+    "attributionId": "attr-3d-16",
+    "bytes": 56044,
+    "triangles": 8400,
+    "note": "Two of these end on the heel bone or navicular, which are shown in Foot.",
+    "limits": "Ligaments: thickness is not real. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: the PTFL meets the fibula higher than published; the borders between the ATFL and CFL, and between the two deltoid layers, are a choice; the AITFL may be missing its upper fibers.",
+    "frozen": {
+      "file": "own-ankle-ligaments.a0b6980121.glb",
+      "sha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+      "provenance": "tools/own-model/provenance/own-ankle-ligaments.json"
+    }
+  },
   "fallbackImage": {
     "src": "/images/anatomy/own-ankle.webp",
     "alt": "Ankle model, seen from the front."
@@ -136,6 +149,178 @@
         "NLM Visible Human Female, normal CT"
       ],
       "expertGate": true
+    },
+    {
+      "id": "aitfl",
+      "name": "Anterior inferior tibiofibular ligament (AITFL)",
+      "layer": "ligament",
+      "view": "front",
+      "nodes": [
+        "own_aitfl_right"
+      ],
+      "side": "right",
+      "triangles": 950,
+      "shapeNote": "Its thickness is not real.",
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "superficial-pitfl",
+      "name": "Posterior inferior tibiofibular ligament (PITFL), superficial part",
+      "layer": "ligament",
+      "view": "back",
+      "nodes": [
+        "own_superficial_pitfl_right"
+      ],
+      "side": "right",
+      "triangles": 500,
+      "shapeNote": "Its thickness is not real.",
+      "tier": "C",
+      "tierReason": "The fill between the bones may take in tissue that is not ligament.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "deep-pitfl",
+      "name": "Posterior inferior tibiofibular ligament (PITFL), deep part",
+      "layer": "ligament",
+      "view": "back",
+      "nodes": [
+        "own_deep_pitfl_right"
+      ],
+      "side": "right",
+      "triangles": 950,
+      "shapeNote": "Its thickness is not real.",
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "interosseous-ligament",
+      "name": "Interosseous tibiofibular ligament",
+      "layer": "ligament",
+      "view": "front",
+      "nodes": [
+        "own_interosseous_ligament_right"
+      ],
+      "side": "right",
+      "triangles": 850,
+      "shapeNote": "Its thickness is not real.",
+      "tier": "C",
+      "tierReason": "The bone outlines touch in the photographs here, so they cannot confirm its shape.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "interosseous-membrane",
+      "name": "Interosseous membrane, lowest part",
+      "layer": "ligament",
+      "view": "front",
+      "nodes": [
+        "own_interosseous_membrane_right"
+      ],
+      "side": "right",
+      "triangles": 850,
+      "shapeNote": "Its thickness is not real.",
+      "tier": "C",
+      "tierReason": "Only its lower third is here, cut flat at the top.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "deep-deltoid",
+      "name": "Deltoid ligament, deep part",
+      "layer": "ligament",
+      "view": "back",
+      "nodes": [
+        "own_deep_deltoid_right"
+      ],
+      "side": "right",
+      "triangles": 950,
+      "shapeNote": "Its thickness is not real.",
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "superficial-deltoid",
+      "name": "Deltoid ligament, superficial part",
+      "layer": "ligament",
+      "view": "left",
+      "nodes": [
+        "own_superficial_deltoid_right"
+      ],
+      "side": "right",
+      "triangles": 1100,
+      "shapeNote": "Its thickness is not real.",
+      "tier": "C",
+      "tierReason": "Its depth is a smooth fill between the points that could be read. The spring ligament at its lower edge is not modeled.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "atfl",
+      "name": "Anterior talofibular ligament (ATFL)",
+      "layer": "ligament",
+      "view": "right",
+      "nodes": [
+        "own_atfl_right"
+      ],
+      "side": "right",
+      "triangles": 650,
+      "shapeNote": "Its thickness is not real.",
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "cfl",
+      "name": "Calcaneofibular ligament (CFL)",
+      "layer": "ligament",
+      "view": "right",
+      "nodes": [
+        "own_cfl_right"
+      ],
+      "side": "right",
+      "triangles": 650,
+      "shapeNote": "Its thickness is not real.",
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "ptfl",
+      "name": "Posterior talofibular ligament (PTFL)",
+      "layer": "ligament",
+      "view": "back",
+      "nodes": [
+        "own_ptfl_right"
+      ],
+      "side": "right",
+      "triangles": 950,
+      "shapeNote": "Its thickness is not real.",
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
     }
   ],
   "quiz": [],
@@ -143,6 +328,10 @@
     {
       "label": "NLM Visible Human Female, normal CT",
       "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    },
+    {
+      "label": "NLM Visible Human Female, color photographs",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/"
     }
   ]
 }
