@@ -66,13 +66,15 @@
       {
         "classification": "Weber C",
         "fibulaLevel": "Above the syndesmosis (suprasyndesmotic), distal or diaphyseal fibula",
-        "syndesmosis": "Disrupted (interosseous membrane torn up to fracture level)",
+        "syndesmosis": "Syndesmosis and membrane injury expected; test for it. Tear extent varies and is not set by fracture level",
         "medialSide": "Usually injured: deltoid rupture or medial malleolar fracture",
         "stability": "Usually unstable",
         "managementImplication": "Usually operative: restore fibular length/rotation and mortise, fix medial side if fractured, assess and stabilize syndesmosis",
         "sourceLabels": [
           "StatPearls: Ankle Fracture",
-          "Goost et al., Fractures of the ankle joint (Dtsch Arztebl Int)"
+          "Goost et al., Fractures of the ankle joint (Dtsch Arztebl Int)",
+          "Nielson et al 2004, interosseous membrane tears vs fibular fracture level, MRI (PMID 14743024)",
+          "Manyi et al 2000, interosseous membrane injury in Maisonneuve fractures, MRI (PMID 11052387)"
         ]
       },
       {
@@ -159,6 +161,14 @@
     {
       "label": "Goost et al., Fractures of the ankle joint (Dtsch Arztebl Int)",
       "url": "https://api.aerzteblatt.de/pdf/di/111/21/m377.pdf"
+    },
+    {
+      "label": "Nielson et al 2004, interosseous membrane tears vs fibular fracture level, MRI (PMID 14743024)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14743024/"
+    },
+    {
+      "label": "Manyi et al 2000, interosseous membrane injury in Maisonneuve fractures, MRI (PMID 11052387)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11052387/"
     }
   ]
 }
