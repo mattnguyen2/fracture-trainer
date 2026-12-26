@@ -32,7 +32,7 @@ VIEWS = {"front": ((0, 0, 1), (0, 1, 0)), "back": ((0, 0, -1), (0, 1, 0)), "medi
 
 
 def shot(items, view, size=(520, 620), label="", heightMm=None, center=None):
-    """items: [(vertices mm, faces, colour)] -> RGB array."""
+    """items: [(vertices mm, faces, colour)] -> RGB array. A fourth number in the colour is the opacity."""
     ren, win = vtk.vtkRenderer(), vtk.vtkRenderWindow()
     win.SetOffScreenRendering(1)
     win.SetMultiSamples(8)
@@ -50,7 +50,8 @@ def shot(items, view, size=(520, 620), label="", heightMm=None, center=None):
         a = vtk.vtkActor()
         a.SetMapper(m)
         p = a.GetProperty()
-        p.SetColor(*c)
+        p.SetColor(*c[:3])
+        p.SetOpacity(c[3] if len(c) > 3 else 1)
         p.SetAmbient(0.18)
         p.SetDiffuse(0.8)
         p.SetSpecular(0.12)

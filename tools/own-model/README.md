@@ -364,3 +364,8 @@ An earlier check called the two left ones open. It had measured the open space b
 - **Frames differ:** the frozen arm files carry the frozen femur's rigid move (about 31 degrees of turn), the frozen ribs only a shift. Shown together as they are, they do not line up. Undo both moves first, as this check did.
 - **Not tested:** the spine against ribs or shoulder. It is the male donor, so a gap or overlap would mean nothing.
 - Renders: `renders/merge-girdle/` in the cache.
+
+## Whole skeleton, 2026-12-25
+- `step.sh pelvis-hip assemble.py` puts copies of all frozen files into one body frame, checks gaps, overlaps and the fit to the raw scan, and writes `assembly.json`. It needs the thigh's cached femur (`thigh.py`). It stops if a frozen file's hash is wrong.
+- `step.sh pelvis-hip assemble.py render body` draws the last run. Also `body-no-spine` and `upper`. Copies and pictures go to `assembly/` in the cache.
+- Results and blockers: `specs/full-skeleton-view.md` section 13.

@@ -1,0 +1,1995 @@
+{
+ "legToBody": [
+  0.860566,
+  0.083264,
+  0.502487,
+  0.0,
+  -0.132665,
+  0.989138,
+  0.063299,
+  0.0,
+  -0.491758,
+  -0.121136,
+  0.862264,
+  0.0,
+  -0.040185,
+  -1.285588,
+  -0.07284,
+  1.0
+ ],
+ "ghostShiftMm": [
+  -5.0,
+  -425.1,
+  -22.3
+ ],
+ "ghost": {
+  "vertebraTooHighMmAtRib": {
+   "1": 20.8,
+   "2": 14.3,
+   "3": 13.3,
+   "4": 13.5,
+   "5": 5.1,
+   "6": -5.2,
+   "7": -6.6,
+   "8": -14.0,
+   "9": -11.8,
+   "10": -10.2,
+   "11": -13.2,
+   "12": -6.1
+  },
+  "sidewaysAndDepthFitRmsMm": 2.3
+ },
+ "regions": {
+  "ankle": {
+   "file": "own-ankle.4d3cf895fa.glb",
+   "sha256": "4d3cf895faa685479349c32df69fb5083ce8cd632d72427ea3ba0da698397b2b",
+   "bones": 3,
+   "triangles": 12000,
+   "usedBones": 1,
+   "usedTriangles": 5000,
+   "frame": "leg"
+  },
+  "hindfoot": {
+   "file": "own-hindfoot.6563c8a852.glb",
+   "sha256": "6563c8a85227c6b902a93c30ef33af976a9b721619a5f6fad96d33c978392598",
+   "bones": 6,
+   "triangles": 19000,
+   "usedBones": 6,
+   "usedTriangles": 19000,
+   "frame": "leg"
+  },
+  "forefoot": {
+   "file": "own-forefoot.d5a3b8d725.glb",
+   "sha256": "d5a3b8d72572cd50f21d0cba260c8c1ded184f8dd9e6ecbdba301aa9082b02cd",
+   "bones": 21,
+   "triangles": 27598,
+   "usedBones": 21,
+   "usedTriangles": 27598,
+   "frame": "leg"
+  },
+  "leg": {
+   "file": "own-leg.d1edc9ff15.glb",
+   "sha256": "d1edc9ff157fb54838f185d8b99c25cdf5cb526c0f1a70d604433334bce3d817",
+   "bones": 2,
+   "triangles": 15000,
+   "usedBones": 2,
+   "usedTriangles": 15000,
+   "frame": "leg"
+  },
+  "thigh-knee": {
+   "file": "own-thigh-knee.804d8005bb.glb",
+   "sha256": "804d8005bbca3a35c66e24e898b56429a02ed7226380b0f2acefa7892bc359e4",
+   "bones": 2,
+   "triangles": 17998,
+   "usedBones": 1,
+   "usedTriangles": 11998,
+   "frame": "leg"
+  },
+  "pelvis-hip": {
+   "file": "own-pelvis-hip.48c58511a6.glb",
+   "sha256": "48c58511a6c00e94a90a3700dd0aacf682681898a6d0878353c5419799a6eaeb",
+   "bones": 5,
+   "triangles": 52998,
+   "usedBones": 4,
+   "usedTriangles": 45998,
+   "frame": "leg"
+  },
+  "shoulder-arm": {
+   "file": "own-shoulder-arm.c317abb76e.glb",
+   "sha256": "c317abb76e5031e351ba93d4bd0f47df20c5ac6689b0e2fe3c10410e73c2f0f9",
+   "bones": 3,
+   "triangles": 36000,
+   "usedBones": 3,
+   "usedTriangles": 36000,
+   "frame": "leg"
+  },
+  "elbow-forearm": {
+   "file": "own-elbow-forearm.d3b744cbd4.glb",
+   "sha256": "d3b744cbd4216ab25fca971123e24ecdc1da259e39d27f62f6273624b1a0a746",
+   "bones": 2,
+   "triangles": 16000,
+   "usedBones": 2,
+   "usedTriangles": 16000,
+   "frame": "leg"
+  },
+  "wrist-hand": {
+   "file": "own-wrist-hand.f8a9030703.glb",
+   "sha256": "f8a9030703f2e3c53dfd2e20be355987f3baca8e20b411218612197a81e3953f",
+   "bones": 29,
+   "triangles": 70394,
+   "usedBones": 29,
+   "usedTriangles": 70394,
+   "frame": "leg"
+  },
+  "ribs-sternum": {
+   "file": "own-ribs-sternum.9816f1b494.glb",
+   "sha256": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
+   "bones": 14,
+   "triangles": 56400,
+   "usedBones": 14,
+   "usedTriangles": 56400,
+   "frame": "chest"
+  },
+  "skull": {
+   "file": "own-skull.d5f8e5aac8.glb",
+   "sha256": "d5f8e5aac8080190e2c5d733b4ff1233cb0d2032cdb48ade7cf235f0f20bfae5",
+   "bones": 25,
+   "triangles": 120970,
+   "usedBones": 25,
+   "usedTriangles": 120970,
+   "frame": "chest"
+  },
+  "spine": {
+   "file": "own-spine.806fcc3b82.glb",
+   "sha256": "806fcc3b8221b9016e5416f44d283f4caa4d402afc87769031669fb962331726",
+   "bones": 24,
+   "triangles": 76000,
+   "usedBones": 24,
+   "usedTriangles": 76000,
+   "frame": "male scan"
+  }
+ },
+ "triangles": {
+  "her": 424358,
+  "maleSpine": 76000,
+  "all": 500358
+ },
+ "bones": {
+  "her": 108,
+  "maleSpine": 24
+ },
+ "sameBoneTwiceMm": {
+  "ankle: tibia": 0.35,
+  "ankle: fibula": 0.32,
+  "thigh-knee: proximal-tibia": 0.23,
+  "pelvis-hip: proximal-femur": 0.29
+ },
+ "pairs": {
+  "ankle to hindfoot": {
+   "talus/navicular": {
+    "closestMm": 0.28,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/calcaneus": {
+    "closestMm": 0.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/cuboid": {
+    "closestMm": 5.02,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to forefoot": {
+   "talus/second-metatarsal": {
+    "closestMm": 28.21,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/third-metatarsal": {
+    "closestMm": 32.12,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/fourth-metatarsal": {
+    "closestMm": 33.7,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to leg": {
+   "talus/fibula": {
+    "closestMm": 0.58,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/tibia": {
+    "closestMm": 0.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to thigh-knee": {
+   "talus/femur": {
+    "closestMm": 329.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to pelvis-hip": {
+   "talus/hip-bone": {
+    "closestMm": 661.32,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/left-hip-bone": {
+    "closestMm": 668.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/coccyx": {
+    "closestMm": 728.34,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to shoulder-arm": {
+   "talus/humerus": {
+    "closestMm": 1051.75,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/scapula": {
+    "closestMm": 1180.19,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/clavicle": {
+    "closestMm": 1255.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to elbow-forearm": {
+   "talus/ulna": {
+    "closestMm": 871.74,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/radius": {
+    "closestMm": 877.58,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to wrist-hand": {
+   "talus/finger-4-middle-phalanx": {
+    "closestMm": 747.03,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/finger-4-distal-phalanx": {
+    "closestMm": 747.29,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/finger-3-distal-phalanx": {
+    "closestMm": 750.88,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to ribs-sternum": {
+   "talus/rib12": {
+    "closestMm": 951.42,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/rib11": {
+    "closestMm": 969.24,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/rib10": {
+    "closestMm": 992.98,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ankle to skull": {
+   "talus/hyoid-body": {
+    "closestMm": 1360.39,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/hyoid-right-horn": {
+    "closestMm": 1362.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "talus/hyoid-left-horn": {
+    "closestMm": 1364.23,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to forefoot": {
+   "medial-cuneiform/first-metatarsal": {
+    "closestMm": 0.19,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cuboid/fifth-metatarsal": {
+    "closestMm": 0.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "cuboid/fourth-metatarsal": {
+    "closestMm": 0.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to leg": {
+   "calcaneus/fibula": {
+    "closestMm": 7.68,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/tibia": {
+    "closestMm": 18.02,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/tibia": {
+    "closestMm": 25.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to thigh-knee": {
+   "calcaneus/femur": {
+    "closestMm": 353.33,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/femur": {
+    "closestMm": 353.7,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "intermediate-cuneiform/femur": {
+    "closestMm": 367.47,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to pelvis-hip": {
+   "calcaneus/hip-bone": {
+    "closestMm": 683.59,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/hip-bone": {
+    "closestMm": 686.95,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/left-hip-bone": {
+    "closestMm": 690.37,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to shoulder-arm": {
+   "calcaneus/humerus": {
+    "closestMm": 1071.96,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/humerus": {
+    "closestMm": 1076.18,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "intermediate-cuneiform/humerus": {
+    "closestMm": 1089.96,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to elbow-forearm": {
+   "navicular/ulna": {
+    "closestMm": 892.29,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/ulna": {
+    "closestMm": 894.8,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/radius": {
+    "closestMm": 898.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to wrist-hand": {
+   "navicular/finger-4-middle-phalanx": {
+    "closestMm": 766.61,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/finger-4-distal-phalanx": {
+    "closestMm": 766.87,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/finger-3-distal-phalanx": {
+    "closestMm": 770.88,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to ribs-sternum": {
+   "calcaneus/rib12": {
+    "closestMm": 972.75,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/rib12": {
+    "closestMm": 977.19,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/rib11": {
+    "closestMm": 990.99,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "hindfoot to skull": {
+   "calcaneus/hyoid-body": {
+    "closestMm": 1383.52,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "navicular/hyoid-body": {
+    "closestMm": 1385.02,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "calcaneus/hyoid-right-horn": {
+    "closestMm": 1385.71,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to leg": {
+   "fifth-metatarsal/fibula": {
+    "closestMm": 56.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/tibia": {
+    "closestMm": 60.33,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fourth-metatarsal/fibula": {
+    "closestMm": 62.9,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to thigh-knee": {
+   "second-metatarsal/femur": {
+    "closestMm": 379.97,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/femur": {
+    "closestMm": 386.27,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/femur": {
+    "closestMm": 389.31,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to pelvis-hip": {
+   "second-metatarsal/hip-bone": {
+    "closestMm": 713.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/hip-bone": {
+    "closestMm": 719.68,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/hip-bone": {
+    "closestMm": 722.67,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to shoulder-arm": {
+   "second-metatarsal/humerus": {
+    "closestMm": 1102.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/humerus": {
+    "closestMm": 1109.86,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/humerus": {
+    "closestMm": 1109.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to elbow-forearm": {
+   "second-metatarsal/ulna": {
+    "closestMm": 915.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/radius": {
+    "closestMm": 922.13,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/ulna": {
+    "closestMm": 922.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to wrist-hand": {
+   "second-metatarsal/finger-4-middle-phalanx": {
+    "closestMm": 789.24,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/finger-4-distal-phalanx": {
+    "closestMm": 789.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/finger-3-distal-phalanx": {
+    "closestMm": 793.34,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to ribs-sternum": {
+   "second-metatarsal/rib12": {
+    "closestMm": 1003.84,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "first-metatarsal/rib12": {
+    "closestMm": 1010.53,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "third-metatarsal/rib12": {
+    "closestMm": 1012.45,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "forefoot to skull": {
+   "second-metatarsal/hyoid-body": {
+    "closestMm": 1410.09,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/hyoid-right-horn": {
+    "closestMm": 1412.61,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "second-metatarsal/hyoid-left-horn": {
+    "closestMm": 1414.49,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to thigh-knee": {
+   "tibia/femur": {
+    "closestMm": 1.28,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/femur": {
+    "closestMm": 28.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to pelvis-hip": {
+   "tibia/hip-bone": {
+    "closestMm": 325.33,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/left-hip-bone": {
+    "closestMm": 347.39,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/hip-bone": {
+    "closestMm": 351.2,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to shoulder-arm": {
+   "tibia/humerus": {
+    "closestMm": 716.75,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/humerus": {
+    "closestMm": 731.53,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/scapula": {
+    "closestMm": 845.04,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to elbow-forearm": {
+   "tibia/ulna": {
+    "closestMm": 538.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/radius": {
+    "closestMm": 542.82,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/ulna": {
+    "closestMm": 558.35,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to wrist-hand": {
+   "tibia/finger-4-middle-phalanx": {
+    "closestMm": 414.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/finger-4-distal-phalanx": {
+    "closestMm": 414.72,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/finger-3-distal-phalanx": {
+    "closestMm": 418.02,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to ribs-sternum": {
+   "tibia/rib12": {
+    "closestMm": 615.02,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/rib11": {
+    "closestMm": 632.2,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "fibula/rib12": {
+    "closestMm": 635.56,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "leg to skull": {
+   "tibia/hyoid-body": {
+    "closestMm": 1025.93,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/hyoid-right-horn": {
+    "closestMm": 1028.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "tibia/hyoid-left-horn": {
+    "closestMm": 1030.47,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "thigh-knee to pelvis-hip": {
+   "femur/hip-bone": {
+    "closestMm": 0.91,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/sacrum": {
+    "closestMm": 64.16,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/left-hip-bone": {
+    "closestMm": 78.67,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "thigh-knee to shoulder-arm": {
+   "femur/humerus": {
+    "closestMm": 314.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/scapula": {
+    "closestMm": 438.34,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/clavicle": {
+    "closestMm": 509.29,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "thigh-knee to elbow-forearm": {
+   "femur/radius": {
+    "closestMm": 140.83,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/ulna": {
+    "closestMm": 141.08,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "thigh-knee to wrist-hand": {
+   "femur/finger-5-distal-phalanx": {
+    "closestMm": 50.66,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/finger-4-distal-phalanx": {
+    "closestMm": 50.98,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/finger-3-distal-phalanx": {
+    "closestMm": 54.15,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "thigh-knee to ribs-sternum": {
+   "femur/rib12": {
+    "closestMm": 205.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/rib11": {
+    "closestMm": 219.15,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/rib10": {
+    "closestMm": 239.86,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "thigh-knee to skull": {
+   "femur/hyoid-body": {
+    "closestMm": 614.96,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/hyoid-right-horn": {
+    "closestMm": 616.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "femur/hyoid-left-horn": {
+    "closestMm": 621.27,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pelvis-hip to shoulder-arm": {
+   "hip-bone/humerus": {
+    "closestMm": 195.81,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "sacrum/humerus": {
+    "closestMm": 249.55,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/scapula": {
+    "closestMm": 309.89,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pelvis-hip to elbow-forearm": {
+   "hip-bone/radius": {
+    "closestMm": 44.33,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/ulna": {
+    "closestMm": 49.07,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "sacrum/radius": {
+    "closestMm": 142.99,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pelvis-hip to wrist-hand": {
+   "hip-bone/pisiform": {
+    "closestMm": 31.3,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/hamate": {
+    "closestMm": 32.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/trapezium": {
+    "closestMm": 35.59,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pelvis-hip to ribs-sternum": {
+   "hip-bone/rib12": {
+    "closestMm": 76.86,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/rib11": {
+    "closestMm": 92.48,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "sacrum/rib12": {
+    "closestMm": 113.74,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "pelvis-hip to skull": {
+   "hip-bone/hyoid-body": {
+    "closestMm": 497.64,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "hip-bone/hyoid-right-horn": {
+    "closestMm": 498.55,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "left-hip-bone/hyoid-body": {
+    "closestMm": 500.94,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "shoulder-arm to elbow-forearm": {
+   "humerus/ulna": {
+    "closestMm": 3.78,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "humerus/radius": {
+    "closestMm": 5.03,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scapula/ulna": {
+    "closestMm": 178.74,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "shoulder-arm to wrist-hand": {
+   "humerus/lunate": {
+    "closestMm": 208.5,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "humerus/scaphoid": {
+    "closestMm": 211.67,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "humerus/triquetrum": {
+    "closestMm": 214.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "shoulder-arm to ribs-sternum": {
+   "clavicle/manubrium": {
+    "closestMm": 3.6,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/rib1": {
+    "closestMm": 6.43,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scapula/rib2": {
+    "closestMm": 6.69,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "shoulder-arm to skull": {
+   "clavicle/hyoid-body": {
+    "closestMm": 75.97,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/hyoid-right-horn": {
+    "closestMm": 76.67,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "clavicle/hyoid-left-horn": {
+    "closestMm": 82.92,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "elbow-forearm to wrist-hand": {
+   "radius/scaphoid": {
+    "closestMm": 1.35,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "radius/lunate": {
+    "closestMm": 1.39,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "ulna/lunate": {
+    "closestMm": 4.0,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "elbow-forearm to ribs-sternum": {
+   "radius/rib10": {
+    "closestMm": 80.47,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "radius/rib11": {
+    "closestMm": 88.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "ulna/rib10": {
+    "closestMm": 88.48,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "elbow-forearm to skull": {
+   "ulna/hyoid-right-horn": {
+    "closestMm": 388.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "ulna/hyoid-body": {
+    "closestMm": 392.92,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "ulna/mandible": {
+    "closestMm": 393.55,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "wrist-hand to ribs-sternum": {
+   "lunate/rib11": {
+    "closestMm": 140.51,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/rib11": {
+    "closestMm": 142.54,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "lunate/rib10": {
+    "closestMm": 145.4,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "wrist-hand to skull": {
+   "scaphoid/hyoid-body": {
+    "closestMm": 519.55,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/hyoid-right-horn": {
+    "closestMm": 520.86,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "scaphoid/mandible": {
+    "closestMm": 522.52,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "ribs-sternum to skull": {
+   "rib1/hyoid-right-horn": {
+    "closestMm": 76.99,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "rib1/hyoid-body": {
+    "closestMm": 80.94,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "rib1/hyoid-left-horn": {
+    "closestMm": 82.78,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  }
+ },
+ "overlaps": {},
+ "pairsTested": 4745,
+ "named": {
+  "clavicle/manubrium": {
+   "closestMm": 3.6,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "clavicle/rib1": {
+   "closestMm": 6.43,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "scapula/rib2": {
+   "closestMm": 6.69,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "humerus/radius": {
+   "closestMm": 5.03,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "humerus/ulna": {
+   "closestMm": 3.78,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "radius/scaphoid": {
+   "closestMm": 1.35,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "radius/lunate": {
+   "closestMm": 1.39,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "ulna/triquetrum": {
+   "closestMm": 6.72,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "femur/hip-bone": {
+   "closestMm": 0.91,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "tibia/femur": {
+   "closestMm": 1.28,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "tibia/talus": {
+   "closestMm": 0.6,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "fibula/talus": {
+   "closestMm": 0.58,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "talus/calcaneus": {
+   "closestMm": 0.31,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "talus/navicular": {
+   "closestMm": 0.28,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "mandible/manubrium": {
+   "closestMm": 105.81,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "hyoid-body/manubrium": {
+   "closestMm": 93.6,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "occipital/rib1": {
+   "closestMm": 112.73,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "mandible/clavicle": {
+   "closestMm": 89.35,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "rib12/hip-bone": {
+   "closestMm": 76.86,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "rib11/hip-bone": {
+   "closestMm": 92.48,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  },
+  "rib12/sacrum": {
+   "closestMm": 113.74,
+   "verticesInside": 0,
+   "trianglesCrossing": 0
+  }
+ },
+ "onScan": {
+  "skull": {
+   "parietal-right": {
+    "shiftMm": [
+     -0.02,
+     -0.01,
+     0.02
+    ],
+    "medianMm": 0.05,
+    "edgeFoundPct": 93
+   },
+   "parietal-left": {
+    "shiftMm": [
+     0.03,
+     -0.02,
+     0.02
+    ],
+    "medianMm": 0.05,
+    "edgeFoundPct": 93
+   },
+   "occipital": {
+    "shiftMm": [
+     0.0,
+     0.02,
+     -0.02
+    ],
+    "medianMm": 0.06,
+    "edgeFoundPct": 89
+   },
+   "temporal-right": {
+    "shiftMm": [
+     0.0,
+     0.02,
+     -0.03
+    ],
+    "medianMm": 0.06,
+    "edgeFoundPct": 90
+   },
+   "temporal-left": {
+    "shiftMm": [
+     -0.02,
+     0.01,
+     -0.01
+    ],
+    "medianMm": 0.07,
+    "edgeFoundPct": 89
+   },
+   "sphenoid": {
+    "shiftMm": [
+     0.01,
+     0.04,
+     0.07
+    ],
+    "medianMm": 0.09,
+    "edgeFoundPct": 88
+   },
+   "frontal": {
+    "shiftMm": [
+     -0.01,
+     0.01,
+     0.0
+    ],
+    "medianMm": 0.05,
+    "edgeFoundPct": 86
+   },
+   "zygomatic-right": {
+    "shiftMm": [
+     0.04,
+     0.05,
+     0.01
+    ],
+    "medianMm": 0.06,
+    "edgeFoundPct": 97
+   },
+   "zygomatic-left": {
+    "shiftMm": [
+     -0.06,
+     -0.01,
+     -0.01
+    ],
+    "medianMm": 0.06,
+    "edgeFoundPct": 96
+   },
+   "maxilla-right": {
+    "shiftMm": [
+     0.02,
+     0.02,
+     -0.04
+    ],
+    "medianMm": 0.12,
+    "edgeFoundPct": 69
+   },
+   "maxilla-left": {
+    "shiftMm": [
+     0.0,
+     0.03,
+     -0.03
+    ],
+    "medianMm": 0.11,
+    "edgeFoundPct": 51
+   },
+   "palatine-right": {
+    "shiftMm": [
+     -0.15,
+     0.03,
+     0.07
+    ],
+    "medianMm": 0.28,
+    "edgeFoundPct": 60
+   },
+   "palatine-left": {
+    "shiftMm": [
+     0.11,
+     -0.01,
+     -0.03
+    ],
+    "medianMm": 0.24,
+    "edgeFoundPct": 48
+   },
+   "ethmoid": {
+    "shiftMm": [
+     -0.04,
+     0.24,
+     -0.13
+    ],
+    "medianMm": 0.56,
+    "edgeFoundPct": 22
+   },
+   "mandible": {
+    "shiftMm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "medianMm": 0.04,
+    "edgeFoundPct": 100
+   },
+   "hyoid-body": {
+    "shiftMm": [
+     -0.01,
+     0.01,
+     0.02
+    ],
+    "medianMm": 0.06,
+    "edgeFoundPct": 100
+   }
+  },
+  "ribs-sternum": {
+   "rib1": {
+    "shiftMm": [
+     0.01,
+     -0.02,
+     0.02
+    ],
+    "medianMm": 0.09,
+    "edgeFoundPct": 96
+   },
+   "rib2": {
+    "shiftMm": [
+     0.01,
+     -0.01,
+     -0.02
+    ],
+    "medianMm": 0.12,
+    "edgeFoundPct": 86
+   },
+   "rib3": {
+    "shiftMm": [
+     -0.04,
+     -0.04,
+     -0.02
+    ],
+    "medianMm": 0.12,
+    "edgeFoundPct": 83
+   },
+   "rib4": {
+    "shiftMm": [
+     -0.01,
+     0.01,
+     -0.04
+    ],
+    "medianMm": 0.12,
+    "edgeFoundPct": 87
+   },
+   "rib5": {
+    "shiftMm": [
+     0.01,
+     0.0,
+     0.0
+    ],
+    "medianMm": 0.11,
+    "edgeFoundPct": 90
+   },
+   "rib6": {
+    "shiftMm": [
+     0.01,
+     0.0,
+     -0.02
+    ],
+    "medianMm": 0.1,
+    "edgeFoundPct": 90
+   },
+   "rib7": {
+    "shiftMm": [
+     0.0,
+     -0.01,
+     -0.03
+    ],
+    "medianMm": 0.14,
+    "edgeFoundPct": 95
+   },
+   "rib8": {
+    "shiftMm": [
+     -0.01,
+     -0.05,
+     -0.04
+    ],
+    "medianMm": 0.15,
+    "edgeFoundPct": 93
+   },
+   "rib9": {
+    "shiftMm": [
+     0.02,
+     -0.01,
+     -0.05
+    ],
+    "medianMm": 0.15,
+    "edgeFoundPct": 94
+   },
+   "rib10": {
+    "shiftMm": [
+     0.01,
+     -0.05,
+     -0.02
+    ],
+    "medianMm": 0.17,
+    "edgeFoundPct": 96
+   },
+   "rib11": {
+    "shiftMm": [
+     0.01,
+     -0.04,
+     -0.02
+    ],
+    "medianMm": 0.14,
+    "edgeFoundPct": 95
+   },
+   "rib12": {
+    "shiftMm": [
+     0.01,
+     0.03,
+     0.0
+    ],
+    "medianMm": 0.13,
+    "edgeFoundPct": 96
+   },
+   "manubrium": {
+    "shiftMm": [
+     0.01,
+     -0.01,
+     0.0
+    ],
+    "medianMm": 0.13,
+    "edgeFoundPct": 95
+   },
+   "sternal-body": {
+    "shiftMm": [
+     0.01,
+     0.01,
+     -0.01
+    ],
+    "medianMm": 0.15,
+    "edgeFoundPct": 79
+   }
+  },
+  "shoulder-arm": {
+   "clavicle": {
+    "shiftMm": [
+     -0.04,
+     0.04,
+     0.01
+    ],
+    "medianMm": 0.06,
+    "edgeFoundPct": 94
+   },
+   "scapula": {
+    "shiftMm": [
+     0.03,
+     0.0,
+     -0.03
+    ],
+    "medianMm": 0.26,
+    "edgeFoundPct": 96
+   },
+   "humerus": {
+    "shiftMm": [
+     0.02,
+     -0.02,
+     0.02
+    ],
+    "medianMm": 0.19,
+    "edgeFoundPct": 80
+   }
+  },
+  "elbow-forearm": {
+   "radius": {
+    "shiftMm": [
+     0.02,
+     -0.02,
+     -0.04
+    ],
+    "medianMm": 0.09,
+    "edgeFoundPct": 79
+   },
+   "ulna": {
+    "shiftMm": [
+     0.18,
+     -0.08,
+     0.14
+    ],
+    "medianMm": 0.14,
+    "edgeFoundPct": 53
+   }
+  },
+  "wrist-hand": {
+   "scaphoid": {
+    "shiftMm": [
+     0.07,
+     0.1,
+     -0.07
+    ],
+    "medianMm": 0.57,
+    "edgeFoundPct": 87
+   },
+   "lunate": {
+    "shiftMm": [
+     -0.47,
+     -0.26,
+     0.1
+    ],
+    "medianMm": 0.67,
+    "edgeFoundPct": 86
+   },
+   "triquetrum": {
+    "shiftMm": [
+     0.4,
+     0.36,
+     -0.17
+    ],
+    "medianMm": 0.56,
+    "edgeFoundPct": 79
+   },
+   "pisiform": {
+    "shiftMm": [
+     0.13,
+     -0.24,
+     -0.1
+    ],
+    "medianMm": 0.45,
+    "edgeFoundPct": 93
+   },
+   "trapezium": {
+    "shiftMm": [
+     0.26,
+     -0.15,
+     0.08
+    ],
+    "medianMm": 0.6,
+    "edgeFoundPct": 83
+   },
+   "trapezoid": {
+    "shiftMm": [
+     -0.41,
+     -0.06,
+     0.52
+    ],
+    "medianMm": 0.59,
+    "edgeFoundPct": 74
+   },
+   "capitate": {
+    "shiftMm": [
+     -0.38,
+     0.2,
+     -0.16
+    ],
+    "medianMm": 0.59,
+    "edgeFoundPct": 75
+   },
+   "hamate": {
+    "shiftMm": [
+     0.25,
+     0.23,
+     -0.3
+    ],
+    "medianMm": 0.72,
+    "edgeFoundPct": 76
+   },
+   "metacarpal-1": {
+    "shiftMm": [
+     0.01,
+     -0.01,
+     -0.01
+    ],
+    "medianMm": 0.08,
+    "edgeFoundPct": 95
+   },
+   "metacarpal-2": {
+    "shiftMm": [
+     -0.1,
+     0.13,
+     -0.1
+    ],
+    "medianMm": 0.06,
+    "edgeFoundPct": 90
+   },
+   "metacarpal-3": {
+    "shiftMm": [
+     -0.04,
+     0.09,
+     -0.05
+    ],
+    "medianMm": 0.07,
+    "edgeFoundPct": 94
+   },
+   "metacarpal-4": {
+    "shiftMm": [
+     0.01,
+     -0.09,
+     0.0
+    ],
+    "medianMm": 0.08,
+    "edgeFoundPct": 87
+   },
+   "metacarpal-5": {
+    "shiftMm": [
+     -0.01,
+     0.02,
+     0.03
+    ],
+    "medianMm": 0.08,
+    "edgeFoundPct": 92
+   },
+   "thumb-proximal-phalanx": {
+    "shiftMm": [
+     0.06,
+     -0.13,
+     -0.01
+    ],
+    "medianMm": 0.1,
+    "edgeFoundPct": 97
+   },
+   "thumb-distal-phalanx": {
+    "shiftMm": [
+     -0.03,
+     0.25,
+     0.04
+    ],
+    "medianMm": 0.13,
+    "edgeFoundPct": 91
+   },
+   "finger-2-proximal-phalanx": {
+    "shiftMm": [
+     0.03,
+     -0.02,
+     -0.01
+    ],
+    "medianMm": 0.05,
+    "edgeFoundPct": 97
+   },
+   "finger-2-middle-phalanx": {
+    "shiftMm": [
+     0.09,
+     -0.06,
+     -0.05
+    ],
+    "medianMm": 0.08,
+    "edgeFoundPct": 92
+   },
+   "finger-2-distal-phalanx": {
+    "shiftMm": [
+     -0.25,
+     0.08,
+     0.17
+    ],
+    "medianMm": 0.12,
+    "edgeFoundPct": 92
+   },
+   "finger-3-proximal-phalanx": {
+    "shiftMm": [
+     0.03,
+     -0.01,
+     0.0
+    ],
+    "medianMm": 0.05,
+    "edgeFoundPct": 96
+   },
+   "finger-3-middle-phalanx": {
+    "shiftMm": [
+     0.09,
+     -0.02,
+     -0.05
+    ],
+    "medianMm": 0.08,
+    "edgeFoundPct": 92
+   },
+   "finger-3-distal-phalanx": {
+    "shiftMm": [
+     -0.34,
+     -0.05,
+     0.19
+    ],
+    "medianMm": 0.14,
+    "edgeFoundPct": 91
+   },
+   "finger-4-proximal-phalanx": {
+    "shiftMm": [
+     0.03,
+     -0.01,
+     0.0
+    ],
+    "medianMm": 0.07,
+    "edgeFoundPct": 95
+   },
+   "finger-4-middle-phalanx": {
+    "shiftMm": [
+     0.09,
+     -0.01,
+     -0.01
+    ],
+    "medianMm": 0.09,
+    "edgeFoundPct": 93
+   },
+   "finger-4-distal-phalanx": {
+    "shiftMm": [
+     -0.66,
+     -0.25,
+     0.24
+    ],
+    "medianMm": 0.14,
+    "edgeFoundPct": 94
+   },
+   "finger-5-proximal-phalanx": {
+    "shiftMm": [
+     0.03,
+     -0.04,
+     0.01
+    ],
+    "medianMm": 0.08,
+    "edgeFoundPct": 93
+   },
+   "finger-5-middle-phalanx": {
+    "shiftMm": [
+     -0.15,
+     0.13,
+     0.03
+    ],
+    "medianMm": 0.1,
+    "edgeFoundPct": 94
+   },
+   "finger-5-distal-phalanx": {
+    "shiftMm": [
+     -0.73,
+     -0.21,
+     0.11
+    ],
+    "medianMm": 0.12,
+    "edgeFoundPct": 94
+   }
+  },
+  "pelvis-hip": {
+   "hip-bone": {
+    "shiftMm": [
+     -0.01,
+     0.01,
+     0.0
+    ],
+    "medianMm": 0.07,
+    "edgeFoundPct": 96
+   },
+   "left-hip-bone": {
+    "shiftMm": [
+     0.01,
+     -0.01,
+     0.01
+    ],
+    "medianMm": 0.07,
+    "edgeFoundPct": 97
+   },
+   "sacrum": {
+    "shiftMm": [
+     -0.01,
+     0.03,
+     0.0
+    ],
+    "medianMm": 0.13,
+    "edgeFoundPct": 76
+   },
+   "coccyx": {
+    "shiftMm": [
+     -0.04,
+     0.06,
+     -0.04
+    ],
+    "medianMm": 0.15,
+    "edgeFoundPct": 67
+   }
+  },
+  "thigh-knee": {
+   "femur": {
+    "shiftMm": [
+     -0.01,
+     -0.05,
+     0.0
+    ],
+    "medianMm": 0.08,
+    "edgeFoundPct": 94
+   }
+  }
+ },
+ "ghostAgainstHer": {
+  "overlaps": {
+   "l5/sacrum": {
+    "closestMm": -8.12,
+    "verticesInside": 326,
+    "trianglesCrossing": 356
+   },
+   "t8/rib9": {
+    "closestMm": -8.05,
+    "verticesInside": 488,
+    "trianglesCrossing": 392
+   },
+   "t6/rib7": {
+    "closestMm": -7.73,
+    "verticesInside": 195,
+    "trianglesCrossing": 217
+   },
+   "t7/rib8": {
+    "closestMm": -6.47,
+    "verticesInside": 318,
+    "trianglesCrossing": 381
+   },
+   "t9/rib10": {
+    "closestMm": -6.47,
+    "verticesInside": 445,
+    "trianglesCrossing": 402
+   },
+   "t10/rib11": {
+    "closestMm": -6.2,
+    "verticesInside": 330,
+    "trianglesCrossing": 246
+   },
+   "t3/rib3": {
+    "closestMm": -5.41,
+    "verticesInside": 124,
+    "trianglesCrossing": 143
+   },
+   "c1/occipital": {
+    "closestMm": -5.25,
+    "verticesInside": 95,
+    "trianglesCrossing": 142
+   },
+   "t11/rib12": {
+    "closestMm": -5.16,
+    "verticesInside": 226,
+    "trianglesCrossing": 208
+   },
+   "t2/rib2": {
+    "closestMm": -4.62,
+    "verticesInside": 80,
+    "trianglesCrossing": 116
+   },
+   "t5/rib6": {
+    "closestMm": -4.54,
+    "verticesInside": 130,
+    "trianglesCrossing": 191
+   },
+   "c1/mandible": {
+    "closestMm": -4.09,
+    "verticesInside": 176,
+    "trianglesCrossing": 265
+   },
+   "t4/rib4": {
+    "closestMm": -4.01,
+    "verticesInside": 94,
+    "trianglesCrossing": 140
+   },
+   "c4/hyoid-right-horn": {
+    "closestMm": -3.82,
+    "verticesInside": 208,
+    "trianglesCrossing": 71
+   },
+   "t8/rib8": {
+    "closestMm": -3.8,
+    "verticesInside": 28,
+    "trianglesCrossing": 67
+   },
+   "t7/rib7": {
+    "closestMm": -3.66,
+    "verticesInside": 68,
+    "trianglesCrossing": 119
+   },
+   "t2/rib1": {
+    "closestMm": -3.56,
+    "verticesInside": 103,
+    "trianglesCrossing": 178
+   },
+   "t1/rib1": {
+    "closestMm": -3.13,
+    "verticesInside": 86,
+    "trianglesCrossing": 152
+   },
+   "t5/rib5": {
+    "closestMm": -3.05,
+    "verticesInside": 92,
+    "trianglesCrossing": 200
+   },
+   "t4/rib5": {
+    "closestMm": -3.0,
+    "verticesInside": 37,
+    "trianglesCrossing": 81
+   },
+   "c2/mandible": {
+    "closestMm": -2.96,
+    "verticesInside": 40,
+    "trianglesCrossing": 72
+   },
+   "t6/rib6": {
+    "closestMm": -2.92,
+    "verticesInside": 85,
+    "trianglesCrossing": 182
+   },
+   "t10/rib10": {
+    "closestMm": -0.76,
+    "verticesInside": 6,
+    "trianglesCrossing": 26
+   },
+   "t3/rib4": {
+    "closestMm": -0.25,
+    "verticesInside": 3,
+    "trianglesCrossing": 16
+   }
+  },
+  "c1ToOccipital": {
+   "closestMm": -5.25,
+   "verticesInside": 95,
+   "trianglesCrossing": 142
+  },
+  "l5ToSacrum": {
+   "closestMm": -8.12,
+   "verticesInside": 326,
+   "trianglesCrossing": 356
+  }
+ },
+ "sides": {
+  "hipBone": {
+   "volumeMl right, left": [
+    342.41,
+    346.44
+   ],
+   "crestTopLeftMinusRightMm": -0.5,
+   "lowestLeftMinusRightMm": 1.4,
+   "frontLeftMinusRightMm": 3.6
+  },
+  "skullPairsVolumeMl right, left": {
+   "parietal": [
+    97.53,
+    95.34
+   ],
+   "temporal": [
+    44.72,
+    44.71
+   ],
+   "zygomatic": [
+    5.05,
+    4.66
+   ],
+   "nasal": [
+    0.37,
+    0.36
+   ],
+   "maxilla": [
+    11.89,
+    11.13
+   ],
+   "lacrimal": [
+    0.09,
+    0.1
+   ],
+   "palatine": [
+    2.29,
+    2.15
+   ],
+   "concha": [
+    0.73,
+    0.51
+   ]
+  },
+  "midlineXmm": {
+   "occipital": -3.4,
+   "mandible": -0.6,
+   "manubrium": 1.1,
+   "sternal-body": 6.8,
+   "sacrum": -2.1,
+   "halfway between the hip bones": -1.5
+  }
+ },
+ "sizeMm": [
+  398,
+  1701,
+  232
+ ],
+ "frozenFilesUnchanged": true
+}

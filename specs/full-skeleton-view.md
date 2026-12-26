@@ -1,6 +1,7 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
-Spec only. Nothing is built, shipped or changed in the app.
+Spec only. Nothing is shipped or changed in the app.
+**Update 2026-12-25:** the matrix is confirmed and the whole skeleton is assembled and checked outside the app (section 13). It cannot ship yet: the blockers are listed there.
 **Update 2026-12-24:** the open decisions are settled by Mathew (section 12 and DECISIONS.md).
 Goal: show all our own bones together in 3D Identifier, and open each region in detail from there.
 Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6 and `on-body-camera-free.md`. Conflicts are in section 12.
@@ -66,13 +67,14 @@ Leg frame to body frame, in metres, column order as three.js `Matrix4.fromArray`
  -0.040185, -1.285588, -0.07284, 1]
 ```
 
-It undoes the frozen femur's rigid move, then applies the ribs' shift. It was computed from `frozen_femur()` in `tools/own-model/pelvis.py` and the ribs' `originAt`.
+It undoes the frozen femur's rigid move, then applies the ribs' shift. It was computed from `frozen_femur()` in `tools/own-model/pelvis.py` and the ribs' `originAt`. `tools/own-model/assemble.py` recomputed it on 2026-12-25: same to six decimals.
+The skull and ribs need no move (identity). The male spine has its own shift (section 4).
 
 **Check:** with it applied, the gaps match the lane-merge check in `tools/own-model/README.md`.
 
 | Pair | README | This matrix |
 |---|---|---|
-| Clavicle to manubrium | 3.6 mm | 3.63 mm |
+| Clavicle to manubrium | 3.6 mm | 3.60 mm |
 | Clavicle to rib 1 | 6.4 mm | 6.43 mm |
 | Scapula to rib 2 | 6.7 mm | 6.69 mm |
 
@@ -86,7 +88,7 @@ Without it the clavicle sits about 1.3 m from where it belongs.
 - **The foot keeps its corrected ankle.** The talus and foot were turned 13.6 degrees at the ankle on purpose. The matrix moves leg and foot together, so that stays.
 - **The pose is not standing.** Caption: "Lying in a scanner, not standing." The forearm is bent and turned palm in, and the toes point down.
 - **Known gap:** the elbow is 1 to 2 mm too wide, accepted by Mathew 2026-12-24. Do not close it by moving bones.
-- **Skull:** the frame is expected to match, not proven. Check it on the frozen file before wiring.
+- **Skull:** the frame matches, checked 2026-12-25 against the raw scan (section 13).
 
 ### Left side, last phase
 
@@ -100,7 +102,9 @@ Without it the clavicle sits about 1.3 m from where it belongs.
 
 ### The male spine: labelled exception
 
-**It cannot simply be slotted in.** His chest section is longer than hers. With the best up-and-down shift, his vertebrae sit from 22 mm too high to 14 mm too low against her rib heads, and L5 sinks 22 mm into her sacrum [measured, rib heads picked by script, so treat as roughly right].
+**It cannot simply be slotted in.** His chest section is longer than hers. With the best up-and-down shift, his vertebrae sit from 21 mm too high (T1) to 14 mm too low (T8) against her rib heads [measured, rib heads picked by script, so treat as roughly right].
+**His transform, separate from hers:** a shift only, no turn, no scaling: x -5.0, y -425.1, z -22.3 mm, that is `[1,0,0,0, 0,1,0,0, 0,0,1,0, -0.0050,-0.4251,-0.0223,1]`. Sideways and depth are fitted to the same rib heads.
+**He passes through her bones in 24 places** [measured]: up to 8.1 mm deep at L5 to sacrum and T8 to rib 9, 5.3 mm at C1 to occipital, 4.1 mm at C1 to mandible, 3.8 mm at C4 to hyoid. An earlier trial gave 22 mm at L5 by another measure.
 She also has six lumbar vertebrae, and he has five.
 
 - **Body view:** see-through and in its own tint, placed by that best shift, behind a switch: **Spine (different donor)**, on by default.
@@ -313,8 +317,93 @@ One phase per session. Each ends with tests, a look at 390 px and a commit. Push
 
 Nothing here blocks phase 1 any more. Shipping it still needs the phone tests.
 
+6. **"Matrix lives once, in body.json"** (section 3). That file is app data and does not exist yet. Until phase 3 the matrix is in this spec and in `tools/own-model/assembly.json`. Copy it from there, do not retype it.
+7. **Body height.** Section 8 says a 1.6 m body. The assembled one is 1.70 m from crown to pointed toes. Set the camera limits for 1.70 m.
+
 ### Not checked
-- Nothing was viewed on a phone or drawn as a whole body. The frame check is by numbers only.
-- The spine fit is approximate, and the skull's fit against the spine and ribs is unknown.
+- Nothing was viewed on a phone. The whole body was drawn on a computer only.
+- The spine fit is approximate.
 - iPhone risks come from the current code and general WebGL behavior, not from tests or sources opened for this spec.
 - Light files were measured for size only.
+
+## 13. Assembly check, 2026-12-25 [measured]
+
+Run on copies of the frozen files with `tools/own-model/step.sh pelvis-hip assemble.py` (about 45 seconds). All numbers are in `tools/own-model/assembly.json`. The copies and pictures are in the cache's `assembly/` folder, not in git.
+All 12 frozen files still match their SHA-256.
+
+### Frames and totals
+
+| Region | Frozen file | Triangles in file | Used in the body | Frozen in | Transform |
+|---|---|---|---|---|---|
+| Ankle | `4d3cf895fa` | 12,000 | 5,000 (talus) | Leg frame | Matrix |
+| Hindfoot | `6563c8a852` | 19,000 | 19,000 | Leg frame | Matrix |
+| Forefoot | `d5a3b8d725` | 27,598 | 27,598 | Leg frame | Matrix |
+| Leg | `d1edc9ff15` | 15,000 | 15,000 | Leg frame | Matrix |
+| Thigh and knee | `804d8005bb` | 17,998 | 11,998 (femur) | Leg frame | Matrix |
+| Pelvis and hip | `48c58511a6` | 52,998 | 45,998 (no femur piece) | Leg frame | Matrix |
+| Shoulder and arm | `c317abb76e` | 36,000 | 36,000 | Leg frame | Matrix |
+| Elbow and forearm | `d3b744cbd4` | 16,000 | 16,000 | Leg frame | Matrix |
+| Wrist and hand | `f8a9030703` | 70,394 | 70,394 | Leg frame | Matrix |
+| Ribs and sternum | `9816f1b494` | 56,400 | 56,400 | Chest frame | None |
+| Skull | `d5f8e5aac8` | 120,970 | 120,970 | Chest frame | None |
+| **Her body** | | | **424,358, 108 bones** | | |
+| Spine, male, ghost | `806fcc3b82` | 76,000 | 76,000, 24 bones | Male scan frame | Own shift (section 4) |
+| **On screen in full detail** | | | **500,358** | | |
+
+### Is the frame right?
+
+- **Against the raw scan:** where the CT shows the bone edge, bones built from the CT sit within 0.05 mm of it on most regions, 0.24 mm at worst (ethmoid, too thin for the scan). The fingertips read up to 0.7 mm, partly because so small a bone fixes its own place poorly.
+  The carpals read up to 0.5 mm: their shapes come from the photographs. A hip bone moved 3 mm on purpose is noticed.
+- **Did she move between scans?** From skull to thigh every pair of neighbouring slices was compared. The only move is the known one at 1985 to 1986 (3.6 mm back, 6.1 mm left), already undone in the frozen femur. So head, chest, arm and pelvis share one position. A gap lost straight along the table would not show in this test. It was a one-off script, not kept.
+- **Same bone in two files:** the four doubled bones lie on each other within 0.35 mm. This is what ties the leg and foot to the pelvis: the scan check covers only slices up to 1980, so not the shin or foot, nor the smallest skull pieces.
+
+### Overlaps and gaps
+
+**No overlap in her body:** 4,745 pairs of bones from different regions, none crossing, none inside another.
+
+| Pair | Gap | Reads as |
+|---|---|---|
+| Clavicle to manubrium | 3.60 mm | Joint |
+| Clavicle to rib 1 | 6.43 mm | Clear |
+| Scapula to rib 2 | 6.69 mm | Clear |
+| Humerus to ulna, to radius | 3.78, 5.03 mm | Too wide: the known 1 to 2 mm |
+| Radius to scaphoid, to lunate | 1.35, 1.39 mm | Joint |
+| Hip bone to femur | 0.91 mm | Joint |
+| Femur to tibia | 1.28 mm | Joint |
+| Talus to tibia, to fibula | 0.60, 0.58 mm | Joint, after the 13.6 degree turn |
+| Talus to calcaneus, to navicular | 0.31, 0.28 mm | Joint |
+| Skull to rib 1 (hyoid, occipital) | 77.0, 112.7 mm | Empty neck |
+| Mandible to manubrium, to clavicle | 105.8, 89.4 mm | Empty neck |
+| Rib 12 to hip bone, to sacrum | 76.9, 113.7 mm | Empty waist |
+| Hand to hip bone, to femur | 31.3, 50.7 mm | Clear |
+
+**Skull to her own neck cannot be measured:** her neck is not built. His C1 runs 5.3 mm into her skull base.
+
+**Left and right:** only the pelvis and skull have both sides. Hip bones: volumes 342 and 346 ml, crests level within 0.5 mm, lower ends within 1.4 mm, fronts within 3.6 mm. Paired skull bones differ by 0 to 10%, except the small inferior conchae (30%, Tier C).
+The body of the sternum sits about 6 mm left of the manubrium's middle. All of this is as she was scanned, nothing to correct.
+
+### What would look broken to a learner
+
+1. **Three floating blocks** with the spine off: skull, chest with arm, pelvis with leg. The ghost is all that ties them together, and it does not fit.
+2. **The ghost cuts through her bones** at the skull base, jaw, hyoid, ribs and sacrum. It shows at the skull base and sacrum even when see-through.
+3. **One-sided:** no left arm, leg or ribs. Only the pelvis and skull are whole.
+4. **Sternum floats:** no rib cartilage, so ribs 1 to 7 end in air.
+5. **No patella,** so the knee looks empty from the front.
+6. **Elbow gap** is visible from the front.
+7. **Pose:** jaw open, no upper teeth, forearm bent with the hand in front of the hip, toes pointing down.
+
+Tier C is unchanged. A clean fit says where a bone sits, not that its doubtful parts are right.
+
+### Blockers before a full-skeleton view can ship
+
+| Blocker | Status |
+|---|---|
+| **Frame rate test** on one real iPhone and one mid-range Android | **Not run.** No phone has been tested, not even for the live ankle |
+| **40,000 triangles on opening** | The full-detail body is 500,358, over 12 times the limit. Only the light body (section 8, 35,000 stored) can open. Still over 40,000 on their own: ankle with foot and leg 66,598, pelvis 52,998, ribs 56,400, hand 70,394, spine 76,000, skull 120,970 |
+| **Light body** | Not built. Only a throwaway trial exists, without the skull |
+| **With the left side mirrored** | About 54,500 drawn, over 40,000. The 60,000 body limit in section 8 also needs the phone test |
+| **Skull app copy** of 80,000 | Not made. Waits for the frame rate test |
+| **Ghost against her skull** | New. The 2026-12-24 decision came before the skull was frozen. Mathew to choose: keep all 24 vertebrae, or hide the ones that cut into the skull |
+| **Phases 1 and 2** | Not started. No own region is in the app |
+| **Left side** | The arm and ribs still need their own mirror plane |
+| **Expert review** | None. Every bone stays "Not expert-reviewed" |
