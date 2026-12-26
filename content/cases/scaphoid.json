@@ -5,15 +5,15 @@
     "fractureType": "scaphoid",
     "classificationSystem": "Herbert",
     "difficulty": 2,
-    "history": "A 26-year-old man presents the day after being assaulted with radial wrist pain and mild swelling. There is tenderness in the anatomical snuffbox and over the scaphoid tubercle, and axial loading of the thumb reproduces pain. Sensation and pulses are intact. Dedicated scaphoid radiographs show no fracture line and normal carpal alignment.",
+    "history": "A 26-year-old man comes to an urgent care clinic the day after he was pushed to the ground during an assault. He landed on his outstretched right hand and has had pain on the thumb side of the wrist since then. He did not hit his head and takes no medications. He works as a construction laborer. The wrist is mildly swollen with no deformity, and the skin is closed. There is tenderness in the anatomical snuffbox, and pushing along the thumb toward the wrist reproduces the pain. The radial pulse is 2+, and sensation is intact. The other views in the series were read as normal. A dedicated view of the right wrist is shown.",
     "image": {
       "src": "/images/wrist-201.webp",
-      "alt": "Scaphoid view wrist radiograph, no visible fracture line, normal alignment",
+      "alt": "Dedicated view of the right wrist, no visible fracture line, normal alignment",
       "views": [
         {
-          "label": "Scaphoid view",
+          "label": "Dedicated wrist view",
           "src": "/images/wrist-201.webp",
-          "alt": "Scaphoid view wrist radiograph, no visible fracture line, normal alignment",
+          "alt": "Dedicated view of the right wrist, no visible fracture line, normal alignment",
           "attributionId": "attr-0130"
         }
       ],
@@ -22,39 +22,108 @@
     "questions": [
       {
         "kind": "locate",
-        "prompt": "Which structure is fractured?",
+        "prompt": "Given the exam, which structure needs the closest look?",
         "options": [
-          "Distal radius",
+          "Capitate",
+          "Lunate",
+          "Radius",
           "Scaphoid",
-          "First metacarpal base",
-          "Lunate"
+          "Trapezium"
         ],
-        "correctIndex": 1,
-        "explanation": "Snuffbox and tubercle tenderness with axial thumb pain localize to the scaphoid. Normal films do not exclude an occult fracture, and the radius, metacarpal base, and lunate do not fit the exam."
+        "correctIndex": 3,
+        "explanation": "The snuffbox sits over the scaphoid, and pushing along the thumb loads it. Both hurt after a fall on the hand, so this is the bone to trace edge to edge. No line shows on this view, but first films miss about 3 in 10 scaphoid fractures.",
+        "distractors": [
+          {
+            "option": "Capitate",
+            "error": "Picks the largest carpal bone",
+            "why": "The capitate is in the center of the wrist, in line with the middle finger. The snuffbox is on the thumb side."
+          },
+          {
+            "option": "Lunate",
+            "error": "Names the wrong carpal bone",
+            "why": "The lunate sits in the middle of the wrist, on the little finger side of the snuffbox."
+          },
+          {
+            "option": "Radius",
+            "error": "Picks the most familiar wrist fracture",
+            "why": "A distal radius fracture hurts over the end of the radius. His pain is in the snuffbox, just past it."
+          },
+          {
+            "option": "Trapezium",
+            "error": "Stops one bone short",
+            "why": "The trapezium is at the far edge of the snuffbox, under the thumb. It is broken far less often than the scaphoid."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Herbert B3 proximal pole fracture",
-          "Suspected occult fracture, ungraded",
           "Herbert A1 tubercle fracture",
-          "Scapholunate dissociation"
+          "Herbert B2 complete waist fracture",
+          "Herbert B3 proximal pole fracture",
+          "Scapholunate dissociation",
+          "Suspected occult fracture, ungraded"
         ],
-        "correctIndex": 1,
-        "explanation": "With negative films this is a suspected occult fracture and cannot be Herbert-classified until imaging confirms it. A1 and B3 require a visible fracture, and scapholunate dissociation needs widening or malalignment."
+        "correctIndex": 4,
+        "explanation": "The exam points to the scaphoid and the film shows no line, so the working label is a suspected occult fracture. Herbert types describe a fracture you can see, so there is nothing to grade yet. Suspected is the honest word: in studies, 4 to 20% of patients like him turn out to have a fracture.",
+        "distractors": [
+          {
+            "option": "Herbert A1 tubercle fracture",
+            "error": "Grades the tender spot instead of the film",
+            "why": "A1 needs a visible break at the tubercle. None is seen."
+          },
+          {
+            "option": "Herbert B2 complete waist fracture",
+            "error": "Assumes the most common site",
+            "why": "Two-thirds of scaphoid fractures are at the waist, but B2 needs a line across the whole bone."
+          },
+          {
+            "option": "Herbert B3 proximal pole fracture",
+            "error": "Jumps to the most feared type",
+            "why": "A hidden proximal pole fracture is possible, but it cannot be named until imaging shows it."
+          },
+          {
+            "option": "Scapholunate dissociation",
+            "error": "Turns to the ligament once the bone looks whole",
+            "why": "The gap between the scaphoid and lunate is not widened here. Keep it in mind if pain lasts and MRI shows no fracture."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
+          "Bone scan of the wrist as the first advanced test",
           "Discharge as a wrist sprain with NSAIDs",
-          "Thumb spica and MRI of the wrist within days",
-          "Immediate percutaneous screw fixation of the scaphoid",
-          "Bone scan as the first test"
+          "Elastic thumb wrap with a clinic review in 6 weeks",
+          "Percutaneous screw fixation of the scaphoid",
+          "Thumb spica and MRI of the wrist within days"
         ],
-        "correctIndex": 1,
-        "explanation": "Immobilize and obtain MRI, or CT or repeat films in 10 to 14 days, because a missed scaphoid fracture risks nonunion and avascular necrosis. Discharge as a sprain is the classic miss. Fixation and bone scan are not first steps."
+        "correctIndex": 4,
+        "explanation": "Protect the wrist now, because the first film cannot rule out a fracture and a missed one can fail to heal. Then get an early MRI, so he is out of the splint quickly if it is clear. If MRI is not available, CT is a reasonable second choice. The thumb piece is traditional: guidelines accept a short arm cast that leaves the thumb free. In the patient whose film this is, the fracture was obvious on films 12 days later.",
+        "distractors": [
+          {
+            "option": "Bone scan of the wrist as the first advanced test",
+            "error": "Picks the test that misses least",
+            "why": "A bone scan misses few fractures, but it is falsely positive in about 1 in 7 unbroken wrists and has to wait about 3 days."
+          },
+          {
+            "option": "Discharge as a wrist sprain with NSAIDs",
+            "error": "Trusts the film over the exam",
+            "why": "This is the classic miss. A normal first film does not clear a tender snuffbox."
+          },
+          {
+            "option": "Elastic thumb wrap with a clinic review in 6 weeks",
+            "error": "Plans the second look too late",
+            "why": "Six weeks is a long time to leave a possible fracture without an answer."
+          },
+          {
+            "option": "Percutaneous screw fixation of the scaphoid",
+            "error": "Treats a suspicion as a diagnosis",
+            "why": "Most patients with this exam and a normal film have no fracture. Surgery needs a confirmed one."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,36 +135,47 @@
         "healing": "Immobilize now, definitive imaging within days.",
         "missRisk": "Normal initial films falsely reassuring the clinician."
       },
-      "pearl": "Snuffbox tenderness plus negative films means immobilize and image again."
+      "pearl": "Snuffbox tenderness plus negative films means immobilize and image again.",
+      "attendingTip": "Press the snuffbox before you open the film, and decide on the splint then. If you wait for the film to tell you, a normal one will talk you out of it."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "EFORT scaphoid guideline",
+        "label": "Clementson et al 2020, acute scaphoid fractures, guidelines for diagnosis and treatment, EFORT Open Reviews (PMID 32175096)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
       },
       {
         "label": "ACR wrist trauma",
         "url": "https://gravitas.acr.org/ACPortal/TopicNarrativePdf?topicId=77"
+      },
+      {
+        "label": "Mallee et al 2015, CT versus MRI versus bone scan for suspected scaphoid fracture, Cochrane review (PMID 26045406)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26045406/"
+      },
+      {
+        "label": "Jarraya et al 2013, radiographically occult and subtle fractures, source of this film (PMID 23577253)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3613077/"
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: X-ray and plaster, MRI is an 8-hour trip paid up front, and he is a construction laborer paid by the day.",
+      "setting": "District hospital: X-ray and plaster on site. The nearest MRI is an 8-hour trip paid up front, and he is paid by the day.",
       "constraints": [
         "imaging-is-a-trip",
         "work-constraint"
       ],
-      "stem": "His films are normal and he cannot afford the MRI trip. What is the plan?",
+      "stem": "He cannot afford the MRI trip. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Thumb spica splint now, repeat films here in 10 to 14 days",
-        "Make the MRI trip this week; nothing else can rule out a fracture",
-        "Discharge as a sprain, since the films were normal",
-        "Cast for 12 weeks as if broken, with no further films"
+        "Discharge as a sprain because the films were normal",
+        "MRI trip this week, paid for with a family loan",
+        "Return visit in 6 weeks if the wrist still hurts",
+        "Thumb spica cast for 12 weeks with no further films",
+        "Thumb spica splint now, repeat films here in 10 to 14 days"
       ],
-      "correctIndex": 0,
-      "explanation": "Fewer than 1 in 10 patients like him turn out to have an occult scaphoid fracture, but the ones who do risk nonunion if they are sent off as sprains. When MRI costs more than he earns in a week, protect the wrist in a splint and look again with repeat scaphoid views in 10 to 14 days, because some fractures only show on film weeks after the injury. A fracture on the repeat film, or snuffbox pain that persists with normal films, is when the trip for advanced imaging earns its cost. Twelve weeks of cast for everyone treats nine people who are not broken and keeps a laborer off work; in one cohort, heavy hand-arm jobs already doubled time off after a suspected scaphoid injury.",
+      "correctIndex": 4,
+      "explanation": "Only 4 to 20% of patients like him turn out to have a fracture, but those who do risk nonunion if they are sent off as sprains. When MRI costs more than he earns in a week, protect the wrist and look again. Some fractures show on film only after a week or two, and in the patient whose film this is, the line was obvious at 12 days. Repeat films are not perfect, so a snuffbox that still hurts with normal films is when the MRI trip earns its cost. A cast for 12 weeks would keep a laborer off work for a break he probably does not have.",
       "fieldNotes": {
         "changes": "The MRI is a paid 8-hour trip, so the second look comes from repeat films here in 10 to 14 days. The splint protects him while he waits.",
         "unchanged": "Snuffbox tenderness with normal films is a suspected fracture until a second look says otherwise, never a sprain by default.",
@@ -112,19 +192,48 @@
           "doi": "10.1136/bmjopen-2020-036998"
         },
         {
-          "label": "Krastman et al 2020, diagnostic accuracy of examination and imaging for hand and carpal fractures, systematic review update (PMID 31910838), CC BY 4.0",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/31910838/",
-          "pmid": "31910838",
-          "doi": "10.1186/s12891-019-2988-z"
+          "label": "Clementson et al 2020, acute scaphoid fractures, guidelines for diagnosis and treatment, EFORT Open Reviews (PMID 32175096)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32175096/",
+          "pmid": "32175096",
+          "doi": "10.1302/2058-5241.5.190025"
         },
         {
-          "label": "Kirkeby et al 2018, return to work after MRI for suspected scaphoid fracture and occupational hand-arm exposure, cohort (PMID 29864121), CC BY 4.0",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29864121/",
-          "pmid": "29864121",
-          "doi": "10.1371/journal.pone.0197978"
+          "label": "Jarraya et al 2013, radiographically occult and subtle fractures, source of this film (PMID 23577253), CC BY 3.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23577253/",
+          "pmid": "23577253",
+          "doi": "10.1155/2013/370169"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Discharge as a sprain because the films were normal",
+          "error": "Lets the cost of MRI decide the diagnosis",
+          "why": "MRI is out of reach, but a splint and a second film are not."
+        },
+        {
+          "option": "MRI trip this week, paid for with a family loan",
+          "error": "Treats the best test as the only safe one",
+          "why": "A splint and repeat films are a safe first step. Save the trip for pain that lasts or a film that demands it."
+        },
+        {
+          "option": "Return visit in 6 weeks if the wrist still hurts",
+          "error": "Makes the second look optional",
+          "why": "Without a splint or a date, a real fracture goes back to heavy work unprotected."
+        },
+        {
+          "option": "Thumb spica cast for 12 weeks with no further films",
+          "error": "Treats every suspicion as a fracture",
+          "why": "At least 4 in 5 patients like him are not broken. Twelve weeks in a cast costs him his income."
         }
       ]
-    }
+    },
+    "keyInfo": [
+      "the day after",
+      "landed on his outstretched right hand",
+      "tenderness in the anatomical snuffbox",
+      "The other views in the series were read as normal"
+    ],
+    "lengthTier": "short"
   },
   {
     "id": "scaphoid-002",
@@ -132,7 +241,7 @@
     "fractureType": "scaphoid",
     "classificationSystem": "Herbert",
     "difficulty": 2,
-    "history": "A 24-year-old collegiate soccer player falls on an outstretched left hand during a match. She has radial wrist pain, snuffbox tenderness, and pain with axial thumb loading. Sensation and pulses are intact. Radiographs show a complete transverse scaphoid waist fracture without visible displacement, no comminution, and normal scapholunate alignment. She wants the fastest safe return and accepts surgical risk after counseling.",
+    "history": "A 24-year-old woman comes to a sports medicine clinic 2 days after falling on her outstretched left hand during a college soccer match. She has pain on the thumb side of the wrist and a weak pinch. She is right-hand dominant, does not smoke, and takes no medications. She has read about casting and surgery and has discussed the risks of both. She wants the fastest safe return to play and accepts the risks of an operation. There is snuffbox tenderness, and pushing along the thumb is painful. The skin is closed. The radial pulse is 2+, and sensation is intact. A PA left wrist radiograph is shown.",
     "image": {
       "src": "/images/wrist-202.webp",
       "alt": "PA wrist, transverse scaphoid waist fracture, minimal displacement",
@@ -151,37 +260,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Scaphoid waist",
+          "Capitate neck",
+          "Radial styloid",
+          "Scaphoid distal pole",
           "Scaphoid proximal pole",
-          "Distal pole and tubercle",
-          "Capitate"
+          "Scaphoid waist"
         ],
-        "correctIndex": 0,
-        "explanation": "The transverse line crosses the scaphoid waist. It is not proximal pole, tubercle, or capitate."
+        "correctIndex": 4,
+        "explanation": "A dark line crosses the narrow middle of the scaphoid, with a sizable piece of bone on each side of it. That is the waist, the site of about two-thirds of scaphoid fractures.",
+        "distractors": [
+          {
+            "option": "Capitate neck",
+            "error": "Reads the bone next door",
+            "why": "The capitate is the large central bone. Its outline is unbroken."
+          },
+          {
+            "option": "Radial styloid",
+            "error": "Follows the pain to the radius",
+            "why": "The styloid is the tip of the radius beside the scaphoid. Its edge is smooth here."
+          },
+          {
+            "option": "Scaphoid distal pole",
+            "error": "Reads the line too far toward the thumb",
+            "why": "The distal pole is the end that meets the trapezium. The line is well short of it."
+          },
+          {
+            "option": "Scaphoid proximal pole",
+            "error": "Reads the line too close to the radius",
+            "why": "The proximal pole is the end beside the lunate. The proximal piece here is about half the bone, not a small tip."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
           "Herbert A1 tubercle fracture",
-          "Herbert B3 proximal pole fracture",
+          "Herbert A2 incomplete waist fracture",
+          "Herbert B1 distal oblique fracture, nondisplaced",
           "Herbert B2 complete waist fracture, nondisplaced",
-          "Herbert B4 trans-scaphoid perilunate dislocation"
+          "Herbert B3 proximal pole fracture, nondisplaced"
         ],
-        "correctIndex": 2,
-        "explanation": "A complete waist fracture is Herbert B2, here nondisplaced without instability signs. A1 is tubercle, B3 is proximal pole, and B4 includes perilunate dislocation."
+        "correctIndex": 3,
+        "explanation": "The line runs across the waist from edge to edge, which makes it Herbert B2, and the two pieces still line up. Herbert called every complete fracture through the body unstable, but that label does not mean every one needs surgery. A CT measures displacement better than a plain film when there is doubt.",
+        "distractors": [
+          {
+            "option": "Herbert A1 tubercle fracture",
+            "error": "Places the fracture at the bony bump",
+            "why": "A1 is a break at the tubercle, on the thumb end of the bone."
+          },
+          {
+            "option": "Herbert A2 incomplete waist fracture",
+            "error": "Finds the right site but stops the line early",
+            "why": "A2 crosses one cortex. This line reaches both sides."
+          },
+          {
+            "option": "Herbert B1 distal oblique fracture, nondisplaced",
+            "error": "Reads the wrong level",
+            "why": "B1 slants through the distal part. This line runs across the middle."
+          },
+          {
+            "option": "Herbert B3 proximal pole fracture, nondisplaced",
+            "error": "Calls the proximal piece the proximal pole",
+            "why": "In B3 the proximal piece is a small tip beside the lunate. Here it is about half the bone."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "No immobilization and return to play",
+          "Long-arm cast for 6 months without follow-up imaging",
+          "Open bone grafting of the waist",
           "Percutaneous screw after shared decision-making",
           "Proximal row carpectomy",
-          "Long-arm cast for 6 months without follow-up imaging"
+          "Removable brace with return to play this week"
         ],
-        "correctIndex": 1,
-        "explanation": "Cast treatment is standard, but this athlete explicitly wants fastest safe return and accepts surgical risk, so a percutaneous headless compression screw is reasonable with CT union surveillance. Playing unprotected risks displacement, carpectomy is salvage, and prolonged casting without surveillance misses nonunion."
+        "correctIndex": 2,
+        "explanation": "Her goal decides this one. A below-elbow cast is the standard first choice, and about 90% of these fractures heal in 6 weeks. A screw can bring athletes back a few weeks sooner, and she has weighed the risks and asked for it. Tell her the price: in a trial of 439 adults, wrist scores at 1 year were no better with early surgery, and potentially serious surgical complications were 14%, against 1% with cast first. A proper cast would also be right, so it is not listed here.",
+        "distractors": [
+          {
+            "option": "Long-arm cast for 6 months without follow-up imaging",
+            "error": "Confuses more cast with better care",
+            "why": "Most of these unite within 10 to 12 weeks in a short cast, and healing has to be checked."
+          },
+          {
+            "option": "Open bone grafting of the waist",
+            "error": "Uses the nonunion operation for a fresh break",
+            "why": "Grafting is for a fracture that has failed to heal. Hers is 2 days old."
+          },
+          {
+            "option": "Proximal row carpectomy",
+            "error": "Uses a salvage operation for a fresh break",
+            "why": "Removing the first row of wrist bones is for late arthritis or collapse."
+          },
+          {
+            "option": "Removable brace with return to play this week",
+            "error": "Takes a thin line for a minor injury",
+            "why": "Playing on an unprotected fracture risks displacement and nonunion."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -193,39 +371,42 @@
         "healing": "Union checked by CT bridging before full loading.",
         "missRisk": "Promising return in one week without protection or union check."
       },
-      "pearl": "Nondisplaced waist: cast is standard, screw is a shared decision for demand."
+      "pearl": "Nondisplaced waist: cast is standard, screw is a shared decision for demand.",
+      "attendingTip": "Offer the cast first and say why. Then ask what she would lose by waiting. If she still picks the screw after hearing both complication rates, it is a decision and not a reflex."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "EFORT scaphoid guideline",
+        "label": "Clementson et al 2020, acute scaphoid fractures, guidelines for diagnosis and treatment, EFORT Open Reviews (PMID 32175096)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
       },
       {
-        "label": "SWIFFT trial",
+        "label": "Dias et al 2020, SWIFFT trial, surgery versus cast for scaphoid waist fractures, Lancet (PMID 32771106)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/32771106/"
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital near her family's farm during the season break: X-ray and plaster, the hand surgeon is 6 hours away, and surgery would be paid out of pocket.",
+      "setting": "District hospital near her family's farm during the season break: X-ray and plaster on site, the hand surgeon is 6 hours away, and surgery would be paid out of pocket.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "She still wants the screw, but the trip and the cost fall on her family. What do you advise?",
+      "stem": "The trip and the bill would fall on her family, and she would now rather avoid both if that is safe. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Below-elbow cast here with films to check union; screw only if it fails",
-        "Make the trip for the screw now; a cast risks nonunion in an athlete",
-        "Removable wrist brace so she can keep training through the break",
-        "Long-arm cast for 6 months, then return to play without films"
+        "Below-elbow cast here, with a screw reserved for nonunion",
+        "Long-arm cast for 6 months without follow-up films",
+        "Removable wrist brace while she keeps training",
+        "Transfer tonight for emergency screw fixation",
+        "Trip this week for a screw to prevent nonunion"
       ],
       "correctIndex": 0,
-      "explanation": "In the SWIFFT trial, adults with waist fractures displaced 2 mm or less did no better at one year with early screws than with a cast and prompt fixation of the few that failed to unite, and the surgery group had more serious complications. About 9 in 10 of these fractures unite in a cast. Even where surgery is free and close, cast first is the evidence-based plan; when the screw means a 6-hour trip and an out-of-pocket bill for her family, the case for it is weaker still. A brace she can train in risks displacement, and 6 months of cast without films neither checks union nor protects her from a missed nonunion.",
+      "explanation": "Cast first is safe, and it is the evidence-based plan even where surgery is close. In the SWIFFT trial, adults with waist fractures displaced 2 mm or less did no better at 1 year with early screws than with a cast and prompt fixation of the few that failed to unite. The surgery group had more serious complications. About 9 in 10 of these fractures unite in a cast. The break in her season also takes away most of the reason to hurry.",
       "fieldNotes": {
-        "changes": "The screw now costs a 6-hour trip and her family's money, so the plan becomes cast first and fix only if it fails to unite. Films at the end of casting decide whether she needs the trip at all.",
+        "changes": "The screw now costs a 6-hour trip and her family's money, and her season is on a break. So the plan becomes cast first, with films at the end of casting to decide whether she needs the trip at all.",
         "unchanged": "A complete, nondisplaced waist fracture still needs real immobilization and proof of union before she plays.",
         "evidence": "In SWIFFT (439 adults, 31 UK hospitals), wrist scores at 52 weeks did not differ between early fixation and cast first (p = 0.27). A potentially serious surgical complication hit 14% of the surgery group against 1% of the cast group, while cast problems hit 18% of the cast group against 2%.",
         "evidenceSource": 0,
@@ -244,9 +425,44 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/27260639/",
           "pmid": "27260639",
           "doi": "10.1186/s12891-016-1107-7"
+        },
+        {
+          "label": "Clementson et al 2020, acute scaphoid fractures, guidelines for diagnosis and treatment, EFORT Open Reviews (PMID 32175096)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32175096/",
+          "pmid": "32175096",
+          "doi": "10.1302/2058-5241.5.190025"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Long-arm cast for 6 months without follow-up films",
+          "error": "Makes up for distance with more cast",
+          "why": "A longer cast does not replace checking. Without films, a nonunion goes unseen."
+        },
+        {
+          "option": "Removable wrist brace while she keeps training",
+          "error": "Trades protection for fitness",
+          "why": "Training on an unprotected fracture risks displacement and nonunion."
+        },
+        {
+          "option": "Transfer tonight for emergency screw fixation",
+          "error": "Treats a fracture line as an emergency",
+          "why": "Her skin, pulse, and sensation are normal, and the pieces line up. Nothing here has to happen tonight."
+        },
+        {
+          "option": "Trip this week for a screw to prevent nonunion",
+          "error": "Assumes a cast is second best",
+          "why": "About 9 in 10 of these heal in a cast, and the few that do not can still be fixed."
         }
       ]
-    }
+    },
+    "keyInfo": [
+      "2 days after",
+      "wants the fastest safe return to play",
+      "accepts the risks of an operation",
+      "snuffbox tenderness"
+    ],
+    "lengthTier": "short"
   },
   {
     "id": "scaphoid-003",
@@ -254,7 +470,7 @@
     "fractureType": "scaphoid",
     "classificationSystem": "Herbert",
     "difficulty": 3,
-    "history": "A 28-year-old man is evaluated after a motorcycle crash with a fall on an outstretched hand. He has radial wrist pain, snuffbox tenderness, and weak grip. Sensation and pulses are intact. Radiographs are equivocal at the proximal scaphoid. Sagittal-oblique CT shows a displaced fracture of the proximal pole with a stepped dorsal margin, without perilunate dislocation.",
+    "history": "A 28-year-old man is brought to the emergency department 2 hours after his motorcycle slid on gravel at about 30 mph (50 km/h). He put out his hand to break the fall. He wore a helmet, did not lose consciousness, and remembers the crash. He has well-controlled asthma and uses an albuterol inhaler. He broke a collarbone at age 12, and it healed in a sling. He takes no anticoagulants, does not smoke, and works as an electrician. Pulse is 88/min, respirations are 16/min, blood pressure is 128/78 mm Hg, and oxygen saturation is 98% on room air. The neck is not tender, breath sounds are equal, and the abdomen is soft. The pelvis is stable. There is a shallow abrasion on the left knee, and he walks without pain. The injured wrist is swollen on the thumb side, with snuffbox tenderness and a weak grip. The skin over it is closed. The radial pulse is 2+, capillary refill is under 2 seconds, and sensation is intact in the median, ulnar, and radial areas. The fingers move fully. The elbow and forearm are not tender. Tetanus vaccination is up to date. Hemoglobin is 14.8 g/dL. PA and lateral wrist radiographs were read as uncertain, so a CT was done. The lunate and capitate are in line on the CT. One slice along the length of the injured bone is shown.",
     "image": {
       "src": "/images/wrist-ct-101.webp",
       "alt": "Sagittal-oblique CT wrist, displaced proximal pole scaphoid fracture with stepped dorsal margin",
@@ -273,37 +489,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Scaphoid tubercle and distal pole",
+          "Distal radius articular rim",
+          "Scaphoid distal pole",
           "Scaphoid proximal pole",
-          "Triquetrum",
-          "Radial styloid"
+          "Scaphoid waist",
+          "Trapezium body"
         ],
-        "correctIndex": 1,
-        "explanation": "The displaced fragment on CT is the proximal pole of the scaphoid. Tubercle, triquetrum, and radial styloid injuries do not explain this pattern."
+        "correctIndex": 2,
+        "explanation": "On this slice the radius is at the bottom and the thumb side carpal bones are at the top. The scaphoid lies between them, and the break cuts off its lower end, the part that sits on the radius. That end is the proximal pole. The plain films were uncertain, so the CT settles it.",
+        "distractors": [
+          {
+            "option": "Distal radius articular rim",
+            "error": "Picks the more common fracture",
+            "why": "The radius is the cup at the bottom of the slice. Its surface is whole."
+          },
+          {
+            "option": "Scaphoid distal pole",
+            "error": "Turns the slice upside down",
+            "why": "The distal pole is at the top, beside the trapezium. It is whole."
+          },
+          {
+            "option": "Scaphoid waist",
+            "error": "Follows the most common site",
+            "why": "The waist is the narrow middle. This break is closer to the radius and leaves a small proximal piece."
+          },
+          {
+            "option": "Trapezium body",
+            "error": "Reads the bone above",
+            "why": "The trapezium side of the wrist is at the top of the slice, away from the break."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Herbert A2 incomplete waist fracture",
-          "Herbert B3 proximal pole fracture, displaced",
           "Herbert A1 tubercle fracture",
-          "Herbert B1 distal oblique fracture"
+          "Herbert A2 incomplete waist fracture",
+          "Herbert B1 distal oblique fracture, displaced",
+          "Herbert B2 complete waist fracture, displaced",
+          "Herbert B3 proximal pole fracture, displaced"
         ],
-        "correctIndex": 1,
-        "explanation": "Proximal pole fracture is Herbert B3, and displacement on CT makes it unstable. A1 and A2 are stable distal or incomplete patterns, and B1 is distal oblique."
+        "correctIndex": 4,
+        "explanation": "A proximal pole fracture is Herbert B3. The dorsal edge is stepped and open, so it is displaced as well. The authors who published this slice describe the same two findings. The lunate and capitate are in line, which argues against a perilunate injury.",
+        "distractors": [
+          {
+            "option": "Herbert A1 tubercle fracture",
+            "error": "Reads the wrong end of the bone",
+            "why": "A1 is at the tubercle, on the thumb end. This break is at the radius end."
+          },
+          {
+            "option": "Herbert A2 incomplete waist fracture",
+            "error": "Underreads the depth of the break",
+            "why": "A2 crosses one cortex at the waist. This break separates the proximal piece."
+          },
+          {
+            "option": "Herbert B1 distal oblique fracture, displaced",
+            "error": "Matches the slant and skips the level",
+            "why": "The line does slant, but B1 is in the distal part of the bone."
+          },
+          {
+            "option": "Herbert B2 complete waist fracture, displaced",
+            "error": "Defaults to the common type",
+            "why": "B2 crosses the middle and leaves two large pieces. The proximal piece here is small."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Thumb spica cast for 6 weeks and discharge",
-          "Repeat radiographs in 10 to 14 days as an occult fracture",
-          "Urgent hand surgery referral for screw fixation",
-          "Observation because the proximal fragment is small"
+          "Excision of the small proximal fragment",
+          "Observation in a removable splint",
+          "Repeat radiographs in 10 to 14 days",
+          "Thumb spica cast for 6 weeks",
+          "Urgent hand surgery referral for screw fixation"
         ],
-        "correctIndex": 2,
-        "explanation": "Displaced proximal pole fractures have the highest nonunion and avascular necrosis risk, so fixation, usually a headless compression screw from a dorsal approach, is indicated after splinting and CT planning. Casting alone, occult-fracture follow-up, and observation invite humpback deformity and SNAC arthritis."
+        "correctIndex": 4,
+        "explanation": "Two facts push this to surgery. The proximal pole gets its blood through the rest of the bone, so a break here cuts the supply line. And the pieces have moved. Reported nonunion without surgery is 10 to 14% for nondisplaced proximal pole fractures and as high as 50% for displaced ones. Splint him, then refer for a screw, commonly placed from the dorsal side. Urgent here means days, not hours.",
+        "distractors": [
+          {
+            "option": "Excision of the small proximal fragment",
+            "error": "Discards the piece because it is small",
+            "why": "The fragment carries joint surface against the radius. In a fresh fracture the aim is to save it."
+          },
+          {
+            "option": "Observation in a removable splint",
+            "error": "Takes a small fragment for a minor injury",
+            "why": "Small and proximal is the reason for concern: less blood supply and less stability."
+          },
+          {
+            "option": "Repeat radiographs in 10 to 14 days",
+            "error": "Applies the occult fracture plan",
+            "why": "That plan is for a fracture no one can see. The CT already shows this one."
+          },
+          {
+            "option": "Thumb spica cast for 6 weeks",
+            "error": "Applies the nondisplaced waist answer",
+            "why": "About 90% of nondisplaced waist fractures heal that way. A displaced proximal pole is far less likely to."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -315,16 +600,23 @@
         "healing": "Fixation plus surveillance for union and avascular necrosis.",
         "missRisk": "Treating proximal pole like a distal tubercle fracture."
       },
-      "pearl": "Proximal plus displaced equals fix it. Retrograde blood supply is the reason."
+      "pearl": "Proximal plus displaced equals fix it. Retrograde blood supply is the reason.",
+      "attendingTip": "Finish the primary survey, then come back to the wrist. For every scaphoid fracture ask two things: how close to the radius is it, and has it moved? Two bad answers means you call the hand surgeon."
     },
     "tags": [
       "wave2",
-      "ct-image"
+      "ct-image",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "EFORT scaphoid guideline",
+        "label": "Clementson et al 2020, acute scaphoid fractures, guidelines for diagnosis and treatment, EFORT Open Reviews (PMID 32175096)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047900/"
+      },
+      {
+        "label": "Eastley et al 2013, union rates after proximal scaphoid fractures, meta-analysis (PMID 22736744)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22736744/"
       },
       {
         "label": "SNAC review",
@@ -336,25 +628,26 @@
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: X-ray and plaster, no hand surgeon within 8 hours, and fixation would be paid out of pocket.",
+      "setting": "District hospital: X-ray and plaster on site, no hand surgeon within 8 hours, and fixation would be paid out of pocket.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "His CT from the day of injury confirms the displaced proximal pole fracture. The family asks whether a cast here could spare them the trip. What do you advise?",
+      "stem": "His CT from the day of injury confirms the displaced proximal pole fracture. The family asks whether a cast here could spare them the trip. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Splint now and get him to the hand surgeon within days, not months",
-        "Cast here for 12 weeks and only refer if it fails to heal",
-        "Emergency transfer tonight, because the bone dies within hours",
-        "Remove the splint early; a small fragment does not need fixing"
+        "Cast here for 12 weeks, with a hand surgeon if it fails",
+        "Emergency transfer tonight to save the blood supply",
+        "Repeat films here in 2 weeks before deciding",
+        "Splint for 3 weeks, with no fixation planned",
+        "Splint now, with a trip to the hand surgeon this week"
       ],
-      "correctIndex": 0,
-      "explanation": "This is the one scaphoid fracture where a cast is not a fair trade: a displaced proximal pole depends on blood that enters from the far end of the bone, about a third of proximal fractures fail to unite without surgery in pooled data, and displacement makes a cast fail more often still. The trip is worth its cost, but it is a planned trip for fixation in the coming days, not a night emergency. Casting for 12 weeks first spends the weeks when fixation is most straightforward, and a small proximal fragment is a reason to fix, not to ignore.",
+      "correctIndex": 4,
+      "explanation": "This is the scaphoid fracture where a cast is not a fair trade. In pooled data, about a third of proximal fractures failed to unite without surgery, and in waist fractures, displacement made a cast about 4 times more likely to fail. The trip is worth its cost, but it is a planned trip for fixation in the coming days, not a night emergency. Tell the family why this wrist is different from one that heals in a cast.",
       "fieldNotes": {
         "changes": "The cast that suits a nondisplaced waist fracture is the wrong economy here, so the family's money goes to the trip. It is a planned journey in the coming days, with the wrist splinted until then.",
         "unchanged": "A displaced proximal pole fracture is fixed with a headless compression screw, because its blood supply makes it the scaphoid fracture least likely to heal on its own.",
-        "evidence": "In pooled data, about 34% of acute proximal scaphoid fractures went on to nonunion without surgery (relative risk 7.5 against more distal fractures), and displaced scaphoid fractures were about 4 times more likely than undisplaced ones to fail in a cast.",
+        "evidence": "In pooled data, about 34% of acute proximal scaphoid fractures went on to nonunion without surgery (relative risk 7.5 against more distal fractures). Displaced waist fractures were about 4 times more likely than undisplaced ones to fail in a cast.",
         "evidenceSource": 0,
         "transferTrigger": "If the trip keeps slipping, send the CT images to the hand surgeon by phone so they can set the date: weeks in a cast are not neutral for this fragment."
       },
@@ -373,12 +666,41 @@
           "doi": "10.1016/j.injury.2012.02.012"
         },
         {
-          "label": "Dias et al 2016, SWIFFT trial protocol, cast versus fixation for scaphoid waist fractures (PMID 27260639), CC BY 4.0",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/27260639/",
-          "pmid": "27260639",
-          "doi": "10.1186/s12891-016-1107-7"
+          "label": "Clementson et al 2020, acute scaphoid fractures, guidelines for diagnosis and treatment, EFORT Open Reviews (PMID 32175096)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32175096/",
+          "pmid": "32175096",
+          "doi": "10.1302/2058-5241.5.190025"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Cast here for 12 weeks, with a hand surgeon if it fails",
+          "error": "Applies the waist fracture trade",
+          "why": "That plan suits a nondisplaced waist fracture. Here the chance of failure is much higher from the start."
+        },
+        {
+          "option": "Emergency transfer tonight to save the blood supply",
+          "error": "Turns a poor blood supply into a race of hours",
+          "why": "His hand is well perfused and the skin is closed. A safe trip in daylight this week is soon enough."
+        },
+        {
+          "option": "Repeat films here in 2 weeks before deciding",
+          "error": "Waits for proof that is already there",
+          "why": "The CT has shown the fracture and the displacement. New films would add delay, not information."
+        },
+        {
+          "option": "Splint for 3 weeks, with no fixation planned",
+          "error": "Takes a small fragment for a minor injury",
+          "why": "A small proximal piece is the least likely to heal without help."
         }
       ]
-    }
+    },
+    "keyInfo": [
+      "snuffbox tenderness and a weak grip",
+      "The skin over it is closed",
+      "radiographs were read as uncertain, so a CT was done",
+      "The lunate and capitate are in line on the CT"
+    ],
+    "lengthTier": "extraction"
   }
 ]
