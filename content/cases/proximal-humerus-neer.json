@@ -5,15 +5,15 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 1,
-    "history": "A 70-year-old woman is evaluated after falling onto her right shoulder at home. She has shoulder pain and swelling and holds the arm against her body. The skin is closed, radial pulse is 2+, deltoid sensation is preserved, and she can move her fingers. She has osteoporosis and lives independently. An AP shoulder radiograph is shown.",
+    "history": "A 70-year-old woman comes to the emergency department 4 hours after tripping on a rug at home and landing on her right shoulder. She did not hit her head. She has osteoporosis, lives alone, manages her own housework, and takes no anticoagulants. The lateral shoulder is swollen and tender, and she holds the arm against her body. The skin is closed. The radial pulse is 2+, sensation over the lateral deltoid is intact, and the deltoid contracts. She can move all her fingers. An AP shoulder radiograph is shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-001.webp",
-      "alt": "AP shoulder, proximal humerus fracture lines, minimal displacement",
+      "alt": "AP right shoulder, greater tuberosity fracture line with minimal displacement",
       "views": [
         {
           "label": "AP shoulder",
           "src": "/images/proximal-humerus-neer-001.webp",
-          "alt": "AP shoulder, proximal humerus fracture lines, minimal displacement",
+          "alt": "AP right shoulder, greater tuberosity fracture line with minimal displacement",
           "attributionId": "attr-0109"
         }
       ],
@@ -24,37 +24,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Proximal humerus",
-          "Humeral shaft below the surgical neck",
-          "Clavicle, middle third segment",
-          "Glenoid"
+          "Acromion process",
+          "Coracoid process",
+          "Distal clavicle",
+          "Glenoid rim",
+          "Proximal humerus"
         ],
-        "correctIndex": 0,
-        "explanation": "Pain and swelling after a fall onto the shoulder with fracture lines in the humeral head and neck region localize to the proximal humerus. Clavicle and glenoid fractures center on those structures. Humeral shaft fracture causes mid-arm pain and deformity."
+        "correctIndex": 4,
+        "explanation": "A fracture line separates the greater tuberosity from the humeral head, at the top outer corner of the proximal humerus, where she is tender. The acromion above it and the distal clavicle are whole. The ring beside the glenoid is the coracoid seen end on, not a fracture. The glenoid rim is smooth.",
+        "distractors": [
+          {
+            "option": "Acromion process",
+            "error": "Stops at the point of the shoulder",
+            "why": "The acromion is whole. The break is in the bone below it."
+          },
+          {
+            "option": "Coracoid process",
+            "error": "Reads a normal overlap as a fracture",
+            "why": "The ring beside the glenoid is the coracoid seen end on, and its outline is smooth."
+          },
+          {
+            "option": "Distal clavicle",
+            "error": "Blames the end of the clavicle after a fall on the shoulder",
+            "why": "The distal clavicle is whole, and she is tender over the lateral shoulder below it."
+          },
+          {
+            "option": "Glenoid rim",
+            "error": "Looks at the socket and misses the ball",
+            "why": "The glenoid outline is smooth and the humeral head sits next to it."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Neer 4-part, head and both tuberosities",
           "Neer 1-part, minimally displaced segments",
-          "Neer 2-part",
-          "Neer 3-part, surgical neck and tuberosity"
+          "Neer 2-part, greater tuberosity",
+          "Neer 2-part, surgical neck",
+          "Neer 3-part, surgical neck and tuberosity",
+          "Neer 4-part, head and both tuberosities"
         ],
-        "correctIndex": 1,
-        "explanation": "Neer counts displaced parts, not fracture lines; with no segment displaced more than 1 cm or angulated more than 45 degrees, this is a 1-part fracture despite multiple lines. Two, three, and four-part fractures require that many displaced segments."
+        "correctIndex": 0,
+        "explanation": "Neer counts displaced parts, not fracture lines. A segment counts when it is separated by more than 1 cm or angulated more than 45 degrees. The greater tuberosity line is visible, but the fragment has barely moved, so this is a 1-part fracture. Calling it a 2-part greater tuberosity fracture counts the line instead of the displacement. A 2-part surgical neck fracture is the location error, because the neck is whole. The 3-part and 4-part labels need two or more displaced segments.",
+        "distractors": [
+          {
+            "option": "Neer 2-part, greater tuberosity",
+            "error": "Counts the line, not the displacement",
+            "why": "The line is at the greater tuberosity, but the fragment has barely moved, so it is not a separate part."
+          },
+          {
+            "option": "Neer 2-part, surgical neck",
+            "error": "Location error",
+            "why": "The surgical neck is whole on this film. The line is at the greater tuberosity."
+          },
+          {
+            "option": "Neer 3-part, surgical neck and tuberosity",
+            "error": "Counts parts that have not moved",
+            "why": "This needs two displaced segments, and here there are none."
+          },
+          {
+            "option": "Neer 4-part, head and both tuberosities",
+            "error": "Labels by severity instead of counting",
+            "why": "This needs the head, both tuberosities, and the shaft displaced from one another."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Shoulder spica cast immobilization",
+          "Closed reduction with percutaneous pinning",
+          "Open reduction and internal fixation",
           "Reverse shoulder arthroplasty",
-          "Sling immobilization with early mobilization",
-          "Open reduction and internal fixation"
+          "Sling immobilization for 6 weeks without motion",
+          "Sling immobilization with early mobilization"
         ],
-        "correctIndex": 2,
-        "explanation": "Minimally displaced proximal humerus fractures usually do well with a sling and early mobilization; stiffness is the main enemy. Arthroplasty and ORIF are reserved for displaced, unstable, or otherwise complicated patterns. A spica cast prolongs immobilization and worsens stiffness."
+        "correctIndex": 4,
+        "explanation": "The fragment has barely moved, so she needs comfort first and motion soon: a sling, then gentle exercises in the first 1 to 2 weeks. Six weeks in a sling without motion waits for union and invites stiffness. Closed reduction with pinning has nothing to reduce. Open fixation is for displaced or unstable patterns. Reverse arthroplasty is considered for displaced fractures that are hard to rebuild, and age with osteoporosis is not a reason by itself.",
+        "distractors": [
+          {
+            "option": "Closed reduction with percutaneous pinning",
+            "error": "Reduces a fracture that is already in place",
+            "why": "The fragment has barely moved, so there is nothing to reduce or pin."
+          },
+          {
+            "option": "Open reduction and internal fixation",
+            "error": "Treats the fracture line instead of the displacement",
+            "why": "Fixation is for displaced or unstable patterns, and this fragment has barely moved."
+          },
+          {
+            "option": "Reverse shoulder arthroplasty",
+            "error": "Treats age and osteoporosis as the indication",
+            "why": "Replacement is considered for displaced patterns that are hard to rebuild. This joint is intact."
+          },
+          {
+            "option": "Sling immobilization for 6 weeks without motion",
+            "error": "Waits for union before moving",
+            "why": "Gentle motion is started in the first 1 to 2 weeks. Six weeks of rest invites stiffness."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,17 +135,24 @@
         "healing": "Metaphyseal bone heals in about 6 weeks.",
         "missRisk": "Axillary nerve injury (deltoid + regimental badge sensation), stiffness."
       },
-      "pearl": "Neer counts displaced parts (>1 cm or >45 degrees), never lines."
+      "pearl": "Neer counts displaced parts (>1 cm or >45 degrees), never lines.",
+      "attendingTip": "Before you call a tuberosity fracture minimally displaced, get an axillary or Y view, because it slides backward where the AP hides it. Then tell her the day she starts moving, not just the day the sling comes off."
     },
-    "tags": [],
+    "tags": [
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for One-part, lines do not count",
+        "label": "Classifications in Brief: the Neer classification for proximal humerus fractures (PMID 22752734)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923/"
       },
       {
         "label": "Pencle F, Varacallo MA. Proximal Humerus Fracture. StatPearls (NBK470346)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/29262220/"
+      },
+      {
+        "label": "Handoll et al 2022, interventions for proximal humeral fractures, Cochrane review update (PMID 35727196)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35727196/"
       }
     ],
     "fieldVariant": {
@@ -86,18 +162,19 @@
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "Her minimally displaced fracture needs weeks of rehabilitation, and there is no physiotherapist. What is the best rehabilitation plan?",
+      "stem": "Her shoulder needs weeks of rehabilitation, and there is nobody local to supervise it. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Teach home exercises; start gentle motion at about 1 week",
-        "Keep the arm strapped to her body for 6 weeks until it heals",
-        "Weekly 3-hour trips for supervised physiotherapy sessions",
-        "Transfer for fixation, since no therapy is available here"
+        "Home exercises with gentle motion from about 1 week",
+        "Sling immobilization for 6 weeks without motion",
+        "Transfer for plate fixation followed by inpatient therapy",
+        "Unrestricted lifting at home from about 1 week",
+        "Weekly 3-hour trips for supervised physiotherapy"
       ],
       "correctIndex": 0,
-      "explanation": "Small trials found that moving at about 1 week gave better early recovery and less pain than waiting 3 weeks, and that home exercises taught once did about as well as supervised physiotherapy. The evidence is low certainty, but nothing favors waiting for a therapist. Strapping the arm for 6 weeks delays the motion that prevents stiffness, weekly trips cost more than they add, and surgery does not replace rehabilitation.",
+      "explanation": "Teach the exercises before she leaves. In small trials, moving at about 1 week gave better early recovery and less pain than waiting, and home exercises did about as well as supervised physiotherapy. The certainty is low, but nothing favors waiting for a therapist. Six weeks in a sling without motion lets the missing therapist cancel the therapy. Weekly trips are the distance error: they cost her a day and may add little. Unrestricted lifting confuses motion with loading. Transfer for a plate uses surgery to solve a rehabilitation problem.",
       "fieldNotes": {
         "changes": "No therapist, so you become the therapist: teach the exercises before she leaves and check her motion locally. The trip is for problems, not routine visits.",
-        "unchanged": "Minimally displaced means a sling and early motion, not surgery. Stiffness, not the fracture, is the main enemy.",
+        "unchanged": "Minimally displaced means a sling and early motion, not surgery.",
         "evidence": "A Cochrane review found some evidence that mobilizing at about 1 week gave better recovery and less pain than waiting 3 weeks, and that home exercise instruction did about as well as supervised physiotherapy; the trials were small, and the 2022 update rates the timing evidence very low certainty.",
         "evidenceSource": 0,
         "transferTrigger": "Arrange films and an orthopedic review if pain worsens instead of easing, or new numbness or weakness appears in the arm."
@@ -116,8 +193,36 @@
           "pmid": "35727196",
           "doi": "10.1002/14651858.CD000434.pub5"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Sling immobilization for 6 weeks without motion",
+          "error": "Lets the missing therapist cancel the therapy",
+          "why": "It delays the motion she needs, and she can be taught to do it herself."
+        },
+        {
+          "option": "Transfer for plate fixation followed by inpatient therapy",
+          "error": "Uses surgery to solve a rehabilitation problem",
+          "why": "The fragment has barely moved, and she would still need rehabilitation afterward."
+        },
+        {
+          "option": "Unrestricted lifting at home from about 1 week",
+          "error": "Confuses early motion with early loading",
+          "why": "Gentle motion is safe early. Lifting pulls on a fragment that has not healed."
+        },
+        {
+          "option": "Weekly 3-hour trips for supervised physiotherapy",
+          "error": "Distance error",
+          "why": "In small trials, home exercises taught well did about as well as supervised sessions."
+        }
       ]
-    }
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "landing on her right shoulder",
+      "lives alone, manages her own housework",
+      "the deltoid contracts"
+    ]
   },
   {
     "id": "proximal-humerus-neer-002",
@@ -125,7 +230,7 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 2,
-    "history": "A 38-year-old man who works overhead as an electrician is evaluated after a shoulder dislocation was reduced in the emergency department. He has persistent lateral shoulder pain and weak abduction. The skin is closed, radial pulse is 2+, and deltoid sensation is preserved. A post-reduction AP shoulder radiograph is shown.",
+    "history": "A 38-year-old man comes to the emergency department 3 hours after tripping at a work site and landing on his outstretched right arm. The right shoulder was dislocated anteriorly, and closed reduction succeeded on the first attempt. He is right-hand dominant, works overhead as an electrician, and takes no medications. One hour after the reduction, he still has lateral shoulder pain and weak abduction. The skin is closed, the radial pulse is 2+, and sensation over the lateral deltoid is intact. A post-reduction AP shoulder radiograph is shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-002.webp",
       "alt": "AP shoulder, greater tuberosity fragment displaced superiorly",
@@ -144,37 +249,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
+          "Acromion of the scapula",
           "Coracoid process of the scapula",
-          "Acromion of the scapula laterally",
-          "Lesser tuberosity of the proximal humerus",
-          "Greater tuberosity of the proximal humerus"
+          "Glenoid rim of the scapula",
+          "Greater tuberosity of the proximal humerus",
+          "Lesser tuberosity of the proximal humerus"
         ],
         "correctIndex": 3,
-        "explanation": "Lateral shoulder pain and weak abduction after a reduced dislocation point to the greater tuberosity, where the rotator cuff inserts. Lesser tuberosity injury affects internal rotation and subscapularis function. Coracoid and acromion fractures do not explain cuff weakness this way."
+        "explanation": "The fragment comes from the top outer corner of the humerus, the greater tuberosity, where supraspinatus attaches. That fits lateral pain and weak abduction after an anterior dislocation. The lesser tuberosity is the wrong tuberosity: it holds subscapularis, which turns the arm inward. A glenoid rim fracture also follows dislocation, but it lies on the socket side. The acromion above the fragment is whole. The ring beside the glenoid is the coracoid seen end on.",
+        "distractors": [
+          {
+            "option": "Acromion of the scapula",
+            "error": "Blames the bone above the fragment",
+            "why": "The acromion is whole. The fragment sits below it and came from the humerus."
+          },
+          {
+            "option": "Coracoid process of the scapula",
+            "error": "Reads a normal overlap as a fracture",
+            "why": "The ring beside the glenoid is the coracoid seen end on, and its outline is smooth."
+          },
+          {
+            "option": "Glenoid rim of the scapula",
+            "error": "Reflex answer after an anterior dislocation",
+            "why": "A rim fracture is a real companion injury, but the fragment here is lateral, on the humeral side."
+          },
+          {
+            "option": "Lesser tuberosity of the proximal humerus",
+            "error": "Wrong tuberosity",
+            "why": "The lesser tuberosity sits in front and holds subscapularis, which turns the arm inward. His weakness is in abduction."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
+          "Neer 1-part, minimally displaced segments",
           "Neer 2-part, greater tuberosity",
+          "Neer 2-part, surgical neck",
           "Neer 3-part, surgical neck and tuberosity",
-          "Neer 4-part, head and both tuberosities",
-          "Neer 1-part, minimally displaced segments"
+          "Neer 4-part, head and both tuberosities"
         ],
-        "correctIndex": 0,
-        "explanation": "One displaced segment, the greater tuberosity, makes this a Neer 2-part fracture. A 1-part fracture has no displaced segment. Three and four-part fractures require additional displaced segments among head, tuberosities, and shaft."
+        "correctIndex": 1,
+        "explanation": "One segment is displaced, the greater tuberosity, and the rest of the humerus is one piece. That is a 2-part greater tuberosity fracture. A 1-part label misses the displaced fragment, which is subtle on this AP. A 2-part surgical neck fracture names the wrong part, because the neck is whole. The 3-part label counts a second part that is not there. The 4-part label needs the head, both tuberosities, and the shaft displaced from one another.",
+        "distractors": [
+          {
+            "option": "Neer 1-part, minimally displaced segments",
+            "error": "Misses the displaced fragment",
+            "why": "The greater tuberosity has moved up and back, far enough to count as a part."
+          },
+          {
+            "option": "Neer 2-part, surgical neck",
+            "error": "Names the wrong part",
+            "why": "The surgical neck is whole. The displaced segment is the greater tuberosity."
+          },
+          {
+            "option": "Neer 3-part, surgical neck and tuberosity",
+            "error": "Counts a second part that is not there",
+            "why": "The head and shaft are still one piece, so the surgical neck does not count."
+          },
+          {
+            "option": "Neer 4-part, head and both tuberosities",
+            "error": "Labels by severity instead of counting",
+            "why": "The head, the shaft, and the lesser tuberosity have stayed together."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Sling treatment without follow-up imaging or referral",
+          "Arthroscopic labral repair for shoulder instability",
           "Operative fixation consideration with orthopedic referral",
-          "Hemiarthroplasty replacement of the humeral head",
-          "Immediate return to unrestricted overhead work duties"
+          "Overhead strengthening with physical therapy",
+          "Repeat closed reduction under procedural sedation",
+          "Sling immobilization with repeat films in 6 weeks"
         ],
         "correctIndex": 1,
-        "explanation": "Superior greater tuberosity displacement greater than about 5 mm in an active overhead worker risks impingement and cuff dysfunction, so operative fixation should be considered; thresholds discussed range from about 3 mm in overhead athletes to roughly 10 mm in selected older low-demand patients. Sling treatment without follow-up risks missed displacement and weakness. Hemiarthroplasty is disproportionate for an isolated tuberosity fragment. Immediate overhead work risks further displacement."
+        "explanation": "He works overhead, and his greater tuberosity is displaced up and back, where it can catch under the acromion and weaken the cuff. Surgery is considered at about 5 mm of displacement, and at as little as 3 mm in overhead athletes, well below the 1 cm that Neer uses to count a part. A sling with films in 6 weeks applies the one-part plan and may let the fragment heal out of place. Repeat reduction treats a joint that is already in place. Labral repair treats the dislocation and forgets the fracture. Overhead strengthening pulls on the loose fragment.",
+        "distractors": [
+          {
+            "option": "Arthroscopic labral repair for shoulder instability",
+            "error": "Treats the dislocation and forgets the fracture",
+            "why": "The displaced tuberosity explains his pain and weakness, and it comes first."
+          },
+          {
+            "option": "Overhead strengthening with physical therapy",
+            "error": "Treats a fracture like a cuff strain",
+            "why": "Loading the cuff pulls on the loose fragment and can displace it further."
+          },
+          {
+            "option": "Repeat closed reduction under procedural sedation",
+            "error": "Treats a joint that is already reduced",
+            "why": "The humeral head is back in place. What remains displaced is the tuberosity."
+          },
+          {
+            "option": "Sling immobilization with repeat films in 6 weeks",
+            "error": "Applies the one-part plan to a displaced tuberosity",
+            "why": "By 6 weeks the fragment may have healed in a position that blocks the shoulder."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -186,17 +360,24 @@
         "healing": "Bone-to-bone healing restores cuff lever arm.",
         "missRisk": "Subacromial impingement, weak abduction/external rotation."
       },
-      "pearl": "GT >5 mm in active patient: think fixation, even though it is \"only\" 2-part."
+      "pearl": "GT >5 mm in active patient: think fixation, even though it is \"only\" 2-part.",
+      "attendingTip": "After every shoulder reduction, check the greater tuberosity as well as the joint. Judge it twice: 1 cm to count it as a part, 5 mm to call the surgeon. Plain films can underestimate it, so ask about CT."
     },
-    "tags": [],
+    "tags": [
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for Greater tuberosity 7 mm",
+        "label": "Classifications in Brief: the Neer classification for proximal humerus fractures (PMID 22752734)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923/"
       },
       {
-        "label": "Source 2 for Greater tuberosity 7 mm",
+        "label": "OrthopaedicsOne Review: fractures of the proximal humerus (5 mm and 3 mm tuberosity thresholds)",
         "url": "https://www.orthopaedicsone.com/review/orthopaedicsone-review-fractures-of-the-proximal-humerus/"
+      },
+      {
+        "label": "Ozturk et al 2025, isolated greater tuberosity fracture case report, source of this film (PMID 41030700)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12477521/"
       }
     ],
     "fieldVariant": {
@@ -207,15 +388,16 @@
         "work-constraint",
         "telehealth-available"
       ],
-      "stem": "He wants to go back to work tomorrow and skip the trip. His greater tuberosity fragment looks displaced. What is the best next step?",
+      "stem": "He wants to go back to work tomorrow and skip the trip. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Sling, no overhead work, telehealth review of the films",
-        "Back to light overhead work tomorrow in a sling",
-        "Sling for 6 weeks with no review: it is only 2 parts",
-        "Ambulance transfer tonight for emergency surgery"
+        "Ambulance transfer tonight for emergency surgery",
+        "Home exercises with gentle motion from about 1 week",
+        "Light overhead work in a sling from tomorrow",
+        "Sling immobilization with repeat films in 6 weeks",
+        "Sling immobilization with telehealth review of the films"
       ],
-      "correctIndex": 0,
-      "explanation": "Whether he needs surgery turns on how far the tuberosity has moved, and a surgeon can judge that from the films without a 5-hour trip. Telehealth can settle it quickly, and the trip is then made only if fixation is advised. Overhead work now risks pulling the fragment further, a sling without review can miss a displacement that needs fixing, and this is not an emergency.",
+      "correctIndex": 4,
+      "explanation": "Whether he needs surgery turns on how far the tuberosity has moved, and a surgeon can give a first opinion from the films without a 5-hour trip. He stays in the sling and off overhead work until then, and travels if fixation is advised. Transfer tonight is the distance error, because this is not an emergency. Light overhead work pulls on the fragment. Home exercises are the one-part plan. A sling with films in 6 weeks finds a problem after the fragment may have healed out of place.",
       "fieldNotes": {
         "changes": "The trip and lost wages decide whether he goes at all, so the films travel first. A telehealth opinion sorts out whether surgery is needed before he spends the days.",
         "unchanged": "A displaced greater tuberosity in an active overhead worker can need fixation even though it is a 2-part fracture, and randomized trials do not cover tuberosity fractures, so a specialist should judge it. No overhead work until then.",
@@ -237,8 +419,36 @@
           "pmid": "35727196",
           "doi": "10.1002/14651858.CD000434.pub5"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Ambulance transfer tonight for emergency surgery",
+          "error": "Distance error",
+          "why": "The joint is reduced and the hand has a pulse and feeling, so a surgeon can judge the films before he travels."
+        },
+        {
+          "option": "Home exercises with gentle motion from about 1 week",
+          "error": "Applies the one-part plan to a displaced tuberosity",
+          "why": "Motion can pull the fragment further before anyone has decided on fixation."
+        },
+        {
+          "option": "Light overhead work in a sling from tomorrow",
+          "error": "Lets lost wages set the plan",
+          "why": "Using the arm overhead loads the cuff, which pulls on the fragment."
+        },
+        {
+          "option": "Sling immobilization with repeat films in 6 weeks",
+          "error": "Reads 2-part as minor",
+          "why": "A displaced tuberosity can need fixation, and 6 weeks is too late to find out."
+        }
       ]
-    }
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "dislocated anteriorly",
+      "works overhead as an electrician",
+      "still has lateral shoulder pain and weak abduction"
+    ]
   },
   {
     "id": "proximal-humerus-neer-003",
@@ -246,15 +456,15 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 3,
-    "history": "An 81-year-old woman with low functional demand is brought to the emergency department after falling onto her left shoulder. She has marked pain, swelling, and bruising over the shoulder and holds the arm still. The skin is closed, radial pulse is 2+, deltoid contracts, and sensation is intact. There is no dislocation. AP and axillary shoulder radiographs are shown.",
+    "history": "An 81-year-old woman is brought to the emergency department 5 hours after losing her footing while getting up from a chair and landing on her left shoulder. She did not hit her head or lose consciousness, and she recalls the fall. She has osteoporosis, hypertension, and mild hearing loss. She had a right cataract removed 4 years ago, and a left wrist fracture healed in a cast 12 years ago. She takes amlodipine and vitamin D and no anticoagulants. She is right-hand dominant, lives with her daughter, and needs help with bathing. She uses her left arm mainly to dress and to steady a plate. Temperature is 36.7 C, pulse is 84/min, respirations are 16/min, blood pressure is 142/76 mm Hg, and oxygen saturation is 97% on room air. The neck, chest wall, pelvis, and hips are nontender. The left shoulder is swollen and bruised, and she holds the arm still. The skin is closed. The left radial pulse is 2+, the deltoid contracts, and sensation is intact over the lateral shoulder and in the hand. The left elbow and wrist are nontender. AP and axillary shoulder radiographs are shown. She asks what her choices are, and nobody has talked them through with her yet.",
     "image": {
       "src": "/images/proximal-humerus-neer-003.webp",
-      "alt": "AP shoulder, four-part proximal humerus fracture",
+      "alt": "AP and axillary left shoulder, displaced proximal humerus fracture with several fragments",
       "views": [
         {
           "label": "AP / axillary",
           "src": "/images/proximal-humerus-neer-003.webp",
-          "alt": "AP shoulder, four-part proximal humerus fracture",
+          "alt": "AP and axillary left shoulder, displaced proximal humerus fracture with several fragments",
           "attributionId": "attr-0111"
         }
       ],
@@ -265,37 +475,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Clavicle, middle third segment",
-          "Scapular neck below the glenoid",
-          "Proximal humerus, all segments",
-          "Humeral shaft below the surgical neck"
+          "Acromion process",
+          "Coracoid process",
+          "Midshaft humerus",
+          "Proximal humerus",
+          "Scapular neck"
         ],
-        "correctIndex": 2,
-        "explanation": "The fracture involves the proximal humerus broadly, with head, greater and lesser tuberosities, and shaft all displaced. Scapular neck, humeral shaft, and clavicle fractures localize to those separate structures."
+        "correctIndex": 3,
+        "explanation": "The humeral head has separated from the shaft, with broken pieces between them, so the fracture is in the proximal humerus. Midshaft humerus is the level error: the break is at the top of the bone. The loose pieces near the joint come from the humerus, not from the coracoid. The scapular neck lies on the socket side of the joint, and the acromion is whole.",
+        "distractors": [
+          {
+            "option": "Acromion process",
+            "error": "Stops at the point of the shoulder",
+            "why": "The acromion is whole. The fragments lie between the humeral head and the shaft."
+          },
+          {
+            "option": "Coracoid process",
+            "error": "Assigns a loose fragment to the nearest scapular landmark",
+            "why": "The loose pieces come from the broken humerus, not from the coracoid."
+          },
+          {
+            "option": "Midshaft humerus",
+            "error": "Level error",
+            "why": "The shaft is whole at its middle. The break is at its upper end, next to the head."
+          },
+          {
+            "option": "Scapular neck",
+            "error": "Looks at the socket side of the joint",
+            "why": "The gap is between the humeral head and the shaft, not behind the glenoid."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
           "Neer 1-part, minimally displaced segments",
-          "Neer 2-part",
+          "Neer 2-part, greater tuberosity",
+          "Neer 2-part, surgical neck",
           "Neer 3-part, surgical neck and tuberosity",
           "Neer 4-part, head and both tuberosities"
         ],
-        "correctIndex": 3,
-        "explanation": "Head, both tuberosities, and shaft are all displaced segments, which is a Neer 4-part fracture. Neer counts displaced parts, not fracture lines, so 1, 2, and 3-part labels undercount the displaced segments here."
+        "correctIndex": 4,
+        "explanation": "The head, the shaft, the greater tuberosity, and the lesser tuberosity are displaced from one another, which makes four parts. CT in the source report showed both tuberosities displaced. A 3-part label undercounts, because it leaves one tuberosity attached to the head. Each 2-part label stops at the first displaced part, either the greater tuberosity or the surgical neck. A 1-part label needs no displaced segment. The label describes the anatomy. It does not choose the treatment.",
+        "distractors": [
+          {
+            "option": "Neer 1-part, minimally displaced segments",
+            "error": "Lets age or demand set the label",
+            "why": "These segments are clearly displaced, so this cannot be 1-part, however she is treated."
+          },
+          {
+            "option": "Neer 2-part, greater tuberosity",
+            "error": "Stops at the first displaced part",
+            "why": "The greater tuberosity is one of several displaced parts. The head and shaft have separated too."
+          },
+          {
+            "option": "Neer 2-part, surgical neck",
+            "error": "Sees the gap and stops counting",
+            "why": "The head and shaft have separated, but both tuberosities are displaced as well."
+          },
+          {
+            "option": "Neer 3-part, surgical neck and tuberosity",
+            "error": "Undercounts the tuberosities",
+            "why": "This fits when one tuberosity stays with the head. Here both are displaced."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
+          "Closed reduction with percutaneous pinning",
+          "Early fixation with a locking plate",
+          "Reverse shoulder arthroplasty within 2 weeks",
           "Shared decision between nonoperative care and surgery",
-          "Discharge home without a sling or follow-up plan",
-          "Cannulated screw fixation as used for hip fractures",
-          "Operative fixation presented as the only acceptable option"
+          "Strict sling immobilization until bony union"
         ],
-        "correctIndex": 0,
-        "explanation": "In an older low-demand patient, management is a shared decision among nonoperative care, ORIF, and hemiarthroplasty or reverse arthroplasty based on demand, bone quality, cuff and deltoid function, and comorbidity; many do acceptably without surgery. Fixation is not the only acceptable option. Discharge without a sling leaves the arm unsupported. Hip-style cannulated screws do not address this fracture pattern."
+        "correctIndex": 3,
+        "explanation": "She is 81, asks little of this arm, and has not heard her choices. In trials of mostly older adults with displaced fractures, surgery gave no better shoulder function at 1 and 2 years than a sling, so nonoperative care is a real option to discuss, not a failure. A locking plate is the reflex answer to a displaced film, and it fails more often in weak bone. Reverse arthroplasty is one choice, but a small trial at 80 and older found little benefit beyond slightly less pain. Pinning ignores bone quality. A strict sling until union confuses nonoperative with motionless.",
+        "distractors": [
+          {
+            "option": "Closed reduction with percutaneous pinning",
+            "error": "Ignores bone quality",
+            "why": "Osteoporotic bone holds pins poorly, and manipulating it risks new breaks and lost reduction."
+          },
+          {
+            "option": "Early fixation with a locking plate",
+            "error": "Reflex answer to a displaced film",
+            "why": "In trials of displaced fractures, surgery gave no better function at 1 and 2 years, and plates fail more in weak bone."
+          },
+          {
+            "option": "Reverse shoulder arthroplasty within 2 weeks",
+            "error": "Treats four parts as an automatic replacement",
+            "why": "At 80 and older, a small trial found little benefit at 1 year beyond slightly less pain. It is one choice, not the default."
+          },
+          {
+            "option": "Strict sling immobilization until bony union",
+            "error": "Confuses nonoperative with motionless",
+            "why": "Nonoperative care still includes early gentle motion and follow-up."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -307,17 +586,29 @@
         "healing": "Tuberosity healing determines function more than head position alone.",
         "missRisk": "Axillary nerve injury, AVN, stiffness, cuff failure."
       },
-      "pearl": "4-part describes anatomy, not an automatic operation, especially in older low-demand patients."
+      "pearl": "4-part describes anatomy, not an automatic operation, especially in older low-demand patients.",
+      "attendingTip": "Before you talk about plates, ask what she needs that arm to do. Then check the deltoid and the skin, and write both down. Four parts tells you what broke. She tells you what to fix."
     },
-    "tags": [],
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
     "sources": [
       {
-        "label": "Source 1 for Four-part in older adult, surgery not automatic",
+        "label": "Classifications in Brief: the Neer classification for proximal humerus fractures (PMID 22752734)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923/"
       },
       {
-        "label": "Source 2 for Four-part in older adult, surgery not automatic",
+        "label": "Lopiz et al 2019, reverse arthroplasty versus nonoperative treatment at 80 and older, randomized trial (PMID 31500986)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31500986/"
+      },
+      {
+        "label": "Handoll et al 2022, interventions for proximal humeral fractures, Cochrane review update (PMID 35727196)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35727196/"
+      },
+      {
+        "label": "Lim et al 2024, four-part proximal humerus fracture case report, source of this film (PMID 38673473)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11050512/"
       }
     ],
     "fieldVariant": {
@@ -327,15 +618,16 @@
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "She and her family ask whether the long trip for surgery is worth it. What do you advise?",
+      "stem": "She and her family ask whether the long trip is worth it. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Sling and early gentle motion here; surgery is not clearly better",
-        "Transfer for fixation, since 4-part fractures always need surgery",
-        "Transfer for a shoulder replacement as the only real option",
-        "No sling and no follow-up, since nothing changes the outcome"
+        "Discharge without a sling or a follow-up visit",
+        "Local sling treatment with early gentle motion",
+        "Sling immobilization here until bony union",
+        "Transfer for locking plate fixation this week",
+        "Transfer for reverse shoulder arthroplasty this week"
       ],
-      "correctIndex": 0,
-      "explanation": "In trials of older adults with displaced proximal humerus fractures, mostly 3- and 4-part, surgery gave no better shoulder function at 1 and 2 years than a sling and may have meant more additional operations. For a low-demand 81-year-old, nonoperative care close to home is a sound default, and the trip makes sense only if she still wants a surgical option after hearing that. Always operating is wrong, and stopping follow-up abandons pain control and rehabilitation.",
+      "correctIndex": 1,
+      "explanation": "In trials of mostly older adults with displaced fractures, surgery gave no better shoulder function at 1 and 2 years than a sling, and it may lead to more repeat operations. For an 81-year-old who asks little of this arm, care close to home is a sound default. She can still choose the trip after hearing that. Transfer for a plate treats four parts as an automatic operation. Transfer for a reverse arthroplasty spends 6 hours of travel and her own money on a small benefit. A sling until union forgets early motion, and discharge without support or follow-up confuses no surgery with no care.",
       "fieldNotes": {
         "changes": "The shared decision is still made, but the trip, the cost, and her low demand all weigh toward the nonoperative choice, which the evidence already supports.",
         "unchanged": "4-part describes anatomy, not an automatic operation. She still needs a sling, pain control, and early motion.",
@@ -356,8 +648,43 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/25756440/",
           "pmid": "25756440",
           "doi": "10.1001/jama.2015.1629"
+        },
+        {
+          "label": "Lopiz et al 2019, reverse arthroplasty versus nonoperative treatment at 80 and older, randomized trial (PMID 31500986)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31500986/",
+          "pmid": "31500986",
+          "doi": "10.1016/j.jse.2019.06.024"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Discharge without a sling or a follow-up visit",
+          "error": "Confuses no surgery with no care",
+          "why": "She still needs support, pain control, exercises, and someone to check the arm."
+        },
+        {
+          "option": "Sling immobilization here until bony union",
+          "error": "Confuses nonoperative with motionless",
+          "why": "Early gentle motion is part of nonoperative care."
+        },
+        {
+          "option": "Transfer for locking plate fixation this week",
+          "error": "Treats four parts as an automatic operation",
+          "why": "Surgery gave no better function at 1 and 2 years in trials, and the trip and the cost are certain."
+        },
+        {
+          "option": "Transfer for reverse shoulder arthroplasty this week",
+          "error": "Distance error",
+          "why": "At 80 and older, a small trial found little benefit at 1 year. Offer it if she still wants surgery after hearing that."
         }
       ]
-    }
+    },
+    "lengthTier": "extraction",
+    "keyInfo": [
+      "81-year-old",
+      "needs help with bathing",
+      "She uses her left arm mainly to dress and to steady a plate",
+      "She asks what her choices are"
+    ]
   }
 ]
