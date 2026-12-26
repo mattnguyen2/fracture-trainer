@@ -262,3 +262,10 @@ Dated one-line decision log. Newest at the bottom.
   - Cost, accepted with the rule: the ghost is now two loose pieces. The neck is empty from the skull to C5 (54.5 mm) and the trunk from C7 to T12 (262.0 mm), so no vertebra stands behind the ribs. Levels cannot be counted in the body view.
   - T5 and T6 (Tier C) are hidden here, an exception to "Tier C stays on screen" (section 5). Their tier is unchanged in the Spine region.
   - The light body draws 37,596 triangles, 149 KB, down from 39,908 and 159 KB. Her own bones did not change.
+- 2026-12-25: Daily set rotation and progress saving fixed (specs/case-flow.md sections 3 and 7). Reason: a learner who left before finishing a case got the same set, distal-radius-001 first, every day. Decided by Mathew:
+  - The daily set is shuffled with the local date as the seed. It orders new cases and ties between reviews due the same day. Oldest due first and weakest type first stay. Replaces "others in pack order" (2026-12-19).
+  - One of the five slots is kept for a new case while any is unseen. Five due reviews used to leave no room: in 2,000 simulated runs at 65 percent correct, a learner saw 16.4 of 30 cases in 14 days on average, now 22.2.
+  - A case is saved when its reveal opens. Replaces "saved when the learner taps Continue on the reveal" in the confidence tap entry above.
+  - Failed reads and writes of progress show a warning on every page instead of being swallowed.
+  - Builder's reading: the streak still needs the whole set, and the set counts as finished when its last case is answered. Closing the app on the last reveal keeps the streak.
+  - Builder's choice: when types tie for weakest, pack order still decides, so Learn leads with the type Home names.

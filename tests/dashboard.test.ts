@@ -71,8 +71,10 @@ describe("summarize: fresh user", () => {
   });
 
   it("today's set: not done, all new, mixed across types", () => {
-    expect(s.today).toMatchObject({ done: false, reviews: 0, fresh: 5, leadType: "distal-radius" });
-    expect(s.today.caseIds.slice(0, 3)).toEqual(["r1", "a1", "h1"]);
+    expect(s.today).toMatchObject({ done: false, reviews: 0, fresh: 5 });
+    const types = s.today.caseIds.map((id) => CASES.find((c) => c.id === id)!.fractureType);
+    expect(new Set(types.slice(0, 3)).size).toBe(3);
+    expect(s.today.leadType).toBe(types[0]);
   });
 
   it("pack progress starts at 0 seen", () => {

@@ -145,11 +145,20 @@ Simplified SM-2 style intervals, stored per case in localStorage:
 - Correct but "guessed": due in 2 days.
 - Correct + fairly sure: interval x2 (1→3→7→14 days).
 - Correct + certain, 3rd consecutive: retire to 30-day maintenance.
-- Daily set composition (5 cases): due reviews first (oldest first),
-  then new cases mixed across fracture types, one per type in turn
-  (weakest-accuracy type first, others in pack order), so day one covers
-  all five types. Never serve the same case twice in one day.
-- Streak: consecutive calendar days with a completed daily set.
+- Daily set composition (5 cases): due reviews first (oldest first), up
+  to four while any case is unseen, so at least one slot is always a new
+  case. With no new cases left, reviews may fill all five. New cases are
+  mixed across fracture types, one per type in turn, weakest-accuracy
+  type first, so day one covers five types. Never serve the same case
+  twice in one day.
+- Order changes daily: the pack is shuffled with the local date as the
+  seed. That order decides new cases and ties between reviews due on the
+  same date. Same day and same progress always give the same set, so Home
+  and Learn agree.
+- A case is saved when its reveal opens, so closing the app there loses
+  nothing.
+- Streak: consecutive calendar days with a completed daily set. The set is
+  complete when its last case is answered (its reveal opens).
 All scheduler logic pure functions + Vitest tests (no Date.now inside;
 inject today).
 
@@ -224,6 +233,9 @@ Key `ft:v1`: { streak: {count, lastDay}, cases: { [id]: {attempts,
 lastCorrect, confidence, intervalDays, dueDate} }, settings }.
 Versioned key; migration function on load; export/import JSON button in
 settings (user owns their data; also the future study-data bridge).
+If progress cannot be read (blocked, corrupt, unknown version) the app
+starts from empty, and if it cannot be written the flow still works. Either
+way a warning stays on screen on every page until it works again.
 
 ## 8. Acceptance criteria for v1 case engine
 - 5 placeholder cases playable end-to-end on a phone viewport.

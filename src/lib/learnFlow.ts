@@ -1,9 +1,11 @@
 // Learn mode state machine (specs/case-flow.md §2, specs/paired-decide.md):
 // FILM -> Q1 -> Q2 + confidence tap -> Q3 [-> Q3b in paired mode] -> REVEAL -> NEXT (next case's FILM, or SUMMARY).
-// Pure reducer: no clock, no storage. The component persists the case's record when the reveal is left.
+// Pure reducer: no clock, no storage. The case is recorded when its reveal opens;
+// the component then persists it with saveReveal.
 
-import type { DecideMode } from "./field";
-import type { Confidence } from "./types";
+import { recordTracks, schedulerCorrect, type DecideMode } from "./field";
+import { recordAttempt, updateStreak } from "./scheduler";
+import type { Confidence, Progress } from "./types";
 
 export type Phase = "film" | "question" | "reveal" | "summary";
 
@@ -93,9 +95,9 @@ export function flowReducer(
       if (state.phase === "question") {
         if (!isSettled(state)) return state; // must answer first; no skipping
         if (state.qIndex < state.answers.length - 1) return { ...state, qIndex: state.qIndex + 1 };
-        return { ...state, phase: "reveal" };
+        return openReveal(state, correctIndexes);
       }
-      if (state.phase === "reveal") return finishCase(state, correctIndexes);
+      if (state.phase === "reveal") return leaveReveal(state);
       return state;
 
     case "confidence":
@@ -104,8 +106,8 @@ export function flowReducer(
   }
 }
 
-/** Record the case and move to the next one, or to the summary. */
-function finishCase(state: FlowState, correctIndexes: (caseId: string, mode: DecideMode) => number[]): FlowState {
+/** Every question is answered: record the case and show its reveal. */
+function openReveal(state: FlowState, correctIndexes: (caseId: string, mode: DecideMode) => number[]): FlowState {
   const caseId = state.caseIds[state.caseIndex];
   const key = correctIndexes(caseId, state.mode);
   const answers = state.answers as number[];
@@ -116,11 +118,16 @@ function finishCase(state: FlowState, correctIndexes: (caseId: string, mode: Dec
     confidence: state.confidence!, // set: Classify cannot be left without it
     mode: state.mode,
   };
-  const records = [...state.records, record];
-  const last = state.caseIndex >= state.caseIds.length - 1;
+  return { ...state, phase: "reveal", records: [...state.records, record] };
+}
+
+const onLastCase = (s: FlowState) => s.caseIndex >= s.caseIds.length - 1;
+
+/** Move to the next case, or to the summary. */
+function leaveReveal(state: FlowState): FlowState {
+  const last = onLastCase(state);
   return {
     ...state,
-    records,
     caseIndex: last ? state.caseIndex : state.caseIndex + 1,
     phase: last ? "summary" : "film",
     qIndex: 0,
@@ -128,6 +135,19 @@ function finishCase(state: FlowState, correctIndexes: (caseId: string, mode: Dec
     confidence: null,
     mode: "standard",
   };
+}
+
+/**
+ * Progress with the case whose reveal just opened added. The set is finished, and counts for the
+ * streak, once its last case is answered. `daily` is false for one-tap reviews, which earn no streak.
+ */
+export function saveReveal(progress: Progress, flow: FlowState, today: string, daily: boolean): Progress {
+  const rec = flow.records[flow.records.length - 1];
+  // Paired: the scheduler sees the weaker of the two decide results, so a field miss resurfaces the case.
+  const correct = schedulerCorrect(rec.mode, rec.correct);
+  let next = recordAttempt(progress, rec.caseId, { correct, confidence: rec.confidence }, today);
+  next = recordTracks(next, rec.caseId, rec.mode, rec.correct);
+  return daily && onLastCase(flow) ? { ...next, streak: updateStreak(next.streak, today) } : next;
 }
 
 /** How far through the set, 0 to 1: every settled answer and every reveal moves it, and only the summary is 1. */

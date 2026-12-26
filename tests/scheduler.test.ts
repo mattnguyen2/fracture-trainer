@@ -9,6 +9,8 @@ import {
   interleaveByType,
   weakestType,
 } from "@/lib/scheduler";
+import { loadCases } from "@/lib/content";
+import { addDays } from "@/lib/dates";
 import { emptyProgress } from "@/lib/storage";
 import type { CaseProgress, CaseResult, Confidence, Progress } from "@/lib/types";
 
@@ -184,9 +186,12 @@ function withCases(cases: Record<string, CaseProgress>): Progress {
   return { ...emptyProgress(), cases };
 }
 
+const typesOf = (ids: string[]) => new Set(ids.map((id) => CASES.find((c) => c.id === id)!.fractureType));
+const DAYS = Array.from({ length: 14 }, (_, i) => addDays(TODAY, i));
+
 describe("buildDailySet", () => {
-  it("fresh user gets one new case of each type, in pack order", () => {
-    expect(buildDailySet(CASES, emptyProgress(), TODAY)).toEqual(["dr-1", "an-1", "fn-1", "ph-1", "cl-1"]);
+  it("fresh user gets one new case of each type", () => {
+    expect(typesOf(buildDailySet(CASES, emptyProgress(), TODAY)).size).toBe(5);
   });
 
   it("interleaves types round-robin and keeps order within a type", () => {
@@ -199,7 +204,9 @@ describe("buildDailySet", () => {
 
   it("with fewer types than slots, the rotation wraps", () => {
     const two = CASES.filter((c) => c.fractureType === "distal-radius" || c.fractureType === "ankle");
-    expect(buildDailySet(two, emptyProgress(), TODAY)).toEqual(["dr-1", "an-1", "dr-2", "an-2"]);
+    const set = buildDailySet(two, emptyProgress(), TODAY);
+    expect([...set].sort()).toEqual(["an-1", "an-2", "dr-1", "dr-2"]);
+    expect([typesOf(set.slice(0, 2)).size, typesOf(set.slice(2)).size]).toEqual([2, 2]);
   });
 
   it("due reviews come first, oldest due first, then new cases", () => {
@@ -214,19 +221,58 @@ describe("buildDailySet", () => {
     expect(set).toHaveLength(5);
   });
 
-  it("due ties break by pack order", () => {
-    const p = withCases({ "cl-1": prog({ dueDate: TODAY }), "dr-2": prog({ dueDate: TODAY }) });
-    expect(buildDailySet(CASES, p, TODAY).slice(0, 2)).toEqual(["dr-2", "cl-1"]);
+  it("reviews due on the same date reorder across days, older due dates stay first", () => {
+    const p = withCases({
+      "ph-1": prog({ dueDate: "2026-12-10" }),
+      "cl-1": prog({ dueDate: "2026-12-15" }),
+      "dr-2": prog({ dueDate: "2026-12-15" }),
+      "an-1": prog({ dueDate: "2026-12-15" }),
+    });
+    const sets = DAYS.map((d) => buildDailySet(CASES, p, d));
+    for (const s of sets) {
+      expect(s[0]).toBe("ph-1");
+      expect(s.slice(1, 4).sort()).toEqual(["an-1", "cl-1", "dr-2"]);
+    }
+    expect(new Set(sets.map((s) => s.slice(1, 4).join())).size).toBeGreaterThan(1);
+  });
+
+  it("keeps one slot for a new case while any is unseen: the four oldest reviews fill the rest", () => {
+    const due = Object.fromEntries(CASES.slice(0, 7).map((c, i) => [c.id, prog({ dueDate: `2026-12-1${i}` })]));
+    expect(buildDailySet(CASES, withCases(due), TODAY)).toEqual(["dr-1", "dr-2", "an-1", "an-2", "cl-1"]);
+  });
+
+  it("no new cases left: all five slots go to reviews", () => {
+    const due = Object.fromEntries(CASES.map((c, i) => [c.id, prog({ dueDate: `2026-12-1${i}` })]));
+    expect(buildDailySet(CASES, withCases(due), TODAY)).toEqual(["dr-1", "dr-2", "an-1", "an-2", "fn-1"]);
+  });
+
+  it("empty progress over 14 days: the first case varies, no two days in a row share a set, five types each day", () => {
+    const real = loadCases();
+    const type = new Map(real.map((c) => [c.id, c.fractureType]));
+    const sets = DAYS.map((d) => buildDailySet(real, emptyProgress(), d));
+    expect(new Set(sets.map((s) => s[0])).size).toBeGreaterThan(5);
+    sets.forEach((s, i) => {
+      expect(new Set(s.map((id) => type.get(id))).size).toBe(5);
+      if (i > 0) expect([...s].sort()).not.toEqual([...sets[i - 1]].sort());
+    });
+  });
+
+  it("same day and same progress always give the same set", () => {
+    const p = withCases({ "an-1": prog({ dueDate: TODAY }), "dr-2": prog({ dueDate: TODAY }) });
+    for (const d of DAYS) expect(buildDailySet(CASES, p, d)).toEqual(buildDailySet(CASES, structuredClone(p), d));
   });
 
   it("new cases from the weakest type are served first, then other types mixed in", () => {
     const p = withCases({
-      "dr-1": prog({ attempts: 4, correctCount: 4, dueDate: "2027-01-01" }),
-      "fn-1": prog({ attempts: 4, correctCount: 1, dueDate: "2027-01-01" }),
+      "dr-1": prog({ attempts: 4, correctCount: 4, dueDate: "2027-02-01" }),
+      "fn-1": prog({ attempts: 4, correctCount: 1, dueDate: "2027-02-01" }),
     });
     expect(weakestType(CASES, p)).toBe("femoral-neck");
-    // weakest type leads the rotation, the rest follow in pack order
-    expect(buildDailySet(CASES, p, TODAY)).toEqual(["fn-2", "dr-2", "an-1", "ph-1", "cl-1"]);
+    for (const d of DAYS) {
+      const set = buildDailySet(CASES, p, d);
+      expect(set[0]).toBe("fn-2");
+      expect(typesOf(set).size).toBe(5);
+    }
   });
 
   it("never serves a case already attempted today", () => {

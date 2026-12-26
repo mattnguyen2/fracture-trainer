@@ -31,6 +31,10 @@ html {
   /* Jumps to a step stop below the status bar, not under it. */
   scroll-padding-top: env(safe-area-inset-top);
 }
+/* And below the storage warning (StorageWarning.tsx), which wraps to three lines at 390px. */
+html:has([data-storage-warning]) {
+  scroll-padding-top: calc(env(safe-area-inset-top) + 5rem);
+}
 
 body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;

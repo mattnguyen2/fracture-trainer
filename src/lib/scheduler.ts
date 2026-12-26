@@ -3,6 +3,7 @@
 
 import { addDays } from "./dates";
 import { standardCounts } from "./field";
+import { permutation, seededRng } from "./shuffle";
 import type { CaseProgress, CaseResult, Progress, Streak } from "./types";
 
 /** "Fairly sure" ladder (DECISIONS.md 2026-12-19: 1 -> 3 -> 7 -> 14, not strict doubling). */
@@ -115,11 +116,12 @@ export function weakestType(cases: SchedulableCase[], progress: Progress): strin
 }
 
 /**
- * Build today's set. `cases` must be in pack order.
- * 1. Due reviews (dueDate <= today), oldest due first.
+ * Build today's set. `cases` must be in pack order. The whole pack is shuffled once, seeded by
+ * `today`, so the order changes daily but not within a day (Home and Learn agree).
+ * 1. Due reviews (dueDate <= today), oldest due first, ties in shuffled order. They leave one
+ *    slot for a new case while any is unseen.
  * 2. New cases, mixed across fractureTypes: one per type in turn (round-robin), the weakest
- *    type first, then the other types in pack order; within a type, pack order.
- *    So a fresh user's first set covers every type (DECISIONS.md 2026-12-19).
+ *    type first, everything else in shuffled order. So a fresh user's set covers five types.
  * A case already attempted today is never included.
  */
 export function buildDailySet(
@@ -128,9 +130,9 @@ export function buildDailySet(
   today: string,
   size: number = DAILY_SET_SIZE,
 ): string[] {
-  const order = new Map(cases.map((c, i) => [c.id, i]));
+  const shuffled = permutation(cases.length, seededRng(Number(today.replaceAll("-", "")))).map((i) => cases[i]);
 
-  const due = cases
+  const due = shuffled
     .filter((c) => {
       const p = progress.cases[c.id];
       return p && p.lastSeen !== today && p.dueDate <= today;
@@ -138,16 +140,17 @@ export function buildDailySet(
     .sort((a, b) => {
       const da = progress.cases[a.id].dueDate;
       const db = progress.cases[b.id].dueDate;
-      return da === db ? order.get(a.id)! - order.get(b.id)! : da < db ? -1 : 1;
+      return da === db ? 0 : da < db ? -1 : 1; // sort is stable: ties keep the shuffled order
     });
 
-  const fresh = cases.filter((c) => !progress.cases[c.id]);
-  return [...due, ...interleaveByType(fresh, weakestType(cases, progress))].slice(0, size).map((c) => c.id);
+  const fresh = shuffled.filter((c) => !progress.cases[c.id]);
+  const reviews = due.slice(0, fresh.length > 0 ? size - 1 : size);
+  return [...reviews, ...interleaveByType(fresh, weakestType(cases, progress))].slice(0, size).map((c) => c.id);
 }
 
 /**
- * Round-robin across fractureTypes: [A1, B1, C1, A2, B2, ...]. Types rotate in pack order
- * (first appearance), with `first` moved to the front. Order within a type is kept.
+ * Round-robin across fractureTypes: [A1, B1, C1, A2, B2, ...]. Types rotate in order of
+ * first appearance, with `first` moved to the front. Order within a type is kept.
  */
 export function interleaveByType<T extends SchedulableCase>(cases: T[], first: string | null = null): T[] {
   const queues = new Map<string, T[]>();

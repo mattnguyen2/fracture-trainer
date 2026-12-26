@@ -18,15 +18,14 @@ import {
   decideModeOf,
   isFieldQuestion,
   orderIndex,
-  recordTracks,
   schedulerCorrect,
   stepLabel,
   type DecideMode,
 } from "@/lib/field";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
-import { CLASSIFY, confidenceNote, flowProgress, flowReducer, initFlow, isSettled, type FlowAction, type FlowState } from "@/lib/learnFlow";
-import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
+import { CLASSIFY, confidenceNote, flowProgress, flowReducer, initFlow, isSettled, saveReveal, type FlowAction, type FlowState } from "@/lib/learnFlow";
+import { buildDailySet, currentStreak } from "@/lib/scheduler";
 import { Bro } from "@/components/Bro";
 import {
   BRO_SET_COMPLETE,
@@ -159,15 +158,11 @@ export function LearnSession({ cases, credits }: Props) {
   const dispatch = (action: FlowAction) =>
     setSession((s) => (s ? { ...s, flow: flowReducer(s.flow, action, keyFor) } : s));
 
-  /** Leaving the reveal: persist the case, then show the next one or the summary. */
-  const finishCase = () => {
+  /** Leaving a question. When that opens the reveal, persist the case now: the app may be closed on the reveal. */
+  const continueQuestion = () => {
     const nextFlow = flowReducer(flow, { type: "continue" }, keyFor);
-    const rec = nextFlow.records[nextFlow.records.length - 1];
-    // Paired: the scheduler sees the weaker of the two decide results, so a field miss resurfaces the case.
-    const correct = schedulerCorrect(rec.mode, rec.correct);
-    let progress = recordAttempt(session.progress, rec.caseId, { correct, confidence: rec.confidence }, session.today);
-    progress = recordTracks(progress, rec.caseId, rec.mode, rec.correct);
-    if (nextFlow.phase === "summary" && !session.review) progress = { ...progress, streak: updateStreak(progress.streak, session.today) };
+    if (nextFlow.phase !== "reveal") return setSession({ ...session, flow: nextFlow });
+    const progress = saveReveal(session.progress, nextFlow, session.today, !session.review);
     writeProgress(progress);
     setSession({ ...session, progress, flow: nextFlow });
   };
@@ -244,7 +239,7 @@ export function LearnSession({ cases, credits }: Props) {
             dispatch({ type: "answer", authoredIndex: i });
           }}
           onConfidence={(confidence) => dispatch({ type: "confidence", confidence })}
-          onContinue={() => dispatch({ type: "continue" })}
+          onContinue={continueQuestion}
         />
         </>
       )}
@@ -257,7 +252,7 @@ export function LearnSession({ cases, credits }: Props) {
             asked.length,
           )}
         >
-          <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} credits={credits} onContinue={finishCase} />
+          <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
         </RevealWithBro>
       )}
     </main>

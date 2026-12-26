@@ -5,6 +5,7 @@ import { MenuProvider } from "@/components/Menu";
 import { PageMotion } from "@/components/Motion";
 import { PageViews } from "@/components/PageViews";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { StorageWarning } from "@/components/StorageWarning";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/brand";
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-dvh flex-col bg-canvas text-ink">
+        <StorageWarning />
         <MenuProvider>
           <PageMotion>{children}</PageMotion>
           <Disclaimer />

@@ -89,28 +89,64 @@ export function migrate(raw: unknown): Progress {
   return base;
 }
 
+/** Stored JSON to progress. Unreadable data becomes empty progress with `ok` false; nothing stored yet is ok. */
+function parseStored(json: string | null): { progress: Progress; ok: boolean } {
+  if (!json) return { progress: emptyProgress(), ok: true };
+  try {
+    const raw = JSON.parse(json);
+    const ok = !!raw && typeof raw === "object" && !Array.isArray(raw) && (raw.version === undefined || raw.version === 1);
+    return { progress: migrate(raw), ok };
+  } catch {
+    return { progress: emptyProgress(), ok: false };
+  }
+}
+
 export function parseProgress(json: string | null): Progress {
-  if (!json) return emptyProgress();
-  try {
-    return migrate(JSON.parse(json));
-  } catch {
-    return emptyProgress();
-  }
+  return parseStored(json).progress;
 }
 
+/** What StorageWarning tells the learner: the last read or the last write failed. */
+export type StorageProblem = "load" | "save" | null;
+let problem: StorageProblem = null;
+const listeners = new Set<() => void>();
+
+function setProblem(next: StorageProblem): void {
+  if (next === problem) return;
+  problem = next;
+  listeners.forEach((l) => l());
+}
+
+export const storageProblem = (): StorageProblem => problem;
+
+export function onStorageProblem(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Never throws: a failed or corrupt read gives empty progress and raises the warning. */
 export function readProgress(): Progress {
+  let json: string | null;
   try {
-    return parseProgress(window.localStorage.getItem(STORAGE_KEY));
+    json = window.localStorage.getItem(STORAGE_KEY);
   } catch {
+    setProblem("load");
     return emptyProgress();
   }
+  const { progress, ok } = parseStored(json);
+  if (!ok) setProblem("load");
+  else if (problem === "load") setProblem(null);
+  return progress;
 }
 
-export function writeProgress(p: Progress): void {
+/** Never throws: when storage is full or blocked the flow still works, the warning shows, and this returns false. */
+export function writeProgress(p: Progress): boolean {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+    setProblem(null);
+    return true;
   } catch {
-    // Storage full or blocked (private mode). Progress for this session is lost; the flow still works.
+    setProblem("save");
+    return false;
   }
 }
 

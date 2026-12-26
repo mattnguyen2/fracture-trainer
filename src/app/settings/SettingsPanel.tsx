@@ -59,7 +59,11 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
 
   const confirmImport = () => {
     if (!pending) return;
-    writeProgress(pending.progress);
+    if (!writeProgress(pending.progress)) {
+      setError("The import could not be saved in this browser. Nothing was replaced.");
+      setPending(null);
+      return;
+    }
     setCurrent(pending.progress);
     setStatus(
       `Imported ${plural(pending.cases, "case")}.` +
