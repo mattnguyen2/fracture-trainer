@@ -368,7 +368,7 @@ An earlier check called the two left ones open. It had measured the open space b
 - **Thin wall:** behind the apex the wall fades to 40 to 250 HU between marrow and fat. Two hand-set boxes take the surface at 130 and 20 HU there (`thinWall` in `patella.json`).
 - **Fixed before the freeze:** false pits behind the apex. The mesh checks passed with them: CT overlays and renders showed them.
 - **Mesh checks:** all pass, also against the frozen femur, tibia and fibula. Closest gaps 1.64 mm to the femur, 23.1 mm to the tibia, 72.8 mm to the fibula. 4,000 triangles, 20 KB compressed, so no app copy is needed.
-- **Place:** centre at 19.7, 384.0, 38.0 mm in the leg frame. The body frame position is in the provenance file.
+- **Place:** centre at 19.8, 384.5, 38.2 mm in the leg frame and -92.9, -908.2, -5.6 mm in the body frame (mean of the mesh corners).
 - **Photographs:** a shape check only. Fitted on its own, the outline lies 0.26 to 0.31 mm from the photographed edge at the front, top and outer side.
 - **Threshold:** 200 or 300 HU instead of 250 moves the surface 0.12 to 0.13 mm on average, 0.5 mm or less for 99 in 100 points, measured along rays. No 250 HU edge within 2 mm: 9.5% of points.
 - **Size:** 46.4 mm high, 45.8 mm wide, 24.0 mm thick along its own axes. No reference used: the repo has no sourced values.
