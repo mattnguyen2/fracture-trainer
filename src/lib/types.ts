@@ -4,6 +4,15 @@
 
 export type QuestionKind = "locate" | "classify" | "decide";
 
+/** Why one wrong option is wrong, shown on the reveal. */
+export interface Distractor {
+  /** The wrong option, word for word. */
+  option: string;
+  /** The mistake that leads here. */
+  error: string;
+  why: string;
+}
+
 export interface Question {
   kind: QuestionKind;
   prompt: string;
@@ -11,6 +20,7 @@ export interface Question {
   /** Index into options in authored order (options are shuffled at runtime). */
   correctIndex: number;
   explanation: string;
+  distractors?: Distractor[];
 }
 
 export interface Annotation {
@@ -123,6 +133,7 @@ export interface FieldVariant {
   /** The key: index into options in authored order. */
   correctIndex: number;
   explanation: string;
+  distractors?: Distractor[];
   /** Set only on a same-answer pair: why the setting does not change the answer. The key is then the standard key word for word. */
   sameAnswerReason?: string;
   fieldNotes: {
@@ -144,12 +155,15 @@ export interface Case {
   classificationSystem: string;
   difficulty: 1 | 2 | 3;
   history: string;
+  /** Exact pieces of history that decide the answer, highlighted on the reveal. */
+  keyInfo?: string[];
   image: FilmImage | NoFilmImage;
   questions: [Question, Question, Question];
   reveal: {
     annotations: Annotation[];
     scienceCard: ScienceCard;
     pearl: string;
+    attendingTip?: string;
     /** Optional reveal-only image from another patient. */
     teachingImage?: TeachingImage;
   };

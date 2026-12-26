@@ -5,10 +5,10 @@ import { AnatomyButton } from "@/components/AnatomyButton";
 import { FilmViewer } from "@/components/FilmViewer";
 import { ResultRows } from "@/components/ResultRows";
 import { Sources } from "@/components/Sources";
-import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
+import { askedQuestions, contrastLine, isFieldQuestion, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
-import type { Case, FieldVariant, ScienceCard } from "@/lib/types";
+import type { Case, Distractor, FieldVariant, ScienceCard } from "@/lib/types";
 
 export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
   { key: "mechanism", label: "Mechanism" },
@@ -18,16 +18,17 @@ export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
   { key: "missRisk", label: "Miss risk" },
 ];
 
-export const STEP_LABEL = ["Locate", "Classify", "Decide"];
-
 const PRIMARY =
   "press flex min-h-14 items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
+
+const LABEL = "text-xs font-semibold uppercase tracking-wider text-muted";
 
 /**
  * The teaching reveal (specs/case-flow.md §2.3): annotated film with its credit (credits show
  * here and nowhere earlier), the optional teaching image from another patient (shown here and
- * nowhere earlier), pearl, science card, sources. Shared by Learn, the Rounds case
- * review and Browse.
+ * nowhere earlier), then key info, attending tip, explanations and why each other option is wrong
+ * for cases that carry them (specs/case-template.md §6), pearl, science card, sources. Shared by
+ * Learn, the Rounds case review and Browse.
  *
  * answers: authored-order answer per question, null = not asked (locate in Rounds).
  * Omit answers for study mode (Browse): each question's key and explanation are listed instead.
@@ -59,9 +60,17 @@ export function CaseReveal({
   const teaching = teachingFilmFor(c);
   const fieldVariant = mode !== "standard" ? c.fieldVariant : undefined;
   const contrast = mode === "paired" ? contrastLine(c) : null;
+  const askedMode = fieldVariant ? mode : "standard";
+  // Cases written before these fields keep the older reveal.
+  const detailed = c.questions.some((q) => q.distractors?.length);
   return (
     <>
-      {answers ? <AnswerRows c={c} answers={answers} mode={fieldVariant ? mode : "standard"} /> : <StudyAnswers c={c} />}
+      {answers ? (
+        <AnswerRows c={c} answers={answers} mode={askedMode} />
+      ) : (
+        <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
+      )}
+      {!answers && !detailed && <Explanations c={c} mode={askedMode} withPrompts />}
 
       <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins withCredits />
 
@@ -72,6 +81,17 @@ export function CaseReveal({
           <FilmViewer key={`${c.id}-teaching`} films={[teaching]} credits={credits} withCredits />
         </section>
       )}
+
+      {c.keyInfo?.length ? <KeyInfo history={c.history} pieces={c.keyInfo} /> : null}
+
+      {c.reveal.attendingTip && (
+        <section className="rounded-2xl border border-line bg-surface p-4">
+          <h3 className={LABEL}>Attending tip</h3>
+          <p className="mt-1 text-lg leading-snug">{c.reveal.attendingTip}</p>
+        </section>
+      )}
+
+      {detailed && <Explanations c={c} mode={askedMode} withPrompts={!answers} />}
 
       <section data-flip className="rounded-2xl border border-accent/60 bg-accent/10 p-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-accent">Pearl</p>
@@ -149,21 +169,64 @@ function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[];
   );
 }
 
-function StudyAnswers({ c }: { c: Case }) {
+/** The history with its deciding words marked. */
+function KeyInfo({ history, pieces }: { history: string; pieces: string[] }) {
+  const escaped = pieces.filter(Boolean).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  // Splitting on one capture group puts the matches at the odd indexes.
+  const parts = history.split(new RegExp(`(${escaped.join("|")})`));
   return (
-    <>
-      <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
-      <ol className="flex flex-col gap-3">
-        {c.questions.map((q, i) => (
-          <li key={q.kind} className="rounded-2xl border border-line p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted">{STEP_LABEL[i]}</p>
-            <p className="mt-1 text-sm text-muted">{q.prompt}</p>
+    <section className="rounded-2xl border border-line bg-surface p-4">
+      <h3 className={LABEL}>Key info</h3>
+      <p className="mt-1 leading-relaxed text-ink">
+        {parts.map((t, i) =>
+          i % 2 ? (
+            <mark key={i} className="box-decoration-clone rounded bg-accent/25 px-0.5 font-semibold text-ink">
+              {t}
+            </mark>
+          ) : (
+            t
+          ),
+        )}
+      </p>
+    </section>
+  );
+}
+
+/** Each asked question's key and explanation, then why each other option is wrong when the case says. */
+function Explanations({ c, mode, withPrompts }: { c: Case; mode: DecideMode; withPrompts: boolean }) {
+  return (
+    <ol className="flex flex-col gap-3">
+      {askedQuestions(c, mode).map((q, i) => {
+        const distractors = isFieldQuestion(mode, i) ? c.fieldVariant?.distractors : q.distractors;
+        return (
+          <li key={i} className="rounded-2xl border border-line p-4">
+            <p className={LABEL}>{stepLabel(mode, i)}</p>
+            {withPrompts && <p className="mt-1 text-sm text-muted">{q.prompt}</p>}
             <p className="mt-2 font-semibold text-primary">{q.options[q.correctIndex]}</p>
             <p className="mt-2 leading-snug text-ink">{q.explanation}</p>
+            {distractors?.length ? <Rationale items={distractors} /> : null}
           </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function Rationale({ items }: { items: Distractor[] }) {
+  return (
+    <div className="mt-4 border-t border-line pt-3">
+      <h4 className={LABEL}>Why not the others</h4>
+      <dl className="mt-2 flex flex-col gap-3">
+        {items.map((d) => (
+          <div key={d.option}>
+            <dt className="font-medium leading-snug text-ink">{d.option}</dt>
+            <dd className="mt-0.5 leading-snug text-muted">
+              {d.error}. {d.why}
+            </dd>
+          </div>
         ))}
-      </ol>
-    </>
+      </dl>
+    </div>
   );
 }
 
