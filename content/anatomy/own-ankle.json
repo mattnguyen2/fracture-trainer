@@ -24,17 +24,32 @@
     "bytes": 58196,
     "triangles": 12000
   },
-  "ligamentModel": {
-    "src": "/models/own-ankle-ligaments.c8ee173995.glb",
-    "attributionId": "attr-3d-16",
-    "bytes": 56044,
-    "triangles": 8400,
-    "note": "Two of these end on the heel bone or navicular, which are shown in Foot.",
-    "limits": "Ligaments: thickness is not real. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: the PTFL meets the fibula higher than published; the borders between the ATFL and CFL, and between the two deltoid layers, are a choice; the AITFL may be missing its upper fibers.",
-    "frozen": {
-      "file": "own-ankle-ligaments.a0b6980121.glb",
-      "sha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
-      "provenance": "tools/own-model/provenance/own-ankle-ligaments.json"
+  "layerFiles": {
+    "ligaments": {
+      "src": "/models/own-ankle-ligaments.c8ee173995.glb",
+      "attributionId": "attr-3d-16",
+      "bytes": 56044,
+      "triangles": 8400,
+      "note": "Two of these end on the heel bone or navicular, which are shown in Foot.",
+      "limits": "Ligaments: thickness is not real. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: the PTFL meets the fibula higher than published; the borders between the ATFL and CFL, and between the two deltoid layers, are a choice; the AITFL may be missing its upper fibers.",
+      "frozen": {
+        "file": "own-ankle-ligaments.a0b6980121.glb",
+        "sha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+        "provenance": "tools/own-model/provenance/own-ankle-ligaments.json"
+      }
+    },
+    "cartilage": {
+      "src": "/models/own-ankle-cartilage.1694c344a7.glb",
+      "attributionId": "attr-3d-17",
+      "bytes": 20036,
+      "triangles": 3568,
+      "note": "Cartilage continues down the sides of the ankle joint. Only the top of the talus and the roof above it are shown.",
+      "limits": "Cartilage: thickness is not accurate. It is 0.6 mm all over, less where the joint is tight, not a measurement. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: where the dome ends at its inner front edge, where the roof ends at its back outer corner, and whether the roof border or the deep deltoid border is wrong where they overlapped. The roof was cut back there.",
+      "frozen": {
+        "file": "own-ankle-cartilage.0e094693ed.glb",
+        "sha256": "0e094693ede6e2a5a08043511a02f6d412b05fb8c370c683f7294016f689b074",
+        "provenance": "tools/own-model/provenance/own-ankle-cartilage.json"
+      }
     }
   },
   "fallbackImage": {
@@ -317,6 +332,44 @@
       "side": "right",
       "triangles": 950,
       "shapeNote": "Its thickness is not real.",
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "talar-dome-cartilage",
+      "name": "Talar dome cartilage",
+      "layer": "joint-cartilage",
+      "view": "front",
+      "nodes": [
+        "own_talar_dome_cartilage_right"
+      ],
+      "side": "right",
+      "triangles": 2340,
+      "shapeNote": "Thickness is not accurate.",
+      "tier": "C",
+      "tierReason": "Where it ends at the inner front edge is a placeholder.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "tibial-roof-cartilage",
+      "name": "Tibial roof cartilage",
+      "layer": "joint-cartilage",
+      "view": "front",
+      "nodes": [
+        "own_tibial_roof_cartilage_right"
+      ],
+      "side": "right",
+      "triangles": 1228,
+      "shapeNote": "Thickness is not accurate.",
+      "tier": "C",
+      "tierReason": "Where it ends at the back outer corner is a placeholder.",
+      "drawn": true,
       "sources": [
         "NLM Visible Human Female, color photographs"
       ],

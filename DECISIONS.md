@@ -311,3 +311,10 @@ Dated one-line decision log. Newest at the bottom.
   - The four drawn ones are paler. Every card says the thickness is not real. Drawn and review labels are on the credits page only.
   - `expertGate` keeps all ten out of the games. The games still run on the older ankle model, whose ATFL, CFL, PTFL and deltoid are still asked, as decided 2026-12-21.
   - Not built: highlighting ligaments after a Classify answer. The reveal opens 3D but cannot point at a structure.
+- 2026-12-26: Our own joint cartilage is in the app, asked for by Mathew. Four frozen shells, all drawn, Tier C, Explore only:
+  - Ankle: top of the talus and tibial roof (own-ankle-cartilage.0e094693ed.glb). Thigh and knee: medial and lateral tibial plateaus (own-knee-cartilage.4e3a1b657b.glb). Off on opening; the Cartilage switch loads one 20 KB file.
+  - Every card says the thickness is not accurate. Ankle says cartilage continues down the sides. Knee cards say condyle cartilage is not shown. The menisci are not wired: they wait for a reviewer.
+  - The Cartilage switch in Ribs and sternum stays "coming soon", because rib cartilage already shows with the bones. The credits page says so.
+  - Builder's choice: Thigh and knee has a new "Knee joint" close-up, and a selected shell shows through the bones. Without both, the plateaus cannot be seen under the femur on a phone.
+  - Builder's choice: the talus is in Foot too, but its cartilage shows only in Ankle.
+  - The tibial roof faces down, so with the bones on it cannot be tapped from a standard view. It can from the list, or with Bones off.

@@ -39,17 +39,19 @@
     "bytes": 287164,
     "triangles": 51598
   },
-  "ligamentModel": {
-    "src": "/models/own-ankle-ligaments.c8ee173995.glb",
-    "attributionId": "attr-3d-16",
-    "bytes": 56044,
-    "triangles": 8400,
-    "note": "These run up to the tibia and fibula, which are shown in Ankle.",
-    "limits": "Ligaments: thickness is not real. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: the PTFL meets the fibula higher than published; the borders between the ATFL and CFL, and between the two deltoid layers, are a choice; the AITFL may be missing its upper fibers.",
-    "frozen": {
-      "file": "own-ankle-ligaments.a0b6980121.glb",
-      "sha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
-      "provenance": "tools/own-model/provenance/own-ankle-ligaments.json"
+  "layerFiles": {
+    "ligaments": {
+      "src": "/models/own-ankle-ligaments.c8ee173995.glb",
+      "attributionId": "attr-3d-16",
+      "bytes": 56044,
+      "triangles": 8400,
+      "note": "These run up to the tibia and fibula, which are shown in Ankle.",
+      "limits": "Ligaments: thickness is not real. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: the PTFL meets the fibula higher than published; the borders between the ATFL and CFL, and between the two deltoid layers, are a choice; the AITFL may be missing its upper fibers.",
+      "frozen": {
+        "file": "own-ankle-ligaments.a0b6980121.glb",
+        "sha256": "a0b6980121d1b0c7fe6ad3e2b1f4fd17faa5468b33873c7255d1c91c523c0be9",
+        "provenance": "tools/own-model/provenance/own-ankle-ligaments.json"
+      }
     }
   },
   "fallbackImage": {

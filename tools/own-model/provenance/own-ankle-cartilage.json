@@ -1,0 +1,611 @@
+{
+ "file": "own-ankle-cartilage.0e094693ed.glb",
+ "sha256": "0e094693ede6e2a5a08043511a02f6d412b05fb8c370c683f7294016f689b074",
+ "bytes": 66260,
+ "compressed": {
+  "file": "own-ankle-cartilage.0e094693ed.meshopt.glb",
+  "sha256": "1694c344a7cc063a6873a8ce9f2e76b9b03b0b9111921422a16f8e9e73fb29af",
+  "bytes": 20036
+ },
+ "frozen": "2026-12-26",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "not shipped, not wired, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, colour cryosection photographs; bones from the normal CT through the frozen files",
+  "donor": "Visible Human Female (female, 59 years)",
+  "pins": [
+   {
+    "manifest": "raw/photo-sha256-ankle-ligaments.json",
+    "sha256": "2237a901753230f7473051fb2c257256015f384c3afd807c6764b2f2a9d1529f"
+   }
+  ],
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "neighbours": {
+  "own-leg": "own-leg.d1edc9ff15.glb",
+  "own-ankle": "own-ankle.4d3cf895fa.glb",
+  "own-hindfoot": "own-hindfoot.6563c8a852.glb",
+  "own-ankle-ligaments": "own-ankle-ligaments.a0b6980121.glb"
+ },
+ "inputs": {
+  "ankle-cartilage/merged.npz": "cfe075267eee708b306b0728eb742dddc431bf9d6e3381fa2a81dffee2d65a71",
+  "ankle-cartilage/scores.json": "da16b87326bf93219ae11f88162675416aa209a9500d1d8c322abd89dc792b78"
+ },
+ "scripts": {
+  "all.sh": "3334b1d246edb9a22ea6039cc9c0d3047cc789c5dfb1f2bca2915b01d51856b0",
+  "ankle.py": "df91f14c2b61f2227e5285faf1258611113c280b429a235a749c43fb21c880a6",
+  "check.py": "594967bd414a500b3d12d84a28b3b750583c2783ff4903cdd88bd87035515c7d",
+  "decode.mjs": "784b3fbc355d525c940a9583a9ac1235f032847a85ec00263f2de86ad7c4d605",
+  "footprints.py": "0ee10fb1f7bf6e9eb4709e0169b59ffe1a1699240e2f7dd55ff809a55e1bf127",
+  "freeze.py": "0769a173cc705c363b4da53a051c6bcefb4b08d772e23a4941388bab35a76cdb",
+  "fulldetail.py": "bfb82672d10e6499ad0f43f743ee31fc75b1181021bd309529a3a118bbe24e53",
+  "knee.py": "de88a708a4469839314e26ce9d30992958bf9916d18c732e1ba440fcc2c81ea1",
+  "lowering.py": "003dfe50ff9efed74a86c8893b3e515bed88955712360b2a5c52e25dafece3b4",
+  "men_view.py": "79c76e176bc56b6e68d35ffa1a539d98df9b947fc734545a4be838d50224a99d",
+  "overlay.py": "32f8f6dfb75f4ec58cf57436c30c6e1615b2597d2a36e73811359a2190c50c68",
+  "pics.py": "713ea0385eb909779441331c2323093bd9bc86c9207fd97395509637085a9034",
+  "record.py": "1e5f21e619c2544cb9370244213ecc7a11aae9b6f58aaa9a6f7b9e13cf629f92",
+  "run.sh": "b4fe224c6e275306992edd69f73aa22101a6653484f1671fdd5961198fb1bf5e",
+  "shell.py": "90192461529c68ecbfe7cab75d3a78293a5af6bb749487f8fd459d84b5f57e82",
+  "sum.py": "c5f110a2e48a544266ba8145b3b247b55e2cc6270aa789db230b1d117f43bf76"
+ },
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; borders read by eye by one reader",
+ "frame": "leg frame, frozen pose, mm: x toward her left, y up, z front",
+ "pose": "right side, frozen pose",
+ "tier": "C, drawn",
+ "thickness": "Even 0.6 mm drawing value, thinned where the frozen joint is tight. Not a measurement. The card must say thickness is not accurate.",
+ "triangles": 3568,
+ "structures": [
+  {
+   "id": "talar-dome-cartilage",
+   "name": "Talar dome cartilage",
+   "tier": "C",
+   "drawn": true,
+   "cardText": [
+    "Thickness is not accurate.",
+    "Cartilage continues down the sides of the ankle joint. Only the top of the talus and the roof above it are shown."
+   ],
+   "flags": [
+    "REVIEWER MUST DECIDE: inner front edge, 4.7 mm, first trace kept as a placeholder"
+   ],
+   "build": {
+    "strayPixelsDroppedMm2": 0.09,
+    "frozenBoneFromFullDetailMaxMm": 0.1,
+    "trimMm2": {
+     "body of deep-deltoid": 1.15
+    },
+    "endsEarlyInJointMm2": 0.0,
+    "cutSteepOrThinSpurMm2": 0.6,
+    "areaFlatMm2": {
+     "border": 1026,
+     "shell": 1023
+    },
+    "settleRounds": 4,
+    "settled": true,
+    "drawnThicknessMm": {
+     "even": 0.6,
+     "minPast1_3mmFromEdge": 0.35,
+     "areaUnder0_3PastEdgeMm2": 0.0,
+     "shareAtFull": 0.98
+    },
+    "innerOffsetMm": {
+     "median": 0.13,
+     "max": 0.52
+    }
+   },
+   "check": {
+    "id": "talar-dome-cartilage",
+    "file": "own-ankle-cartilage.0e094693ed.glb",
+    "fileSha256": "0e094693ede6e2a5a08043511a02f6d412b05fb8c370c683f7294016f689b074",
+    "geometrySha256": "80a5771866c801e9843f2bf94b38695238146333ede2ffee1adb65d7e28d8b98",
+    "maxShiftFromStageMm": 1e-06,
+    "shiftAllowedMm": 0.001,
+    "sameTrianglesInOrder": true,
+    "triangles": 2340,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.61,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.799,
+      "inside": 0,
+      "samplesTested": 86187,
+      "trianglesCrossing": 0
+     },
+     "fibula": {
+      "nearestMm": 1.081,
+      "inside": 0,
+      "samplesTested": 6327,
+      "trianglesCrossing": 0
+     },
+     "ankle:talus": {
+      "nearestMm": 0.067,
+      "inside": 0,
+      "samplesTested": 289468,
+      "trianglesCrossing": 0
+     },
+     "hindfoot:navicular": {
+      "nearestMm": 18.756,
+      "inside": 0,
+      "samplesTested": 2300,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {
+     "AITFL": {
+      "nearestMm": 0.612,
+      "inside": 0,
+      "samplesTested": 7079,
+      "trianglesCrossing": 0
+     },
+     "superficial-PITFL": {
+      "nearestMm": 9.097,
+      "inside": 0,
+      "samplesTested": 8713,
+      "trianglesCrossing": 0
+     },
+     "deep-PITFL": {
+      "nearestMm": 1.067,
+      "inside": 0,
+      "samplesTested": 7194,
+      "trianglesCrossing": 0
+     },
+     "deep-deltoid": {
+      "nearestMm": 0.389,
+      "inside": 0,
+      "samplesTested": 4775,
+      "trianglesCrossing": 0
+     },
+     "superficial-deltoid": {
+      "nearestMm": 7.41,
+      "inside": 0,
+      "samplesTested": 2038,
+      "trianglesCrossing": 0
+     },
+     "ATFL": {
+      "nearestMm": 5.976,
+      "inside": 0,
+      "samplesTested": 1446,
+      "trianglesCrossing": 0
+     },
+     "PTFL": {
+      "nearestMm": 1.817,
+      "inside": 0,
+      "samplesTested": 1892,
+      "trianglesCrossing": 0
+     }
+    },
+    "neighbours": {
+     "tibial-roof-cartilage": {
+      "nearestMm": 0.201,
+      "inside": 0,
+      "samplesTested": 89672,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   },
+   "compressedCheck": {
+    "id": "talar-dome-cartilage",
+    "file": "own-ankle-cartilage.decoded.glb",
+    "fileSha256": "5471326a9edc670dd39bed2575a73b7b07887b328c1a5d0ab733e557048e129a",
+    "geometrySha256": "ea029eea5fa87c62ca1ea73acf86ec512225fe80ba5bf70a83d62bdadc98d406",
+    "maxShiftFromStageMm": 0.002185,
+    "shiftAllowedMm": 0.01,
+    "sameTrianglesInOrder": false,
+    "triangles": 2340,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.61,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.8,
+      "inside": 0,
+      "samplesTested": 86153,
+      "trianglesCrossing": 0
+     },
+     "fibula": {
+      "nearestMm": 1.081,
+      "inside": 0,
+      "samplesTested": 6327,
+      "trianglesCrossing": 0
+     },
+     "ankle:talus": {
+      "nearestMm": 0.066,
+      "inside": 0,
+      "samplesTested": 289450,
+      "trianglesCrossing": 0
+     },
+     "hindfoot:navicular": {
+      "nearestMm": 18.756,
+      "inside": 0,
+      "samplesTested": 2300,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {
+     "AITFL": {
+      "nearestMm": 0.614,
+      "inside": 0,
+      "samplesTested": 7367,
+      "trianglesCrossing": 0
+     },
+     "superficial-PITFL": {
+      "nearestMm": 9.097,
+      "inside": 0,
+      "samplesTested": 8713,
+      "trianglesCrossing": 0
+     },
+     "deep-PITFL": {
+      "nearestMm": 1.067,
+      "inside": 0,
+      "samplesTested": 7194,
+      "trianglesCrossing": 0
+     },
+     "deep-deltoid": {
+      "nearestMm": 0.39,
+      "inside": 0,
+      "samplesTested": 4775,
+      "trianglesCrossing": 0
+     },
+     "superficial-deltoid": {
+      "nearestMm": 7.409,
+      "inside": 0,
+      "samplesTested": 2038,
+      "trianglesCrossing": 0
+     },
+     "ATFL": {
+      "nearestMm": 5.976,
+      "inside": 0,
+      "samplesTested": 1446,
+      "trianglesCrossing": 0
+     },
+     "PTFL": {
+      "nearestMm": 1.818,
+      "inside": 0,
+      "samplesTested": 1892,
+      "trianglesCrossing": 0
+     }
+    },
+    "neighbours": {
+     "tibial-roof-cartilage": {
+      "nearestMm": 0.2,
+      "inside": 0,
+      "samplesTested": 89549,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   }
+  },
+  {
+   "id": "tibial-roof-cartilage",
+   "name": "Tibial roof cartilage",
+   "tier": "C",
+   "drawn": true,
+   "cardText": [
+    "Thickness is not accurate.",
+    "Cartilage continues down the sides of the ankle joint. Only the top of the talus and the roof above it are shown."
+   ],
+   "flags": [
+    "REVIEWER MUST DECIDE: back outer corner, 6.8 mm, first trace kept as a placeholder"
+   ],
+   "build": {
+    "strayPixelsDroppedMm2": 0.07,
+    "frozenBoneFromFullDetailMaxMm": 0.71,
+    "trimMm2": {
+     "AITFL|tibia": 2.02,
+     "deep deltoid|tibia": 12.08,
+     "body of AITFL": 0.52,
+     "body of deep-PITFL": 0.07,
+     "body of deep-deltoid": 1.84
+    },
+    "endsEarlyInJointMm2": 0.0,
+    "cutSteepOrThinSpurMm2": 2.5,
+    "areaFlatMm2": {
+     "border": 548,
+     "shell": 525
+    },
+    "settleRounds": 3,
+    "settled": true,
+    "drawnThicknessMm": {
+     "even": 0.6,
+     "minPast1_3mmFromEdge": 0.48,
+     "areaUnder0_3PastEdgeMm2": 0.0,
+     "shareAtFull": 0.96
+    },
+    "innerOffsetMm": {
+     "median": 0.11,
+     "max": 0.96
+    }
+   },
+   "check": {
+    "id": "tibial-roof-cartilage",
+    "file": "own-ankle-cartilage.0e094693ed.glb",
+    "fileSha256": "0e094693ede6e2a5a08043511a02f6d412b05fb8c370c683f7294016f689b074",
+    "geometrySha256": "43086a1392c6219369e434d49b9f0a4d1b2fcec3d47926bad6f22a055db49dfc",
+    "maxShiftFromStageMm": 1e-06,
+    "shiftAllowedMm": 0.001,
+    "sameTrianglesInOrder": true,
+    "triangles": 1228,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.32,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.061,
+      "inside": 0,
+      "samplesTested": 167542,
+      "trianglesCrossing": 0
+     },
+     "fibula": {
+      "nearestMm": 2.418,
+      "inside": 0,
+      "samplesTested": 4097,
+      "trianglesCrossing": 0
+     },
+     "ankle:talus": {
+      "nearestMm": 0.791,
+      "inside": 0,
+      "samplesTested": 106897,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {
+     "AITFL": {
+      "nearestMm": 0.747,
+      "inside": 0,
+      "samplesTested": 2840,
+      "trianglesCrossing": 0
+     },
+     "superficial-PITFL": {
+      "nearestMm": 8.555,
+      "inside": 0,
+      "samplesTested": 2152,
+      "trianglesCrossing": 0
+     },
+     "deep-PITFL": {
+      "nearestMm": 0.537,
+      "inside": 0,
+      "samplesTested": 1685,
+      "trianglesCrossing": 0
+     },
+     "deep-deltoid": {
+      "nearestMm": 0.525,
+      "inside": 0,
+      "samplesTested": 2846,
+      "trianglesCrossing": 0
+     },
+     "superficial-deltoid": {
+      "nearestMm": 10.782,
+      "inside": 0,
+      "samplesTested": 2094,
+      "trianglesCrossing": 0
+     },
+     "PTFL": {
+      "nearestMm": 6.738,
+      "inside": 0,
+      "samplesTested": 2376,
+      "trianglesCrossing": 0
+     }
+    },
+    "neighbours": {
+     "talar-dome-cartilage": {
+      "nearestMm": 0.204,
+      "inside": 0,
+      "samplesTested": 114782,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   },
+   "compressedCheck": {
+    "id": "tibial-roof-cartilage",
+    "file": "own-ankle-cartilage.decoded.glb",
+    "fileSha256": "5471326a9edc670dd39bed2575a73b7b07887b328c1a5d0ab733e557048e129a",
+    "geometrySha256": "a494e2166919c40ea79a1547b8dd0802c06cf8042745e8b8fe91ccfc1186da80",
+    "maxShiftFromStageMm": 0.001627,
+    "shiftAllowedMm": 0.01,
+    "sameTrianglesInOrder": false,
+    "triangles": 1228,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.32,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.06,
+      "inside": 0,
+      "samplesTested": 167574,
+      "trianglesCrossing": 0
+     },
+     "fibula": {
+      "nearestMm": 2.417,
+      "inside": 0,
+      "samplesTested": 4097,
+      "trianglesCrossing": 0
+     },
+     "ankle:talus": {
+      "nearestMm": 0.791,
+      "inside": 0,
+      "samplesTested": 106897,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {
+     "AITFL": {
+      "nearestMm": 0.747,
+      "inside": 0,
+      "samplesTested": 2856,
+      "trianglesCrossing": 0
+     },
+     "superficial-PITFL": {
+      "nearestMm": 8.555,
+      "inside": 0,
+      "samplesTested": 2152,
+      "trianglesCrossing": 0
+     },
+     "deep-PITFL": {
+      "nearestMm": 0.537,
+      "inside": 0,
+      "samplesTested": 1685,
+      "trianglesCrossing": 0
+     },
+     "deep-deltoid": {
+      "nearestMm": 0.525,
+      "inside": 0,
+      "samplesTested": 2999,
+      "trianglesCrossing": 0
+     },
+     "superficial-deltoid": {
+      "nearestMm": 10.782,
+      "inside": 0,
+      "samplesTested": 2094,
+      "trianglesCrossing": 0
+     },
+     "PTFL": {
+      "nearestMm": 6.738,
+      "inside": 0,
+      "samplesTested": 2376,
+      "trianglesCrossing": 0
+     }
+    },
+    "neighbours": {
+     "talar-dome-cartilage": {
+      "nearestMm": 0.204,
+      "inside": 0,
+      "samplesTested": 114694,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   }
+  }
+ ],
+ "fullDetailBones": "Against the full-detail scan bones the roof dips in by up to 0.10 mm and the lateral plateau by up to 0.08 mm, in 76 and 32 sample points. The frozen bones are clear.",
+ "reviewerQuestions": [
+  "Talar dome, inner front edge: MUST DECIDE. Where does cartilage end over this 4.7 mm of border? My two traces disagree, and the model keeps the first as a placeholder.",
+  "Tibial roof, back outer corner: MUST DECIDE. Where does cartilage end over this 6.8 mm of border? My two traces disagree by up to 1.9 mm, and the model keeps the first as a placeholder.",
+  "Tibial roof at the deep deltoid: the ligament footprint and the cartilage border overlap by up to 2.1 mm. The ligament won and the shell was cut back. Is one of the two borders wrong?",
+  "Talar dome, outer front edge: the second trace was used and it reaches up to 2.5 mm further than the first. Is it right?",
+  "Ankle sides: the shells stop at the shoulder ridge, with a label saying cartilage continues down the sides. Is that a fair way to show it?",
+  "Is this 59-year-old donor's cartilage extent fair to show as typical?"
+ ],
+ "footprints": {
+  "fileSha256": "0e094693ede6e2a5a08043511a02f6d412b05fb8c370c683f7294016f689b074",
+  "footprintsMm": {
+   "talar-dome-cartilage to AITFL|tibia": 1.31,
+   "tibial-roof-cartilage to AITFL|tibia": 0.55,
+   "talar-dome-cartilage to AITFL|fibula": 4.48,
+   "tibial-roof-cartilage to AITFL|fibula": 4.75,
+   "talar-dome-cartilage to superficial PITFL|tibia": 9.14,
+   "tibial-roof-cartilage to superficial PITFL|tibia": 8.95,
+   "talar-dome-cartilage to superficial PITFL|fibula": 13.46,
+   "tibial-roof-cartilage to superficial PITFL|fibula": 13.61,
+   "talar-dome-cartilage to deep PITFL|tibia": 2.02,
+   "tibial-roof-cartilage to deep PITFL|tibia": 1.03,
+   "talar-dome-cartilage to deep PITFL|fibula": 6.41,
+   "tibial-roof-cartilage to deep PITFL|fibula": 8.04,
+   "talar-dome-cartilage to interosseous ligament|tibia": 14.54,
+   "tibial-roof-cartilage to interosseous ligament|tibia": 12.15,
+   "talar-dome-cartilage to interosseous ligament|fibula": 17.13,
+   "tibial-roof-cartilage to interosseous ligament|fibula": 14.83,
+   "talar-dome-cartilage to interosseous membrane|tibia": 28.87,
+   "tibial-roof-cartilage to interosseous membrane|tibia": 26.86,
+   "talar-dome-cartilage to interosseous membrane|fibula": 32.04,
+   "tibial-roof-cartilage to interosseous membrane|fibula": 29.96,
+   "talar-dome-cartilage to deep deltoid|tibia": 1.17,
+   "tibial-roof-cartilage to deep deltoid|tibia": 0.59,
+   "talar-dome-cartilage to deep deltoid|talus": 2.53,
+   "tibial-roof-cartilage to deep deltoid|talus": 5.3,
+   "talar-dome-cartilage to superficial deltoid|tibia": 8.92,
+   "tibial-roof-cartilage to superficial deltoid|tibia": 10.8,
+   "talar-dome-cartilage to superficial deltoid|navicular": 20.83,
+   "tibial-roof-cartilage to superficial deltoid|navicular": 34.6,
+   "talar-dome-cartilage to superficial deltoid|calcaneus": 20.67,
+   "tibial-roof-cartilage to superficial deltoid|calcaneus": 24.63,
+   "talar-dome-cartilage to ATFL|fibula": 19.02,
+   "tibial-roof-cartilage to ATFL|fibula": 21.95,
+   "talar-dome-cartilage to ATFL|talus": 6.52,
+   "tibial-roof-cartilage to ATFL|talus": 16.21,
+   "talar-dome-cartilage to CFL|fibula": 21.98,
+   "tibial-roof-cartilage to CFL|fibula": 25.26,
+   "talar-dome-cartilage to CFL|calcaneus": 27.62,
+   "tibial-roof-cartilage to CFL|calcaneus": 34.57,
+   "talar-dome-cartilage to PTFL|fibula": 2.55,
+   "tibial-roof-cartilage to PTFL|fibula": 7.13,
+   "talar-dome-cartilage to PTFL|talus": 3.71,
+   "tibial-roof-cartilage to PTFL|talus": 10.58
+  },
+  "trimNotes": [
+   {
+    "cartilage": "roof",
+    "ligament": "AITFL|tibia",
+    "shellExists": true,
+    "nearestShellMm": 0.55,
+    "holds": true
+   },
+   {
+    "cartilage": "roof",
+    "ligament": "deep deltoid|tibia",
+    "shellExists": true,
+    "nearestShellMm": 0.59,
+    "holds": true
+   },
+   {
+    "cartilage": "medmal",
+    "ligament": "deep deltoid|tibia",
+    "shellExists": false,
+    "nearestShellMm": 0.59,
+    "holds": true
+   },
+   {
+    "cartilage": "medmal",
+    "ligament": "superficial deltoid|tibia",
+    "shellExists": false,
+    "nearestShellMm": 8.92,
+    "holds": true
+   },
+   {
+    "cartilage": "latmal",
+    "ligament": "AITFL|fibula",
+    "shellExists": false,
+    "nearestShellMm": 4.48,
+    "holds": true
+   },
+   {
+    "cartilage": "latmal",
+    "ligament": "PTFL|fibula",
+    "shellExists": false,
+    "nearestShellMm": 2.55,
+    "holds": true
+   }
+  ],
+  "fails": []
+ }
+}

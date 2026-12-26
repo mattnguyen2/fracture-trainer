@@ -79,12 +79,12 @@ const REGIONS = [
   { id: "own-ankle", title: "Ankle", limb: true, credit: 2, note: "Right ankle as scanned, set to standing at the ankle. Only the lower ends of the tibia and fibula." },
   { id: "own-foot", title: "Foot", from: [["own-hindfoot"], ["own-forefoot"], ["own-ankle", ["talus"]]], limb: true, foot: true, credit: 3, note: "Right foot, from the talus to the toes, scanned lying down with the toes bent up. Not a standing foot or arch." },
   { id: "own-leg", title: "Leg", limb: true, credit: 5, note: "Whole right tibia and fibula." },
-  { id: "own-thigh-knee", title: "Thigh and knee", from: [["own-thigh-knee"], ["own-patella"]], limb: true, credit: 7, note: "Whole right femur and kneecap, with the upper end of the tibia.", limits: "The wall behind the tip of the kneecap is uncertain by about 1 mm." },
+  { id: "own-thigh-knee", title: "Thigh and knee", from: [["own-thigh-knee"], ["own-patella"]], limb: true, credit: 7, note: "Whole right femur and kneecap, with the upper end of the tibia.", closeUp: ["knee", "Knee joint", [0.004, 0.354, -0.008], [0, 0.1, 1], 0.2], limits: "The wall behind the tip of the kneecap is uncertain by about 1 mm." },
   { id: "own-pelvis-hip", title: "Pelvis and hip", turned: true, credit: 8, note: "Both hip bones are from the scan. Turned and tilted as she lay, not a level standing pelvis.", limits: "Where the wall of the sacrum is too thin to see, its surface is a best estimate." },
   { id: "own-shoulder-arm", title: "Shoulder and arm", turned: true, credit: 9, note: "Right side, as she lay.", limits: "The blade of the scapula is too thin for the scan, so its thickness is not real." },
   { id: "own-elbow-forearm", title: "Elbow and forearm", turned: true, credit: 10, note: "Right side, bent and turned palm inward as she lay. Not a standing arm." },
   { id: "own-wrist-hand", title: "Wrist and hand", turned: true, credit: 11, note: "Right hand with the fingers bent, as she lay. Not a flat hand." },
-  { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, from: [["own-ribs-sternum"], ["own-rib-cartilage"]], note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor." },
+  { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, from: [["own-ribs-sternum"], ["own-rib-cartilage"]], note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor. The Cartilage switch says coming soon, but the rib cartilage already shows with the bones." },
   { id: "own-spine", title: "Spine", credit: 13, note: "All 24 vertebrae, as he lay on the scan table. The curves are not those of a standing spine." },
   { id: "own-skull", title: "Skull", credit: 15, note: "Skull, jaw and hyoid as scanned, with the jaw open." },
 ];
@@ -107,9 +107,30 @@ const LIGAMENT_REGIONS = {
   "own-ankle": { view: 1, note: "Two of these end on the heel bone or navicular, which are shown in Foot." },
   "own-foot": { view: 2, note: "These run up to the tibia and fibula, which are shown in Ankle." },
 };
-const LIGAMENT_SOURCE = "NLM Visible Human Female, color photographs";
+const PHOTO_SOURCE = "NLM Visible Human Female, color photographs";
 const LIGAMENT_LIMITS =
   "Ligaments: thickness is not real. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: the PTFL meets the fibula higher than published; the borders between the ATFL and CFL, and between the two deltoid layers, are a choice; the AITFL may be missing its upper fibers.";
+
+/** Joint cartilage shells: one frozen file per region, loaded when the Cartilage switch is turned on. All drawn, all Tier C. `why`: per shell. */
+const CARTILAGE = {
+  "own-ankle": {
+    file: "own-ankle-cartilage", credit: 17, view: { "talar-dome-cartilage": "front", "tibial-roof-cartilage": "front" }, card: "Thickness is not accurate.",
+    note: "Cartilage continues down the sides of the ankle joint. Only the top of the talus and the roof above it are shown.",
+    why: {
+      "talar-dome-cartilage": "Where it ends at the inner front edge is a placeholder.",
+      "tibial-roof-cartilage": "Where it ends at the back outer corner is a placeholder.",
+    },
+    limits: "Cartilage: thickness is not accurate. It is 0.6 mm all over, less where the joint is tight, not a measurement. Borders were read by eye, by one reader, on color photographs of the same donor. Open questions for a reviewer: where the dome ends at its inner front edge, where the roof ends at its back outer corner, and whether the roof border or the deep deltoid border is wrong where they overlapped. The roof was cut back there.",
+  },
+  "own-thigh-knee": {
+    file: "own-knee-cartilage", credit: 18, view: { "medial-plateau-cartilage": "knee", "lateral-plateau-cartilage": "knee" }, card: "Thickness is not accurate. Condyle cartilage is not shown.",
+    why: {
+      "medial-plateau-cartilage": "A strip beside the tibial spine, where the bone turns steeply, is left out.",
+      "lateral-plateau-cartilage": "A white layer under it in the photographs is not explained.",
+    },
+    limits: "Cartilage: thickness is not accurate. It is 0.6 mm all over, less where the joint is tight, not a measurement. Borders were read by eye, by one reader, on color photographs of the same donor. Condyle cartilage is left out because the lowest part of both condyles is missing from the photographs. The menisci are not shown. Open question for a reviewer: what the white layer between bone and cartilage on both plateaus is, and whether it moves their borders.",
+  },
+};
 
 /** GLB header JSON, and each mesh node's triangles and box in metres. Handles the quantized app copies. */
 function readGlb(bytes) {
@@ -141,12 +162,18 @@ function viewsFor(box, r) {
   const front = row(2), right = row(0).map((v) => -v), back = front.map((v) => -v), left = right.map((v) => -v);
   const dirs = [["front", "Front", front], ["right", r.limb ? "Outer side" : "Right side", right], ["back", "Back", back], ["left", r.limb ? "Inner side" : "Left side", left]];
   if (r.foot) dirs.push(["top", "Top", [0, 0.985, 0.17]], ["sole", "Sole", [0, -0.985, 0.17]]);
-  return dirs.map(([id, label, d]) => ({ id, label, position: round(target.map((t, k) => t + d[k] * distance)), target: round(target), d }));
+  const views = dirs.map(([id, label, d]) => ({ id, label, position: round(target.map((t, k) => t + d[k] * distance)), target: round(target), d }));
+  // Last, and never a bone's best view (no `d`).
+  if (r.closeUp) {
+    const [id, label, at, d, far] = r.closeUp;
+    views.push({ id, label, position: round(at.map((t, k) => t + d[k] * far)), target: at });
+  }
+  return views;
 }
 const bestView = (views, center, box) => {
   const at = middle(box);
   const score = (v) => v.d.reduce((s, x, k) => s + x * (center[k] - at[k]), 0);
-  return [...views].sort((a, b) => score(b) - score(a))[0].id;
+  return views.filter((v) => v.d).sort((a, b) => score(b) - score(a))[0].id;
 };
 
 function writeModel(region, bytes) {
@@ -222,21 +249,47 @@ const ligamentFile = (() => {
   const src = writeModel("own-ankle-ligaments", app);
   return { p, model: { src, attributionId: "attr-3d-16", bytes: app.length, triangles: p.triangles } };
 })();
-/** The second file of a region and its structures, or nothing. */
+/** Cartilage for a region: its file and structures, or nothing. */
+function cartilageOf(id) {
+  const c = CARTILAGE[id];
+  if (!c) return { structures: [], sources: [] };
+  const provenance = `tools/own-model/provenance/${c.file}.json`;
+  const p = json(join(ROOT, provenance));
+  const bytes = readFileSync(join(CACHE, "frozen", p.file));
+  const app = readFileSync(join(CACHE, "frozen", p.compressed.file));
+  if (sha(bytes) !== p.sha256 || sha(app) !== p.compressed.sha256) fail(`${p.file}: frozen file does not match its provenance hash`);
+  const frozen = readGlb(bytes).nodes;
+  checkCopy(readGlb(app).nodes, frozen);
+  const structures = p.structures.map((s) => {
+    const node = `own_${s.id.replace(/-/g, "_")}_right`;
+    const mesh = frozen.find((n) => n.name === node) ?? fail(`${node} is not in ${p.file}`);
+    if (s.tier !== "C" || !s.drawn) fail(`${s.id}: not recorded as drawn, Tier C`);
+    return {
+      id: s.id, name: s.name, layer: "joint-cartilage", view: c.view[s.id], nodes: [node], side: "right", triangles: mesh.triangles,
+      shapeNote: c.card, tier: "C", tierReason: c.why[s.id] ?? fail(`${s.id} has no reason`), drawn: true, sources: [PHOTO_SOURCE], expertGate: true,
+    };
+  });
+  return {
+    file: { src: writeModel(c.file, app), attributionId: `attr-3d-${c.credit}`, bytes: app.length, triangles: p.triangles, ...(c.note && { note: c.note }), limits: c.limits, frozen: { file: p.file, sha256: p.sha256, provenance } },
+    structures,
+    sources: [{ label: PHOTO_SOURCE, url: ligamentFile.p.source.from }],
+  };
+}
+/** Ligaments for a region: the shared file and its structures, or nothing. */
 function ligamentsOf(id) {
   const at = LIGAMENT_REGIONS[id];
   if (!at) return { structures: [], sources: [] };
   const { p, model } = ligamentFile;
   return {
-    ligamentModel: { ...model, note: at.note, limits: LIGAMENT_LIMITS, frozen: { file: p.file, sha256: p.sha256, provenance: "tools/own-model/provenance/own-ankle-ligaments.json" } },
+    file: { ...model, note: at.note, limits: LIGAMENT_LIMITS, frozen: { file: p.file, sha256: p.sha256, provenance: "tools/own-model/provenance/own-ankle-ligaments.json" } },
     structures: p.structures.filter((s) => LIGAMENTS[s.id][at.view]).map((s) => {
       const [name, , , why] = LIGAMENTS[s.id];
       return {
         id: s.id.toLowerCase(), name, layer: "ligament", view: LIGAMENTS[s.id][at.view], nodes: [s.node], side: "right", triangles: s.triangles,
-        shapeNote: "Its thickness is not real.", ...(why && { tier: "C", tierReason: why, drawn: true }), sources: [LIGAMENT_SOURCE], expertGate: true,
+        shapeNote: "Its thickness is not real.", ...(why && { tier: "C", tierReason: why, drawn: true }), sources: [PHOTO_SOURCE], expertGate: true,
       };
     }),
-    sources: [{ label: LIGAMENT_SOURCE, url: p.source.from }],
+    sources: [{ label: PHOTO_SOURCE, url: p.source.from }],
   };
 }
 
@@ -268,8 +321,9 @@ for (const r of REGIONS) {
       ...(files[1] && { with: files.slice(1).map((f) => ({ file: f.p.file, sha256: f.p.sha256, provenance: f.provenance, ...(f.only && { only: f.only }) })) }) },
     unsourced: [`Tier A or B: not recorded for any bone here (${untiered.length} without a tier).`, "Teaching lines and a source for each bone's name: none recorded."],
   };
-  const lig = ligamentsOf(r.id);
-  const tail = { context: [], structures: [...structures, ...lig.structures], quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }, ...lig.sources] };
+  const lig = ligamentsOf(r.id), cart = cartilageOf(r.id);
+  const layerFiles = { ...(lig.file && { ligaments: lig.file }), ...(cart.file && { cartilage: cart.file }) };
+  const tail = { context: [], structures: [...structures, ...lig.structures, ...cart.structures], quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }, ...(lig.file ? lig : cart).sources] };
   const app = files[1] ? await joined(files.map((f) => f.bytes), new Set(structures.map((s) => s.nodes[0]))) : readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
   const nodes = readGlb(app).nodes;
   checkCopy(nodes, frozen);
@@ -277,7 +331,7 @@ for (const r of REGIONS) {
   const views = viewsFor(box, r);
   for (const s of structures) s.view = bestView(views, middle(nodes.find((n) => n.name === s.nodes[0]).box), box);
   const model = { src: writeModel(r.id, app), attributionId: `attr-3d-${String(r.credit).padStart(2, "0")}`, bytes: app.length, triangles: region.frozen.triangles };
-  save({ ...region, model, ...(lig.ligamentModel && { ligamentModel: lig.ligamentModel }), fallbackImage: still(r.id, r.title), views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
+  save({ ...region, model, ...(Object.keys(layerFiles).length && { layerFiles }), fallbackImage: still(r.id, r.title), views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
   built[r.id] = { model, structures };
 }
 

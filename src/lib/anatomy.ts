@@ -3,31 +3,33 @@
 
 import packIndex from "../../content/anatomy/index.json";
 
-export type AnatomyLayer = "bone" | "cartilage" | "landmark" | "ligament" | "nerve" | "artery";
+export type AnatomyLayer = "bone" | "cartilage" | "joint-cartilage" | "landmark" | "ligament" | "nerve" | "artery";
 
 /** List order and labels. Only layers a region uses are shown. */
 export const LAYERS: { id: AnatomyLayer; label: string }[] = [
   { id: "bone", label: "Bones" },
   { id: "cartilage", label: "Rib cartilage" },
+  { id: "joint-cartilage", label: "Cartilage" },
   { id: "landmark", label: "Landmarks" },
   { id: "ligament", label: "Ligaments" },
   { id: "nerve", label: "Nerves" },
   { id: "artery", label: "Arteries" },
 ];
 
-/** The three show/hide switches in Explore. Landmarks are parts of bones and rib cartilage holds the sternum, so both go with them. */
-export type LayerGroup = "bones" | "ligaments" | "nerves-vessels";
+/** The show/hide switches in Explore. Landmarks are parts of bones and rib cartilage holds the sternum, so both go with them. */
+export type LayerGroup = "bones" | "ligaments" | "cartilage" | "nerves-vessels";
 export const LAYER_GROUPS: { id: LayerGroup; label: string; layers: AnatomyLayer[] }[] = [
   { id: "bones", label: "Bones", layers: ["bone", "cartilage", "landmark"] },
   { id: "ligaments", label: "Ligaments", layers: ["ligament"] },
+  { id: "cartilage", label: "Cartilage", layers: ["joint-cartilage"] },
   { id: "nerves-vessels", label: "Nerves & vessels", layers: ["nerve", "artery"] },
 ];
 const DEFAULT_GROUPS: ReadonlySet<LayerGroup> = new Set<LayerGroup>(["bones", "ligaments"]);
-const BONES_ONLY: ReadonlySet<LayerGroup> = new Set<LayerGroup>(["bones"]);
-/** Switches that are on when a region opens. Ligaments in a second file start off, so only the bones load. */
-export const openingGroups = (r: AnatomyRegion): ReadonlySet<LayerGroup> => (r.ligamentModel ? BONES_ONLY : DEFAULT_GROUPS);
-/** Disabled switches beside Bones, for what our own regions do not have yet. */
-export const comingSoon = (r: AnatomyRegion): string[] => (!r.donor ? [] : r.ligamentModel ? ["Cartilage"] : ["Ligaments", "Cartilage"]);
+/** Switches that are on when a region opens. A layer with a file of its own starts off, so only the bones load. */
+export const openingGroups = (r: AnatomyRegion): ReadonlySet<LayerGroup> => new Set([...DEFAULT_GROUPS].filter((g) => !r.layerFiles?.[g]));
+/** "soon" is a disabled switch beside Bones, for what our own regions do not have yet. Null: no switch. */
+export const switchFor = (r: AnatomyRegion, group: LayerGroup): "live" | "soon" | null =>
+  r.structures.some((s) => groupOf(s.layer) === group) ? "live" : r.donor && (group === "ligaments" || group === "cartilage") ? "soon" : null;
 export const groupOf = (layer: AnatomyLayer): LayerGroup => LAYER_GROUPS.find((g) => g.layers.includes(layer))!.id;
 
 type Vec3 = [number, number, number];
@@ -87,8 +89,8 @@ export const needsExpert = (s: AnatomyStructure): boolean => s.layer === "nerve"
 /** No named expert has checked it: never quizzed. Said on the credits page only (Mathew, 2026-12-25). */
 export const isUnreviewed = (s: AnatomyStructure): boolean => needsExpert(s) && !s.certified;
 
-/** May be asked, or offered as an answer. Tier C and rib cartilage stay out even after an expert certifies them. */
-export const inGames = (s: AnatomyStructure): boolean => !isUnreviewed(s) && s.tier !== "C" && s.layer !== "cartilage" && !s.ghost;
+/** May be asked, or offered as an answer. Tier C and cartilage stay out even after an expert certifies them. */
+export const inGames = (s: AnatomyStructure): boolean => !isUnreviewed(s) && s.tier !== "C" && s.layer !== "cartilage" && s.layer !== "joint-cartilage" && !s.ghost;
 
 /** Ids on screen. A game never shows an unreviewed part, whatever the switches say in Explore. The ghost has its own switch. */
 export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean, ghost = false): Set<string> {
@@ -130,9 +132,9 @@ export interface AnatomyRegion {
   /** Set on every region made of our own meshes. Requires expertGate on all of its parts. */
   donor?: { id: string; label: string; variant?: Variant };
   model: ModelFile;
-  /** Our own ligaments, loaded when their switch is first turned on. Regions may share the file, so it can hold meshes a region does not name.
-   * `note` shows while they are on. `limits` is for the credits page only. */
-  ligamentModel?: ModelFile & { note: string; limits: string };
+  /** Files of our own for one switch each, loaded when it is first turned on. Regions may share a file, so it can hold meshes a region does not name.
+   * `note` shows while the switch is on. `limits` is for the credits page only. */
+  layerFiles?: Partial<Record<LayerGroup, ModelFile & { note?: string; limits: string }>>;
   /** Shown without WebGL. */
   fallbackImage: { src: string; alt: string };
   /** Camera distance limits in metres, when the usual ones do not fit. */
@@ -185,7 +187,7 @@ export const allRegions = (index: HubIndex = HUB): string[] => [
 
 /** Every model file these regions load, once each. */
 export const modelFiles = (regions: AnatomyRegion[]): ModelFile[] => [
-  ...new Map(regions.flatMap((r) => [r.model, ...(r.ligamentModel ? [r.ligamentModel] : [])]).map((m) => [m.src, m])).values(),
+  ...new Map(regions.flatMap((r) => [r.model, ...Object.values(r.layerFiles ?? {})]).map((m) => [m.src, m])).values(),
 ];
 
 export const formatSize = (bytes: number): string =>

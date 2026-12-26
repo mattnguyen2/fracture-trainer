@@ -32,6 +32,20 @@
     "bytes": 101336,
     "triangles": 21998
   },
+  "layerFiles": {
+    "cartilage": {
+      "src": "/models/own-knee-cartilage.d1ae1097ec.glb",
+      "attributionId": "attr-3d-18",
+      "bytes": 20072,
+      "triangles": 3584,
+      "limits": "Cartilage: thickness is not accurate. It is 0.6 mm all over, less where the joint is tight, not a measurement. Borders were read by eye, by one reader, on color photographs of the same donor. Condyle cartilage is left out because the lowest part of both condyles is missing from the photographs. The menisci are not shown. Open question for a reviewer: what the white layer between bone and cartilage on both plateaus is, and whether it moves their borders.",
+      "frozen": {
+        "file": "own-knee-cartilage.4e3a1b657b.glb",
+        "sha256": "4e3a1b657bdc7fe7ed79f9e0d06e7f7464f90d8ce0602607819f7878907fc802",
+        "provenance": "tools/own-model/provenance/own-knee-cartilage.json"
+      }
+    }
+  },
   "fallbackImage": {
     "src": "/images/anatomy/own-thigh-knee.webp",
     "alt": "Thigh and knee model, seen from the front."
@@ -92,6 +106,20 @@
         0.5226,
         0.003
       ]
+    },
+    {
+      "id": "knee",
+      "label": "Knee joint",
+      "position": [
+        0.004,
+        0.374,
+        0.192
+      ],
+      "target": [
+        0.004,
+        0.354,
+        -0.008
+      ]
     }
   ],
   "context": [],
@@ -140,6 +168,44 @@
         "NLM Visible Human Female, normal CT"
       ],
       "expertGate": true
+    },
+    {
+      "id": "medial-plateau-cartilage",
+      "name": "Medial tibial plateau cartilage",
+      "layer": "joint-cartilage",
+      "view": "knee",
+      "nodes": [
+        "own_medial_plateau_cartilage_right"
+      ],
+      "side": "right",
+      "triangles": 2012,
+      "shapeNote": "Thickness is not accurate. Condyle cartilage is not shown.",
+      "tier": "C",
+      "tierReason": "A strip beside the tibial spine, where the bone turns steeply, is left out.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "lateral-plateau-cartilage",
+      "name": "Lateral tibial plateau cartilage",
+      "layer": "joint-cartilage",
+      "view": "knee",
+      "nodes": [
+        "own_lateral_plateau_cartilage_right"
+      ],
+      "side": "right",
+      "triangles": 1572,
+      "shapeNote": "Thickness is not accurate. Condyle cartilage is not shown.",
+      "tier": "C",
+      "tierReason": "A white layer under it in the photographs is not explained.",
+      "drawn": true,
+      "sources": [
+        "NLM Visible Human Female, color photographs"
+      ],
+      "expertGate": true
     }
   ],
   "quiz": [],
@@ -147,6 +213,10 @@
     {
       "label": "NLM Visible Human Female, normal CT",
       "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    },
+    {
+      "label": "NLM Visible Human Female, color photographs",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/Fullcolor/fullbody/"
     }
   ]
 }

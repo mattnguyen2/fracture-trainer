@@ -1,0 +1,361 @@
+{
+ "file": "own-knee-cartilage.4e3a1b657b.glb",
+ "sha256": "4e3a1b657bdc7fe7ed79f9e0d06e7f7464f90d8ce0602607819f7878907fc802",
+ "bytes": 66564,
+ "compressed": {
+  "file": "own-knee-cartilage.4e3a1b657b.meshopt.glb",
+  "sha256": "d1ae1097ec882d18f913663eb9d8fab3d6ed7425eca6a782d552bf638e740c37",
+  "bytes": 20072
+ },
+ "frozen": "2026-12-26",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "not shipped, not wired, not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, colour cryosection photographs; bones from the normal CT through the frozen files",
+  "donor": "Visible Human Female (female, 59 years)",
+  "pins": [
+   {
+    "manifest": "raw/photo-sha256-knee-cartilage.json",
+    "sha256": "a2bf0ce946882a542148eecd1c4e074b388896df0588139e14d9cc0cb494a6f5"
+   }
+  ],
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "neighbours": {
+  "own-leg": "own-leg.d1edc9ff15.glb",
+  "own-thigh-knee": "own-thigh-knee.804d8005bb.glb"
+ },
+ "inputs": {
+  "knee-cartilage/scores.json": "dcae8f7c00bafbe44b57711c53fce987ff37d097da350ec532d68a955d73d8a3",
+  "knee-cartilage/fit.npz": "7aa3038f5703f1e96f746b27523f5766fdb7a679fb804e4f03391965928d0dae"
+ },
+ "scripts": {
+  "all.sh": "3334b1d246edb9a22ea6039cc9c0d3047cc789c5dfb1f2bca2915b01d51856b0",
+  "ankle.py": "df91f14c2b61f2227e5285faf1258611113c280b429a235a749c43fb21c880a6",
+  "check.py": "594967bd414a500b3d12d84a28b3b750583c2783ff4903cdd88bd87035515c7d",
+  "decode.mjs": "784b3fbc355d525c940a9583a9ac1235f032847a85ec00263f2de86ad7c4d605",
+  "footprints.py": "0ee10fb1f7bf6e9eb4709e0169b59ffe1a1699240e2f7dd55ff809a55e1bf127",
+  "freeze.py": "0769a173cc705c363b4da53a051c6bcefb4b08d772e23a4941388bab35a76cdb",
+  "fulldetail.py": "bfb82672d10e6499ad0f43f743ee31fc75b1181021bd309529a3a118bbe24e53",
+  "knee.py": "de88a708a4469839314e26ce9d30992958bf9916d18c732e1ba440fcc2c81ea1",
+  "lowering.py": "003dfe50ff9efed74a86c8893b3e515bed88955712360b2a5c52e25dafece3b4",
+  "men_view.py": "79c76e176bc56b6e68d35ffa1a539d98df9b947fc734545a4be838d50224a99d",
+  "overlay.py": "32f8f6dfb75f4ec58cf57436c30c6e1615b2597d2a36e73811359a2190c50c68",
+  "pics.py": "713ea0385eb909779441331c2323093bd9bc86c9207fd97395509637085a9034",
+  "record.py": "1e5f21e619c2544cb9370244213ecc7a11aae9b6f58aaa9a6f7b9e13cf629f92",
+  "run.sh": "b4fe224c6e275306992edd69f73aa22101a6653484f1671fdd5961198fb1bf5e",
+  "shell.py": "90192461529c68ecbfe7cab75d3a78293a5af6bb749487f8fd459d84b5f57e82",
+  "sum.py": "c5f110a2e48a544266ba8145b3b247b55e2cc6270aa789db230b1d117f43bf76"
+ },
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; borders read by eye by one reader",
+ "frame": "leg frame, frozen pose, mm: x toward her left, y up, z front",
+ "pose": "right side, frozen pose",
+ "tier": "C, drawn",
+ "thickness": "Even 0.6 mm drawing value, thinned where the frozen joint is tight. Not a measurement. The card must say thickness is not accurate.",
+ "triangles": 3584,
+ "structures": [
+  {
+   "id": "medial-plateau-cartilage",
+   "name": "Medial tibial plateau cartilage",
+   "tier": "C",
+   "drawn": true,
+   "cardText": [
+    "Thickness is not accurate.",
+    "Condyle cartilage is not shown."
+   ],
+   "flags": [
+    "White band under the surface not explained, reviewer",
+    "12.8 mm2 of the traced border left out where the bone turns steeply up the tibial spine, or as thin spurs"
+   ],
+   "build": {
+    "strayPixelsDroppedMm2": 0.0,
+    "frozenBoneFromFullDetailMaxMm": 0.23,
+    "trimMm2": {},
+    "endsEarlyInJointMm2": 0.0,
+    "cutSteepOrThinSpurMm2": 12.8,
+    "areaFlatMm2": {
+     "border": 839,
+     "shell": 825
+    },
+    "settleRounds": 4,
+    "settled": true,
+    "drawnThicknessMm": {
+     "even": 0.6,
+     "minPast1_3mmFromEdge": 0.38,
+     "areaUnder0_3PastEdgeMm2": 0.0,
+     "shareAtFull": 0.97
+    },
+    "innerOffsetMm": {
+     "median": 0.13,
+     "max": 0.51
+    },
+    "speckRemoved": {
+     "vertices": 15,
+     "pieces": 2,
+     "areaMm2": 0.66,
+     "box": [
+      [
+       31.2,
+       335.9,
+       1.7
+      ],
+      [
+       33.8,
+       339.0,
+       5.7
+      ]
+     ]
+    }
+   },
+   "check": {
+    "id": "medial-plateau-cartilage",
+    "file": "own-knee-cartilage.4e3a1b657b.glb",
+    "fileSha256": "4e3a1b657bdc7fe7ed79f9e0d06e7f7464f90d8ce0602607819f7878907fc802",
+    "geometrySha256": "a6937cd98f6a22e04f82db8109e039c4014a0be87ceff4ecc7adb00a51fcb455",
+    "maxShiftFromStageMm": 1.5e-05,
+    "shiftAllowedMm": 0.001,
+    "sameTrianglesInOrder": true,
+    "triangles": 2012,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.51,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.059,
+      "inside": 0,
+      "samplesTested": 261243,
+      "trianglesCrossing": 0
+     },
+     "proximal-tibia": {
+      "nearestMm": 0.059,
+      "inside": 0,
+      "samplesTested": 261243,
+      "trianglesCrossing": 0
+     },
+     "femur": {
+      "nearestMm": 0.793,
+      "inside": 0,
+      "samplesTested": 48036,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {},
+    "neighbours": {
+     "medial meniscus, unfrozen": {
+      "nearestMm": 0.205,
+      "inside": 0,
+      "samplesTested": 97887,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   },
+   "compressedCheck": {
+    "id": "medial-plateau-cartilage",
+    "file": "own-knee-cartilage.decoded.glb",
+    "fileSha256": "acdfc9a1f4aac736bb97f62d378e3ccd35701ac83c67ac28cb2a162773125282",
+    "geometrySha256": "a31b9d7f4b55ce040423dbaa35633911554d4a59c0b8dad821fd55729fd6816a",
+    "maxShiftFromStageMm": 0.002533,
+    "shiftAllowedMm": 0.01,
+    "sameTrianglesInOrder": false,
+    "triangles": 2012,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.51,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.058,
+      "inside": 0,
+      "samplesTested": 261162,
+      "trianglesCrossing": 0
+     },
+     "proximal-tibia": {
+      "nearestMm": 0.059,
+      "inside": 0,
+      "samplesTested": 261162,
+      "trianglesCrossing": 0
+     },
+     "femur": {
+      "nearestMm": 0.793,
+      "inside": 0,
+      "samplesTested": 48073,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {},
+    "neighbours": {
+     "medial meniscus, unfrozen": {
+      "nearestMm": 0.204,
+      "inside": 0,
+      "samplesTested": 97833,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   }
+  },
+  {
+   "id": "lateral-plateau-cartilage",
+   "name": "Lateral tibial plateau cartilage",
+   "tier": "C",
+   "drawn": true,
+   "cardText": [
+    "Thickness is not accurate.",
+    "Condyle cartilage is not shown."
+   ],
+   "flags": [
+    "White band under the surface not explained, reviewer"
+   ],
+   "build": {
+    "strayPixelsDroppedMm2": 0.0,
+    "frozenBoneFromFullDetailMaxMm": 0.19,
+    "trimMm2": {},
+    "endsEarlyInJointMm2": 0.0,
+    "cutSteepOrThinSpurMm2": 0.2,
+    "areaFlatMm2": {
+     "border": 633,
+     "shell": 632
+    },
+    "settleRounds": 4,
+    "settled": true,
+    "drawnThicknessMm": {
+     "even": 0.6,
+     "minPast1_3mmFromEdge": 0.6,
+     "areaUnder0_3PastEdgeMm2": 0.0,
+     "shareAtFull": 1.0
+    },
+    "innerOffsetMm": {
+     "median": 0.14,
+     "max": 0.7
+    },
+    "speckRemoved": {
+     "vertices": 0,
+     "pieces": 0,
+     "areaMm2": 0.0,
+     "box": null
+    }
+   },
+   "check": {
+    "id": "lateral-plateau-cartilage",
+    "file": "own-knee-cartilage.4e3a1b657b.glb",
+    "fileSha256": "4e3a1b657bdc7fe7ed79f9e0d06e7f7464f90d8ce0602607819f7878907fc802",
+    "geometrySha256": "7c6a91b0685a3c376160f899ba613eaf23f7ca4efb5665c20284b1c3190fc9e2",
+    "maxShiftFromStageMm": 1.5e-05,
+    "shiftAllowedMm": 0.001,
+    "sameTrianglesInOrder": true,
+    "triangles": 1572,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.39,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.064,
+      "inside": 0,
+      "samplesTested": 195873,
+      "trianglesCrossing": 0
+     },
+     "proximal-tibia": {
+      "nearestMm": 0.064,
+      "inside": 0,
+      "samplesTested": 195873,
+      "trianglesCrossing": 0
+     },
+     "femur": {
+      "nearestMm": 2.717,
+      "inside": 0,
+      "samplesTested": 21147,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {},
+    "neighbours": {
+     "lateral meniscus, unfrozen": {
+      "nearestMm": 0.212,
+      "inside": 0,
+      "samplesTested": 104383,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   },
+   "compressedCheck": {
+    "id": "lateral-plateau-cartilage",
+    "file": "own-knee-cartilage.decoded.glb",
+    "fileSha256": "acdfc9a1f4aac736bb97f62d378e3ccd35701ac83c67ac28cb2a162773125282",
+    "geometrySha256": "673a32f88d0a3bffc7e4d7cdce9a82a5dfb111ad4453d563e04d02506bc7c92c",
+    "maxShiftFromStageMm": 0.00192,
+    "shiftAllowedMm": 0.01,
+    "sameTrianglesInOrder": false,
+    "triangles": 1572,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 2,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 0.39,
+    "selfCrossings": 0,
+    "bones": {
+     "tibia": {
+      "nearestMm": 0.064,
+      "inside": 0,
+      "samplesTested": 195890,
+      "trianglesCrossing": 0
+     },
+     "proximal-tibia": {
+      "nearestMm": 0.063,
+      "inside": 0,
+      "samplesTested": 195890,
+      "trianglesCrossing": 0
+     },
+     "femur": {
+      "nearestMm": 2.717,
+      "inside": 0,
+      "samplesTested": 21147,
+      "trianglesCrossing": 0
+     }
+    },
+    "ligaments": {},
+    "neighbours": {
+     "lateral meniscus, unfrozen": {
+      "nearestMm": 0.212,
+      "inside": 0,
+      "samplesTested": 104412,
+      "trianglesCrossing": 0
+     }
+    },
+    "fails": []
+   }
+  }
+ ],
+ "fullDetailBones": "Against the full-detail scan bones the roof dips in by up to 0.10 mm and the lateral plateau by up to 0.08 mm, in 76 and 32 sample points. The frozen bones are clear.",
+ "reviewerQuestions": [
+  "Knee white band: MUST DECIDE. What is the chalk-white layer between the bone and the yellow cartilage on both plateaus? CT does not show it as dense. Is it deep cartilage, a photograph effect or disease? Does it change where the plateau border should be?",
+  "Medial plateau, next to the tibial spine: 12.8 mm2 of traced border was left out, mostly where the bone turns steeply. Should cartilage climb higher there?",
+  "Condyle cartilage is left out because the lowest caps of both condyles were lost in cutting. Is plateau alone fair to show?",
+  "Is this 59-year-old donor's cartilage extent fair to show as typical?"
+ ],
+ "notChecked": "Knee ligaments: no footprints exist.",
+ "menisci": "Not in this file. Unfrozen, waiting for the reviewer."
+}

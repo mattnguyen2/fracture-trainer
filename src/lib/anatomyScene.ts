@@ -20,19 +20,23 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { AnatomyLayer, AnatomyRegion, Tap } from "./anatomy";
 
-const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ligamentTierC" | "ghost", number> = {
+const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ligamentTierC" | "jointCartilageTierC" | "ghost", number> = {
   bone: 0xe8dcc0,
   cartilage: 0x9db4c0,
+  "joint-cartilage": 0x8fb8d0,
   landmark: 0xff8a70,
   ligament: 0x4fd1b5,
   nerve: 0xfacc15,
   artery: 0xe5383b,
   tierC: 0xffffff,
   ligamentTierC: 0xc4f0e6,
+  jointCartilageTierC: 0xc3dcea,
   ghost: 0xa9a3e0,
   context: 0x8f8876,
   selected: 0x7dd3fc,
 };
+/** Paler colors for Tier C. */
+const PALE: Partial<Record<AnatomyLayer, keyof typeof COLOR>> = { ligament: "ligamentTierC", "joint-cartilage": "jointCartilageTierC" };
 const GHOST_OPACITY = 0.4;
 const PIN_RADIUS_M = 0.0035;
 const MAX_PIXEL_RATIO = 2;
@@ -41,8 +45,8 @@ const TAP_RINGS_PX = [8, 16, 22];
 const TAP_MOVE_PX = 8;
 
 export interface AnatomyScene {
-  /** Add the region's ligament file. Meshes the region does not name are left out. */
-  addLigaments(model: ArrayBuffer): Promise<void>;
+  /** Add one of the region's layer files. Meshes the region does not name are left out. */
+  addLayer(model: ArrayBuffer): Promise<void>;
   setView(id: string): void;
   /** Show these structures and hide the rest. Unnamed context parts follow the bones. */
   setShown(ids: ReadonlySet<string>): void;
@@ -79,7 +83,7 @@ export async function createAnatomyScene(
   const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial; color: number; opacity: number }[] = [];
   const addPart = (mesh: Mesh, id: string) => {
     const s = byId.get(id);
-    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" ? (s.layer === "ligament" ? "ligamentTierC" : "tierC") : s.layer];
+    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" ? (PALE[s.layer] ?? "tierC") : s.layer];
     const opacity = s?.ghost ? GHOST_OPACITY : 1;
     const material = new MeshStandardMaterial({ color, roughness: 0.75, opacity, transparent: opacity < 1, depthWrite: opacity === 1 });
     mesh.material = material;
@@ -171,7 +175,7 @@ export async function createAnatomyScene(
 
   let disposed = false;
   const api: AnatomyScene = {
-    async addLigaments(file) {
+    async addLayer(file) {
       const added = await parse(file);
       for (const { mesh, id } of meshesOf(added.scene)) {
         if (id && !disposed) addPart(mesh, id);

@@ -3,7 +3,7 @@
   "title": "Ribs and sternum",
   "packs": [],
   "note": "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
-  "limits": "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor.",
+  "limits": "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor. The Cartilage switch says coming soon, but the rib cartilage already shows with the bones.",
   "reviewStatus": "pending",
   "donor": {
     "id": "Visible Human Female",

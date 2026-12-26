@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  comingSoon,
   formatSize,
   groupOf,
   LAYER_GROUPS,
@@ -11,6 +10,7 @@ import {
   openingGroups,
   resolveTap,
   shownIds,
+  switchFor,
   tapFinds,
   type AnatomyRegion,
   type AnatomyStructure,
@@ -40,6 +40,7 @@ const MODES: { id: AnatomyMode; label: string }[] = [
 const DOT: Record<LayerGroup, string> = {
   bones: "bg-[#e8dcc0]",
   ligaments: "bg-[#4fd1b5]",
+  cartilage: "bg-[#c3dcea]",
   "nerves-vessels": "bg-[linear-gradient(90deg,#facc15_50%,#e5383b_50%)]",
 };
 const CHIP = "press flex min-h-11 shrink-0 items-center gap-2 rounded-full border text-sm";
@@ -81,8 +82,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   const [attempt, setAttempt] = useState(0);
   const [mode, setMode] = useState<AnatomyMode>("explore");
   const [layers, setLayers] = useState<ReadonlySet<LayerGroup>>(new Set());
-  /** The second file of a region with our own ligaments. */
-  const [ligaments, setLigaments] = useState<"none" | "loading" | "ready" | "failed">("none");
+  /** The region's layer files. Missing: not asked for yet. */
+  const [files, setFiles] = useState<Partial<Record<LayerGroup, "loading" | "ready" | "failed">>>({});
   const [ghostOn, setGhostOn] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -108,7 +109,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       if (!live) return;
       setRegion(r);
       setLayers(openingGroups(r));
-      setLigaments("none");
+      setFiles({});
       let renderer;
       try {
         renderer = createRenderer();
@@ -155,13 +156,15 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   }, [regionId, attempt, startMode]);
 
   // Keep the picture in step with the state.
-  const solo = mode === "name" && q !== null && !q.done;
+  // Joint cartilage is thin and lies between bones, so a selected one shows through them.
+  const covered = mode === "explore" && region?.structures.find((s) => s.id === selected)?.layer === "joint-cartilage";
+  const solo = covered || (mode === "name" && q !== null && !q.done);
   const lit = mode === "explore" ? selected : mode === "name" ? (q?.target.id ?? null) : q?.done ? q.target.id : null;
   useEffect(() => {
     if (status !== "ready" || !region) return;
     sceneRef.current?.setShown(shownIds(region, layers, mode !== "explore", ghostOn));
     sceneRef.current?.highlight(lit, solo);
-  }, [status, region, mode, layers, ligaments, ghostOn, lit, solo]);
+  }, [status, region, mode, layers, files, ghostOn, lit, solo]);
 
   const onTap = useCallback(
     (tap: Tap) => {
@@ -192,26 +195,26 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
 
   const showGroup = (group: LayerGroup) => {
     setLayers((now) => new Set([...now, group]));
-    if (group === "ligaments") void loadLigaments();
+    void loadLayer(group);
   };
-  const loadLigaments = async () => {
+  const loadLayer = async (group: LayerGroup) => {
     const scene = sceneRef.current;
-    const file = region?.ligamentModel;
-    if (!scene || !file || ligaments === "loading" || ligaments === "ready") return;
-    setLigaments("loading");
+    const file = region?.layerFiles?.[group];
+    if (!scene || !file || files[group] === "loading" || files[group] === "ready") return;
+    setFiles((now) => ({ ...now, [group]: "loading" }));
     let ok = false;
     try {
       const res = await fetch(file.src);
       if (res.ok) {
-        await scene.addLigaments(await res.arrayBuffer());
+        await scene.addLayer(await res.arrayBuffer());
         ok = true;
       }
     } catch {
       // offline: said below the switches
     }
     if (sceneRef.current !== scene) return; // another region is open by now
-    setLigaments(ok ? "ready" : "failed");
-    if (!ok) setLayers((now) => new Set([...now].filter((g) => g !== "ligaments")));
+    setFiles((now) => ({ ...now, [group]: ok ? "ready" : "failed" }));
+    if (!ok) setLayers((now) => new Set([...now].filter((g) => g !== group)));
   };
 
   const view = (id: string) => sceneRef.current?.setView(id);
@@ -342,8 +345,17 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
             <>
               {status === "ready" && (
                 <div role="group" aria-label="Show or hide" className={region.donor ? "grid grid-cols-3 gap-1" : "flex flex-wrap gap-1"}>
-                  {LAYER_GROUPS.filter((l) => region.structures.some((s) => groupOf(s.layer) === l.id)).map((l) => {
+                  {LAYER_GROUPS.filter((l) => switchFor(region, l.id)).map((l) => {
                     const on = layers.has(l.id);
+                    if (switchFor(region, l.id) === "soon")
+                      return (
+                        <button key={l.id} type="button" disabled className={`${CHIP} justify-center border-dashed border-line px-2 text-muted`}>
+                          <span className="leading-tight">
+                            {l.label}
+                            <span className="block text-xs">coming soon</span>
+                          </span>
+                        </button>
+                      );
                     return (
                       <button
                         key={l.id}
@@ -362,14 +374,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                       </button>
                     );
                   })}
-                  {comingSoon(region).map((label) => (
-                    <button key={label} type="button" disabled className={`${CHIP} justify-center border-dashed border-line px-2 text-muted`}>
-                      <span className="leading-tight">
-                        {label}
-                        <span className="block text-xs">coming soon</span>
-                      </span>
-                    </button>
-                  ))}
                   {ghost?.ghost && (
                     <button
                       type="button"
@@ -386,13 +390,18 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   )}
                 </div>
               )}
-              {region.ligamentModel && (
-                <p role="status" className="text-sm leading-snug text-muted empty:hidden">
-                  {ligaments === "failed"
-                    ? "The ligaments could not load. Check your connection, then tap Ligaments again."
-                    : layers.has("ligaments") && (ligaments === "loading" ? `Loading ligaments (${formatSize(region.ligamentModel.bytes)})\u2026` : region.ligamentModel.note)}
-                </p>
-              )}
+              {LAYER_GROUPS.map(({ id, label }) => {
+                const file = region.layerFiles?.[id];
+                return (
+                  file && (
+                    <p key={id} role="status" className="text-sm leading-snug text-muted empty:hidden">
+                      {files[id] === "failed"
+                        ? `${label} could not load. Check your connection, then tap ${label} again.`
+                        : layers.has(id) && (files[id] === "loading" ? `Loading ${label.toLowerCase()} (${formatSize(file.bytes)})\u2026` : file.note)}
+                    </p>
+                  )
+                );
+              })}
               {ghost?.ghost && <p className="text-sm leading-snug text-muted">{ghostOn ? ghost.ghost.label : ghost.ghost.off}</p>}
               <div aria-live="polite">
                 {byId(selected) ? (
@@ -479,7 +488,17 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
               <p>{region.note}</p>
               <p>Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.</p>
               <p className="[overflow-wrap:anywhere]">{credits[region.model.attributionId]}</p>
-              {region.ligamentModel && layers.has("ligaments") && <p className="[overflow-wrap:anywhere]">{credits[region.ligamentModel.attributionId]}</p>}
+              {LAYER_GROUPS.map(({ id }) => {
+                const file = region.layerFiles?.[id];
+                return (
+                  file &&
+                  layers.has(id) && (
+                    <p key={id} className="[overflow-wrap:anywhere]">
+                      {credits[file.attributionId]}
+                    </p>
+                  )
+                );
+              })}
               <p>
                 <a href="/attribution#models" target="_blank" className="inline-block py-1 text-sky underline">
                   How the 3D models were made, and their limits

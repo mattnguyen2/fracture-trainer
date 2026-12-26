@@ -30,7 +30,7 @@ function checkNotes(r: Noted) {
   if (r.donor) expect(html).toMatch(/Source-checked · Not expert-reviewed/);
   else for (const s of r.structures.filter(isUnreviewed)) expect(html).toContain(s.name);
   const variant = r.donor?.variant;
-  for (const t of [r.donor?.label, variant?.label, variant?.note, r.limits, r.ligamentModel?.limits]) if (t) expect(html).toContain(t);
+  for (const t of [r.donor?.label, variant?.label, variant?.note, r.limits, ...Object.values(r.layerFiles ?? {}).map((f) => f.limits)]) if (t) expect(html).toContain(t);
   for (const s of r.structures) {
     for (const t of [s.tierReason, s.tierCEdge, s.variant?.label, s.variant?.note, s.holdsTierC, s.ghost?.card, s.ghost?.label]) if (t) expect(html, s.id).toContain(t);
     if (s.drawn) expect(html).toContain(`${s.name}:</span> Drawn`);
@@ -58,7 +58,7 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
       const list = renderToStaticMarkup(createElement(StructureList, { region: r, selected: null, onSelect: () => {} }));
       expect(cards.join("").length).toBeGreaterThan(0);
       // Source links name the dataset, so only the words are checked.
-      expect([...cards, list, r.note, r.ligamentModel?.note, r.ligamentModel && loadCredits()[r.ligamentModel.attributionId]].join("\n")).not.toMatch(/review|source-checked|expert|donor|variant|drawn|uncertain|explore only|tier\b/i);
+      expect([...cards, list, r.note, ...Object.values(r.layerFiles ?? {}).flatMap((f) => [f.note, loadCredits()[f.attributionId]])].join("\n")).not.toMatch(/review|source-checked|expert|donor|variant|drawn|uncertain|explore only|tier\b/i);
     });
 
     it("says all of it on the credits page", () => checkNotes(r));
