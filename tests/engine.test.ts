@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDays, daysBetween } from "@/lib/dates";
-import { flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
+import { CLASSIFY, confidenceNote, flowReducer, initFlow, isSettled, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { migrate, parseProgress } from "@/lib/storage";
@@ -52,6 +52,15 @@ describe("storage migration", () => {
     expect(p.cases.a).toMatchObject({ correctCount: 1, certainStreak: 0, confidentWrong: false });
   });
 
+  it("loads progress saved before the confidence tap moved: missing confidence stays unrecorded, never guessed", () => {
+    const old = { attempts: 1, lastCorrect: true, intervalDays: 3, dueDate: "2026-12-21" };
+    const p = parseProgress(JSON.stringify({ cases: { none: old, odd: { ...old, confidence: "very" }, kept: { ...old, confidence: "certain" } } }));
+    expect(p.cases.none).toMatchObject({ confidence: null, confidentWrong: false, dueDate: "2026-12-21", intervalDays: 3 });
+    expect(p.cases.odd.confidence).toBeNull();
+    expect(p.cases.kept.confidence).toBe("certain");
+    expect(migrate(JSON.parse(JSON.stringify(p)))).toEqual(p); // and round-trips
+  });
+
   it("drops case entries without a valid due date", () => {
     expect(migrate({ cases: { a: { attempts: 1 }, b: { dueDate: "tomorrow" } } }).cases).toEqual({});
   });
@@ -61,19 +70,17 @@ describe("learn flow", () => {
   const key = (): number[] => [0, 1, 2];
   const run = (s: FlowState, ...actions: FlowAction[]) => actions.reduce((st, a) => flowReducer(st, a, key), s);
 
-  it("walks FILM -> Q1 -> Q2 -> Q3 -> REVEAL -> CONFIDENCE -> next FILM -> SUMMARY", () => {
+  it("walks FILM -> Q1 -> Q2 + confidence -> Q3 -> REVEAL -> next FILM -> SUMMARY", () => {
     let s = initFlow(["a", "b"]);
     expect(s.phase).toBe("film");
     s = run(s, { type: "begin" });
     expect([s.phase, s.qIndex]).toEqual(["question", 0]);
     s = run(s, { type: "answer", authoredIndex: 0 }, { type: "continue" });
     expect(s.qIndex).toBe(1);
-    s = run(s, { type: "answer", authoredIndex: 3 }, { type: "continue" });
+    s = run(s, { type: "answer", authoredIndex: 3 }, { type: "confidence", confidence: "fairly-sure" }, { type: "continue" });
     s = run(s, { type: "answer", authoredIndex: 2 }, { type: "continue" });
     expect(s.phase).toBe("reveal");
     s = run(s, { type: "continue" });
-    expect(s.phase).toBe("confidence");
-    s = run(s, { type: "confidence", confidence: "fairly-sure" });
     expect([s.phase, s.caseIndex]).toEqual(["film", 1]);
     expect(s.records[0]).toEqual({
       caseId: "a",
@@ -88,11 +95,11 @@ describe("learn flow", () => {
       { type: "answer", authoredIndex: 0 },
       { type: "continue" },
       { type: "answer", authoredIndex: 1 },
+      { type: "confidence", confidence: "certain" },
       { type: "continue" },
       { type: "answer", authoredIndex: 2 },
       { type: "continue" },
       { type: "continue" },
-      { type: "confidence", confidence: "certain" },
     );
     expect(s.phase).toBe("summary");
     expect(s.records.map((x) => x.correct)).toEqual([
@@ -116,5 +123,61 @@ describe("learn flow", () => {
 
   it("an empty set goes straight to summary", () => {
     expect(initFlow([]).phase).toBe("summary");
+  });
+});
+
+describe("confidence tap", () => {
+  const key = (): number[] => [0, 1, 2, 3];
+  const run = (s: FlowState, ...actions: FlowAction[]) => actions.reduce((st, a) => flowReducer(st, a, key), s);
+  const sure: FlowAction = { type: "confidence", confidence: "certain" };
+  const pick = (i: number): FlowAction => ({ type: "answer", authoredIndex: i });
+  const next: FlowAction = { type: "continue" };
+
+  it("Classify: the pick can change until the tap, then both lock; no feedback and no moving on before it", () => {
+    let s = run(initFlow(["a"]), { type: "begin" }, pick(0), next);
+    expect(s.qIndex).toBe(CLASSIFY);
+    expect(run(s, sure)).toBe(s); // nothing picked yet
+    s = run(s, pick(3));
+    expect(isSettled(s)).toBe(false);
+    expect(run(s, next)).toBe(s);
+    s = run(s, pick(1));
+    expect(s.answers[CLASSIFY]).toBe(1);
+    s = run(s, sure);
+    expect([isSettled(s), s.confidence]).toEqual([true, "certain"]);
+    expect(run(s, pick(2))).toBe(s);
+    expect(run(s, { type: "confidence", confidence: "guessed" })).toBe(s);
+  });
+
+  it.each(["standard", "field", "paired"] as const)("only Classify asks (%s)", (mode) => {
+    let s = run(initFlow(["a"]), { type: "begin", mode });
+    const asked: number[] = [];
+    while (s.phase === "question") {
+      s = run(s, pick(0));
+      if (!isSettled(s)) {
+        asked.push(s.qIndex);
+        s = run(s, { type: "confidence", confidence: "guessed" });
+      } else expect(run(s, sure)).toBe(s);
+      s = run(s, next);
+    }
+    expect(asked).toEqual([CLASSIFY]);
+    expect(s.phase).toBe("reveal");
+    expect(run(s, sure)).toBe(s);
+    expect(run(s, next).records[0].confidence).toBe("guessed");
+  });
+
+  it("does not carry over to the next case", () => {
+    const s = run(initFlow(["a", "b"]), { type: "begin" }, pick(0), next, pick(1), sure, next, pick(2), next, next);
+    expect([s.phase, s.caseIndex, s.confidence]).toEqual(["film", 1, null]);
+  });
+
+  it("speaks up only for sure-and-wrong and guessed-and-right", () => {
+    expect(confidenceNote(false, "certain", "Weber B")).toMatch(/^You were certain, but the answer is: Weber B\./);
+    expect(confidenceNote(false, "fairly-sure", "Weber B")).toMatch(/^You were fairly sure, but/);
+    expect(confidenceNote(true, "guessed", "Weber B")).toMatch(/^You guessed right\./);
+    expect(confidenceNote(false, "guessed", "Weber B")).toBeNull();
+    expect(confidenceNote(true, "certain", "Weber B")).toBeNull();
+    expect(confidenceNote(true, "fairly-sure", "Weber B")).toBeNull();
+    for (const right of [true, false])
+      for (const c of ["guessed", "fairly-sure", "certain"] as const) expect(confidenceNote(right, c, "Weber B") ?? "").not.toContain("\u2014");
   });
 });

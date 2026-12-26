@@ -1,5 +1,5 @@
 # Spec: Case Flow, Data Model, Learning Engine, Modes
-Version 0.3 — Dec 19, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
+Version 0.4, Dec 25, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
 
 ## 1. Case data model (JSON schema)
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
@@ -94,20 +94,23 @@ the standard key word for word. Copied option sets and explanations are
 still rejected, and the reason cannot repeat either explanation.
 
 ## 2. Case screen flow (Learn mode, the core loop)
-States: FILM → Q1 → Q2 → Q3 → REVEAL → CONFIDENCE → NEXT.
+States: FILM → Q1 → Q2 + confidence tap → Q3 → REVEAL → NEXT.
 1. FILM: X-ray fills width; pinch zoom + pan; brightness/contrast sliders
    (CSS filters); history card above; view switcher if multiple views.
    "Begin questions" button. No timer in Learn mode.
 2. Q1/Q2/Q3: one question per screen, film stays visible (shrinks to top
    half on phone). Four options (Classify may have five), large tap targets. Selecting locks the
    answer, shows correct/incorrect + one-line explanation, then Continue.
-   No going back (retrieval practice; changing answers teaches guessing).
+   No going back, because the answer has been shown.
+   Classify only: after the pick, "How sure are you?" Guessed / Fairly sure /
+   Certain, on the same screen, before any right or wrong. The pick can
+   change until that tap. Then the feedback shows as usual, plus one line for
+   confident-and-wrong (a direct correction) or guessed-and-right
+   (reinforcement). Locate, Decide, Rounds and Walkthrough never ask.
 3. REVEAL: annotated film (annotation pins toggleable), then the teaching
    image when the case has one (labeled as not this patient), science card in
    five labeled rows, pearl highlighted, sources collapsed at bottom.
-4. CONFIDENCE: "How sure were you overall?" Guessed / Fairly sure /
-   Certain. One tap, then auto-advance.
-5. NEXT: next case or set summary (score, accuracy by type, streak).
+4. NEXT: next case or set summary (score, accuracy by type, streak).
 
 Decide mode (specs/paired-decide.md): Standard / Paired / Field, chosen on
 the FILM screen and in Settings, stored in progress.settings.decideMode.
@@ -116,7 +119,7 @@ without a fieldVariant are always standard, with a note that a field
 version is coming. The mode is fixed when "Begin questions" is tapped.
 - Standard: Q1, Q2, Q3 as above.
 - Paired: Q1, Q2, Q3a standard decide, then Q3b field decide under its
-  setting line (fixed order). One confidence tap after Q3b. The REVEAL adds
+  setting line (fixed order). The REVEAL adds
   a contrast line (same injury, different setting, different right answer:
   both keys and why, built from the variant's first "what changes"
   sentence) and the Field notes card. A same-answer pair says "same right
@@ -134,8 +137,11 @@ attempts, last result, confidence, next due date.
 
 ## 3. Spaced repetition rules
 Simplified SM-2 style intervals, stored per case in localStorage:
-- Wrong on Q2 or Q3, OR confident-and-wrong: due tomorrow (interval 1d),
-  ease resets.
+- Wrong on Q2 or Q3: due tomorrow (interval 1d), ease resets.
+- Confident-and-wrong = Q2 wrong while fairly sure or certain. Also due
+  tomorrow, and listed in the danger zone (§4). Q1 and Q3 never count.
+- Confidence not recorded (Walkthrough, older data): as fairly sure for the
+  interval, never as guessed, and never toward retirement.
 - Correct but "guessed": due in 2 days.
 - Correct + fairly sure: interval x2 (1→3→7→14 days).
 - Correct + certain, 3rd consecutive: retire to 30-day maintenance.

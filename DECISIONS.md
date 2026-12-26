@@ -242,3 +242,10 @@ Dated one-line decision log. Newest at the bottom.
   - Rule 3 does not ban "normal", because distal-radius-003 offers "Normal post-reduction alignment". Rule 4 allows "normal" in histories, for exam findings, but not in alt text or the Locate explanation, which Learn shows before Classify.
   - femoral-neck-garden-003 counts toward its pack's two normals once it is read, pinned and moved off the end of the file. Its rekey waits for the pack.
   - A rural version may keep the standard answer if `fieldVariant.sameAnswerReason` says why. The Mixed reveal then says "same right answer".
+- 2026-12-25: Confidence tap built as decided 2026-12-24: on Classify only, before right or wrong shows. Supersedes the end-of-case tap (specs/case-flow.md section 2 updated) and the 2026-12-19 rule that any wrong answer, Q1 included, counts as "confident and wrong":
+  - The Classify pick can change until the confidence tap. Other questions still lock on the first tap.
+  - "Confident and wrong" is Classify wrong while fairly sure or certain. It comes back the next day, like every wrong Classify or Decide: one day is already the shortest gap, so the tap adds the danger zone entry and a direct correction, not an earlier date. A miss on Locate alone no longer shortens the interval.
+  - A case is saved when the learner taps Continue on the reveal, where the end tap used to come next.
+  - Walkthrough's own end-of-case tap is removed. Its results are stored with confidence unrecorded. Nothing on screen used it.
+  - Stored progress with no confidence loads as unrecorded, never as "guessed". Danger zone entries saved under the old rule stay until the case is answered again.
+  - The mascot's "Bro. Confidence?" facepalm played only on the removed end tap, so it no longer appears. The mascot itself is unchanged.

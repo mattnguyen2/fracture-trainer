@@ -18,9 +18,9 @@ export function isCaseCorrect(result: CaseResult): boolean {
   return result.correct[1] && result.correct[2];
 }
 
-/** Any answer wrong (including Q1) while the user said fairly sure or certain. */
+/** Classify (Q2) wrong while fairly sure or certain. Locate and Decide never count (DECISIONS.md 2026-12-24). */
 export function isConfidentWrong(result: CaseResult): boolean {
-  return result.confidence !== "guessed" && result.correct.some((c) => !c);
+  return (result.confidence === "fairly-sure" || result.confidence === "certain") && !result.correct[1];
 }
 
 /**
@@ -47,14 +47,15 @@ export function scheduleCase(
   let intervalDays: number;
   let certainStreak: number;
 
-  if (!correct || confidentWrong) {
-    // Wrong on Q2/Q3, or confident and wrong anywhere: tomorrow, ease resets.
+  if (!correct) {
+    // Wrong on Q2 or Q3, so confident and wrong too: tomorrow, ease resets.
     intervalDays = WRONG_INTERVAL;
     certainStreak = 0;
   } else if (result.confidence === "guessed") {
     intervalDays = GUESSED_INTERVAL;
     certainStreak = 0;
-  } else if (result.confidence === "fairly-sure") {
+  } else if (result.confidence !== "certain") {
+    // Fairly sure, or confidence not recorded: the normal ladder.
     intervalDays = nextLadderInterval(prevInterval);
     certainStreak = 0;
   } else {

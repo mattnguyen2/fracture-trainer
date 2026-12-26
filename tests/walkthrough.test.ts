@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Walkthrough mode (specs/walkthrough.md): pilot content, validator rules (explanation everywhere,
 // tier-honest options, cited and graded claims, no em dashes, reveal-only images), flow under each
 // setting, hard stop fail state, SRS weaker-of-two, separate progress, offline.
@@ -58,7 +59,7 @@ function play(w: Walkthrough, mode: DecideMode, pick: (s: Step, key: number) => 
     if (isQuestionStep(s)) st = walkReducer(st, { type: "answer", authoredIndex: pick(s, keyOf(c, s)) });
     st = walkReducer(st, { type: "continue" });
   }
-  return walkReducer(st, { type: "confidence", confidence: "fairly-sure" });
+  return st;
 }
 const wrongOf = (key: number) => (key === 0 ? 1 : 0);
 
@@ -436,7 +437,7 @@ describe("progress is device-local and separate from Learn", () => {
 
   it("records under progress.walkthroughs only", () => {
     const before = withDecideMode(emptyProgress(), "paired");
-    const after = recordWalkthrough(before, ankle.id, result, "certain", TODAY);
+    const after = recordWalkthrough(before, ankle.id, result, TODAY);
     expect(after.walkthroughs?.[ankle.id]).toMatchObject({ attempts: 1, lastCorrect: true });
     expect(after.cases).toEqual({});
     expect(after.standard).toEqual(before.standard);
@@ -446,12 +447,21 @@ describe("progress is device-local and separate from Learn", () => {
 
   it("a wrong walkthrough comes back tomorrow", () => {
     const bad = walkResult(play(ankle, "paired", (s, k) => (s.type === "gate" ? wrongOf(k) : k)), c);
-    const p = recordWalkthrough(emptyProgress(), ankle.id, bad, "certain", TODAY);
-    expect(p.walkthroughs?.[ankle.id]).toMatchObject({ dueDate: "2026-12-21", lastCorrect: false, confidentWrong: true });
+    const p = recordWalkthrough(emptyProgress(), ankle.id, bad, TODAY);
+    expect(p.walkthroughs?.[ankle.id]).toMatchObject({ dueDate: "2026-12-21", lastCorrect: false, confidence: null, confidentWrong: false });
+  });
+
+  it("never asks for confidence: Classify is graded at once and the last step opens the summary", () => {
+    const steps = initWalk(ankle, "paired").steps;
+    let st = { ...initWalk(ankle, "paired"), pos: steps.findIndex((s) => s.type === "classify") };
+    st = walkReducer(st, { type: "answer", authoredIndex: 0 });
+    expect(walkReducer(st, { type: "answer", authoredIndex: 1 })).toBe(st); // locked by the pick itself
+    expect(walkReducer(st, { type: "continue" }).pos).toBe(st.pos + 1);
+    expect(readFileSync("src/app/walkthrough/[id]/WalkthroughSession.tsx", "utf8")).not.toMatch(/confidence|how sure/i);
   });
 
   it("survives storage, export and import", () => {
-    const p = recordWalkthrough(emptyProgress(), ankle.id, result, "certain", TODAY);
+    const p = recordWalkthrough(emptyProgress(), ankle.id, result, TODAY);
     expect(parseProgress(JSON.stringify(p)).walkthroughs).toEqual(p.walkthroughs);
     const imported = parseImport(exportProgress(p, "2026-12-20T00:00:00Z"), new Set(cases.map((x) => x.id)));
     expect(imported.ok && imported.progress.walkthroughs).toEqual(p.walkthroughs);

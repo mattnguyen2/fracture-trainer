@@ -8,7 +8,7 @@ Every case with a fieldVariant asks BOTH decide questions: standard Q3, then fie
 ## Flow
 - Q1 locate, Q2 classify unchanged.
 - Q3a standard decide, Q3b field decide (setting line shown). Order fixed standard then field so contrast lands.
-- Confidence once after Q3b, or per question if trivial. Prefer once to keep pace.
+- Confidence once, on Q2 classify, before its feedback (2026-12-25; was once after Q3b).
 - Reveal: standard explanation, Field notes card, explicit contrast line: same injury, different setting, different right answer because X. A pair marked with `sameAnswerReason` reads: same injury, different setting, same right answer because X (2026-12-25).
 - Cases without fieldVariant: standard only, note field version coming.
 

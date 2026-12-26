@@ -18,7 +18,7 @@ import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
 import { permutation } from "@/lib/shuffle";
 import { readProgress, writeProgress } from "@/lib/storage";
-import type { Case, Confidence, FieldSource } from "@/lib/types";
+import type { Case, FieldSource } from "@/lib/types";
 import {
   caseQuestion,
   filmsVisibleAt,
@@ -52,12 +52,6 @@ interface Props {
 const PRIMARY =
   "press flex min-h-14 w-full items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
 const LABEL = "text-xs font-semibold uppercase tracking-wider text-muted";
-
-const CONFIDENCE: { value: Confidence; label: string }[] = [
-  { value: "guessed", label: "Guessed" },
-  { value: "fairly-sure", label: "Fairly sure" },
-  { value: "certain", label: "Certain" },
-];
 
 interface Session {
   flow: WFlowState;
@@ -103,7 +97,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
 
   const { flow } = session;
   // One step's content, remounted per step so each new question slides in. The summary turns over like the Learn reveal.
-  const Stage = flow.phase === "summary" ? RevealStage : flow.phase === "step" ? StepEnter : RiseIn;
+  const Stage = flow.phase === "summary" ? RevealStage : StepEnter;
   const step = flow.phase === "step" ? flow.steps[flow.pos] : null;
   const dispatch = (a: WAction) => setSession((s) => (s ? { ...s, flow: walkReducer(s.flow, a) } : s));
   const films = filmsFor(c);
@@ -111,12 +105,12 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   const pres = w.steps[0].type === "presentation" ? w.steps[0] : null;
   const mode = walkthroughMode(w, session.setting);
 
-  const chooseConfidence = (confidence: Confidence) => {
-    const next = walkReducer(flow, { type: "confidence", confidence });
+  const goOn = () => {
+    const next = walkReducer(flow, { type: "continue" });
+    if (next.phase !== "summary") return setSession({ ...session, flow: next });
     const result = walkResult(next, c);
-    const today = localDay(new Date());
     // Walkthroughs are stored in their own map: Learn stats and the daily set never see them.
-    writeProgress(recordWalkthrough(readProgress(), w.id, result, confidence, today));
+    writeProgress(recordWalkthrough(readProgress(), w.id, result, localDay(new Date())));
     setSession({ ...session, flow: next, result });
   };
 
@@ -129,9 +123,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
         <span className="text-right">
           {flow.phase === "step"
             ? `Step ${flow.pos + 1} of ${flow.steps.length} · ${stepTitle(flow.steps[flow.pos])}`
-            : flow.phase === "confidence"
-              ? "Confidence"
-              : "Summary"}
+            : "Summary"}
         </span>
       </div>
 
@@ -159,27 +151,8 @@ export function WalkthroughSession({ w, c, credits }: Props) {
             credits={credits}
             result={flow.steps[flow.pos].type === "outcome" ? walkResult(flow, c) : null}
             onAnswer={(i) => dispatch({ type: "answer", authoredIndex: i })}
-            onContinue={() => dispatch({ type: "continue" })}
+            onContinue={goOn}
           />
-        )}
-
-        {flow.phase === "confidence" && (
-          <section className="flex flex-col gap-3 pt-6">
-            <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
-            <p className="text-muted">Be honest. Confident and wrong comes back soonest.</p>
-            <div className="mt-2 flex flex-col gap-3">
-              {CONFIDENCE.map((o) => (
-                <button
-                  key={o.value}
-                  type="button"
-                  onClick={() => chooseConfidence(o.value)}
-                  className="press min-h-16 rounded-2xl border border-line bg-surface px-4 text-lg font-medium active:bg-raised"
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </section>
         )}
 
         {flow.phase === "summary" && session.result && (

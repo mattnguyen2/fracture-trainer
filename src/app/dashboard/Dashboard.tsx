@@ -210,7 +210,7 @@ function DangerZone({ s }: { s: Summary }) {
     <section id="danger-zone" className="scroll-mt-4">
       <SectionTitle>Confident and wrong</SectionTitle>
       <p className="mt-1 text-sm text-muted">
-        Cases you missed while fairly sure or certain. These come back soonest. Tap one to review it now.
+        Cases you classified wrong while fairly sure or certain. These come back soonest. Tap one to review it now.
       </p>
       {s.dangerZone.length === 0 ? (
         <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">

@@ -1,17 +1,21 @@
 // Learn mode state machine (specs/case-flow.md §2, specs/paired-decide.md):
-// FILM -> Q1 -> Q2 -> Q3 [-> Q3b in paired mode] -> REVEAL -> CONFIDENCE -> NEXT (next case's FILM, or SUMMARY).
-// Pure reducer: no clock, no storage. The component persists results on CONFIDENCE.
+// FILM -> Q1 -> Q2 + confidence tap -> Q3 [-> Q3b in paired mode] -> REVEAL -> NEXT (next case's FILM, or SUMMARY).
+// Pure reducer: no clock, no storage. The component persists the case's record when the reveal is left.
 
 import type { DecideMode } from "./field";
 import type { Confidence } from "./types";
 
-export type Phase = "film" | "question" | "reveal" | "confidence" | "summary";
+export type Phase = "film" | "question" | "reveal" | "summary";
+
+/** Classify is the second question in every mode, and the only one with a confidence tap. */
+export const CLASSIFY = 1;
 
 export interface CaseRecord {
   caseId: string;
   /** Selected option per asked question, as an index in authored order (4 in paired mode). */
   answers: number[];
   correct: boolean[];
+  /** How sure the learner was of Classify, tapped before its feedback. */
   confidence: Confidence;
   /** The mode this case was asked in (standard for cases without a field variant). */
   mode: DecideMode;
@@ -25,6 +29,8 @@ export interface FlowState {
   qIndex: number;
   /** Authored-order answer per asked question for the current case; null until answered. */
   answers: (number | null)[];
+  /** The current case's confidence tap; null until tapped. */
+  confidence: Confidence | null;
   /** The current case's mode; fixed at "begin" so the questions never change mid-case. */
   mode: DecideMode;
   records: CaseRecord[];
@@ -51,9 +57,15 @@ export function initFlow(caseIds: string[]): FlowState {
     phase: caseIds.length === 0 ? "summary" : "film",
     qIndex: 0,
     answers: blank("standard"),
+    confidence: null,
     mode: "standard",
     records: [],
   };
+}
+
+/** The current question's answer is final, so its feedback may show. Classify also waits for the confidence tap. */
+export function isSettled(s: FlowState): boolean {
+  return s.answers[s.qIndex] !== null && (s.qIndex !== CLASSIFY || s.confidence !== null);
 }
 
 /** correctIndexes: authored correctIndex per question of the current case as asked in `mode`. */
@@ -66,12 +78,12 @@ export function flowReducer(
     case "begin": {
       if (state.phase !== "film") return state;
       const mode = action.mode ?? "standard";
-      return { ...state, phase: "question", qIndex: 0, mode, answers: blank(mode) };
+      return { ...state, phase: "question", qIndex: 0, mode, answers: blank(mode), confidence: null };
     }
 
     case "answer": {
-      // Selecting locks the answer: a second tap on the same question is ignored.
-      if (state.phase !== "question" || state.answers[state.qIndex] !== null) return state;
+      // A settled answer is locked: feedback is showing. A Classify pick can change until the confidence tap.
+      if (state.phase !== "question" || isSettled(state)) return state;
       const answers = [...state.answers];
       answers[state.qIndex] = action.authoredIndex;
       return { ...state, answers };
@@ -79,47 +91,63 @@ export function flowReducer(
 
     case "continue":
       if (state.phase === "question") {
-        if (state.answers[state.qIndex] === null) return state; // must answer first; no skipping
+        if (!isSettled(state)) return state; // must answer first; no skipping
         if (state.qIndex < state.answers.length - 1) return { ...state, qIndex: state.qIndex + 1 };
         return { ...state, phase: "reveal" };
       }
-      if (state.phase === "reveal") return { ...state, phase: "confidence" };
+      if (state.phase === "reveal") return finishCase(state, correctIndexes);
       return state;
 
-    case "confidence": {
-      // One confidence tap per case, after the last decide question (paired included).
-      if (state.phase !== "confidence") return state;
-      const caseId = state.caseIds[state.caseIndex];
-      const key = correctIndexes(caseId, state.mode);
-      const answers = state.answers as number[];
-      const record: CaseRecord = {
-        caseId,
-        answers,
-        correct: answers.map((a, i) => a === key[i]),
-        confidence: action.confidence,
-        mode: state.mode,
-      };
-      const records = [...state.records, record];
-      const last = state.caseIndex >= state.caseIds.length - 1;
-      return {
-        ...state,
-        records,
-        caseIndex: last ? state.caseIndex : state.caseIndex + 1,
-        phase: last ? "summary" : "film",
-        qIndex: 0,
-        answers: blank("standard"),
-        mode: "standard",
-      };
-    }
+    case "confidence":
+      if (state.phase !== "question" || state.qIndex !== CLASSIFY || state.answers[CLASSIFY] === null || state.confidence !== null) return state;
+      return { ...state, confidence: action.confidence };
   }
 }
 
-/** How far through the set, 0 to 1: every answer, reveal and confidence tap moves it, and only the summary is 1. */
+/** Record the case and move to the next one, or to the summary. */
+function finishCase(state: FlowState, correctIndexes: (caseId: string, mode: DecideMode) => number[]): FlowState {
+  const caseId = state.caseIds[state.caseIndex];
+  const key = correctIndexes(caseId, state.mode);
+  const answers = state.answers as number[];
+  const record: CaseRecord = {
+    caseId,
+    answers,
+    correct: answers.map((a, i) => a === key[i]),
+    confidence: state.confidence!, // set: Classify cannot be left without it
+    mode: state.mode,
+  };
+  const records = [...state.records, record];
+  const last = state.caseIndex >= state.caseIds.length - 1;
+  return {
+    ...state,
+    records,
+    caseIndex: last ? state.caseIndex : state.caseIndex + 1,
+    phase: last ? "summary" : "film",
+    qIndex: 0,
+    answers: blank("standard"),
+    confidence: null,
+    mode: "standard",
+  };
+}
+
+/** How far through the set, 0 to 1: every settled answer and every reveal moves it, and only the summary is 1. */
 export function flowProgress(s: FlowState): number {
   if (s.phase === "summary") return 1;
   const questions = s.answers.length;
-  // Screens in a case: the questions, the reveal, the confidence tap.
-  const done =
-    s.phase === "film" ? 0 : s.phase === "question" ? s.qIndex + (s.answers[s.qIndex] === null ? 0 : 1) : s.phase === "reveal" ? questions : questions + 1;
-  return (s.caseIndex + done / (questions + 2)) / s.caseIds.length;
+  // Screens in a case: the questions, then the reveal.
+  const done = s.phase === "film" ? 0 : s.phase === "question" ? s.qIndex + (isSettled(s) ? 1 : 0) : questions;
+  return (s.caseIndex + done / (questions + 1)) / s.caseIds.length;
+}
+
+/**
+ * Line under the Classify feedback, only where confidence teaches something: sure and wrong gets a
+ * direct correction, a right guess gets reinforcement. Everything else gets nothing extra.
+ */
+export function confidenceNote(right: boolean, confidence: Confidence, key: string): string | null {
+  if (!right && confidence !== "guessed") {
+    const sure = confidence === "certain" ? "certain" : "fairly sure";
+    return `You were ${sure}, but the answer is: ${key}. Find what misled you before you move on.`;
+  }
+  if (right && confidence === "guessed") return "You guessed right. Read the reason above so next time you know it.";
+  return null;
 }

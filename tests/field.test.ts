@@ -193,11 +193,17 @@ describe("modes and question order", () => {
 
 describe("learn flow in each mode", () => {
   const key = (id: string, mode: DecideMode) => answerKey(byId.get(id)!, mode);
+  /** Answer, tap confidence (ignored everywhere but Classify), continue. */
+  const step = (s: FlowState, a: number): FlowState =>
+    ([{ type: "answer", authoredIndex: a }, { type: "confidence", confidence: "fairly-sure" }, { type: "continue" }] as const).reduce(
+      (st, action) => flowReducer(st, action, key),
+      s,
+    );
   const play = (c: Case, mode: DecideMode, answers: number[]): FlowState => {
     let s = flowReducer(initFlow([c.id]), { type: "begin", mode: caseMode(c, mode) }, key);
-    for (const a of answers) s = flowReducer(flowReducer(s, { type: "answer", authoredIndex: a }, key), { type: "continue" }, key);
+    for (const a of answers) s = step(s, a);
     expect(s.phase).toBe("reveal");
-    return flowReducer(flowReducer(s, { type: "continue" }, key), { type: "confidence", confidence: "fairly-sure" }, key);
+    return flowReducer(s, { type: "continue" }, key);
   };
   const std = ankle.questions.map((q) => q.correctIndex);
   const fieldKey = ankle.fieldVariant!.correctIndex;
@@ -207,14 +213,14 @@ describe("learn flow in each mode", () => {
     expect(s.records[0]).toMatchObject({ mode: "standard", correct: [true, true, true] });
   });
 
-  it("paired: four questions, then one confidence tap; both decide answers scored", () => {
+  it("paired: four questions, one confidence tap on Classify; both decide answers scored", () => {
     const s = play(ankle, "paired", [...std, fieldKey]);
     expect(s.records[0]).toMatchObject({ mode: "paired", correct: [true, true, true, true] });
   });
 
   it("paired: the reveal waits for Q3b", () => {
     let s = flowReducer(initFlow([ankle.id]), { type: "begin", mode: "paired" }, key);
-    for (const a of std) s = flowReducer(flowReducer(s, { type: "answer", authoredIndex: a }, key), { type: "continue" }, key);
+    for (const a of std) s = step(s, a);
     expect([s.phase, s.qIndex]).toEqual(["question", 3]);
   });
 
@@ -225,8 +231,8 @@ describe("learn flow in each mode", () => {
 
   it("the mode is fixed at begin and resets for the next case", () => {
     let s = flowReducer(initFlow([ankle.id, noVariant.id]), { type: "begin", mode: "paired" }, key);
-    for (let i = 0; i < 4; i++) s = flowReducer(flowReducer(s, { type: "answer", authoredIndex: 0 }, key), { type: "continue" }, key);
-    s = flowReducer(flowReducer(s, { type: "continue" }, key), { type: "confidence", confidence: "guessed" }, key);
+    for (let i = 0; i < 4; i++) s = step(s, 0);
+    s = flowReducer(s, { type: "continue" }, key);
     expect([s.phase, s.mode, s.answers.length]).toEqual(["film", "standard", 3]);
   });
 });

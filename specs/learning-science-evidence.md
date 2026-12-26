@@ -271,7 +271,7 @@ A 20-per-group AR study can only detect very large effects, and a null result fr
 
 ## 9. Decisions
 
-**All decided by Mathew, 2026-12-24. Nothing is built yet.**
+**All decided by Mathew, 2026-12-24. Item 1 was built 2026-12-25 (DECISIONS.md).**
 
 1. **The confidence tap moves before feedback, on Classify only:** after the learner picks an answer, before right or wrong shows. Every question keeps its immediate explanation. The rating no longer covers Decide, so "confident and wrong" is judged on Classify alone.
 2. **Some paired cases may keep the same answer in the rural setting.** The author marks the pair as deliberate and explains why the setting does not change the answer. The validator still rejects unmarked copies and simple rewording. Only some pairs, so that "rural" does not come to mean "pick the other one".

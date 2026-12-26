@@ -6,7 +6,7 @@
 
 import { wordOverlap, type DecideMode } from "./field";
 import { scheduleCase } from "./scheduler";
-import type { Case, Confidence, FieldSource, Progress, Question } from "./types";
+import type { Case, FieldSource, Progress, Question } from "./types";
 
 // ---------------------------------------------------------------------------------------------
 // Content shapes
@@ -301,7 +301,7 @@ export function filmsVisibleAt(steps: Step[], i: number): boolean {
 // ---------------------------------------------------------------------------------------------
 // Flow (pure reducer)
 
-export type WPhase = "step" | "confidence" | "summary";
+export type WPhase = "step" | "summary";
 
 export interface WFlowState {
   steps: Step[];
@@ -311,17 +311,15 @@ export interface WFlowState {
   answers: (number | null)[];
   /** A hard stop was answered wrong: the case stopped there. */
   failed: boolean;
-  confidence: Confidence | null;
 }
 
 export type WAction =
   | { type: "answer"; authoredIndex: number }
-  | { type: "continue" }
-  | { type: "confidence"; confidence: Confidence };
+  | { type: "continue" };
 
 export function initWalk(w: Walkthrough, mode: DecideMode): WFlowState {
   const steps = stepsFor(w, mode);
-  return { steps, pos: 0, phase: "step", answers: steps.map(() => null), failed: false, confidence: null };
+  return { steps, pos: 0, phase: "step", answers: steps.map(() => null), failed: false };
 }
 
 export function walkReducer(state: WFlowState, action: WAction): WFlowState {
@@ -340,14 +338,11 @@ export function walkReducer(state: WFlowState, action: WAction): WFlowState {
       if (isQuestionStep(s) && state.answers[state.pos] === null) return state; // no skipping
       if (s.type === "hardStop" && state.answers[state.pos] !== s.question.correctIndex) {
         // Fail state: the case stops here. The explanation was already shown on the question screen.
-        return { ...state, failed: true, phase: "confidence" };
+        return { ...state, failed: true, phase: "summary" };
       }
       if (state.pos < state.steps.length - 1) return { ...state, pos: state.pos + 1 };
-      return { ...state, phase: "confidence" };
+      return { ...state, phase: "summary" };
     }
-    case "confidence":
-      if (state.phase !== "confidence") return state;
-      return { ...state, confidence: action.confidence, phase: "summary" };
   }
 }
 
@@ -575,16 +570,15 @@ export function validateWalkthrough(w: Walkthrough, cases: Map<string, Case>): s
 // ---------------------------------------------------------------------------------------------
 // Progress (separate from Learn: progress.walkthroughs, never progress.cases)
 
-/** Record a finished walkthrough. Scheduling reuses the case scheduler on the walkthrough's own entry. */
+/** Record a finished walkthrough. Scheduling reuses the case scheduler on the walkthrough's own entry; confidence is only asked in Learn. */
 export function recordWalkthrough(
   progress: Progress,
   walkthroughId: string,
   result: WalkResult,
-  confidence: Confidence,
   today: string,
 ): Progress {
   const prev = progress.walkthroughs?.[walkthroughId];
-  const next = scheduleCase(prev, { correct: walkSchedulerCorrect(result), confidence }, today);
+  const next = scheduleCase(prev, { correct: walkSchedulerCorrect(result), confidence: null }, today);
   return { ...progress, walkthroughs: { ...progress.walkthroughs, [walkthroughId]: next } };
 }
 

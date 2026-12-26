@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { clampView, FIT, MAX_SCALE, zoomAbout } from "@/lib/filmZoom";
 import { DURATION, EASE_OUT, PRESS_SCALE, SPRING } from "@/lib/motionTokens";
-import { flowProgress, flowReducer, initFlow, type FlowAction } from "@/lib/learnFlow";
+import { CLASSIFY, flowProgress, flowReducer, initFlow, type FlowAction } from "@/lib/learnFlow";
 
 const files = (readdirSync("src", { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f));
 const read = (f: string) => readFileSync(`src/${f}`, "utf8");
@@ -78,8 +78,9 @@ describe("motion", () => {
     for (const f of files) expect(read(f), f).not.toMatch(/\btransition-(colors|all|shadow)\b|"transition /);
   });
 
-  it("clears the pause timers when a screen is left, so an old tap cannot move it later", () => {
-    for (const f of ["app/learn/LearnSession.tsx", "app/rounds/RoundsSession.tsx"]) expect(read(f), f).toContain("clearTimeout(beat.current)");
+  it("clears the pause timer when Rounds is left, so an old tap cannot move it later", () => {
+    expect(read("app/rounds/RoundsSession.tsx")).toContain("clearTimeout(beat.current)");
+    expect(read("app/learn/LearnSession.tsx")).not.toContain("setTimeout"); // Learn has no pause to clear
   });
 
   it("holds perspective still while a card flips, or it would warp", () => {
@@ -127,10 +128,10 @@ describe("set progress", () => {
         go({ type: "begin", mode });
         for (let q = 0; q < s.answers.length; q++) {
           go({ type: "answer", authoredIndex: 0 });
+          if (q === CLASSIFY) go({ type: "confidence", confidence: "certain" });
           go({ type: "continue" });
         }
         go({ type: "continue" });
-        go({ type: "confidence", confidence: "certain" });
       }
       expect(seen[0]).toBe(0);
       expect(seen).toEqual([...seen].sort((a, b) => a - b));

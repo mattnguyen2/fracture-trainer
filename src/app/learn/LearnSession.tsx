@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { CaseReveal } from "@/components/CaseReveal";
 import { FilmViewer } from "@/components/FilmViewer";
-import { AnswerReveal, Celebration, CountUp, RevealStage, RiseIn, SharedTarget, StepEnter } from "@/components/Motion";
+import { AnswerReveal, Celebration, CountUp, RevealStage, SharedTarget, StepEnter } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
@@ -25,18 +25,16 @@ import {
 } from "@/lib/field";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
-import { flowProgress, flowReducer, initFlow, type FlowAction, type FlowState } from "@/lib/learnFlow";
+import { CLASSIFY, confidenceNote, flowProgress, flowReducer, initFlow, isSettled, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak, recordAttempt, updateStreak } from "@/lib/scheduler";
 import { Bro } from "@/components/Bro";
 import {
-  CONFIDENCE_BEAT_MS,
-  CONFIDENT_WRONG_BEAT_MS,
   BRO_SET_COMPLETE,
   answerTime,
-  confidenceReaction,
   revealReaction,
   type BroReaction,
 } from "@/lib/mascot";
+import { motionOK } from "@/lib/motion";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
@@ -77,19 +75,14 @@ const CONFIDENCE: { value: Confidence; label: string }[] = [
   { value: "certain", label: "Certain" },
 ];
 
-
 export function LearnSession({ cases, credits }: Props) {
   const byId = new Map(cases.map((c) => [c.id, c]));
   const [session, setSession] = useState<Session | null>(null);
-  const [pendingConfidence, setPendingConfidence] = useState<Confidence | null>(null);
-  const [confidenceBro, setConfidenceBro] = useState<BroReaction | null>(null);
   /** Ms on each question screen of the current case until its answer tap (fast-correct mascot). */
   const [answerMs, setAnswerMs] = useState<number[]>([]);
   /** ?reveal=<id>&a=..: review one case's reveal (from the Rounds summary). Records nothing. */
   const [revealOnly, setRevealOnly] = useState<RevealRequest | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
-  /** The short pause after a confidence tap. */
-  const beat = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Today, stored progress and option shuffles are browser-only values: read them after mount, before the
   // screen is painted, so a navigation never shows the skeleton or the case this screen was left on.
@@ -101,8 +94,6 @@ export function LearnSession({ cases, credits }: Props) {
     // re-runs this effect when shown again, possibly under a different query string.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage, the query string, the local date and Math.random exist only in the browser; reading them after hydration avoids a server/client mismatch
     setRevealOnly(revealReq);
-    setPendingConfidence(null);
-    setConfidenceBro(null);
     if (revealReq) return;
     const reviewIds = parseReviewIds(window.location.search, new Set(byId.keys()));
     const review = reviewIds.length > 0;
@@ -120,8 +111,6 @@ export function LearnSession({ cases, credits }: Props) {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- build the set once per visit
   }, []);
-  // Left during the pause: its timer must not move the next visit's set along.
-  useEffect(() => () => clearTimeout(beat.current), []);
 
   const phaseKey = session ? `${session.flow.caseIndex}-${session.flow.phase}-${session.flow.qIndex}` : "";
   useLayoutEffect(() => {
@@ -170,27 +159,17 @@ export function LearnSession({ cases, credits }: Props) {
   const dispatch = (action: FlowAction) =>
     setSession((s) => (s ? { ...s, flow: flowReducer(s.flow, action, keyFor) } : s));
 
-  const chooseConfidence = (confidence: Confidence) => {
-    if (pendingConfidence) return;
-    setPendingConfidence(confidence);
-    // Persist now, then auto-advance after a beat so the tap registers visually.
-    const nextFlow = flowReducer(flow, { type: "confidence", confidence }, keyFor);
+  /** Leaving the reveal: persist the case, then show the next one or the summary. */
+  const finishCase = () => {
+    const nextFlow = flowReducer(flow, { type: "continue" }, keyFor);
     const rec = nextFlow.records[nextFlow.records.length - 1];
     // Paired: the scheduler sees the weaker of the two decide results, so a field miss resurfaces the case.
     const correct = schedulerCorrect(rec.mode, rec.correct);
-    let progress = recordAttempt(session.progress, rec.caseId, { correct, confidence }, session.today);
+    let progress = recordAttempt(session.progress, rec.caseId, { correct, confidence: rec.confidence }, session.today);
     progress = recordTracks(progress, rec.caseId, rec.mode, rec.correct);
     if (nextFlow.phase === "summary" && !session.review) progress = { ...progress, streak: updateStreak(progress.streak, session.today) };
     writeProgress(progress);
-    setSession({ ...session, progress });
-    // Confident and wrong: a facepalm plays during a slightly longer beat (buttons are already locked).
-    const bro = confidenceReaction({ correct, confidence });
-    setConfidenceBro(bro);
-    beat.current = setTimeout(() => {
-      setSession((s) => (s ? { ...s, flow: nextFlow } : s));
-      setPendingConfidence(null);
-      setConfidenceBro(null);
-    }, bro ? CONFIDENT_WRONG_BEAT_MS : CONFIDENCE_BEAT_MS);
+    setSession({ ...session, progress, flow: nextFlow });
   };
 
   if (flow.phase === "summary") {
@@ -256,12 +235,15 @@ export function LearnSession({ cases, credits }: Props) {
           setting={isFieldQuestion(flow.mode, flow.qIndex) ? c.fieldVariant?.setting : undefined}
           last={flow.qIndex === asked.length - 1}
           selected={flow.answers[flow.qIndex]}
+          settled={isSettled(flow)}
+          confidence={flow.qIndex === CLASSIFY ? flow.confidence : null}
           order={session.order[c.id][orderIndex(flow.mode, flow.qIndex)]}
           onAnswer={(i, ms) => {
             const qi = flow.qIndex;
             setAnswerMs((prev) => Object.assign([...prev], { [qi]: ms }));
             dispatch({ type: "answer", authoredIndex: i });
           }}
+          onConfidence={(confidence) => dispatch({ type: "confidence", confidence })}
           onContinue={() => dispatch({ type: "continue" })}
         />
         </>
@@ -275,33 +257,8 @@ export function LearnSession({ cases, credits }: Props) {
             asked.length,
           )}
         >
-          <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
+          <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} credits={credits} onContinue={finishCase} />
         </RevealWithBro>
-      )}
-
-      {flow.phase === "confidence" && (
-        <RiseIn className="flex flex-col gap-3 pt-6">
-          <h2 className="text-2xl font-semibold">How sure were you overall?</h2>
-          <p className="text-muted">Be honest. Confident and wrong comes back tomorrow.</p>
-          <div className="mt-2 flex flex-col gap-3">
-            {CONFIDENCE.map((o) => (
-              <button
-                key={o.value}
-                type="button"
-                disabled={pendingConfidence !== null}
-                onClick={() => chooseConfidence(o.value)}
-                className={`press min-h-16 rounded-2xl border px-4 text-lg font-medium ${
-                  pendingConfidence === o.value
-                    ? "border-primary bg-primary text-on-primary"
-                    : "border-line bg-surface active:bg-raised"
-                }`}
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-          {confidenceBro && <Bro reaction={confidenceBro} size={80} className="mt-2" />}
-        </RiseIn>
       )}
     </main>
   );
@@ -337,32 +294,68 @@ function QuestionStep(props: {
   /** Last question of the case: its button opens the reveal. */
   last: boolean;
   selected: number | null;
+  /** The answer is final: show its feedback. */
+  settled: boolean;
+  /** Classify's confidence once tapped; null on every other question. */
+  confidence: Confidence | null;
   order: number[];
   /** ms: time from this question appearing to the tap. */
   onAnswer: (authoredIndex: number, ms: number) => void;
+  onConfidence: (confidence: Confidence) => void;
   onContinue: () => void;
 }) {
-  const { q, setting, last, selected, order, onAnswer, onContinue } = props;
-  const answered = selected !== null;
+  const { q, setting, last, selected, settled, confidence, order, onAnswer, onConfidence, onContinue } = props;
+  /** Picked but not settled: only Classify, waiting for the confidence tap. */
+  const asking = selected !== null && !settled;
   const shownAt = useRef(0);
   useEffect(() => {
     shownAt.current = performance.now();
   }, []);
+  const optionsRef = useRef<HTMLDivElement>(null);
+  // The confidence bar may land on top of the option just picked: bring that option back above it.
+  useEffect(() => {
+    if (asking) optionsRef.current?.querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", behavior: motionOK() ? "smooth" : "auto" });
+  }, [asking, selected]);
   const right = selected === q.correctIndex;
+  const note = confidence && confidenceNote(right, confidence, q.options[q.correctIndex]);
 
   return (
       <StepEnter className="flex flex-col gap-3">
         {setting && <RuralSetting setting={setting} />}
         <h2 className="pt-1 text-xl font-semibold leading-snug">{q.prompt}</h2>
+        <div ref={optionsRef}>
         <AnswerOptions
           options={order.map((id) => ({ id, text: q.options[id] }))}
           selected={selected}
-          correct={q.correctIndex}
+          correct={asking ? null : q.correctIndex}
+          changeable={asking}
           onAnswer={(id, tappedAt) => onAnswer(id, tappedAt - shownAt.current)}
         />
-        {answered && (
+        </div>
+        {asking && (
+          // Sticks to the bottom of the screen, in thumb reach, however long the options are.
+          <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-line bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <p id="confidence-label" className="font-semibold">
+              How sure are you? <span className="font-normal text-muted">You can still switch.</span>
+            </p>
+            <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2">
+              {CONFIDENCE.map((o) => (
+                <button
+                  key={o.value}
+                  type="button"
+                  onClick={() => onConfidence(o.value)}
+                  className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised"
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {settled && (
           <div aria-live="polite" className="mt-1 flex flex-col gap-4">
             <AnswerReveal right={right}>{q.explanation}</AnswerReveal>
+            {note && <p className="leading-snug text-ink">{note}</p>}
             <PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>
           </div>
         )}
