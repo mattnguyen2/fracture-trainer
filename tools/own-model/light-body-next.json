@@ -548,7 +548,7 @@
    "fullTriangles": 24914,
    "lightTriangles": 3598,
    "meanMm": 0.34,
-   "p95Mm": 0.88,
+   "p95Mm": 0.89,
    "maxMm": 3.64,
    "worstBone": "v5"
   }
@@ -694,14 +694,14 @@
    "frozenAreaMm2": 0
   },
   "v4": {
-   "triangles": 76,
-   "areaMm2": 1743,
-   "frozenAreaMm2": 1413
+   "triangles": 108,
+   "areaMm2": 2530,
+   "frozenAreaMm2": 1850
   },
   "v5": {
-   "triangles": 77,
-   "areaMm2": 1718,
-   "frozenAreaMm2": 1262
+   "triangles": 127,
+   "areaMm2": 2816,
+   "frozenAreaMm2": 1841
   },
   "v6": {
    "triangles": 246,
@@ -1523,7 +1523,7 @@
     "v6"
    ],
    "tappable": true,
-   "tierCTriangles": 531,
+   "tierCTriangles": 613,
    "ghost": false,
    "donor": "Visible Human Female",
    "label": "Lower spine, V1 to V6. Levels not settled.",
@@ -1531,9 +1531,9 @@
   }
  ],
  "file": {
-  "name": "light-body.c296250ff9.glb",
-  "sha256": "c296250ff9070065c757fdd09c181dd47824c1d23b93ca84faf1914dd3d3d6c1",
-  "bytes": 174336,
+  "name": "light-body.2991f5296d.glb",
+  "sha256": "2991f5296d7c47820fec3da1d6b68ce5e74bffbeb46e3649d415257e9125acc6",
+  "bytes": 174528,
   "drawCalls": 35,
   "meshes": 22,
   "drawnTriangles": 39988,
@@ -1572,7 +1572,7 @@
   "own-ribs-sternum.9816f1b494.glb": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
   "own-rib-cartilage.4452ca82cc.glb": "4452ca82ccd3eef744ff3b2a614de91336b1569b88a05dabbf2b3f4b4530649d",
   "own-skull.d5f8e5aac8.glb": "d5f8e5aac8080190e2c5d733b4ff1233cb0d2032cdb48ade7cf235f0f20bfae5",
-  "own-lumbar.9097ad94e0.glb": "9097ad94e03a84e40f1f99350aef11e293c6315f0b201002c259ef274a783294",
+  "own-lumbar.6a607c2893.glb": "6a607c28934137c512df1e02cb149b0c8140f8ca15458065eb98a7335ca98c15",
   "own-spine.806fcc3b82.glb": "806fcc3b8221b9016e5416f44d283f4caa4d402afc87769031669fb962331726"
  }
 }

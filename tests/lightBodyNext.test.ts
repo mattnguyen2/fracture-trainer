@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// The next light body (specs/full-skeleton-view.md section 17), not in the app yet. The mesh stays outside the repo; this checks what tools/own-model recorded about it.
+// The next light body (specs/full-skeleton-view.md section 17), in the app only once content/anatomy/index.json records its phone pass. The mesh stays outside the repo; this checks what tools/own-model recorded about it.
 const read = (f: string) => JSON.parse(readFileSync(`tools/own-model/${f}`, "utf8"));
 const body = read("light-body-next.json");
 const released = read("light-body.json");
@@ -75,10 +75,12 @@ describe("next light body", () => {
 });
 
 describe("frozen V1 to V6", () => {
-  it("V6 leaves no drawn surface beside its joints outside Tier C", () => {
+  it("V4, V5 and V6 leave no drawn surface beside their joints outside Tier C", () => {
     expect(lumbar.qa.fails).toEqual([]);
-    expect(lumbar.tierC.v6).toMatch(/side processes and the drawn surface at the bases of the joints/);
-    expect(lumbar.zones.v6Widened.rest.drawnMm2).toBe(0);
-    expect(lumbar.replaces.file).toBe("own-lumbar.7df40a9927.glb");
+    for (const v of ["v4", "v5", "v6"]) {
+      expect(lumbar.tierC[v]).toMatch(/side processes and the drawn surface at the bases of the joints/);
+      expect(lumbar.zones[`${v}Widened`].rest.drawnMm2, v).toBe(0);
+    }
+    expect(lumbar.replaces.file).toBe("own-lumbar.9097ad94e0.glb");
   });
 });

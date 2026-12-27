@@ -1,12 +1,12 @@
 {
  "replaces": {
-  "file": "own-lumbar.7df40a9927.glb",
-  "sha256": "7df40a9927fb275fe17047564243006116a2e96e2d8a110688af44e77cc19709",
-  "why": "V6 zones widened over the drawn surface at the joint bases. Same shape"
+  "file": "own-lumbar.9097ad94e0.glb",
+  "sha256": "9097ad94e03a84e40f1f99350aef11e293c6315f0b201002c259ef274a783294",
+  "why": "V4 and V5 zones widened over the drawn surface at the joint bases, by the rule used for V6. Same shape"
  },
- "file": "own-lumbar.9097ad94e0.glb",
- "sha256": "9097ad94e03a84e40f1f99350aef11e293c6315f0b201002c259ef274a783294",
- "bytes": 454320,
+ "file": "own-lumbar.6a607c2893.glb",
+ "sha256": "6a607c28934137c512df1e02cb149b0c8140f8ca15458065eb98a7335ca98c15",
+ "bytes": 454484,
  "frozen": "2026-12-26",
  "rights": "All rights reserved for now (Mathew, 2026-12-21)",
  "credit": "Courtesy of the U.S. National Library of Medicine",
@@ -45,7 +45,8 @@
     "s3.py": "24fd91e1ed87343912b11697496612f23dc7c9f9b9650e0ae3faafd87cf4561f",
     "s3_prof.py": "5b2db80dc77e58027e27a8fa0afd5b5270bcd4093580682b6249c2025d91d708",
     "s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
-    "s4_freeze.py": "2138f00bb095af93eba89253629a9a9490596c0dbee264be977af9e4b7226e47"
+    "s5.py": "f1592a625c365c431ac061303e48a0a273dbe0fe440f7370bf35ebe058f744bc",
+    "s5_freeze.py": "632f6d6dc96da5cf48a89bd6fa05645ed72788a0bbe1a0cb663e3cb457451bd8"
    }
   }
  ],
@@ -59,14 +60,54 @@
  "tierC": {
   "v1": "both side processes only",
   "v2": "both side processes only",
-  "v4": "both side processes only",
-  "v5": "both side processes only",
+  "v4": "both side processes and the drawn surface at the bases of the joints",
+  "v5": "both side processes and the drawn surface at the bases of the joints",
   "v6": "both side processes and the drawn surface at the bases of the joints",
-  "decided": "V1, V2, V4, V5 and V6 by Mathew, V6 on 2026-12-26: side processes first, joint bases the same day. Some of these zones pass 67% by number; they stay Tier C as decided"
+  "decided": "V1, V2, V4, V5 and V6 by Mathew, V6 on 2026-12-26: side processes first, joint bases the same day. V4 and V5 joint bases also 2026-12-26. Some of these zones pass 67% by number; they stay Tier C as decided"
  },
  "zones": {
   "where": "node extras.zones: first triangle and count, this file only. The first triangles are the rest of the bone",
-  "how": "tip to root, plus the root where a faint wall was drawn; borders are cut into the mesh, no surface moved. V6 is then widened by whole triangles over all surface drawn beside the joints: any triangle over 0.6 mm from the CT surface, two rings out, one back, islands filled. Its planes below are the first step only, and its zone counts there are the old ones",
+  "how": "tip to root, plus the root where a faint wall was drawn; borders are cut into the mesh, no surface moved. V4, V5 and V6 are then widened by whole triangles over all surface drawn beside the joints: any triangle over 0.6 mm from the CT surface, two rings out, one back, islands filled. Their planes below are the first step only, and their zone counts there are the old ones",
+  "v4Widened": {
+   "left": {
+    "areaMm2": 1055,
+    "drawnMm2": 299.8,
+    "seen": 70.9,
+    "seenOfDrawn": 42.5
+   },
+   "right": {
+    "areaMm2": 794,
+    "drawnMm2": 258.5,
+    "seen": 72.5,
+    "seenOfDrawn": 57.2
+   },
+   "rest": {
+    "areaMm2": 14603,
+    "drawnMm2": 0.0,
+    "seen": 91.4,
+    "seenOfDrawn": null
+   }
+  },
+  "v5Widened": {
+   "left": {
+    "areaMm2": 845,
+    "drawnMm2": 182.5,
+    "seen": 69.9,
+    "seenOfDrawn": 37.7
+   },
+   "right": {
+    "areaMm2": 996,
+    "drawnMm2": 222.5,
+    "seen": 68.5,
+    "seenOfDrawn": 44.8
+   },
+   "rest": {
+    "areaMm2": 13847,
+    "drawnMm2": 0.0,
+    "seen": 91.9,
+    "seenOfDrawn": null
+   }
+  },
   "v6Widened": {
    "left": {
     "areaMm2": 1831,
@@ -938,14 +979,14 @@
    },
    "v4": {
     "whole": 88.9,
-    "left": 67.6,
-    "right": 69.6,
-    "rest": 90.8
+    "left": 70.9,
+    "right": 72.5,
+    "rest": 91.4
    },
    "v5": {
     "whole": 89.5,
-    "left": 63.7,
-    "right": 60.2,
+    "left": 69.9,
+    "right": 68.5,
     "rest": 91.9
    },
    "v6": {
@@ -957,7 +998,7 @@
   }
  },
  "knownFlaws": [
-  "V4 and V5: about 75 mm2 each of drawn surface lies outside the side process zones, at the joint bases, not marked Tier C. The CT shows 23 to 63% of it.",
+  "V4 and V5: the wider zones also take in some surface the CT does show, and their borders follow triangle edges, so they are ragged. About 83 and 58 mm2 drawn elsewhere is not marked.",
   "V6: the wider zones also take in some surface the CT does show, and their borders follow triangle edges, so they are ragged. About 190 mm2 drawn elsewhere, mostly the spinous process, is not marked.",
   "V1 and V2 end plates are levelled to remove streak ridges, up to 1.56 mm. Smoothed, not measured.",
   "Side process walls were found at 105 to 170 HU, below the 250 HU used elsewhere. V6's back walls come from two hand-set lines and the crest of a faint wall.",
