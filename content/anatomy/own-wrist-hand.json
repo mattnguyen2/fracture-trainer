@@ -501,7 +501,7 @@
       "id": "thumb-sesamoid-ulnar",
       "name": "Thumb sesamoid, ulnar",
       "layer": "bone",
-      "view": "left",
+      "view": "front",
       "nodes": [
         "own_thumb_sesamoid_ulnar_right"
       ],
@@ -528,7 +528,240 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "name",
+      "target": "metacarpal-4"
+    },
+    {
+      "type": "name",
+      "target": "finger-2-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "metacarpal-5"
+    },
+    {
+      "type": "find",
+      "target": "thumb-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "thumb-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "metacarpal-4"
+    },
+    {
+      "type": "name",
+      "target": "triquetrum"
+    },
+    {
+      "type": "find",
+      "target": "trapezoid"
+    },
+    {
+      "type": "name",
+      "target": "thumb-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "thumb-sesamoid-ulnar"
+    },
+    {
+      "type": "name",
+      "target": "scaphoid"
+    },
+    {
+      "type": "find",
+      "target": "finger-5-middle-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "scaphoid"
+    },
+    {
+      "type": "name",
+      "target": "finger-2-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "metacarpal-1"
+    },
+    {
+      "type": "name",
+      "target": "metacarpal-3"
+    },
+    {
+      "type": "find",
+      "target": "triquetrum"
+    },
+    {
+      "type": "find",
+      "target": "finger-4-middle-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "finger-4-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "pisiform"
+    },
+    {
+      "type": "name",
+      "target": "thumb-sesamoid-radial"
+    },
+    {
+      "type": "find",
+      "target": "pisiform"
+    },
+    {
+      "type": "name",
+      "target": "finger-3-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "thumb-sesamoid-ulnar"
+    },
+    {
+      "type": "name",
+      "target": "finger-3-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "finger-3-middle-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "finger-5-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "finger-4-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "finger-5-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "capitate"
+    },
+    {
+      "type": "find",
+      "target": "finger-5-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "metacarpal-3"
+    },
+    {
+      "type": "name",
+      "target": "finger-3-middle-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "finger-2-middle-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "lunate"
+    },
+    {
+      "type": "name",
+      "target": "trapezium"
+    },
+    {
+      "type": "find",
+      "target": "finger-2-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "thumb-sesamoid-radial"
+    },
+    {
+      "type": "find",
+      "target": "metacarpal-2"
+    },
+    {
+      "type": "name",
+      "target": "finger-5-middle-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "finger-4-middle-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "metacarpal-2"
+    },
+    {
+      "type": "find",
+      "target": "hamate"
+    },
+    {
+      "type": "find",
+      "target": "finger-3-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "finger-2-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "metacarpal-1"
+    },
+    {
+      "type": "find",
+      "target": "finger-2-middle-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "metacarpal-5"
+    },
+    {
+      "type": "find",
+      "target": "thumb-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "capitate"
+    },
+    {
+      "type": "name",
+      "target": "finger-4-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "finger-3-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "trapezoid"
+    },
+    {
+      "type": "name",
+      "target": "lunate"
+    },
+    {
+      "type": "name",
+      "target": "finger-5-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "trapezium"
+    },
+    {
+      "type": "find",
+      "target": "finger-4-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "hamate"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the wrist and hand",

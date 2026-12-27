@@ -357,7 +357,7 @@
       "id": "second-toe-proximal-phalanx",
       "name": "Second toe proximal phalanx",
       "layer": "bone",
-      "view": "front",
+      "view": "sole",
       "nodes": [
         "own_toe_2_proximal_phalanx_right"
       ],
@@ -402,7 +402,7 @@
       "id": "third-toe-proximal-phalanx",
       "name": "Third toe proximal phalanx",
       "layer": "bone",
-      "view": "front",
+      "view": "sole",
       "nodes": [
         "own_toe_3_proximal_phalanx_right"
       ],
@@ -453,7 +453,7 @@
       "id": "fourth-toe-proximal-phalanx",
       "name": "Fourth toe proximal phalanx",
       "layer": "bone",
-      "view": "front",
+      "view": "sole",
       "nodes": [
         "own_toe_4_proximal_phalanx_right"
       ],
@@ -678,7 +678,200 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "find",
+      "target": "lateral-cuneiform"
+    },
+    {
+      "type": "name",
+      "target": "second-toe-middle-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "big-toe-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "medial-sesamoid"
+    },
+    {
+      "type": "name",
+      "target": "fourth-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "big-toe-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "second-toe-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "lateral-sesamoid"
+    },
+    {
+      "type": "find",
+      "target": "second-toe-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "medial-cuneiform"
+    },
+    {
+      "type": "name",
+      "target": "little-toe-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "talus"
+    },
+    {
+      "type": "find",
+      "target": "second-toe-middle-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "fifth-metatarsal"
+    },
+    {
+      "type": "name",
+      "target": "fourth-toe-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "big-toe-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "calcaneus"
+    },
+    {
+      "type": "name",
+      "target": "third-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "medial-cuneiform"
+    },
+    {
+      "type": "name",
+      "target": "medial-sesamoid"
+    },
+    {
+      "type": "name",
+      "target": "intermediate-cuneiform"
+    },
+    {
+      "type": "find",
+      "target": "little-toe-middle-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "navicular"
+    },
+    {
+      "type": "find",
+      "target": "second-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "fourth-toe-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "little-toe-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "little-toe-middle-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "little-toe-proximal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "first-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "cuboid"
+    },
+    {
+      "type": "find",
+      "target": "intermediate-cuneiform"
+    },
+    {
+      "type": "name",
+      "target": "fifth-metatarsal"
+    },
+    {
+      "type": "name",
+      "target": "calcaneus"
+    },
+    {
+      "type": "find",
+      "target": "third-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "talus"
+    },
+    {
+      "type": "name",
+      "target": "navicular"
+    },
+    {
+      "type": "find",
+      "target": "lateral-sesamoid"
+    },
+    {
+      "type": "find",
+      "target": "fourth-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "second-toe-distal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "lateral-cuneiform"
+    },
+    {
+      "type": "name",
+      "target": "second-toe-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "second-metatarsal"
+    },
+    {
+      "type": "find",
+      "target": "little-toe-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "cuboid"
+    },
+    {
+      "type": "name",
+      "target": "third-toe-proximal-phalanx"
+    },
+    {
+      "type": "name",
+      "target": "first-metatarsal"
+    },
+    {
+      "type": "name",
+      "target": "big-toe-distal-phalanx"
+    },
+    {
+      "type": "find",
+      "target": "third-toe-proximal-phalanx"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT",

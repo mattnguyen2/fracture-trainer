@@ -410,3 +410,11 @@ Dated one-line decision log. Newest at the bottom.
   - Open, needs a qualified reader: the fibular neck on the 001 film looks irregular. The fibula is not offered as an option there.
   - Open, for Mathew: Franulic 2025 (320 operated plateau fractures) found no artery or nerve injury in type IV and most in type VI. The 002 explanation says so, but its pearl ("Medial plateau means menace") and the Schatzker Browse page still teach the older view.
   - StatPearls and EMDocs, cited since wave 2, block automated reading and were not re-read. New claims rest on the PubMed sources added to each case.
+- 2026-12-26: Our own bones are in Name it and Find it, approved by Mathew, for simple naming of whole bones only. 147 bone names have a clue (specs/matching-game-descriptions.md, content/bone-descriptions.json). Replaces "none is in a game until certified" (2026-12-25) for bones. Soft tissue still waits for an expert.
+  - Out: Tier C and drawn parts, the see-through male spine, mirrored left bones, all cartilage. T5, T6 and rib 11 stay on screen so levels can be counted. Tapping one says "That one is Explore only. Try another."
+  - The clue shows with the question. The look-alike line shows only after the answer, with why it matters and the sources.
+  - C3 to C6, T2 to T8, L1 to L4, ribs 3 to 9, finger and toe bones keep their neighbors in full view in Name it, because shape does not tell them apart.
+  - Builder's choice: regions with two or three bones offer only those as answers. The games row on the 3D Identifier page still opens the older ankle model; our own regions have the games inside them.
+  - Builder's choice: the skull has a "From below" view, or the palatine bones cannot be seen. Ten bones open from a better side.
+  - Builder's choice: four sesamoid lines no longer say which one is larger, because our models show the opposite of "usually".
+  - Left out, open for Mathew: the hyoid horn line that mentions strangulation.

@@ -453,7 +453,184 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "name",
+      "target": "c3"
+    },
+    {
+      "type": "name",
+      "target": "t1"
+    },
+    {
+      "type": "find",
+      "target": "l2"
+    },
+    {
+      "type": "find",
+      "target": "l3"
+    },
+    {
+      "type": "name",
+      "target": "l1"
+    },
+    {
+      "type": "find",
+      "target": "t12"
+    },
+    {
+      "type": "find",
+      "target": "c4"
+    },
+    {
+      "type": "name",
+      "target": "t4"
+    },
+    {
+      "type": "name",
+      "target": "t9"
+    },
+    {
+      "type": "find",
+      "target": "c3"
+    },
+    {
+      "type": "find",
+      "target": "l1"
+    },
+    {
+      "type": "name",
+      "target": "l3"
+    },
+    {
+      "type": "find",
+      "target": "t1"
+    },
+    {
+      "type": "find",
+      "target": "l4"
+    },
+    {
+      "type": "name",
+      "target": "t12"
+    },
+    {
+      "type": "name",
+      "target": "c1"
+    },
+    {
+      "type": "find",
+      "target": "t2"
+    },
+    {
+      "type": "name",
+      "target": "c7"
+    },
+    {
+      "type": "name",
+      "target": "t10"
+    },
+    {
+      "type": "find",
+      "target": "c2"
+    },
+    {
+      "type": "find",
+      "target": "c6"
+    },
+    {
+      "type": "find",
+      "target": "t11"
+    },
+    {
+      "type": "name",
+      "target": "t11"
+    },
+    {
+      "type": "name",
+      "target": "c4"
+    },
+    {
+      "type": "find",
+      "target": "c7"
+    },
+    {
+      "type": "find",
+      "target": "t9"
+    },
+    {
+      "type": "name",
+      "target": "t2"
+    },
+    {
+      "type": "name",
+      "target": "c6"
+    },
+    {
+      "type": "name",
+      "target": "t3"
+    },
+    {
+      "type": "name",
+      "target": "l2"
+    },
+    {
+      "type": "name",
+      "target": "l4"
+    },
+    {
+      "type": "find",
+      "target": "c5"
+    },
+    {
+      "type": "name",
+      "target": "t7"
+    },
+    {
+      "type": "name",
+      "target": "t8"
+    },
+    {
+      "type": "name",
+      "target": "c2"
+    },
+    {
+      "type": "find",
+      "target": "t4"
+    },
+    {
+      "type": "name",
+      "target": "l5"
+    },
+    {
+      "type": "find",
+      "target": "t10"
+    },
+    {
+      "type": "find",
+      "target": "t8"
+    },
+    {
+      "type": "find",
+      "target": "t7"
+    },
+    {
+      "type": "name",
+      "target": "c5"
+    },
+    {
+      "type": "find",
+      "target": "c1"
+    },
+    {
+      "type": "find",
+      "target": "l5"
+    },
+    {
+      "type": "find",
+      "target": "t3"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Male, frozen CT",

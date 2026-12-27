@@ -376,7 +376,32 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "find",
+      "target": "fibula"
+    },
+    {
+      "type": "name",
+      "target": "tibia"
+    },
+    {
+      "type": "find",
+      "target": "talus"
+    },
+    {
+      "type": "name",
+      "target": "fibula"
+    },
+    {
+      "type": "name",
+      "target": "talus"
+    },
+    {
+      "type": "find",
+      "target": "tibia"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT",

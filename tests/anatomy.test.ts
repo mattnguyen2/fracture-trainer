@@ -12,6 +12,7 @@ import {
   groupOf,
   HUB,
   inGames,
+  inSentence,
   isUnreviewed,
   MAX_ALL_MODELS_BYTES,
   MAX_MODEL_BYTES,
@@ -29,6 +30,7 @@ import {
   type AnatomyLayer,
   type AnatomyRegion,
 } from "@/lib/anatomy";
+import { BONE_DESCRIPTIONS, describeBone, SOURCES } from "@/lib/boneDescriptions";
 import { loadAnatomy, loadAttribution, loadCredits, loadPacks } from "@/lib/content";
 
 const ROOT = join(__dirname, "..");
@@ -141,12 +143,11 @@ describe("our own bones", () => {
     for (const r of own) expect(r.packs).toEqual([]);
   });
 
-  it("carry the gate, a donor and an owner on every file and part, and ask nothing", () => {
+  it("carry the gate, a donor and an owner on every file and part, and say they wait for a reviewer", () => {
     for (const r of own) {
       expect(readGlb(r.model.src).asset.copyright).toMatch(/Mathew Nguyen.*National Library of Medicine/);
       expect(r.donor?.label).toMatch(/^Donor: one (woman, 59|man, 38)/);
       expect(r.structures.every(isUnreviewed)).toBe(true);
-      expect(r.quiz).toEqual([]);
       expect(r.reviewStatus).toBe("pending");
     }
     // The only part shown without a label of its own.
@@ -360,6 +361,63 @@ describe("our own joint cartilage", () => {
     }
   });
 });
+
+describe("bones in the games", () => {
+  const asked = (r: AnatomyRegion, type: "find" | "name") => r.quiz.filter((q) => q.type === type).map((q) => q.target).sort();
+  const playable = regions.map((r) => [r, r.structures.filter((s) => s.layer === "bone" && inGames(s))] as const);
+
+  it("every whole own bone is asked once each way, and nothing else of ours is", () => {
+    for (const [r, bones] of playable.filter(([r]) => r.donor)) {
+      expect(asked(r, "find"), r.region).toEqual(bones.map((s) => s.id).sort());
+      expect(asked(r, "name"), r.region).toEqual(bones.map((s) => s.id).sort());
+      expect(r.structures.filter(inGames), r.region).toEqual(bones);
+    }
+  });
+
+  it("Tier C, drawn, see-through and mirrored bones are out, one doubtful edge is not", () => {
+    const out = own.flatMap((r) => r.structures.filter((s) => s.layer === "bone" && !inGames(s)));
+    for (const s of out) expect(s.tier === "C" || s.drawn || s.ghost || s.mirrored, s.id).toBeTruthy();
+    const ids = out.map((s) => s.id);
+    for (const id of ["t5", "t6", "rib11", "vomer", "third-toe-middle-phalanx", "spine", "femur-left"]) expect(ids).toContain(id);
+    for (const id of ["trapezoid", "metacarpal-2", "palatine-left", "hip-bone-left"]) expect(ids).not.toContain(id);
+    const c1 = own.find((r) => r.region === "own-spine")!.structures[0];
+    expect([inGames(c1), inGames({ ...c1, drawn: true }), inGames({ ...c1, mirrored: "x" })]).toEqual([true, false, false]);
+  });
+
+  it("on screen: uncertain bones stay, so levels can be counted; mirrored bones and cartilage do not", () => {
+    const shown = (id: string) => { const r = own.find((x) => x.region === id)!; return shownIds(r, openingGroups(r), true); };
+    expect(shown("own-spine").size).toBe(24);
+    expect(shown("own-ribs-sternum").has("rib11")).toBe(true);
+    expect([...shown("own-ribs-sternum")].filter((id) => id.startsWith("cartilage"))).toEqual([]);
+    expect([...shown("own-body")].filter((id) => /(?<!hip-bone)-left$|^spine$/.test(id))).toEqual([]);
+  });
+
+  it("content/bone-descriptions.json covers exactly the bones in the games, with sources and no name in its own clue", () => {
+    const names = BONE_DESCRIPTIONS.flatMap((d) => d.names);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names.sort()).toEqual([...new Set(playable.flatMap(([, bones]) => bones.map((s) => s.name)))].sort());
+    for (const d of BONE_DESCRIPTIONS) {
+      for (const n of d.names) expect(d.identify.text.toLowerCase()).not.toContain(n.toLowerCase());
+      for (const l of [d.identify, d.lookAlike, d.why]) {
+        if (!l) continue;
+        expect(l.text).toMatch(/\.$/);
+        expect(l.text).not.toMatch(/\u2014|\[|\u2020/);
+        expect(l.sources.length).toBeGreaterThan(0);
+        for (const s of l.sources) expect(SOURCES[s]?.url, s).toMatch(/^https:/);
+      }
+    }
+  });
+
+  it("names read well in a question", () =>
+    expect(["Talus", "L2", "Rib 3", "Metacarpal 4", "Left hip bone"].map(inSentence)).toEqual(["the talus", "L2", "rib 3", "metacarpal 4", "the left hip bone"]));
+
+  it("neighbors stay in full view for bones that can only be counted", () => {
+    const count = (n: string) => describeBone(n)?.neighbors === true;
+    expect(["C3", "C6", "T2", "T8", "L1", "L4", "Rib 3", "Rib 9", "Ring finger middle phalanx", "Big toe distal phalanx", "Middle phalanx of the third toe"].filter((n) => !count(n))).toEqual([]);
+    expect(["C1", "C2", "C7", "T1", "T9", "L5", "Rib 1", "Scaphoid", "Femur"].filter(count)).toEqual([]);
+  });
+});
+
 interface AnatomyStructureRow { id: string; nodes: string[]; side: string; triangles: number }
 
 describe("foot bones and landmarks", () => {
@@ -439,6 +497,13 @@ describe("3D Identifier page", () => {
     expect(importing(/^import (?!type).*anatomyScene"/m)).toEqual(["components/AnatomyViewer.tsx"]);
     expect(importing(/^import (?!type).*AnatomyViewer"/m)).toEqual([]);
   });
+});
+
+it("the viewer shows the clue with the question, and hands the look-alike line only to the answer card", () => {
+  const viewer = readFileSync(join(ROOT, "src/components/AnatomyViewer.tsx"), "utf8");
+  expect(viewer).not.toContain("lookAlike");
+  expect(viewer.match(/about\.identify\.text/g)).toHaveLength(1);
+  expect(viewer.match(/about=\{about\}/g)).toHaveLength(2);
 });
 
 it("nothing laid over the 3D canvas takes its touches", () => {

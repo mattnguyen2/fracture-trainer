@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import {
   formatSize,
   groupOf,
+  inGames,
+  inSentence,
   LAYER_GROUPS,
   nameOptions,
   openingGroups,
@@ -18,6 +20,7 @@ import {
   type Tap,
 } from "@/lib/anatomy";
 import { loadRegion } from "@/lib/anatomyOffline";
+import { describeBone } from "@/lib/boneDescriptions";
 import { StructureCard, StructureList } from "./AnatomyParts";
 import { Icon } from "./Icon";
 import { SlideUp } from "./Motion";
@@ -171,7 +174,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   // Keep the picture in step with the state.
   // Joint cartilage is thin and lies between bones, so a selected one shows through them.
   const covered = mode === "explore" && region?.structures.find((s) => s.id === selected)?.layer === "joint-cartilage";
-  const solo = covered || (mode === "name" && q !== null && !q.done);
+  const about = q ? describeBone(q.target.name) : undefined;
+  const solo = covered || (mode === "name" && q !== null && !q.done && !about?.neighbors);
   const lit = mode === "explore" ? selected : mode === "name" ? (q?.target.id ?? null) : q?.done ? q.target.id : null;
   useEffect(() => {
     if (status !== "ready" || !region) return;
@@ -304,15 +308,18 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         )}
 
         {mode !== "explore" && q && (
-          <p aria-live="polite" className="px-5 pt-4 text-lg font-medium leading-snug">
-            <span className="mr-2 text-sm font-normal text-muted">
-              {(index % total) + 1}/{total}{" "}
-            </span>
-            {mode === "find" ? `Tap the ${lowerFirst(q.target.name)}` : "What is the blue structure?"}
-          </p>
+          <div aria-live="polite" className="px-5 pt-4">
+            <p className="text-lg font-medium leading-snug">
+              <span className="mr-2 text-sm font-normal text-muted">
+                {(index % total) + 1}/{total}{" "}
+              </span>
+              {mode === "find" ? `Tap ${inSentence(q.target.name)}` : "What is the blue structure?"}
+            </p>
+            {about && <p className="mt-1 leading-snug text-muted">{about.identify.text}</p>}
+          </div>
         )}
 
-        <div ref={boxRef} data-testid="anatomy-canvas" className={`anatomy-stage relative mt-2 min-h-64 w-full shrink-0 ${mode === "explore" ? "h-[50svh]" : "h-[44svh]"} ${status === "no-webgl" ? "hidden" : ""}`}>
+        <div ref={boxRef} data-testid="anatomy-canvas" className={`anatomy-stage relative mt-2 min-h-64 w-full shrink-0 ${mode === "explore" ? "h-[50svh]" : mode === "find" ? "h-[44svh]" : "h-[38svh]"} ${status === "no-webgl" ? "hidden" : ""}`}>
           {region && status !== "failed" && (
             <div
               key={region.region}
@@ -443,12 +450,16 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                     {q.done === "right" ? "Found it." : "Here it is, in blue."}
                   </p>
                   <SlideUp key={q.target.id}>
-                    <StructureCard s={q.target} region={region} />
+                    <StructureCard s={q.target} region={region} about={about} />
                   </SlideUp>
                 </>
               ) : (
                 <p className="min-h-6 text-ink">
-                  {q.picked ? `That is the ${lowerFirst(byId(q.picked)!.name)}. Try again.` : "Turn the model if you need another side."}
+                  {!q.picked
+                    ? "Turn the model if you need another side. Pinch to zoom in."
+                    : inGames(byId(q.picked)!)
+                      ? `That is ${inSentence(byId(q.picked)!.name)}. Try again.`
+                      : "That one is Explore only. Try another."}
                 </p>
               )}
               {!q.done && (
@@ -494,7 +505,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
               <div aria-live="polite">
                 {q.done && (
                   <SlideUp key={q.target.id}>
-                    <StructureCard s={q.target} region={region} />
+                    <StructureCard s={q.target} region={region} about={about} />
                   </SlideUp>
                 )}
               </div>
@@ -536,5 +547,3 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
     </dialog>
   );
 }
-
-const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);

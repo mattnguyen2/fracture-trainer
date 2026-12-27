@@ -723,7 +723,7 @@
       "id": "fibula",
       "name": "Fibula",
       "layer": "bone",
-      "view": "front",
+      "view": "right",
       "nodes": [
         "fibula"
       ],
@@ -849,7 +849,152 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "find",
+      "target": "mandible"
+    },
+    {
+      "type": "name",
+      "target": "hip-bone-left"
+    },
+    {
+      "type": "name",
+      "target": "hip-bone-right"
+    },
+    {
+      "type": "find",
+      "target": "femur"
+    },
+    {
+      "type": "name",
+      "target": "hand"
+    },
+    {
+      "type": "find",
+      "target": "ribs"
+    },
+    {
+      "type": "find",
+      "target": "tibia"
+    },
+    {
+      "type": "find",
+      "target": "clavicle"
+    },
+    {
+      "type": "find",
+      "target": "sternum"
+    },
+    {
+      "type": "name",
+      "target": "sacrum"
+    },
+    {
+      "type": "name",
+      "target": "tibia"
+    },
+    {
+      "type": "name",
+      "target": "femur"
+    },
+    {
+      "type": "find",
+      "target": "sacrum"
+    },
+    {
+      "type": "find",
+      "target": "patella"
+    },
+    {
+      "type": "name",
+      "target": "scapula"
+    },
+    {
+      "type": "name",
+      "target": "foot"
+    },
+    {
+      "type": "name",
+      "target": "fibula"
+    },
+    {
+      "type": "find",
+      "target": "cranium"
+    },
+    {
+      "type": "name",
+      "target": "sternum"
+    },
+    {
+      "type": "find",
+      "target": "humerus"
+    },
+    {
+      "type": "find",
+      "target": "radius"
+    },
+    {
+      "type": "name",
+      "target": "patella"
+    },
+    {
+      "type": "name",
+      "target": "clavicle"
+    },
+    {
+      "type": "find",
+      "target": "hand"
+    },
+    {
+      "type": "find",
+      "target": "scapula"
+    },
+    {
+      "type": "find",
+      "target": "ulna"
+    },
+    {
+      "type": "name",
+      "target": "ulna"
+    },
+    {
+      "type": "find",
+      "target": "foot"
+    },
+    {
+      "type": "name",
+      "target": "humerus"
+    },
+    {
+      "type": "find",
+      "target": "fibula"
+    },
+    {
+      "type": "find",
+      "target": "hip-bone-left"
+    },
+    {
+      "type": "name",
+      "target": "mandible"
+    },
+    {
+      "type": "name",
+      "target": "radius"
+    },
+    {
+      "type": "name",
+      "target": "cranium"
+    },
+    {
+      "type": "name",
+      "target": "ribs"
+    },
+    {
+      "type": "find",
+      "target": "hip-bone-right"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female",

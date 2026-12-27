@@ -477,7 +477,112 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "name",
+      "target": "rib4"
+    },
+    {
+      "type": "find",
+      "target": "rib5"
+    },
+    {
+      "type": "find",
+      "target": "rib7"
+    },
+    {
+      "type": "name",
+      "target": "rib1"
+    },
+    {
+      "type": "find",
+      "target": "manubrium"
+    },
+    {
+      "type": "find",
+      "target": "rib9"
+    },
+    {
+      "type": "name",
+      "target": "rib3"
+    },
+    {
+      "type": "name",
+      "target": "rib8"
+    },
+    {
+      "type": "name",
+      "target": "rib6"
+    },
+    {
+      "type": "find",
+      "target": "rib2"
+    },
+    {
+      "type": "find",
+      "target": "rib12"
+    },
+    {
+      "type": "name",
+      "target": "rib10"
+    },
+    {
+      "type": "name",
+      "target": "manubrium"
+    },
+    {
+      "type": "find",
+      "target": "sternal-body"
+    },
+    {
+      "type": "name",
+      "target": "rib5"
+    },
+    {
+      "type": "name",
+      "target": "rib12"
+    },
+    {
+      "type": "name",
+      "target": "rib7"
+    },
+    {
+      "type": "find",
+      "target": "rib1"
+    },
+    {
+      "type": "find",
+      "target": "rib4"
+    },
+    {
+      "type": "find",
+      "target": "rib3"
+    },
+    {
+      "type": "find",
+      "target": "rib8"
+    },
+    {
+      "type": "name",
+      "target": "rib9"
+    },
+    {
+      "type": "find",
+      "target": "rib6"
+    },
+    {
+      "type": "find",
+      "target": "rib10"
+    },
+    {
+      "type": "name",
+      "target": "sternal-body"
+    },
+    {
+      "type": "name",
+      "target": "rib2"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT",

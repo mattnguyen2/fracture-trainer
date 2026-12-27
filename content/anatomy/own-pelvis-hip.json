@@ -165,7 +165,48 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "name",
+      "target": "coccyx"
+    },
+    {
+      "type": "find",
+      "target": "hip-bone"
+    },
+    {
+      "type": "find",
+      "target": "coccyx"
+    },
+    {
+      "type": "name",
+      "target": "sacrum"
+    },
+    {
+      "type": "name",
+      "target": "proximal-femur"
+    },
+    {
+      "type": "name",
+      "target": "hip-bone"
+    },
+    {
+      "type": "name",
+      "target": "left-hip-bone"
+    },
+    {
+      "type": "find",
+      "target": "proximal-femur"
+    },
+    {
+      "type": "find",
+      "target": "left-hip-bone"
+    },
+    {
+      "type": "find",
+      "target": "sacrum"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT",

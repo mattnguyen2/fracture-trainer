@@ -10,7 +10,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StructureCard, StructureList } from "@/components/AnatomyParts";
 import { ModelNotes } from "@/components/ModelNotes";
-import { isUnreviewed, LAYER_GROUPS, nameOptions, openingGroups, shownIds, validateRegion } from "@/lib/anatomy";
+import { isGated, isUnreviewed, LAYER_GROUPS, nameOptions, openingGroups, shownIds, validateRegion } from "@/lib/anatomy";
 import { loadAnatomy, loadCredits } from "@/lib/content";
 import { noFilmCases, pendingImageCases, STEP2_LEGACY_PACKS, step2Report, type PackFile } from "@/lib/validateCases";
 
@@ -43,7 +43,7 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
     expect(pending, `Images pending license check:\n  ${pending.join("\n  ")}`).toEqual([]);
   });
 
-  // Parts no expert has checked may ship, unquizzed. Review status, donor, tiers and variants are on the credits page only (Mathew, 2026-12-25).
+  // Parts no expert has checked may ship. Only whole bones among them are quizzed (Mathew, 2026-12-26). Review status, donor, tiers and variants are on the credits page only (Mathew, 2026-12-25).
   describe.each(loadAnatomy().map((r) => [r.region, r] as const))("3D region: %s", (_, r) => {
     const gated = r.structures.filter(isUnreviewed);
 
@@ -63,8 +63,8 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
 
     it("says all of it on the credits page", () => checkNotes(r));
 
-    it("keeps them out of the games: not asked, not an option, not on screen", () => {
-      const ids = new Set(gated.map((s) => s.id));
+    it("keeps unchecked soft tissue out of the games: not asked, not an option, not on screen", () => {
+      const ids = new Set(gated.filter(isGated).map((s) => s.id));
       expect(r.quiz.filter((q) => ids.has(q.target))).toEqual([]);
       for (const q of r.quiz) expect(nameOptions(r, q.target, Math.random).filter((o) => ids.has(o.id))).toEqual([]);
       const all = new Set(LAYER_GROUPS.map((g) => g.id));

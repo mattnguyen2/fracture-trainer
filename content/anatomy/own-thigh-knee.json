@@ -208,7 +208,32 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "find",
+      "target": "patella"
+    },
+    {
+      "type": "name",
+      "target": "proximal-tibia"
+    },
+    {
+      "type": "name",
+      "target": "patella"
+    },
+    {
+      "type": "find",
+      "target": "femur"
+    },
+    {
+      "type": "name",
+      "target": "femur"
+    },
+    {
+      "type": "find",
+      "target": "proximal-tibia"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT",

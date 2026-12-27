@@ -88,6 +88,20 @@
         0.2015,
         -0.0187
       ]
+    },
+    {
+      "id": "below",
+      "label": "From below",
+      "position": [
+        -0.0028,
+        -0.3222,
+        0.1719
+      ],
+      "target": [
+        -0.0028,
+        0.2015,
+        -0.0187
+      ]
     }
   ],
   "context": [],
@@ -327,7 +341,7 @@
       "id": "palatine-right",
       "name": "Right palatine bone",
       "layer": "bone",
-      "view": "front",
+      "view": "below",
       "nodes": [
         "palatine-right"
       ],
@@ -343,7 +357,7 @@
       "id": "palatine-left",
       "name": "Left palatine bone",
       "layer": "bone",
-      "view": "front",
+      "view": "below",
       "nodes": [
         "palatine-left"
       ],
@@ -446,7 +460,7 @@
       "id": "hyoid-body",
       "name": "Body of the hyoid",
       "layer": "bone",
-      "view": "front",
+      "view": "back",
       "nodes": [
         "hyoid-body"
       ],
@@ -461,7 +475,7 @@
       "id": "hyoid-right-horn",
       "name": "Right horn of the hyoid",
       "layer": "bone",
-      "view": "front",
+      "view": "right",
       "nodes": [
         "hyoid-right-horn"
       ],
@@ -476,7 +490,7 @@
       "id": "hyoid-left-horn",
       "name": "Left horn of the hyoid",
       "layer": "bone",
-      "view": "front",
+      "view": "left",
       "nodes": [
         "hyoid-left-horn"
       ],
@@ -488,7 +502,160 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "name",
+      "target": "temporal-right"
+    },
+    {
+      "type": "find",
+      "target": "occipital"
+    },
+    {
+      "type": "name",
+      "target": "nasal-left"
+    },
+    {
+      "type": "name",
+      "target": "mandible"
+    },
+    {
+      "type": "find",
+      "target": "nasal-right"
+    },
+    {
+      "type": "find",
+      "target": "hyoid-body"
+    },
+    {
+      "type": "name",
+      "target": "parietal-right"
+    },
+    {
+      "type": "name",
+      "target": "hyoid-body"
+    },
+    {
+      "type": "name",
+      "target": "occipital"
+    },
+    {
+      "type": "name",
+      "target": "nasal-right"
+    },
+    {
+      "type": "name",
+      "target": "zygomatic-left"
+    },
+    {
+      "type": "find",
+      "target": "maxilla-right"
+    },
+    {
+      "type": "find",
+      "target": "hyoid-left-horn"
+    },
+    {
+      "type": "find",
+      "target": "temporal-left"
+    },
+    {
+      "type": "name",
+      "target": "temporal-left"
+    },
+    {
+      "type": "name",
+      "target": "hyoid-right-horn"
+    },
+    {
+      "type": "name",
+      "target": "frontal"
+    },
+    {
+      "type": "find",
+      "target": "zygomatic-left"
+    },
+    {
+      "type": "name",
+      "target": "hyoid-left-horn"
+    },
+    {
+      "type": "name",
+      "target": "maxilla-left"
+    },
+    {
+      "type": "find",
+      "target": "mandible"
+    },
+    {
+      "type": "find",
+      "target": "maxilla-left"
+    },
+    {
+      "type": "name",
+      "target": "palatine-right"
+    },
+    {
+      "type": "name",
+      "target": "zygomatic-right"
+    },
+    {
+      "type": "name",
+      "target": "maxilla-right"
+    },
+    {
+      "type": "find",
+      "target": "temporal-right"
+    },
+    {
+      "type": "find",
+      "target": "palatine-left"
+    },
+    {
+      "type": "find",
+      "target": "parietal-right"
+    },
+    {
+      "type": "name",
+      "target": "parietal-left"
+    },
+    {
+      "type": "find",
+      "target": "sphenoid"
+    },
+    {
+      "type": "find",
+      "target": "palatine-right"
+    },
+    {
+      "type": "find",
+      "target": "hyoid-right-horn"
+    },
+    {
+      "type": "find",
+      "target": "zygomatic-right"
+    },
+    {
+      "type": "name",
+      "target": "palatine-left"
+    },
+    {
+      "type": "find",
+      "target": "frontal"
+    },
+    {
+      "type": "find",
+      "target": "parietal-left"
+    },
+    {
+      "type": "name",
+      "target": "sphenoid"
+    },
+    {
+      "type": "find",
+      "target": "nasal-left"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the head",

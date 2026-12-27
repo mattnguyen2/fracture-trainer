@@ -86,16 +86,27 @@ const OWN_MESH = /^own[_-]/i;
 
 export const needsExpert = (s: AnatomyStructure): boolean => s.layer === "nerve" || s.layer === "artery" || s.expertGate === true;
 
-/** No named expert has checked it: never quizzed. Said on the credits page only (Mathew, 2026-12-25). */
+/** No named expert has checked it. Said on the credits page only (Mathew, 2026-12-25). */
 export const isUnreviewed = (s: AnatomyStructure): boolean => needsExpert(s) && !s.certified;
 
-/** May be asked, or offered as an answer. Tier C and cartilage stay out even after an expert certifies them. */
-export const inGames = (s: AnatomyStructure): boolean => !isUnreviewed(s) && s.tier !== "C" && s.layer !== "cartilage" && s.layer !== "joint-cartilage" && !s.ghost;
+/** Kept off the screen in games until an expert has checked it. Naming a whole bone does not need one (Mathew, 2026-12-26). */
+export const isGated = (s: AnatomyStructure): boolean => isUnreviewed(s) && s.layer !== "bone";
 
-/** Ids on screen. A game never shows an unreviewed part, whatever the switches say in Explore. The ghost has its own switch. */
+/** May be asked, or offered as an answer. Tier C, drawn parts and cartilage stay out even after an expert certifies them. */
+export const inGames = (s: AnatomyStructure): boolean =>
+  !isGated(s) && s.tier !== "C" && !s.drawn && s.layer !== "cartilage" && s.layer !== "joint-cartilage" && !s.ghost && !s.mirrored;
+
+/** "the talus", but "L2" and "rib 3": numbered bones take no article, and vertebrae keep their capital. */
+export const inSentence = (name: string): string => {
+  const lower = /^[A-Z]\d/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1);
+  return /\d$/.test(name) ? lower : `the ${lower}`;
+};
+
+/** Ids on screen. A game hides gated and mirrored parts, whatever the switches say in Explore. Tier C bones stay, or levels would be miscounted.
+ * The ghost has its own switch. */
 export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean, ghost = false): Set<string> {
   return new Set(
-    r.structures.filter((s) => (game ? !isUnreviewed(s) && !s.ghost : groups.has(groupOf(s.layer)) && (ghost || !s.ghost))).map((s) => s.id),
+    r.structures.filter((s) => (game ? !isGated(s) && !s.ghost && !s.mirrored : groups.has(groupOf(s.layer)) && (ghost || !s.ghost))).map((s) => s.id),
   );
 }
 
@@ -219,7 +230,7 @@ export function tapFinds(target: AnatomyStructure, tap: Tap): boolean {
   return tap.some((t) => t.id === target.id && t.px <= reach);
 }
 
-/** Name it: the target plus 3 others from the same layer, shuffled. Unreviewed parts are never an option. */
+/** Name it: the target plus up to 3 others from the same layer, shuffled. Parts kept out of games are never an option. */
 export function nameOptions(region: AnatomyRegion, targetId: string, rng: () => number): AnatomyStructure[] {
   const target = region.structures.find((s) => s.id === targetId);
   if (!target || !inGames(target)) return [];
@@ -275,11 +286,11 @@ export function validateRegion(r: AnatomyRegion): string[] {
   }
   for (const q of r.quiz) {
     if (!ids.has(q.target)) err(`quiz target "${q.target}" does not exist`);
-    else if (isUnreviewed(r.structures.find((s) => s.id === q.target)!)) err(`quiz target "${q.target}" is unreviewed`);
+    else if (isGated(r.structures.find((s) => s.id === q.target)!)) err(`quiz target "${q.target}" is unreviewed`);
     else if (!inGames(r.structures.find((s) => s.id === q.target)!)) err(`quiz target "${q.target}" is Explore only`);
-    else if (q.type === "name" && nameOptions(r, q.target, () => 0).length !== 4) err(`quiz "${q.target}" has too few same-layer distractors`);
+    else if (q.type === "name" && nameOptions(r, q.target, () => 0).length < (r.donor ? 2 : 4)) err(`quiz "${q.target}" has too few same-layer distractors`);
   }
-  // With every part gated there is nothing to ask, so the region is Explore only.
+  // With nothing to ask, the region is Explore only.
   if (r.structures.some(inGames)) for (const type of ["find", "name"] as const) if (!r.quiz.some((q) => q.type === type)) err(`no "${type}" questions`);
   return errors;
 }

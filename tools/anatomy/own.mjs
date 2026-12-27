@@ -58,6 +58,13 @@ const NAMES = {
   "own-pelvis-hip": { "hip-bone": "Right hip bone", "proximal-femur": "Proximal femur" },
   "own-ribs-sternum": { "sternal-body": "Body of sternum with xiphoid" },
 };
+/** Best views picked by hand, where the bone is hidden or tiny in the one bestView would pick (pixels counted at 390 px wide). */
+const VIEW = {
+  "own-foot": { "second-toe-proximal-phalanx": "sole", "third-toe-proximal-phalanx": "sole", "fourth-toe-proximal-phalanx": "sole" },
+  "own-skull": { "palatine-right": "below", "palatine-left": "below", "hyoid-body": "back", "hyoid-right-horn": "right", "hyoid-left-horn": "left" },
+  "own-wrist-hand": { "thumb-sesamoid-ulnar": "front" },
+  "own-body": { fibula: "right" },
+};
 const FINGER = { 2: "Index finger", 3: "Middle finger", 4: "Ring finger", 5: "Little finger" };
 function nameOf(region, id) {
   const fixed = NAMES[region]?.[id];
@@ -86,7 +93,7 @@ const REGIONS = [
   { id: "own-wrist-hand", title: "Wrist and hand", turned: true, credit: 11, note: "Right hand with the fingers bent, as she lay. Not a flat hand." },
   { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, from: [["own-ribs-sternum"], ["own-rib-cartilage"]], note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor. The Cartilage switch says coming soon, but the rib cartilage already shows with the bones." },
   { id: "own-spine", title: "Spine", credit: 13, note: "All 24 vertebrae, as he lay on the scan table. The curves are not those of a standing spine." },
-  { id: "own-skull", title: "Skull", credit: 15, note: "Skull, jaw and hyoid as scanned, with the jaw open." },
+  { id: "own-skull", title: "Skull", below: true, credit: 15, note: "Skull, jaw and hyoid as scanned, with the jaw open." },
 ];
 
 /** Our ankle ligaments: one frozen file, in the frame of the ankle and hindfoot files, that both regions load when their switch is turned on.
@@ -163,7 +170,8 @@ function viewsFor(box, r) {
   const dirs = [["front", "Front", front], ["right", r.limb ? "Outer side" : "Right side", right], ["back", "Back", back], ["left", r.limb ? "Inner side" : "Left side", left]];
   if (r.foot) dirs.push(["top", "Top", [0, 0.985, 0.17]], ["sole", "Sole", [0, -0.985, 0.17]]);
   const views = dirs.map(([id, label, d]) => ({ id, label, position: round(target.map((t, k) => t + d[k] * distance)), target: round(target), d }));
-  // Last, and never a bone's best view (no `d`).
+  // The rest are never picked by bestView (no `d`).
+  if (r.below) views.push({ id: "below", label: "From below", position: round(target.map((t, k) => t + [0, -0.94, 0.342][k] * distance)), target: round(target) });
   if (r.closeUp) {
     const [id, label, at, d, far] = r.closeUp;
     views.push({ id, label, position: round(at.map((t, k) => t + d[k] * far)), target: at });
@@ -175,6 +183,14 @@ const bestView = (views, center, box) => {
   const score = (v) => v.d.reduce((s, x, k) => s + x * (center[k] - at[k]), 0);
   return views.filter((v) => v.d).sort((a, b) => score(b) - score(a))[0].id;
 };
+
+/** Every whole bone a game may ask, found and named, in a fixed mixed order. The same rule as `inGames` in src/lib/anatomy.ts; tests compare them. */
+const quizOf = (region, parts) =>
+  parts
+    .filter((s) => s.layer === "bone" && !s.tier && !s.drawn && !s.ghost && !s.mirrored)
+    .flatMap((s) => ["find", "name"].map((type) => ({ type, target: s.id, order: sha(`${region} ${type} ${s.id}`) })))
+    .sort((a, b) => (a.order < b.order ? -1 : 1))
+    .map(({ type, target }) => ({ type, target }));
 
 function writeModel(region, bytes) {
   const file = `${region}.${sha(bytes).slice(0, 10)}.glb`;
@@ -323,13 +339,13 @@ for (const r of REGIONS) {
   };
   const lig = ligamentsOf(r.id), cart = cartilageOf(r.id);
   const layerFiles = { ...(lig.file && { ligaments: lig.file }), ...(cart.file && { cartilage: cart.file }) };
-  const tail = { context: [], structures: [...structures, ...lig.structures, ...cart.structures], quiz: [], sources: [{ label: p.source.dataset, url: p.source.from }, ...(lig.file ? lig : cart).sources] };
+  const tail = { context: [], structures: [...structures, ...lig.structures, ...cart.structures], quiz: quizOf(r.id, structures), sources: [{ label: p.source.dataset, url: p.source.from }, ...(lig.file ? lig : cart).sources] };
   const app = files[1] ? await joined(files.map((f) => f.bytes), new Set(structures.map((s) => s.nodes[0]))) : readFileSync(join(CACHE, "frozen", p.file.replace(".glb", ".meshopt.glb")));
   const nodes = readGlb(app).nodes;
   checkCopy(nodes, frozen);
   const box = union(nodes.map((n) => n.box));
   const views = viewsFor(box, r);
-  for (const s of structures) s.view = bestView(views, middle(nodes.find((n) => n.name === s.nodes[0]).box), box);
+  for (const s of structures) s.view = VIEW[r.id]?.[s.id] ?? bestView(views, middle(nodes.find((n) => n.name === s.nodes[0]).box), box);
   const model = { src: writeModel(r.id, app), attributionId: `attr-3d-${String(r.credit).padStart(2, "0")}`, bytes: app.length, triangles: region.frozen.triangles };
   save({ ...region, model, ...(Object.keys(layerFiles).length && { layerFiles }), fallbackImage: still(r.id, r.title), views: views.map(({ id, label, position, target }) => ({ id, label, position, target })), ...tail });
   built[r.id] = { model, structures };
@@ -349,7 +365,7 @@ const structures = light.nodes.filter((n) => n.tappable).map((n) => {
   });
   const uncertain = [...n.tierC.map((b) => built[opens.map((o) => o.region).find((o) => built[o].structures.some((s) => s.id === b))].structures.find((s) => s.id === b).name)];
   return {
-    id: n.name, name: n.ghost ? "Male spine" : n.label.split(". ")[0], layer: n.target === "rib-cartilage" ? "cartilage" : "bone", view: n.mirrored ? "left" : "front", nodes: [n.name], triangles: n.triangles,
+    id: n.name, name: n.ghost ? "Male spine" : n.label.split(". ")[0], layer: n.target === "rib-cartilage" ? "cartilage" : "bone", view: n.mirrored ? "left" : (VIEW["own-body"][n.name] ?? "front"), nodes: [n.name], triangles: n.triangles,
     ...(n.side && { side: n.side }),
     ...(n.mirrored && { mirrored: "Mirrored from the right. This is not her real left side, and detail is shown on the right side." }),
     ...(uncertain.length && { holdsTierC: `Holds parts that are Explore only: ${uncertain.join(", ")}.` }),
@@ -370,7 +386,7 @@ save({
   zoom: [0.3, 3.6],
   views: [cam("front", "Front", 0, 3), cam("right", "Right side", -3, 0), cam("back", "Back", 0, -3), cam("left", "Left side", 3, 0)],
   context: light.nodes.filter((n) => !n.tappable).map((n) => n.name),
-  structures, quiz: [],
+  structures, quiz: quizOf("own-body", structures),
   sources: ["Female", "Male"].map((d) => ({ label: `NLM Visible Human ${d}`, url: `https://data.lhncbc.nlm.nih.gov/public/Visible-Human/${d}-Images/` })),
 });
 for (const [id, b] of Object.entries(built)) console.log(id, b.structures.length, "parts", `${b.model.triangles} triangles, ${b.model.bytes} bytes, ${b.model.src}`);

@@ -135,7 +135,32 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "name",
+      "target": "scapula"
+    },
+    {
+      "type": "name",
+      "target": "clavicle"
+    },
+    {
+      "type": "find",
+      "target": "humerus"
+    },
+    {
+      "type": "find",
+      "target": "clavicle"
+    },
+    {
+      "type": "find",
+      "target": "scapula"
+    },
+    {
+      "type": "name",
+      "target": "humerus"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the lower humerus",

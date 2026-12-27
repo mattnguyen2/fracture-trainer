@@ -1,5 +1,6 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
+**Update 2026-12-26 (Mathew):** our own whole bones are in Name it and Find it, with clues from `matching-game-descriptions.md`. Tier C, drawn, mirrored and see-through parts stay out. This replaces every "out of games until certified" line for bones; soft tissue still waits for an expert.
 **Released 2026-12-25:** the skeleton and all 13 detailed regions are in the normal build, after the phone test passed on an iPhone 17 Pro (`phone-frame-rate-test.md` section 10). This overrides every "not released", "does not ship" and `ANATOMY_PREVIEW` line below, the two-phone rule, and "the app never loads the skull master" in section 8.
 **Update 2026-12-25, light body rebuilt:** section 16 replaces the sizes, the overlap counts and "no patella, no rib cartilage" in sections 1, 7, 8, 13 and 14. **Labels moved:** donor, tier, variant, drawn and review labels show on the credits page only (`/attribution`, section 16). This replaces the "Text shown" table in section 4, the evidence sheet page, and "Explore only" on cards in section 5.
 **Update 2026-12-25, preview:** the regions and the body view are in the app behind `ANATOMY_PREVIEW=1`. The ghost is now off by default, and every own part is Unreviewed and out of games (DECISIONS.md 2026-12-25). Those two replace what sections 4 to 6 say.

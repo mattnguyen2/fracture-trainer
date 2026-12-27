@@ -1,0 +1,903 @@
+{
+  "sources": {
+    "O": {"label": "OpenStax Anatomy and Physiology 2e", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull"},
+    "G": {"label": "Gray's Anatomy, 1918", "url": "https://archive.org/details/anatomyofhumanbo00grayrich"},
+    "1": {"label": "Basilar Skull Fractures, Simon 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29261908/"},
+    "2": {"label": "Karam 2010, Occipital condyle fractures", "url": "https://doi.org/10.1227/01.NEU.0000365751.84075.66"},
+    "3": {"label": "Guideline 2002, Occipital condyle fractures", "url": "https://doi.org/10.1097/00006123-200203001-00019"},
+    "4": {"label": "Unger 1990, Sphenoid fractures", "url": "https://doi.org/10.1148/radiology.175.1.2315477"},
+    "5": {"label": "Craig 2016, Sphenoid sinus fractures", "url": "https://doi.org/10.2500/ajra.2015.29.4160"},
+    "6": {"label": "Langlie 2021, Frontal sinus fractures", "url": "https://doi.org/10.1097/SCS.0000000000007623"},
+    "7": {"label": "Zygomatic Arch Fracture, Bergeron 2024, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31751088/"},
+    "8": {"label": "Nasal Fracture Reduction, Alvi 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30855883/"},
+    "9": {"label": "Mandible Fracture, Yuen 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29939527/"},
+    "10": {"label": "Le Fort Fractures, Hohman 2024, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30252316/"},
+    "12": {"label": "Hoppe 2020, Palatal fractures", "url": "https://pubmed.ncbi.nlm.nih.gov/28663775/"},
+    "14": {"label": "Alwasiyah 2023, Isolated hyoid fracture", "url": "https://doi.org/10.7759/cureus.37165"},
+    "17": {"label": "Martinez-Romo 2023, Jefferson fracture", "url": "https://doi.org/10.21980/J88P9C"},
+    "18": {"label": "Gassend 2021, Jefferson fracture", "url": "https://doi.org/10.1007/s12024-020-00333-1"},
+    "19": {"label": "Hangman's Fractures, LeFever 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30137780/"},
+    "20": {"label": "Khanpara 2020, Cervical fractures on CT", "url": "https://doi.org/10.1007/s10140-019-01717-9"},
+    "21": {"label": "Rajabian 2020, C6 Chassaignac tubercle", "url": "https://doi.org/10.1097/BRS.0000000000003479"},
+    "22": {"label": "Lee 2014, Carotid tubercle as a landmark", "url": "https://doi.org/10.4055/cios.2013.5.2.129"},
+    "23": {"label": "Boutros 2025, Clay shoveler's fracture", "url": "https://doi.org/10.22603/ssrr.2024-0164"},
+    "24": {"label": "Posthuma de Boer 2017, Clay shoveler's fracture", "url": "https://doi.org/10.1016/j.jemermed.2016.03.020"},
+    "25": {"label": "Thoracolumbar Spine Fracture, Fernández-de Thomas 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/32965875/"},
+    "26": {"label": "Dellestable 1999, Clay-shoveler's fracture", "url": "https://pubmed.ncbi.nlm.nih.gov/9809362/"},
+    "27": {"label": "Vertebral Compression Fractures, Donnally 2025, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/28846351/"},
+    "28": {"label": "Tatsumura 2020, Adolescent spondylolysis", "url": "https://doi.org/10.2185/jrm.2967"},
+    "29": {"label": "Yoshihara 2025, Lumbar spondylolysis on CT", "url": "https://doi.org/10.1177/21925682231216107"},
+    "30": {"label": "Urits 2020, Sacral insufficiency fractures", "url": "https://doi.org/10.1007/s11916-020-0848-z"},
+    "31": {"label": "Singh 2024, Sacroplasty review", "url": "https://doi.org/10.3390/jcm13041101"},
+    "32": {"label": "Coccyx Pain, Bain 2025, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/33085286/"},
+    "33": {"label": "Sternal Fractures, Bentley 2024, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29939567/"},
+    "34": {"label": "Flail Chest, Perera 2025, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30475563/"},
+    "35": {"label": "Flaaten 2022, First rib fracture", "url": "https://doi.org/10.1111/1742-6723.13983"},
+    "36": {"label": "Rib Fracture, Alahmadi 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31082064/"},
+    "37": {"label": "Liebsch 2020, Serial rib fractures", "url": "https://doi.org/10.1371/journal.pone.0224105"},
+    "38": {"label": "Rostas 2017, Rib fractures and solid organ injury", "url": "https://doi.org/10.1016/j.amjsurg.2016.08.002"},
+    "39": {"label": "Clavicle Fracture, Le 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29939669/"},
+    "40": {"label": "Scapula Fracture, Libby 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30725997/"},
+    "41": {"label": "Daly 2022, Radial nerve in humeral shaft fracture", "url": "https://doi.org/10.1016/j.ocl.2022.01.001"},
+    "42": {"label": "Kim 2021, Humeral shaft fracture and radial nerve palsy", "url": "https://doi.org/10.1136/bmjmilitary-2019-001373"},
+    "43": {"label": "Distal Radius Fractures, Krishnaprasadh 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30725601/"},
+    "44": {"label": "Olecranon Fracture, Sullivan 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30725980/"},
+    "45": {"label": "Scaphoid Wrist Fracture, Hayat 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30725592/"},
+    "46": {"label": "Perilunate Dislocation, Frane 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/32491641/"},
+    "47": {"label": "Kienbock Disease, Nasr 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30725676/"},
+    "48": {"label": "Löw 2026, Triquetrum fractures", "url": "https://doi.org/10.1055/a-2920-8336"},
+    "49": {"label": "Fleege 1991, Pisiform fractures", "url": "https://doi.org/10.1007/BF00241660"},
+    "50": {"label": "Erdoğan 2025, Trapezium fractures", "url": "https://doi.org/10.52312/jdrs.2026.2372"},
+    "51": {"label": "Pina 2022, Trapezium and Bennett fracture", "url": "https://doi.org/10.13107/jocr.2021.v11.i05.2226"},
+    "52": {"label": "Aldeeb 2025, Trapezoid fracture review", "url": "https://doi.org/10.1016/j.jhsg.2023.09.001"},
+    "53": {"label": "Hidlay 2020, Trapezoid fracture on MRI", "url": "https://doi.org/10.1016/j.radcr.2020.03.014"},
+    "54": {"label": "Arabzadeh 2025, Capitate fracture review", "url": "https://doi.org/10.2106/JBJS.RVW.25.00112"},
+    "55": {"label": "Goliver 2014, Hamate and capitate punch injury", "url": "https://doi.org/10.1016/j.ajem.2014.03.050"},
+    "56": {"label": "Hamate Fractures, Abrego 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31335034/"},
+    "57": {"label": "Bennett Fracture, Beutel 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29763211/"},
+    "58": {"label": "Daher 2023, Bennett's fracture", "url": "https://doi.org/10.1016/j.jpra.2023.09.010"},
+    "59": {"label": "Ribeiro 2020, Trapezoid fracture in a boxer", "url": "https://doi.org/10.12659/AJCR.915757"},
+    "60": {"label": "Filho 2021, Capitate and hamate fracture", "url": "https://doi.org/10.5604/01.3001.0014.1185"},
+    "61": {"label": "Fifth Metacarpal Fracture, Malik 2024, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29261999/"},
+    "62": {"label": "van der Naald 2020, Thumb sesamoid fracture", "url": "https://doi.org/10.2106/JBJS.CC.18.00147"},
+    "63": {"label": "Becciolini 2015, Thumb sesamoid fractures", "url": "https://doi.org/10.1007/s40477-015-0166-1"},
+    "64": {"label": "Moura 2022, Phalangeal fracture epidemiology", "url": "https://doi.org/10.1097/GOX.0000000000004455"},
+    "65": {"label": "Phalanx Fracture, Kee 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31424766/"},
+    "66": {"label": "Mallet Finger Injuries, Beutel 2025, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29083648/"},
+    "67": {"label": "Jersey Finger, Abrego 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31424875/"},
+    "68": {"label": "Deabate 2016, Radial sesamoid fracture", "url": "https://pubmed.ncbi.nlm.nih.gov/22118488/"},
+    "69": {"label": "Fotiadis 2010, Ulnar sesamoid fracture", "url": "https://pubmed.ncbi.nlm.nih.gov/19582212/"},
+    "70": {"label": "Pelvic Fracture, Davis 2024, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/28613485/"},
+    "71": {"label": "Diaphyseal Femur Fracture, Medda 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29630221/"},
+    "72": {"label": "Large 2020, Posttraumatic avascular necrosis", "url": "https://doi.org/10.5435/JAAOS-D-18-00225"},
+    "73": {"label": "Hargett 2021, Patella fractures", "url": "https://doi.org/10.5435/JAAOS-D-20-00591"},
+    "74": {"label": "Müller 2019, Fractures of the patella", "url": "https://doi.org/10.1007/s00104-019-0797-4"},
+    "75": {"label": "Tibia Diaphyseal Fracture, Mabrouk 2025, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30725858/"},
+    "76": {"label": "Tibial Plateau Fractures, Malik 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29261932/"},
+    "77": {"label": "Pilon Fracture, Luo 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/29489219/"},
+    "78": {"label": "Ankle Fracture, Hermena 2025, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31194464/"},
+    "79": {"label": "Hermans 2010, Distal tibiofibular syndesmosis", "url": "https://doi.org/10.1111/j.1469-7580.2010.01302.x"},
+    "80": {"label": "Lisfranc Dislocation, Stern 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/28846306/"},
+    "81": {"label": "Dodd 2015, Talar neck fractures", "url": "https://doi.org/10.1097/BOT.0000000000000297"},
+    "82": {"label": "Calcaneus Fractures, Seaman 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/28613611/"},
+    "83": {"label": "Tarsal Navicular Fractures, Gheewala 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31194378/"},
+    "84": {"label": "Navicular Bone, Prapto 2023, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/31613455/"},
+    "85": {"label": "Yu 2012, Nutcracker fracture of the cuboid", "url": "https://pubmed.ncbi.nlm.nih.gov/22696993/"},
+    "86": {"label": "Sassine 2021, Cuboid nutcracker fracture", "url": "https://doi.org/10.1136/bcr-2020-240441"},
+    "87": {"label": "Suzuki 2020, Lisfranc ligament", "url": "https://doi.org/10.1186/s13047-020-00412-0"},
+    "88": {"label": "Seow 2023, Lisfranc radiographic criteria", "url": "https://doi.org/10.1186/s12891-023-07043-z"},
+    "89": {"label": "Shah 2008, Lateral cuneiform fracture", "url": "https://doi.org/10.7547/0970483"},
+    "90": {"label": "Gross 1990, Metatarsal stress fracture model", "url": "https://doi.org/10.1177/036354658901700514"},
+    "91": {"label": "Herterich 2021, Fifth metatarsal base fractures", "url": "https://doi.org/10.3238/arztebl.m2021.0231"},
+    "92": {"label": "Metatarsal Fractures, Agrawal 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/34662026/"},
+    "93": {"label": "Van Vliet-Koppert 2012, Toe fractures", "url": "https://doi.org/10.1053/j.jfas.2011.02.003"},
+    "94": {"label": "Hatch 2004, Toe fractures", "url": "https://pubmed.ncbi.nlm.nih.gov/14705761/"},
+    "95": {"label": "Stein 2020, Hallux sesamoid fractures", "url": "https://doi.org/10.1080/00913847.2019.1622246"},
+    "96": {"label": "Cohen 2009, Hallux sesamoid disorders", "url": "https://doi.org/10.1016/j.fcl.2008.11.003"}
+  },
+  "bones": [
+    {
+      "names": ["Cranium"],
+      "identify": {"text": "The whole skull except the lower jaw: a rounded brain case with the face fixed below its front.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the Mandible: it is many bones locked together at sutures, while the jaw is one bone that moves.", "sources": ["O", "G"]},
+      "why": {"text": "Bruising behind the ear or around both eyes after a head injury suggests a break in its base.", "sources": ["1"]}
+    },
+    {
+      "names": ["Right parietal bone", "Left parietal bone"],
+      "identify": {"text": "Large curved four-sided plate forming the upper side and roof of the skull.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the Frontal: it sits behind the coronal suture and meets its twin at the midline.", "sources": ["O", "G"]},
+      "why": {"text": "Its front lower corner helps form the pterion, the skull's weakest spot, which lies over an artery that can bleed onto the brain.", "sources": ["O"]}
+    },
+    {
+      "names": ["Occipital"],
+      "identify": {"text": "Curved bone at the back and base of the skull, pierced by the large hole for the spinal cord.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the parietal bones: single, lower, and the only one with the foramen magnum.", "sources": ["O", "G"]},
+      "why": {"text": "Its two condyles, which rest on C1, can break in high-energy trauma. CT is the test that shows it.", "sources": ["2", "3"]}
+    },
+    {
+      "names": ["Right temporal bone", "Left temporal bone"],
+      "identify": {"text": "Lower side of the skull around the ear canal, with a blunt bump behind the ear and a thin spike below.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the parietal bone above it: it has the ear canal, the mastoid process and a bar running forward to the cheek.", "sources": ["O", "G"]},
+      "why": {"text": "Bruising over the bump behind the ear (Battle sign) points to a skull base fracture.", "sources": ["1"]}
+    },
+    {
+      "names": ["Sphenoid"],
+      "identify": {"text": "Bat-shaped midline bone deep in the skull base, with two pairs of wings and two pairs of plates pointing down.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the Ethmoid in front of it: larger, winged, and it reaches the outer side of the skull at the temple.", "sources": ["O", "G"]},
+      "why": {"text": "Its fractures can come with carotid artery injury or a spinal fluid leak from the nose.", "sources": ["4", "5"]}
+    },
+    {
+      "names": ["Frontal"],
+      "identify": {"text": "Single shell-shaped bone of the forehead that also roofs both eye sockets.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the parietal bones: single, in front of the coronal suture, and it forms the upper rim of the orbits.", "sources": ["O", "G"]},
+      "why": {"text": "Breaking its sinus takes great force, so look for other injuries.", "sources": ["6"]}
+    },
+    {
+      "names": ["Right zygomatic bone", "Left zygomatic bone"],
+      "identify": {"text": "Small four-sided bone that makes the prominence of the cheek and the outer wall of the eye socket.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the maxilla: it lies to the outer side, carries no teeth, and sends a process back to the temporal bone.", "sources": ["O", "G"]},
+      "why": {"text": "Fractures here or along its arch can change both face shape and function.", "sources": ["7"]}
+    },
+    {
+      "names": ["Right nasal bone", "Left nasal bone"],
+      "identify": {"text": "Small oblong bone that forms the bridge of the nose with its twin.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the lacrimal bone: it is on the front of the face at the midline, not inside the eye socket.", "sources": ["O", "G"]},
+      "why": {"text": "Among the most often broken bones of the face.", "sources": ["8", "9"]}
+    },
+    {
+      "names": ["Right maxilla", "Left maxilla"],
+      "identify": {"text": "Upper jaw on one side: tooth sockets below, floor of the eye socket above, and most of the hard palate.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the palatine bone: much larger, in front of it, and it holds the tooth sockets.", "sources": ["O", "G"]},
+      "why": {"text": "Le Fort patterns describe how blunt force breaks the midface.", "sources": ["10"]}
+    },
+    {
+      "names": ["Right palatine bone", "Left palatine bone"],
+      "identify": {"text": "Small L-shaped bone at the back of the nasal cavity that completes the rear of the hard palate.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the maxilla: it forms only the back quarter of the hard palate and holds no teeth.", "sources": ["O"]},
+      "why": {"text": "Hard palate fractures often come with Le Fort fractures and other facial trauma.", "sources": ["12"]}
+    },
+    {
+      "names": ["Mandible"],
+      "identify": {"text": "Horseshoe-shaped bone holding the lower teeth, with an upright branch at each end.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the maxilla: single, below the mouth, and the only skull bone that moves.", "sources": ["O"]},
+      "why": {"text": "It behaves like a ring, so one fracture should make you look for a second.", "sources": ["9"]}
+    },
+    {
+      "names": ["Body of the hyoid"],
+      "identify": {"text": "Small curved front plate of the U-shaped bone in the upper neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the horns: it is the wider, four-sided middle piece, set across the midline.", "sources": ["G"]},
+      "why": {"text": "Isolated fractures are rare, but blunt neck trauma can worsen quickly.", "sources": ["14"]}
+    },
+    {
+      "names": ["Right horn of the hyoid", "Left horn of the hyoid"],
+      "identify": {"text": "Slim bar pointing backward from one side of a small U-shaped bone in the upper neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the body: long and tapering, running front to back instead of across the midline.", "sources": ["G"]}
+    },
+    {
+      "names": ["C1"],
+      "identify": {"text": "Ring-shaped vertebra with no body and no spinous process, right under the skull.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus C2: it is an open ring with no peg.", "sources": ["O", "G"]},
+      "why": {"text": "A blow to the top of the head can burst the ring, a Jefferson fracture.", "sources": ["17", "18"]}
+    },
+    {
+      "names": ["C2"],
+      "identify": {"text": "Vertebra with a tooth-like peg rising from its body.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus C1: it has a body, a spinous process and the dens that C1 turns around.", "sources": ["O", "G"]},
+      "why": {"text": "The dens is its most common fracture. A break through both pars is a hangman's fracture.", "sources": ["19"]}
+    },
+    {
+      "names": ["C3"],
+      "neighbors": true,
+      "identify": {"text": "Small neck vertebra with a forked spine and a hole in each transverse process, just below the one with the peg.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus C4: shape does not separate them. Count one down from the dens.", "sources": ["O", "G"]},
+      "why": {"text": "In a hangman's fracture, C2 slips on this vertebra.", "sources": ["19"]}
+    },
+    {
+      "names": ["C4"],
+      "neighbors": true,
+      "identify": {"text": "Small neck vertebra with a short forked spine, two below the one with the peg.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus C3 and C5: shape does not separate them. Count down from the dens.", "sources": ["O", "G"]},
+      "why": {"text": "Below C2, fractures cluster lower, at C7, C6 and C5, in one large CT series.", "sources": ["20"]}
+    },
+    {
+      "names": ["C5"],
+      "neighbors": true,
+      "identify": {"text": "Small neck vertebra with a short forked spine, two above the long unforked one at the base of the neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus C4 and C6: shape does not separate them. Count up from C7.", "sources": ["O", "G"]},
+      "why": {"text": "The disc below it, C5/C6, is one of the usual sites of a neck disc herniation.", "sources": ["O"]}
+    },
+    {
+      "names": ["C6"],
+      "neighbors": true,
+      "identify": {"text": "Last neck vertebra with a short spine, directly above the long unforked one.", "sources": ["O"]},
+      "lookAlike": {"text": "Versus C7: its spinous process is much shorter.", "sources": ["O"]},
+      "why": {"text": "The bump on the front of its transverse process, the carotid tubercle, is a surgical landmark for neck level.", "sources": ["21", "22"]}
+    },
+    {
+      "names": ["C7"],
+      "identify": {"text": "Lowest neck vertebra, with a long, nearly level spinous process you can feel at the base of the neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus C6: its spine is long and not forked. Versus T1: it has no rib facets.", "sources": ["G"]},
+      "why": {"text": "Hard pull from the back muscles can snap off its spinous process, a clay shoveler's fracture.", "sources": ["23", "24"]}
+    },
+    {
+      "names": ["T1"],
+      "identify": {"text": "First rib-bearing vertebra: a wide neck-like body, a thick level spine and one full rib facet on each side.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus C7: it has rib facets on its body. Versus T2: its upper rib facet is a full one, not a half.", "sources": ["G"]},
+      "why": {"text": "A clay shoveler's fracture can affect the upper thoracic spines as well as the lower neck.", "sources": ["26", "24"]}
+    },
+    {
+      "names": ["T2"],
+      "neighbors": true,
+      "identify": {"text": "Rib-bearing vertebra with a long spine, second below the neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus T1: half facets for ribs instead of a full upper one. Versus T3: count.", "sources": ["G"]},
+      "why": {"text": "Osteoporosis can wedge the front of a thoracic body, and several wedged levels round the upper back.", "sources": ["O", "27"]}
+    },
+    {
+      "names": ["T3"],
+      "neighbors": true,
+      "identify": {"text": "Rib-bearing vertebra with a long spine, third below the neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus T2 and T4: shape does not separate them. Count from T1.", "sources": ["O", "G"]},
+      "why": {"text": "Osteoporosis can wedge the front of a thoracic body, and several wedged levels round the upper back.", "sources": ["O", "27"]}
+    },
+    {
+      "names": ["T4"],
+      "neighbors": true,
+      "identify": {"text": "Rib-bearing vertebra with a long spine, fourth below the neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus T3 and T5: shape does not separate them. Count from T1.", "sources": ["O", "G"]},
+      "why": {"text": "Osteoporosis can wedge the front of a thoracic body, and several wedged levels round the upper back.", "sources": ["O", "27"]}
+    },
+    {
+      "names": ["T7"],
+      "neighbors": true,
+      "identify": {"text": "Rib-bearing vertebra with a long spine pointing down, seventh below the neck and sixth above the first lumbar vertebra.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus T6 and T8: shape does not separate them. Count.", "sources": ["O", "G"]},
+      "why": {"text": "Osteoporosis can wedge the front of a thoracic body, and several wedged levels round the upper back.", "sources": ["O", "27"]}
+    },
+    {
+      "names": ["T8"],
+      "neighbors": true,
+      "identify": {"text": "Rib-bearing vertebra with a long spine pointing down, eighth below the neck, the last of the overlapping spines.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus T9: its spine is steeper and it has half facets above and below.", "sources": ["G"]},
+      "why": {"text": "Osteoporosis can wedge the front of a thoracic body, and several wedged levels round the upper back.", "sources": ["O", "27"]}
+    },
+    {
+      "names": ["T9"],
+      "identify": {"text": "Ninth rib-bearing vertebra, with a spine less steep than those just above.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus T8: it may lack the lower half facets. This varies between people.", "sources": ["G"]},
+      "why": {"text": "It sits just above T10 to L2, the stretch of spine injured most in trauma.", "sources": ["25"]}
+    },
+    {
+      "names": ["T10"],
+      "identify": {"text": "Tenth rib-bearing vertebra, usually with one full rib facet on each side, partly on the pedicle.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus T9: a full facet instead of half facets. Versus T11: it still has rib facets on its transverse processes.", "sources": ["G"]},
+      "why": {"text": "Top of the thoracolumbar junction, T10 to L2, the stretch of spine injured most in trauma.", "sources": ["25"]}
+    },
+    {
+      "names": ["T11"],
+      "identify": {"text": "Second to last rib-bearing vertebra: a large body, short level spine and a big rib facet on each pedicle.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus T12: its lower joint surfaces still face forward like a thoracic vertebra, not outward.", "sources": ["G"]},
+      "why": {"text": "Part of the thoracolumbar junction, where the stiff chest meets the mobile low back.", "sources": ["25"]}
+    },
+    {
+      "names": ["T12"],
+      "identify": {"text": "Last rib-bearing vertebra, already shaped much like a lumbar one.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus L1: it has a rib facet. Versus T11: its lower joint surfaces curve and face outward.", "sources": ["G"]},
+      "why": {"text": "Injury here can reach the end of the spinal cord or the nerve roots below it.", "sources": ["25"]}
+    },
+    {
+      "names": ["L1"],
+      "neighbors": true,
+      "identify": {"text": "First thick-bodied vertebra below the ribs, with no rib facets.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus T12: no rib facet on the side.", "sources": ["G"]},
+      "why": {"text": "Part of T10 to L2, the stretch of spine injured most in trauma.", "sources": ["25"]}
+    },
+    {
+      "names": ["L2"],
+      "neighbors": true,
+      "identify": {"text": "Thick-bodied low back vertebra with a short blunt spine, second below the ribs.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus L1 and L3: shape does not separate them. Count from T12.", "sources": ["O", "G"]},
+      "why": {"text": "Bottom of the thoracolumbar junction, T10 to L2, the stretch of spine injured most in trauma.", "sources": ["25"]}
+    },
+    {
+      "names": ["L3"],
+      "neighbors": true,
+      "identify": {"text": "Middle one of the five thick-bodied low back vertebrae.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus L2 and L4: shape does not separate them. Count from T12 or up from the sacrum.", "sources": ["O", "G"]},
+      "why": {"text": "Pars stress defects are less common here than at L4 and L5 in young athletes.", "sources": ["28"]}
+    },
+    {
+      "names": ["L4"],
+      "neighbors": true,
+      "identify": {"text": "Thick-bodied low back vertebra, second above the sacrum.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus L5: its body is not as wedge-shaped and its transverse processes are thinner.", "sources": ["G"]},
+      "why": {"text": "The disc below it, L4/L5, is one of the two usual sites of disc herniation and sciatica.", "sources": ["O"]}
+    },
+    {
+      "names": ["L5"],
+      "identify": {"text": "Lowest free vertebra, with a wedge-shaped body that is much deeper in front.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus L4: a smaller spine and thick transverse processes that spring from the body itself.", "sources": ["G"]},
+      "why": {"text": "The usual site of spondylolysis, a stress defect in the pars.", "sources": ["29", "28"]}
+    },
+    {
+      "names": ["Sacrum"],
+      "identify": {"text": "Large triangular wedge between the hip bones, made of five fused vertebrae with paired holes.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the coccyx: far larger, with rows of nerve holes and a rough joint surface on each side.", "sources": ["O", "G"]},
+      "why": {"text": "Weak bone can crack here without a real injury, an often missed cause of low back pain in older adults.", "sources": ["30", "31"]}
+    },
+    {
+      "names": ["Coccyx"],
+      "identify": {"text": "Small tapering tail of about four fused segments at the very bottom of the spine.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the sacrum: tiny, with no canal arches or rows of nerve holes.", "sources": ["G"]},
+      "why": {"text": "A fall or other injury here can cause tailbone pain that sometimes lasts.", "sources": ["32"]}
+    },
+    {
+      "names": ["Sacrum and coccyx"],
+      "identify": {"text": "The fused wedge and small tail closing the back of the pelvis.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the lumbar spine: fused into one curved piece, not separate vertebrae.", "sources": ["O", "G"]},
+      "why": {"text": "Weak bone can crack in the wedge without a real injury, an often missed cause of low back pain.", "sources": ["30", "31"]}
+    },
+    {
+      "names": ["Sternum"],
+      "identify": {"text": "Flat, elongated plate down the front midline of the chest.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the ribs: single, vertical and in the midline.", "sources": ["O", "G"]},
+      "why": {"text": "Usually broken by a blow to the front of the chest, so look for other injuries.", "sources": ["33"]}
+    },
+    {
+      "names": ["Manubrium"],
+      "identify": {"text": "Wide top piece of the breastbone, with a notch you can feel at the base of the neck.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the body of the sternum: shorter, wider and thicker, with sockets for both clavicles.", "sources": ["G"]},
+      "why": {"text": "Its angle with the body marks rib 2, the starting point for counting ribs.", "sources": ["O"]}
+    },
+    {
+      "names": ["Body of sternum with xiphoid"],
+      "identify": {"text": "Long narrow lower part of the breastbone, ending in a small pointed tip.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the manubrium: longer, narrower and thinner, with no sockets for the clavicles.", "sources": ["G"]},
+      "why": {"text": "Usually broken by a blow to the front of the chest, so look for other injuries.", "sources": ["33"]}
+    },
+    {
+      "names": ["Ribs"],
+      "identify": {"text": "The curved bars that wrap the side of the chest from the spine toward the breastbone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the clavicle: they start at the spine and curve around the chest, one below another.", "sources": ["O", "G"]},
+      "why": {"text": "Three or more ribs, each broken in two places, can leave a loose segment that moves the wrong way: flail chest.", "sources": ["34"]}
+    },
+    {
+      "names": ["Rib 1"],
+      "identify": {"text": "Short, broad, flat and sharply curved, at the very top of the chest under the clavicle.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 2: its faces point up and down, and grooves for the subclavian vessels cross its top.", "sources": ["G"]},
+      "why": {"text": "Half of patients with this fracture had very severe injuries overall in one hospital series.", "sources": ["35"]}
+    },
+    {
+      "names": ["Rib 2"],
+      "identify": {"text": "Second from the top, meeting the breastbone where its two main parts join.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 1: much longer and not flattened level. Versus Rib 3: its body is not twisted.", "sources": ["G"]},
+      "why": {"text": "The highest one you can feel, so counting starts here.", "sources": ["O"]}
+    },
+    {
+      "names": ["Rib 3"],
+      "neighbors": true,
+      "identify": {"text": "Third from the top, the first whose cartilage joins only the body of the breastbone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 2: its shaft is twisted, so both ends will not rest on a table.", "sources": ["G"]},
+      "why": {"text": "Any rib fracture should prompt a check for lung injury.", "sources": ["36"]}
+    },
+    {
+      "names": ["Rib 4"],
+      "neighbors": true,
+      "identify": {"text": "Fourth from the top.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 3 and Rib 5: shape barely separates them. Count from the sternal angle.", "sources": ["O", "G"]},
+      "why": {"text": "Ribs 4 to 7 were the most often broken in a study of serial rib fractures.", "sources": ["37"]}
+    },
+    {
+      "names": ["Rib 5"],
+      "neighbors": true,
+      "identify": {"text": "Fifth from the top.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 4 and Rib 6: shape barely separates them. Count from the sternal angle.", "sources": ["O", "G"]},
+      "why": {"text": "On the right side, fractures of ribs 5 to 8 were the ones most linked to liver injury.", "sources": ["38"]}
+    },
+    {
+      "names": ["Rib 6"],
+      "neighbors": true,
+      "identify": {"text": "Sixth from the top, the one just above the longest.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus Rib 7: slightly shorter. Count rather than judge by shape.", "sources": ["G"]},
+      "why": {"text": "On the left side, fractures of ribs 5 to 8 were the ones most linked to spleen injury.", "sources": ["38"]}
+    },
+    {
+      "names": ["Rib 7"],
+      "neighbors": true,
+      "identify": {"text": "Seventh from the top, usually the longest, and the last whose own cartilage reaches the breastbone.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus Rib 8: its cartilage joins the sternum directly, not the cartilage above.", "sources": ["O", "G"]},
+      "why": {"text": "Ribs 4 to 7 were the most often broken in a study of serial rib fractures.", "sources": ["37"]}
+    },
+    {
+      "names": ["Rib 8"],
+      "neighbors": true,
+      "identify": {"text": "Eighth from the top, the first whose cartilage joins the cartilage above instead of the breastbone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 7: a false rib, with no direct link to the sternum.", "sources": ["O", "G"]},
+      "why": {"text": "On the right side, fractures of ribs 5 to 8 were the ones most linked to liver injury.", "sources": ["38"]}
+    },
+    {
+      "names": ["Rib 9"],
+      "neighbors": true,
+      "identify": {"text": "Ninth from the top and the most steeply slanted.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus Rib 10: its head has two facets, not one.", "sources": ["G"]},
+      "why": {"text": "Fractures of ribs 9 to 12 should prompt a check of the liver and spleen.", "sources": ["38", "36"]}
+    },
+    {
+      "names": ["Rib 10"],
+      "identify": {"text": "Tenth from the top, the last one joined to the rib margin by cartilage.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 9: one facet on its head. Versus Rib 11: it still has a neck and tubercle.", "sources": ["G"]},
+      "why": {"text": "Fractures of ribs 9 to 12 should prompt a check of the liver and spleen.", "sources": ["38", "36"]}
+    },
+    {
+      "names": ["Rib 12"],
+      "identify": {"text": "Lowest and short, with a free pointed front end.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 11: much shorter, with no angle and no groove.", "sources": ["G"]},
+      "why": {"text": "A rib fracture can come with kidney, liver or spleen injury.", "sources": ["36"]}
+    },
+    {
+      "names": ["Clavicle"],
+      "identify": {"text": "S-shaped bar lying level between the breastbone and the point of the shoulder.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Rib 1: it is a slim S lying in front, not a flat C curving around the chest.", "sources": ["O", "G"]},
+      "why": {"text": "Often broken by a fall or blow onto the side of the shoulder.", "sources": ["O", "39"]}
+    },
+    {
+      "names": ["Scapula"],
+      "identify": {"text": "Flat triangle on the back of the chest with a ridge across it and a shallow socket at its outer corner.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the hip bone: thin and triangular, with a shallow socket and no large hole.", "sources": ["O", "G"]},
+      "why": {"text": "It takes high energy to break it, so look for other injuries.", "sources": ["40"]}
+    },
+    {
+      "names": ["Humerus"],
+      "identify": {"text": "Single long bone of the arm, with a rounded head at the shoulder and a pulley-shaped lower end.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the femur: no long neck, and its lower end is flat and wide with a pulley and a knob.", "sources": ["O", "G"]},
+      "why": {"text": "Shaft fractures can injure the radial nerve.", "sources": ["41", "42"]}
+    },
+    {
+      "names": ["Radius"],
+      "identify": {"text": "Forearm bone on the thumb side: a small disc at the elbow and a wide end at the wrist.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the ulna: narrow at the elbow and wide at the wrist, the reverse of its neighbor.", "sources": ["O", "G"]},
+      "why": {"text": "Its wrist end is a classic break after a fall, above all in older adults.", "sources": ["O", "43"]}
+    },
+    {
+      "names": ["Ulna"],
+      "identify": {"text": "Forearm bone on the little finger side, with a wrench-like notch at the elbow and a small lower end.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the radius: large at the elbow and small at the wrist.", "sources": ["O", "G"]},
+      "why": {"text": "Its elbow tip lies just under the skin, so a direct blow can break it.", "sources": ["44"]}
+    },
+    {
+      "names": ["Hand and wrist"],
+      "identify": {"text": "Eight small carpals, five palm bones and fourteen finger bones, shown as one part.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the foot: longer digits, a small wrist block, and a thumb set apart from the rest.", "sources": ["G"]},
+      "why": {"text": "After a fall on the hand, check the scaphoid before calling it a sprain.", "sources": ["O", "45"]}
+    },
+    {
+      "names": ["Scaphoid"],
+      "identify": {"text": "Boat-shaped bone on the thumb side of the wrist, the largest in the row nearest the forearm.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the lunate: longer, on the thumb side, and it touches the trapezium and trapezoid.", "sources": ["O", "G"]},
+      "why": {"text": "The most often broken wrist bone, easily missed, and slow to heal.", "sources": ["O", "45"]}
+    },
+    {
+      "names": ["Lunate"],
+      "identify": {"text": "Crescent-shaped bone in the middle of the row nearest the forearm.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the scaphoid: moon-shaped with a deep hollow that cups the capitate.", "sources": ["G", "46"]},
+      "why": {"text": "The bone that loses its blood supply in Kienböck disease.", "sources": ["47"]}
+    },
+    {
+      "names": ["Triquetrum"],
+      "identify": {"text": "Pyramid-shaped bone on the little finger side of the row nearest the forearm.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the pisiform: larger, behind it, and it touches three bones instead of one.", "sources": ["G"]},
+      "why": {"text": "The second most often broken wrist bone, usually as a chip off its back surface.", "sources": ["48"]}
+    },
+    {
+      "names": ["Pisiform"],
+      "identify": {"text": "Pea-shaped bone you can feel at the heel of the hand on the little finger side.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the triquetrum: smaller, in front of it, with a single joint surface.", "sources": ["O", "G"]},
+      "why": {"text": "Its fractures are often missed without the right X-ray views.", "sources": ["49"]}
+    },
+    {
+      "names": ["Trapezium"],
+      "identify": {"text": "Wrist bone at the base of the thumb, with a saddle-shaped surface for it.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the trapezoid: nearer the thumb edge, saddle-shaped, with a groove on its palm side.", "sources": ["G"]},
+      "why": {"text": "Rarely broken, but it can break along with the base of the thumb metacarpal.", "sources": ["50", "51"]}
+    },
+    {
+      "names": ["Trapezoid"],
+      "identify": {"text": "Small wedge at the base of the index finger's palm bone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the trapezium: smaller, wedge-shaped with its wide end toward the back of the hand.", "sources": ["G"]},
+      "why": {"text": "Fractures are very rare and often do not show on the first films.", "sources": ["52", "53"]}
+    },
+    {
+      "names": ["Capitate"],
+      "identify": {"text": "Largest wrist bone, in the center, with a rounded head.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus the hamate: it has a round head that fits the lunate and no hook.", "sources": ["O", "G"]},
+      "why": {"text": "Plain films can miss its fractures. CT shows them better.", "sources": ["54", "55"]}
+    },
+    {
+      "names": ["Hamate"],
+      "identify": {"text": "Wedge-shaped wrist bone with a hook on its palm side.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the capitate: it carries the hook and meets the ring and little finger metacarpals.", "sources": ["G", "56"]},
+      "why": {"text": "A fracture of the hook can come with ulnar nerve or artery injury.", "sources": ["56"]}
+    },
+    {
+      "names": ["Metacarpal 1"],
+      "identify": {"text": "Short, stout palm bone of the thumb, set apart from the other four.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Metacarpal 2: shorter, thicker, angled away, with a saddle-shaped base.", "sources": ["G"]},
+      "why": {"text": "A Bennett fracture runs through the joint at its base.", "sources": ["57", "58"]}
+    },
+    {
+      "names": ["Metacarpal 2"],
+      "identify": {"text": "Palm bone of the index finger, usually the longest.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus Metacarpal 3: its base is hollowed to fit the trapezoid and has no pointed process.", "sources": ["G"]},
+      "why": {"text": "Force driven down this bone is how the trapezoid breaks.", "sources": ["59"]}
+    },
+    {
+      "names": ["Metacarpal 3"],
+      "identify": {"text": "Palm bone of the middle finger, in line with the center of the wrist.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Metacarpal 2: a pointed process sticks up from the thumb side of its base, at the back.", "sources": ["G"]},
+      "why": {"text": "Force driven down this bone can break the capitate.", "sources": ["60"]}
+    },
+    {
+      "names": ["Metacarpal 4"],
+      "identify": {"text": "Palm bone of the ring finger.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Metacarpal 3: shorter and slimmer, with a small square base and no pointed process.", "sources": ["G"]},
+      "why": {"text": "A punch can drive this bone and its neighbor into the hamate and break it.", "sources": ["55", "56"]}
+    },
+    {
+      "names": ["Metacarpal 5"],
+      "identify": {"text": "Palm bone of the little finger, on the outer edge of the hand.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus Metacarpal 4: a bump on the little finger side of its base and a joint on one side only.", "sources": ["G"]},
+      "why": {"text": "A boxer's fracture is a break through its neck, usually from a punch.", "sources": ["61"]}
+    },
+    {
+      "names": ["Thumb proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of the two bones of the thumb, next to its palm bone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the thumb's end bone: longer, with no rough tuft at its tip.", "sources": ["G"]},
+      "why": {"text": "Bending the thumb back hard can break one of the two sesamoids at the joint below it.", "sources": ["62", "63"]}
+    },
+    {
+      "names": ["Thumb distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the thumb.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the thumb's first bone: it ends in a rough horseshoe-shaped tuft under the nail.", "sources": ["G"]},
+      "why": {"text": "End bones and first bones break more often than middle ones in the digits of the hand.", "sources": ["64"]}
+    },
+    {
+      "names": ["Index finger proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the index finger, next to its palm bone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, with one hollow at its base, not two. To name the finger, follow it back to Metacarpal 2.", "sources": ["G"]},
+      "why": {"text": "First and end bones each make up about four in ten phalanx fractures of the hand.", "sources": ["64"]}
+    },
+    {
+      "names": ["Index finger middle phalanx"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the index finger.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: shorter, with two hollows and a ridge at its base. To name the finger, follow it back to Metacarpal 2.", "sources": ["G"]},
+      "why": {"text": "The tendon slip that straightens the middle joint attaches to this bone.", "sources": ["65"]}
+    },
+    {
+      "names": ["Index finger distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the index finger, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: smallest, ending in a rough tuft. To name the finger, follow it back to Metacarpal 2.", "sources": ["G", "65"]},
+      "why": {"text": "Mallet finger: a jammed tip tears the extensor tendon or pulls bone off its base, and the tip droops.", "sources": ["66"]}
+    },
+    {
+      "names": ["Middle finger proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the middle finger, next to its palm bone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, with one hollow at its base, not two. To name the finger, follow it back to Metacarpal 3.", "sources": ["G"]},
+      "why": {"text": "First and end bones each make up about four in ten phalanx fractures of the hand.", "sources": ["64"]}
+    },
+    {
+      "names": ["Middle finger middle phalanx"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the middle finger.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: shorter, with two hollows and a ridge at its base. To name the finger, follow it back to Metacarpal 3.", "sources": ["G"]},
+      "why": {"text": "The tendon slip that straightens the middle joint attaches to this bone.", "sources": ["65"]}
+    },
+    {
+      "names": ["Middle finger distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the middle finger, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: smallest, ending in a rough tuft. To name the finger, follow it back to Metacarpal 3.", "sources": ["G", "65"]},
+      "why": {"text": "Mallet finger: a jammed tip tears the extensor tendon or pulls bone off its base, and the tip droops.", "sources": ["66"]}
+    },
+    {
+      "names": ["Ring finger proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the ring finger, next to its palm bone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, with one hollow at its base, not two. To name the finger, follow it back to Metacarpal 4.", "sources": ["G"]},
+      "why": {"text": "The ring finger had about a quarter of all phalanx fractures in a large adult series.", "sources": ["64"]}
+    },
+    {
+      "names": ["Ring finger middle phalanx"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the ring finger.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: shorter, with two hollows and a ridge at its base. To name the finger, follow it back to Metacarpal 4.", "sources": ["G"]},
+      "why": {"text": "The tendon slip that straightens the middle joint attaches to this bone.", "sources": ["65"]}
+    },
+    {
+      "names": ["Ring finger distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the ring finger, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: smallest, ending in a rough tuft. To name the finger, follow it back to Metacarpal 4.", "sources": ["G", "65"]},
+      "why": {"text": "Jersey finger: the deep flexor tendon is torn off its base, so the tip cannot bend.", "sources": ["67"]}
+    },
+    {
+      "names": ["Little finger proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the little finger, next to its palm bone.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, with one hollow at its base, not two. To name the finger, follow it back to Metacarpal 5.", "sources": ["G"]},
+      "why": {"text": "The little finger was the most often broken digit in a large adult series.", "sources": ["64"]}
+    },
+    {
+      "names": ["Little finger middle phalanx"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the little finger.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: shorter, with two hollows and a ridge at its base. To name the finger, follow it back to Metacarpal 5.", "sources": ["G"]},
+      "why": {"text": "The tendon slip that straightens the middle joint attaches to this bone.", "sources": ["65"]}
+    },
+    {
+      "names": ["Little finger distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the little finger, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: smallest, ending in a rough tuft. To name the finger, follow it back to Metacarpal 5.", "sources": ["G", "65"]},
+      "why": {"text": "Mallet finger: a jammed tip tears the extensor tendon or pulls bone off its base, and the tip droops.", "sources": ["66"]}
+    },
+    {
+      "names": ["Thumb sesamoid, ulnar"],
+      "identify": {"text": "Bead of bone on the palm side of the thumb's knuckle joint, on the side facing the fingers.", "sources": ["G", "68"]},
+      "lookAlike": {"text": "Versus its partner: it sits on the finger side.", "sources": ["G"]},
+      "why": {"text": "Rarely broken, usually when the thumb is bent back hard.", "sources": ["69", "63"]}
+    },
+    {
+      "names": ["Thumb sesamoid, radial"],
+      "identify": {"text": "Bead of bone on the palm side of the thumb's knuckle joint, on the side away from the fingers.", "sources": ["G", "68"]},
+      "lookAlike": {"text": "Versus its partner: it sits on the outer side, away from the fingers.", "sources": ["G"]},
+      "why": {"text": "Rarely broken, usually when the thumb is bent back hard.", "sources": ["68", "63"]}
+    },
+    {
+      "names": ["Right hip bone", "Left hip bone"],
+      "identify": {"text": "Large flared bone on one side of the pelvis, with a deep cup and a big hole below it.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus its twin: a mirror image. The cup faces outward and the pubis points to the front midline.", "sources": ["O", "G"]},
+      "why": {"text": "Pelvic ring fractures usually follow high-energy trauma and often come with other injuries.", "sources": ["70"]}
+    },
+    {
+      "names": ["Femur"],
+      "identify": {"text": "Longest bone of the body, with a round head on an angled neck and two rounded condyles at the knee.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the humerus: longer and heavier, with a true neck and two large trochanters.", "sources": ["O", "G"]},
+      "why": {"text": "Shaft fractures usually come with other high-energy injuries.", "sources": ["71"]}
+    },
+    {
+      "names": ["Proximal femur"],
+      "identify": {"text": "Upper end of the thigh bone: a ball on an angled neck, with a large bump to the side and a small one inside.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the upper humerus: a long neck set at an angle, where the arm bone's head sits almost directly on the shaft.", "sources": ["G"]},
+      "why": {"text": "Neck fractures can cut the blood supply to the head and kill the bone.", "sources": ["72"]}
+    },
+    {
+      "names": ["Patella", "Kneecap"],
+      "identify": {"text": "Flat triangle in front of the knee, set in the quadriceps tendon.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus other sesamoids: by far the largest. It meets the femur and not the tibia.", "sources": ["O"]},
+      "why": {"text": "A displaced fracture can stop the quadriceps from straightening the knee.", "sources": ["73", "74"]}
+    },
+    {
+      "names": ["Tibia"],
+      "identify": {"text": "Large shin bone on the inner side of the leg, with a broad flat top.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the fibula: much thicker, it carries the body's weight, and it forms the inner ankle bump.", "sources": ["O"]},
+      "why": {"text": "Little covers its inner front surface, so fractures often break the skin.", "sources": ["75"]}
+    },
+    {
+      "names": ["Proximal tibia"],
+      "identify": {"text": "Broad flat top of the shin bone, with a bump in front for the patellar tendon.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the lower femur: its top is flat with a small central ridge, not two round condyles.", "sources": ["O", "G"]},
+      "why": {"text": "Plateau fractures can injure the vessels, nerves, ligaments and menisci around the knee.", "sources": ["76"]}
+    },
+    {
+      "names": ["Distal tibia"],
+      "identify": {"text": "Lower end of the shin bone: the roof of the ankle and the bump on its inner side.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the distal fibula: wider, with a flat roof, and its bump ends higher.", "sources": ["G"]},
+      "why": {"text": "A pilon fracture is the talus being driven up into this surface.", "sources": ["77"]}
+    },
+    {
+      "names": ["Fibula"],
+      "identify": {"text": "Very slender long bone on the outer side of the leg.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the tibia: much thinner, set to the outside, and not part of the knee joint.", "sources": ["G"]},
+      "why": {"text": "Weber letters come from where it breaks: below (A), at (B) or above (C) the syndesmosis.", "sources": ["78", "79"]}
+    },
+    {
+      "names": ["Distal fibula"],
+      "identify": {"text": "Lower end of the slender outer leg bone, forming the bump on the outer ankle.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the distal tibia: narrow and pointed, and it reaches lower than the inner bump.", "sources": ["G"]},
+      "why": {"text": "Weber letters come from where it breaks: below (A), at (B) or above (C) the syndesmosis.", "sources": ["78", "79"]}
+    },
+    {
+      "names": ["Foot"],
+      "identify": {"text": "Seven tarsal bones, five long bones and fourteen toe bones, shown as one part.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the hand: a large heel block, short toes, and a big toe in line with the rest.", "sources": ["G"]},
+      "why": {"text": "Lisfranc injuries of the midfoot are easy to miss and can leave it unstable.", "sources": ["80"]}
+    },
+    {
+      "names": ["Talus"],
+      "identify": {"text": "Dome-topped bone locked between the leg bones above and the heel below.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the calcaneus: smaller and higher, with a smooth dome on top and a rounded head in front.", "sources": ["G"]},
+      "why": {"text": "Neck fractures can kill the bone, because its blood supply is poor.", "sources": ["81", "72"]}
+    },
+    {
+      "names": ["Calcaneus"],
+      "identify": {"text": "Largest bone of the foot, forming the heel.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the talus: larger, lower, and it reaches back past the ankle for the Achilles tendon.", "sources": ["G", "82"]},
+      "why": {"text": "The most often broken tarsal bone, usually in a fall from height.", "sources": ["82"]}
+    },
+    {
+      "names": ["Navicular"],
+      "identify": {"text": "Curved bone on the inner side of the foot, with a hollow back that cups the talus.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus the cuboid: on the inner side, and it meets all three cuneiforms.", "sources": ["O", "G"]},
+      "why": {"text": "A classic stress fracture site with a high risk of not healing.", "sources": ["83", "84"]}
+    },
+    {
+      "names": ["Cuboid"],
+      "identify": {"text": "Block-like bone on the outer side of the foot, in front of the heel.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the lateral cuneiform: farther out, with a groove for a tendon on its underside.", "sources": ["O", "G"]},
+      "why": {"text": "A nutcracker fracture crushes it and shortens the outer side of the foot.", "sources": ["85", "86"]}
+    },
+    {
+      "names": ["Medial cuneiform"],
+      "identify": {"text": "Largest of three wedges in the midfoot, on the inner edge behind the big toe's long bone.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus the intermediate cuneiform: larger, with its narrow edge on top instead of underneath.", "sources": ["G"]},
+      "why": {"text": "The Lisfranc ligament runs from here to the base of the second metatarsal.", "sources": ["87"]}
+    },
+    {
+      "names": ["Intermediate cuneiform"],
+      "identify": {"text": "Smallest of three wedges in the midfoot, in the middle.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus its neighbors: shortest and smallest, which leaves the recess that holds the second metatarsal base.", "sources": ["G"]},
+      "why": {"text": "If it no longer lines up with the second metatarsal, suspect a Lisfranc injury.", "sources": ["88"]}
+    },
+    {
+      "names": ["Lateral cuneiform"],
+      "identify": {"text": "Outermost of three wedges in the midfoot, next to the cuboid.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the intermediate cuneiform: a little larger, and it touches the cuboid.", "sources": ["G"]},
+      "why": {"text": "Fractures of this bone alone are rare and may not show on the first films.", "sources": ["89"]}
+    },
+    {
+      "names": ["First metatarsal"],
+      "identify": {"text": "Short, thick long bone behind the big toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second metatarsal: much thicker and shorter, with two sesamoids under its head.", "sources": ["G"]},
+      "why": {"text": "It often widens away from the second metatarsal in a Lisfranc injury.", "sources": ["88"]}
+    },
+    {
+      "names": ["Second metatarsal"],
+      "identify": {"text": "Usually the longest of the five long bones of the foot.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the third metatarsal: its base is set farther back, locked between the cuneiforms.", "sources": ["G"]},
+      "why": {"text": "On a film, check its gap from the first metatarsal and its line with the intermediate cuneiform for a Lisfranc injury.", "sources": ["88"]}
+    },
+    {
+      "names": ["Third metatarsal"],
+      "identify": {"text": "Middle one of the five long bones of the foot.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second metatarsal: shorter, and its base meets only the lateral cuneiform behind.", "sources": ["G"]},
+      "why": {"text": "With the second, a frequent site of stress fractures in runners.", "sources": ["90"]}
+    },
+    {
+      "names": ["Fourth metatarsal"],
+      "identify": {"text": "Long bone of the foot second from the outer edge.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the fifth metatarsal: no large bump on the outer side of its base.", "sources": ["O", "G"]},
+      "why": {"text": "Its joint with the fifth is the landmark that sorts fifth metatarsal base fractures into zones.", "sources": ["91"]}
+    },
+    {
+      "names": ["Fifth metatarsal"],
+      "identify": {"text": "Outermost long bone of the foot, with a bump at its base that you can feel.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the fourth metatarsal: the large bump on the outer side of its base.", "sources": ["O", "G"]},
+      "why": {"text": "The most often broken metatarsal in adults.", "sources": ["92"]}
+    },
+    {
+      "names": ["Proximal phalanx of the big toe", "Big toe proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of the two bones of the big toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the big toe's end bone: longer, with no flared tip.", "sources": ["G"]},
+      "why": {"text": "The big toe is the most often broken toe.", "sources": ["93"]}
+    },
+    {
+      "names": ["Distal phalanx of the big toe", "Big toe distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the big toe, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the big toe's first bone: flattened, with a broad base and a flared tip.", "sources": ["G"]},
+      "why": {"text": "Unstable big toe fractures, or ones through much of the joint, need referral.", "sources": ["94"]}
+    },
+    {
+      "names": ["Proximal phalanx of the second toe", "Second toe proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the second toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, and narrow from side to side. To name the toe, follow it back to the second metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Middle phalanx of the second toe", "Second toe middle phalanx"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the second toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: very short and rather broader. To name the toe, follow it back to the second metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Distal phalanx of the second toe", "Second toe distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the second toe, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: flattened, with a flared tip. To name the toe, follow it back to the second metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Proximal phalanx of the third toe", "Third toe proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the third toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, and narrow from side to side. To name the toe, follow it back to the third metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Middle phalanx of the third toe"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the third toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: very short and rather broader. To name the toe, follow it back to the third metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Distal phalanx of the third toe"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the third toe, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: flattened, with a flared tip. To name the toe, follow it back to the third metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Proximal phalanx of the fourth toe", "Fourth toe proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the fourth toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, and narrow from side to side. To name the toe, follow it back to the fourth metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Middle phalanx of the fourth toe"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the fourth toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: very short and rather broader. To name the toe, follow it back to the fourth metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Distal phalanx of the fourth toe"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the fourth toe, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: flattened, with a flared tip. To name the toe, follow it back to the fourth metatarsal.", "sources": ["G"]},
+      "why": {"text": "Usually broken by stubbing or by something falling on it.", "sources": ["93", "94"]}
+    },
+    {
+      "names": ["Proximal phalanx of the little toe", "Little toe proximal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "First of three bones in the little toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the next bone out: longer, and narrow from side to side. To name the toe, follow it back to the fifth metatarsal.", "sources": ["G"]},
+      "why": {"text": "The little toe is the second most often broken toe, after the big toe.", "sources": ["93"]}
+    },
+    {
+      "names": ["Middle phalanx of the little toe", "Little toe middle phalanx"],
+      "neighbors": true,
+      "identify": {"text": "Second of three bones in the little toe.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the first bone: very short and rather broader. To name the toe, follow it back to the fifth metatarsal.", "sources": ["G"]},
+      "why": {"text": "The little toe is the second most often broken toe, after the big toe.", "sources": ["93"]}
+    },
+    {
+      "names": ["Distal phalanx of the little toe", "Little toe distal phalanx"],
+      "neighbors": true,
+      "identify": {"text": "End bone of the little toe, under the nail.", "sources": ["O", "G"]},
+      "lookAlike": {"text": "Versus the second bone: flattened, with a flared tip. To name the toe, follow it back to the fifth metatarsal.", "sources": ["G"]},
+      "why": {"text": "The little toe is the second most often broken toe, after the big toe.", "sources": ["93"]}
+    },
+    {
+      "names": ["Medial sesamoid of the big toe", "Medial sesamoid"],
+      "identify": {"text": "Bead of bone under the ball of the foot, on the inner side of the first metatarsal head.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus its partner: it sits nearer the inner edge of the foot.", "sources": ["G"]},
+      "why": {"text": "A stress fracture here causes pain under the big toe joint, often in dancers and runners.", "sources": ["95", "96"]}
+    },
+    {
+      "names": ["Lateral sesamoid of the big toe", "Lateral sesamoid"],
+      "identify": {"text": "Bead of bone under the ball of the foot, on the side of the first metatarsal head facing the second toe.", "sources": ["G"]},
+      "lookAlike": {"text": "Versus its partner: it sits nearer the second toe.", "sources": ["G"]},
+      "why": {"text": "A stress fracture here causes pain under the big toe joint, often in dancers and runners.", "sources": ["95", "96"]}
+    }
+  ]
+}

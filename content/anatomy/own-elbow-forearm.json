@@ -119,7 +119,24 @@
       "expertGate": true
     }
   ],
-  "quiz": [],
+  "quiz": [
+    {
+      "type": "name",
+      "target": "radius"
+    },
+    {
+      "type": "find",
+      "target": "ulna"
+    },
+    {
+      "type": "name",
+      "target": "ulna"
+    },
+    {
+      "type": "find",
+      "target": "radius"
+    }
+  ],
   "sources": [
     {
       "label": "NLM Visible Human Female, normal CT, and colour cryosection photographs for the upper radius and ulna",
