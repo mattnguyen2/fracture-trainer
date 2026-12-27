@@ -153,7 +153,7 @@
             },
             "pearl": { "$ref": "#/definitions/nonEmpty" },
             "teachingImage": {
-              "description": "Optional image from another patient, shown only on the reveal. Never part of image.views.",
+              "description": "Optional image from another patient, or this patient's other side, shown only on the reveal. Never part of image.views.",
               "type": "object",
               "additionalProperties": false,
               "required": ["label", "caption", "src", "alt", "attributionId"],

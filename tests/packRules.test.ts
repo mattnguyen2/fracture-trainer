@@ -7,12 +7,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { AttributionRow } from "@/lib/attribution";
+import { isMixedPack, NO_FRACTURE } from "@/lib/mixedPack";
 import type { Case } from "@/lib/types";
 import {
-  isMixedPack,
   MIXED_CLASSIFY_PROMPT,
   MIXED_LOCATE_PROMPT,
-  NO_FRACTURE,
   validatePacks,
   type ValidationContext,
 } from "@/lib/validateCases";
@@ -24,7 +23,8 @@ const live: Case[] = readdirSync(CASES_DIR)
   .filter((f) => f.endsWith(".json") && !f.endsWith(".schema.json"))
   .flatMap(read);
 const garden = live.filter((c) => c.pack === "femoral-neck-garden");
-const rural = live.find((c) => c.id === "ankle-weber-001")!.fieldVariant!;
+const liveRural = live.find((c) => c.id === "ankle-weber-001")!.fieldVariant!;
+const rural = { ...liveRural, options: [...liveRural.options.slice(0, 4), "Rest and ice at home"] };
 
 const READERS = "Reader A, radiologist; Reader B, medical student";
 const CLASSIFY = ["Weber A", "Weber B", "Weber C", "Maisonneuve injury", NO_FRACTURE];
@@ -38,14 +38,14 @@ function fixtureCase(id: string, normal: boolean): any {
     questions: [
       {
         kind: "locate", prompt: MIXED_LOCATE_PROMPT, correctIndex: 0,
-        options: ["Distal fibula", "Medial malleolus", "Talar dome", "Base of the fifth metatarsal"],
+        options: ["Distal fibula", "Medial malleolus", "Talar dome", "Base of the fifth metatarsal", "Proximal fibula"],
         explanation: "Tenderness is greatest over the outer ankle, so start there.",
       },
       { kind: "classify", prompt: MIXED_CLASSIFY_PROMPT, options: [...CLASSIFY], correctIndex: normal ? 4 : 1, explanation: "Because." },
-      { kind: "decide", prompt: "Next step?", options: ["Brace", "Cast", "CT", "Fixation"], correctIndex: 0, explanation: "Because." },
+      { kind: "decide", prompt: "Next step?", options: ["Brace", "Cast", "CT", "Fixation", "MRI"], correctIndex: 0, explanation: "Because." },
     ],
     reveal: {
-      annotations: [{ x: 0.5, y: 0.5, label: "Fibula cortex" }],
+      annotations: [0.4, 0.6].map((x) => ({ x, y: 0.5, label: "Fibula cortex", ...(normal && { kind: "normal" }) })),
       scienceCard: { mechanism: "a", stability: "b", bloodSupply: "c", healing: "d", missRisk: "e" },
       pearl: "Trace the fibula.",
     },
@@ -54,8 +54,26 @@ function fixtureCase(id: string, normal: boolean): any {
   };
 }
 
-/** Six cases, F F N F N F, none with a rural version. */
-const mixedPack = (): any[] => [false, false, true, false, true, false].map((n, i) => fixtureCase(`mix-${i + 1}`, n));
+/** 1 = normal, 0 = broken. The normals take turns being cleared and not cleared. */
+const packOf = (pattern: number[]): any[] => {
+  let normals = 0;
+  return pattern.map((n, i) => {
+    const c = fixtureCase(`mix-${i + 1}`, n === 1);
+    if (n) c.tags = [normals++ % 2 ? "not-cleared" : "cleared"];
+    return c;
+  });
+};
+/** Six cases, none with a rural version. */
+const mixedPack = () => packOf([0, 0, 1, 0, 1, 0]);
+
+/** One case of a pack without normal films, in the older four-option format. */
+const unmixed = (options: string[], id = "mix-1"): any => {
+  const c = fixtureCase(id, false);
+  c.questions[0].options.length = 4;
+  c.questions[1].options = options;
+  c.questions[2].options.length = 4;
+  return c;
+};
 
 function errorsFor(cases: any[], reviewer: Record<string, string> = {}): string {
   const films = new Map<string, string>(cases.filter((c) => c.image.src).map((c) => [c.image.attributionId, c.image.src]));
@@ -84,8 +102,8 @@ describe("a correct mixed pack", () => {
   });
 
   it("mixed-pack rules skip a pack that does not offer the option", () => {
-    const cases = mixedPack().slice(0, 2).map((c) => {
-      c.questions[1].options = CLASSIFY.slice(0, 4);
+    const cases = ["mix-1", "mix-2"].map((id) => {
+      const c = unmixed(CLASSIFY.slice(0, 4), id);
       c.questions[0].prompt = "Which structure is fractured?";
       c.image.alt = "Ankle with a displaced fracture";
       return c;
@@ -106,14 +124,10 @@ describe("rules 1 to 3: the option cannot leak the answer", () => {
     expect(broken((p) => (p[1].questions[1].prompt = "Which Weber type?"))).toMatch(/mix-2\): Classify prompt must be/));
 
   it.each(["No fracture", "No visible fracture", "Fracture not seen", "no fracture visible"])("3: %s is not the approved wording", (o) => {
-    const c = fixtureCase("mix-1", false);
-    c.questions[1].options = [...CLASSIFY.slice(0, 3), o];
-    expect(errorsFor([c])).toContain(`Classify option "${o}" must read exactly "No fracture visible"`);
+    expect(errorsFor([unmixed([...CLASSIFY.slice(0, 3), o])])).toContain(`Classify option "${o}" must read exactly "No fracture visible"`);
   });
   it("3: 'normal' alone is allowed (distal-radius-003)", () => {
-    const c = fixtureCase("mix-1", false);
-    c.questions[1].options = [...CLASSIFY.slice(0, 3), "Normal post-reduction alignment"];
-    expect(errorsFor([c])).toBe("");
+    expect(errorsFor([unmixed([...CLASSIFY.slice(0, 3), "Normal post-reduction alignment"])])).toBe("");
   });
 });
 
@@ -152,9 +166,9 @@ describe("rules 5 to 8: normal cases", () => {
   });
 
   it("6: three normals in a row", () =>
-    expect(errorsFor([0, 1, 1, 1, 0, 0].map((n, i) => fixtureCase(`mix-${i + 1}`, n === 1)))).toMatch(/more than 2 normal cases in a row, ending at mix-4/));
+    expect(errorsFor(packOf([0, 1, 1, 1, 0, 0]))).toMatch(/more than 2 normal cases in a row, ending at mix-4/));
   it("6: the last case is normal", () =>
-    expect(errorsFor([0, 0, 1, 0, 0, 1].map((n, i) => fixtureCase(`mix-${i + 1}`, n === 1)))).toMatch(/the last case \(mix-6\) is normal/));
+    expect(errorsFor(packOf([0, 0, 1, 0, 0, 1]))).toMatch(/the last case \(mix-6\) is normal/));
   it("6: the missing rural version marks the normals", () => {
     const one = (p: any[]) => (p[0].fieldVariant = structuredClone(rural));
     expect(broken(one)).toMatch(/2 normal and 3 fracture cases have no rural version/);
@@ -167,7 +181,7 @@ describe("rules 5 to 8: normal cases", () => {
   it("7: a placeholder film does not count", () =>
     expect(broken((p) => (p[4].image.attributionId = "placeholder-do-not-ship"))).toMatch(/has 1 licensed normal film/));
   it("7: normals are at most half the pack", () => {
-    const pack = (pattern: number[]) => errorsFor(pattern.map((n, i) => ({ ...fixtureCase(`mix-${i + 1}`, n === 1), fieldVariant: structuredClone(rural) })));
+    const pack = (pattern: number[]) => errorsFor(packOf(pattern).map((c) => ({ ...c, fieldVariant: structuredClone(rural) })));
     expect(pack([1, 0, 1, 0])).toBe("");
     expect(pack([1, 1, 0, 1, 0])).toMatch(/3 of 5 cases are normal; at most half may be/);
   });
@@ -183,6 +197,18 @@ describe("rules 5 to 8: normal cases", () => {
     ).toMatch(/mix-3\): a normal case needs a real film/));
 });
 
+describe("normal cases say what was checked and what it means (specs/normal-packs.md)", () => {
+  it("2 to 4 pins of kind normal", () => {
+    expect(broken((p) => delete p[2].reveal.annotations[0].kind)).toMatch(/mix-3\): a normal case needs 2 to 4 pins with kind "normal"; found 1/);
+    expect(broken((p) => (p[2].reveal.annotations = Array(5).fill(p[2].reveal.annotations[0])))).toMatch(/found 5/);
+  });
+  it("one tag each, and both kinds in the pack", () => {
+    expect(broken((p) => (p[2].tags = []))).toMatch(/mix-3\): a normal case needs exactly one of the tags/);
+    expect(broken((p) => (p[2].tags = ["cleared", "not-cleared"]))).toMatch(/mix-3\): a normal case needs exactly one of the tags/);
+    expect(broken((p) => (p[4].tags = ["cleared"]))).toMatch(/no normal case is tagged "not-cleared"/);
+  });
+});
+
 describe("rule 9: qualified reader recorded", () => {
   it.each(["Reader A, orthopaedic surgeon; Reader B, medical student", "Reader A, intern; Reader B, senior resident", "A, orthopedic surgeon; B, radiologist"])("accepts %s", (r) =>
     expect(errorsFor(mixedPack(), { "attr-mix1": r })).toBe(""));
@@ -194,8 +220,7 @@ describe("rule 9: qualified reader recorded", () => {
 
   it("covers every film once a pack has more than 3 cases, mixed or not", () => {
     const pack = (n: number) => {
-      const cases = Array.from({ length: n }, (_, i) => fixtureCase(`mix-${i + 1}`, false));
-      for (const c of cases) c.questions[1].options = CLASSIFY.slice(0, 4);
+      const cases = Array.from({ length: n }, (_, i) => unmixed(CLASSIFY.slice(0, 4), `mix-${i + 1}`));
       return errorsFor(cases, { "attr-mix1": "Mathew / faculty TBD" });
     };
     expect(pack(3)).toBe("");
@@ -252,23 +277,25 @@ describe("rule 12: femoral-neck-garden-003 once its pack is mixed", () => {
 
 describe("rule 13: option counts and correctIndex", () => {
   it("Classify takes 4 or 5 options, not 3 or 6", () => {
-    const withOptions = (options: string[]) => {
-      const c = fixtureCase("mix-1", false);
-      c.questions[1].options = options;
-      return errorsFor([c]);
-    };
+    const withOptions = (options: string[]) => errorsFor([unmixed(options)]);
     expect(withOptions(["A", "B", "C", "D"])).toBe("");
     expect(withOptions(["A", "B", "C", "D", "E"])).toBe("");
     expect(withOptions(["A", "B", "C"])).toMatch(/questions\/1\/options/);
     expect(withOptions(["A", "B", "C", "D", "E", "F"])).toMatch(/questions\/1\/options/);
   });
-  it("Locate, Decide and rural stay at 4", () => {
-    expect(broken((p) => p[0].questions[0].options.push("Cuboid"))).toMatch(/questions\/0\/options/);
-    expect(broken((p) => p[0].questions[2].options.push("MRI"))).toMatch(/questions\/2\/options/);
-    expect(broken((p) => (p[0].fieldVariant = { ...structuredClone(rural), options: ["a", "b", "c", "d", "e"] }))).toMatch(/fieldVariant\/options/);
+  it("a mixed pack needs exactly 5 on every question, even one still listed as legacy", () => {
+    expect(broken((p) => p[0].questions[0].options.pop())).toMatch(/mix-1\): locate has 4 options/);
+    expect(broken((p) => p[0].questions[2].options.pop())).toMatch(/mix-1\): decide has 4 options/);
+    expect(broken((p) => (p[0].fieldVariant = { ...structuredClone(rural), options: rural.options.slice(0, 4) }))).toMatch(/mix-1\): rural has 4 options/);
+    expect(broken((p) => p[0].questions[2].options.push("Sling"))).toMatch(/questions\/2\/options/);
+  });
+  it("a legacy pack without normal films stays at 4 outside Classify", () => {
+    const c = unmixed(CLASSIFY.slice(0, 4));
+    c.questions[0].options.push("Cuboid");
+    expect(errorsFor([c])).toMatch(/questions\/0\/options/);
   });
   it("a key past the last option", () => {
     expect(broken((p) => (p[0].questions[1].correctIndex = 5))).toMatch(/mix-1\): classify correctIndex 5 is out of range for 5 options/);
-    expect(broken((p) => (p[0].questions[2].correctIndex = 4))).toMatch(/mix-1\): decide correctIndex 4 is out of range for 4 options/);
+    expect(broken((p) => (p[0].questions[2].correctIndex = 5))).toMatch(/mix-1\): decide correctIndex 5 is out of range for 5 options/);
   });
 });

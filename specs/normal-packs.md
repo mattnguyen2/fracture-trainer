@@ -1,6 +1,6 @@
 # Packs that mix normal and broken films
 
-Version 1.0, 2026-12-27. Spec only, nothing is built. For Mathew to approve section 8, then for a builder.
+Version 1.1, 2026-12-27. Decisions 2 to 5 in section 8 are approved, and section 7 is built except where marked. No pack is mixed yet: decision 1, the qualified reader, is still open.
 
 **In short**
 - The film step gets a second answer, **"No fracture visible"**, beside tapping the film.
@@ -83,7 +83,7 @@ Pins can still be added one case at a time. They show on the reveal at once. Onl
 4. An indirect sign, such as a wide medial space, is a `landmark`, not a target. `ankle-weber-003` needs its target on the full-length view.
 5. A normal case never has a target. The validator already blocks it.
 
-### What the reveal says ("Your tap" card)
+### What the reveal says ("Your tap" card, or "Your first read" after No fracture visible)
 
 | Film | Learner | Card |
 |---|---|---|
@@ -91,7 +91,7 @@ Pins can still be added one case at a time. They show on the reveal at once. Onl
 | Broken | Tap off target | As today |
 | Broken | No fracture visible | **Missed fracture.** "You called this film clear. Look at pin 1: [label]." Film opens on that pin |
 | Normal | No fracture visible | **Right, no fracture visible.** "The pins show what to check each time." |
-| Normal | Tap near a normal pin | **False alarm.** "You marked pin 2: [label]. It is unbroken." |
+| Normal | Tap near a normal pin | **False alarm.** "You marked pin 2: [label]. Nothing is broken there." |
 | Normal | Tap anywhere else | **False alarm.** "No fracture is visible where you tapped. The pins show what to check." |
 | Any | Skipped | No card |
 
@@ -264,7 +264,7 @@ Do this in order. Steps 1 to 3 need no films or readers. **No live case changes 
 **3. Validator, mixed packs**
 - A normal case has 2 to 4 pins with `kind: "normal"`. Today one pin of any kind passes.
 - At least one normal tagged `cleared` and one tagged `not-cleared`, in the existing `tags`.
-- Report, but do not fail, a pack where only some broken cases have target pins. The gate already keeps it safe.
+- **Not built:** report, but do not fail, a pack where only some broken cases have target pins. The gate already keeps it safe.
 
 **4. Held ankle pack** (`content/unreleased/ankle-weber/`)
 - Add `kind: "normal"` to the pins on 004, 005, 006 and the spare 007.
@@ -289,6 +289,8 @@ Do this in order. Steps 1 to 3 need no films or readers. **No live case changes 
 **What the app may say:** "Some films are normal." Not "trains you to spot fractures", and no accuracy claim.
 
 ## 8. For Mathew to decide
+
+**2 to 5 approved by Mathew, 2026-12-27.** 1 is open.
 
 1. **Who is the qualified reader?** This blocks every mixed pack. Everything else can be ready first.
 2. **Pack-wide tap gate for all packs?** Recommended. It changes the case-by-case rule shipped 2026-12-26.

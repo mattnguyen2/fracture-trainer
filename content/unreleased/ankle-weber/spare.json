@@ -157,19 +157,22 @@
           "x": 0.76,
           "y": 0.53,
           "label": "Fibula edge unbroken at the joint",
-          "view": "Mortise"
+          "view": "Mortise",
+          "kind": "normal"
         },
         {
           "x": 0.64,
           "y": 0.42,
           "label": "Syndesmosis even at rest",
-          "view": "Mortise"
+          "view": "Mortise",
+          "kind": "normal"
         },
         {
           "x": 0.35,
           "y": 0.53,
           "label": "Medial space matches the rest of the joint",
-          "view": "Mortise"
+          "view": "Mortise",
+          "kind": "normal"
         }
       ],
       "scienceCard": {
@@ -183,7 +186,8 @@
       "attendingTip": "A big bruise on a blood thinner tells you about the drug, not the bone. Clear the bone and the syndesmosis, then choose pain relief that does not add bleeding."
     },
     "tags": [
-      "homogeneous-options"
+      "homogeneous-options",
+      "cleared"
     ],
     "sources": [
       {

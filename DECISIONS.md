@@ -499,3 +499,12 @@ Dated one-line decision log. Newest at the bottom.
 - 2026-12-27: Two fixes on preview-fluidity2 after Mathew's iPhone test failed. He retested on his iPhone the same day and both passed:
   - The feedback sheet and the confidence bar keep the picked answer in view when the browser toolbar comes back, not only when they open. Scrolling the page by hand ends that.
   - Skeleton games show the whole body. Mirrored left bones used to be hidden there, which left half a skeleton. They are still never asked. In Find it a tap on one counts as its right-side bone (builder's choice).
+- 2026-12-27: Groundwork for packs that mix normal and broken films (specs/normal-packs.md), decisions 2 to 5 approved by Mathew. Code, rules and tests only: no normal case, film or target pin is live, so no question changes for learners.
+  - The tap step is on or off for a whole pack, in every pack. Replaces the case-by-case rule of 2026-12-26. It stays off until every broken case in the pack has a target pin.
+  - In a mixed pack the film step also offers "No fracture visible". This is the option asked for on 2026-12-26, and the gate is the code that was missing then. The reveal names a missed fracture or a false alarm. No points, not stored.
+  - The first review after a wrong Classify uses the kind of film that was missed: broken after a missed fracture, normal after a false alarm. Nothing new is stored.
+  - Validator, mixed packs: exactly five options on every question, even in a pack still listed as legacy; 2 to 4 pins of kind "normal" on each normal case; one tag, "cleared" or "not-cleared", with both present in the pack.
+  - Ankle and wrist plan five normals in 15 instead of four. Builder's choice, open to change: the fifth replaces one Weber B and one Barton, the classes with the most new films.
+  - The healthy left ankle on the unreleased ankle-weber-003 moves to the reveal. The live case keeps it, because its pack is not mixed.
+  - Builder's choices: the card says "Nothing is broken there." instead of "It is unbroken.", which does not fit a joint space, and is headed "Your first read" after "No fracture visible". The confidence buttons wrap at very large text sizes, where "Guessed" used to be cut off.
+  - Still open: the qualified reader. No mixed pack can ship without one.

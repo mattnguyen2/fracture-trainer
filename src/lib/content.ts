@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { allRegions, HUB, type AnatomyRegion } from "./anatomy";
 import { creditLine, parseAttribution, type AttributionRow } from "./attribution";
 import { teaserOf, type CaseSummary } from "./dashboard";
+import { isNormalCase } from "./mixedPack";
 import type { ComparePair, ReferenceSystem } from "./reference";
 import type { Case, ImageSize } from "./types";
 import type { Walkthrough } from "./walkthrough";
@@ -27,7 +28,8 @@ export function loadPacks(): PackInfo[] {
 export function loadCases(): Case[] {
   return loadPacks()
     .flatMap((p) => JSON.parse(readFileSync(join(ROOT, "content/cases", `${p.id}.json`), "utf8")) as Case[])
-    .map(withFilmSizes);
+    .map(withFilmSizes)
+    .map((c) => (isNormalCase(c) ? { ...c, normal: true } : c));
 }
 
 function withFilmSizes(c: Case): Case {
@@ -69,6 +71,7 @@ export function loadCaseSummaries(): CaseSummary[] {
     difficulty: c.difficulty,
     teaser: teaserOf(c.history),
     hasField: !!c.fieldVariant,
+    normal: c.normal,
   }));
 }
 

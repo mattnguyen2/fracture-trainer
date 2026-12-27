@@ -1,13 +1,15 @@
 # Spec: Case Flow, Data Model, Learning Engine, Modes
-Version 0.8, Dec 26, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; v0.5: View case on questions; v0.6: tap on the film for cases with pins; v0.7: only target pins score, keyboard placement; v0.8: desktop layout, feedback sheet, keyboard, trust footer; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
+Version 0.9, Dec 27, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; v0.5: View case on questions; v0.6: tap on the film for cases with pins; v0.7: only target pins score, keyboard placement; v0.8: desktop layout, feedback sheet, keyboard, trust footer; v0.9: tap step per pack, "No fracture visible" on the film, first review after a miss; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
 
 ## 1. Case data model (JSON schema)
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
 Validate at build time (Vitest schema test): required fields present,
 exactly one correct option per question, image attribution present.
-Classify has 4 or 5 options; Locate, Decide and the rural question have 4.
-Packs that offer "No fracture visible" follow extra rules
-(src/lib/validateCases.ts, packRuleErrors; none ship yet).
+Every question has five options (specs/case-template.md). Only the ankle pack,
+still on the older format, has four.
+Packs that offer "No fracture visible" follow extra rules, five options on
+every question among them (specs/normal-packs.md; src/lib/validateCases.ts,
+packRuleErrors; none ship yet).
 
 ```jsonc
 {
@@ -100,18 +102,23 @@ the standard key word for word. Copied option sets and explanations are
 still rejected, and the reason cannot repeat either explanation.
 
 ## 2. Case screen flow (Learn mode, the core loop)
-States: FILM (+ tap, cases with a target pin) → Q1 → Q2 + confidence tap → Q3 → REVEAL → NEXT.
+States: FILM (+ tap, packs with the tap step) → Q1 → Q2 + confidence tap → Q3 → REVEAL → NEXT.
 1. FILM: X-ray fills width; pinch zoom + pan; brightness/contrast sliders
    (CSS filters); history card above; view switcher if multiple views.
    "Begin questions" button. No timer in Learn mode.
-   Tap grading, only for cases with at least one target pin on a film that can be
-   shown: a bar at the bottom asks "Tap the fracture."
-   in place of "Begin questions". A tap marks the film and a new tap moves the
-   mark; double tap still zooms and leaves the mark alone. Then "How sure are
-   you?" (Guessed / Fairly sure / Certain) locks the tap and opens Q1.
-   "Skip to questions" is always offered before a tap, so nobody who cannot
-   tap a film is stuck. No feedback until the REVEAL, because Q1 asks the
-   same thing. Cases without a target pin keep "Begin questions".
+   Tap grading is on or off for a whole pack (src/lib/tapGrade.ts, tapMode),
+   so a missing question never marks a film with no fracture. It is on when
+   every broken case has a target pin on a film that can be shown, and every
+   normal case has a film that can be shown. A bar at the bottom asks "Tap the
+   fracture." in place of "Begin questions". A tap marks the film and a new tap
+   moves the mark; double tap still zooms and leaves the answer alone. Then
+   "How sure are you?" (Guessed / Fairly sure / Certain) locks it and opens Q1.
+   "Skip to questions" is always offered before an answer, so nobody who cannot
+   tap a film is stuck. No feedback until the REVEAL, because Q1 asks about the
+   same film. Otherwise the whole pack keeps "Begin questions".
+   In a pack with normal films the bar reads "Tap the fracture, or choose No
+   fracture visible." and has that button, the same on every case. The last
+   choice wins, and nothing locks before the confidence tap.
    Keyboard: Tab to the film, arrows move a marker (2% of the film's width a
    press), Enter places the mark. Zoomed in, the film follows the marker.
    Only target pins count: the tap is graded against the target it fits best,
@@ -141,7 +148,10 @@ States: FILM (+ tap, cases with a target pin) → Q1 → Q2 + confidence tap →
    word for word and with no key words marked, and a thumbnail of each film
    (or the no-film text). Closing it (X, Escape or a tap outside) returns to
    the same question with its answers and film zoom kept.
-3. REVEAL: after a tap, a "Your tap" card (on or off target, distance to the
+3. REVEAL: after "No fracture visible", a "Your first read" card (right, or a
+   missed fracture with the film open on its target pin). A tap on a normal film
+   is a false alarm. Both cards on a normal film add "A clear film does not
+   clear the patient." After a tap on a broken film, a "Your tap" card (on or off target, distance to the
    pin, how sure), and the film opens on the graded pin with its tolerance
    circle, the tap and a line between them. Annotated film (annotation pins toggleable), then the teaching
    image when the case has one (labeled as not this patient), science card in
@@ -200,6 +210,10 @@ passed by remembering the picture. Stored per concept in `concepts` (§7):
 - Film for a review: one not yet seen, else the longest unseen, and the film
   last used for that concept only when it is the only one. One case per type
   reviews both of its concepts.
+- The first review after a wrong Classify uses the kind of film that was
+  missed: broken after a missed fracture, normal after a false alarm. After a
+  right answer any film can come. If none of that kind is left, any film of
+  the type will do. Only packs with normal films are affected.
 - Daily set composition (5 cases): at most 3 reviews, oldest due first; the
   rest wait for the next day. The other slots are new cases, mixed across
   fracture types, one per type in turn, weakest-accuracy type first, so day

@@ -43,7 +43,8 @@ import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
 import { readProgress, writeProgress } from "@/lib/storage";
-import { canTap, type FilmTap, type LockedTap } from "@/lib/tapGrade";
+import { NO_FRACTURE } from "@/lib/mixedPack";
+import { chooseOnFilm, tapMode, type FilmAnswer, type FilmChoice, type LockedTap, type TapMode } from "@/lib/tapGrade";
 import type { Case, Confidence, Progress, Question } from "@/lib/types";
 
 interface Props {
@@ -222,6 +223,7 @@ export function LearnSession({ cases, credits }: Props) {
             films={films}
             first={first}
             credits={credits}
+            mode={tapMode(cases.filter((x) => x.pack === c.pack))}
             onDone={begin}
             before={
               <>
@@ -309,52 +311,84 @@ function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (co
   useKeepPickClear(ref);
   return (
     <div ref={ref} className={BOTTOM_BAR}>
+      <ConfidenceButtons hint={hint} onConfidence={onConfidence} />
+    </div>
+  );
+}
+
+function ConfidenceButtons({ hint, onConfidence }: { hint: string; onConfidence: (confidence: Confidence) => void }) {
+  return (
+    <>
       <p id="confidence-label" className="font-semibold">
         How sure are you? <span className="font-normal text-muted">{hint}</span>
       </p>
-      <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2">
+      <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))] gap-2">
         {CONFIDENCE.map((o) => (
           <button
             key={o.value}
             type="button"
             data-confidence
             onClick={() => onConfidence(o.value)}
-            className="press min-h-14 rounded-control bg-raised px-2 font-medium active:bg-line"
+            className="press min-h-14 rounded-control bg-raised px-1 font-medium active:bg-line"
           >
             {o.label}
           </button>
         ))}
       </div>
-    </div>
+    </>
   );
 }
 
 /**
- * The history and the film before any question. Cases with a target pin: mark the film before any question, then say how sure. No feedback until the reveal, because
- * Locate asks the same thing next. The bar is there from the start, so it never lands on the spot just tapped.
+ * The history and the film before any question. In a pack with the tap step (tapMode): mark the fracture, or in a pack with
+ * normal films say there is none, then say how sure. Nothing locks before that, and there is no feedback until the reveal,
+ * because Locate asks about the same film next. The bar is there from the start, so it never lands on the spot just tapped.
  */
-function FilmStep({ before, films, first, credits, onDone }: { before: React.ReactNode; films: Film[]; first: number; credits: Record<string, string>; onDone: (tap?: LockedTap) => void }) {
-  const [tap, setTap] = useState<FilmTap | null>(null);
-  if (!canTap(films)) {
+function FilmStep({ before, films, first, credits, mode, onDone }: { before: React.ReactNode; films: Film[]; first: number; credits: Record<string, string>; mode: TapMode; onDone: (tap?: LockedTap) => void }) {
+  const [choice, setChoice] = useState<FilmChoice>({ now: null, before: null });
+  if (mode === "off") {
     return (
       <CaseSplit before={before} film={<FilmViewer films={films} initialIndex={first} credits={credits} />}>
         <PrimaryButton onClick={() => onDone()}>Begin questions</PrimaryButton>
       </CaseSplit>
     );
   }
+  const answer = choice.now;
+  const none = answer === "no-fracture";
+  const choose = (next: FilmAnswer | null) => setChoice((c) => chooseOnFilm(c, next));
   return (
     <>
-      <CaseSplit before={before} film={<FilmViewer films={films} initialIndex={first} credits={credits} tap={tap} onTap={setTap} />}>{null}</CaseSplit>
-      {tap ? (
-        <ConfidenceBar hint="Tap again to move it." onConfidence={(confidence) => onDone({ ...tap, confidence })} />
-      ) : (
-        <div className={BOTTOM_BAR}>
-          <p className="font-semibold">Tap the fracture.</p>
-          <button type="button" onClick={() => onDone()} className="press min-h-14 rounded-control border border-line bg-surface px-2 font-medium active:bg-raised">
+      <CaseSplit before={before} film={<FilmViewer films={films} initialIndex={first} credits={credits} tap={none ? null : answer} onTap={choose} />}>{null}</CaseSplit>
+      <div className={BOTTOM_BAR}>
+        {!answer && <p className="font-semibold">{mode === "tap" ? "Tap the fracture." : `Tap the fracture, or choose ${NO_FRACTURE}.`}</p>}
+        {mode === "tap-or-none" && (
+          <button
+            key="none"
+            type="button"
+            aria-pressed={none}
+            onClick={() => choose("no-fracture")}
+            className={`press min-h-14 rounded-control border px-2 font-medium ${none ? "border-ink bg-raised font-semibold" : "border-line bg-surface active:bg-raised"}`}
+          >
+            {NO_FRACTURE}
+          </button>
+        )}
+        {answer ? (
+          <ConfidenceButtons hint={none ? "Tap the film to change your answer." : "Tap again to move it."} onConfidence={(confidence) => onDone({ answer, confidence })} />
+        ) : (
+          <button
+            type="button"
+            onClick={() => onDone()}
+            className={mode === "tap" ? "press min-h-14 rounded-control border border-line bg-surface px-2 font-medium active:bg-raised" : "press min-h-11 rounded-control px-2 text-muted underline underline-offset-2"}
+          >
             Skip to questions
           </button>
-        </div>
-      )}
+        )}
+        {mode === "tap-or-none" && (
+          <p role="status" className="sr-only">
+            {none && `${NO_FRACTURE}, selected. Choose how sure you are.`}
+          </p>
+        )}
+      </div>
     </>
   );
 }

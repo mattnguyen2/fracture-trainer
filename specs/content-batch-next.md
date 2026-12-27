@@ -4,7 +4,7 @@ Spec only, nothing is built. Follows DECISIONS.md 2026-12-24 and `learning-scien
 
 **In short**
 - Go deeper in three systems: **ankle (Weber), distal radius (Colles / Smith / Barton), femoral neck (Garden)**. Each goes from 3 cases to 15.
-- Add **18 normal films**: 4 each for ankle, wrist and hip, 3 each for shoulder and knee.
+- Add **20 normal films**: 5 each for ankle and wrist, 4 for hip, 3 each for shoulder and knee (raised from 18, Mathew, 2026-12-27).
 - Classify gains a fifth option, **"No fracture visible"**, on every case in those five packs, fracture or not.
 - 42 new cases, 30 to 72 in all. Films are the limit: a pack ships only when it meets the floor in section 2.
 
@@ -46,17 +46,17 @@ The chosen three hold 5 of the 8 Compare pairs. If one cannot meet its film floo
 
 | Pack | Have | New fracture cases | New normals | Total |
 |---|---|---|---|---|
-| Ankle, Weber | 3 | 8: A +2, B +3, C +2, Maisonneuve +1 | 4 | 15 |
-| Distal radius | 3 | 8: Colles +2, intra-articular Colles +1, Smith +2, Barton +3 | 4 | 15 |
+| Ankle, Weber | 3 | 7: A +2, B +2, C +2, Maisonneuve +1 | 5 | 15 |
+| Distal radius | 3 | 7: Colles +2, intra-articular Colles +1, Smith +2, Barton +2 | 5 | 15 |
 | Femoral neck, Garden | 3 | 8: I +2, II +2, III +2, IV +2 | 4 | 15 |
 | Proximal humerus, Neer | 3 | 0 | 3 | 6 |
 | Tibial plateau, Schatzker | 3 | 0 | 3 | 6 |
 | Other five packs | 15 | 0 | 0 | 15 |
-| **Total** | **30** | **24** | **18** | **72** |
+| **Total** | **30** | **22** | **20** | **72** |
 
 - **Floor to ship a deep pack:** every class has at least 2 different films, and there are at least 3 normals. For shoulder and knee, at least 2 normals.
 - **Every class in the deep packs ends with 2 to 4 films,** so a repeat can use an unseen one.
-- **Share of normals:** 4 of 15 in the deep packs. Garden has 5 of 15 films with no visible fracture, counting femoral-neck-garden-003. The one trial we have tested 30% to 70% abnormal films (evidence brief, ref 26), so we are still slightly more fracture-heavy than anything studied.
+- **Share of normals:** 5 of 15 in each deep pack. Garden gets there by counting femoral-neck-garden-003. The one trial we have tested 30% to 70% abnormal films (evidence brief, ref 26), and 67% is inside that range.
 - **Difficulty:** in each deep pack, at least 2 new cases at each of levels 1, 2 and 3. Normals must not all be easy.
 
 ## 3. How a normal film is asked
@@ -68,7 +68,7 @@ The learner must not learn "normal or not" from anything except the film. So a n
 |---|---|---|
 | **Locate** | "Given the exam, which structure needs the closest look?" Four structures from the same region | Key is where the exam points, for example "Distal fibula" |
 | **Classify** | "Which classification best fits this film?" The pack's fixed five options | Key is **"No fracture visible"** |
-| **Decide** | Next step in management, four options | Key depends on the exam (below) |
+| **Decide** | Next step in management, five options | Key depends on the exam (below) |
 
 **Why Locate changes.** "Which structure is fractured?" has no answer on a normal film, and an extra option there would give away Classify, because each answer is explained at once. Asking where to look works for both. Classify then becomes the moment the learner commits, and it is the question that carries the confidence rating and drives scheduling. It also keeps Rounds fair, because Rounds skips Locate.
 
@@ -445,7 +445,7 @@ For **every** pack: a Classify option that matches `/no fracture|normal/i` must 
 
 - **Rule 5 costs screen-reader users detail before they answer.** Alt text becomes view, side and region, for example "Mortise view, left ankle". The finding is in the pin labels on the reveal, for everyone.
 - **Rule 9 in practice:** new cases in the three deep packs can ship without rural versions. The 6 shoulder and knee normals need one, because every fracture case there already has one.
-- `tests/optionLength.test.ts` stays as it is. "No fracture visible" is the longest option in most sets, and will be the key in 19 of 72 cases, 26%, under its 30% limit.
+- `tests/optionLength.test.ts` stays as it is. "No fracture visible" is the longest option in most sets, and will be the key in 21 of 72 cases, 29%, under its 30% limit.
 - Each rule gets one test with a deliberately broken pack, plus one that passes.
 
 **A validator cannot check:** that a film is truly normal, that history difficulty is balanced, or that normals look like their neighbours. Before release, someone who has not seen the cases tries to spot the normals from histories alone, then from thumbnails alone. If they clearly beat guessing, fix the cases.
@@ -453,7 +453,7 @@ For **every** pack: a Classify option that matches `/no fracture|normal/i` must 
 ## 7. What the app may say afterwards
 
 - **Yes:** "Some films are normal."
-- **No:** "Trains you to spot fractures", or any sensitivity or accuracy claim. 18 normals lift the ban on mentioning detection practice; they do not show that it works.
+- **No:** "Trains you to spot fractures", or any sensitivity or accuracy claim. 20 normals lift the ban on mentioning detection practice; they do not show that it works.
 
 ## 8. Order of work
 

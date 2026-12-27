@@ -5,8 +5,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { NO_FRACTURE } from "@/lib/mixedPack";
 import {
-  LEAD_INS, MIXED_CLASSIFY_PROMPT, MIXED_LOCATE_PROMPT, NO_FRACTURE, STEP2_LEGACY_PACKS, STEP2_RULES, step2Findings, step2Report, validatePacks,
+  LEAD_INS, MIXED_CLASSIFY_PROMPT, MIXED_LOCATE_PROMPT, STEP2_LEGACY_PACKS, STEP2_RULES, step2Findings, step2Report, validatePacks,
   type PackFile, type Step2Rule, type ValidationContext,
 } from "@/lib/validateCases";
 

@@ -7,7 +7,8 @@ import { describe, expect, it } from "vitest";
 import { parseAttribution } from "@/lib/attribution";
 import { shippedAttributionIds } from "@/lib/films";
 import type { Case } from "@/lib/types";
-import { isMixedPack, isNormalCase, validatePacks } from "@/lib/validateCases";
+import { isMixedPack, isNormalCase } from "@/lib/mixedPack";
+import { validatePacks } from "@/lib/validateCases";
 
 const ROOT = join(__dirname, "..");
 const DIR = join(ROOT, "content/unreleased/ankle-weber");
@@ -37,6 +38,12 @@ describe("unreleased ankle pack with normal films", () => {
     expect(isMixedPack(data)).toBe(true);
     expect(data.filter(isNormalCase)).toHaveLength(3);
     expect(errorsFor(data).filter((e) => !READER.test(e))).toEqual([]);
+  });
+
+  it("the healthy left ankle waits for the reveal, so its tab does not mark the case", () => {
+    const c = pack.find((x) => x.id === "ankle-weber-003")!;
+    expect(c.image.views.map((v) => v.alt).join()).not.toMatch(/left/i);
+    expect(c.reveal.teachingImage?.src).toBe("/images/ankle-weber-003-contra.webp");
   });
 
   // Delete this test when the reads are recorded: the rule then has nothing left to report.

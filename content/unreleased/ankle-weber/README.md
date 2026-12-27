@@ -32,6 +32,11 @@ SHA-256 of the crops (first 16 characters): 006-ap `f005a13782506218`, 006-later
 - **006:** is the white line across the medial malleolus tip normal overlap? Is the mottled fibula tip normal bone?
 - **007:** are the spurs, the piece behind the talus and the notch at the fibula tip acceptable in a normal case?
 
+## Pins and tags
+- Normals carry pins with `kind: "normal"` and a `cleared` or `not-cleared` tag (specs/normal-packs.md).
+- 001, 002 and 003 have no target pin yet. Until a checker confirms all three, the whole pack shows "Begin questions".
+- The healthy left ankle on 003 shows only on the reveal, because its tab marked the case.
+
 ## To release
 1. Two readers for all films, one qualified, in ATTRIBUTION.md. This includes 001, 002 and 003.
 2. The BTXRD authors confirm the license. Then delete `images/.gitignore` and the "HELD" notes in ATTRIBUTION.md.

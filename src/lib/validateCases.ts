@@ -4,6 +4,7 @@
 import Ajv from "ajv";
 import { isPlaceholderAttribution, type AttributionRow } from "./attribution";
 import { FILM_ERRORS, PLAN_ERRORS, type ErrorCategory } from "./errors";
+import { isMixedPack, isNormalCase, NO_FRACTURE } from "./mixedPack";
 import type { Case, Question } from "./types";
 import { filmsFor, shippedAttributionIds } from "./films";
 import { cosmeticReasons, variantStrings } from "./field";
@@ -37,7 +38,8 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
   const seenIds = new Map<string, string>();
 
   for (const pack of packs) {
-    const validate = legacy.includes(pack.name) ? validateLegacy : validateStep2;
+    // The legacy schema stops at four options outside Classify. A mixed pack needs five.
+    const validate = legacy.includes(pack.name) && !offersNoFracture(pack.data) ? validateLegacy : validateStep2;
     if (!validate(pack.data)) {
       for (const e of validate.errors ?? []) {
         errors.push(`${pack.name}.json${e.instancePath || "/"}: ${e.message}`);
@@ -126,8 +128,6 @@ export function validatePacks(packs: PackFile[], ctx: ValidationContext): string
 }
 
 // Normal-film pack rules (specs/content-batch-next.md section 6, renumbered in DECISIONS.md 2026-12-25).
-// A normal case is keyed NO_FRACTURE in Classify. A mixed pack has any case offering it.
-export const NO_FRACTURE = "No fracture visible";
 export const MIXED_CLASSIFY_PROMPT = "Which classification best fits this film?";
 export const MIXED_LOCATE_PROMPT = "Given the exam, which structure needs the closest look?";
 
@@ -144,8 +144,12 @@ const LEVEL_OR_VERDICT =
   /\b(only|with|without|at|above|below|near|level|joint line|segments?|(proximal|middle|distal|medial|lateral) third|injur\w*|occult|(intra|extra)-?articular)\b/i;
 const QUALIFIED_READER = /\b(radiologist|orthopa?edic surgeon|senior resident)\b/i;
 
-export const isNormalCase = (c: Case): boolean => c.questions[1].options[c.questions[1].correctIndex] === NO_FRACTURE;
-export const isMixedPack = (cases: Case[]): boolean => cases.some((c) => c.questions[1].options.includes(NO_FRACTURE));
+/** Author tags on a normal case: does the exam agree with the clear film? */
+export const NORMAL_TAGS = ["cleared", "not-cleared"] as const;
+
+/** Read before the schema check, so nothing about the shape is assumed. */
+const offersNoFracture = (data: unknown): boolean =>
+  Array.isArray(data) && data.some((c) => c?.questions?.[1]?.options?.includes?.(NO_FRACTURE));
 
 function packRuleErrors(name: string, cases: Case[], attrById: Map<string, AttributionRow>): string[] {
   const errors: string[] = [];
@@ -180,6 +184,16 @@ function packRuleErrors(name: string, cases: Case[], attrById: Map<string, Attri
       }
     }
     if (!mixed) return;
+
+    // Five options on every question, legacy pack or not (specs/normal-packs.md section 1).
+    for (const [q, options] of [...c.questions.map((x) => [x.kind, x.options] as const), ...(c.fieldVariant ? [["rural", c.fieldVariant.options] as const] : [])]) {
+      if (options.length !== 5) errors.push(`${where}: ${q} has ${options.length} options; every question in a pack with normal films needs exactly 5`);
+    }
+    if (isNormalCase(c)) {
+      const checked = c.reveal.annotations.filter((a) => a.kind === "normal").length;
+      if (checked < 2 || checked > 4) errors.push(`${where}: a normal case needs 2 to 4 pins with kind "normal"; found ${checked}`);
+      if (NORMAL_TAGS.filter((t) => c.tags.includes(t)).length !== 1) errors.push(`${where}: a normal case needs exactly one of the tags "cleared" and "not-cleared"`);
+    }
 
     // Rules 1 and 2: the option, the set and the prompt are the same on every case, so none is a clue.
     if (!classify.options.includes(NO_FRACTURE)) {
@@ -250,6 +264,9 @@ function packRuleErrors(name: string, cases: Case[], attrById: Map<string, Attri
     for (const f of films) usedFilms.add(f.src);
   }
   if (licensed < 2) errors.push(`${file}: offers "${NO_FRACTURE}" but has ${licensed} licensed normal film(s); needs at least 2`);
+  for (const t of NORMAL_TAGS) {
+    if (!normals.some((c) => c.tags.includes(t))) errors.push(`${file}: no normal case is tagged "${t}"; a clear film must not always mean the same plan`);
+  }
   if (normals.length > cases.length / 2) errors.push(`${file}: ${normals.length} of ${cases.length} cases are normal; at most half may be`);
   return errors;
 }

@@ -21,6 +21,8 @@ export interface CaseSummary {
   teaser: string;
   /** The case has a Field Setting variant. */
   hasField?: boolean;
+  /** No fracture visible on its film: Home must plan the same reviews as Learn. */
+  normal?: boolean;
 }
 
 export interface PackSummary {

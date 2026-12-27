@@ -57,11 +57,11 @@ export interface ImageView {
 }
 
 /**
- * An image from a different patient, shown only on the reveal (never before answering), e.g. an
+ * An image from a different patient, or this patient's other side, shown only on the reveal (never before answering), e.g. an
  * MRI showing what a radiographically occult injury looks like. Not part of image.views.
  */
 export interface TeachingImage {
-  /** Heading shown above the image; should make clear it is not this patient. */
+  /** Heading shown above the image; should make clear whose image it is. */
   label: string;
   caption: string;
   src: string;
@@ -173,12 +173,14 @@ export interface Case {
     scienceCard: ScienceCard;
     pearl: string;
     attendingTip?: string;
-    /** Optional reveal-only image from another patient. */
+    /** Optional reveal-only image, not one of the films asked about. */
     teachingImage?: TeachingImage;
   };
   tags: string[];
   sources: Source[];
   fieldVariant?: FieldVariant;
+  /** No fracture visible on its film. Worked out by loadCases(), never written in the JSON. */
+  normal?: boolean;
 }
 
 export type Confidence = "guessed" | "fairly-sure" | "certain";

@@ -71,6 +71,40 @@ describe("dueReviews: which film", () => {
     expect(dueReviews(CASES.slice(0, 1), p, day(1)).map((c) => c.id)).toEqual(["ankle-1"]);
   });
 
+  describe("mixed pack: the first review after a wrong Classify stays on the kind of film missed", () => {
+    /** Ankles 1 to 3 are broken, 4 to 6 normal. The normals come first, so order alone would pick one. */
+    const MIXED = [4, 5, 6, 1, 2, 3].map((n) => ({ id: `ankle-${n}`, fractureType: "ankle", normal: n > 3 || undefined }));
+    const miss = (id: string) => play(emptyProgress(), id, false, true, TODAY, "certain", MIXED);
+    const next = (p: Progress, d: number, cases = MIXED) => dueReviews(cases, p, day(d)).map((c) => c.id);
+
+    it("a missed fracture comes back on a broken film, a false alarm on a normal one", () => {
+      expect(next(miss("ankle-1"), 1)).toEqual(["ankle-2"]);
+      expect(dueReviews([...MIXED].reverse(), miss("ankle-4"), day(1)).map((c) => c.id)).toEqual(["ankle-6"]);
+    });
+    it("still the kind missed when the review comes late, or is missed again", () => {
+      expect(next(miss("ankle-1"), 9)).toEqual(["ankle-2"]);
+      expect(next(play(miss("ankle-1"), "ankle-2", false, true, day(1), "certain", MIXED), 2)).toEqual(["ankle-3"]);
+    });
+    it("after one right answer either kind can come", () =>
+      expect(next(play(miss("ankle-1"), "ankle-2", true, true, day(1), "certain", MIXED), 4)).toEqual(["ankle-4"]));
+    it("a wrong Decide alone, or a guess, does not hold the kind", () => {
+      expect(next(play(emptyProgress(), "ankle-1", true, false, TODAY, "certain", MIXED), 1)).toEqual(["ankle-4"]);
+      expect(next(play(emptyProgress(), "ankle-1", true, true, TODAY, "guessed", MIXED), 2)).toEqual(["ankle-4"]);
+    });
+    it("repeats the only film of its kind, and uses the other kind when none is left", () => {
+      const one = MIXED.filter((c) => c.normal || c.id === "ankle-1");
+      expect(next(miss("ankle-1"), 1, one)).toEqual(["ankle-1"]);
+      const p = miss("ankle-1");
+      p.cases["ankle-1"].lastSeen = day(1);
+      expect(next(p, 1, one)).toEqual(["ankle-4"]);
+    });
+    it("Home plans the same set as Learn", () => {
+      const p = miss("ankle-1");
+      const summaries = MIXED.map((c) => ({ ...c, pack: "ankle", difficulty: 1 as const, teaser: "" }));
+      expect(planDailySet(summaries, p, day(1))).toEqual(planDailySet(MIXED, p, day(1)));
+    });
+  });
+
   it("one film covers both skills of a type", () => {
     const p = play(emptyProgress(), "ankle-1", false, false, TODAY);
     expect(dueReviews(CASES, p, day(1))).toHaveLength(1);

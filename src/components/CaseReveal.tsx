@@ -12,7 +12,8 @@ import { TrustFooter } from "@/components/TrustFooter";
 import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
-import { gradeTap, tapLines, type LockedTap } from "@/lib/tapGrade";
+import { isNormalCase } from "@/lib/mixedPack";
+import { tapResult, type LockedTap } from "@/lib/tapGrade";
 import type { Case, Distractor, FieldVariant, ScienceCard } from "@/lib/types";
 
 export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
@@ -57,7 +58,7 @@ export function CaseReveal({
   mode?: DecideMode;
   films: Film[];
   first: number;
-  /** Learn, cases with a target pin: the learner's tap on the film, graded here. */
+  /** Learn, packs with the tap step: the learner's answer to the film, graded here. */
   tap?: LockedTap | null;
   credits: Record<string, string>;
   onContinue?: () => void;
@@ -65,8 +66,7 @@ export function CaseReveal({
   continueHref?: string;
   continueLabel?: string;
 }) {
-  const grade = tap ? gradeTap(films, tap) : null;
-  const lines = tap && grade && tapLines(films, grade, tap.confidence);
+  const read = tap ? tapResult(films, tap, isNormalCase(c)) : null;
   const teaching = teachingFilmFor(c);
   const fieldVariant = mode !== "standard" ? c.fieldVariant : undefined;
   const contrast = mode === "paired" ? contrastLine(c) : null;
@@ -84,15 +84,19 @@ export function CaseReveal({
       )}
       {!answers && !detailed && <Explanations c={c} mode={askedMode} withPrompts />}
 
-      {grade && lines && (
+      {read && (
         <section className="rounded-card border border-line bg-surface p-4">
-          <h3 className={LABEL}>Your tap</h3>
-          <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${grade.hit ? "text-correct" : "text-danger"}`}>
-            <Icon name={grade.hit ? "check" : "x"} className="h-4 w-4 stroke-3" />
-            {grade.hit ? "On target" : "Off target"}
+          <h3 className={LABEL}>{read.heading}</h3>
+          <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${read.right ? "text-correct" : "text-danger"}`}>
+            <Icon name={read.right ? "check" : "x"} className="h-4 w-4 stroke-3" />
+            {read.title}
           </p>
-          <p className="mt-1 leading-snug text-ink">{lines.distance}</p>
-          <p className="mt-1 leading-snug text-muted">{lines.confidence}</p>
+          {read.lines.map((line) => (
+            <p key={line} className="mt-1 leading-snug text-ink">
+              {line}
+            </p>
+          ))}
+          <p className="mt-1 leading-snug text-muted">{read.confidence}</p>
         </section>
       )}
 
@@ -102,12 +106,12 @@ export function CaseReveal({
       <FilmViewer
         key={`${c.id}-reveal`}
         films={films}
-        initialIndex={grade ? grade.filmIndex : first}
+        initialIndex={read?.filmIndex ?? first}
         credits={credits}
         withPins
         withCredits
-        tap={tap}
-        grade={grade}
+        tap={tap && tap.answer !== "no-fracture" ? tap.answer : null}
+        grade={read?.grade}
       />
       }
     >
@@ -188,10 +192,10 @@ function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[];
   const points = asked.every(Boolean) ? scoreCase(schedulerCorrect(mode, right)).points : null;
   return (
     <>
-      <div className="flex items-baseline justify-between">
+      <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
         {points !== null && (
-          <span className="text-muted">
+          <span className="shrink-0 tabular-nums text-muted">
             {points}/{MAX_CASE_POINTS} pts
           </span>
         )}

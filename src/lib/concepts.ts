@@ -19,6 +19,8 @@ export type Skill = (typeof SKILLS)[number]["skill"];
 export interface SchedulableCase {
   id: string;
   fractureType: string;
+  /** No fracture visible on its film (specs/normal-packs.md). Set by the content loader. */
+  normal?: boolean;
 }
 
 export const conceptId = (fractureType: string, skill: Skill): string => `${fractureType}:${skill}`;
@@ -89,6 +91,8 @@ export function recordConcepts(
  * Oldest due first; on the same date, confident and wrong first, then the order of `cases`.
  * The film is one not yet seen when there is one, else the longest unseen, and the film the
  * concept was last answered on only when it is the only one. Never a case already seen today.
+ * The first review after a wrong Classify stays on the kind of film that was missed, broken or normal, when there is
+ * one: otherwise a missed fracture could be passed by saying "No fracture visible" again on a normal film.
  */
 export function dueReviews<T extends SchedulableCase>(cases: T[], progress: Progress, today: string): T[] {
   const concepts = conceptsOf(cases, progress);
@@ -98,8 +102,12 @@ export function dueReviews<T extends SchedulableCase>(cases: T[], progress: Prog
     if (due.length === 0) continue;
     const last = new Set(due.map((k) => k.lastCase));
     const rank = (c: T) => `${last.has(c.id) ? 1 : 0}${progress.cases[c.id]?.lastSeen ?? ""}`;
-    const pick = cases
-      .filter((c) => c.fractureType === type && progress.cases[c.id]?.lastSeen !== today)
+    const open = cases.filter((c) => c.fractureType === type && progress.cases[c.id]?.lastSeen !== today);
+    const classify = concepts[conceptId(type, "classify")];
+    // One day is the gap after a miss, and only after a miss.
+    const missed = due.includes(classify) && classify.intervalDays === CONCEPT_LADDER[0] ? cases.find((c) => c.id === classify.lastCase) : undefined;
+    const sameKind = missed ? open.filter((c) => !c.normal === !missed.normal) : [];
+    const pick = (sameKind.length > 0 ? sameKind : open)
       .reduce<T | null>((best, c) => (best === null || rank(c) < rank(best) ? c : best), null);
     if (!pick) continue;
     reviews.push({
