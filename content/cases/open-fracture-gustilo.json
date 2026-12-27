@@ -5,7 +5,7 @@
     "fractureType": "open-fracture",
     "classificationSystem": "Gustilo-Anderson",
     "difficulty": 2,
-    "history": "A 16-year-old boy falls from a skateboard onto concrete and has a 0.7 cm clean puncture wound over the volar distal forearm with minor bleeding. Pulses, sensation, and finger motion are intact and compartments are soft. Radiographs show transverse fractures of the distal third of the radial and ulnar shafts with dorsal displacement and overlap of the fragments, without comminution. His last tetanus booster was 7 years ago.",
+    "history": "A 16-year-old boy is brought to the emergency department 1 hour after falling from a skateboard onto concrete. He did not hit his head. He is healthy and has no drug allergies. Pulse is 96/min, respirations are 18/min, and blood pressure is 118/72 mm Hg. The forearm is bent, and a clean 0.7 cm wound on the palm side of the bend is oozing blood. The radial pulse is 2+, sensation is intact, the forearm is soft, and he moves all of his fingers. PA and lateral forearm radiographs are shown. The wound is covered with saline gauze, the arm is splinted, and he is given a tetanus booster because his last was 7 years ago.",
     "image": {
       "src": "/images/forearm-101.webp",
       "alt": "PA and lateral forearm, transverse distal-third radial and ulnar shaft fractures with dorsal displacement and overlap",
@@ -24,37 +24,118 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
+          "Distal radial physis",
           "Radial and ulnar shafts",
-          "Distal radius only",
           "Radial head and olecranon",
-          "Ulna only, Monteggia pattern"
+          "Radial shaft with an intact ulna",
+          "Ulnar shaft with radial head dislocation"
         ],
-        "correctIndex": 0,
-        "explanation": "Both bones break transversely in the distal third of the shaft, with the distal fragments displaced dorsally and overlapping. Distal radius, elbow, and isolated ulna patterns do not match the film or wound location."
+        "correctIndex": 1,
+        "explanation": "Follow each bone from the elbow to the wrist. Both stop short in the lower third of the shaft. On the lateral view the hand-side pieces have moved to the back of the forearm and overlap the upper pieces.",
+        "distractors": [
+          {
+            "option": "Distal radial physis",
+            "error": "Takes an open growth plate for a fracture",
+            "category": "location",
+            "why": "The thin line near the wrist is his normal growth plate. The breaks are higher, in the shafts."
+          },
+          {
+            "option": "Radial head and olecranon",
+            "error": "Looks at the wrong end of the forearm",
+            "category": "location",
+            "why": "The elbow is whole on both views."
+          },
+          {
+            "option": "Radial shaft with an intact ulna",
+            "error": "Stops at the first fracture",
+            "category": "pattern",
+            "why": "The ulna is broken at nearly the same level."
+          },
+          {
+            "option": "Ulnar shaft with radial head dislocation",
+            "error": "Expects a Monteggia injury",
+            "category": "reflex",
+            "why": "The radial head still lines up with the elbow, and the radius is broken too."
+          }
+        ]
       },
       {
         "kind": "classify",
         "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Gustilo-Anderson type II",
           "Gustilo-Anderson type I",
+          "Gustilo-Anderson type II",
           "Gustilo-Anderson type IIIA",
-          "Closed fracture with abrasion"
+          "Gustilo-Anderson type IIIB",
+          "Gustilo-Anderson type IIIC"
         ],
-        "correctIndex": 1,
-        "explanation": "A clean wound under 1 cm, low energy, minimal soft tissue damage, and a simple pattern is provisional type I, finalized after operative debridement. Type II and IIIA need greater wound or soft tissue injury, and a communicating wound is open until proven otherwise."
+        "correctIndex": 0,
+        "explanation": "A wound over a fracture is an open fracture until proven otherwise, however small. This one is under 1 cm and clean, from a low-energy fall, with simple breaks and little soft tissue damage. That is type I for now. The final grade is set in the operating room, after the surgeon has cleaned the wound and seen how deep the damage goes.",
+        "distractors": [
+          {
+            "option": "Gustilo-Anderson type II",
+            "error": "Moves up a grade because the bones are displaced",
+            "category": "system",
+            "why": "Type II needs a wound over 1 cm. Displacement alone does not raise the grade."
+          },
+          {
+            "option": "Gustilo-Anderson type IIIA",
+            "error": "Calls any open fracture severe",
+            "category": "reflex",
+            "why": "Type IIIA needs high energy or extensive soft tissue damage. This was a simple fall with a small, clean wound."
+          },
+          {
+            "option": "Gustilo-Anderson type IIIB",
+            "error": "Expects bone to be exposed in every open fracture",
+            "category": "system",
+            "why": "Type IIIB has soft tissue loss with bare bone. His bone is covered."
+          },
+          {
+            "option": "Gustilo-Anderson type IIIC",
+            "error": "Assumes a bleeding wound means an artery is hurt",
+            "category": "system",
+            "why": "Type IIIC needs an arterial injury that must be repaired. The wound only oozes, and his pulse is 2+."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Cefazolin as early as feasible, dressing, splint, tetanus booster",
-          "Cefazolin plus gentamicin plus metronidazole",
-          "Emergency department irrigation, exploration, and primary wound closure",
-          "No antibiotics because the wound is tiny"
+          "Cefazolin with gentamicin for gram-negative cover",
+          "Intravenous cefazolin as early as feasible",
+          "Intravenous cefazolin held until debridement",
+          "Primary wound closure in the emergency department",
+          "Wound observation without antibiotics"
         ],
-        "correctIndex": 0,
-        "explanation": "Give gram-positive cover as early as feasible: delay is not known to be safe, but pooled data cannot support an exact time threshold such as 1 hour. Gram-positive cover, photograph once, sterile saline dressing, splint, and urgent orthopedic referral for formal debridement are correct, with a tetanus booster for a tetanus-prone wound when it has been 5 years or more since the last dose. Triple therapy is overtreatment, ED exploration and closure risk deeper contamination, and tiny wounds still need antibiotics."
+        "correctIndex": 1,
+        "explanation": "The dressing, splint, and tetanus booster are done. What is missing is the antibiotic. Give cefazolin as early as feasible. Studies cannot name an exact safe time limit, but nothing shows that waiting is safe. Then he goes to the operating room for debridement, within about 24 hours for a low-energy injury. The booster was due because US guidance repeats it at 5 years or more for a dirty or puncture wound.",
+        "distractors": [
+          {
+            "option": "Cefazolin with gentamicin for gram-negative cover",
+            "error": "Uses the type III plan",
+            "category": "overtreatment",
+            "why": "Extra gram-negative cover is for type III wounds. A clean type I wound needs gram-positive cover."
+          },
+          {
+            "option": "Intravenous cefazolin held until debridement",
+            "error": "Ties the first dose to the operation",
+            "category": "timing",
+            "why": "Waiting has not been shown to be safe, and he can have the dose now."
+          },
+          {
+            "option": "Primary wound closure in the emergency department",
+            "error": "Treats it as a simple cut",
+            "category": "fit",
+            "why": "Closing the skin seals dirt in over the fracture. The wound is cleaned in the operating room first."
+          },
+          {
+            "option": "Wound observation without antibiotics",
+            "error": "Judges the risk by the size of the wound",
+            "category": "undertreatment",
+            "why": "A small hole still joins the fracture to the outside."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,19 +147,26 @@
         "healing": "Debridement within 24 hours, fixation as appropriate, low infection risk.",
         "missRisk": "Dismissing a small wound as not open."
       },
-      "pearl": "Small wound still means open fracture. Antibiotics as early as feasible."
+      "pearl": "Small wound still means open fracture. Antibiotics as early as feasible.",
+      "attendingTip": "When there is any wound near a break, call it open and start the antibiotic. Take one photo, cover the wound, and leave the dressing on until the operating room."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "Gustilo classification rationale",
-        "url": "https://www.ovid.com/jnls/otainternational/fulltext/10.1097/oi9.0000000000000318~classification-of-open-tibia-fractures-the-rationale-for-a"
+        "label": "OTA International 2024, classification of open tibia fractures, the rationale (PMID 38840710)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38840710/"
       },
       {
-        "label": "NICE open fractures",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+        "label": "NICE guideline NG37, complex fractures: assessment and management, recommendations",
+        "url": "https://www.nice.org.uk/guidance/ng37/chapter/Recommendations"
+      },
+      {
+        "label": "British Orthopaedic Association standard (BOAST), open fractures, 2017",
+        "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html"
       },
       {
         "label": "Ventura et al 2024 Gustilo I forearm, CC BY 4.0",
@@ -87,6 +175,10 @@
       {
         "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/"
+      },
+      {
+        "label": "Liang et al 2018, US ACIP tetanus recommendations (PMID 29702631)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29702631/"
       }
     ],
     "fieldVariant": {
@@ -96,17 +188,18 @@
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "The wound is small and the transfer is long and costly for the family. What is the best plan?",
+      "stem": "The wound is dressed, the arm is splinted, and the tetanus booster is in, but he has had no antibiotic yet. The trip is long and costly for the family. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Give IV cefazolin and tetanus here, dress and splint, then transfer the same day",
-        "Close the wound here, start oral antibiotics, and review in clinic in 1 week",
-        "Dress and splint now, but hold antibiotics until the receiving surgeon sees him",
-        "Splint, give tetanus, and book an orthopedic clinic visit for next week"
+        "Saline washout here in place of the transfer",
+        "Same-day transfer after a first cefazolin dose here",
+        "Same-day transfer with the first cefazolin dose there",
+        "Transfer next week after oral antibiotics here",
+        "Wound closure here with clinic review in 1 week"
       ],
-      "correctIndex": 0,
-      "explanation": "Start the antibiotic and tetanus booster here, before the long drive: nothing favors waiting, and no one on the road can give it sooner. A small wound is still an open fracture that needs operative debridement, which this center cannot do, so the transfer is not optional. Closing the wound here seals contamination over the fracture, holding antibiotics adds hours of delay, and a clinic visit next week leaves an open fracture without debridement.",
+      "correctIndex": 1,
+      "explanation": "Give the first dose here, before the long drive. Nothing favors waiting, and this is the earliest anyone can give it. He still has to go today. A small wound over a fracture needs debridement in an operating room, and this center does not have one. The cost to the family is real, so tell them plainly why the trip cannot wait a week.",
       "fieldNotes": {
-        "changes": "The antibiotic and tetanus booster go in before the transfer, not on arrival. Photograph the wound once and dress it so nobody reopens it on the way. The real decision is where debridement happens, and this center cannot do it.",
+        "changes": "The antibiotic goes in before the transfer, not on arrival. Photograph the wound once and dress it so nobody reopens it on the way. The real decision is where debridement happens, and this center cannot do it.",
         "unchanged": "A wound that reaches the fracture makes it open, however small. Gram-positive cover is enough for a provisional type I, and debridement still happens in an operating room.",
         "evidence": "A 2026 meta-analysis could not estimate any time threshold for the first antibiotic dose (very low certainty) and concluded that giving antibiotics as early as feasible remains sound.",
         "evidenceSource": 0,
@@ -144,8 +237,40 @@
           "pmid": "42008664",
           "doi": "10.1002/wjs.70321"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Saline washout here in place of the transfer",
+          "error": "Takes a rinse for a debridement",
+          "category": "undertreatment",
+          "why": "A rinse at the bedside does not clean the fracture. That takes an operating room."
+        },
+        {
+          "option": "Same-day transfer with the first cefazolin dose there",
+          "error": "Leaves the antibiotic to the hospital",
+          "category": "timing",
+          "why": "That adds at least 4 hours of delay when the drug is on the shelf here."
+        },
+        {
+          "option": "Transfer next week after oral antibiotics here",
+          "error": "Treats a small wound as low priority",
+          "category": "timing",
+          "why": "Tablets do not replace debridement, and a week is far too long to leave an open fracture."
+        },
+        {
+          "option": "Wound closure here with clinic review in 1 week",
+          "error": "Treats it as a simple cut",
+          "category": "fit",
+          "why": "Closing the skin seals dirt in over the fracture, and nobody has cleaned it."
+        }
       ]
-    }
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "falling from a skateboard",
+      "a clean 0.7 cm wound on the palm side of the bend",
+      "the forearm is soft"
+    ]
   },
   {
     "id": "open-fracture-gustilo-002",
@@ -153,7 +278,7 @@
     "fractureType": "open-fracture",
     "classificationSystem": "Gustilo-Anderson",
     "difficulty": 3,
-    "history": "A 19-year-old man has his right leg caught in industrial machinery. He has a 16 cm anteromedial leg wound with gross contamination, crushed muscle, exposed tibial cortex, and periosteal stripping. Pedal pulses and sensation are intact and compartments are tense without pain on passive stretch. Radiographs show a displaced tibial shaft fracture with a multifragmentary fibular fracture. After operative debridement, viable local tissue cannot cover the exposed bone.",
+    "history": "A 19-year-old man is in the trauma center 14 hours after his leg was caught in a factory machine. He was brought straight from work. He did not hit his head, and the trauma survey found no other injury. He has mild asthma, uses an albuterol inhaler a few times a year, and broke a finger at age 12. He smokes half a pack of cigarettes a day and has no drug allergies. On arrival he had a pulse of 112/min, respirations of 20/min, and blood pressure of 124/78 mm Hg. The wound on the inner front of the leg was 16 cm long, with oil and metal dust in it, crushed muscle, and bone stripped of its periosteum. The AP radiograph from arrival is shown. He received cefazolin, gentamicin, and a tetanus booster. In the operating room, the dead tissue was removed, the wound was washed out, and an external fixator was placed. A 9 cm strip of bone is still bare, and the surgeons cannot bring healthy local tissue over it. Now his pulse is 84/min, and he is comfortable. The foot is warm with 2+ pedal pulses and intact sensation. The calf is swollen but soft, and stretching his toes adds no pain.",
     "image": {
       "src": "/images/leg-201.webp",
       "alt": "AP tibia and fibula, displaced tibial shaft fracture with multifragmentary fibular fracture",
@@ -172,37 +297,118 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
+          "Distal femoral shaft",
+          "Fibular shaft with an intact tibia",
+          "Proximal tibial joint surface",
           "Tibial and fibular shafts",
-          "Tibial plateau only",
-          "Ankle mortise",
-          "Femoral shaft"
+          "Tibial shaft with an intact fibula"
         ],
-        "correctIndex": 0,
-        "explanation": "The displaced tibial shaft fracture with a multifragmentary fibula and exposed anteromedial cortex is both the bony injury and the coverage problem. The plateau, the ankle, and the femur are not where this film shows the injury."
+        "correctIndex": 3,
+        "explanation": "Trace both bones from the knee to the ankle. The tibia is broken across its shaft, and the ends have slid past each other. The fibula is broken higher up, into several pieces. That many pieces points to a lot of force.",
+        "distractors": [
+          {
+            "option": "Distal femoral shaft",
+            "error": "Looks above the knee",
+            "category": "location",
+            "why": "The end of the femur at the top of the film is whole."
+          },
+          {
+            "option": "Fibular shaft with an intact tibia",
+            "error": "Follows the bone with the most pieces",
+            "category": "pattern",
+            "why": "The tibia is broken too, and its ends have slid past each other."
+          },
+          {
+            "option": "Proximal tibial joint surface",
+            "error": "Expects a plateau fracture",
+            "category": "location",
+            "why": "The joint surface at the knee is smooth. The break is far below it."
+          },
+          {
+            "option": "Tibial shaft with an intact fibula",
+            "error": "Stops at the first fracture",
+            "category": "pattern",
+            "why": "The fibula is in several pieces, at a higher level than the tibia."
+          }
+        ]
       },
       {
         "kind": "classify",
         "prompt": "Which classification best applies to this injury?",
         "options": [
+          "Gustilo-Anderson type I",
+          "Gustilo-Anderson type II",
           "Gustilo-Anderson type IIIA",
-          "Gustilo-Anderson type IIIC",
           "Gustilo-Anderson type IIIB",
-          "Gustilo-Anderson type II"
+          "Gustilo-Anderson type IIIC"
         ],
-        "correctIndex": 2,
-        "explanation": "Extensive soft tissue loss, periosteal stripping, exposed bone, and inadequate coverage requiring a flap define type IIIB. IIIA retains adequate coverage, IIIC needs arterial injury requiring repair, and type II lacks extensive damage."
+        "correctIndex": 3,
+        "explanation": "Type III is the high-energy group, and the letter depends on two questions. Can local tissue cover the bone after debridement? Here it cannot, so this is type IIIB. Does an artery need repair? His pulses are 2+ and the foot is warm, so it is not type IIIC. The grade is set after debridement, because dead tissue has to come out before anyone knows what is left.",
+        "distractors": [
+          {
+            "option": "Gustilo-Anderson type I",
+            "error": "Grades by the bone and ignores the wound",
+            "category": "system",
+            "why": "Type I is a clean wound under 1 cm. His was 16 cm with crushed muscle."
+          },
+          {
+            "option": "Gustilo-Anderson type II",
+            "error": "Grades by wound length alone",
+            "category": "system",
+            "why": "Type II is over 1 cm without extensive soft tissue damage. He has crushed muscle and stripped bone."
+          },
+          {
+            "option": "Gustilo-Anderson type IIIA",
+            "error": "Stops at high energy and skips coverage",
+            "category": "system",
+            "why": "In type IIIA, local tissue can still cover the bone. Here it cannot."
+          },
+          {
+            "option": "Gustilo-Anderson type IIIC",
+            "error": "Assumes the worst wound has the worst grade",
+            "category": "reflex",
+            "why": "Type IIIC needs an arterial injury that must be repaired. His pedal pulses are 2+."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Cefazolin alone and delayed debridement in several days",
-          "Gram-negative cover added, urgent debridement, fixation, flap",
-          "Split-thickness skin graft directly on stripped cortical bone",
-          "Primary closure in the emergency department"
+          "Early below-knee amputation",
+          "Flap coverage after 6 weeks of dressings",
+          "Flap coverage within 3 days of injury",
+          "Primary closure of the skin edges under tension",
+          "Skin graft directly over the bare bone"
         ],
-        "correctIndex": 1,
-        "explanation": "Type III injury needs gram-negative cover added to cefazolin as early as feasible (no exact time threshold is supported by pooled data), urgent orthoplastic debridement, stable fixation, and flap coverage ideally within 72 hours. Cefazolin alone, delay, graft on stripped bone, and ED closure all raise infection and coverage failure risk."
+        "correctIndex": 2,
+        "explanation": "The antibiotics, debridement, and fixator are done. The open problem is bare bone. Bone that has lost its periosteum cannot feed a skin graft, so it needs a flap, which brings its own blood supply. UK guidelines aim for cover within 72 hours (3 days) of injury, planned by orthopedic and plastic surgeons together. Antibiotics go in as early as feasible. Adding gram-negative cover for type III is long-standing advice, but a registry study of 1,041 type III fractures found no fewer deep infections with it.",
+        "distractors": [
+          {
+            "option": "Early below-knee amputation",
+            "error": "Equates a severe wound with a lost leg",
+            "category": "overtreatment",
+            "why": "The foot has good blood flow and normal feeling, so this leg can be saved."
+          },
+          {
+            "option": "Flap coverage after 6 weeks of dressings",
+            "error": "Waits for the wound to settle first",
+            "category": "timing",
+            "why": "Bare bone dries out and gets infected while it waits."
+          },
+          {
+            "option": "Primary closure of the skin edges under tension",
+            "error": "Treats missing tissue as a gap to pull shut",
+            "category": "fit",
+            "why": "Tissue is missing, so tight stitches would cut off blood flow to the edges and fail."
+          },
+          {
+            "option": "Skin graft directly over the bare bone",
+            "error": "Picks the simplest cover",
+            "category": "fit",
+            "why": "A graft lives off the bed under it. Bone without periosteum cannot feed it."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -214,23 +420,38 @@
         "healing": "Fix and flap pathway, infection risk remains high despite care.",
         "missRisk": "Using wound length or intact pulses to downgrade coverage loss."
       },
-      "pearl": "IIIA versus IIIB is coverage after debridement. Exposed bone needs a flap."
+      "pearl": "IIIA versus IIIB is coverage after debridement. Exposed bone needs a flap.",
+      "attendingTip": "Do not argue about the letter in the emergency department. After debridement, ask two things: can we cover the bone, and does the foot have blood flow? Those answers give you the grade and the plan."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "NICE open fractures",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+        "label": "NICE guideline NG37, complex fractures: assessment and management, recommendations",
+        "url": "https://www.nice.org.uk/guidance/ng37/chapter/Recommendations"
       },
       {
-        "label": "Open fracture antibiotics review",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7243599/"
+        "label": "British Orthopaedic Association standard (BOAST), open fractures, 2017",
+        "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html"
+      },
+      {
+        "label": "Gustilo et al 1984, a new classification of type III open fractures (PMID 6471139)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/"
+      },
+      {
+        "label": "Suzuki et al 2023, gram-negative cover in 1,041 type III open fractures, registry study (PMID 37127796)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37127796/"
       },
       {
         "label": "Asad et al 2026, time to first antibiotic in open fractures, meta-analysis (PMID 43066384)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/43066384/"
+      },
+      {
+        "label": "Gao et al 2024, flaps for type IIIB and IIIC open tibial fractures, case series, source of this film (PMID 39308921)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11416071/"
       }
     ],
     "fieldVariant": {
@@ -239,21 +460,22 @@
         "no-orthopedics",
         "transfer-delay"
       ],
-      "stem": "The general surgeon offers to wash out the wound here first so it is debrided within 6 hours. What is the best plan?",
+      "stem": "Here he has just arrived, 1 hour after the injury, and no operation has been done. Antibiotics are in, and the leg is dressed and splinted. The general surgeon offers to wash out the wound first. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Antibiotics, splint, and transfer for one debridement and flap plan",
-        "Debride here first, because open fractures must be debrided within 6 hours",
-        "Close the wound here so the bone is covered for the long trip",
-        "Admit here on antibiotics until a plastic surgeon can visit next week"
+        "Admission here until a plastic surgeon can visit next week",
+        "Debridement here first to meet the 6-hour rule",
+        "Plate fixation here before the transfer",
+        "Primary wound closure here before the long trip",
+        "Transfer now for debridement by the flap team"
       ],
-      "correctIndex": 0,
-      "explanation": "The 6-hour rule is not supported: a meta-analysis of more than 10,000 open tibial fractures found no link between delayed debridement and infection or nonunion, and its authors advise debridement as soon as the right team and equipment are available. This wound needs surgeons who will debride with the flap in mind, so a partial washout here mostly adds an operation and a delay. Start antibiotics, photograph the wound once, dress and splint it, and send him. Closing the wound traps contamination over stripped bone, and waiting a week for a visiting surgeon misses the window for early coverage.",
+      "correctIndex": 4,
+      "explanation": "The old 6-hour rule is not supported. A meta-analysis of open tibial fractures found no link between later debridement and infection or nonunion. Its authors advise operating as soon as the right team and equipment are ready, ideally within 24 hours. UK guidelines ask for 12 hours in high-energy wounds, and a 6-hour trip that starts now can meet that. Farm, water, or sewage contamination is different and needs debridement at once. He needs surgeons who can clean the wound with the flap in mind.",
       "fieldNotes": {
         "changes": "The clock that matters is getting him to the team that can debride and cover in one plan, not beating a 6-hour deadline with a partial washout here. Antibiotics start before he leaves.",
         "unchanged": "A type IIIB wound needs gram-negative cover, a thorough debridement, stable fixation and flap coverage, done by people who can finish the job.",
         "evidence": "A meta-analysis of 20 studies and 10,032 open tibial fractures found no significant association between delayed debridement and infection (OR 0.87) or nonunion, and recommends debridement as soon as reasonably possible once appropriate personnel and equipment are available.",
         "evidenceSource": 0,
-        "transferTrigger": "His compartments are already tense. If pain on passive toe stretch or pain out of proportion appears, compartment syndrome cannot wait 6 hours: the general surgeon here should release the compartments before he travels."
+        "transferTrigger": "A crushed leg can develop compartment syndrome on the way. If the calf turns tense, or pain is out of proportion or rises when his toes are stretched, he cannot wait 6 hours: the general surgeon here should release the compartments before he travels."
       },
       "evidenceGrade": "B",
       "sources": [
@@ -269,8 +491,41 @@
           "pmid": "31931775",
           "doi": "10.1186/s12891-020-3044-8"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Admission here until a plastic surgeon can visit next week",
+          "error": "Waits for the surgeon to come to him",
+          "category": "timing",
+          "why": "A week leaves dead tissue in the wound and misses the window for early cover."
+        },
+        {
+          "option": "Debridement here first to meet the 6-hour rule",
+          "error": "Follows a deadline the data do not support",
+          "category": "timing",
+          "why": "A partial washout here adds an operation and a delay, and the full one is still needed."
+        },
+        {
+          "option": "Plate fixation here before the transfer",
+          "error": "Fixes the bone before the wound is clean",
+          "category": "fit",
+          "why": "A plate under a dirty wound with no cover invites infection. A splint is enough for the road."
+        },
+        {
+          "option": "Primary wound closure here before the long trip",
+          "error": "Covers the bone for the journey",
+          "category": "fit",
+          "why": "Closing the wound traps dirt and dead muscle over stripped bone."
+        }
       ]
-    }
+    },
+    "lengthTier": "extraction",
+    "keyInfo": [
+      "14 hours after",
+      "bone stripped of its periosteum",
+      "A 9 cm strip of bone is still bare, and the surgeons cannot bring healthy local tissue over it",
+      "2+ pedal pulses"
+    ]
   },
   {
     "id": "open-fracture-gustilo-003",
@@ -278,7 +533,7 @@
     "fractureType": "open-fracture",
     "classificationSystem": "Gustilo-Anderson",
     "difficulty": 3,
-    "history": "A 34-year-old man arrives after a rear-end motor vehicle collision with open wounds over the front of the proximal and middle left leg and active bleeding now controlled with pressure. The foot is pale and cool, pedal pulses are absent with no Doppler signal, and sensation is reduced. Radiographs show a comminuted tibial fracture at the junction of the proximal and middle thirds, extending proximally, with a segmental fibular fracture. CT angiography in this stable patient shows popliteal artery injury requiring repair.",
+    "history": "A 34-year-old man is brought to the trauma center 2 hours after a rear-end car crash. He is awake and talking, and has no head, chest, or abdominal injury. Pulse is 108/min, respirations are 20/min, and blood pressure is 122/76 mm Hg. Two open wounds over the front of the left leg were bleeding, and pressure now controls them. The foot is pale and cool, with reduced sensation. No pedal pulse or Doppler signal is found, before or after the leg is straightened and splinted. He has received cefazolin, gentamicin, and a tetanus booster. An AP radiograph and a CT angiogram of the legs are shown.",
     "image": {
       "src": "/images/leg-202.webp",
       "alt": "AP view of the left leg in a splint, tibial fracture at the junction of the proximal and middle thirds",
@@ -303,37 +558,118 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Proximal tibia fracture with popliteal artery injury",
-          "Distal tibia fracture with intact perfusion",
-          "Knee dislocation without fracture",
-          "Fibular fracture only"
+          "Distal femur fracture with popliteal artery injury",
+          "Distal tibia fracture with popliteal artery injury",
+          "Isolated fibular fracture with popliteal artery injury",
+          "Proximal tibia fracture with intact arterial flow",
+          "Proximal tibia fracture with popliteal artery injury"
         ],
-        "correctIndex": 0,
-        "explanation": "The proximal tibial fracture with segmental fibula injury and popliteal artery lesion threatens the limb. Perfusion is not intact and this is not isolated fibula or dislocation alone."
+        "correctIndex": 4,
+        "explanation": "Read both images. On the radiograph the tibia is broken where its upper and middle thirds meet, and the fibula is broken too. On the angiogram, follow each main artery down from the thigh. The right one carries on into the calf. The left one stops suddenly near the knee, in the popliteal artery.",
+        "distractors": [
+          {
+            "option": "Distal femur fracture with popliteal artery injury",
+            "error": "Links this artery to the bone above it",
+            "category": "reflex",
+            "why": "A broken distal femur can injure this artery, but his femur is whole."
+          },
+          {
+            "option": "Distal tibia fracture with popliteal artery injury",
+            "error": "Reads the level from the wrong end",
+            "category": "location",
+            "why": "The lower tibia is whole. The break is in the upper half."
+          },
+          {
+            "option": "Isolated fibular fracture with popliteal artery injury",
+            "error": "Follows the smaller bone",
+            "category": "pattern",
+            "why": "The fibula is broken, but so is the tibia beside it."
+          },
+          {
+            "option": "Proximal tibia fracture with intact arterial flow",
+            "error": "Reads the bone film and skips the angiogram",
+            "category": "pattern",
+            "why": "Flow stops suddenly behind the left knee. Compare it with the right leg."
+          }
+        ]
       },
       {
         "kind": "classify",
         "prompt": "Which classification best applies to this injury?",
         "options": [
-          "Gustilo-Anderson type IIIB",
+          "Gustilo-Anderson type I",
           "Gustilo-Anderson type II",
-          "Gustilo-Anderson type IIIC",
-          "Gustilo-Anderson type IIIA"
+          "Gustilo-Anderson type IIIA",
+          "Gustilo-Anderson type IIIB",
+          "Gustilo-Anderson type IIIC"
         ],
-        "correctIndex": 2,
-        "explanation": "An open fracture with arterial injury requiring repair for limb viability is type IIIC regardless of wound size. IIIA and IIIB lack that arterial criterion, and type II understates the injury."
+        "correctIndex": 4,
+        "explanation": "An open fracture with an arterial injury that needs repair is type IIIC, whatever the size of the wound. The foot is cold with no pulse after the leg was straightened, and the angiogram shows where the flow stops. A pulse that comes back with straightening would not be enough for this grade.",
+        "distractors": [
+          {
+            "option": "Gustilo-Anderson type I",
+            "error": "Forgets that the wounds change the grade",
+            "category": "system",
+            "why": "Type I is a small, clean, low-energy wound with a healthy blood supply."
+          },
+          {
+            "option": "Gustilo-Anderson type II",
+            "error": "Grades by the size of the wounds",
+            "category": "system",
+            "why": "Wound size stops mattering once an artery needs repair."
+          },
+          {
+            "option": "Gustilo-Anderson type IIIA",
+            "error": "Stops at high energy",
+            "category": "system",
+            "why": "Type IIIA describes covered bone after high energy. It does not account for a blocked artery."
+          },
+          {
+            "option": "Gustilo-Anderson type IIIB",
+            "error": "Grades by soft tissue before blood flow",
+            "category": "system",
+            "why": "Type IIIB is about bone that cannot be covered. An artery that needs repair makes it IIIC."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Definitive intramedullary nail and flap before restoring perfusion",
-          "Urgent revascularization with debridement and stabilization",
-          "Cefazolin alone and observation of the foot",
-          "Automatic primary amputation for every type IIIC injury"
+          "Definitive nailing before blood flow is restored",
+          "Primary amputation because of the type IIIC grade",
+          "Repeat CT angiography after a period of warming",
+          "Serial Doppler checks over the next 6 hours",
+          "Urgent revascularization in the operating room"
         ],
-        "correctIndex": 1,
-        "explanation": "Orthopedic and vascular surgeons work together: restore perfusion urgently with shunt or repair coordinated with debridement and skeletal stabilization, broad type III antibiotics, and low threshold for fasciotomy. Definitive fixation before perfusion, observation, and automatic amputation are wrong; many limbs are salvageable with rapid revascularization."
+        "correctIndex": 4,
+        "explanation": "The foot has no blood supply, so restoring flow comes first. NICE advises a temporary vascular shunt as the first step, then stabilizing the bone, then the lasting arterial repair. Vascular and orthopedic surgeons work together, and debridement happens in the same operation. Keep a low threshold for fasciotomy, because muscle swells when blood returns.",
+        "distractors": [
+          {
+            "option": "Definitive nailing before blood flow is restored",
+            "error": "Fixes the bone first out of habit",
+            "category": "timing",
+            "why": "The foot has no blood supply while the nail goes in. Blood flow comes first."
+          },
+          {
+            "option": "Primary amputation because of the type IIIC grade",
+            "error": "Lets the grade make the decision",
+            "category": "overtreatment",
+            "why": "The grade alone does not decide this. Many of these legs can be saved."
+          },
+          {
+            "option": "Repeat CT angiography after a period of warming",
+            "error": "Looks for spasm instead of acting",
+            "category": "workup",
+            "why": "The scan has already shown the block, and a repeat costs time."
+          },
+          {
+            "option": "Serial Doppler checks over the next 6 hours",
+            "error": "Watches a foot that has no flow",
+            "category": "timing",
+            "why": "The signal is already absent after straightening. Waiting only adds ischemia."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -345,19 +681,30 @@
         "healing": "Revascularize, stabilize, debride, then staged fixation and coverage.",
         "missRisk": "Letting wound size or soft tissue grade hide the artery."
       },
-      "pearl": "Artery requiring repair trumps wound size. That is IIIC."
+      "pearl": "Artery requiring repair trumps wound size. That is IIIC.",
+      "attendingTip": "Straighten the leg, then feel for the pulse again. If it is still gone, stop ordering tests and call the vascular surgeon yourself. Write down the time of injury, because everyone will ask."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "Gustilo IIIC case, CC BY",
+        "label": "Ali et al 2024, type IIIC open tibial fracture, case report, source of these images (PMID 39776699)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11704314/"
       },
       {
-        "label": "NICE open fractures",
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK368215/"
+        "label": "NICE guideline NG37, complex fractures: assessment and management, recommendations",
+        "url": "https://www.nice.org.uk/guidance/ng37/chapter/Recommendations"
+      },
+      {
+        "label": "British Orthopaedic Association standard (BOAST), open fractures, 2017",
+        "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html"
+      },
+      {
+        "label": "Gustilo et al 1984, a new classification of type III open fractures (PMID 6471139)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/6471139/"
       }
     ],
     "fieldVariant": {
@@ -367,15 +714,16 @@
         "no-orthopedics",
         "transfer-delay"
       ],
-      "stem": "Here there is no CT. After the leg is straightened and splinted, the foot is still cold and pulseless with no Doppler signal. What now?",
+      "stem": "Here there is no CT. After the leg is straightened and splinted, the foot is still cold with no pulse or Doppler signal. Pressure controls the bleeding. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Leave now for vascular surgery; this foot needs no scan to act",
-        "Go first to the hospital 1 hour away for CT angiography, then decide",
-        "Amputate here, because the trip is too long to save the leg",
-        "Observe 2 hours in the splint to see if the pulse comes back"
+        "Below-knee amputation here today",
+        "CT angiography first at a hospital 1 hour away",
+        "Observation in the splint here for 2 hours",
+        "Thigh tourniquet for the whole 3-hour trip",
+        "Transfer now for arterial repair without CT"
       ],
-      "correctIndex": 0,
-      "explanation": "A cold foot with no pulse and no Doppler signal after realignment is a hard sign of arterial injury: the diagnosis is made, and the only question is how fast blood flow can be restored. Time from injury to restoring flow is one of the factors that decides outcome, so a detour for CT spends time the leg does not have; the vascular team can image on arrival if they need to. Control bleeding, give antibiotics, splint, and call ahead. Amputating here decides a salvage question that belongs to the receiving surgeons, and watching for a pulse to return is waiting for ischemia to finish its work.",
+      "correctIndex": 4,
+      "explanation": "A cold foot with no pulse after the leg is straightened is a hard sign of arterial injury. The diagnosis is made, and NICE advises against delaying surgery for angiography. What matters now is how soon blood flow returns, so he should go straight to the surgeons who can restore it. Give antibiotics, hold pressure on the wounds, keep the splint on, and call ahead.",
       "fieldNotes": {
         "changes": "There is no CT, and none is needed: hard signs make the diagnosis, so the decision is about speed. Realign, splint, recheck, and leave.",
         "unchanged": "Type IIIC means an arterial injury that needs repair, and restoring perfusion comes before definitive fixation or flap coverage.",
@@ -391,7 +739,39 @@
           "pmid": "22817978",
           "doi": "10.1186/1749-7922-7-24"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Below-knee amputation here today",
+          "error": "Decides the leg is lost because of distance",
+          "category": "overtreatment",
+          "why": "Whether the leg can be saved is a decision for the receiving surgeons, once they have seen it."
+        },
+        {
+          "option": "CT angiography first at a hospital 1 hour away",
+          "error": "Wants a scan to confirm a clear exam",
+          "category": "workup",
+          "why": "The exam has made the diagnosis. The detour spends time the foot does not have."
+        },
+        {
+          "option": "Observation in the splint here for 2 hours",
+          "error": "Hopes the pulse will come back",
+          "category": "timing",
+          "why": "The leg is already straight and the pulse is still gone."
+        },
+        {
+          "option": "Thigh tourniquet for the whole 3-hour trip",
+          "error": "Uses a tourniquet when pressure is working",
+          "category": "overtreatment",
+          "why": "It would cut off any flow that is left. Keep it ready in case pressure fails."
+        }
       ]
-    }
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "Two open wounds",
+      "The foot is pale and cool",
+      "No pedal pulse or Doppler signal is found, before or after the leg is straightened and splinted"
+    ]
   }
 ]

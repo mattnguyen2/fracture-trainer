@@ -30,7 +30,7 @@ M man or boy, F woman or girl, R right, L left. "Before" is the history at the s
 | hip-intertrochanteric-002 | attr-0125 Mavrogenis | 65 F R | 65 F R | same | Match |
 | hip-intertrochanteric-003 | attr-0126 Mavrogenis | 81 F L | 81 F L | same | Match |
 | open-fracture-gustilo-001 | attr-0123 Ventura | 16 M, R (from the follow-up text) | 16 M, no side | same | Match |
-| open-fracture-gustilo-002 | attr-0127 Gao | 19 M R, but the film **looks L** | 19 M R | same | Match to the text, **side needs a reader** |
+| open-fracture-gustilo-002 | attr-0127 Gao | 19 M R, but the film **looks L** | 19 M R | 19 M, no side | Match, **side needs a reader** |
 | open-fracture-gustilo-003 | attr-0128, 0129 Ali | 34 M L | 34 M L | same | Match |
 | proximal-humerus-neer-001 | attr-0109 Hellerhoff | 48 M, R by layout | 48 M R | same | Match |
 | proximal-humerus-neer-002 | attr-0110 Ozturk | 59 F R | 38 M R | 59 F R | **Fixed** |
@@ -63,4 +63,4 @@ Films, grades, options and keys did not change. Besides age, sex and pronouns:
 
 ## Needs a qualified reader
 
-- **open-fracture-gustilo-002.** The article says right leg. On the film the fibula is on the viewer's right, which is a left leg unless the picture is flipped. The article also calls the fracture distal, near the ankle joint (AO 43C3), but the film shows a shaft fracture. The figure may not be the patient in the text.
+- **open-fracture-gustilo-002.** The article says right leg. On the film the fibula is on the viewer's right, which is a left leg unless the picture is flipped. The article also calls the fracture distal, near the ankle joint (AO 43C3), but the film shows a shaft fracture. The figure may not be the patient in the text. Since the Step 2 rewrite (2026-12-26) the history names no side.

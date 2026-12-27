@@ -391,6 +391,16 @@ Dated one-line decision log. Newest at the bottom.
 - 2026-12-26: Once every case has been seen, the cases seen longest ago fill the daily set to 5, asked for by Mathew. Replaces "With no new cases left, a set is 0 to 3 cases" (spaced repetition entry above).
   - Reviews stay capped at 3 and go first. A top-up case is not counted as a review, even when its type has one waiting.
 - 2026-12-26: "Weakest concepts" on the Progress page is now called "Error patterns", asked for by Mathew.
+- 2026-12-26: open-fracture-gustilo pack rewritten to the Step 2 format and moved to the validator's fail mode.
+  - Films and grades are unchanged. Every Decide and rural key was reworded, because the old ones joined several actions. The decisions did not change, except as noted for 002.
+  - open-fracture-gustilo-002 Decide moved in time, for Mathew to confirm. The old history had already finished debridement, but the old key still asked for antibiotics and debridement. Those are now done in the history, and the question is the next step: flap coverage within 3 days.
+  - open-fracture-gustilo-002 calf is now soft. The old "tense compartments" made fasciotomy a second right answer.
+  - open-fracture-gustilo-002 names no side. The article says right, the film looks left. The article also calls the fracture distal (AO 43C3), so no option asks about the ankle joint. A qualified reader should check whether the figure is the patient in the text.
+  - Ages and sexes match the articles for all three (16M, 19M, 34M left). Vitals, wound sizes in 001 and 002, times since injury and past history are written for teaching, not taken from the articles.
+  - Sources now cited: NICE NG37 and BOAST 2017 (both read), Gustilo 1984, Suzuki 2023. They replace a NICE book link that could not be opened and an "antibiotics review" link that was really a compliance study.
+  - Open, evidence conflict: guidelines add gram-negative cover for type III, but a registry study of 1,041 type III fractures found no fewer deep infections with it (Suzuki 2023, PMID 37127796). The 002 explanation says so. The Browse page does not yet.
+  - Open, judgment call: NICE and BOAST want debridement at once for highly contaminated wounds (BOAST: farm, water, sewage). Oil and metal dust in 002 is treated as outside that group, so transfer stays the rural key.
+  - NICE and BOAST still print a 1-hour antibiotic target. The app keeps "as early as feasible" (Asad 2026).
 - 2026-12-26: tibial-plateau-schatzker rewritten to the Step 2 format (specs/case-template.md) and taken off STEP2_LEGACY_PACKS. Films, grades and standard keys are unchanged, word for word.
   - Age, sex, side and Schatzker type of all three films were checked against the PlaTiF metadata file on Zenodo (120: 62 M right, type 2. 046: 35 M left, type 4. 040: 62 M right, type 6). No patient changed.
   - Histories no longer read the film or a CT. tibial-plateau-schatzker-002 lost its "CT shows a posteromedial fragment" line, which has no record behind it.

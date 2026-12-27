@@ -30,7 +30,7 @@ Labels and hints live in `src/lib/errors.ts`.
 - `seen` goes up by one for each question that offers the category, however many options carry it. `picked` goes up when the learner picks one of them.
 - Learn counts when the reveal opens. Rounds counts when the round ends, so a round that is quit does not count. Browse, Compare and Walkthrough do not count.
 - Rounds still changes nothing else: not the schedule, streak or accuracy.
-- Questions without `distractors` do not count: the ankle and open fracture packs, until their Step 2 rewrite.
+- Questions without `distractors` do not count: the ankle pack, until its Step 2 rewrite.
 
 ## Ranking
 

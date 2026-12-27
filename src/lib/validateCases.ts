@@ -280,7 +280,6 @@ export function fieldVariantCases(packs: PackFile[]): string[] {
 /** The per-pack flag: these packs are only reported. Remove a pack here in the commit that rewrites it. New packs fail by default. */
 export const STEP2_LEGACY_PACKS: readonly string[] = [
   "ankle-weber",
-  "open-fracture-gustilo",
 ];
 
 /** Author tags the rules read, in the case's existing `tags`. */
