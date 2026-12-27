@@ -1,5 +1,5 @@
 # Spec: Case Flow, Data Model, Learning Engine, Modes
-Version 0.4, Dec 25, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
+Version 0.5, Dec 26, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; v0.5: View case on questions; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
 
 ## 1. Case data model (JSON schema)
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
@@ -107,6 +107,11 @@ States: FILM → Q1 → Q2 + confidence tap → Q3 → REVEAL → NEXT.
    change until that tap. Then the feedback shows as usual, plus one line for
    confident-and-wrong (a direct correction) or guessed-and-right
    (reinforcement). Locate, Decide, Rounds and Walkthrough never ask.
+   View case: a quiet text control beside the progress bar on every question
+   (Locate, Classify, Decide, rural). It opens a sheet with the full history,
+   word for word and with no key words marked, and a thumbnail of each film
+   (or the no-film text). Closing it (X, Escape or a tap outside) returns to
+   the same question with its answers and film zoom kept.
 3. REVEAL: annotated film (annotation pins toggleable), then the teaching
    image when the case has one (labeled as not this patient), science card in
    five labeled rows, pearl highlighted, sources collapsed at bottom.

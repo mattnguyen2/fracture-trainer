@@ -367,6 +367,9 @@ Dated one-line decision log. Newest at the bottom.
   - A turn or a pinch glides to a stop, views turn instead of jumping, and layers fade. The viewer still draws only while something moves. Under reduced motion all of it is instant.
   - Builder's choice: "Ligaments" and "Cartilage" that are not built yet are one line in the small print instead of two disabled switches. Replaces the disabled switches of 2026-12-26.
   - Nerves and vessels stay one switch, on the older ankle model only.
+- 2026-12-26: Learn questions have a quiet "View case" control beside the progress bar, asked for by Mathew. It opens a sheet with the history and film thumbnails.
+  - The history is shown whole and word for word, not split into vitals, medicines and exam rows. The case data has no such fields, and splitting by rule could mislabel a finding.
+  - Learn only. Rounds already keeps the history on the question screen.
 - 2026-12-26: Demographics audit of all packs (specs/demographics-audit.md, one row per case), asked for by Mathew. Histories now follow the film's patient where the source states one and every key stays right:
   - ankle-weber-002 is a 61-year-old woman (was a 31-year-old man). ankle-weber-003 is a 39-year-old man (was a 40-year-old woman). Both also changed in the unreleased ankle pack.
   - distal-radius-002 is a 57-year-old woman (was a 34-year-old man). proximal-humerus-neer-002 is a 59-year-old woman (was a 38-year-old man), which closes the patient half of that open item. The film is still from 2 weeks after injury.

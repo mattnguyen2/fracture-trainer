@@ -9,6 +9,7 @@ import { AnswerReveal, Celebration, CountUp, RevealStage, SharedTarget, StepEnte
 import { Bar } from "@/components/ProgressParts";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
+import { ViewCase } from "@/components/ViewCase";
 import { localDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
 import {
@@ -196,7 +197,12 @@ export function LearnSession({ cases, credits }: Props) {
           {flow.phase === "question" && ` · ${stepLabel(flow.mode, flow.qIndex)}`}
         </span>
       </div>
-      <Bar slim value={flowProgress(flow)} label="Progress through this set" />
+      <div className="flex items-center gap-4">
+        <div className="flex-1">
+          <Bar slim value={flowProgress(flow)} label="Progress through this set" />
+        </div>
+        {flow.phase === "question" && <ViewCase history={c.history} films={films} />}
+      </div>
 
       {flow.phase === "film" && (
         <StepEnter key={c.id}>
