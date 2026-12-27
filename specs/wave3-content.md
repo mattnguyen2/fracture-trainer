@@ -1,6 +1,8 @@
 # Wave 3 content research: nine conditions
 Version 0.2, Dec 26, 2026. Status: DRAFT for Mathew's review. Research only: no app code, case JSON, image or ATTRIBUTION.md line was changed.
 
+**Build note, Dec 27, 2026.** Supracondylar, humeral shaft, Monteggia, Galeazzi and Jones are built on branch `preview-wave3`. `content/cases/` is now the source for those five, and the changes made while building are in DECISIONS.md. Femoral shaft, Maisonneuve, Bennett and Lisfranc are still held.
+
 Changed since v0.1: every flagged threshold now has a second source or a softer wording (section 6), the femoral AO/OTA and Lisfranc Myerson questions have no key, and the films were re-checked, CC BY only (section 3).
 
 Covers supracondylar humerus, humeral shaft, femoral shaft, Monteggia, Galeazzi, Maisonneuve, Bennett, Lisfranc and Jones. One full case each: locate, classify, decide, science card, pearl and a rural field variant.

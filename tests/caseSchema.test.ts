@@ -42,7 +42,7 @@ describe("content/cases", () => {
     expect(errors, `Content errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  it("every starter and wave 2 type has at least one case", () => {
+  it("every starter, wave 2 and wave 3 type has at least one case", () => {
     const types = packs.flatMap((p) => (p.data as Array<{ fractureType: string }>).map((c) => c.fractureType));
     expect(new Set(types)).toEqual(
       new Set([
@@ -50,6 +50,8 @@ describe("content/cases", () => {
         "distal-radius", "ankle", "femoral-neck", "proximal-humerus", "clavicle",
         // wave 2
         "tibial-plateau", "intertrochanteric-hip", "scaphoid", "physis", "open-fracture",
+        // wave 3
+        "supracondylar-humerus", "humeral-shaft", "monteggia", "galeazzi", "fifth-metatarsal",
       ]),
     );
   });

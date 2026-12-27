@@ -484,6 +484,18 @@ Dated one-line decision log. Newest at the bottom.
   - Problem reports now go to `fracturewise.feedback@gmail.com` (`REPORT_EMAIL` in `src/lib/report.ts`).
   - Unchanged on purpose, so saved progress survives: the site address (localStorage belongs to it), the "ft:v1" storage key and the export tag "fracture-trainer" (older exports still import). Also unchanged: repo and package name, schema $id, and the own-model cache folder and generator tag.
   - Older specs, reports and log entries keep the old name as history.
+- 2026-12-27: Wave 3, first five cases built on branch preview-wave3, asked for by Mathew: supracondylar humerus, humeral shaft, Monteggia, Galeazzi and Jones (specs/wave3-content.md v0.2). Femoral shaft, Maisonneuve, Bennett and Lisfranc stay held.
+  - One case per pack, five new packs, five Browse pages. Films attr-0141 to attr-0145: CC BY, license and retraction status re-checked in the PubMed Central open-access files. No qualified reader has read them.
+  - Pack titles do not name the diagnosis ("Child forearm", "Adult forearm"), because Monteggia and Galeazzi are Classify answers. Case IDs still do.
+  - The spec was written with four options. A fifth option, a named error and a category for every wrong option, key info and attending tips were added to meet specs/case-template.md. Keys that joined two actions were shortened; the decision in each is unchanged. Vitals were added for teaching in the supracondylar and Galeazzi histories.
+  - Changed from the spec, humeral shaft: the film's tilt is about 35 degrees, past the usual 20 degree brace limit given by the film's own source and by the Rwandan slab study. The key is still the brace, and the explanation, rural answer and transfer trigger now say so. The uncited nutrient artery line was removed.
+  - Changed from the spec, Monteggia: "within about 3 days" is gone. The source is Cao 2020 (PMID 32680703), where only 6 children were treated after 3 days. The text gives the counts and says sooner is better, not a cutoff.
+  - Jones rural version is a different patient (a farmer), as the spec has it. Other rural versions keep the same patient.
+  - Open, for Mathew: confirm the Jones zone. The line is close to the zone 3 border and zone 3 is offered as a wrong answer. The Decide key is the same for either zone.
+  - Open, for Mathew: confirm that a brace is still the right key at 35 degrees of tilt. 12A for that film is our reading; its authors give no AO/OTA code.
+- 2026-12-27: preview-wave3 merged into main. Both "Open, for Mathew" lines above are closed, decided by Mathew: both cases ship as built.
+  - Humeral shaft: the brace stays the key, with the caveat that 35 degrees is past the usual 20 degree limit, so film again in the brace and discuss surgery if the tilt stays past it.
+  - Jones: zone 2 stays the key, with the caveat that the line sits close to the zone 3 border and readers often disagree.
 - 2026-12-27: Two fixes on preview-fluidity2 after Mathew's iPhone test failed. He retested on his iPhone the same day and both passed:
   - The feedback sheet and the confidence bar keep the picked answer in view when the browser toolbar comes back, not only when they open. Scrolling the page by hand ends that.
   - Skeleton games show the whole body. Mirrored left bones used to be hidden there, which left half a skeleton. They are still never asked. In Find it a tap on one counts as its right-side bone (builder's choice).

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "galeazzi-001",
+    "pack": "galeazzi",
+    "fractureType": "galeazzi",
+    "classificationSystem": "Galeazzi",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "A 31-year-old man is evaluated in the emergency department 2 hours after his bicycle hit the side of a car and he fell onto his right hand. He wore a helmet and did not lose consciousness. Pulse is 92/min, respirations are 16/min, and blood pressure is 128/76 mm Hg. The distal forearm is swollen and angulated, and the ulnar side of the wrist is prominent and tender. The skin is closed, and the forearm is soft. The radial pulse is 2+, sensation is intact, and he can move his thumb and fingers fully. He works as a mechanic. Forearm radiographs are shown.",
+    "keyInfo": [
+      "31-year-old",
+      "the ulnar side of the wrist is prominent and tender",
+      "He works as a mechanic"
+    ],
+    "image": {
+      "src": "/images/forearm-202-ap.webp",
+      "alt": "AP right forearm, displaced distal radial shaft fracture with an unbroken ulna",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/forearm-202-ap.webp",
+          "alt": "AP right forearm, displaced distal radial shaft fracture with an unbroken ulna",
+          "attributionId": "attr-0144"
+        },
+        {
+          "label": "Lateral",
+          "src": "/images/forearm-202-lateral.webp",
+          "alt": "Lateral right forearm, distal radial shaft fracture with the ulnar head out of line at the wrist",
+          "attributionId": "attr-0144"
+        }
+      ],
+      "attributionId": "attr-0144"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal radius at the joint surface",
+          "Distal third of the radial shaft",
+          "Neck of the proximal radius",
+          "Shaft of the ulna",
+          "Styloid process of the radius"
+        ],
+        "correctIndex": 1,
+        "explanation": "The break crosses the radial shaft in its distal third. The ulna is unbroken, although its head is out of line at the wrist. The radial styloid and radial neck are intact.",
+        "distractors": [
+          {
+            "option": "Distal radius at the joint surface",
+            "error": "Expects the usual wrist fracture",
+            "category": "reflex",
+            "why": "The joint surface is whole. The break is higher, in the shaft."
+          },
+          {
+            "option": "Neck of the proximal radius",
+            "error": "Reads the wrong end of the bone",
+            "category": "location",
+            "why": "The radial neck near the elbow has a smooth outline."
+          },
+          {
+            "option": "Shaft of the ulna",
+            "error": "Mixes up the two forearm bones",
+            "category": "location",
+            "why": "The ulna can be followed unbroken from elbow to wrist."
+          },
+          {
+            "option": "Styloid process of the radius",
+            "error": "Looks at the tip and not the shaft",
+            "category": "location",
+            "why": "The styloid is attached and moves with the distal fragment."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "Both-bone forearm fracture",
+          "Essex-Lopresti injury",
+          "Galeazzi fracture-dislocation",
+          "Isolated radial shaft fracture",
+          "Monteggia fracture-dislocation"
+        ],
+        "correctIndex": 2,
+        "explanation": "A radial shaft fracture with disruption of the distal radioulnar joint is a Galeazzi injury. Monteggia is the reverse: a broken ulna with a dislocated radial head. The displaced ulnar head means this is not an isolated fracture.",
+        "distractors": [
+          {
+            "option": "Both-bone forearm fracture",
+            "error": "Counts the displaced ulna as broken",
+            "category": "pattern",
+            "why": "The ulna has moved at the wrist, but it is not fractured."
+          },
+          {
+            "option": "Essex-Lopresti injury",
+            "error": "Mixes up the injuries that tear between the bones",
+            "category": "system",
+            "why": "Essex-Lopresti pairs a radial head fracture with a torn interosseous membrane. This radial head is whole."
+          },
+          {
+            "option": "Isolated radial shaft fracture",
+            "error": "Stops at the first finding",
+            "category": "reflex",
+            "why": "The ulnar head is out of line with the radius at the wrist."
+          },
+          {
+            "option": "Monteggia fracture-dislocation",
+            "error": "Swaps the two names",
+            "category": "system",
+            "why": "Monteggia is a broken ulna with a dislocated radial head. Here the radius is broken and the wrist joint is out."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Ligament repair at the wrist before radial plating",
+          "Long-arm cast in supination for 6 weeks with weekly films",
+          "Pinning of the distal radioulnar joint with a radial cast",
+          "Radial plating with a distal radioulnar joint test",
+          "Ulnar head excision with plating of the radius"
+        ],
+        "correctIndex": 3,
+        "explanation": "In adults this is a surgical fracture. Plating restores the length and bow of the radius, which often reduces the joint. The joint is then tested on the table and stabilized only if it stays loose. Casting failed in 80 to 92% of adults in two older series.",
+        "distractors": [
+          {
+            "option": "Ligament repair at the wrist before radial plating",
+            "error": "Repairs the joint before the bone",
+            "category": "timing",
+            "why": "Restoring the radius often puts the joint back. Test it after plating, and repair or pin it if it stays loose."
+          },
+          {
+            "option": "Long-arm cast in supination for 6 weeks with weekly films",
+            "error": "Applies the plan for a child",
+            "category": "fit",
+            "why": "Casting can work in children. In adults the muscles shorten and rotate the radius in the cast."
+          },
+          {
+            "option": "Pinning of the distal radioulnar joint with a radial cast",
+            "error": "Treats the result and not the cause",
+            "category": "undertreatment",
+            "why": "Pinning without a plate gave poor function, because the radius stays short."
+          },
+          {
+            "option": "Ulnar head excision with plating of the radius",
+            "error": "Removes a joint that can be saved",
+            "category": "overtreatment",
+            "why": "The ulnar head is not broken. Taking it out destroys a joint that usually recovers."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall on an outstretched hand with the forearm rotating. The radius breaks and shortens, and the joint at the wrist gives way.",
+        "stability": "Unstable in adults. The thumb muscles, brachioradialis and pronator quadratus shorten and rotate the distal radius, so a cast rarely holds it.",
+        "bloodSupply": "Not the usual problem. Healing depends more on holding length and rotation.",
+        "healing": "After plating, union averaged about 75 days in one series of 32 adults. Lost forearm rotation is the usual complaint.",
+        "missRisk": "Stopping at the radius. In one series about 4 in 10 of 50 patients still had an unstable wrist joint after fixation, and distance from the joint did not predict which."
+      },
+      "pearl": "Radius broken, ulna fine? Look at the wrist before you call it simple.",
+      "attendingTip": "Two bones and two joints make a ring. If one side breaks and shortens, ask where else it gave way. Press on the ulnar head before you leave the bedside."
+    },
+    "tags": [
+      "wave3",
+      "trauma",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Panagopoulos A et al 2021, bilateral Galeazzi fracture-dislocations, source of this film, CC BY 3.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8476194/"
+      },
+      {
+        "label": "Mikić ZD 1975, Galeazzi fracture-dislocations (PMID 1201989)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1201989/"
+      },
+      {
+        "label": "Takemoto R 2014, Ulnar variance as a predictor of persistent instability following Galeazzi fracture-dislocations (PMID 23989858)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23989858/"
+      },
+      {
+        "label": "Yepie A 2025, Results of surgical treatment of Galeazzi fractures in adults about 32 cases (PMID 40878733)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40878733/"
+      },
+      {
+        "label": "Dmour A 2026, Prognostic Value of Intraoperative Distal Radioulnar Joint Instability Grading in Distal Radius and Galeazzi Fractures: A Prospective Multicenter Cohort Study (PMID 41900956)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41900956/"
+      },
+      {
+        "label": "Atesok KI 2011, Galeazzi fracture (PMID 21980027)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21980027/"
+      },
+      {
+        "label": "Alajmi TAS 2020, Chronic Galeazzi Fracture-Dislocation: A Case Report (PMID 33708708)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33708708/"
+      },
+      {
+        "label": "Alajmi T 2020, Galeazzi Fracture Dislocations: An Illustrated Review (PMID 32850236)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32850236/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray, plaster, morphine and a clinical officer trained in casting. No plates. The surgical hospital is 6 hours away and can operate within the week.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "work-constraint"
+      ],
+      "stem": "The same man wants to avoid the trip because he will lose wages. The hand is normal, and the skin is closed. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Emergency transfer tonight for surgery within hours",
+        "Long-arm cast here for 6 weeks with weekly films",
+        "Long-arm splint with transfer for plating this week",
+        "Reduction here with referral if the films look poor",
+        "Short-arm cast here with referral if the wrist aches"
+      ],
+      "correctIndex": 2,
+      "explanation": "This is a fracture where the trip changes the result. Casting failed in 80 to 92% of adults in two older series, while plating did much better. A splint that includes the elbow controls rotation on the way. Tell him plainly: one trip now is meant to avoid permanent loss of rotation in a working hand.",
+      "distractors": [
+        {
+          "option": "Emergency transfer tonight for surgery within hours",
+          "error": "Treats every dislocation as an emergency",
+          "category": "timing",
+          "why": "The skin is closed and the hand is normal. This needs a plate within about a week, not tonight."
+        },
+        {
+          "option": "Long-arm cast here for 6 weeks with weekly films",
+          "error": "Uses what the hospital has",
+          "category": "undertreatment",
+          "why": "Casting failed in most adults in older series. Weekly films would show it slip but not stop it."
+        },
+        {
+          "option": "Reduction here with referral if the films look poor",
+          "error": "Trusts one good film",
+          "category": "undertreatment",
+          "why": "A reduction that looks good today can still slip in plaster."
+        },
+        {
+          "option": "Short-arm cast here with referral if the wrist aches",
+          "error": "Leaves the forearm free to rotate",
+          "category": "undertreatment",
+          "why": "A short cast does not control rotation, and by the time it aches the best window has passed."
+        }
+      ],
+      "fieldNotes": {
+        "changes": "The splint is for travel, not treatment. The honest conversation about wages and lost rotation is part of the care.",
+        "unchanged": "Adults still need a plate and a test of the wrist joint in the operating room.",
+        "evidence": "After plating, motion was lost in 6 of 12 patients operated on after 10 days and 3 of 24 operated on sooner. That is an association, not proof.",
+        "evidenceSource": 0,
+        "transferTrigger": "Go the same day for an open wound, numb fingers, a weak pulse, or rising pain with a tense forearm. Otherwise aim for surgery within about a week, and before 10 days."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Moore TM 1985, Results of compression-plating of closed Galeazzi fractures (PMID 4030820)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4030820/",
+          "pmid": "4030820"
+        },
+        {
+          "label": "Mikić ZD 1975, Galeazzi fracture-dislocations (PMID 1201989)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1201989/",
+          "pmid": "1201989"
+        },
+        {
+          "label": "Yepie A 2025, Results of surgical treatment of Galeazzi fractures in adults about 32 cases (PMID 40878733)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40878733/",
+          "pmid": "40878733",
+          "doi": "10.52628/91.1.13243"
+        },
+        {
+          "label": "Takemoto R 2014, Ulnar variance as a predictor of persistent instability following Galeazzi fracture-dislocations (PMID 23989858)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23989858/",
+          "pmid": "23989858",
+          "doi": "10.1007/s10195-013-0266-7"
+        },
+        {
+          "label": "Alajmi TAS 2020, Chronic Galeazzi Fracture-Dislocation: A Case Report (PMID 33708708)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33708708/",
+          "pmid": "33708708",
+          "doi": "10.13107/jocr.2020.v10.i08.1850"
+        }
+      ]
+    }
+  }
+]
