@@ -5,15 +5,15 @@
     "fractureType": "intertrochanteric-hip",
     "classificationSystem": "AO/OTA 31-A",
     "difficulty": 1,
-    "history": "A 75-year-old man is brought to the emergency department after falling at home. He has severe right hip pain and cannot bear weight. The leg is only slightly externally rotated with little shortening, sensation and pulses are intact, and the skin is closed. Radiographs show a two-part fracture between the greater and lesser trochanters with an intact lateral wall and no subtrochanteric extension.",
+    "history": "A 75-year-old man is brought to the emergency department 3 hours after tripping on a rug at home and landing on his right side. He did not hit his head or lose consciousness. He walked without aids before the fall, has well-controlled hypertension, and takes no anticoagulants. Pulse is 84/min, respirations are 16/min, and blood pressure is 142/78 mm Hg. He has severe right groin pain and cannot bear weight. The right leg is slightly short and slightly externally rotated. The skin is closed, foot pulses are 2+, and sensation is intact. An AP right hip radiograph is shown.",
     "image": {
       "src": "/images/hip-201.webp",
-      "alt": "AP hip, two-part intertrochanteric fracture, intact lateral wall",
+      "alt": "AP right hip, intertrochanteric fracture of standard obliquity with little displacement",
       "views": [
         {
           "label": "AP",
           "src": "/images/hip-201.webp",
-          "alt": "AP hip, two-part intertrochanteric fracture, intact lateral wall",
+          "alt": "AP right hip, intertrochanteric fracture of standard obliquity with little displacement",
           "attributionId": "attr-0124"
         }
       ],
@@ -24,37 +24,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Femoral neck",
+          "Acetabulum",
           "Intertrochanteric femur",
-          "Greater trochanter only",
-          "Pubic ramus"
+          "Midshaft femur",
+          "Subcapital femoral neck",
+          "Superior pubic ramus"
         ],
         "correctIndex": 1,
-        "explanation": "The fracture line runs between the greater and lesser trochanters, distal to the femoral neck. It is not an isolated greater trochanter or pubic ramus fracture."
+        "explanation": "The line runs from the greater trochanter down toward the lesser trochanter, so it lies outside the hip capsule. The femoral head and neck above it are in one piece, and the socket is whole. That location matters: outside the capsule, the blood supply to the head is usually preserved.",
+        "distractors": [
+          {
+            "option": "Acetabulum",
+            "error": "Blames the socket for groin pain",
+            "why": "Groin pain fits any hip fracture. The socket outline is smooth and whole here."
+          },
+          {
+            "option": "Midshaft femur",
+            "error": "Reads too far down the bone",
+            "why": "The break is between the trochanters. The shaft below it is whole."
+          },
+          {
+            "option": "Subcapital femoral neck",
+            "error": "Follows the other common hip fracture",
+            "why": "A subcapital break sits just below the head. Here the head and neck are one piece."
+          },
+          {
+            "option": "Superior pubic ramus",
+            "error": "Expects a low-energy pelvic fracture",
+            "why": "A ramus fracture also causes groin pain after a fall, but it would not shorten and rotate the leg."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "AO/OTA 31-A3, reverse oblique",
-          "AO/OTA 31-A2, incompetent lateral wall",
           "AO/OTA 31-A1, stable pertrochanteric",
-          "Garden III femoral neck fracture"
+          "AO/OTA 31-A2, unstable multifragmentary",
+          "AO/OTA 31-A3, reverse oblique",
+          "AO/OTA 31-B, femoral neck",
+          "AO/OTA 31-C, femoral head"
         ],
-        "correctIndex": 2,
-        "explanation": "A simple two-part pertrochanteric fracture with a competent lateral wall is AO/OTA 2018 31-A1. A2 has an incompetent lateral wall, A3 is reverse oblique, and Garden classifies femoral neck fractures."
+        "correctIndex": 0,
+        "explanation": "The line runs in the standard direction, down and in toward the lesser trochanter, and a thick lateral wall is left below the greater trochanter. That is 31-A1. In the 2018 edition the lateral wall separates A1 from A2, with a cutoff of about 20.5 mm. The lesser trochanter alone no longer decides it. The wall is hard to measure on an emergency film, and CT improves agreement.",
+        "distractors": [
+          {
+            "option": "AO/OTA 31-A2, unstable multifragmentary",
+            "error": "Upgrades any trochanteric fracture to unstable",
+            "why": "A2 has several fragments and a thin lateral wall. This wall looks thick."
+          },
+          {
+            "option": "AO/OTA 31-A3, reverse oblique",
+            "error": "Misreads the direction of the line",
+            "why": "A3 breaks through the lateral cortex below the greater trochanter. This lateral cortex is whole."
+          },
+          {
+            "option": "AO/OTA 31-B, femoral neck",
+            "error": "Uses the wrong region code",
+            "why": "31-B is the neck, inside the capsule. This line is lower, between the trochanters."
+          },
+          {
+            "option": "AO/OTA 31-C, femoral head",
+            "error": "Uses the wrong region code",
+            "why": "31-C is the head. The head is round and whole here."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Hemiarthroplasty",
+          "Hemiarthroplasty within 48 hours",
+          "Protected weight-bearing on crutches for 6 weeks",
+          "Skin traction in bed for 6 weeks",
           "Sliding hip screw or nail within 48 hours",
-          "Three cannulated screws",
-          "Nonoperative bed rest with traction for 6 weeks"
+          "Three cannulated screws within 48 hours"
         ],
-        "correctIndex": 1,
-        "explanation": "This extracapsular fracture usually heals, so fixation with a sliding hip screw or cephalomedullary nail is appropriate within 24 to 48 hours, once optimized. Hemiarthroplasty and cannulated screws are femoral neck treatments. Bed rest invites immobility complications."
+        "correctIndex": 3,
+        "explanation": "This fracture is outside the capsule, so the head usually keeps its blood supply and the bone usually heals once it is held. For a stable pattern, the AAOS guideline recommends either a sliding hip screw or a cephalomedullary nail. Surgery within 24 to 48 hours of admission may be linked to better outcomes. The goal is to get him standing early.",
+        "distractors": [
+          {
+            "option": "Hemiarthroplasty within 48 hours",
+            "error": "Imports femoral neck logic",
+            "why": "Replacing the head answers a blood supply problem. His head is likely to survive, so fix the fracture."
+          },
+          {
+            "option": "Protected weight-bearing on crutches for 6 weeks",
+            "error": "Takes stable to mean safe without surgery",
+            "why": "Stable means it will hold once fixed. He cannot bear weight, and walking on it unfixed risks displacement."
+          },
+          {
+            "option": "Skin traction in bed for 6 weeks",
+            "error": "Chooses rest over surgery",
+            "why": "Weeks in bed bring clots, pressure sores and pneumonia. He is fit enough for an operation."
+          },
+          {
+            "option": "Three cannulated screws within 48 hours",
+            "error": "Uses the implant for a femoral neck fracture",
+            "why": "These screws suit some neck fractures. They do not control a break between the trochanters."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,37 +135,49 @@
         "healing": "Fixation, surgery within 24 to 48 hours, weight-bearing as tolerated.",
         "missRisk": "Importing femoral neck arthroplasty logic into an extracapsular fracture."
       },
-      "pearl": "Extracapsular and stable: fix it, either implant, and mobilize early."
+      "pearl": "Extracapsular and stable: fix it, either implant, and mobilize early.",
+      "attendingTip": "Say it to the family plainly: stable describes the bone, not the patient. The fracture can wait a day for surgery. His lungs, skin and calves should not wait a week in bed."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "AAOS hip fracture guideline",
+        "label": "AAOS 2021 guideline, management of hip fractures in older adults",
         "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
       },
       {
         "label": "StatPearls intertrochanteric fracture",
         "url": "https://www.statpearls.com/articlelibrary/viewarticle/22891/"
+      },
+      {
+        "label": "AO/OTA 31A classification, 2018 edition and lateral wall appraisal (PMID 36117839)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
+      },
+      {
+        "label": "Mavrogenis et al 2017, dual head screw nailing for trochanteric fractures, source of this film (PMID 29043967), CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5646173/"
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: X-ray available, no orthopedist or implants, he arrived 2 days after the fall, and the hospital that fixes hips is 5 hours away at the family's cost.",
+      "setting": "District hospital: X-ray available, no orthopedist or implants. Here he arrived 2 days after the fall, and the hospital that fixes hips is 5 hours away at the family's cost.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "The family hears the word stable and asks to take him home to rest instead. What do you advise?",
+      "stem": "The family hears that the fracture is stable and asks to take him home to rest. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Transfer today for fixation; stable does not mean safe to wait",
-        "Home bed rest for 6 weeks, since stable fractures heal on their own",
-        "Wait at home until the pain settles enough for the long bus trip",
-        "Skin traction here for 6 weeks, then decide about surgery"
+        "Bed rest at home for 6 weeks",
+        "Skin traction here for 6 weeks",
+        "Transfer after 1 week of pain control",
+        "Transfer today for surgical fixation",
+        "Walking practice at home on crutches"
       ],
-      "correctIndex": 0,
-      "explanation": "Stable here means the fracture will hold once it is fixed; it says nothing about the man lying in bed. An older adult who cannot walk is at risk of clots, pressure sores and pneumonia every day he waits, and he has already lost 2 days. In pooled data, surgery after about 48 hours was linked to more deaths, and in one series of intertrochanteric fractures a longer time from injury to admission was an independent risk factor for a clot already present on arrival. Home bed rest and traction trade one operation for weeks of immobility.",
+      "correctIndex": 3,
+      "explanation": "Stable here means the fracture will hold once it is fixed. It says nothing about the man lying in bed. An older adult who cannot walk is at risk of clots, pressure sores and pneumonia, and he has already lost 2 days. In pooled data, earlier surgery, mostly within 24 to 48 hours, was linked to fewer deaths and fewer pressure sores. In one series of intertrochanteric fractures, about 1 in 5 patients already had a leg clot on arrival, and a longer time from injury to admission was an independent risk factor.",
       "fieldNotes": {
         "changes": "He has already lost 2 days, so the field job is moving him today, not choosing the implant. Arrange pain relief and pressure care for the trip.",
         "unchanged": "An intertrochanteric fracture in an older adult is fixed so he can get up, whichever implant the receiving surgeon chooses.",
@@ -117,9 +198,44 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/33810786/",
           "pmid": "33810786",
           "doi": "10.1186/s12891-021-04196-7"
+        },
+        {
+          "label": "Handoll et al 2011, pre-operative traction for hip fractures, Cochrane review (PMID 22161361)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22161361/",
+          "pmid": "22161361",
+          "doi": "10.1002/14651858.CD000168.pub3"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Bed rest at home for 6 weeks",
+          "error": "Hears stable as no surgery needed",
+          "why": "He would trade one operation for weeks of immobility, which is the main danger to him."
+        },
+        {
+          "option": "Skin traction here for 6 weeks",
+          "error": "Uses what the hospital has",
+          "why": "Traction keeps him in bed. It does not replace fixation, and trials found no benefit from it before surgery."
+        },
+        {
+          "option": "Transfer after 1 week of pain control",
+          "error": "Waits for comfort first",
+          "why": "Give pain relief for the trip instead. He has already lost 2 days."
+        },
+        {
+          "option": "Walking practice at home on crutches",
+          "error": "Mobilizes before fixation",
+          "why": "Early walking is the goal, but the fracture must be fixed first. He cannot bear weight on it now."
         }
       ]
-    }
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "walked without aids before the fall",
+      "takes no anticoagulants",
+      "severe right groin pain and cannot bear weight",
+      "slightly short and slightly externally rotated"
+    ]
   },
   {
     "id": "hip-intertrochanteric-002",
@@ -127,15 +243,15 @@
     "fractureType": "intertrochanteric-hip",
     "classificationSystem": "AO/OTA 31-A",
     "difficulty": 2,
-    "history": "A 65-year-old woman falls at home and cannot bear weight on the right leg, which is shortened and externally rotated. Pulses and sensation are intact and the skin is closed. She takes apixaban for atrial fibrillation. Radiographs show a multifragmentary intertrochanteric fracture with a separate lesser trochanter fragment, posteromedial comminution, and a thin incompetent lateral wall.",
+    "history": "A 65-year-old woman is brought to the emergency department 3 hours after tripping in her kitchen and landing on her right side. She did not hit her head, and she had no chest pain, dizziness or fainting before the fall. She has right hip pain and cannot stand. She has atrial fibrillation, hypertension and hypothyroidism. Her medications are apixaban, amlodipine and levothyroxine, and she took her last apixaban tablet at 7 this morning. She broke her left wrist in a fall 6 years ago, and it healed in a cast. She walks without help, does her own shopping, and has never smoked. Pulse is 88/min and irregular, respirations are 16/min, blood pressure is 132/76 mm Hg, and oxygen saturation is 96% on room air. She is alert, and her neck is not tender. The right leg is short and externally rotated, and the thigh is a little swollen. The skin is closed apart from a small graze on the right elbow. Foot pulses and sensation are intact, and she can move her toes and ankle. Hemoglobin is 11.4 g/dL, and kidney function is normal. An ECG shows rate-controlled atrial fibrillation without ischemic changes. An AP right hip radiograph is shown.",
     "image": {
       "src": "/images/hip-202.webp",
-      "alt": "AP hip, multifragmentary intertrochanteric fracture, posteromedial comminution, thin lateral wall",
+      "alt": "AP right hip, displaced multifragmentary intertrochanteric fracture with a separate lesser trochanter fragment",
       "views": [
         {
           "label": "AP",
           "src": "/images/hip-202.webp",
-          "alt": "AP hip, multifragmentary intertrochanteric fracture, posteromedial comminution, thin lateral wall",
+          "alt": "AP right hip, displaced multifragmentary intertrochanteric fracture with a separate lesser trochanter fragment",
           "attributionId": "attr-0125"
         }
       ],
@@ -146,37 +262,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Femoral neck with displaced head fragment",
-          "Intertrochanteric femur",
           "Acetabulum",
-          "Femoral shaft"
+          "Intertrochanteric femur",
+          "Midshaft femur",
+          "Subcapital femoral neck",
+          "Superior pubic ramus"
         ],
         "correctIndex": 1,
-        "explanation": "The fracture is intertrochanteric with a separate posteromedial lesser trochanter fragment. The head fragment, acetabulum, and shaft are not the primary injury."
+        "explanation": "The break runs between the trochanters, and the lesser trochanter has come off as its own piece on the medial side. The head is still seated in the socket and joined to the neck. The shaft below is whole.",
+        "distractors": [
+          {
+            "option": "Acetabulum",
+            "error": "Blames the socket for hip pain",
+            "why": "The socket outline is whole, and the head sits normally inside it."
+          },
+          {
+            "option": "Midshaft femur",
+            "error": "Follows the long medial piece down the shaft",
+            "why": "That piece comes from the lesser trochanter area. The shaft itself is whole."
+          },
+          {
+            "option": "Subcapital femoral neck",
+            "error": "Assumes a short, rotated leg means a neck fracture",
+            "why": "Both fractures shorten and rotate the leg. Here the head and neck are still joined."
+          },
+          {
+            "option": "Superior pubic ramus",
+            "error": "Expects a low-energy pelvic fracture",
+            "why": "A ramus fracture would not shorten and rotate the leg like this."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "AO/OTA 31-A1, stable",
-          "AO/OTA 31-A3, reverse oblique",
+          "AO/OTA 31-A1, stable pertrochanteric",
           "AO/OTA 31-A2, unstable multifragmentary",
-          "Garden IV femoral neck fracture"
+          "AO/OTA 31-A3, reverse oblique",
+          "AO/OTA 31-B, femoral neck",
+          "AO/OTA 31-C, femoral head"
         ],
-        "correctIndex": 2,
-        "explanation": "Multifragmentary pertrochanteric fracture with an incompetent lateral wall is AO/OTA 2018 31-A2. A1 has a competent lateral wall, A3 is reverse oblique, and Garden is for the femoral neck."
+        "correctIndex": 1,
+        "explanation": "There are more than two pieces, including a separate lesser trochanter, so the medial support is gone. The strip of lateral wall left beside the main line looks thin. The line still runs in the standard direction, from the greater trochanter down to the medial side. That is 31-A2. The 2018 edition uses a lateral wall of about 20.5 mm or less as the cutoff, but an emergency film gives only an estimate.",
+        "distractors": [
+          {
+            "option": "AO/OTA 31-A1, stable pertrochanteric",
+            "error": "Sees the usual line direction and stops",
+            "why": "A1 keeps a thick lateral wall. This one looks thin, and the medial support is gone."
+          },
+          {
+            "option": "AO/OTA 31-A3, reverse oblique",
+            "error": "Takes unstable to mean reverse oblique",
+            "why": "A3 breaks out through the lateral cortex. This line runs in the standard direction."
+          },
+          {
+            "option": "AO/OTA 31-B, femoral neck",
+            "error": "Uses the wrong region code",
+            "why": "31-B is the neck, inside the capsule. This break is between the trochanters."
+          },
+          {
+            "option": "AO/OTA 31-C, femoral head",
+            "error": "Uses the wrong region code",
+            "why": "31-C is the head. The head is whole and seated in the socket."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Cannulated screws, as for a femoral neck fracture",
-          "Hemiarthroplasty",
+          "Cannulated screw fixation within 24 to 48 hours",
+          "Cephalomedullary nail after 5 days of cardiac testing",
           "Cephalomedullary nail within 24 to 48 hours",
-          "Delay surgery 5 days for routine cardiac stress testing"
+          "Hemiarthroplasty within 24 to 48 hours",
+          "Skeletal traction until the apixaban has cleared"
         ],
         "correctIndex": 2,
-        "explanation": "Fix it within 24 to 48 hours, after rapid optimization. A nail is preferred here, not proven essential: pooled trials of unstable patterns found similar mortality with a nail or a sliding hip screw and disagree on whether nails fail less. What tips this case is the thin lateral wall, which predicts that the wall will break after a sliding hip screw used alone. Cannulated screws and hemiarthroplasty are femoral neck answers. The anticoagulant is managed in parallel, not by drifting past 48 hours."
+        "explanation": "Fix it within 24 to 48 hours, after rapid optimization. The AAOS guideline recommends a nail for unstable patterns. It is preferred here, not proven essential: pooled trials found similar mortality with a nail or a sliding hip screw, and they disagree on whether nails fail less. What tips this case is the thin lateral wall, which predicts that the wall will break after a sliding hip screw used alone. Manage the apixaban alongside surgery planning, and do not let it push surgery past 48 hours by default.",
+        "distractors": [
+          {
+            "option": "Cannulated screw fixation within 24 to 48 hours",
+            "error": "Uses the implant for a femoral neck fracture",
+            "why": "These screws suit some neck fractures. They cannot hold a multifragmentary break between the trochanters."
+          },
+          {
+            "option": "Cephalomedullary nail after 5 days of cardiac testing",
+            "error": "Turns optimization into delay",
+            "why": "She has no chest pain, fainting or ischemic ECG changes. Longer waits are linked to more deaths and pressure sores."
+          },
+          {
+            "option": "Hemiarthroplasty within 24 to 48 hours",
+            "error": "Imports femoral neck logic",
+            "why": "The head usually keeps its blood supply in this fracture, so fixation comes first."
+          },
+          {
+            "option": "Skeletal traction until the apixaban has cleared",
+            "error": "Treats the medication instead of the patient",
+            "why": "The fracture keeps bleeding while she lies in bed, and routine traction before surgery has no proven benefit."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -188,18 +373,21 @@
         "healing": "Prompt fixation, usually with a nail, then early mobilization and weight-bearing as tolerated.",
         "missRisk": "Judging stability by the lesser trochanter alone instead of the lateral wall."
       },
-      "pearl": "Ask two questions: is the posteromedial buttress there, and will the lateral wall hold?"
+      "pearl": "Ask two questions: is the posteromedial buttress there, and will the lateral wall hold?",
+      "attendingTip": "Write down two things before you leave the bedside: the time of her last apixaban tablet and when the next hemoglobin is due. The first number is just a baseline. The thigh can hide a lot of blood."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "AAOS hip fracture guideline",
+        "label": "AAOS 2021 guideline, management of hip fractures in older adults",
         "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
       },
       {
-        "label": "AO/OTA 2018 summary",
+        "label": "AO/OTA 31A classification, 2018 edition and lateral wall appraisal (PMID 36117839)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
       },
       {
@@ -213,24 +401,29 @@
       {
         "label": "Hsu et al 2013, lateral wall thickness and lateral wall fracture after a dynamic hip screw, retrospective study of 208 (PMID 23908432)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/23908432/"
+      },
+      {
+        "label": "Mavrogenis et al 2017, dual head screw nailing for trochanteric fractures, source of this film (PMID 29043967), CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5646173/"
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: hemoglobin test but no blood bank, no orthopedist, a private clinic 1 hour away operates on hips without blood on site, and the provincial hospital 4 hours away has both.",
+      "setting": "District hospital: hemoglobin test but no blood bank and no orthopedist. A private clinic 1 hour away operates on hips without blood on site. The provincial hospital 4 hours away has both surgeons and blood.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "She takes apixaban, and her hemoglobin has dropped since she arrived. Where does she go?",
+      "stem": "Four hours after the first test, her hemoglobin is 9.5 g/dL. Which of the following is the most appropriate next step in management?",
       "options": [
-        "The provincial hospital, which has both blood and surgeons",
-        "The nearer clinic, because the shorter trip matters most",
-        "Stay here 2 days for the apixaban to wear off, then transfer",
-        "Stay here in traction until her hemoglobin recovers by itself"
+        "Observation in this hospital overnight",
+        "Skin traction until hemoglobin recovers",
+        "Transfer in 2 days off apixaban",
+        "Transfer now to the farther hospital",
+        "Transfer now to the nearer clinic"
       ],
-      "correctIndex": 0,
-      "explanation": "An intertrochanteric fracture bleeds into the thigh before anyone operates, and none of it shows on a dressing. In one series, hemoglobin fell more before surgery in fractures outside the hip capsule than inside it, and about 1 in 5 of those patients were transfused before the operation. Her hemoglobin is already falling and she takes apixaban, so she may need blood before or during surgery. The destination must have it, even if the trip is longer. Holding her here 2 days drifts past the window when early surgery is linked to better survival, and traction treats neither the bleeding nor the fracture.",
+      "correctIndex": 3,
+      "explanation": "An intertrochanteric fracture bleeds into the thigh before anyone operates, and none of it shows on a dressing. In one series, hemoglobin fell more before surgery in fractures outside the hip capsule than inside it, and about 1 in 5 of those patients were transfused before the operation. She has lost almost 2 g/dL in 4 hours and takes apixaban, so she may need blood before or during surgery. The destination must have it, even if the trip is longer.",
       "fieldNotes": {
         "changes": "The destination is chosen by blood supply, not by distance. Check hemoglobin before she leaves and send the result and the time of her last apixaban dose with her.",
         "unchanged": "An unstable pattern still needs prompt fixation, and with a thin lateral wall a nail is preferred. The anticoagulant is managed alongside surgery rather than used as a reason to wait.",
@@ -258,8 +451,38 @@
           "pmid": "23056256",
           "doi": "10.1371/journal.pone.0046175"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Observation in this hospital overnight",
+          "error": "Watches the number instead of acting on it",
+          "why": "A second low result would find her in a hospital with no blood and no surgeon."
+        },
+        {
+          "option": "Skin traction until hemoglobin recovers",
+          "error": "Expects the bleeding to settle in bed",
+          "why": "Traction treats neither the bleeding nor the fracture."
+        },
+        {
+          "option": "Transfer in 2 days off apixaban",
+          "error": "Lets the medication set the clock",
+          "why": "She would spend those 2 days where nobody can replace blood, and lose the window linked to better survival."
+        },
+        {
+          "option": "Transfer now to the nearer clinic",
+          "error": "Chooses by distance",
+          "why": "It can operate but keeps no blood. Three hours saved on the road do not help if she bleeds in surgery."
+        }
       ]
-    }
+    },
+    "lengthTier": "extraction",
+    "keyInfo": [
+      "took her last apixaban tablet at 7 this morning",
+      "walks without help",
+      "the thigh is a little swollen",
+      "Hemoglobin is 11.4 g/dL",
+      "An ECG shows rate-controlled atrial fibrillation without ischemic changes"
+    ]
   },
   {
     "id": "hip-intertrochanteric-003",
@@ -267,15 +490,15 @@
     "fractureType": "intertrochanteric-hip",
     "classificationSystem": "AO/OTA 31-A",
     "difficulty": 3,
-    "history": "An 81-year-old woman falls in a residential facility and has severe left hip pain with a shortened, externally rotated leg. She cannot bear weight, pulses and sensation are intact, and the skin is closed. Radiographs show a fracture line from the medial cortex near the lesser trochanter running inferolaterally and exiting the lateral cortex below the vastus ridge, with subtrochanteric extension.",
+    "history": "An 81-year-old woman is brought to the emergency department 2 hours after falling beside her bed in a residential facility and landing on her left side. She did not hit her head. She walks with a frame, has osteoporosis and mild hearing loss, and takes no anticoagulants. Pulse is 92/min, respirations are 18/min, and blood pressure is 128/70 mm Hg. She has severe left hip pain and cannot bear weight. The left leg is short and externally rotated. The skin is closed, foot pulses are 2+, and sensation is intact. An AP left hip radiograph is shown.",
     "image": {
       "src": "/images/hip-203.webp",
-      "alt": "AP hip, reverse oblique intertrochanteric fracture exiting lateral cortex",
+      "alt": "AP left hip, displaced intertrochanteric fracture breaking through the lateral cortex",
       "views": [
         {
           "label": "AP",
           "src": "/images/hip-203.webp",
-          "alt": "AP hip, reverse oblique intertrochanteric fracture exiting lateral cortex",
+          "alt": "AP left hip, displaced intertrochanteric fracture breaking through the lateral cortex",
           "attributionId": "attr-0126"
         }
       ],
@@ -286,37 +509,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
+          "Acetabulum",
           "Intertrochanteric femur",
-          "Femoral neck, subcapital",
-          "Greater trochanter only",
-          "Iliac wing"
+          "Midshaft femur",
+          "Subcapital femoral neck",
+          "Superior pubic ramus"
         ],
-        "correctIndex": 0,
-        "explanation": "The reverse oblique line crosses the intertrochanteric region and exits the lateral cortex. It is not subcapital, isolated greater trochanter, or pelvic."
+        "correctIndex": 1,
+        "explanation": "The break crosses the area between the trochanters and comes out through the lateral cortex. The greater trochanter has stayed with the head and neck, and the shaft has separated below. The socket and the visible pubic ramus are whole.",
+        "distractors": [
+          {
+            "option": "Acetabulum",
+            "error": "Blames the socket for hip pain",
+            "why": "The head still sits in a whole socket."
+          },
+          {
+            "option": "Midshaft femur",
+            "error": "Follows the displaced shaft instead of the break",
+            "why": "The shaft has moved, but the break is at its top end, between the trochanters."
+          },
+          {
+            "option": "Subcapital femoral neck",
+            "error": "Assumes a short, rotated leg means a neck fracture",
+            "why": "The head and neck are still joined to the greater trochanter."
+          },
+          {
+            "option": "Superior pubic ramus",
+            "error": "Expects a low-energy pelvic fracture",
+            "why": "The superior ramus can be followed on this film, and it is whole."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "AO/OTA 31-A1, stable",
-          "AO/OTA 31-A2, multifragmentary",
-          "Garden II femoral neck fracture",
-          "AO/OTA 31-A3, reverse oblique"
+          "AO/OTA 31-A1, stable pertrochanteric",
+          "AO/OTA 31-A2, unstable multifragmentary",
+          "AO/OTA 31-A3, reverse oblique",
+          "AO/OTA 31-B, femoral neck",
+          "AO/OTA 31-C, femoral head"
         ],
-        "correctIndex": 3,
-        "explanation": "Reverse obliquity with lateral cortical exit and subtrochanteric extension is AO/OTA 31-A3. A1 and A2 have standard obliquity, and Garden classifies the femoral neck."
+        "correctIndex": 2,
+        "explanation": "Trace the lateral cortex down from the greater trochanter: it is broken. The line starts higher on the medial side and comes out lower on the lateral side, the reverse of the usual direction. A fracture that breaks the lateral cortex this way is 31-A3. In A1 and A2 the line starts at the greater trochanter and runs down to the medial side.",
+        "distractors": [
+          {
+            "option": "AO/OTA 31-A1, stable pertrochanteric",
+            "error": "Names the region and skips the direction",
+            "why": "A1 keeps the lateral wall. Here the fracture breaks through it."
+          },
+          {
+            "option": "AO/OTA 31-A2, unstable multifragmentary",
+            "error": "Calls every displaced fracture A2",
+            "why": "In A2 the wall is thin but the main line does not cross it. Here it does."
+          },
+          {
+            "option": "AO/OTA 31-B, femoral neck",
+            "error": "Uses the wrong region code",
+            "why": "31-B is the neck. The neck is still joined to the greater trochanter here."
+          },
+          {
+            "option": "AO/OTA 31-C, femoral head",
+            "error": "Uses the wrong region code",
+            "why": "31-C is the head. The head is whole and seated in the socket."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Sliding hip screw",
+          "Cannulated screw fixation",
           "Cephalomedullary nail",
-          "Three cannulated screws",
-          "Hemiarthroplasty"
+          "Hemiarthroplasty",
+          "Skeletal traction",
+          "Sliding hip screw"
         ],
         "correctIndex": 1,
-        "explanation": "A sliding hip screw slides parallel to a reverse oblique fracture and cannot resist shaft medialization, so a cephalomedullary nail is used, often a long one to span the subtrochanteric extension. Cannulated screws and hemiarthroplasty are femoral neck answers."
+        "explanation": "A sliding hip screw works by letting the fracture slide together. In a reverse oblique fracture the line runs nearly parallel to the screw, so sliding lets the shaft drift inward instead. A nail inside the canal blocks that drift, and the AAOS guideline recommends one for this pattern. In an older series, 95-degree fixed-angle plates also failed less than sliding hip screws, so the key point is to avoid the sliding screw. A long nail is often chosen.",
+        "distractors": [
+          {
+            "option": "Cannulated screw fixation",
+            "error": "Uses the implant for a femoral neck fracture",
+            "why": "These screws hold some neck fractures. They cannot hold the shaft against the pull of the thigh muscles."
+          },
+          {
+            "option": "Hemiarthroplasty",
+            "error": "Imports femoral neck logic",
+            "why": "The head usually keeps its blood supply here, and a standard stem would not fix the broken lateral wall."
+          },
+          {
+            "option": "Skeletal traction",
+            "error": "Avoids surgery because of age",
+            "why": "Weeks in bed are more dangerous for her than an operation."
+          },
+          {
+            "option": "Sliding hip screw",
+            "error": "Repeats what works for 31-A1",
+            "why": "In this pattern the screw lets the shaft slide inward. In one series, 9 of 16 failed."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -328,39 +620,55 @@
         "healing": "Nail fixation and early weight-bearing as tolerated.",
         "missRisk": "Choosing a sliding hip screw because it worked for stable patterns."
       },
-      "pearl": "Standard obliquity impacts. Reverse obliquity shears and medializes. Nail it."
+      "pearl": "Standard obliquity impacts. Reverse obliquity shears and medializes. Nail it.",
+      "attendingTip": "Before you say hip screw, run your finger down the lateral cortex on the film. If the fracture crosses it, a sliding screw has nothing to slide against. Ask whether there is a nail in the building."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "AAOS hip fracture guideline",
+        "label": "AAOS 2021 guideline, management of hip fractures in older adults",
         "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
       },
       {
         "label": "StatPearls intertrochanteric fracture",
         "url": "https://www.statpearls.com/articlelibrary/viewarticle/22891/"
+      },
+      {
+        "label": "Haidukewych, Israel and Berry 2001, reverse obliquity fractures of the intertrochanteric region, J Bone Joint Surg Am 83(5):643-50, retrospective series of 47 fixed hips (PMID 11379732)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11379732/"
+      },
+      {
+        "label": "AO/OTA 31A classification, 2018 edition and lateral wall appraisal (PMID 36117839)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
+      },
+      {
+        "label": "Mavrogenis et al 2017, dual head screw nailing for trochanteric fractures, source of this film (PMID 29043967), CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5646173/"
       }
     ],
     "fieldVariant": {
-      "setting": "Regional hospital: X-ray and an orthopedist, but only sliding hip screws in stock, and the center with cephalomedullary nails is 6 hours away.",
+      "setting": "Regional hospital: X-ray and an orthopedist, with sliding hip screws, cannulated screws and hemiarthroplasty implants in stock but no nails. The center with cephalomedullary nails is 6 hours away.",
       "constraints": [
         "limited-supplies",
         "transfer-delay"
       ],
-      "stem": "The surgeon here offers a sliding hip screw tomorrow instead of a 6-hour trip for a nail. What do you advise?",
+      "stem": "The surgeon here offers a sliding hip screw tomorrow. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Make the 6-hour trip; this fracture line defeats the screw",
-        "Take the screw tomorrow, since any fixation beats a long trip",
-        "Cannulated screws here, which suit an older woman's bone",
-        "Traction at her facility until a nail can be shipped in"
+        "Cannulated screws here tomorrow",
+        "Hemiarthroplasty here tomorrow",
+        "Sliding hip screw here tomorrow",
+        "Traction here until a nail is shipped in",
+        "Transfer today for a nail"
       ],
-      "correctIndex": 0,
-      "explanation": "In a reverse oblique fracture the line runs the same way the sliding screw slides, so the screw lets the shaft drift inward instead of compressing the fracture: in the classic Mayo Clinic series, 9 of 16 sliding hip screws in this pattern failed to heal or lost fixation. A nail inside the canal resists that drift, which is why the implant decides the destination. A 6-hour trip delays surgery by hours, not days, and keeps her inside the window when early surgery is linked to better survival. Cannulated screws are a femoral neck implant, and traction leaves an 81-year-old in bed for weeks.",
+      "correctIndex": 4,
+      "explanation": "In a reverse oblique fracture the line runs nearly the same way the sliding screw slides, so the screw lets the shaft drift inward instead of compressing the fracture. In the classic Mayo Clinic series, 9 of 16 sliding hip screws in this pattern failed to heal or lost fixation. A nail inside the canal resists that drift, so the implant decides the destination. A 6-hour trip delays surgery by hours, not days, and can keep her inside the window when early surgery is linked to better survival.",
       "fieldNotes": {
         "changes": "The right implant is the scarce resource, so it decides where she goes. A few more hours on the road beats an operation built to fail.",
-        "unchanged": "A reverse oblique intertrochanteric fracture is nailed, usually with a long nail spanning the subtrochanteric extension.",
+        "unchanged": "A reverse oblique intertrochanteric fracture is nailed, often with a long nail.",
         "evidence": "In a Mayo Clinic series of reverse oblique fractures, 9 of 16 sliding hip screws failed against 5 of 25 fixed-angle plates. Only 6 were nailed, too few to compare, so the case for the nail rests on later cohorts such as 193 nailed 31-A3 fractures with 86% uneventful healing.",
         "evidenceSource": 0,
         "transferTrigger": "Do not send her without pain control and pressure care. A new pressure sore, confusion or breathlessness on the way means the delay is already harming her: call ahead so theatre is ready when she arrives."
@@ -391,7 +699,36 @@
           "pmid": "23056256",
           "doi": "10.1371/journal.pone.0046175"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Cannulated screws here tomorrow",
+          "error": "Uses the implant that is on the shelf",
+          "why": "These are for femoral neck fractures and cannot hold this pattern."
+        },
+        {
+          "option": "Hemiarthroplasty here tomorrow",
+          "error": "Uses the implant that is on the shelf",
+          "why": "Replacing the head leaves the broken lateral wall and shaft unfixed."
+        },
+        {
+          "option": "Sliding hip screw here tomorrow",
+          "error": "Puts speed ahead of the right implant",
+          "why": "An operation likely to fail can mean a second one. The trip costs hours."
+        },
+        {
+          "option": "Traction here until a nail is shipped in",
+          "error": "Moves the implant instead of the patient",
+          "why": "Shipping has no fixed date, and she would wait in bed."
+        }
       ]
-    }
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "falling beside her bed",
+      "takes no anticoagulants",
+      "cannot bear weight",
+      "The left leg is short and externally rotated"
+    ]
   }
 ]
