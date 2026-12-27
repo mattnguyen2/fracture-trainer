@@ -29,7 +29,7 @@
         {
           "node": "meds",
           "label": "Ask about her medicines",
-          "text": "Takes none."
+          "text": "Takes none. No known drug allergies."
         },
         {
           "node": "exam",

@@ -33,7 +33,7 @@
         {
           "node": "meds",
           "label": "Ask about her medicines",
-          "text": "Takes no blood thinners."
+          "text": "Takes no blood thinners. No known drug allergies."
         },
         {
           "node": "exam",
