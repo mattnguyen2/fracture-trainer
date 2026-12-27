@@ -8,15 +8,12 @@
       "type": "presentation",
       "tier": "health-post",
       "tierLine": "Health post: a nurse, slings and bandages, oral pain relief, a pulse oximeter and a phone. No X-ray. The district hospital is 90 minutes away by bus.",
-      "headline": "A 39-year-old carpenter went over her handlebars and landed on her right shoulder. She is holding her arm against her chest, and there is a lump over her collarbone.",
+      "headline": "A 39-year-old woman, a carpenter, comes to the health post 2 hours after going over her handlebars and landing on her right shoulder. She is holding her arm against her chest, and there is a lump over her collarbone.",
       "facts": [
         {
-          "label": "Age",
-          "text": "39, right-handed"
-        },
-        {
-          "label": "Mechanism",
-          "text": "Bicycle crash, landed on the right shoulder"
+          "node": "abcs",
+          "label": "Airway, breathing, circulation",
+          "text": "Talking comfortably, equal breath sounds. Respirations 14/min, oxygen saturation 98% on room air, pulse 82/min, blood pressure 126/74 mm Hg."
         },
         {
           "label": "Transfer",
@@ -25,24 +22,29 @@
       ],
       "examine": [
         {
-          "label": "Look at the skin over the lump",
-          "text": "Bruised but closed. It moves freely and is not stretched white over the bone."
+          "node": "pmh",
+          "label": "Ask about her health and work",
+          "text": "Healthy, right-handed. Paid by the day, and all of her work is overhead or lifting."
         },
         {
-          "label": "Check the arm and hand",
-          "text": "Radial pulse 2+, normal feeling, full hand and wrist movement."
+          "node": "meds",
+          "label": "Ask about her medicines",
+          "text": "Takes none."
         },
         {
-          "label": "Check her breathing",
-          "text": "Comfortable, equal breath sounds, oxygen saturation 98% on room air."
-        },
-        {
+          "node": "exam",
           "label": "Ask about head and neck",
           "text": "Wore a helmet, did not black out, no neck pain."
         },
         {
-          "label": "Ask about work",
-          "text": "Paid by the day, and all of it is overhead or lifting."
+          "node": "exam",
+          "label": "Look at the skin over the lump",
+          "text": "Bruised but closed. It moves freely and is not stretched white over the bone."
+        },
+        {
+          "node": "neurovascular",
+          "label": "Check the arm and hand",
+          "text": "Radial pulse 2+, normal sensation, full hand and wrist movement."
         }
       ]
     },
@@ -50,7 +52,8 @@
       "type": "gate",
       "tier": "health-post",
       "question": {
-        "prompt": "The middle of her collarbone is clearly broken. What do you do here?",
+        "stem": "The middle of her collarbone is clearly broken.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Sling, ibuprofen, and a trip for a film in the next few days",
@@ -116,7 +119,8 @@
       "track": "standard",
       "tierLine": "Standard clinical: fracture clinic with a shoulder surgeon, where plates are in stock and covered.",
       "question": {
-        "prompt": "The fragments have lost contact and overlap. She asks what you would do. What is the right next step?",
+        "stem": "The fragments have lost contact and overlap. She asks what you would do.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Lay out plate and sling with the odds of each, and decide with her",
@@ -174,6 +178,7 @@
       "tierLine": "District hospital: X-ray and slings, no orthopedist. The regional hospital can plate it, but that is a day's travel and the family must buy the plate. She is paid by the day.",
       "question": {
         "prompt": "Same film, different story. Her father is ready to borrow money for the plate tomorrow. What do you advise?",
+        "conversational": true,
         "options": [
           {
             "text": "Stay in the sling, get checked with films, and buy a plate later only if it fails to heal",

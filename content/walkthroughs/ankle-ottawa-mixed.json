@@ -8,27 +8,37 @@
       "type": "presentation",
       "tier": "standard",
       "tierLine": "Standard clinical: urgent care clinic with X-ray on site, walking boots in stock, fracture clinic follow-up by referral.",
-      "headline": "A 26-year-old woman rolled her left ankle inward while running 4 hours ago. She limps in with lateral ankle pain and swelling.",
+      "headline": "A 26-year-old woman comes to an urgent care clinic 4 hours after rolling her left ankle inward while running on uneven ground. She limps in with lateral ankle pain and swelling.",
       "facts": [
         {
-          "label": "Mechanism",
-          "text": "Inversion while running on uneven ground"
+          "node": "pmh",
+          "label": "Past history",
+          "text": "Healthy. No earlier injury to this ankle."
         },
         {
+          "node": "meds",
+          "label": "Medicines",
+          "text": "No regular medicines, no allergies."
+        },
+        {
+          "node": "exam",
           "label": "Exam",
           "text": "Lateral swelling. Tender at the tip of the lateral malleolus. Medial ankle nontender, no bruising. Skin closed."
         },
         {
+          "node": "exam",
           "label": "Weight-bearing",
           "text": "Took four steps with a limp at the scene and again in the room."
         },
         {
-          "label": "Neurovascular",
-          "text": "Dorsalis pedis pulse 2+, sensation intact."
-        },
-        {
+          "node": "exam",
           "label": "Proximal fibula",
           "text": "Not tender."
+        },
+        {
+          "node": "neurovascular",
+          "label": "Neurovascular",
+          "text": "Dorsalis pedis pulse 2+, sensation intact."
         }
       ]
     },
@@ -36,31 +46,32 @@
       "type": "gate",
       "tier": "standard",
       "question": {
-        "prompt": "Before any film: does she need an ankle X-ray?",
+        "stem": "No film has been taken yet.",
+        "prompt": "Which of the following is the most appropriate next step in diagnosis?",
         "options": [
           {
-            "text": "Yes: a tender malleolar tip makes the Ottawa ankle rule positive",
+            "text": "Ankle X-ray now, for the tender malleolar tip",
             "why": "The rule calls for films with malleolar pain plus bone tenderness at the posterior edge (lowest 6 cm) or tip of either malleolus, or inability to take four steps both right after the injury and when examined. One positive item is enough, and her tip tenderness is one.",
             "requires": [
               "xray"
             ]
           },
           {
-            "text": "No: she took four steps, so the rule is negative",
+            "text": "No film, because she took four steps",
             "why": "Walking only clears her if she is also nontender over the malleoli. Bone tenderness alone makes the rule positive.",
             "requires": [
               "analgesia"
             ]
           },
           {
-            "text": "No: there is no deformity, so there is no fracture",
+            "text": "No film, because there is no deformity",
             "why": "Deformity and swelling are not part of the rule. Plenty of fractures, Weber A included, come without deformity.",
             "requires": [
               "analgesia"
             ]
           },
           {
-            "text": "Not yet: treat it as a sprain and film only if the pain lasts 2 weeks",
+            "text": "Sprain care now, with a film if the pain lasts 2 weeks",
             "why": "A positive rule means film now. Waiting 2 weeks means walking on a fracture nobody has seen.",
             "requires": [
               "splint"
@@ -99,7 +110,8 @@
       "tier": "standard",
       "track": "standard",
       "question": {
-        "prompt": "Isolated fibular fracture below the joint line, mortise congruent, medial side quiet. What is the plan?",
+        "stem": "Isolated fibular fracture below the joint line, mortise congruent, medial side quiet.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Walking boot, weight as tolerated, and clinic follow-up",
@@ -159,7 +171,8 @@
         "opioid"
       ],
       "question": {
-        "prompt": "Same film, different story. The district hospital read it as an isolated Weber A with a congruent mortise and sent her home. The next day she is back at the commune health station. What now?",
+        "stem": "Same film, different story. The district hospital read it as an isolated Weber A with a congruent mortise and sent her home. The next day she is back at the commune health station.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Treat it here: a splint she can walk in, a topical NSAID, and local review",

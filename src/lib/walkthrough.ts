@@ -135,7 +135,12 @@ export interface WOption {
 }
 
 export interface WQuestion {
+  /** What has just happened, shown above the prompt. */
+  stem?: string;
+  /** An approved lead-in (APPROVED_LEAD_INS), unless conversational. */
   prompt: string;
+  /** The patient or family asks for advice, so the prompt keeps its own words. */
+  conversational?: boolean;
   options: WOption[];
   /** Index into options in authored order (shuffled at runtime). */
   correctIndex: number;
@@ -144,7 +149,13 @@ export interface WQuestion {
   claims: Claim[];
 }
 
+/** Presentation nodes in Step 2 order (specs/walkthrough.md). */
+export const FACT_NODES = ["abcs", "pmh", "meds", "exam", "neurovascular"] as const;
+export type FactNode = (typeof FACT_NODES)[number];
+
 export interface Fact {
+  /** Left out for facts that are not a node, like the transfer distance. */
+  node?: FactNode;
   label: string;
   text: string;
 }
@@ -166,6 +177,7 @@ export type Step =
       tierLine: string;
       /** Modeled capabilities this place has; the tierLine must say so (MODELED_CAPABILITIES). */
       stipulates?: Capability[];
+      /** The preceptor's opening: age, sex, setting, timing, mechanism. */
       headline: string;
       /** Shown at once (rich presentations carry many). */
       facts: Fact[];
@@ -436,7 +448,7 @@ export function walkthroughStrings(w: Walkthrough): string[] {
     if (s.type === "presentation") out.push(s.tierLine, s.headline, ...[...s.facts, ...(s.examine ?? [])].flatMap((f) => [f.label, f.text]));
     if (s.type === "gate" || s.type === "manage" || s.type === "hardStop") {
       const q = s.question;
-      out.push(q.prompt, q.explanation, ...q.options.flatMap((o) => [o.text, o.why]), ...q.claims.map((c) => c.text));
+      out.push(q.stem ?? "", q.prompt, q.explanation, ...q.options.flatMap((o) => [o.text, o.why]), ...q.claims.map((c) => c.text));
     }
     if (s.type === "manage" && s.tierLine) out.push(s.tierLine);
     if (s.type === "hardStop") out.push(s.fail.title, s.fail.detail);

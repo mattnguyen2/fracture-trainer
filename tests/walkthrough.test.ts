@@ -35,6 +35,7 @@ import {
   type WFlowState,
   type Walkthrough,
 } from "@/lib/walkthrough";
+import { walkthroughCoverage } from "@/lib/validateCases";
 import { GET as swScript } from "@/app/sw.js/route";
 
 const cases = loadCases();
@@ -479,5 +480,47 @@ describe("offline", () => {
       expect(script).toContain(JSON.stringify(walkthroughHref(w.id)).slice(1, -1));
       for (const f of filmsFor(caseMap.get(w.caseId)!)) expect(script).toContain(f.src);
     }
+  });
+});
+
+describe("Step 2 format", () => {
+  const coverage = (w: any) => walkthroughCoverage(w as Walkthrough, caseMap.get(w.caseId)!);
+  const pres = (w: any) => w.steps[0];
+
+  it("coverage report: every walkthrough passes", () => {
+    const rows = walks.map(coverage);
+    const mark = (ok: boolean) => (ok ? "yes" : "no").padEnd(6);
+    console.info([
+      `${"Walkthrough Step 2 coverage".padEnd(32)}prec. abcs  pmh   meds  exam  n/v   lead-ins  talk  5 opts`,
+      ...rows.map((r) => {
+        const abcs = r.trauma || r.nodes.abcs ? mark(r.nodes.abcs) : "n/a".padEnd(6);
+        const { pmh, meds, exam, neurovascular } = r.nodes;
+        return `${r.id.padEnd(32)}${mark(r.preceptor)}${abcs}${[pmh, meds, exam, neurovascular].map(mark).join("")}${`${r.leadIns}/${r.questions}`.padEnd(10)}${String(r.conversational).padEnd(6)}${r.fiveOptions}/${r.questions}`;
+      }),
+    ].join("\n"));
+    expect(rows.flatMap((r) => r.errors)).toEqual([]);
+  });
+
+  it("ABCs come first in every walkthrough on a trauma case", () => {
+    const trauma = walks.filter((w) => caseMap.get(w.caseId)!.tags.includes("trauma"));
+    expect(trauma.length).toBeGreaterThan(0);
+    for (const w of trauma) expect(pres(w).facts[0].node, w.id).toBe("abcs");
+  });
+
+  const BREAKS: [string, (w: any) => void][] = [
+    ["preceptor", (w) => (pres(w).headline = "He fell off a skateboard.")],
+    ["node-missing", (w) => (pres(w).examine = pres(w).examine.filter((f: any) => f.node !== "meds"))],
+    ["node-missing", (w) => pres(w).facts.shift()],
+    ["node-order", (w) => pres(w).examine.reverse()],
+    ["abcs-first", (w) => pres(w).facts.reverse()],
+    ["abcs-vitals", (w) => (pres(w).facts[0].text = "Vitals normal.")],
+    ["neurovascular", (w) => (pres(w).examine.at(-1).text = "Fingers move.")],
+    ["lead-in", (w) => (w.steps[1].question.prompt = "What now?")],
+    ["lead-in", (w) => (w.steps[1].question.conversational = true)],
+  ];
+  it.each(BREAKS)("%s is caught", (rule, fn) => {
+    const w = clone(gustilo);
+    fn(w);
+    expect(coverage(w).errors.join("\n")).toContain(`[${rule}]`);
   });
 });

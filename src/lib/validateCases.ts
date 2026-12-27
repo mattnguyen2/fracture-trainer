@@ -7,6 +7,7 @@ import { FILM_ERRORS, PLAN_ERRORS, type ErrorCategory } from "./errors";
 import type { Case, Question } from "./types";
 import { filmsFor, shippedAttributionIds } from "./films";
 import { cosmeticReasons, variantStrings } from "./field";
+import { FACT_NODES, type FactNode, type Walkthrough } from "./walkthrough";
 
 export interface PackFile {
   /** File name without extension, e.g. "ankle-weber". */
@@ -336,13 +337,17 @@ function step2Schema(base: object): object {
   return s;
 }
 
-export const LEAD_INS: readonly string[] = [
-  // The five approved for new questions (specs/case-template.md section 3).
+/** The five approved for new questions (specs/case-template.md section 3). */
+export const APPROVED_LEAD_INS: readonly string[] = [
   "Which of the following is the most appropriate next step in management?",
   "Which of the following is the most likely diagnosis?",
   "Which of the following is the most appropriate next step in diagnosis?",
   "Which of the following is the strongest risk factor for this injury?",
   "Which of the following laboratory findings is most likely in this patient?",
+];
+
+export const LEAD_INS: readonly string[] = [
+  ...APPROVED_LEAD_INS,
   // Already used by cases in content/. Do not add wording here without approval.
   "Which structure is fractured?",
   "Which structure is injured?",
@@ -526,4 +531,64 @@ export function step2Findings(name: string, pack: Case[]): Step2Finding[] {
 /** Step 2 findings for every readable pack. Report only: validatePacks does the blocking. */
 export function step2Report(packs: PackFile[]): Step2Finding[] {
   return packs.flatMap((p) => (Array.isArray(p.data) ? step2Findings(p.name, p.data as Case[]) : []));
+}
+
+// Walkthrough Step 2 rules (specs/walkthrough.md). Here, not in walkthrough.ts, because that file ships to the browser.
+
+export interface WalkthroughCoverage {
+  id: string;
+  /** The headline opens like a Step 2 vignette. */
+  preceptor: boolean;
+  nodes: Record<FactNode, boolean>;
+  /** The linked case is tagged trauma, so the ABCs node is required. */
+  trauma: boolean;
+  questions: number;
+  leadIns: number;
+  conversational: number;
+  /** Reported only: walkthroughs may offer 3 or more options. */
+  fiveOptions: number;
+  /** Empty means every blocking rule passes. */
+  errors: string[];
+}
+
+export function walkthroughCoverage(w: Walkthrough, c: Case): WalkthroughCoverage {
+  const errors: string[] = [];
+  const add = (rule: string, message: string) => errors.push(`${w.id}: [${rule}] ${message}`);
+  const pres = w.steps.find((s) => s.type === "presentation");
+  const headline = pres?.headline ?? "";
+  const lists = [pres?.facts ?? [], pres?.examine ?? []];
+  const textOf = (n: FactNode) => lists.flat().filter((f) => f.node === n && f.text.trim()).map((f) => f.text).join(" ");
+  const nodes = Object.fromEntries(FACT_NODES.map((n) => [n, textOf(n) !== ""])) as Record<FactNode, boolean>;
+  const trauma = c.tags.includes(STEP2_TAGS.trauma);
+
+  const opener: [string, RegExp][] = [["age and sex first", OPENER], ["a time since injury", TIMELINE], ["the care setting", SETTING]];
+  const missing = opener.filter(([, re]) => !re.test(headline)).map(([name]) => name);
+  if (missing.length) add("preceptor", `the headline needs ${missing.join(", ")}`);
+
+  for (const n of FACT_NODES) if (!nodes[n] && (n !== "abcs" || trauma)) add("node-missing", `no ${n} node in the presentation`);
+  for (const list of lists) {
+    const order = list.flatMap((f) => (f.node ? [FACT_NODES.indexOf(f.node)] : []));
+    if (order.some((n, i) => i > 0 && n < order[i - 1])) add("node-order", `nodes must run ${FACT_NODES.join(", ")}`);
+  }
+  if (nodes.abcs) {
+    if (pres?.facts[0]?.node !== "abcs") add("abcs-first", "the ABCs node must be the first fact, shown without a tap");
+    const absent = VITALS.filter(([, re]) => !re.test(textOf("abcs"))).map(([v]) => v);
+    if (absent.length) add("abcs-vitals", `the ABCs node needs numbers; missing ${absent.join(", ")}`);
+  }
+  const nv = textOf("neurovascular");
+  if (nodes.neurovascular && !(PERFUSION.test(nv) && SENSATION.test(nv))) add("neurovascular", "the node must state perfusion and sensation");
+
+  const questions = w.steps.flatMap((s) => ("question" in s ? [s.question] : []));
+  for (const q of questions) {
+    if (APPROVED_LEAD_INS.includes(q.prompt) === Boolean(q.conversational)) {
+      add("lead-in", q.conversational ? "an approved lead-in is marked conversational" : `"${q.prompt}" is not one of the five approved lead-ins`);
+    }
+  }
+  return {
+    id: w.id, preceptor: missing.length === 0, nodes, trauma, errors,
+    questions: questions.length,
+    leadIns: questions.filter((q) => APPROVED_LEAD_INS.includes(q.prompt)).length,
+    conversational: questions.filter((q) => q.conversational).length,
+    fiveOptions: questions.filter((q) => q.options.length === 5).length,
+  };
 }

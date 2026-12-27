@@ -11,15 +11,12 @@
       "stipulates": [
         "parenteral-antibiotics"
       ],
-      "headline": "A 16-year-old boy is helped in after falling from a skateboard onto concrete. His forearm is bent and a small wound on the inner forearm is oozing blood.",
+      "headline": "A 16-year-old boy is brought to the health post 1 hour after falling from a skateboard onto concrete. His forearm is bent, and a small wound on the inner forearm is oozing blood.",
       "facts": [
         {
-          "label": "Age",
-          "text": "16"
-        },
-        {
-          "label": "Mechanism",
-          "text": "Fall from a skateboard onto concrete"
+          "node": "abcs",
+          "label": "Airway, breathing, circulation",
+          "text": "Talking, did not hit his head. Respirations 18/min, pulse 96/min, blood pressure 118/72 mm Hg."
         },
         {
           "label": "Transfer",
@@ -28,20 +25,24 @@
       ],
       "examine": [
         {
+          "node": "pmh",
+          "label": "Ask about his health and tetanus",
+          "text": "Healthy. His vaccination card shows the last tetanus booster 7 years ago."
+        },
+        {
+          "node": "meds",
+          "label": "Ask about medicines and allergies",
+          "text": "No regular medicines. No known drug allergies."
+        },
+        {
+          "node": "exam",
           "label": "Look at the wound",
           "text": "A 0.7 cm clean puncture over the inner distal forearm, right over the deformity. Bleeding is minor and stops with pressure."
         },
         {
+          "node": "neurovascular",
           "label": "Check the hand",
           "text": "Radial pulse present, fingers pink, sensation and finger movement normal. The forearm is soft."
-        },
-        {
-          "label": "Ask about tetanus",
-          "text": "His vaccination card shows the last tetanus booster 7 years ago."
-        },
-        {
-          "label": "Ask about allergies",
-          "text": "No known drug allergies."
         }
       ]
     },
@@ -49,7 +50,8 @@
       "type": "gate",
       "tier": "health-post",
       "question": {
-        "prompt": "Before anything else is decided, what do you give and do here?",
+        "stem": "Nothing has been given or done yet.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "IV cefazolin and a tetanus booster now, one wound photo, saline dressing, splint",
@@ -106,7 +108,8 @@
       "tier": "health-post",
       "track": "field",
       "question": {
-        "prompt": "The dressing and splint are on. His parents ask if he can wait for next week's clinic, because the trip costs a week of wages. What is the plan?",
+        "stem": "The dressing and splint are on. His parents ask if he can wait for next week's clinic, because the trip costs a week of wages.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Transfer today for debridement in an operating room, splint left on",
@@ -152,7 +155,8 @@
       "type": "hardStop",
       "tier": "health-post",
       "question": {
-        "prompt": "Two hours into the drive he says the forearm pain is much worse, and straightening his fingers makes him cry out. The splint feels tight. What now?",
+        "stem": "Two hours into the drive he says the forearm pain is much worse, and straightening his fingers makes him cry out. The splint feels tight.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Open the dressing and splint to skin, keep driving, and phone ahead",

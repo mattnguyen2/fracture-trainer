@@ -11,35 +11,41 @@
       "stipulates": [
         "traction"
       ],
-      "headline": "A 65-year-old woman tripped in her kitchen 3 hours ago. She cannot stand, and her right leg is short and turned outward.",
+      "headline": "A 65-year-old woman is brought to the district hospital 3 hours after tripping in her kitchen. She cannot stand, and her right leg is short and turned outward.",
       "facts": [
         {
-          "label": "Vitals",
-          "text": "Heart rate 88, blood pressure 132/76, oxygen saturation 96% on room air"
+          "node": "abcs",
+          "label": "Airway, breathing, circulation",
+          "text": "Alert and talking. Respirations 16/min, oxygen saturation 96% on room air, pulse 88/min and irregular, blood pressure 132/76 mm Hg."
         },
         {
+          "node": "pmh",
+          "label": "Past history",
+          "text": "Atrial fibrillation, hypertension and hypothyroidism. Broke her left wrist in a fall 6 years ago. Walked without help and did her own shopping."
+        },
+        {
+          "node": "meds",
+          "label": "Medicines",
+          "text": "Apixaban, last tablet at 7 this morning. Amlodipine and levothyroxine."
+        },
+        {
+          "node": "exam",
           "label": "Head",
           "text": "Did not hit her head. Alert, no headache, no neck pain."
         },
         {
+          "node": "exam",
           "label": "Leg",
           "text": "Right leg shortened and externally rotated. Thigh a little swollen. Skin closed."
         },
         {
+          "node": "neurovascular",
           "label": "Neurovascular",
           "text": "Foot pulses and sensation intact."
         },
         {
-          "label": "Medicines",
-          "text": "Apixaban for atrial fibrillation. Last tablet at 7 this morning."
-        },
-        {
           "label": "Blood tests",
           "text": "Hemoglobin 11.4 g/dL. Kidney function normal."
-        },
-        {
-          "label": "Before the fall",
-          "text": "Walked without help, did her own shopping."
         }
       ]
     },
@@ -47,7 +53,8 @@
       "type": "gate",
       "tier": "district",
       "question": {
-        "prompt": "Films are being set up. What is the right first care?",
+        "stem": "Films are being set up.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Paracetamol, small opioid doses, and a repeat hemoglobin later",
@@ -122,7 +129,8 @@
       "track": "standard",
       "tierLine": "Standard clinical: hospital with a blood bank, orthopedic and anesthesia teams, and nails and screws in stock.",
       "question": {
-        "prompt": "The pattern is unstable, she is on apixaban, and her hemoglobin is falling. What is the plan?",
+        "stem": "The pattern is unstable, she is on apixaban, and her hemoglobin is falling.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Nail it within 24 to 48 hours, with blood ready and the apixaban managed alongside",
@@ -183,17 +191,18 @@
       "track": "field",
       "tierLine": "District hospital: no blood bank and no orthopedist. A private clinic 1 hour away operates on hips but keeps no blood. The provincial hospital, 4 hours away, has surgeons and a blood bank.",
       "question": {
-        "prompt": "Her family has a car waiting and prefers the clinic, because it is closer. Where should she go?",
+        "stem": "Her family has a car waiting and prefers the clinic, because it is closer.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
-            "text": "The provincial hospital, because it has blood",
+            "text": "Transfer to the provincial hospital, because it has blood",
             "why": "Her count fell almost 2 g/dL before anyone made an incision. She needs surgery somewhere that can replace what she loses. Send the results and the time of her last apixaban with her.",
             "requires": [
               "transfer"
             ]
           },
           {
-            "text": "The clinic an hour away, because the shorter trip is safer",
+            "text": "Transfer to the clinic an hour away, because the shorter trip is safer",
             "why": "Three hours saved on the road mean little if she bleeds in an operating room without blood.",
             "requires": [
               "transfer"

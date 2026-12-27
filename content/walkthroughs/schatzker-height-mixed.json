@@ -8,35 +8,47 @@
       "type": "presentation",
       "tier": "standard",
       "tierLine": "Standard clinical: trauma hospital with X-ray, CT, an operating room and an orthopedic surgeon on call tonight.",
-      "headline": "A 62-year-old man fell about 3 meters from scaffolding and landed on both feet. He is brought in by ambulance with a hugely swollen right knee.",
+      "headline": "A 62-year-old man is brought to the trauma hospital by ambulance 10 hours after falling about 3 meters from scaffolding and landing on both feet. His right knee is hugely swollen.",
       "facts": [
         {
-          "label": "Vitals",
-          "text": "Heart rate 102, blood pressure 138/82, breathing rate 18, oxygen saturation 97% on room air"
+          "node": "abcs",
+          "label": "Airway, breathing, circulation",
+          "text": "Alert and talking. Respirations 18/min, oxygen saturation 97% on room air, pulse 102/min, blood pressure 138/82 mm Hg."
         },
         {
+          "node": "pmh",
+          "label": "Past history",
+          "text": "No known medical problems. Tetanus up to date."
+        },
+        {
+          "node": "meds",
+          "label": "Medicines",
+          "text": "No regular medicines, no allergies."
+        },
+        {
+          "node": "exam",
           "label": "Head, neck and back",
           "text": "Did not hit his head. Alert. No neck or back tenderness."
         },
         {
+          "node": "exam",
           "label": "Feet and pelvis",
           "text": "Both heels nontender. Pelvis stable and painless."
         },
         {
+          "node": "exam",
           "label": "Knee",
           "text": "Markedly swollen, cannot bear weight. Blood-filled blisters forming at the front. No open wound."
         },
         {
-          "label": "Neurovascular",
-          "text": "Foot pulses strong and equal, sensation intact, toes move."
-        },
-        {
+          "node": "exam",
           "label": "Calf",
           "text": "Swollen but soft. Moving his toes for him does not hurt the calf."
         },
         {
-          "label": "History",
-          "text": "No regular medicines, no allergies. Tetanus up to date."
+          "node": "neurovascular",
+          "label": "Neurovascular",
+          "text": "Foot pulses strong and equal, sensation intact, toes move."
         }
       ]
     },
@@ -44,7 +56,8 @@
       "type": "gate",
       "tier": "standard",
       "question": {
-        "prompt": "He is stable, and films are 20 minutes away. What do you do for the leg now?",
+        "stem": "He is stable, and films are 20 minutes away.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Opioid, a loose padded splint, and repeated calf checks",
@@ -108,7 +121,8 @@
       "type": "hardStop",
       "tier": "standard",
       "question": {
-        "prompt": "Two hours later he needs more and more opioid. His calf feels tight, and lifting his big toe makes him cry out. The foot pulse is still strong. What now?",
+        "stem": "Two hours later he needs more and more opioid. His calf feels tight, and lifting his big toe makes him cry out. The foot pulse is still strong.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Open every layer to skin and call the surgeon for emergency fasciotomy",
@@ -166,7 +180,8 @@
       "tier": "standard",
       "track": "standard",
       "question": {
-        "prompt": "The surgeon is releasing the compartments tonight. The skin over the knee is blistered. How is the fracture handled?",
+        "stem": "The surgeon is releasing the compartments tonight. The skin over the knee is blistered.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "External fixator across the knee tonight, plates later",
@@ -223,7 +238,8 @@
       "track": "field",
       "tierLine": "District hospital: X-ray and plaster. At night there is no surgeon on site, and there is no external fixator. The trauma center is 4 hours away by ambulance.",
       "question": {
-        "prompt": "Same film, different story. It is 10 pm at this hospital, his calf is becoming tight, and nobody here can operate tonight. What do you do?",
+        "stem": "Same film, different story. It is 10 pm at this hospital, his calf is becoming tight, and nobody here can operate tonight.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Open the splint to skin, call ahead, and put him on the road to the trauma center tonight",

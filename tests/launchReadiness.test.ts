@@ -11,8 +11,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { StructureCard, StructureList } from "@/components/AnatomyParts";
 import { ModelNotes } from "@/components/ModelNotes";
 import { isGated, isUnreviewed, LAYER_GROUPS, nameOptions, openingGroups, shownIds, validateRegion } from "@/lib/anatomy";
-import { loadAnatomy, loadCredits } from "@/lib/content";
-import { noFilmCases, pendingImageCases, STEP2_LEGACY_PACKS, step2Report, type PackFile } from "@/lib/validateCases";
+import { loadAnatomy, loadCases, loadCredits, loadWalkthroughs } from "@/lib/content";
+import { noFilmCases, pendingImageCases, STEP2_LEGACY_PACKS, step2Report, walkthroughCoverage, type PackFile } from "@/lib/validateCases";
 
 /** Reviewed no-film cases: the question screen shows a text panel instead of a film. */
 export const NO_FILM_ALLOWLIST = ["salter-harris-003"];
@@ -84,6 +84,11 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
   it("every new or rewritten pack passes the Step 2 fail rules", () => {
     const fails = step2Report(packs.filter((p) => !STEP2_LEGACY_PACKS.includes(p.name))).filter((f) => f.level === "fail");
     expect(fails.map((f) => `${f.where}: [${f.rule}] ${f.message}`)).toEqual([]);
+  });
+
+  it("every walkthrough passes the Step 2 rules", () => {
+    const cases = loadCases();
+    expect(loadWalkthroughs().flatMap((w) => walkthroughCoverage(w, cases.find((c) => c.id === w.caseId)!).errors)).toEqual([]);
   });
 
   it("every no-film case is on the reviewed allowlist", () => {

@@ -24,6 +24,24 @@ Paired Decide shipped as Standard / Paired / Field. Mathew's later words were St
 5. Management decision tailored to tier capability (health post: analgesia, haematoma block where taught, splint, Ottawa-style rule-out, transfer decision; district: casting, traction, sometimes external fixation; regional: operative options). Mixed setting asks standard then field, contrast reveal, same as Paired Decide.
 6. Outcome reveal: consequence of the path, complication or social cost where cited, follow-up plan. Final summary with science card, field notes, pearl, sources.
 
+## Step 2 format (2026-12-26)
+The presentation is built from nodes, in this order. Each fact carries its `node`.
+
+| Node | Rule |
+|---|---|
+| Preceptor presentation | The `headline`. Opens with age and sex, then setting, time since injury and mechanism |
+| `abcs` | Required when the linked case is tagged `trauma`. First fact, shown without a tap. Pulse, blood pressure and respirations in numbers, the same as in the case |
+| `pmh` | Past history |
+| `meds` | Medicines and allergies. "No regular medicines" counts |
+| `exam` | One or more |
+| `neurovascular` | Perfusion and sensation |
+
+- In a sparse walkthrough, `pmh`, `meds`, `exam` and `neurovascular` stay as taps under "What do you ask or examine?".
+- Gate, management and hard stop questions end with one of the five approved lead-ins (`case-template.md` section 3). What just happened goes in `stem`, above it.
+- When the patient or family asks the learner for advice ("What do you advise?"), the prompt keeps its own words and carries `conversational: true`.
+- These rules block `npm test` and `check:launch`. Coverage table: `npx vitest run tests/walkthrough.test.ts --silent=false`.
+- Not converted: options. Walkthroughs still have four per question, without named distractor errors. The table counts this but does not block.
+
 ## Scope guardrails
 - Stabilization only at the gate. This is not a full emergency-medicine simulator; if a basic-medicine step does not change the ortho decision or the transfer decision, cut it.
 - Every clinical claim cited PMID/DOI with evidence grade A-D, same bar as field variants. Uncitable claims get flagged, not shipped.

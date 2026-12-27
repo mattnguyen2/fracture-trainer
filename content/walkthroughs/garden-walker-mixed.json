@@ -8,11 +8,12 @@
       "type": "presentation",
       "tier": "health-post",
       "tierLine": "Health post: a nurse, oral pain relief, splints, a wheelchair and a phone. No X-ray. The district hospital has X-ray and is 2 hours by road.",
-      "headline": "A 74-year-old woman comes in slowly on her walker. She fell at home this morning and says it is only a pulled muscle.",
+      "headline": "A 74-year-old woman comes to the health post 3 hours after a fall at home. She walks in slowly on her walker and says it is only a pulled muscle.",
       "facts": [
         {
-          "label": "Age",
-          "text": "74, lives on her own"
+          "node": "abcs",
+          "label": "Airway, breathing, circulation",
+          "text": "Talking in full sentences. Respirations 16/min, pulse 84/min, blood pressure 138/76 mm Hg."
         },
         {
           "label": "Complaint",
@@ -25,24 +26,34 @@
       ],
       "examine": [
         {
+          "node": "pmh",
+          "label": "Ask about the fall and her history",
+          "text": "Tripped on a rug, landed on the right hip, did not hit her head. Known osteoporosis. Lives on her own."
+        },
+        {
+          "node": "meds",
+          "label": "Ask about her medicines",
+          "text": "Takes no blood thinners."
+        },
+        {
+          "node": "exam",
           "label": "Watch her walk",
           "text": "A few short, painful steps with the walker. She avoids putting weight on the right leg."
         },
         {
+          "node": "exam",
           "label": "Compare the legs",
           "text": "Equal length, no obvious rotation, skin closed."
         },
         {
+          "node": "exam",
           "label": "Roll the right leg gently",
           "text": "Groin pain with even small rotation of the hip."
         },
         {
+          "node": "neurovascular",
           "label": "Check the foot",
           "text": "Dorsalis pedis pulse 2+, sensation intact."
-        },
-        {
-          "label": "Ask about the fall and her history",
-          "text": "Tripped on a rug, landed on the right hip, did not hit her head. Known osteoporosis. No blood thinners."
         }
       ]
     },
@@ -50,7 +61,8 @@
       "type": "gate",
       "tier": "health-post",
       "question": {
-        "prompt": "She wants to go home and rest. What do you do here?",
+        "stem": "She wants to go home and rest.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Treat it as a hip fracture: paracetamol, no weight on the leg, and transfer today for a film",
@@ -115,7 +127,8 @@
       "track": "standard",
       "tierLine": "Standard clinical: an emergency department with an orthopedic team, implants and an operating room in the same building.",
       "question": {
-        "prompt": "The fracture is impacted into valgus and has not displaced. She asks if it can heal by itself. What is the plan?",
+        "stem": "The fracture is impacted into valgus and has not displaced. She asks if it can heal by itself.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Admit her for screw fixation in place",
@@ -176,6 +189,7 @@
       ],
       "question": {
         "prompt": "Her son says the trip costs a month of income, and she can still take a few steps. What do you advise?",
+        "conversational": true,
         "options": [
           {
             "text": "Make the trip now, before the fracture slips",

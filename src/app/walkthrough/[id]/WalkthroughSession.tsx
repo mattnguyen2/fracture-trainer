@@ -144,7 +144,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
             order={session.order[flow.pos]}
             examined={examined}
             onExamine={(i) => setExamined((e) => (e.includes(i) ? e : [...e, i]))}
-            patient={flow.pos > 0 && pres ? [...pres.facts, ...examined.map((i) => pres.examine![i])] : null}
+            patient={flow.pos > 0 && pres ? [{ label: "Preceptor presentation", text: pres.headline }, ...pres.facts, ...examined.map((i) => pres.examine![i])] : null}
             setting={session.setting}
             films={films}
             first={first}
@@ -204,7 +204,7 @@ function StepView(props: {
           />
           <TierBanner tier={TIER_LABEL[step.tier]} line={step.tierLine} />
           <section className="rounded-2xl border border-line bg-surface p-4">
-            <p className={LABEL}>Presentation</p>
+            <p className={LABEL}>Preceptor presentation</p>
             <p className="mt-1 text-lg leading-snug">{step.headline}</p>
             <FactList facts={step.facts} />
           </section>
@@ -319,6 +319,7 @@ function StepView(props: {
               Something changes.
             </p>
           )}
+          {authored?.stem && <p className="pt-1 text-lg leading-snug">{authored.stem}</p>}
           <h2 className="pt-1 text-xl font-semibold leading-snug">{prompt}</h2>
           <AnswerOptions options={props.order.map((id) => ({ id, text: texts[id] }))} selected={props.selected} correct={key} onAnswer={props.onAnswer} />
 

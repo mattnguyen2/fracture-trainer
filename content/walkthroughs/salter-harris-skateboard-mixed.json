@@ -8,23 +8,32 @@
       "type": "presentation",
       "tier": "district",
       "tierLine": "District hospital: X-ray, plaster, splints and oral pain relief for children. No orthopedist, and nobody on site who can sedate a child.",
-      "headline": "A 9-year-old boy fell off his skateboard onto an outstretched hand an hour ago. His wrist is swollen and bent backward, and he will not let anyone touch it.",
+      "headline": "A 9-year-old boy is brought to the district hospital 1 hour after falling off his skateboard onto an outstretched hand. His wrist is swollen and bent backward, and he will not let anyone touch it.",
       "facts": [
         {
+          "node": "abcs",
+          "label": "Airway, breathing, circulation",
+          "text": "Crying, wore a helmet, did not hit his head. Respirations 20/min, pulse 102/min, blood pressure 106/66 mm Hg."
+        },
+        {
+          "node": "pmh",
+          "label": "Past history",
+          "text": "Healthy, 30 kg."
+        },
+        {
+          "node": "meds",
+          "label": "Medicines",
+          "text": "No regular medicines, no allergies. Has had nothing for the pain."
+        },
+        {
+          "node": "exam",
           "label": "Skin",
           "text": "Closed all the way round, no wound."
         },
         {
+          "node": "neurovascular",
           "label": "Hand",
-          "text": "Pink and warm, radial pulse present, normal feeling, moves all fingers."
-        },
-        {
-          "label": "Pain",
-          "text": "Crying. Has had nothing for it."
-        },
-        {
-          "label": "Health",
-          "text": "Well, 30 kg, no allergies, no regular medicines."
+          "text": "Pink and warm, radial pulse present, normal sensation, moves all fingers."
         }
       ]
     },
@@ -32,7 +41,8 @@
       "type": "gate",
       "tier": "district",
       "question": {
-        "prompt": "The X-ray room is free in 15 minutes. What do you do first?",
+        "stem": "The X-ray room is free in 15 minutes.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Ibuprofen, splint it as it lies, recheck the fingers",
@@ -97,7 +107,8 @@
       "track": "standard",
       "tierLine": "Standard clinical: children's emergency department with a sedation team and an orthopedic surgeon on call.",
       "question": {
-        "prompt": "The epiphysis is displaced backward and the joint is spared. What is the plan?",
+        "stem": "The epiphysis is displaced backward and the joint is spared.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "One gentle reduction under sedation, cast, growth checks",
@@ -155,6 +166,7 @@
       "tierLine": "District hospital: X-ray and plaster, no orthopedist, and nobody who can sedate a child. The children's hospital is 4 hours away by road. It is now 9 pm.",
       "question": {
         "prompt": "His hand is pink and his fingers move well. His father asks you to just pull it straight here. What do you say?",
+        "conversational": true,
         "options": [
           {
             "text": "Keep the splint on tonight and travel in the morning for one careful attempt under sedation",

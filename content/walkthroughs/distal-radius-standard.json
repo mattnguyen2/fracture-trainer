@@ -8,31 +8,36 @@
       "type": "presentation",
       "tier": "standard",
       "tierLine": "Standard clinical: emergency department with X-ray on site, local anaesthetic, procedural sedation, plaster, and orthopedics on call for theatre.",
-      "headline": "A 68-year-old woman tripped on a rug at home and landed on her outstretched left hand. She is holding the wrist against her chest.",
+      "headline": "A 68-year-old woman comes to the emergency department 2 hours after tripping on a rug at home and landing on her outstretched left hand. She is holding the wrist against her chest.",
       "facts": [
+        {
+          "node": "abcs",
+          "label": "Airway, breathing, circulation",
+          "text": "Alert and talking. Respiratory rate 16, oxygen saturation 98% on air, heart rate 88, blood pressure 142/84."
+        },
         {
           "label": "Mechanism",
           "text": "Fall from standing onto the outstretched left hand, wrist extended. No head strike, no loss of consciousness."
         },
         {
-          "label": "Vitals",
-          "text": "Heart rate 88, blood pressure 142/84, respiratory rate 16, oxygen saturation 98% on air, alert."
-        },
-        {
-          "label": "Exam",
-          "text": "Swollen wrist with a dinner-fork profile and pain just proximal to the wrist joint. Skin closed. Elbow and shoulder nontender."
-        },
-        {
-          "label": "Neurovascular",
-          "text": "Fingers pink with brisk capillary refill, radial pulse present, sensation intact in all digits including the thumb, index and middle fingers."
-        },
-        {
+          "node": "pmh",
           "label": "History",
           "text": "Osteoporosis. Lives alone and independently, right-hand dominant, drives."
         },
         {
+          "node": "meds",
           "label": "Medications and allergies",
           "text": "Vitamin D and calcium. No known drug allergies."
+        },
+        {
+          "node": "exam",
+          "label": "Exam",
+          "text": "Swollen wrist with a dinner-fork profile and pain just proximal to the wrist joint. Skin closed. Elbow and shoulder nontender."
+        },
+        {
+          "node": "neurovascular",
+          "label": "Neurovascular",
+          "text": "Fingers pink with brisk capillary refill, radial pulse present, sensation intact in all digits including the thumb, index and middle fingers."
         }
       ]
     },
@@ -40,7 +45,8 @@
       "type": "gate",
       "tier": "standard",
       "question": {
-        "prompt": "Her deformed wrist needs a closed reduction. How do you manage the pain for it?",
+        "stem": "Her deformed wrist needs a closed reduction.",
+        "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
           {
             "text": "Haematoma block, then closed reduction, a splint and a neurovascular recheck",
@@ -112,6 +118,7 @@
       "track": "standard",
       "question": {
         "prompt": "She asks whether she should have the plate operation to be safe. What do you recommend?",
+        "conversational": true,
         "options": [
           {
             "text": "Splint, then a cast, with repeat films over the next weeks to catch any slip",
