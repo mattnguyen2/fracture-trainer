@@ -34,6 +34,8 @@ export interface Annotation {
   label: string;
   /** Label of the view the pin sits on; omitted = the primary film (image.src). */
   view?: string;
+  /** Only "target" is graded by a tap. "normal" (checked, unbroken), "landmark" and no kind are shown, never scored. */
+  kind?: "target" | "normal" | "landmark";
   /** How far a tap may land and still count, as a share of the film's width (src/lib/tapGrade.ts). */
   radius?: number;
 }

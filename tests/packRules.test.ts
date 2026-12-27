@@ -173,6 +173,7 @@ describe("rules 5 to 8: normal cases", () => {
   });
 
   it("8: a normal with no pin", () => expect(broken((p) => (p[2].reveal.annotations = []))).toMatch(/mix-3\): a normal case needs a real film and at least one pin/));
+  it("8: a normal with a target pin", () => expect(broken((p) => (p[2].reveal.annotations[0].kind = "target"))).toMatch(/mix-3\): a normal case cannot have a target pin/));
   it("8: a normal with no film", () =>
     expect(
       broken((p) => {

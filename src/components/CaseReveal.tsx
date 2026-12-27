@@ -55,7 +55,7 @@ export function CaseReveal({
   mode?: DecideMode;
   films: Film[];
   first: number;
-  /** Learn, cases with pins: the learner's tap on the film, graded here. */
+  /** Learn, cases with a target pin: the learner's tap on the film, graded here. */
   tap?: LockedTap | null;
   credits: Record<string, string>;
   onContinue?: () => void;

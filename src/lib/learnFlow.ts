@@ -1,5 +1,5 @@
 // Learn mode state machine (specs/case-flow.md §2, specs/paired-decide.md):
-// FILM [+ tap on the film, cases with pins] -> Q1 -> Q2 + confidence tap -> Q3 [-> Q3b in paired mode] -> REVEAL -> NEXT (next case's FILM, or SUMMARY).
+// FILM [+ tap on the film, cases with a target pin] -> Q1 -> Q2 + confidence tap -> Q3 [-> Q3b in paired mode] -> REVEAL -> NEXT (next case's FILM, or SUMMARY).
 // Pure reducer: no clock, no storage. The case is recorded when its reveal opens;
 // the component then persists it with saveReveal.
 
@@ -37,7 +37,7 @@ export interface FlowState {
   confidence: Confidence | null;
   /** The current case's mode; fixed at "begin" so the questions never change mid-case. */
   mode: DecideMode;
-  /** The current case's tap on the film, locked at "begin"; null when skipped or the case has no pins. */
+  /** The current case's tap on the film, locked at "begin"; null when skipped or the case has no target pin. */
   tap: LockedTap | null;
   records: CaseRecord[];
 }

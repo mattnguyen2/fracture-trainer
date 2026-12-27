@@ -165,6 +165,9 @@ function packRuleErrors(name: string, cases: Case[], attrById: Map<string, Attri
     if (isNormalCase(c) && (c.image.noFilm || c.reveal.annotations.length === 0)) {
       errors.push(`${where}: a normal case needs a real film and at least one pin showing what was checked`);
     }
+    if (isNormalCase(c) && c.reveal.annotations.some((a) => a.kind === "target")) {
+      errors.push(`${where}: a normal case cannot have a target pin, because a tap on it would score as a fracture`);
+    }
     // Rule 9: checks the record, not whether the reading is right. A missing row is reported per case above.
     if (mixed || cases.length > 3) {
       for (const id of shippedAttributionIds([c])) {

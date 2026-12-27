@@ -431,6 +431,11 @@ Dated one-line decision log. Newest at the bottom.
   - No answer changed. ankle-ottawa gate options were reworded because yes or no options do not fit a lead-in. Two hip-apixaban rural options now start with "Transfer to".
   - Vitals and times since injury match the linked cases. Written for teaching, because the linked case does not say: past history in ankle-ottawa and scaphoid-snuffbox, medicines in ankle-ottawa, "no known medical problems" in schatzker-height, and no allergies in ankle-ottawa and scaphoid-snuffbox.
   - Open, for Mathew: options are still four per question without named errors. A fifth option means 27 new wrong answers to review.
+- 2026-12-26: Tap grading fix (specs/case-flow.md section 2). A pin has a `kind`: target, normal or landmark. Only target pins score. Normal pins, landmark pins and pins with no kind are shown on the reveal and never count as finding the fracture. Replaces "any pin of the case" in the tap grading entry above. Each pin keeps its own radius.
+  - A pin is enabled for grading (`kind: "target"`) only after a checker confirms its place on the film. This is a working rule: no code checks it, and it is not gated on a qualified reader. No live case has a pin yet.
+  - The film screen now says "Tap the fracture." and appears only when a case has a target pin. The validator rejects a target pin on a normal case.
+  - The mark can be placed from the keyboard: arrows move a marker, Enter places it. "Skip to questions" stays.
+  - Open, for Mathew: in a pack that mixes normal and broken films, being asked to tap tells the learner there is a fracture. Settle this before enabling target pins in a mixed pack.
 - 2026-12-26: Walkthrough options finished in the Step 2 format. All 27 questions have five options, and every wrong option has a named error and a plan category from specs/error-taxonomy.md. Closes the "Open, for Mathew" line in the walkthrough entry above.
   - No key, prompt, existing option or explanation changed. The four conversational questions are word for word the same and gained only a fifth option.
   - The 27 new wrong options use claims already cited in the walkthrough, or plain reasoning. No new source or number was added. They have not been read by a clinician.

@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { Icon } from "@/components/Icon";
 import { isDoubleTap, throwSpeed, type Tap } from "@/lib/filmZoom";
 import type { Film } from "@/lib/films";
 import { isDecoded, markDecoded } from "@/lib/filmPreload";
 import { useFilmZoom } from "@/lib/motion";
-import type { FilmTap, TapGrade } from "@/lib/tapGrade";
+import { stepMarker, type FilmTap, type TapGrade } from "@/lib/tapGrade";
 import type { Annotation, ImageSize, NoFilm } from "@/lib/types";
 
 interface Props {
@@ -27,7 +27,7 @@ interface Props {
   withCredits?: boolean;
   /** The learner's tap, marked on the film it landed on. */
   tap?: FilmTap | null;
-  /** Taps on the film move the mark (before the questions only). */
+  /** Taps on the film, or arrows and Enter, move the mark (before the questions only). */
   onTap?: (tap: FilmTap | null) => void;
   /** Draws the graded pin's tolerance circle and a line to the tap (reveal only). */
   grade?: TapGrade | null;
@@ -168,6 +168,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
+    setMarker(null);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     drag.current =
       pointers.current.size === 1
@@ -219,6 +220,37 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
     zoom.release(moved && e.type === "pointerup" ? throwSpeed(trail, e.timeStamp) : { x: 0, y: 0 });
   };
 
+  /** Keyboard marker, shown only while the keyboard is in use on the film. */
+  const [marker, setMarker] = useState<{ x: number; y: number } | null>(null);
+  const start = () => (tap?.src === src ? { x: tap.x, y: tap.y } : { x: 0.5, y: 0.5 });
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!onTap || e.altKey || e.ctrlKey || e.metaKey) return;
+    const r = box.current!.getBoundingClientRect();
+    const ratio = r.height / r.width;
+    const from = marker ?? start();
+    if (e.key === "Enter") {
+      e.preventDefault();
+      setMarker(from);
+      onTap({ src, ...from, ratio });
+      return;
+    }
+    const to = stepMarker(from, e.key, ratio);
+    if (!to) return;
+    e.preventDefault();
+    setMarker(to);
+    // Zoomed in, the film follows the marker so it never leaves the frame.
+    const f = frame.current!.getBoundingClientRect();
+    const inside = (at: number, lo: number, hi: number) => Math.min(hi - 24, Math.max(lo + 24, at)) - at;
+    const dx = inside(r.left + to.x * r.width, f.left, f.right);
+    const dy = inside(r.top + to.y * r.height, f.top, f.bottom);
+    if (zoomed && (dx || dy)) {
+      zoom.grab();
+      zoom.move(dx, dy, 1, { x: 0, y: 0 });
+      zoom.release({ x: 0, y: 0 });
+    }
+  };
+
   const mark = tap ?? null;
   const here = showPins && mark?.src === src ? mark : null;
   const gradedPin = showPins && grade ? annotations?.[grade.pinIndex] : undefined;
@@ -234,7 +266,16 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
       <div
         ref={frame}
         data-zoomed={zoomed || undefined}
-        className="film-frame relative flex select-none justify-center overflow-hidden rounded-xl bg-black"
+        className="film-frame relative flex select-none justify-center overflow-hidden rounded-xl bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        {...(onTap && {
+          tabIndex: 0,
+          // Without it a screen reader keeps the arrow keys for itself.
+          role: "application",
+          "aria-label": "Film. Arrow keys move the marker, Enter places it.",
+          onKeyDown,
+          onFocus: (e: FocusEvent<HTMLDivElement>) => e.currentTarget.matches(":focus-visible") && setMarker(start()),
+          onBlur: () => setMarker(null),
+        })}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -283,6 +324,17 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
               <span className="h-1.5 w-1.5 rounded-full bg-ink ring-1 ring-canvas" />
             </span>
           )}
+          {marker && (
+            <span
+              aria-hidden
+              data-marker
+              className="pointer-events-none absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-primary"
+              style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%`, scale: "calc(1 / var(--film-scale, 1))" }}
+            >
+              <span className="absolute h-full w-0.5 bg-current ring-1 ring-canvas" />
+              <span className="absolute h-0.5 w-full bg-current ring-1 ring-canvas" />
+            </span>
+          )}
           {showPins &&
             annotations?.map((a, i) => (
               <button
@@ -301,6 +353,13 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
             ))}
         </div>
       </div>
+
+      {onTap && (
+        <p role="status" className="sr-only">
+          {here && `Mark placed, ${Math.round(here.x * 100)}% across and ${Math.round(here.y * 100)}% down. Choose how sure you are.`}
+        </p>
+      )}
+      {marker && <p aria-hidden className="text-sm text-muted">Arrow keys move the marker. Enter places it.</p>}
 
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={btn} onClick={() => zoom.zoomBy(1.5)} aria-label="Zoom in">

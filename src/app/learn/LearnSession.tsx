@@ -321,7 +321,7 @@ function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (co
 }
 
 /**
- * Cases with pins: mark the film before any question, then say how sure. No feedback until the reveal, because
+ * Cases with a target pin: mark the film before any question, then say how sure. No feedback until the reveal, because
  * Locate asks the same thing next. The bar is there from the start, so it never lands on the spot just tapped.
  */
 function TapStep({ films, first, credits, onDone }: { films: Film[]; first: number; credits: Record<string, string>; onDone: (tap?: LockedTap) => void }) {
@@ -333,7 +333,7 @@ function TapStep({ films, first, credits, onDone }: { films: Film[]; first: numb
         <ConfidenceBar hint="Tap again to move it." onConfidence={(confidence) => onDone({ ...tap, confidence })} />
       ) : (
         <div className={BOTTOM_BAR}>
-          <p className="font-semibold">Tap the fracture line or key landmark.</p>
+          <p className="font-semibold">Tap the fracture.</p>
           <button type="button" onClick={() => onDone()} className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised">
             Skip to questions
           </button>

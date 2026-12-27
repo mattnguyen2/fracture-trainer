@@ -126,6 +126,10 @@
                     "type": "string",
                     "minLength": 1
                   },
+                  "kind": {
+                    "description": "What the pin marks. Only target (the fracture or key finding) is graded by a tap, and it is set only after a checker confirms the pin. normal (checked and unbroken), landmark, and a pin with no kind are shown on the reveal and never scored.",
+                    "enum": ["target", "normal", "landmark"]
+                  },
                   "radius": {
                     "description": "How far from the pin a learner's tap still counts, as a share of the film's width. Omit for 0.1. Widen it for a long fracture line.",
                     "type": "number",
