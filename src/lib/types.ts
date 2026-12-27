@@ -34,6 +34,8 @@ export interface Annotation {
   label: string;
   /** Label of the view the pin sits on; omitted = the primary film (image.src). */
   view?: string;
+  /** How far a tap may land and still count, as a share of the film's width (src/lib/tapGrade.ts). */
+  radius?: number;
 }
 
 /** Pixel size of a film. Read from the file by loadCases(), never written in the JSON. */

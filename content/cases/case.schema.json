@@ -125,6 +125,12 @@
                     "description": "Label of the view this pin sits on. Omit to place it on the primary film (image.src).",
                     "type": "string",
                     "minLength": 1
+                  },
+                  "radius": {
+                    "description": "How far from the pin a learner's tap still counts, as a share of the film's width. Omit for 0.1. Widen it for a long fracture line.",
+                    "type": "number",
+                    "minimum": 0.02,
+                    "maximum": 0.3
                   }
                 }
               }

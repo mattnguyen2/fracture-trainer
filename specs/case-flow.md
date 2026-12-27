@@ -1,5 +1,5 @@
 # Spec: Case Flow, Data Model, Learning Engine, Modes
-Version 0.5, Dec 26, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; v0.5: View case on questions; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
+Version 0.6, Dec 26, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; v0.5: View case on questions; v0.6: tap on the film for cases with pins; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
 
 ## 1. Case data model (JSON schema)
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
@@ -59,7 +59,9 @@ Packs that offer "No fracture visible" follow extra rules
 Annotation x/y are normalized 0-1 coordinates on the image so overlays
 survive resizing. An annotation may name a `"view"` label; without one it
 sits on the primary film (`image.src`, which must be one of `views` when
-views is non-empty). Each view carries its own attributionId. Options order is shuffled at runtime; correctIndex refers
+views is non-empty). An annotation may set `"radius"` (0.02 to 0.3), how far
+a tap may land and still count as a share of the film's width; the default is
+0.1. Widen it for a long fracture line. Each view carries its own attributionId. Options order is shuffled at runtime; correctIndex refers
 to authored order. `reveal.teachingImage` is an optional image from a
 different patient (for example an MRI showing what an occult injury looks
 like). It is never part of `image.views`, never shown on the film or
@@ -94,10 +96,23 @@ the standard key word for word. Copied option sets and explanations are
 still rejected, and the reason cannot repeat either explanation.
 
 ## 2. Case screen flow (Learn mode, the core loop)
-States: FILM → Q1 → Q2 + confidence tap → Q3 → REVEAL → NEXT.
+States: FILM (+ tap, cases with pins) → Q1 → Q2 + confidence tap → Q3 → REVEAL → NEXT.
 1. FILM: X-ray fills width; pinch zoom + pan; brightness/contrast sliders
    (CSS filters); history card above; view switcher if multiple views.
    "Begin questions" button. No timer in Learn mode.
+   Tap grading, only for cases with at least one pin on a film that can be
+   shown: a bar at the bottom asks "Tap the fracture line or key landmark."
+   in place of "Begin questions". A tap marks the film and a new tap moves the
+   mark; double tap still zooms and leaves the mark alone. Then "How sure are
+   you?" (Guessed / Fairly sure / Certain) locks the tap and opens Q1.
+   "Skip to questions" is always offered before a tap, so nobody who cannot
+   tap a film is stuck. No feedback until the REVEAL, because Q1 asks the
+   same thing. Cases without pins keep "Begin questions".
+   Any pin of the case counts: the tap is graded against the pin it fits best,
+   inside its radius (src/lib/tapGrade.ts). Distance is in percent of the
+   film's width, never mm, because the films carry no scale. A tap on a view
+   with no pin is off target. The result is teaching only: no points, no
+   scheduling, not stored. Learn only, not Rounds, Walkthrough or Compare.
 2. Q1/Q2/Q3: one question per screen, film stays visible (shrinks to top
    half on phone). Four options (Classify may have five), large tap targets. Selecting locks the
    answer, shows correct/incorrect + one-line explanation, then Continue.
@@ -107,12 +122,15 @@ States: FILM → Q1 → Q2 + confidence tap → Q3 → REVEAL → NEXT.
    change until that tap. Then the feedback shows as usual, plus one line for
    confident-and-wrong (a direct correction) or guessed-and-right
    (reinforcement). Locate, Decide, Rounds and Walkthrough never ask.
+   The tap on the film has its own answer and does not feed this one.
    View case: a quiet text control beside the progress bar on every question
    (Locate, Classify, Decide, rural). It opens a sheet with the full history,
    word for word and with no key words marked, and a thumbnail of each film
    (or the no-film text). Closing it (X, Escape or a tap outside) returns to
    the same question with its answers and film zoom kept.
-3. REVEAL: annotated film (annotation pins toggleable), then the teaching
+3. REVEAL: after a tap, a "Your tap" card (on or off target, distance to the
+   pin, how sure), and the film opens on the graded pin with its tolerance
+   circle, the tap and a line between them. Annotated film (annotation pins toggleable), then the teaching
    image when the case has one (labeled as not this patient), science card in
    five labeled rows, pearl highlighted, sources collapsed at bottom.
 4. NEXT: next case or set summary (score, accuracy by type, streak).

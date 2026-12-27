@@ -10,6 +10,7 @@ import { Sources } from "@/components/Sources";
 import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
+import { gradeTap, tapLines, type LockedTap } from "@/lib/tapGrade";
 import type { Case, Distractor, FieldVariant, ScienceCard } from "@/lib/types";
 
 export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
@@ -43,6 +44,7 @@ export function CaseReveal({
   mode = "standard",
   films,
   first,
+  tap,
   credits,
   onContinue,
   continueHref,
@@ -53,12 +55,16 @@ export function CaseReveal({
   mode?: DecideMode;
   films: Film[];
   first: number;
+  /** Learn, cases with pins: the learner's tap on the film, graded here. */
+  tap?: LockedTap | null;
   credits: Record<string, string>;
   onContinue?: () => void;
   /** Render Continue as a link instead of a button. */
   continueHref?: string;
   continueLabel?: string;
 }) {
+  const grade = tap ? gradeTap(films, tap) : null;
+  const lines = tap && grade && tapLines(films, grade, tap.confidence);
   const teaching = teachingFilmFor(c);
   const fieldVariant = mode !== "standard" ? c.fieldVariant : undefined;
   const contrast = mode === "paired" ? contrastLine(c) : null;
@@ -74,7 +80,28 @@ export function CaseReveal({
       )}
       {!answers && !detailed && <Explanations c={c} mode={askedMode} withPrompts />}
 
-      <FilmViewer key={`${c.id}-reveal`} films={films} initialIndex={first} credits={credits} withPins withCredits />
+      {grade && lines && (
+        <section className="rounded-2xl border border-line bg-surface p-4">
+          <h3 className={LABEL}>Your tap</h3>
+          <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${grade.hit ? "text-primary" : "text-danger"}`}>
+            <Icon name={grade.hit ? "check" : "x"} className="h-4 w-4 stroke-3" />
+            {grade.hit ? "On target" : "Off target"}
+          </p>
+          <p className="mt-1 leading-snug text-ink">{lines.distance}</p>
+          <p className="mt-1 leading-snug text-muted">{lines.confidence}</p>
+        </section>
+      )}
+
+      <FilmViewer
+        key={`${c.id}-reveal`}
+        films={films}
+        initialIndex={grade ? grade.filmIndex : first}
+        credits={credits}
+        withPins
+        withCredits
+        tap={tap}
+        grade={grade}
+      />
 
       {teaching && c.reveal.teachingImage && (
         <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">

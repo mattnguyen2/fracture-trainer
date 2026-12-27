@@ -135,6 +135,7 @@ describe("validator fails loudly on broken content", () => {
     expect(errorsFor((c) => c.questions.reverse())).toMatch(/questions\/0\/kind|constant/));
   it("science card row missing", () => expect(errorsFor((c) => delete c.reveal.scienceCard.missRisk)).toMatch(/missRisk/));
   it("annotation outside the image", () => expect(errorsFor((c) => c.reveal.annotations.push({ x: 1.4, y: 0.5, label: "off image" }))).toMatch(/annotations\/0\/x/));
+  it("pin tolerance too wide to grade", () => expect(errorsFor((c) => c.reveal.annotations.push({ x: 0.5, y: 0.5, label: "pin", radius: 0.6 }))).toMatch(/must be <= 0.3/));
   it("pack field not matching file", () => expect(errorsFor((c) => (c.pack = "other-pack"))).toMatch(/does not match/));
   it("unknown field (typo)", () => expect(errorsFor((c) => (c.pearll = "x"))).toMatch(/additional properties/));
   it("duplicate id across packs", () => {

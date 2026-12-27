@@ -6,6 +6,7 @@ import { isDoubleTap, throwSpeed, type Tap } from "@/lib/filmZoom";
 import type { Film } from "@/lib/films";
 import { isDecoded, markDecoded } from "@/lib/filmPreload";
 import { useFilmZoom } from "@/lib/motion";
+import type { FilmTap, TapGrade } from "@/lib/tapGrade";
 import type { Annotation, ImageSize, NoFilm } from "@/lib/types";
 
 interface Props {
@@ -24,6 +25,12 @@ interface Props {
    * diagnosis, so credits stay hidden before the answers; /attribution lists every film.
    */
   withCredits?: boolean;
+  /** The learner's tap, marked on the film it landed on. */
+  tap?: FilmTap | null;
+  /** Taps on the film move the mark (before the questions only). */
+  onTap?: (tap: FilmTap | null) => void;
+  /** Draws the graded pin's tolerance circle and a line to the tap (reveal only). */
+  grade?: TapGrade | null;
 }
 
 interface FilmProps {
@@ -33,6 +40,9 @@ interface FilmProps {
   compact: boolean;
   annotations?: Annotation[];
   credit?: string;
+  tap?: FilmTap | null;
+  onTap?: (tap: FilmTap | null) => void;
+  grade?: TapGrade | null;
 }
 
 /**
@@ -40,7 +50,7 @@ interface FilmProps {
  * brightness/contrast via CSS filters, optional toggleable annotation pins.
  * Pins are positioned in % of the image box, so normalized 0-1 coordinates survive resizing and zoom.
  */
-export function FilmViewer({ films, initialIndex = 0, credits, compact = false, withPins = false, withCredits = false }: Props) {
+export function FilmViewer({ films, initialIndex = 0, credits, compact = false, withPins = false, withCredits = false, tap, onTap, grade }: Props) {
   const [index, setIndex] = useState(initialIndex);
   const film = films[Math.min(index, films.length - 1)];
   return (
@@ -77,6 +87,9 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
           compact={compact}
           annotations={withPins ? film.annotations : undefined}
           credit={withCredits ? credits[film.attributionId] : undefined}
+          tap={tap}
+          onTap={onTap}
+          grade={grade?.filmIndex === index ? grade : null}
         />
       )}
     </div>
@@ -114,7 +127,7 @@ function PendingImage({ alt, compact }: { alt: string; compact: boolean }) {
   );
 }
 
-function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProps) {
+function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap, grade }: FilmProps) {
   const [zoomed, setZoomed] = useState(false);
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
@@ -135,6 +148,8 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
   /** The current one-finger drag: recent moves, and whether it went far enough not to be a tap. */
   const drag = useRef<{ trail: Tap[]; moved: boolean }>({ trail: [], moved: false });
   const lastTap = useRef<Tap | null>(null);
+  /** The mark before the last tap: a double tap zooms, so it puts the mark back. */
+  const markBefore = useRef<FilmTap | null>(null);
   const frame = useRef<HTMLDivElement>(null);
 
   // Two fingers always belong to the film, never to a page scroll. React's touch handlers are passive, so listen directly.
@@ -188,12 +203,25 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
     const tap = !moved && e.type === "pointerup" ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
     if (tap && isDoubleTap(lastTap.current, tap)) {
       lastTap.current = null;
+      onTap?.(markBefore.current);
       zoom.toggle(tap);
       return;
     }
     lastTap.current = tap;
+    if (tap && onTap) {
+      // The zoomed box, so the spot is right at any zoom. Outside it is the black surround, not the film.
+      const r = box.current!.getBoundingClientRect();
+      const x = (tap.x - r.left) / r.width;
+      const y = (tap.y - r.top) / r.height;
+      markBefore.current = mark;
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) onTap({ src, x, y, ratio: r.height / r.width });
+    }
     zoom.release(moved && e.type === "pointerup" ? throwSpeed(trail, e.timeStamp) : { x: 0, y: 0 });
   };
+
+  const mark = tap ?? null;
+  const here = showPins && mark?.src === src ? mark : null;
+  const gradedPin = showPins && grade ? annotations?.[grade.pinIndex] : undefined;
 
   // No filter at the defaults: it would cost the GPU a pass on every frame of a zoom.
   const adjusted = brightness !== 100 || contrast !== 100;
@@ -231,6 +259,30 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit }: FilmProp
             className={size ? "block h-auto w-full" : `block h-auto w-auto max-w-full ${compact ? "max-h-[36svh]" : "max-h-[58svh]"}`}
             style={adjusted ? { filter: `brightness(${brightness}%) contrast(${contrast}%)` } : undefined}
           />
+          {gradedPin && grade && (
+            <span
+              aria-hidden
+              data-tolerance
+              className="pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-accent"
+              style={{ left: `${gradedPin.x * 100}%`, top: `${gradedPin.y * 100}%`, width: `${grade.tolerance * 2}%` }}
+            />
+          )}
+          {gradedPin && here && (
+            <svg aria-hidden viewBox="0 0 1 1" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full text-ink">
+              <line x1={here.x} y1={here.y} x2={gradedPin.x} y2={gradedPin.y} stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            </svg>
+          )}
+          {here && (
+            <span
+              role="img"
+              aria-label="Your tap"
+              data-tap
+              className="pointer-events-none absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ink ring-2 ring-canvas"
+              style={{ left: `${here.x * 100}%`, top: `${here.y * 100}%`, scale: "calc(1 / var(--film-scale, 1))" }}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-ink ring-1 ring-canvas" />
+            </span>
+          )}
           {showPins &&
             annotations?.map((a, i) => (
               <button

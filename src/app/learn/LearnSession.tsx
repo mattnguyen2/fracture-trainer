@@ -25,7 +25,7 @@ import {
 } from "@/lib/field";
 import { recordErrors } from "@/lib/errors";
 import { usePreloadFilm } from "@/lib/filmPreload";
-import { filmsFor, primaryFilmIndex } from "@/lib/films";
+import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { CLASSIFY, confidenceNote, flowProgress, flowReducer, initFlow, isSettled, saveReveal, type FlowAction, type FlowState } from "@/lib/learnFlow";
 import { buildDailySet, currentStreak } from "@/lib/scheduler";
 import { Bro } from "@/components/Bro";
@@ -40,6 +40,7 @@ import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import { permutation } from "@/lib/shuffle";
 import { parseRevealRequest, type RevealRequest } from "@/lib/rounds";
 import { readProgress, writeProgress } from "@/lib/storage";
+import { canTap, type FilmTap, type LockedTap } from "@/lib/tapGrade";
 import type { Case, Confidence, Progress, Question } from "@/lib/types";
 
 interface Props {
@@ -188,6 +189,10 @@ export function LearnSession({ cases, credits }: Props) {
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
   const asked = askedQuestions(c, flow.mode);
+  const begin = (tap?: LockedTap) => {
+    setAnswerMs([]);
+    dispatch({ type: "begin", mode: caseMode(c, decideMode), tap });
+  };
 
   return (
     <main ref={topRef} className="flex flex-col gap-4 px-4 pt-4 pb-6 scroll-mt-0">
@@ -217,15 +222,14 @@ export function LearnSession({ cases, credits }: Props) {
             <p className="text-xs uppercase tracking-wider text-muted">History</p>
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </SharedTarget>
-          <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
-          <PrimaryButton
-            onClick={() => {
-              setAnswerMs([]);
-              dispatch({ type: "begin", mode: caseMode(c, decideMode) });
-            }}
-          >
-            Begin questions
-          </PrimaryButton>
+          {canTap(films) ? (
+            <TapStep films={films} first={first} credits={credits} onDone={begin} />
+          ) : (
+            <>
+              <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
+              <PrimaryButton onClick={() => begin()}>Begin questions</PrimaryButton>
+            </>
+          )}
         </StepEnter>
       )}
 
@@ -261,7 +265,7 @@ export function LearnSession({ cases, credits }: Props) {
             asked.length,
           )}
         >
-          <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
+          <CaseReveal c={c} answers={flow.answers as number[]} mode={flow.mode} films={films} first={first} tap={flow.tap} credits={credits} onContinue={() => dispatch({ type: "continue" })} />
         </RevealWithBro>
       )}
     </main>
@@ -287,6 +291,55 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
     >
       {children}
     </button>
+  );
+}
+
+/** Sticks to the bottom of the screen, in thumb reach, however long the content above is. */
+const BOTTOM_BAR =
+  "sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-line bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]";
+
+function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (confidence: Confidence) => void }) {
+  return (
+    <div className={BOTTOM_BAR}>
+      <p id="confidence-label" className="font-semibold">
+        How sure are you? <span className="font-normal text-muted">{hint}</span>
+      </p>
+      <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2">
+        {CONFIDENCE.map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            onClick={() => onConfidence(o.value)}
+            className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised"
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Cases with pins: mark the film before any question, then say how sure. No feedback until the reveal, because
+ * Locate asks the same thing next. The bar is there from the start, so it never lands on the spot just tapped.
+ */
+function TapStep({ films, first, credits, onDone }: { films: Film[]; first: number; credits: Record<string, string>; onDone: (tap?: LockedTap) => void }) {
+  const [tap, setTap] = useState<FilmTap | null>(null);
+  return (
+    <>
+      <FilmViewer films={films} initialIndex={first} credits={credits} tap={tap} onTap={setTap} />
+      {tap ? (
+        <ConfidenceBar hint="Tap again to move it." onConfidence={(confidence) => onDone({ ...tap, confidence })} />
+      ) : (
+        <div className={BOTTOM_BAR}>
+          <p className="font-semibold">Tap the fracture line or key landmark.</p>
+          <button type="button" onClick={() => onDone()} className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised">
+            Skip to questions
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -337,24 +390,7 @@ function QuestionStep(props: {
         />
         </div>
         {asking && (
-          // Sticks to the bottom of the screen, in thumb reach, however long the options are.
-          <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-line bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-            <p id="confidence-label" className="font-semibold">
-              How sure are you? <span className="font-normal text-muted">You can still switch.</span>
-            </p>
-            <div role="group" aria-labelledby="confidence-label" className="grid grid-cols-3 gap-2">
-              {CONFIDENCE.map((o) => (
-                <button
-                  key={o.value}
-                  type="button"
-                  onClick={() => onConfidence(o.value)}
-                  className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised"
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          <ConfidenceBar hint="You can still switch." onConfidence={onConfidence} />
         )}
         {settled && (
           <div aria-live="polite" className="mt-1 flex flex-col gap-4">

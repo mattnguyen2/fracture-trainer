@@ -1,11 +1,12 @@
 // Learn mode state machine (specs/case-flow.md §2, specs/paired-decide.md):
-// FILM -> Q1 -> Q2 + confidence tap -> Q3 [-> Q3b in paired mode] -> REVEAL -> NEXT (next case's FILM, or SUMMARY).
+// FILM [+ tap on the film, cases with pins] -> Q1 -> Q2 + confidence tap -> Q3 [-> Q3b in paired mode] -> REVEAL -> NEXT (next case's FILM, or SUMMARY).
 // Pure reducer: no clock, no storage. The case is recorded when its reveal opens;
 // the component then persists it with saveReveal.
 
 import { recordConcepts, type SchedulableCase } from "./concepts";
 import { recordTracks, schedulerCorrect, type DecideMode } from "./field";
 import { recordAttempt, updateStreak } from "./scheduler";
+import type { LockedTap } from "./tapGrade";
 import type { Confidence, Progress } from "./types";
 
 export type Phase = "film" | "question" | "reveal" | "summary";
@@ -36,12 +37,14 @@ export interface FlowState {
   confidence: Confidence | null;
   /** The current case's mode; fixed at "begin" so the questions never change mid-case. */
   mode: DecideMode;
+  /** The current case's tap on the film, locked at "begin"; null when skipped or the case has no pins. */
+  tap: LockedTap | null;
   records: CaseRecord[];
 }
 
 export type FlowAction =
   /** mode: the mode this case is asked in (caseMode: standard when it has no field variant). */
-  | { type: "begin"; mode?: DecideMode }
+  | { type: "begin"; mode?: DecideMode; tap?: LockedTap }
   | { type: "answer"; authoredIndex: number }
   | { type: "continue" }
   | { type: "confidence"; confidence: Confidence };
@@ -62,6 +65,7 @@ export function initFlow(caseIds: string[]): FlowState {
     answers: blank("standard"),
     confidence: null,
     mode: "standard",
+    tap: null,
     records: [],
   };
 }
@@ -81,7 +85,7 @@ export function flowReducer(
     case "begin": {
       if (state.phase !== "film") return state;
       const mode = action.mode ?? "standard";
-      return { ...state, phase: "question", qIndex: 0, mode, answers: blank(mode), confidence: null };
+      return { ...state, phase: "question", qIndex: 0, mode, answers: blank(mode), confidence: null, tap: action.tap ?? null };
     }
 
     case "answer": {
@@ -135,6 +139,7 @@ function leaveReveal(state: FlowState): FlowState {
     answers: blank("standard"),
     confidence: null,
     mode: "standard",
+    tap: null,
   };
 }
 
