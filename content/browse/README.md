@@ -6,7 +6,9 @@ links, pearls, sources; bookmarkable route `/browse/<slug>`).
 
 Files: `distal-radius.json`, `weber.json`, `garden.json`, `neer.json`,
 `allman.json`, and wave 2: `schatzker.json`, `ao-ota-intertrochanteric.json`,
-`herbert.json`, `salter-harris.json`, `gustilo-anderson.json`.
+`herbert.json`, `salter-harris.json`, `gustilo-anderson.json`, and wave 3:
+`gartland.json`, `ao-ota-humeral-shaft.json`, `bado.json`, `galeazzi.json`,
+`lawrence-botte.json`.
 
 ## Schema (identical structure in every file)
 

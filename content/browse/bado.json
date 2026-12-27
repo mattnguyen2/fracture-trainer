@@ -1,0 +1,142 @@
+{
+  "system": "Bado",
+  "slug": "bado",
+  "title": "Bado Classification of Monteggia Fractures",
+  "fractureType": "monteggia",
+  "pack": "monteggia",
+  "overview": "A Monteggia injury is a broken ulna with a dislocated radial head. Bado sorts it by the direction the radial head has gone, with a separate type when the radius is broken too. In children most are type I. The number matters less than seeing the dislocation at all.",
+  "keyFacts": {
+    "radiocapitellarLine": "A line up the neck of the radius should meet the capitellum on every view. It is less exact in young children.",
+    "missedInjury": "In one series 8 of 39 Monteggia injuries were missed, and in 7 of the 8 the ulna was bent, not broken."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "radialHead",
+        "label": "Radial head"
+      },
+      {
+        "key": "ulna",
+        "label": "Ulna fracture"
+      },
+      {
+        "key": "radius",
+        "label": "Radius"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Type I",
+        "radialHead": "Anterior",
+        "ulna": "Proximal or middle third",
+        "radius": "Not fractured",
+        "managementImplication": "Restore ulnar length, then check the radial head",
+        "sourceLabels": [
+          "Li and Zhang. Pediatric chronic Monteggia fractures, review, 2025 (PMC)",
+          "Laun et al. Monteggia-like lesions, 2015 (PMC)"
+        ]
+      },
+      {
+        "classification": "Type II",
+        "radialHead": "Posterior",
+        "ulna": "Proximal or middle third",
+        "radius": "Not fractured",
+        "managementImplication": "Restore ulnar length, then check the radial head",
+        "sourceLabels": [
+          "Li and Zhang. Pediatric chronic Monteggia fractures, review, 2025 (PMC)",
+          "Laun et al. Monteggia-like lesions, 2015 (PMC)"
+        ]
+      },
+      {
+        "classification": "Type III",
+        "radialHead": "Lateral",
+        "ulna": "Metaphysis",
+        "radius": "Not fractured",
+        "managementImplication": "Restore ulnar length, then check the radial head and the posterior interosseous nerve",
+        "sourceLabels": [
+          "Li and Zhang. Pediatric chronic Monteggia fractures, review, 2025 (PMC)",
+          "Laun et al. Monteggia-like lesions, 2015 (PMC)"
+        ]
+      },
+      {
+        "classification": "Type IV",
+        "radialHead": "Dislocated, any direction",
+        "ulna": "Proximal or middle third",
+        "radius": "Fractured as well",
+        "managementImplication": "Restore both bones, then check the radial head",
+        "sourceLabels": [
+          "Li and Zhang. Pediatric chronic Monteggia fractures, review, 2025 (PMC)",
+          "Laun et al. Monteggia-like lesions, 2015 (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "The type follows the radial head: forward is I, backward is II, to the side is III.",
+    "A broken radius with the dislocation makes it type IV.",
+    "An ulna fracture with a radial head that points at the capitellum is not a Monteggia injury."
+  ],
+  "pearls": [
+    "Never accept an isolated ulna fracture until the radial head points at the capitellum.",
+    "The ulna is the key. If it shortens again, the head comes out again."
+  ],
+  "pitfalls": [
+    "Accepting a forearm film that cuts off the elbow.",
+    "Missing a bent ulna that has no break in a child.",
+    "Going to the radial head before the ulna."
+  ],
+  "schematic": {
+    "description": "Lateral elbow and forearm in four panels: radial head forward, backward, to the side, and dislocated with both bones broken.",
+    "labels": [
+      "Radiocapitellar line",
+      "Radial head",
+      "Ulna fracture"
+    ]
+  },
+  "exampleCaseIds": [
+    "monteggia-001"
+  ],
+  "exampleCases": [
+    {
+      "id": "monteggia-001",
+      "classification": "Type I",
+      "imageStatus": "licensed",
+      "note": "Fan et al 2026 Fig. 1a and 1b, CC BY 4.0 (attr-0143); authors classify it type I."
+    }
+  ],
+  "uncertainties": [
+    "Sources describe type IV as an anterior dislocation or as a dislocation in any direction.",
+    "Whether every complete ulna fracture in a child needs fixation is debated.",
+    "Most adult injuries in one review were type II, while most in children are type I."
+  ],
+  "sources": [
+    {
+      "label": "Li and Zhang. Pediatric chronic Monteggia fractures, review, 2025 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12753025/"
+    },
+    {
+      "label": "Laun et al. Monteggia-like lesions, 2015 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4686841/"
+    },
+    {
+      "label": "Thompson et al. Pediatric Monteggia fractures, systematic review, 2025 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547934/"
+    },
+    {
+      "label": "David-West et al. Missed Monteggia injuries, 2005 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16214464/"
+    },
+    {
+      "label": "Weber et al. Monteggia fractures and Monteggia-like lesions, 2023 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10293342/"
+    }
+  ]
+}

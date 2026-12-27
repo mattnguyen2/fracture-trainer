@@ -1,0 +1,133 @@
+{
+  "system": "Lawrence and Botte zones",
+  "slug": "lawrence-botte",
+  "title": "Lawrence and Botte Zones of the Proximal Fifth Metatarsal",
+  "fractureType": "fifth-metatarsal",
+  "pack": "jones",
+  "overview": "Lawrence and Botte split the proximal fifth metatarsal into three zones from the tuberosity outward. The zone matters because the blood supply gets worse where the base meets the shaft. Zone 1 usually heals with simple support, while zones 2 and 3 heal more slowly.",
+  "keyFacts": {
+    "bloodSupply": "The nutrient artery of the shaft and the vessels of the base meet near zone 2, which leaves a watershed.",
+    "jonesFracture": "Jones fracture usually means zone 2. Some papers use the name for zones 2 and 3 together."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "location",
+        "label": "Location"
+      },
+      {
+        "key": "mechanism",
+        "label": "Mechanism"
+      },
+      {
+        "key": "healing",
+        "label": "Healing"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Zone 1",
+        "location": "Tuberosity, with or without the joint with the cuboid",
+        "mechanism": "Pull of peroneus brevis or the plantar fascia as the foot turns in",
+        "healing": "Good; most unite without surgery",
+        "managementImplication": "Functional support with early movement",
+        "sourceLabels": [
+          "Cheung and Lui. Proximal fifth metatarsal fractures, 2016 (PMC)",
+          "Chloros et al. Fifth metatarsal fractures, 2022 (PMC)",
+          "Rikken et al. Union of proximal fifth metatarsal fractures, 2021 (PMC)"
+        ]
+      },
+      {
+        "classification": "Zone 2 (Jones)",
+        "location": "Junction of base and shaft, into the joint between the fourth and fifth metatarsals",
+        "mechanism": "Sideways force on the forefoot with the heel up",
+        "healing": "Slower; pooled union about 77% without surgery and 96% with it",
+        "managementImplication": "Screw discussed for athletes; non-weight-bearing cast is a fair choice for others",
+        "sourceLabels": [
+          "Cheung and Lui. Proximal fifth metatarsal fractures, 2016 (PMC)",
+          "Chloros et al. Fifth metatarsal fractures, 2022 (PMC)",
+          "Rikken et al. Union of proximal fifth metatarsal fractures, 2021 (PMC)"
+        ]
+      },
+      {
+        "classification": "Zone 3",
+        "location": "Shaft just past the joint between the fourth and fifth metatarsals",
+        "mechanism": "Repeated stress, or acute overload",
+        "healing": "Prone to delayed union and nonunion",
+        "managementImplication": "Screw discussed for athletes; long non-weight-bearing if treated without surgery",
+        "sourceLabels": [
+          "Cheung and Lui. Proximal fifth metatarsal fractures, 2016 (PMC)",
+          "Chloros et al. Fifth metatarsal fractures, 2022 (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Zone 1 against 2: does the line reach the joint with the cuboid, or the joint between the fourth and fifth metatarsals?",
+    "Zone 2 against 3: does the line meet the joint between the fourth and fifth metatarsals, or lie past it?"
+  ],
+  "pearls": [
+    "At the bump, a boot. Past the bump, beware.",
+    "Ask about demand before choosing. An athlete and a less active patient can get different answers for the same line."
+  ],
+  "pitfalls": [
+    "Treating a zone 2 fracture as a tuberosity avulsion.",
+    "Missing weeks of earlier pain, which suggests a stress fracture.",
+    "Stopping the cast without a film that shows union."
+  ],
+  "schematic": {
+    "description": "Oblique view of the fifth metatarsal base with three shaded zones and the joint between the fourth and fifth metatarsals marked.",
+    "labels": [
+      "Zone 1",
+      "Zone 2",
+      "Zone 3",
+      "Joint between the fourth and fifth metatarsals"
+    ]
+  },
+  "exampleCaseIds": [
+    "jones-001"
+  ],
+  "exampleCases": [
+    {
+      "id": "jones-001",
+      "classification": "Zone 2",
+      "imageStatus": "licensed",
+      "note": "Hoshino et al 2019 Fig. 1a, CC BY 4.0 (attr-0145). The authors call it a Jones fracture; the line is close to the zone 3 border."
+    }
+  ],
+  "uncertainties": [
+    "Readers often disagree on zone 2 against zone 3.",
+    "Rates of return to play without surgery vary widely between studies.",
+    "One review advises early functional treatment for zones 1 and 2."
+  ],
+  "sources": [
+    {
+      "label": "Cheung and Lui. Proximal fifth metatarsal fractures, 2016 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5251206/"
+    },
+    {
+      "label": "Chloros et al. Fifth metatarsal fractures, 2022 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8788151/"
+    },
+    {
+      "label": "Rikken et al. Union of proximal fifth metatarsal fractures, 2021 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7973408/"
+    },
+    {
+      "label": "Attia et al. Jones fractures in athletes, meta-analysis, 2021 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33740393/"
+    },
+    {
+      "label": "Noori et al. Reliability of the Lawrence and Botte classification, 2022 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35081080/"
+    }
+  ]
+}

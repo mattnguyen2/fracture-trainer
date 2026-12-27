@@ -1,0 +1,112 @@
+{
+  "system": "Galeazzi (distance from the wrist joint)",
+  "slug": "galeazzi",
+  "title": "Galeazzi Fracture-Dislocations by Distance From the Wrist Joint",
+  "fractureType": "galeazzi",
+  "pack": "galeazzi",
+  "overview": "A Galeazzi injury is a radial shaft fracture with disruption of the distal radioulnar joint. One system splits it by distance from the wrist joint, at 7.5 cm, because fractures close to the wrist were unstable more often in the original series. Later work did not confirm the cutoff, so the joint is tested after the radius is fixed, whatever the distance.",
+  "keyFacts": {
+    "adultsAndChildren": "Adults are treated with a plate. Children can often be treated with closed reduction and a cast.",
+    "deformingMuscles": "The thumb muscles, brachioradialis and pronator quadratus shorten and rotate the distal radius."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "distance",
+        "label": "Distance from the wrist joint"
+      },
+      {
+        "key": "instability",
+        "label": "Unstable joint after fixation, original series"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Close to the wrist",
+        "distance": "Under 7.5 cm",
+        "instability": "12 of 22",
+        "managementImplication": "Plate the radius, then test the distal radioulnar joint",
+        "sourceLabels": [
+          "Alajmi et al. Galeazzi fracture dislocations, illustrated review, 2020 (PMC)",
+          "Takemoto et al. Ulnar variance and instability after Galeazzi fractures, 2014 (PMC)"
+        ]
+      },
+      {
+        "classification": "Farther from the wrist",
+        "distance": "Over 7.5 cm",
+        "instability": "1 of 18",
+        "managementImplication": "Plate the radius, then test the distal radioulnar joint; a later series found 13 of 33 unstable",
+        "sourceLabels": [
+          "Alajmi et al. Galeazzi fracture dislocations, illustrated review, 2020 (PMC)",
+          "Takemoto et al. Ulnar variance and instability after Galeazzi fractures, 2014 (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Galeazzi is a broken radius with the wrist joint out. Monteggia is a broken ulna with the radial head out.",
+    "On the lateral view, check that the ulnar head lines up with the radius."
+  ],
+  "pearls": [
+    "Radius broken, ulna fine? Look at the wrist before you call it simple.",
+    "Fix the radius first. The joint often follows."
+  ],
+  "pitfalls": [
+    "Stopping at the radius.",
+    "Treating an adult in a cast. It failed in 80 to 92% in two older series.",
+    "Trusting distance alone to rule out an unstable joint."
+  ],
+  "schematic": {
+    "description": "AP forearm with the radial shaft broken in its distal third, a 7.5 cm mark from the wrist joint, and the ulnar head out of line.",
+    "labels": [
+      "7.5 cm",
+      "Distal radioulnar joint",
+      "Radial shaft fracture"
+    ]
+  },
+  "exampleCaseIds": [
+    "galeazzi-001"
+  ],
+  "exampleCases": [
+    {
+      "id": "galeazzi-001",
+      "classification": "Close to the wrist",
+      "imageStatus": "licensed",
+      "note": "Panagopoulos et al 2021 Fig. 1, right forearm, CC BY 3.0 (attr-0144); authors place it less than 7.5 cm from the joint."
+    }
+  ],
+  "uncertainties": [
+    "The 7.5 cm cutoff did not predict instability in a later series of 50: 7 of 17 were unstable below it and 13 of 33 above it.",
+    "The casting failure figures are decades old. No modern comparison was found."
+  ],
+  "sources": [
+    {
+      "label": "Alajmi et al. Galeazzi fracture dislocations, illustrated review, 2020 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7444983/"
+    },
+    {
+      "label": "Takemoto et al. Ulnar variance and instability after Galeazzi fractures, 2014 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3948522/"
+    },
+    {
+      "label": "Panagopoulos et al. Bilateral Galeazzi fracture-dislocations, 2021 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8476194/"
+    },
+    {
+      "label": "Mikić. Galeazzi fracture-dislocations, 1975 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1201989/"
+    },
+    {
+      "label": "Alajmi TAS et al. Chronic Galeazzi fracture-dislocation, 2020 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7933643/"
+    }
+  ]
+}

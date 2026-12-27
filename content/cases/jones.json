@@ -1,0 +1,282 @@
+[
+  {
+    "id": "jones-001",
+    "pack": "jones",
+    "fractureType": "fifth-metatarsal",
+    "classificationSystem": "Lawrence and Botte zones",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "A 19-year-old male college wrestler is evaluated in a sports medicine clinic for pain along the outer side of his left foot. It began 2 weeks ago when he twisted the foot in training, and he has kept wrestling with a limp. He is healthy and takes no medications. He is tender over the outer midfoot, just beyond the bony bump at the base of the little toe ray. The ankle is not tender. The skin is closed, foot pulses are 2+, and sensation is intact. He hopes to compete this season. A left foot radiograph is shown.",
+    "keyInfo": [
+      "just beyond the bony bump",
+      "kept wrestling with a limp",
+      "He hopes to compete this season"
+    ],
+    "image": {
+      "src": "/images/foot-201.webp",
+      "alt": "AP left fifth metatarsal, transverse fracture line where the base meets the shaft",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/foot-201.webp",
+          "alt": "AP left fifth metatarsal, transverse fracture line where the base meets the shaft",
+          "attributionId": "attr-0145"
+        }
+      ],
+      "attributionId": "attr-0145"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Base of the fourth metatarsal",
+          "Cuboid",
+          "Neck of the fifth metatarsal",
+          "Proximal fifth metatarsal",
+          "Proximal phalanx of the little toe"
+        ],
+        "correctIndex": 3,
+        "explanation": "The line crosses the proximal fifth metatarsal where the base meets the shaft. The neck is at the far end near the toe. The visible parts of the cuboid and the fourth metatarsal base are intact.",
+        "distractors": [
+          {
+            "option": "Base of the fourth metatarsal",
+            "error": "Reads the neighboring bone",
+            "category": "location",
+            "why": "The fourth metatarsal base is beside the break and has a smooth outline."
+          },
+          {
+            "option": "Cuboid",
+            "error": "Looks behind the joint",
+            "category": "location",
+            "why": "The cuboid is on the other side of the joint, and its visible edge is smooth."
+          },
+          {
+            "option": "Neck of the fifth metatarsal",
+            "error": "Reads the wrong end of the bone",
+            "category": "location",
+            "why": "The neck is near the toe. This line is at the other end."
+          },
+          {
+            "option": "Proximal phalanx of the little toe",
+            "error": "Mistakes the toe for the metatarsal",
+            "category": "location",
+            "why": "The phalanx is beyond the joint at the top of the film and is whole."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "Distal shaft spiral fracture",
+          "Fifth metatarsal neck fracture",
+          "Zone 1, avulsion",
+          "Zone 2, Jones fracture",
+          "Zone 3, proximal shaft stress fracture"
+        ],
+        "correctIndex": 3,
+        "explanation": "The line is beyond the tuberosity, at about the level of the joint between the fourth and fifth metatarsals, which is zone 2. The authors who published this film call it a Jones fracture. It sits close to the zone 3 border, and readers often disagree on zone 2 against zone 3.",
+        "distractors": [
+          {
+            "option": "Distal shaft spiral fracture",
+            "error": "Uses the other end of the bone",
+            "category": "location",
+            "why": "That fracture runs along the shaft near the toe. This line is short, transverse and proximal."
+          },
+          {
+            "option": "Fifth metatarsal neck fracture",
+            "error": "Reads the wrong end of the bone",
+            "category": "location",
+            "why": "The neck is near the toe and is whole."
+          },
+          {
+            "option": "Zone 1, avulsion",
+            "error": "Calls every break at the base an avulsion",
+            "category": "reflex",
+            "why": "Zone 1 pulls off the tuberosity. This line is beyond it."
+          },
+          {
+            "option": "Zone 3, proximal shaft stress fracture",
+            "error": "Places the line past the joint",
+            "category": "pattern",
+            "why": "This is a close call. Zone 3 starts just past the joint between the fourth and fifth metatarsals. For an athlete, the treatment is much the same."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Elastic bandage with early return to weight training",
+          "Excision of the proximal fragment with tendon repair",
+          "Hard-soled shoe with wrestling again at 2 weeks",
+          "Intramedullary screw fixation of the metatarsal",
+          "Plate fixation with bone graft as the first operation"
+        ],
+        "correctIndex": 3,
+        "explanation": "Healing is less reliable here, and he wants to compete. In pooled studies of athletes, about 99% returned to play after a screw against about 72% without surgery, though that second figure is uncertain. A non-weight-bearing cast is a fair choice for a less active patient, with a higher chance of nonunion.",
+        "distractors": [
+          {
+            "option": "Elastic bandage with early return to weight training",
+            "error": "Applies the plan for an avulsion",
+            "category": "fit",
+            "why": "Early loading suits a tuberosity avulsion. At this level it risks nonunion."
+          },
+          {
+            "option": "Excision of the proximal fragment with tendon repair",
+            "error": "Uses surgery for a small avulsed piece",
+            "category": "fit",
+            "why": "Excision is for small painful tuberosity fragments. This fragment is the whole base of the bone."
+          },
+          {
+            "option": "Hard-soled shoe with wrestling again at 2 weeks",
+            "error": "Treats pain and not healing",
+            "category": "undertreatment",
+            "why": "He has already limped through 2 weeks of wrestling. Loading it unfixed invites nonunion."
+          },
+          {
+            "option": "Plate fixation with bone graft as the first operation",
+            "error": "Treats a new fracture like a nonunion",
+            "category": "overtreatment",
+            "why": "Bone graft is for delayed union or nonunion. A screw is the usual first operation."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Sideways load on the outer foot with the heel up. Repeated load can weaken the bone first.",
+        "stability": "It may look undisplaced, but every step bends the bone at this level.",
+        "bloodSupply": "A watershed: the shaft's nutrient artery and the vessels of the base meet here, so healing is slower.",
+        "healing": "Pooled union in zone 2 was about 77% without surgery and 96% with it. A newer review found a smaller gap (nonunion about 12% against 3%).",
+        "missRisk": "Treating it as a tuberosity avulsion. One heals in a shoe and the other may not."
+      },
+      "pearl": "At the bump, a boot. Past the bump, beware.",
+      "attendingTip": "Put one finger on the bump at the base of the fifth metatarsal. Pain on it is one injury, and pain just past it is another. Ask when he competes next before you say cast or screw."
+    },
+    "tags": [
+      "wave3",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Hoshino T et al 2019, Jones fractures in sumo wrestlers, source of this film, CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6854976/"
+      },
+      {
+        "label": "Attia AK 2021, Return to Play and Fracture Union After the Surgical Management of Jones Fractures in Athletes: A Systematic Review and Meta-analysis (PMID 33740393)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33740393/"
+      },
+      {
+        "label": "Rikken QGH 2021, Adequate union rates for the treatment of acute proximal fifth metatarsal fractures (PMID 32474612)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32474612/"
+      },
+      {
+        "label": "Encinas R 2026, Clinical Outcomes and Complications of Surgical and Conservative Treatment for Jones Fractures: A Systematic Review (PMID 42319275)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42319275/"
+      },
+      {
+        "label": "Herterich V 2021, Fifth Metatarsal Fracture: A Systematic Review of the Treatment of Fractures of the Base of the Fifth Metatarsal Bone (PMID 34789369)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34789369/"
+      },
+      {
+        "label": "Noori N 2022, What Is the Interrater and Intrarater Reliability of the Lawrence and Botte Classification System of Fifth Metatarsal Base Fractures? (PMID 35081080)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35081080/"
+      },
+      {
+        "label": "Cheung CN 2016, Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications (PMID 28144601)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28144601/"
+      },
+      {
+        "label": "Chloros GD 2022, Fifth metatarsal fractures: an update on management, complications, and outcomes (PMID 35073515)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35073515/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray, plaster and crutches. No screws and no orthopedic surgeon. The referral hospital is a day's travel away and charges for surgery.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "work-constraint"
+      ],
+      "stem": "This is a different patient. A 38-year-old farmer has the same fracture, 2 days old and not displaced. He does not play sport and cannot pay for surgery now. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Hard-soled shoe with farm work as pain allows",
+        "Non-weight-bearing cast for 6 weeks with no films",
+        "Non-weight-bearing cast with films until it heals",
+        "Transfer today because a cast will not heal it",
+        "Walking cast for 2 weeks before full farm work"
+      ],
+      "correctIndex": 2,
+      "explanation": "Most of these heal without a screw: about 77% in pooled studies. That makes a cast a reasonable first plan for someone who is not an athlete, as long as he stays off the foot and healing is checked on film. He should know that about 1 in 4 may need surgery later.",
+      "distractors": [
+        {
+          "option": "Hard-soled shoe with farm work as pain allows",
+          "error": "Applies the plan for an avulsion",
+          "category": "fit",
+          "why": "A shoe suits a tuberosity avulsion. Farm work loads the weak spot, and nobody checks that it heals."
+        },
+        {
+          "option": "Non-weight-bearing cast for 6 weeks with no films",
+          "error": "Assumes it healed on schedule",
+          "category": "undertreatment",
+          "why": "Union here is slow and can fail. A film has to show it before he loads the foot."
+        },
+        {
+          "option": "Transfer today because a cast will not heal it",
+          "error": "Overstates the risk",
+          "category": "overtreatment",
+          "why": "About 3 in 4 heal without surgery. Same-day transfer is not needed for a closed, undisplaced fracture."
+        },
+        {
+          "option": "Walking cast for 2 weeks before full farm work",
+          "error": "Loads it too soon",
+          "category": "undertreatment",
+          "why": "Average time to union was about 11 weeks without surgery. Two weeks is far too short."
+        }
+      ],
+      "fieldNotes": {
+        "changes": "Without a pressing need to return to sport, and with surgery far away and costly, a cast becomes the sensible first step.",
+        "unchanged": "The blood supply is just as poor, so weight stays off the foot, and union has to be proven on film.",
+        "evidence": "Pooled union for acute zone 2 fractures was 77.4% without surgery and 96.3% with it, mostly from retrospective studies.",
+        "evidenceSource": 0,
+        "transferTrigger": "Call the referral hospital if there is no callus on film by 6 to 8 weeks. Refer for a screw if there is no union by about 3 months, if the fracture displaces, or if the line has hard white edges that suggest an old stress fracture."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Rikken QGH 2021, Adequate union rates for the treatment of acute proximal fifth metatarsal fractures (PMID 32474612)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32474612/",
+          "pmid": "32474612",
+          "doi": "10.1007/s00167-020-06072-8"
+        },
+        {
+          "label": "Encinas R 2026, Clinical Outcomes and Complications of Surgical and Conservative Treatment for Jones Fractures: A Systematic Review (PMID 42319275)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42319275/",
+          "pmid": "42319275",
+          "doi": "10.5435/jaaos-d-25-01516"
+        },
+        {
+          "label": "Kingery MT 2024, Clinical and Radiographic Healing of Nonoperative and Operative Treatment of Jones Fractures (PMID 38546126)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38546126/",
+          "pmid": "38546126",
+          "doi": "10.1177/10711007241227931"
+        },
+        {
+          "label": "Chloros GD 2022, Fifth metatarsal fractures: an update on management, complications, and outcomes (PMID 35073515)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35073515/",
+          "pmid": "35073515",
+          "doi": "10.1530/eor-21-0025"
+        },
+        {
+          "label": "Cheung CN 2016, Proximal Fifth Metatarsal Fractures: Anatomy, Classification, Treatment and Complications (PMID 28144601)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28144601/",
+          "pmid": "28144601",
+          "doi": "10.5812/atr.33298"
+        }
+      ]
+    }
+  }
+]
