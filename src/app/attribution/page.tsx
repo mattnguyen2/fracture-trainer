@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TopBar } from "@/components/Menu";
 import { ModelNotes } from "@/components/ModelNotes";
+import { ReportLink } from "@/components/ReportLink";
 import { APP_NAME } from "@/lib/brand";
 import { OWN_LICENSE } from "@/lib/attribution";
 import { modelFiles } from "@/lib/anatomy";
@@ -34,6 +35,7 @@ export default function AttributionPage() {
         {` ${APP_NAME}`}; no endorsement implied. Each case also shows its image credit after the
         answers are revealed.
       </p>
+      <ReportLink />
       {pending > 0 && (
         <p className="rounded-control border border-dashed border-line p-3 text-sm text-muted">
           {pending} case image{pending === 1 ? " is" : "s are"} pending license check and not shown yet.

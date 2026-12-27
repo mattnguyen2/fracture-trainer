@@ -154,7 +154,7 @@ export function CaseReveal({
 
       {fieldVariant && <FieldNotes v={fieldVariant} />}
 
-      <TrustFooter sources={c.sources} hasFilm={films.some((f) => !f.noFilm && !f.pending)} />
+      <TrustFooter caseId={c.id} sources={c.sources} hasFilm={films.some((f) => !f.noFilm && !f.pending)} />
 
       {continueHref ? (
         <Link href={continueHref} data-go className={PRIMARY}>

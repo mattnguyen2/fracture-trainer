@@ -569,7 +569,7 @@ function Summary(props: {
         </section>
       )}
 
-      <TrustFooter sources={sources} hasFilm />
+      <TrustFooter caseId={`${w.id} (case ${c.id})`} sources={sources} hasFilm />
 
       <Link href="/walkthrough" data-go className={PRIMARY}>
         Next patient

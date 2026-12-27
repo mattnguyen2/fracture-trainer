@@ -137,7 +137,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
               <p className="mt-1 text-lg font-medium leading-snug">{pair.pearl}</p>
             </section>
 
-            <TrustFooter sources={pair.sources} hasFilm />
+            <TrustFooter caseId={pair.id} sources={pair.sources} hasFilm />
 
             {reference && (
               <Link
