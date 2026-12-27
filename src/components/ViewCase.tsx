@@ -50,7 +50,7 @@ function CaseSheet({ history, films, onClose }: Props & { onClose: () => void })
       onClose={onClose}
       // The panel fills the dialog, so only a tap on the backdrop lands on the dialog itself.
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="mx-auto mt-auto mb-0 max-h-[85svh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-3xl bg-transparent text-ink backdrop:bg-canvas/80"
+      className="mx-auto mt-auto mb-0 max-h-[85svh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-sheet bg-transparent text-ink backdrop:bg-canvas/80"
     >
       <SlideUp>
         <div className="bg-surface px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
@@ -71,7 +71,7 @@ function CaseSheet({ history, films, onClose }: Props & { onClose: () => void })
                 </p>
               ) : f.pending ? null : (
                 // eslint-disable-next-line @next/next/no-img-element -- the film already loaded behind the sheet, same file (see FilmViewer)
-                <img key={f.src} src={f.src} alt={f.alt} width={f.size?.w} height={f.size?.h} className="h-28 w-auto rounded-lg" />
+                <img key={f.src} src={f.src} alt={f.alt} width={f.size?.w} height={f.size?.h} className="h-28 w-auto rounded-control" />
               ),
             )}
           </div>

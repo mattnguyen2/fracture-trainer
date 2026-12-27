@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Bro } from "@/components/Bro";
 import { TopBar } from "@/components/Menu";
 import { reviewHref, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
 import { ERROR_LABEL } from "@/lib/errors";
 import { daysBetween } from "@/lib/dates";
-import { Bar, Flame, pct, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
+import { Bar, EmptyNote, Flame, pct, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
 import { RiseIn } from "@/components/Motion";
 import { Skeleton } from "@/components/Skeleton";
 import { useSummary } from "@/components/useSummary";
+import { BRO_FIRST_CASE } from "@/lib/mascot";
 
 interface Props {
   cases: CaseSummary[];
@@ -21,13 +23,13 @@ export function Dashboard({ cases, packs }: Props) {
   const s = useSummary(cases, packs);
 
   return (
-    <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
+    <main data-wide className="flex flex-col gap-section px-gutter pt-4 lg:pt-8 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
         </Link>
       </TopBar>
-      <h1 className="-mt-4 text-2xl font-semibold">Progress</h1>
+      <h1 className="-mt-4 text-2xl lg:mt-0 font-semibold">Progress</h1>
 
       {!s ? (
         <div className="grid grid-cols-2 gap-3">
@@ -35,14 +37,27 @@ export function Dashboard({ cases, packs }: Props) {
             Loading your progress
           </p>
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-[90px] rounded-2xl" />
+            <Skeleton key={i} className="h-[90px] rounded-card" />
           ))}
-          <Skeleton className="col-span-2 mt-4 h-[134px] rounded-2xl" />
-          <Skeleton className="col-span-2 mt-4 h-[600px] rounded-2xl" />
+          <Skeleton className="col-span-2 mt-4 h-[134px] rounded-card" />
+          <Skeleton className="col-span-2 mt-4 h-[600px] rounded-card" />
         </div>
+      ) : s.casesSeen === 0 && s.errors.length === 0 ? (
+        <section className="flex flex-col items-start rounded-sheet bg-surface p-5 lg:p-8">
+          <Bro reaction={BRO_FIRST_CASE} size={96} />
+          <p className="mt-4 text-3xl font-bold">Nothing to measure yet</p>
+          <p className="mt-1 text-muted">Finish one case and your streak, accuracy by type and mistakes show up here.</p>
+          <Link
+            href="/learn"
+            data-go
+            className="press mt-5 flex min-h-14 w-full items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press lg:w-64"
+          >
+            Start today&rsquo;s cases
+          </Link>
+        </section>
       ) : (
-        <RiseIn className="flex flex-col gap-7">
-          <div className="grid grid-cols-2 gap-3">
+        <RiseIn className="flex flex-col gap-section">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Stat label="Streak">
               <span className="flex items-center gap-1">
                 <Flame lit={s.streak > 0} />
@@ -65,6 +80,8 @@ export function Dashboard({ cases, packs }: Props) {
             </Stat>
           </div>
 
+          <div className="flex flex-col gap-section lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+          <div className="flex flex-col gap-section">
           <Targeting s={s} />
 
           <ErrorPatterns s={s} />
@@ -81,6 +98,8 @@ export function Dashboard({ cases, packs }: Props) {
             </ul>
           </section>
 
+          </div>
+          <div className="flex flex-col gap-section">
           <FieldAccuracy s={s} />
 
           <DangerZone s={s} />
@@ -106,6 +125,9 @@ export function Dashboard({ cases, packs }: Props) {
             </ul>
           </section>
 
+          </div>
+          </div>
+
           <p className="text-sm text-muted">
             Progress is stored on this device only. Your answers and scores are never sent anywhere.
           </p>
@@ -113,7 +135,7 @@ export function Dashboard({ cases, packs }: Props) {
       )}
       <Link
         href="/settings"
-        className="press flex min-h-14 items-center justify-between rounded-2xl border border-line px-4 text-ink active:bg-raised"
+        className="press flex min-h-14 items-center justify-between rounded-card border border-line px-4 text-ink active:bg-raised"
       >
         <span>
           Settings <span className="block text-sm text-muted">Export or import your progress</span>
@@ -126,8 +148,8 @@ export function Dashboard({ cases, packs }: Props) {
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-line p-4">
-      <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
+    <div className="rounded-card border border-line p-4">
+      <p className="text-sm text-muted">{label}</p>
       <div className="mt-1 text-3xl font-semibold tabular-nums">{children}</div>
     </div>
   );
@@ -155,7 +177,7 @@ function Targeting({ s }: { s: Summary }) {
     );
   }
   return (
-    <section className="rounded-2xl border border-line bg-surface p-4">
+    <section className="rounded-card border border-line bg-surface p-4">
       <SectionTitle>Weakness targeting</SectionTitle>
       <p className="mt-2 text-ink">{body}</p>
     </section>
@@ -172,9 +194,9 @@ function ErrorPatterns({ s }: { s: Summary }) {
         not sorted this way yet and do not count.
       </p>
       {s.errors.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">No mistakes to rank yet.</p>
+        <EmptyNote>No mistakes to rank yet.</EmptyNote>
       ) : (
-        <ol className="mt-3 divide-y divide-line rounded-2xl border border-line">
+        <ol className="mt-3 divide-y divide-line rounded-card border border-line">
           {s.errors.map((e, i) => (
             <li key={e.category} className="flex gap-3 px-4 py-3">
               <span className="tabular-nums text-muted">{i + 1}.</span>
@@ -209,9 +231,7 @@ function FieldAccuracy({ s }: { s: Summary }) {
         rural version so far.
       </p>
       {f.attempts === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">
-          No rural attempts yet. Choose Rural or Mixed in Settings.
-        </p>
+        <EmptyNote>No rural attempts yet. Choose Rural or Mixed in Settings.</EmptyNote>
       ) : (
         <>
           <p className="mt-3 text-ink">
@@ -250,9 +270,7 @@ function DangerZone({ s }: { s: Summary }) {
         Cases you classified wrong while fairly sure or certain. The idea comes back soonest, on a different film when there is one. Tap a case to review it now.
       </p>
       {s.dangerZone.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">
-          None right now.
-        </p>
+        <EmptyNote good>None right now.</EmptyNote>
       ) : (
         <>
           <ul className="mt-3 flex flex-col gap-2">
@@ -260,7 +278,7 @@ function DangerZone({ s }: { s: Summary }) {
               <li key={d.caseId}>
                 <Link
                   href={reviewHref([d.caseId])}
-                  className="press flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
+                  className="press flex min-h-16 items-center justify-between gap-3 rounded-card border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
                 >
                   <span className="min-w-0">
                     <span className="block font-medium">{d.packTitle}</span>
@@ -275,7 +293,7 @@ function DangerZone({ s }: { s: Summary }) {
           {s.dangerZone.length > 1 && (
             <Link
               href={reviewHref(s.dangerZone.map((d) => d.caseId))}
-              className="press mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+              className="press mt-3 flex min-h-14 items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised"
             >
               Review all {s.dangerZone.length}
             </Link>

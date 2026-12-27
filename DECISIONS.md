@@ -454,3 +454,15 @@ Dated one-line decision log. Newest at the bottom.
   - Tier C zones are a separate piece in the light file, split off before compression.
   - Builder's choice: it is recorded beside the released body (`light-body-next.json`), not over it, because the app still ships the old one.
   - Open, for Mathew: what a tap on the lower spine opens. No region of ours holds V1 to V6.
+- 2026-12-26: Desktop layout, design tokens and Walkthrough hub, asked for by Mathew, on branch preview-desktop-ui. The phone layout is kept.
+  - Desktop starts at 1024px: sidebar, content up to 1200px, film at the left and question at the right, 3D at full height, keyboard (specs/case-flow.md sections 2 and 6).
+  - Mint means one thing: the button that moves on. Replaces "primary and correct mint" (2026-12-21). Builder's choice, open to change: right answers are sea green #5eead4, one token (`--color-correct`). Selected tabs and filters are ink, not mint.
+  - The mode colors are gone, and violet and gold with them. Replaces "3D Identifier keeps gold on its chevrons and in the menu".
+  - Type is locked to seven sizes, corners to four, labels are sentence case (tests/tokens.test.ts). The app name is no longer mint capitals.
+  - Feedback is a sheet at the bottom of the screen in Learn and Walkthrough. Compare keeps its own, because its films gain pins above the answer.
+  - 3D viewer: the model notes and credits are closed under "About this model". The disclaimer stays in view.
+  - Walkthrough opens on one next patient (specs/walkthrough.md, "Hub"). A case left part way is saved on this device, as `walkthroughRun` in the same storage key.
+  - Two walkthrough titles named the injury before the case and were changed: "Open forearm fracture at a health post" is "Bent forearm at a health post", and "Wrist fracture in the emergency department" is "Tripped on the rug". No other content changed.
+- 2026-12-26: preview-desktop-ui merged into main. Its color and hub decisions, in the entry above, now stand. Where an older line says otherwise, the older line is history: the mint, violet and gold roles in the 2026-12-21 palette, gold for 3D Identifier (2026-12-21), and the chevron and answer card colors.
+- 2026-12-26: A tap on the lower spine opens a region of her own lumbar vertebrae, V1 to V6, decided by Mathew. The male Spine stays a separate region, labelled as a variant from another donor, and is never joined to her. Closes "Open, for Mathew: what a tap on the lower spine opens" above. Not built: the region does not exist yet, and the next light body is not in the app.
+- 2026-12-26: Own-model lumbar V4 and V5, decided by Mathew: the drawn surface at the bases of their joints is Tier C, like V6. About 75 mm2 on each. Refreeze pending: `own-lumbar.9097ad94e0.glb`, its manifest and `light-body.c296250ff9.glb` do not mark it yet. None of them is in the app.

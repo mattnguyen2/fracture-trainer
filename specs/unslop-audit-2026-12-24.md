@@ -12,7 +12,7 @@ https://github.com/heydamir/unslop (plugin version 7b01aa91a3f0). Line numbers a
 
 ## Status
 Items 2 to 10 done on branch design-unslop-polish, cut from preview-own-ankle on 2026-12-24 at Mathew's request instead of from main.
-Item 1 waits for the font pass; 11 and 12 are skipped.
+Item 1 done on preview-desktop-ui, 2026-12-26, with the locked type scale; 11 and 12 are skipped.
 
 ## Verdict
 Light slop. No gradient text, glows, glass, blobs, hype copy or stock visuals; the palette is applied consistently.

@@ -246,7 +246,7 @@ export function Bro({ reaction, size = 88, className = "" }: { reaction: BroReac
       <div data-bro-figure className="origin-bottom shrink-0">
         <BroFigure key={state} pose={reaction.pose} hard={reaction.hard} height={size} />
       </div>
-      <p data-bro-bubble className="bro-bubble relative origin-left rounded-2xl border-2 border-canvas bg-white px-3 py-1.5 text-base font-extrabold leading-tight text-canvas">
+      <p data-bro-bubble className="bro-bubble relative origin-left rounded-card border-2 border-canvas bg-white px-3 py-1.5 text-base font-extrabold leading-tight text-canvas">
         {reaction.line}
       </p>
     </div>

@@ -112,7 +112,7 @@ export function useSharedArrival(scope: Scope, path: string) {
 function openSurface(from: DOMRect, column: DOMRect): Undo {
   const ghost = document.createElement("div");
   ghost.setAttribute("aria-hidden", "true");
-  ghost.className = "pointer-events-none fixed top-0 -z-10 origin-top-left rounded-2xl bg-raised";
+  ghost.className = "pointer-events-none fixed top-0 -z-10 origin-top-left rounded-card bg-raised";
   Object.assign(ghost.style, { left: `${column.left}px`, width: `${column.width}px`, height: `${window.innerHeight}px` });
   document.body.append(ghost);
   const start = `translate(${from.left - column.left}px, ${from.top}px) scale(${from.width / column.width}, ${from.height / window.innerHeight})`;
@@ -230,9 +230,11 @@ export function useReveal(scope: Scope, shake: boolean) {
   useLayoutEffect(() => {
     const stage = scope.current;
     if (!stage || pageCarries()) return;
-    const items = firstScreen([...stage.children], stage.getBoundingClientRect().top).filter((el) => !el.matches("[data-bro]"));
+    // In the two-column layout the cards are one level further down, inside its slots.
+    const cards = [...stage.children].flatMap((el) => (el.matches("[data-split]") ? [...el.children].flatMap((slot) => [...slot.children]) : [el]));
+    const items = firstScreen(cards, stage.getBoundingClientRect().top).filter((el) => !el.matches("[data-bro]"));
     // The cards at the top, not the whole reveal: that is several screens tall, too much for a phone to move at once.
-    const jolted = jolt.current ? [...stage.children].slice(0, 4) : [];
+    const jolted = jolt.current ? cards.slice(0, 4) : [];
     const marks = items.flatMap((el) => [...el.querySelectorAll("[data-mark]")]);
     return undoAll([
       // translate, because the entrance has the transform.
@@ -292,16 +294,12 @@ export function useSlideUp(scope: Scope) {
 
 // ---------- Answers ----------
 
-/** The explanation: the card slides down inside a clip while its text slides up by as much, which keeps the text still. */
-export function useOpening(card: Scope, text: Scope) {
+/** The feedback sheet comes up from the bottom edge. */
+export function useSheet(scope: Scope) {
   useLayoutEffect(() => {
-    if (!card.current || !text.current || pageCarries()) return;
-    const pace = { duration: FAST, ease: EASE_OUT };
-    return undoAll([
-      play(card.current, { transform: ["translateY(-100%)", "translateY(0%)"] }, pace),
-      play(text.current, { transform: ["translateY(100%)", "translateY(0%)"] }, pace),
-    ]);
-  }, [card, text]);
+    if (!scope.current || pageCarries()) return;
+    return play(scope.current, { transform: ["translateY(100%)", "translateY(0%)"] }, { duration: BASE, ease: EASE.settle });
+  }, [scope]);
 }
 
 /** The mark on a graded answer pops, `delay` seconds after the tap. */

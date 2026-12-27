@@ -21,7 +21,7 @@ export function StructureCard({ s, region, onOpen, about }: CardProps) {
     ...cited.map((id) => [SOURCES[id].label, SOURCES[id].url] as const),
   ]);
   return (
-    <section data-testid="structure-card" className="rounded-3xl bg-sky/10 p-5 shadow-[0_0_32px_-8px] shadow-sky/50">
+    <section data-testid="structure-card" className="rounded-sheet bg-sky/10 p-5">
       <h3 className="text-lg font-semibold leading-snug text-sky">{s.name}</h3>
       {about && <p className="mt-1 leading-snug text-ink">{about.lookAlike.text}</p>}
       {why && <p className={`mt-1 leading-snug ${s.whyItMatters || about ? "text-ink" : "text-muted"}`}>{why}</p>}

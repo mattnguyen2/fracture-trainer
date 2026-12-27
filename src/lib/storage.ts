@@ -4,7 +4,7 @@
 import { APP_NAME } from "./brand";
 import { ERROR_CATEGORIES, type ErrorCount } from "./errors";
 import { deriveStandardTrack } from "./field";
-import type { CaseProgress, ConceptProgress, FieldProgress, Progress } from "./types";
+import type { CaseProgress, ConceptProgress, FieldProgress, Progress, WalkRun } from "./types";
 
 export const STORAGE_KEY = "ft:v1";
 
@@ -66,6 +66,18 @@ function migrateErrors(raw: unknown): Progress["errors"] {
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
+const isIndex = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0;
+
+/** Shape only: resumeWalk checks it against the walkthrough itself. */
+function migrateRun(raw: unknown): WalkRun | null {
+  if (!raw || typeof raw !== "object") return null;
+  const { id, setting, pos, answers, examined } = raw as Record<string, unknown>;
+  if (typeof id !== "string" || !isIndex(pos)) return null;
+  if (setting !== "standard" && setting !== "field" && setting !== "paired") return null;
+  if (!Array.isArray(answers) || !answers.every((a) => a === null || isIndex(a))) return null;
+  return { id, setting, pos, answers, examined: Array.isArray(examined) ? examined.filter(isIndex) : [] };
+}
+
 /** Bring any stored shape up to the current version. Unknown or corrupt data becomes empty progress. */
 export function migrate(raw: unknown): Progress {
   const base = emptyProgress();
@@ -115,6 +127,8 @@ export function migrate(raw: unknown): Progress {
     }
     if (Object.keys(w).length > 0) base.walkthroughs = w;
   }
+  const run = migrateRun(r.walkthroughRun);
+  if (run) base.walkthroughRun = run;
   const errors = migrateErrors(r.errors);
   if (errors) base.errors = errors;
   if (r.settings && typeof r.settings === "object") base.settings = r.settings as Record<string, unknown>;

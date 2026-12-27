@@ -3,6 +3,7 @@
 // keep the two in step.
 
 import type { ErrorCategory, ErrorCount } from "./errors";
+import type { DecideMode } from "./field";
 
 export type QuestionKind = "locate" | "classify" | "decide";
 
@@ -229,6 +230,18 @@ export interface FieldProgress {
   correctCount: number;
 }
 
+/** A walkthrough left part way, so it can be picked up again (src/lib/walkthrough.ts). */
+export interface WalkRun {
+  id: string;
+  /** The setting it was started under; it decides which steps are asked. */
+  setting: DecideMode;
+  pos: number;
+  /** Authored-order answer per step, null where there is none. */
+  answers: (number | null)[];
+  /** Examine items opened, in order. */
+  examined: number[];
+}
+
 export interface Progress {
   version: 1;
   streak: Streak;
@@ -248,6 +261,8 @@ export interface Progress {
    * apart so Walkthrough accuracy never changes Learn stats or the daily set.
    */
   walkthroughs?: Record<string, CaseProgress>;
+  /** The one walkthrough left part way. Gone once it is finished; starting another replaces it. */
+  walkthroughRun?: WalkRun;
   /** Wrong options offered and picked, by kind of mistake (specs/error-taxonomy.md). Learn and Rounds. */
   errors?: Partial<Record<ErrorCategory, ErrorCount>>;
   settings: Record<string, unknown>;

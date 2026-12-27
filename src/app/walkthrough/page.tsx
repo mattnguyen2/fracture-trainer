@@ -1,6 +1,6 @@
 import { loadWalkthroughs } from "@/lib/content";
-import { tracksOf, TIER_LABEL, walkthroughHref } from "@/lib/walkthrough";
-import { WalkthroughList, type WalkthroughCard } from "./WalkthroughList";
+import { stepsFor, TIER_LABEL, walkthroughHref } from "@/lib/walkthrough";
+import { WalkthroughHub, type WalkthroughCard } from "./WalkthroughHub";
 
 export const metadata = { title: "Walkthrough" };
 
@@ -12,9 +12,8 @@ export default function WalkthroughIndex() {
       href: walkthroughHref(w.id),
       title: w.title,
       tier: p.type === "presentation" ? TIER_LABEL[p.tier] : "",
-      density: w.density,
-      tracks: tracksOf(w),
+      steps: { standard: stepsFor(w, "standard").length, field: stepsFor(w, "field").length, paired: stepsFor(w, "paired").length },
     };
   });
-  return <WalkthroughList cards={cards} />;
+  return <WalkthroughHub cards={cards} />;
 }

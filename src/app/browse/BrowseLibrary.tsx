@@ -17,7 +17,7 @@ interface Props {
 
 const STATUS: Record<CaseStatus, { label: string; className: string }> = {
   new: { label: "New", className: "border-line text-muted" },
-  right: { label: "Last: right", className: "border-primary/50 text-primary" },
+  right: { label: "Last: right", className: "border-correct/50 text-correct" },
   wrong: { label: "Last: wrong", className: "border-danger/50 text-danger" },
   danger: { label: "Confident and wrong", className: "border-danger/50 bg-danger/15 text-danger" },
 };
@@ -44,33 +44,33 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
   const count = (id: string | null) => cases.filter((c) => !id || c.pack === id).length;
 
   return (
-    <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
+    <main data-wide className="flex flex-col gap-5 px-gutter pt-4 lg:pt-8 pb-6">
+      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2 lg:hidden">
         Home
       </Link>
       <div>
-        <SharedTarget path="/browse" className="w-fit text-sm font-medium uppercase tracking-widest text-primary">
+        <SharedTarget path="/browse" className="w-fit text-sm font-semibold text-muted">
           Browse
         </SharedTarget>
         <h1 className="mt-1 text-2xl font-semibold leading-tight">References and every case.</h1>
       </div>
 
       <section aria-labelledby="references">
-        <h2 id="references" className="text-sm font-medium uppercase tracking-wider text-muted">
+        <h2 id="references" className="text-sm font-semibold text-muted">
           Classification references
         </h2>
-        <ul className="mt-2 grid gap-2">
+        <ul className="mt-2 grid gap-2 lg:grid-cols-2 lg:gap-3">
           {references.map((r) => (
             <li key={r.slug}>
               <Link
                 href={referenceHref(r.slug)}
-                className="press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2 active:bg-raised"
+                className="press flex min-h-14 items-center justify-between gap-3 rounded-card border border-line px-4 py-2 active:bg-raised"
               >
                 <span>
                   <span className="font-medium">{r.system}</span>
                   <span className="block text-sm text-muted">Criteria, pearls, pitfalls, sources</span>
                 </span>
-                <Icon name="chevron-right" className="h-5 w-5 text-primary" />
+                <Icon name="chevron-right" className="h-5 w-5 text-muted" />
               </Link>
             </li>
           ))}
@@ -78,14 +78,14 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
       </section>
 
       <div>
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Cases</h2>
+        <h2 className="text-sm font-semibold text-muted">Cases</h2>
         <p className="mt-1 text-muted">
           Tap a case to study the film, then reveal the answers, science card and pearl. Studying here does not
           count as an attempt.
         </p>
       </div>
 
-      <div role="group" aria-label="Filter by pack" className="-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1">
+      <div role="group" aria-label="Filter by pack" className="-mx-gutter flex gap-2 overflow-x-auto overscroll-x-contain px-gutter pb-1 lg:flex-wrap">
         {[null, ...packs.map((p) => p.id)].map((id) => {
           const p = packs.find((x) => x.id === id);
           const on = pack === id;
@@ -96,10 +96,10 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
               aria-pressed={on}
               onClick={() => choose(id)}
               className={`press min-h-11 shrink-0 rounded-full border px-4 text-sm ${
-                on ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
+                on ? "border-ink bg-raised font-semibold text-ink" : "border-line bg-surface text-ink"
               }`}
             >
-              {p ? p.title : "All"} <span className={on ? "text-on-primary" : "text-muted"}>{count(id)}</span>
+              {p ? p.title : "All"} <span className={on ? "text-ink" : "text-muted"}>{count(id)}</span>
             </button>
           );
         })}
@@ -110,10 +110,10 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
         if (list.length === 0) return null;
         return (
           <section key={p.id} aria-labelledby={`pack-${p.id}`}>
-            <h2 id={`pack-${p.id}`} className="text-sm font-medium uppercase tracking-wider text-muted">
-              {p.title} <span className="normal-case tracking-normal text-muted">· {p.system}</span>
+            <h2 id={`pack-${p.id}`} className="text-sm font-semibold text-muted">
+              {p.title} <span className="normal-case text-muted">· {p.system}</span>
             </h2>
-            <ul className="mt-2 flex flex-col gap-2">
+            <ul className="mt-2 grid gap-2 lg:grid-cols-2 lg:gap-3">
               {list.map((item) => (
                 <CaseRow key={item.id} item={item} showStatus={progress !== null} />
               ))}
@@ -131,7 +131,7 @@ function CaseRow({ item, showStatus }: { item: BrowseItem; showStatus: boolean }
     <li>
       <Link
         href={studyHref(item.id)}
-        className="press flex min-h-16 flex-col gap-2 rounded-2xl border border-line px-4 py-3 active:bg-raised"
+        className="press flex min-h-16 flex-col gap-2 rounded-card border border-line px-4 py-3 active:bg-raised"
       >
         <span className="leading-snug text-ink">{item.teaser}</span>
         <span className="flex flex-wrap items-center gap-2 text-xs">

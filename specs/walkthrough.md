@@ -24,6 +24,16 @@ Paired Decide shipped as Standard / Paired / Field. Mathew's later words were St
 5. Management decision tailored to tier capability (health post: analgesia, haematoma block where taught, splint, Ottawa-style rule-out, transfer decision; district: casting, traction, sometimes external fixation; regional: operative options). Mixed setting asks standard then field, contrast reveal, same as Paired Decide.
 6. Outcome reveal: consequence of the path, complication or social cost where cited, follow-up plan. Final summary with science card, field notes, pearl, sources.
 
+## Hub (2026-12-26)
+/walkthrough offers one patient, not a list (src/app/walkthrough/WalkthroughHub.tsx, `nextUp` in src/lib/walkthrough.ts).
+- The card: title, about 10 min and the number of steps under the learner's setting, how many of the 9 are done, one button.
+- Which patient: the case left part way (Resume, with its step), else the first one not done (Start), else the weakest
+  (Review): missed last time first, then the lowest share of runs right, then the longest unseen.
+- Titles name the patient, never the injury. tests/walkthroughHub.test.ts checks it.
+- "All 9" opens the full list on a phone. On a desktop the list is always beside the card.
+- A case is saved at every step from the first Continue on, one case at a time: starting another replaces it. It keeps the
+  setting it was started under. "Start over" shows on the step it was picked up at.
+
 ## Step 2 format (2026-12-26)
 The presentation is built from nodes, in this order. Each fact carries its `node`.
 

@@ -22,7 +22,7 @@ export default function AttributionPage() {
   const rows = ids.flatMap((id) => byId.get(id) ?? []);
   const pending = cases.filter(hasPendingFilm).length;
   return (
-    <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
@@ -35,13 +35,13 @@ export default function AttributionPage() {
         answers are revealed.
       </p>
       {pending > 0 && (
-        <p className="rounded-xl border border-dashed border-line p-3 text-sm text-muted">
+        <p className="rounded-control border border-dashed border-line p-3 text-sm text-muted">
           {pending} case image{pending === 1 ? " is" : "s are"} pending license check and not shown yet.
         </p>
       )}
       <ul className="flex flex-col gap-3">
         {rows.map((r) => (
-          <li key={r.attributionId} className="rounded-xl border border-line p-3 text-sm [overflow-wrap:anywhere]">
+          <li key={r.attributionId} className="rounded-control border border-line p-3 text-sm [overflow-wrap:anywhere]">
             <p className="font-mono text-xs text-muted">{r.file}</p>
             <p className="mt-1 text-ink">
               &ldquo;{r.title}&rdquo; by {r.author}, via{" "}

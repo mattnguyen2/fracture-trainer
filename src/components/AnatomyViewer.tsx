@@ -273,8 +273,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       }}
       className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-canvas text-ink backdrop:bg-canvas"
     >
-      <div className="mx-auto flex min-h-full max-w-xl flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
-        <header className="flex items-center justify-between gap-3 px-5 pt-3">
+      <div className="mx-auto flex min-h-full max-w-xl flex-col lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_auto_auto_1fr] pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+        <header className="flex items-center justify-between gap-3 px-5 pt-3 lg:col-start-2 lg:row-start-1">
           <h2 id="anatomy-title" className="text-xl font-semibold">
             {region?.title ?? "3D anatomy"}
           </h2>
@@ -291,7 +291,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         </header>
 
         {status !== "no-webgl" && region?.quiz.length !== 0 && (
-          <div role="group" aria-label="Mode" className="mx-5 mt-3 grid grid-cols-3 rounded-full bg-surface p-1">
+          <div role="group" aria-label="Mode" className="mx-5 mt-3 grid grid-cols-3 rounded-full bg-surface p-1 lg:col-start-2 lg:row-start-2">
             {MODES.map((m) => (
               <button
                 key={m.id}
@@ -308,7 +308,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         )}
 
         {mode !== "explore" && q && (
-          <div aria-live="polite" className="px-5 pt-4">
+          <div aria-live="polite" className="px-5 pt-4 lg:col-start-2 lg:row-start-3">
             <p className="text-lg font-medium leading-snug">
               <span className="mr-2 text-sm font-normal text-muted">
                 {(index % total) + 1}/{total}{" "}
@@ -319,7 +319,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           </div>
         )}
 
-        <div ref={boxRef} data-testid="anatomy-canvas" className={`anatomy-stage relative mt-2 min-h-64 w-full shrink-0 ${mode === "explore" ? "h-[50svh]" : mode === "find" ? "h-[44svh]" : "h-[38svh]"} ${status === "no-webgl" ? "hidden" : ""}`}>
+        <div ref={boxRef} data-testid="anatomy-canvas" className={`anatomy-stage relative mt-2 min-h-64 w-full shrink-0 lg:sticky lg:top-0 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:h-[calc(100dvh-4rem)] ${mode === "explore" ? "max-lg:h-[50svh]" : mode === "find" ? "max-lg:h-[44svh]" : "max-lg:h-[38svh]"} ${status === "no-webgl" ? "hidden" : ""}`}>
           {region && status !== "failed" && (
             <div
               key={region.region}
@@ -353,8 +353,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         </div>
 
         {status === "no-webgl" && region && (
-          <figure className="px-5 pt-4">
-            <Image src={region.fallbackImage.src} alt={region.fallbackImage.alt} width={780} height={860} unoptimized className="w-full rounded-2xl" />
+          <figure className="px-5 pt-4 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mx-auto lg:max-w-xl">
+            <Image src={region.fallbackImage.src} alt={region.fallbackImage.alt} width={780} height={860} unoptimized className="w-full rounded-card" />
             <figcaption className="mt-2 text-sm text-muted">
               This browser cannot show 3D, so here is a still picture and the list.
             </figcaption>
@@ -362,7 +362,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         )}
 
         {status === "ready" && region && (
-          <div role="group" aria-label="Turn the model" className="flex shrink-0 overflow-x-auto px-2 pt-1">
+          <div role="group" aria-label="Turn the model" className="flex shrink-0 overflow-x-auto px-2 pt-1 lg:sticky lg:top-[calc(100dvh-4rem)] lg:z-20 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:h-12 lg:max-w-full lg:self-start lg:justify-self-center">
             {region.views.map((v) => (
               <button key={v.id} type="button" onClick={() => view(v.id)} className="press min-h-11 shrink-0 rounded-full px-3 text-sm text-muted first:ml-auto last:mr-auto active:text-ink">
                 {v.label}
@@ -371,7 +371,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           </div>
         )}
 
-        <div className="flex flex-1 flex-col gap-4 px-5 pt-1 pb-6">
+        <div className="flex flex-1 flex-col gap-4 px-5 pt-1 pb-6 lg:col-start-2 lg:row-start-4 lg:pt-4">
           {region && mode === "explore" && (
             <>
               {status === "ready" && (
@@ -418,7 +418,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   )
                 );
               })}
-              {ghost?.ghost && <p className="text-center text-sm leading-snug text-muted">{ghostOn ? ghost.ghost.label : ghost.ghost.off}</p>}
+              {ghost?.ghost && ghostOn && <p className="text-center text-sm leading-snug text-muted">{ghost.ghost.label}</p>}
               <div aria-live="polite">
                 {byId(selected) ? (
                   <SlideUp key={selected}>
@@ -446,7 +446,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
             <div aria-live="polite" className="flex flex-col gap-3">
               {q.done ? (
                 <>
-                  <p className={`font-semibold ${q.done === "right" ? "text-primary" : "text-ink"}`}>
+                  <p className={`font-semibold ${q.done === "right" ? "text-correct" : "text-ink"}`}>
                     {q.done === "right" ? "Found it." : "Here it is, in blue."}
                   </p>
                   <SlideUp key={q.target.id}>
@@ -488,9 +488,9 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                     type="button"
                     disabled={q.done !== null}
                     onClick={() => setQ({ ...q, picked: o.id, done: o.id === q.target.id ? "right" : "shown" })}
-                    className={`press min-h-12 rounded-2xl px-5 py-2 text-left font-medium ${
+                    className={`press min-h-12 rounded-card px-5 py-2 text-left font-medium ${
                       right
-                        ? "bg-primary/15 text-primary"
+                        ? "bg-correct/15 text-correct"
                         : wrong
                           ? "bg-danger/15 text-danger"
                           : "bg-surface text-ink"
@@ -520,9 +520,16 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
 
           {region && (
             <footer className="mt-auto flex flex-col gap-2 pt-8 text-xs leading-relaxed text-muted">
+              <p>Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.</p>
+              <details className="group">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 text-sm [&::-webkit-details-marker]:hidden">
+                  About this model
+                  <Icon name="chevron-down" className="h-4 w-4 group-open:rotate-180" />
+                </summary>
+                <div className="flex flex-col gap-2 pb-2">
               {soon.length > 0 && <p>Coming soon for this region: {soon.join(" and ")}.</p>}
               <p>{region.note}</p>
-              <p>Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.</p>
+              {ghost?.ghost && <p>{ghost.ghost.off}</p>}
               <p className="[overflow-wrap:anywhere]">{credits[region.model.attributionId]}</p>
               {LAYER_GROUPS.map(({ id }) => {
                 const file = region.layerFiles?.[id];
@@ -540,6 +547,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   How the 3D models were made, and their limits
                 </a>
               </p>
+                </div>
+              </details>
             </footer>
           )}
         </div>

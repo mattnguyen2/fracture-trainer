@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DURATION } from "@/lib/motionTokens";
 import {
+  BRO_ALL_PATIENTS,
+  BRO_DONE_TODAY,
+  BRO_FIRST_CASE,
   BRO_IDLE,
+  BRO_REST_DAY,
   BRO_SET_COMPLETE,
   FAST_CORRECT_MS,
   answerTime,
@@ -75,6 +79,10 @@ describe("mascot copy and assets", () => {
     const lines = [
       BRO_IDLE,
       BRO_SET_COMPLETE,
+      BRO_DONE_TODAY,
+      BRO_REST_DAY,
+      BRO_FIRST_CASE,
+      BRO_ALL_PATIENTS,
       revealReaction([true, true, true], 1000),
       revealReaction([true, true, true], 9000),
       revealReaction([true, false, false], 1000),

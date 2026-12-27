@@ -73,7 +73,7 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
   };
 
   return (
-    <main className="flex flex-col gap-6 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-6 px-gutter pt-4 lg:pt-8 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
@@ -81,9 +81,9 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
       </TopBar>
       <h1 className="text-2xl font-semibold">Settings</h1>
 
-      <section aria-labelledby="setting-title" className="flex flex-col gap-3 rounded-2xl border border-line p-4">
+      <section aria-labelledby="setting-title" className="flex flex-col gap-3 rounded-card border border-line p-4">
         <div>
-          <h2 id="setting-title" className="text-sm font-medium uppercase tracking-wider text-muted">
+          <h2 id="setting-title" className="text-sm font-semibold text-muted">
             Setting
           </h2>
           <p className="mt-1 text-sm leading-snug text-muted">Choose before a case.</p>
@@ -100,12 +100,12 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Your progress</h2>
+        <h2 className="text-sm font-semibold text-muted">Your progress</h2>
         <p className="text-ink">
           Progress lives only in this browser. No account, and your answers are never sent anywhere. Export a copy to
           back it up or move it to another device.
         </p>
-        <p className="rounded-2xl border border-line px-4 py-3 text-ink" aria-live="polite">
+        <p className="rounded-card border border-line px-4 py-3 text-ink" aria-live="polite">
           {current
             ? `${plural(attempted(current), "case")} attempted · streak ${plural(current.streak.count, "day")}`
             : "\u00a0"}
@@ -113,12 +113,12 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
         <button
           type="button"
           onClick={doExport}
-          className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+          className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
         >
           Export progress
         </button>
 
-        <label className="press flex min-h-14 cursor-pointer items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary">
+        <label className="press flex min-h-14 cursor-pointer items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ink">
           Import progress
           <input
             ref={fileRef}
@@ -130,13 +130,13 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
         </label>
 
         {error && (
-          <p role="alert" className="rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 text-danger">
+          <p role="alert" className="rounded-card border border-danger/50 bg-danger/15 px-4 py-3 text-danger">
             {error}
           </p>
         )}
 
         {pending && current && (
-          <div role="alertdialog" aria-labelledby="import-title" className="flex flex-col gap-3 rounded-2xl border border-accent/60 bg-accent/10 p-4">
+          <div role="alertdialog" aria-labelledby="import-title" className="flex flex-col gap-3 rounded-card border border-accent/60 bg-accent/10 p-4">
             <p id="import-title" className="font-semibold">
               Replace progress in this browser?
             </p>
@@ -153,14 +153,14 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
               <button
                 type="button"
                 onClick={() => setPending(null)}
-                className="press min-h-12 rounded-xl border border-line font-medium active:bg-raised"
+                className="press min-h-12 rounded-control border border-line font-medium active:bg-raised"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={confirmImport}
-                className="press min-h-12 rounded-xl bg-primary font-semibold text-on-primary active:bg-primary-press"
+                className="press min-h-12 rounded-control bg-primary font-semibold text-on-primary active:bg-primary-press"
               >
                 Replace
               </button>
@@ -168,7 +168,7 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
           </div>
         )}
 
-        <p aria-live="polite" className="min-h-5 text-sm text-primary">
+        <p aria-live="polite" className="min-h-5 text-sm text-correct">
           {status}
         </p>
       </section>
@@ -176,7 +176,7 @@ export function SettingsPanel({ caseIds, models }: { caseIds: string[]; models: 
       <AnatomyOffline models={models} />
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Privacy</h2>
+        <h2 className="text-sm font-semibold text-muted">Privacy</h2>
         <p className="text-ink">
           We use Vercel Web Analytics to count which pages are opened. It sets no cookies. It sees the page address,
           the site that linked here, your device and browser type, and your rough location, down to the city. It tells

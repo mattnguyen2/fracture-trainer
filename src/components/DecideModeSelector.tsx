@@ -23,7 +23,7 @@ export function DecideModeSelector({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <div role="radiogroup" aria-label="Setting" className="grid grid-cols-3 gap-1 rounded-2xl border border-line p-1">
+      <div role="radiogroup" aria-label="Setting" className="grid grid-cols-3 gap-1 rounded-card border border-line p-1">
         {SETTING_ORDER.map((m) => (
           <button
             key={m}
@@ -31,8 +31,8 @@ export function DecideModeSelector({
             role="radio"
             aria-checked={mode === m}
             onClick={() => onChange(m)}
-            className={`press flex min-h-14 items-center justify-center rounded-xl px-1 text-center text-base font-medium leading-tight ${
-              mode === m ? "bg-primary text-on-primary" : "text-ink active:bg-raised"
+            className={`press flex min-h-14 items-center justify-center rounded-control px-1 text-center text-base font-medium leading-tight ${
+              mode === m ? "bg-raised font-semibold text-ink ring-1 ring-ink" : "text-ink active:bg-raised"
             }`}
           >
             {SETTING_LABEL[m]}

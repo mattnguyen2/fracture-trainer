@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { CaseKeys } from "@/components/CaseKeys";
 import { Disclaimer } from "@/components/Disclaimer";
 import { MenuProvider } from "@/components/Menu";
 import { PageMotion } from "@/components/Motion";
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Disclaimer />
         </MenuProvider>
         <ServiceWorkerRegister />
+        <CaseKeys />
         <PageViews />
       </body>
     </html>

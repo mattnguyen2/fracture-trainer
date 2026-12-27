@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { CaseReveal } from "@/components/CaseReveal";
+import { CaseSplit } from "@/components/CaseSplit";
 import { FilmViewer } from "@/components/FilmViewer";
-import { AnswerReveal, Celebration, CountUp, RevealStage, SharedTarget, StepEnter } from "@/components/Motion";
+import { Celebration, CountUp, FeedbackSheet, RevealStage, SharedTarget, StepEnter } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
@@ -30,6 +31,8 @@ import { CLASSIFY, confidenceNote, flowProgress, flowReducer, initFlow, isSettle
 import { buildDailySet, currentStreak } from "@/lib/scheduler";
 import { Bro } from "@/components/Bro";
 import {
+  BRO_DONE_TODAY,
+  BRO_REST_DAY,
   BRO_SET_COMPLETE,
   answerTime,
   revealReaction,
@@ -126,7 +129,7 @@ export function LearnSession({ cases, credits }: Props) {
     const rc = byId.get(revealOnly.caseId)!;
     const rFilms = filmsFor(rc);
     return (
-      <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+      <main data-wide className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
         <div className="flex items-center justify-between text-sm text-muted">
           <Link href="/rounds?done=1" className="min-h-11 py-3 underline underline-offset-2">
             Back to Rounds summary
@@ -150,7 +153,7 @@ export function LearnSession({ cases, credits }: Props) {
   }
 
   if (!session) {
-    return <PageSkeleton label="Loading today’s cases" blocks={["h-11", "h-1", "h-[54px]", "h-80", "h-[34rem]"]} />;
+    return <PageSkeleton label="Loading today’s cases" blocks={["h-11", "h-1", "h-[54px]", "h-80", "h-[34rem]"]} wide />;
   }
 
   const { flow } = session;
@@ -195,7 +198,7 @@ export function LearnSession({ cases, credits }: Props) {
   };
 
   return (
-    <main ref={topRef} className="flex flex-col gap-4 px-4 pt-4 pb-6 scroll-mt-0">
+    <main ref={topRef} data-wide className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6 scroll-mt-0">
       <div className="flex items-center justify-between text-sm text-muted">
         <Link href="/" className="min-h-11 py-3 underline underline-offset-2">
           Home
@@ -214,29 +217,30 @@ export function LearnSession({ cases, credits }: Props) {
 
       {flow.phase === "film" && (
         <StepEnter key={c.id}>
-          <SettingLine
-            mode={decideMode}
-            note={decideMode !== "standard" && !c.fieldVariant ? "Rural version of this case coming. Standard clinical questions for now." : undefined}
+          <FilmStep
+            films={films}
+            first={first}
+            credits={credits}
+            onDone={begin}
+            before={
+              <>
+                <SettingLine
+                  mode={decideMode}
+                  note={decideMode !== "standard" && !c.fieldVariant ? "Rural version of this case coming. Standard clinical questions for now." : undefined}
+                />
+                <SharedTarget path="/learn" className="rounded-card bg-surface p-4">
+                  <p className="text-sm font-semibold text-muted">History</p>
+                  <p className="mt-1 text-lg leading-snug">{c.history}</p>
+                </SharedTarget>
+              </>
+            }
           />
-          <SharedTarget path="/learn" className="rounded-xl border border-line bg-surface p-4">
-            <p className="text-xs uppercase tracking-wider text-muted">History</p>
-            <p className="mt-1 text-lg leading-snug">{c.history}</p>
-          </SharedTarget>
-          {canTap(films) ? (
-            <TapStep films={films} first={first} credits={credits} onDone={begin} />
-          ) : (
-            <>
-              <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
-              <PrimaryButton onClick={() => begin()}>Begin questions</PrimaryButton>
-            </>
-          )}
         </StepEnter>
       )}
 
       {flow.phase === "question" && (
-        <>
-        {/* One film for all of the case's questions, so it never reloads or loses its zoom between them. */}
-        <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} compact />
+        // One film for all of the case's questions, so it never reloads or loses its zoom between them.
+        <CaseSplit key={c.id} film={<FilmViewer films={films} initialIndex={first} credits={credits} compact />}>
         <QuestionStep
           key={`${c.id}-${flow.qIndex}`}
           q={asked[flow.qIndex]}
@@ -254,7 +258,7 @@ export function LearnSession({ cases, credits }: Props) {
           onConfidence={(confidence) => dispatch({ type: "confidence", confidence })}
           onContinue={continueQuestion}
         />
-        </>
+        </CaseSplit>
       )}
 
       {flow.phase === "reveal" && (
@@ -286,8 +290,9 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
   return (
     <button
       type="button"
+      data-go
       onClick={onClick}
-      className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+      className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
     >
       {children}
     </button>
@@ -296,7 +301,7 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
 
 /** Sticks to the bottom of the screen, in thumb reach, however long the content above is. */
 const BOTTOM_BAR =
-  "sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-line bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]";
+  "sticky bottom-0 z-10 -mx-gutter flex flex-col gap-2 rounded-t-sheet border-t border-line bg-surface px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:bottom-4 lg:mx-0 lg:rounded-sheet lg:border lg:px-5";
 
 function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (confidence: Confidence) => void }) {
   return (
@@ -309,8 +314,9 @@ function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (co
           <button
             key={o.value}
             type="button"
+            data-confidence
             onClick={() => onConfidence(o.value)}
-            className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised"
+            className="press min-h-14 rounded-control bg-raised px-2 font-medium active:bg-line"
           >
             {o.label}
           </button>
@@ -321,20 +327,27 @@ function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (co
 }
 
 /**
- * Cases with a target pin: mark the film before any question, then say how sure. No feedback until the reveal, because
+ * The history and the film before any question. Cases with a target pin: mark the film before any question, then say how sure. No feedback until the reveal, because
  * Locate asks the same thing next. The bar is there from the start, so it never lands on the spot just tapped.
  */
-function TapStep({ films, first, credits, onDone }: { films: Film[]; first: number; credits: Record<string, string>; onDone: (tap?: LockedTap) => void }) {
+function FilmStep({ before, films, first, credits, onDone }: { before: React.ReactNode; films: Film[]; first: number; credits: Record<string, string>; onDone: (tap?: LockedTap) => void }) {
   const [tap, setTap] = useState<FilmTap | null>(null);
+  if (!canTap(films)) {
+    return (
+      <CaseSplit before={before} film={<FilmViewer films={films} initialIndex={first} credits={credits} />}>
+        <PrimaryButton onClick={() => onDone()}>Begin questions</PrimaryButton>
+      </CaseSplit>
+    );
+  }
   return (
     <>
-      <FilmViewer films={films} initialIndex={first} credits={credits} tap={tap} onTap={setTap} />
+      <CaseSplit before={before} film={<FilmViewer films={films} initialIndex={first} credits={credits} tap={tap} onTap={setTap} />}>{null}</CaseSplit>
       {tap ? (
         <ConfidenceBar hint="Tap again to move it." onConfidence={(confidence) => onDone({ ...tap, confidence })} />
       ) : (
         <div className={BOTTOM_BAR}>
           <p className="font-semibold">Tap the fracture.</p>
-          <button type="button" onClick={() => onDone()} className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised">
+          <button type="button" onClick={() => onDone()} className="press min-h-14 rounded-control border border-line bg-surface px-2 font-medium active:bg-raised">
             Skip to questions
           </button>
         </div>
@@ -393,11 +406,15 @@ function QuestionStep(props: {
           <ConfidenceBar hint="You can still switch." onConfidence={onConfidence} />
         )}
         {settled && (
-          <div aria-live="polite" className="mt-1 flex flex-col gap-4">
-            <AnswerReveal right={right}>{q.explanation}</AnswerReveal>
-            {note && <p className="leading-snug text-ink">{note}</p>}
-            <PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>
-          </div>
+          <FeedbackSheet
+            right={right}
+            // The confident-and-wrong note names the key itself.
+            answer={note ? undefined : q.options[q.correctIndex]}
+            action={<PrimaryButton onClick={onContinue}>{last ? "See the reveal" : "Continue"}</PrimaryButton>}
+          >
+            <p>{q.explanation}</p>
+            {note && <p>{note}</p>}
+          </FeedbackSheet>
         )}
       </StepEnter>
   );
@@ -417,7 +434,8 @@ function Summary({
 
   if (flow.records.length === 0) {
     return (
-      <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+      <main className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
+        <Bro reaction={doneToday ? BRO_DONE_TODAY : BRO_REST_DAY} size={96} className="mt-4" />
         <h1 className="text-2xl font-semibold">{doneToday ? "Today\u2019s set is done" : "Nothing due today"}</h1>
         <p className="text-muted">Come back tomorrow for your reviews.</p>
         {streak > 0 && <p className="text-lg">Streak: {streak} day{streak === 1 ? "" : "s"}</p>}
@@ -446,20 +464,20 @@ function Summary({
   }
 
   return (
-    <main className="relative flex flex-col gap-5 px-4 pt-4 pb-6">
+    <main className="relative flex flex-col gap-5 px-gutter pt-4 lg:pt-8 pb-6">
       {points * 2 >= max && <Celebration />}
       <Bro reaction={BRO_SET_COMPLETE} size={96} className="mt-4" />
       <h1 className="text-2xl font-semibold">{session.review ? "Review complete" : "Set complete"}</h1>
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-line p-4">
-          <p className="text-xs uppercase tracking-wider text-muted">Score</p>
+        <div className="rounded-card border border-line p-4">
+          <p className="text-sm text-muted">Score</p>
           <p className="mt-1 text-3xl font-semibold">
             <CountUp value={points} />
             <span className="text-lg text-muted">/{max}</span>
           </p>
         </div>
-        <div className="rounded-2xl border border-line p-4">
-          <p className="text-xs uppercase tracking-wider text-muted">Streak</p>
+        <div className="rounded-card border border-line p-4">
+          <p className="text-sm text-muted">Streak</p>
           <p className="mt-1 text-3xl font-semibold">
             <CountUp value={streak} />
             <span className="text-lg text-muted"> day{streak === 1 ? "" : "s"}</span>
@@ -467,7 +485,7 @@ function Summary({
         </div>
       </div>
       <section>
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Accuracy by type</h2>
+        <h2 className="text-sm font-semibold text-muted">Accuracy by type</h2>
         <p className="mt-1 text-xs text-muted">A case counts as correct when classify and decide are both right.</p>
         <ul className="mt-3 flex flex-col gap-3">
           {[...byType.entries()].map(([type, row]) => (
@@ -487,7 +505,7 @@ function Summary({
       </section>
       <Link
         href="/"
-        className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+        className="press flex min-h-14 items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised"
       >
         Done
       </Link>

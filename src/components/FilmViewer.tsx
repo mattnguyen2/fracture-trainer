@@ -16,7 +16,7 @@ interface Props {
   initialIndex?: number;
   /** attributionId -> credit line. */
   credits: Record<string, string>;
-  /** Shrink to the top part of the screen (questions) instead of filling width. */
+  /** Phone: shrink to the top part of the screen (questions) instead of filling width. Desktop: one size everywhere. */
   compact?: boolean;
   /** Show annotation pins (reveal only). */
   withPins?: boolean;
@@ -37,7 +37,6 @@ interface FilmProps {
   src: string;
   alt: string;
   size?: ImageSize;
-  compact: boolean;
   annotations?: Annotation[];
   credit?: string;
   tap?: FilmTap | null;
@@ -55,7 +54,7 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
   const film = films[Math.min(index, films.length - 1)];
   return (
     // The question-screen film never moves between steps (src/lib/motion.ts).
-    <div className="flex flex-col gap-2" data-steady={compact || undefined}>
+    <div className={`flex flex-col gap-2 lg:[--film-h:62svh] ${compact ? "[--film-h:36svh]" : "[--film-h:58svh]"}`} data-steady={compact || undefined}>
       {films.length > 1 && (
         <div role="tablist" aria-label="Views" className="flex gap-2 overflow-x-auto overscroll-x-contain">
           {films.map((f, i) => (
@@ -65,8 +64,8 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
               role="tab"
               aria-selected={i === index}
               onClick={() => setIndex(i)}
-              className={`press min-h-11 shrink-0 rounded-lg border px-4 text-sm ${
-                i === index ? "border-primary bg-primary font-semibold text-on-primary" : "border-line bg-surface text-ink"
+              className={`press min-h-11 shrink-0 rounded-control border px-4 text-sm ${
+                i === index ? "border-ink bg-raised font-semibold text-ink" : "border-line bg-surface text-ink"
               }`}
             >
               {f.label}
@@ -84,7 +83,6 @@ export function FilmViewer({ films, initialIndex = 0, credits, compact = false, 
           src={film.src}
           alt={film.alt}
           size={film.size}
-          compact={compact}
           annotations={withPins ? film.annotations : undefined}
           credit={withCredits ? credits[film.attributionId] : undefined}
           tap={tap}
@@ -102,11 +100,11 @@ function NoFilmPanel({ noFilm, compact }: { noFilm: NoFilm; compact: boolean }) 
     <div
       role="img"
       aria-label={`${noFilm.label}. ${noFilm.detail}`}
-      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-line bg-surface px-6 text-center ${
-        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58svh]"
+      className={`flex flex-col items-center justify-center gap-2 rounded-control border border-line bg-surface px-6 text-center ${
+        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-(--film-h)"
       }`}
     >
-      <p className="text-sm font-semibold uppercase tracking-widest text-ink">{noFilm.label}</p>
+      <p className="text-sm font-semibold text-ink">{noFilm.label}</p>
       <p className="text-sm text-muted">{noFilm.detail}</p>
     </div>
   );
@@ -117,17 +115,17 @@ function PendingImage({ alt, compact }: { alt: string; compact: boolean }) {
     <div
       role="img"
       aria-label={`Image pending license check. Intended image: ${alt}`}
-      className={`flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-surface px-6 text-center ${
-        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-[58svh]"
+      className={`flex flex-col items-center justify-center gap-2 rounded-control border border-dashed border-line bg-surface px-6 text-center ${
+        compact ? "min-h-32 py-4" : "aspect-[4/3] max-h-(--film-h)"
       }`}
     >
-      <p className="text-sm font-semibold uppercase tracking-widest text-accent">Image pending license check</p>
+      <p className="text-sm font-semibold text-accent">Image pending license check</p>
       {!compact && <p className="text-sm text-muted">Intended film: {alt}</p>}
     </div>
   );
 }
 
-function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap, grade }: FilmProps) {
+function ZoomableFilm({ src, alt, size, annotations, credit, tap, onTap, grade }: FilmProps) {
   const [zoomed, setZoomed] = useState(false);
   const [brightness, setBrightness] = useState(100);
   const [contrast, setContrast] = useState(100);
@@ -259,14 +257,14 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
   const adjusted = brightness !== 100 || contrast !== 100;
 
   const btn =
-    "press min-h-11 min-w-11 rounded-lg border border-line bg-surface px-3 text-sm text-ink active:bg-raised";
+    "press min-h-11 min-w-11 rounded-control border border-line bg-surface px-3 text-sm text-ink active:bg-raised";
 
   return (
     <figure className="flex flex-col gap-2">
       <div
         ref={frame}
         data-zoomed={zoomed || undefined}
-        className="film-frame relative flex select-none justify-center overflow-hidden rounded-xl bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="film-frame relative flex select-none justify-center overflow-hidden rounded-control bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         {...(onTap && {
           tabIndex: 0,
           // Without it a screen reader keeps the arrow keys for itself.
@@ -285,7 +283,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
           ref={box}
           className="relative inline-block origin-center"
           // The film's final size before it has loaded, so nothing below it jumps.
-          style={size && { width: `min(100%, ${size.w}px, ${((compact ? 36 : 58) * size.w) / size.h}svh)` }}
+          style={size && { width: `min(100%, ${size.w}px, calc(var(--film-h) * ${size.w / size.h}))` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- local licensed files; next/image adds nothing for SVG placeholders and complicates the zoom box */}
           <img
@@ -297,7 +295,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
             decoding={isDecoded(src) ? "sync" : "async"}
             onLoad={() => markDecoded(src)}
             draggable={false}
-            className={size ? "block h-auto w-full" : `block h-auto w-auto max-w-full ${compact ? "max-h-[36svh]" : "max-h-[58svh]"}`}
+            className={size ? "block h-auto w-full" : "block h-auto w-auto max-w-full max-h-(--film-h)"}
             style={adjusted ? { filter: `brightness(${brightness}%) contrast(${contrast}%)` } : undefined}
           />
           {gradedPin && grade && (
@@ -328,7 +326,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
             <span
               aria-hidden
               data-marker
-              className="pointer-events-none absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-primary"
+              className="pointer-events-none absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-ink"
               style={{ left: `${marker.x * 100}%`, top: `${marker.y * 100}%`, scale: "calc(1 / var(--film-scale, 1))" }}
             >
               <span className="absolute h-full w-0.5 bg-current ring-1 ring-canvas" />
@@ -389,7 +387,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
       </div>
 
       {showAdjust && (
-        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 rounded-xl border border-line p-3 text-sm">
+        <div className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 rounded-control border border-line p-3 text-sm">
           <label htmlFor="brightness">Brightness</label>
           <input
             id="brightness"
@@ -424,7 +422,7 @@ function ZoomableFilm({ src, alt, size, compact, annotations, credit, tap, onTap
         </ol>
       )}
 
-      {credit && <figcaption className="text-[11px] leading-snug text-muted [overflow-wrap:anywhere]">{credit}</figcaption>}
+      {credit && <figcaption className="text-xs leading-snug text-muted [overflow-wrap:anywhere]">{credit}</figcaption>}
     </figure>
   );
 }

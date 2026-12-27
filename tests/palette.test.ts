@@ -17,7 +17,7 @@ const contrast = (a: number[], b: number[]) => {
 
 describe("palette", () => {
   it("passes WCAG AA for every text color on every surface", () => {
-    for (const text of ["ink", "muted", "primary", "accent", "danger", "sky", "violet", "gold"]) {
+    for (const text of ["ink", "muted", "primary", "correct", "accent", "danger", "sky"]) {
       for (const under of ["canvas", "surface", "raised"]) {
         // Danger is not used as text on raised surfaces.
         if (text === "danger" && under === "raised") continue;
@@ -33,8 +33,16 @@ describe("palette", () => {
     expect(on("danger", "danger", 0.15)).toBeGreaterThanOrEqual(4.5);
     expect(on("ink", "danger", 0.25)).toBeGreaterThanOrEqual(4.5);
     expect(on("accent", "accent", 0.1)).toBeGreaterThanOrEqual(4.5);
-    expect(on("gold", "gold", 0.1)).toBeGreaterThanOrEqual(4.5);
-    expect(on("primary", "primary", 0.15)).toBeGreaterThanOrEqual(4.5);
+    expect(on("correct", "correct", 0.15)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("keeps mint for the button that moves on, and nothing else", () => {
+    const files = (readdirSync("src", { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f));
+    for (const f of files) {
+      const s = readFileSync(`src/${f}`, "utf8");
+      expect(s, f).not.toMatch(/\b(text|border|ring|outline|from|to|stroke|fill)-primary\b|bg-primary\//);
+      for (const line of s.split("\n").filter((l) => /\bbg-primary\b/.test(l))) expect(line, f).toMatch(/text-on-primary/);
+    }
   });
 
   it("is the only source of color, with true black kept for the film viewer", () => {

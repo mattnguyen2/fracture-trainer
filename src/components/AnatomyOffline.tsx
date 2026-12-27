@@ -39,7 +39,7 @@ export function AnatomyOffline({ models }: { models: { src: string; bytes: numbe
   const size = formatSize(models.reduce((n, m) => n + m.bytes, 0));
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-sm font-medium uppercase tracking-wider text-muted">3D anatomy offline</h2>
+      <h2 className="text-sm font-semibold text-muted">3D anatomy offline</h2>
       <p className="text-ink">
         Cases already work offline. 3D models are saved when you first open them, or save them all now ({size}).
       </p>
@@ -47,7 +47,7 @@ export function AnatomyOffline({ models }: { models: { src: string; bytes: numbe
         type="button"
         onClick={save}
         disabled={state !== "unsaved" && state !== "failed"}
-        className="press min-h-14 rounded-2xl border border-line text-lg font-medium active:bg-raised disabled:text-muted"
+        className="press min-h-14 rounded-card border border-line text-lg font-medium active:bg-raised disabled:text-muted"
       >
         {state === "saved" ? "3D models saved" : state === "saving" ? "Saving…" : `Save 3D for offline (${size})`}
       </button>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
+import { CaseSplit } from "@/components/CaseSplit";
 import { FilmViewer } from "@/components/FilmViewer";
 import { Icon } from "@/components/Icon";
 import { Celebration, CountUp, RiseIn, SharedTarget, StepEnter } from "@/components/Motion";
@@ -128,13 +129,13 @@ const CALLS: Record<DecideMode, string> = {
 
 function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode: DecideMode; someStandardOnly: boolean; onStart: () => void }) {
   return (
-    <main className="px-4 pt-4 pb-6">
+    <main className="px-gutter pt-4 lg:pt-8 pb-6">
       <RiseIn className="flex flex-col gap-5">
-        <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
+        <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2 lg:hidden">
           Home
         </Link>
         <div>
-          <SharedTarget path="/rounds" className="w-fit text-sm font-medium uppercase tracking-widest text-primary">Rounds</SharedTarget>
+          <SharedTarget path="/rounds" className="w-fit text-sm font-semibold text-muted">Rounds</SharedTarget>
           <h1 className="mt-1 text-2xl font-semibold leading-tight">Quick fire, like questions on rounds.</h1>
         </div>
         <SettingLine
@@ -150,9 +151,10 @@ function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode
         <p className="text-sm text-muted">Rounds is practice only. It does not change your daily set or streak.</p>
         <button
           type="button"
+          data-go
           onClick={onStart}
           disabled={count === 0}
-          className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-40"
+          className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-40"
         >
           Start Rounds
         </button>
@@ -210,7 +212,7 @@ function CaseScreen({
   };
 
   return (
-    <main className="flex flex-col gap-3 px-4 pt-4 pb-6">
+    <main data-wide className="flex flex-col gap-3 px-gutter pt-4 lg:pt-8 pb-6">
       <div className="flex items-center justify-between text-sm text-muted">
         <button type="button" onClick={onQuit} className="min-h-11 py-3 underline underline-offset-2">
           Quit
@@ -221,10 +223,14 @@ function CaseScreen({
       </div>
       <SoftTimer />
       <StepEnter className="flex flex-col gap-3">
-      <section className="rounded-xl border border-line bg-surface px-4 py-3">
-        <p className="leading-snug">{c.history}</p>
-      </section>
-      <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
+      <CaseSplit
+        before={
+          <section className="rounded-card bg-surface px-4 py-3">
+            <p className="leading-snug">{c.history}</p>
+          </section>
+        }
+        film={<FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />}
+      >
       <section ref={questionRef} className="flex scroll-mt-4 flex-col gap-2">
         {isFieldQuestion(mode, step + 1) && <RuralSetting setting={c.fieldVariant!.setting} />}
         <StepEnter key={step} still={step === 0} className="flex flex-col gap-2">
@@ -232,6 +238,7 @@ function CaseScreen({
           <AnswerOptions options={order[c.id][step].map((id) => ({ id, text: q.options[id] }))} selected={chosen} correct={null} onAnswer={tap} />
         </StepEnter>
       </section>
+      </CaseSplit>
       </StepEnter>
     </main>
   );
@@ -253,7 +260,7 @@ function SoftTimer() {
     <div className="flex items-center gap-3" role="timer" aria-label="Soft timer, 45 seconds per case">
       <div className="h-2 flex-1 overflow-hidden rounded-full bg-raised">
         <div
-          className={`h-2 rounded-full transition-transform duration-250 ease-linear motion-reduce:transition-none ${over ? "bg-danger" : left < 10 ? "bg-accent" : "bg-primary"}`}
+          className={`h-2 rounded-full transition-transform duration-250 ease-linear motion-reduce:transition-none ${over ? "bg-danger" : left < 10 ? "bg-accent" : "bg-ink"}`}
           style={{ transform: over ? "none" : `translateX(${(frac - 1) * 100}%)` }}
         />
       </div>
@@ -298,12 +305,12 @@ function Summary({
   };
 
   return (
-    <main className="relative px-4 pt-4 pb-6">
+    <main className="relative px-gutter pt-4 lg:pt-8 pb-6">
       {fresh && s.casesCorrect * 2 >= s.cases && <Celebration />}
       <RiseIn className="flex flex-col gap-5">
         <div>
-          <p className="text-sm font-medium uppercase tracking-widest text-primary">Rounds complete</p>
-          <p className="mt-1 text-4xl font-semibold tabular-nums">
+          <p className="text-sm font-semibold text-muted">Rounds complete</p>
+          <p className="mt-1 text-3xl font-semibold tabular-nums">
             <CountUp value={s.casesCorrect} />
             <span className="text-xl text-muted">/{s.cases} cases right</span>
           </p>
@@ -318,14 +325,14 @@ function Summary({
         </div>
 
         <section className="flex flex-col gap-2">
-          <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Score card</h2>
-          <pre className="whitespace-pre-wrap rounded-2xl border border-line bg-surface p-4 font-sans text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">
+          <h2 className="text-sm font-semibold text-muted">Score card</h2>
+          <pre className="whitespace-pre-wrap rounded-card border border-line bg-surface p-4 font-sans text-sm leading-relaxed text-ink [overflow-wrap:anywhere]">
             {text}
           </pre>
           <button
             type="button"
             onClick={share}
-            className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+            className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
           >
             Share score
           </button>
@@ -335,7 +342,7 @@ function Summary({
         </section>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Review</h2>
+          <h2 className="text-sm font-semibold text-muted">Review</h2>
           <ol className="flex flex-col gap-3">
             {records.map((r, i) => (
               <CaseResultCard key={r.caseId} index={i} r={r} c={byId.get(r.caseId)!} />
@@ -346,13 +353,13 @@ function Summary({
         <button
           type="button"
           onClick={onNewRound}
-          className="press min-h-14 rounded-2xl border border-line px-6 text-lg font-medium active:bg-raised"
+          className="press min-h-14 rounded-card border border-line px-6 text-lg font-medium active:bg-raised"
         >
           New round
         </button>
         <Link
           href="/"
-          className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-ink active:bg-raised"
+          className="press flex min-h-14 items-center justify-center rounded-card border border-line text-ink active:bg-raised"
         >
           Home
         </Link>
@@ -365,8 +372,8 @@ const score = (t: Tally) => `${t.right}/${t.asked}`;
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-2xl border border-line px-2 py-3">
-      <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
+    <div className="rounded-card border border-line px-2 py-3">
+      <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
       {sub && <p className="text-xs text-danger">{sub}</p>}
     </div>
@@ -376,7 +383,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 /** On-screen twin of caseGlyph, whose colored squares are kept for the shared text: all right, some right, none right. */
 function CaseMark({ correct }: { correct: boolean[] }) {
   const cls = "inline-block h-5 w-5 align-text-bottom stroke-3";
-  if (correct.every(Boolean)) return <Icon name="check" className={`${cls} text-primary`} />;
+  if (correct.every(Boolean)) return <Icon name="check" className={`${cls} text-correct`} />;
   if (correct.some(Boolean)) return <Icon name="minus" className={`${cls} text-accent`} />;
   return <Icon name="x" className={`${cls} text-danger`} />;
 }
@@ -384,7 +391,7 @@ function CaseMark({ correct }: { correct: boolean[] }) {
 function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Case }) {
   const questions = roundQuestions(c, r.mode);
   return (
-    <li className="rounded-2xl border border-line p-4">
+    <li className="rounded-card border border-line p-4">
       <div className="flex items-baseline justify-between gap-3">
         <span className="font-semibold">
           {index + 1}. {c.classificationSystem} <CaseMark correct={r.correct} />
@@ -399,9 +406,9 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
           const right = r.correct[k];
           return (
             <div key={k}>
-              <dt className="text-xs uppercase tracking-wider text-muted">{stepLabel(r.mode, k + 1)}</dt>
+              <dt className="text-sm text-muted">{stepLabel(r.mode, k + 1)}</dt>
               <dd className="mt-0.5 flex gap-2">
-                <Icon name={right ? "check" : "x"} className={`mt-0.5 h-4 w-4 stroke-3 ${right ? "text-primary" : "text-danger"}`} />
+                <Icon name={right ? "check" : "x"} className={`mt-0.5 h-4 w-4 stroke-3 ${right ? "text-correct" : "text-danger"}`} />
                 <span>
                   <span className={right ? "" : "text-muted line-through"}>{q.options[r.answers[k]]}</span>
                   <span className="sr-only">{right ? " (correct)" : " (your answer, incorrect)"}</span>
@@ -417,7 +424,7 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
         <div className="mt-2 flex flex-col gap-2 text-sm text-ink">
           {questions.map((q, k) => (
             <p key={k}>
-              <span className="block text-xs uppercase tracking-wider text-muted">{stepLabel(r.mode, k + 1)}</span>
+              <span className="block text-sm text-muted">{stepLabel(r.mode, k + 1)}</span>
               {q.explanation}
             </p>
           ))}
@@ -425,7 +432,7 @@ function CaseResultCard({ index, r, c }: { index: number; r: RoundRecord; c: Cas
       </details>
       <Link
         href={revealHref(r)}
-        className="press mt-3 flex min-h-11 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
+        className="press mt-3 flex min-h-11 items-center justify-center rounded-control border border-line text-sm font-medium active:bg-raised"
       >
         Review case: film, science card, pearl
       </Link>

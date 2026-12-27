@@ -628,7 +628,8 @@ File: `light-body.c296250ff9.glb`, 174,336 bytes (170 KB), 35 draw calls (was 34
 - From `own-lumbar.9097ad94e0.glb`, frozen 2026-12-26, record in `tools/own-model/provenance/own-lumbar.json`. Same shape as `7df40a9927`, which it replaces: every triangle is in the same place.
 - **V1 to V6 are places in the column, not levels.** The scan does not settle L1 to L6. Never teach or ask a level from them.
 - **V6's Tier C zones are wider** (Mathew): both side processes and all surface drawn at the bases of its joints. They grew from 2,135 to 4,212 mm2. No drawn surface beside the joints is left outside. The zones also take in some surface the CT does show, which errs to the careful side.
-- Still not marked: about 75 mm2 at the joint bases of V4 and of V5, and about 190 mm2 elsewhere on V6, mostly the spinous process.
+- **V4 and V5 follow V6** (Mathew, 2026-12-26): the surface drawn at their joint bases, about 75 mm2 on each, is Tier C. Refreeze pending: neither the frozen file nor this light file marks it yet.
+- Still not marked: about 190 mm2 elsewhere on V6, mostly the spinous process.
 
 ### Tier C zones in the light file
 Compression reorders triangles, so a zone kept as a triangle range would be lost. The zones are now split off first: the lower spine is one tap target in two pieces, 3,067 triangles and a Tier C piece of 531 (`tier: "C"`).
@@ -645,6 +646,6 @@ Rule, set before the trial (builder's, not Mathew's): a region may lose at most 
 
 ### Before the app uses it
 1. **Phone test** of this file (`phone-frame-rate-test.md` section 11). Not run.
-2. **What a tap on the lower spine opens.** No region of ours holds V1 to V6, and the Spine region is the male donor. Mathew decides.
+2. **A lumbar region of her own V1 to V6.** A tap on the lower spine opens it (Mathew, 2026-12-26). The male Spine stays a separate region, labelled as a variant. Not built.
 3. The Spine switch, its label and "her own spine is not built" come out of the app, and the note says that the neck and chest vertebrae are missing.
-4. An ATTRIBUTION.md line for the new file, and the zones shown as Tier C.
+4. An ATTRIBUTION.md line for the new file, and the zones shown as Tier C, with V4 and V5 marked first (refreeze, then rebuild this file).

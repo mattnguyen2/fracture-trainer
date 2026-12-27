@@ -58,13 +58,13 @@ export function StatsPanel() {
   };
 
   return (
-    <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-section px-gutter pt-4 lg:pt-8 pb-6">
       <h1 className="text-2xl font-semibold">Stats</h1>
       {view.at === "loading" && <p className="text-muted">Loading…</p>}
       {view.at === "error" && (
         <>
           <p role="alert" className="text-ink">{view.message}</p>
-          <button type="button" onClick={async () => setView(await load())} className="press min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
+          <button type="button" onClick={async () => setView(await load())} className="press min-h-12 rounded-card border border-line font-medium active:bg-raised">
             Try again
           </button>
         </>
@@ -84,9 +84,9 @@ export function StatsPanel() {
             type="password"
             autoComplete="current-password"
             required
-            className="min-h-14 rounded-2xl border border-line bg-surface px-4 text-lg"
+            className="min-h-14 rounded-card border border-line bg-surface px-4 text-lg"
           />
-          <button type="submit" disabled={busy} className="press min-h-14 rounded-2xl bg-primary text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-60">
+          <button type="submit" disabled={busy} className="press min-h-14 rounded-card bg-primary text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-60">
             {busy ? "Checking…" : "Open stats"}
           </button>
           {view.message && <p role="alert" className="text-danger">{view.message}</p>}
@@ -116,7 +116,7 @@ function Report({ report, onSignOut }: { report: StatsReport; onSignOut: () => v
       <DailyViews days={report.days} />
       <Ranking title="Top pages" rows={report.pages} empty="No page views yet." />
       <Ranking title="Referrers" rows={report.referrers} empty="No referrers yet." />
-      <button type="button" onClick={onSignOut} className="press min-h-12 rounded-2xl border border-line font-medium active:bg-raised">
+      <button type="button" onClick={onSignOut} className="press min-h-12 rounded-card border border-line font-medium active:bg-raised">
         Sign out
       </button>
     </>
@@ -125,8 +125,8 @@ function Report({ report, onSignOut }: { report: StatsReport; onSignOut: () => v
 
 function Tile({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-line px-4 py-3">
-      <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
+    <div className="rounded-card border border-line px-4 py-3">
+      <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 text-2xl font-semibold">{n(value)}</p>
     </div>
   );
@@ -155,7 +155,7 @@ function DailyViews({ days }: { days: StatsReport["days"] }) {
             className="flex h-full min-w-0 flex-1 items-end px-px"
           >
             <span
-              className={`w-full rounded-t ${d === sel ? "bg-ink" : "bg-primary"}`}
+              className={`w-full rounded-t-tag ${d === sel ? "bg-ink" : "bg-sky"}`}
               style={{ height: d.pageviews ? `max(3px, ${(d.pageviews / max) * 100}%)` : 0 }}
             />
           </button>
