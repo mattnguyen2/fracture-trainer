@@ -1,4 +1,4 @@
-# Fracturely
+# FractureWise
 
 A free, educational web app that teaches fracture classification to medical students.
 See a public-domain or openly licensed X-ray with a short history, answer Locate, Classify

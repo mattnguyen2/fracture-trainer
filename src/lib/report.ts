@@ -1,7 +1,7 @@
 import { APP_NAME } from "@/lib/brand";
 
-/** The one place the address lives. Placeholder: Mathew must create or confirm this inbox before launch (DECISIONS.md, 2026-12-26). */
-export const REPORT_EMAIL = "fracturely.feedback@gmail.com";
+/** The one place the address lives. */
+export const REPORT_EMAIL = "fracturewise.feedback@gmail.com";
 
 /** Prefilled email: what was on screen and the app version, nothing about the user. No id = the credits page. */
 export function reportHref(caseId?: string): string {

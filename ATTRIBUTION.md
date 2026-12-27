@@ -75,7 +75,7 @@ checks that the record exists, not that the reading is right.
 ## Credit line format (display on image / reveal screen)
 "[Title]" by [Author], via [Source], licensed under [License + version]
 ([license URL]). Changes: [none / cropped / annotated]. Classification
-for teaching by Fracturely; no endorsement implied.
+for teaching by FractureWise; no endorsement implied.
 
 ## Source-specific notes
 - FracAtlas: cite Abedeen et al., Scientific Data 2023; figshare DOI

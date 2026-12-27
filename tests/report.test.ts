@@ -19,7 +19,7 @@ describe("report a problem", () => {
     const url = new URL(reportHref("ankle-weber-001"));
     expect(url.protocol + url.pathname).toBe(`mailto:${REPORT_EMAIL}`);
     expect([...url.searchParams.keys()]).toEqual(["subject", "body"]);
-    expect(url.searchParams.get("subject")).toBe("Fracturely problem: ankle-weber-001");
+    expect(url.searchParams.get("subject")).toBe("FractureWise problem: ankle-weber-001");
     expect(url.searchParams.get("body")).toBe(
       "What is wrong?\r\n\r\n\r\nPlease do not include patient information.\r\n\r\nCase ID: ankle-weber-001\r\nApp version: abc123",
     );
@@ -28,7 +28,7 @@ describe("report a problem", () => {
   it("encodes spaces as %20 and keeps an odd ID inside its own field", () => {
     const href = reportHref("a&bcc=x b");
     expect(href).not.toMatch(/[+ ]|&bcc=/);
-    expect(new URL(href).searchParams.get("subject")).toBe("Fracturely problem: a&bcc=x b");
+    expect(new URL(href).searchParams.get("subject")).toBe("FractureWise problem: a&bcc=x b");
   });
 
   it("names the page when there is no case", () => {

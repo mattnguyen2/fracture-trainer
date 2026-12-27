@@ -5,7 +5,7 @@ This repo holds several kinds of work under different terms. The MIT license in 
 | What | Where | Terms |
 |---|---|---|
 | **App code** | `src/`, `tests/`, `tools/` and the configuration files | MIT (`LICENSE`) |
-| **Teaching content and research** | `content/`, `specs/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Approved by Mathew Nguyen, 2026-12-21. Credit: "Fracturely, Mathew Nguyen" |
+| **Teaching content and research** | `content/`, `specs/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Approved by Mathew Nguyen, 2026-12-21. Credit: "FractureWise, Mathew Nguyen" |
 | **Our own bone meshes** | `public/models/own-*.glb`, built by `tools/own-model`. Released in the app 2026-12-25 | All rights reserved, (c) 2026 Mathew Nguyen. See below |
 | **Interim 3D model** | `public/models/ankle.*.glb` | CC BY-SA 4.0, adapted from Open3DModel. Adapted versions must be shared under the same license |
 | **Images** | `public/images/` | Each has its own license, listed in `ATTRIBUTION.md`. Some are CC BY-SA 4.0. Pictures of our own meshes (`anatomy/own-*.webp`) are all rights reserved |

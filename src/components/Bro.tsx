@@ -5,7 +5,7 @@ import type { BroPose, BroReaction } from "@/lib/mascot";
 import { useBroEntrance, useRestOffscreen } from "@/lib/motion";
 
 /**
- * The Fracturely mascot: a blocky ortho bro drawn as inline SVG (no image file,
+ * The FractureWise mascot: a blocky ortho bro drawn as inline SVG (no image file,
  * works offline). Decorative: hidden from screen readers and never takes taps, so it can sit
  * next to anything without blocking an answer. Animations are CSS (globals.css, "bro-"): each
  * pose loops while on screen. A change of state drops in and bounces (src/lib/motion.ts). Everything

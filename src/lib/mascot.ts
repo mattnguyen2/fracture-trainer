@@ -1,6 +1,6 @@
 import { isCaseCorrect } from "@/lib/scheduler";
 
-/** The Fracturely mascot ("ortho bro"): which pose and line to show for each moment. Pure, testable. */
+/** The FractureWise mascot ("ortho bro"): which pose and line to show for each moment. Pure, testable. */
 export type BroPose = "press" | "thumbs" | "jump" | "facepalm" | "deadlift";
 
 export interface BroReaction {

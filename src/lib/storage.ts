@@ -218,7 +218,7 @@ export function exportProgress(progress: Progress, exportedAt: string): string {
   return JSON.stringify(data, null, 2);
 }
 
-/** File name for an export, e.g. fracturely-progress-2026-12-19.json. */
+/** File name for an export, e.g. fracturewise-progress-2026-12-19.json. */
 export function exportFileName(day: string): string {
   return `${APP_NAME.toLowerCase()}-progress-${day}.json`;
 }

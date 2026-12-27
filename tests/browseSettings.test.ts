@@ -120,6 +120,6 @@ describe("progress export / import", () => {
   });
 
   it("export file name carries the day", () => {
-    expect(exportFileName("2026-12-19")).toBe("fracturely-progress-2026-12-19.json");
+    expect(exportFileName("2026-12-19")).toBe("fracturewise-progress-2026-12-19.json");
   });
 });
