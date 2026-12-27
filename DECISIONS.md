@@ -335,6 +335,9 @@ Dated one-line decision log. Newest at the bottom.
   - Standard keys are word for word the same. All three rural keys were reworded, because the old ones broke option rules ("only", or several actions in one option). The decisions did not change.
   - clavicle-allman-003 now cites a review of 220 medial clavicle fractures (Asadollahi 2019), replacing the sternoclavicular dislocation evidence line. This answers the 2026-12-20 note that no such review was found. The rural grade stays D: imaging before reduction is still expert practice.
   - Open: the clavicle-allman-001 film is from a 39-year-old woman, but the stem says a 24-year-old man. The clavicle-handlebars-mixed walkthrough shares that patient, so both must change together.
+- 2026-12-26: clavicle-allman-001 is now a 39-year-old woman, to match its film (Hellerhoff, 39W), asked for by Mathew. It was a 24-year-old man. This closes the open clavicle item above.
+  - The clavicle-handlebars-mixed walkthrough shares the patient, so it changed with the case. Her job, the crash, the side and the exam are the same.
+  - Film, grade and every key are unchanged. In the walkthrough, one correct option now ends "decide with her". The pack stays in the validator's fail mode.
 - 2026-12-26: scaphoid pack rewritten to the Step 2 format and moved to the validator's fail mode. Films and all standard keys are unchanged, word for word.
   - Rural keys: scaphoid-001 is unchanged. scaphoid-002 and 003 were reworded, because the old ones broke option rules ("only", or two actions in one option). The decisions did not change. In scaphoid-002 rural, she now prefers to avoid the trip if that is safe, so one option is clearly best.
   - scaphoid-001 matches its film (26-year-old man, assaulted, PMC3613077 Fig. 3b). The film's label no longer names the scaphoid, and Locate uses the approved "closest look" lead-in, because no fracture is visible. The share of suspected fractures that turn out real is now 4 to 20% (EFORT), not "fewer than 1 in 10".
@@ -364,3 +367,11 @@ Dated one-line decision log. Newest at the bottom.
   - A turn or a pinch glides to a stop, views turn instead of jumping, and layers fade. The viewer still draws only while something moves. Under reduced motion all of it is instant.
   - Builder's choice: "Ligaments" and "Cartilage" that are not built yet are one line in the small print instead of two disabled switches. Replaces the disabled switches of 2026-12-26.
   - Nerves and vessels stay one switch, on the older ankle model only.
+- 2026-12-26: Demographics audit of all packs (specs/demographics-audit.md, one row per case), asked for by Mathew. Histories now follow the film's patient where the source states one and every key stays right:
+  - ankle-weber-002 is a 61-year-old woman (was a 31-year-old man). ankle-weber-003 is a 39-year-old man (was a 40-year-old woman). Both also changed in the unreleased ankle pack.
+  - distal-radius-002 is a 57-year-old woman (was a 34-year-old man). proximal-humerus-neer-002 is a 59-year-old woman (was a 38-year-old man), which closes the patient half of that open item. The film is still from 2 weeks after injury.
+  - proximal-humerus-neer-003 is 88 (was 81). clavicle-allman-002 is 24 (was 34).
+  - Films, grades, options and keys are unchanged. Rewritten packs stay in the validator's fail mode. ankle-weber, schatzker and gustilo stay report-only until they are rewritten.
+  - Source unknown, left alone: ankle-weber-001, distal-radius-001, femoral-neck-garden-001, scaphoid-002, scaphoid-003.
+  - Open, for Mathew: distal-radius-003 (film 72, history 45) would likely flip its key at the real age. femoral-neck-garden-003 (film 51, history 79) uses figures for older patients.
+  - Open, needs a qualified reader: the open-fracture-gustilo-002 film looks like a left leg, but its article says right.

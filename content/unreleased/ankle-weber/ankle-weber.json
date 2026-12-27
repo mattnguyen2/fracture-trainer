@@ -766,9 +766,9 @@
     "classificationSystem": "Danis-Weber",
     "difficulty": 2,
     "lengthTier": "short",
-    "history": "A 31-year-old man comes to the emergency department 3 hours after his right foot stayed planted while his body turned during a basketball game. He has asthma and uses an albuterol inhaler. He can take a few steps with a limp. The outer ankle is swollen and tender over the distal fibula, and there is bruising and mild tenderness below the medial malleolus. The proximal fibula is nontender. The skin is closed, the dorsalis pedis pulse is 2+, and sensation is intact. AP and lateral radiographs are shown.",
+    "history": "A 61-year-old woman comes to the emergency department 3 hours after her right foot stayed planted while her body turned as she stepped off a curb. She has asthma and uses an albuterol inhaler. She can take a few steps with a limp. The outer ankle is swollen and tender over the distal fibula, and there is bruising and mild tenderness below the medial malleolus. The proximal fibula is nontender. The skin is closed, the dorsalis pedis pulse is 2+, and sensation is intact. AP and lateral radiographs are shown.",
     "keyInfo": [
-      "his right foot stayed planted while his body turned",
+      "her right foot stayed planted while her body turned",
       "tender over the distal fibula",
       "bruising and mild tenderness below the medial malleolus",
       "The proximal fibula is nontender"
@@ -1136,13 +1136,13 @@
     "classificationSystem": "Danis-Weber",
     "difficulty": 3,
     "lengthTier": "extraction",
-    "history": "A 40-year-old woman is brought to the emergency department 90 minutes after her right foot caught on a curb and her body turned over it. She fell to the sidewalk and did not hit her head. She could not stand up and rates the pain 7 of 10. She has migraines and mild acid reflux, and she had a cesarean delivery 8 years ago. She takes sumatriptan and famotidine as needed and has no drug allergies. She works as a teacher and walks for exercise. Her temperature is 36.9 C (98.4 F), pulse 92, respirations 16 and blood pressure 134/80. The cervical spine, chest and pelvis are nontender. The right ankle is swollen, with bruising and marked tenderness on the inner side. The lateral malleolus is less tender than expected for the swelling. Squeezing the midcalf causes ankle pain, and pressing the outer leg below the knee makes her pull away. The knee has no effusion and a full range of motion. She can lift the foot and toes. The skin is closed, dorsalis pedis and posterior tibial pulses are 2+, and sensation is intact, including the first web space. The compartments are soft. Views of both ankles and the right lower leg are shown.",
+    "history": "A 39-year-old man is brought to the emergency department 90 minutes after his skateboard stopped at a crack and his body turned over his planted right foot. He fell to the sidewalk and did not hit his head. He could not stand up and rates the pain 7 of 10. He has migraines and mild acid reflux, and he had his appendix removed 8 years ago. He takes sumatriptan and famotidine as needed and has no drug allergies. He works as a teacher and skateboards on weekends. His temperature is 36.9 C (98.4 F), pulse 92, respirations 16 and blood pressure 134/80. The cervical spine, chest and pelvis are nontender. The right ankle is swollen, with bruising and marked tenderness on the inner side. The lateral malleolus is less tender than expected for the swelling. Squeezing the midcalf causes ankle pain, and pressing the outer leg below the knee makes him pull away. The knee has no effusion and a full range of motion. He can lift the foot and toes. The skin is closed, dorsalis pedis and posterior tibial pulses are 2+, and sensation is intact, including the first web space. The compartments are soft. Views of both ankles and the right lower leg are shown.",
     "keyInfo": [
-      "her right foot caught on a curb and her body turned over it",
+      "his skateboard stopped at a crack and his body turned over his planted right foot",
       "bruising and marked tenderness on the inner side",
       "The lateral malleolus is less tender than expected",
-      "pressing the outer leg below the knee makes her pull away",
-      "She can lift the foot and toes"
+      "pressing the outer leg below the knee makes him pull away",
+      "He can lift the foot and toes"
     ],
     "image": {
       "src": "/images/ankle-weber-003-mortise.webp",
@@ -1193,7 +1193,7 @@
           "Syndesmosis"
         ],
         "correctIndex": 3,
-        "explanation": "She pulls away when the outer leg is pressed below the knee. That is far from the swollen ankle and easy to skip, so it needs the closest look.",
+        "explanation": "He pulls away when the outer leg is pressed below the knee. That is far from the swollen ankle and easy to skip, so it needs the closest look.",
         "distractors": [
           {
             "option": "Distal fibula",

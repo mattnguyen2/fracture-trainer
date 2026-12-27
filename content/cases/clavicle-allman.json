@@ -5,7 +5,7 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 1,
-    "history": "A 24-year-old man comes to the emergency department 2 hours after going over the handlebars of his bicycle and landing on his right shoulder. He wore a helmet and did not hit his head. He is right-hand dominant, works as a carpenter, and takes no medications. Pulse is 82/min, respirations are 14/min, and blood pressure is 126/74 mm Hg. The right shoulder droops, and there is a tender lump over the collarbone. The skin is closed and not tented. Breath sounds are equal, the radial pulse is 2+, and sensation and hand strength are intact. An AP clavicle radiograph is shown.",
+    "history": "A 39-year-old woman comes to the emergency department 2 hours after going over the handlebars of her bicycle and landing on her right shoulder. She wore a helmet and did not hit her head. She is right-hand dominant, works as a carpenter, and takes no medications. Pulse is 82/min, respirations are 14/min, and blood pressure is 126/74 mm Hg. The right shoulder droops, and there is a tender lump over the collarbone. The skin is closed and not tented. Breath sounds are equal, the radial pulse is 2+, and sensation and hand strength are intact. An AP clavicle radiograph is shown.",
     "image": {
       "src": "/images/clavicle-allman-001.webp",
       "alt": "AP clavicle, displaced midshaft fracture with shortening",
@@ -36,7 +36,7 @@
           {
             "option": "Acromion at the top of the scapula",
             "error": "Names the point of impact",
-            "why": "He landed on the point of the shoulder, but the acromion is whole."
+            "why": "She landed on the point of the shoulder, but the acromion is whole."
           },
           {
             "option": "Coracoid process of the scapula",
@@ -101,7 +101,7 @@
           "Sling treatment without discussion of operative fixation"
         ],
         "correctIndex": 3,
-        "explanation": "The main fragments have lost contact and overlap, and nothing is urgent, so there is time to choose with him. In pooled trials, a plate lowered the chance of later surgery for a failed result, and symptomatic nonunion followed 11.6% of fractures treated without surgery. Function at 1 year differed by only about 2 points out of 100, and surgery brought infection (3.2%) and later hardware removal (10.2%). A trial of 132 patients did favor plates in active adults. A sling is a fair choice for him, but only after he has heard both sides.",
+        "explanation": "The main fragments have lost contact and overlap, and nothing is urgent, so there is time to choose with her. In pooled trials, a plate lowered the chance of later surgery for a failed result, and symptomatic nonunion followed 11.6% of fractures treated without surgery. Function at 1 year differed by only about 2 points out of 100, and surgery brought infection (3.2%) and later hardware removal (10.2%). A trial of 132 patients did favor plates in active adults. A sling is a fair choice for her, but only after she has heard both sides.",
         "distractors": [
           {
             "option": "Closed reduction with figure-of-eight bracing until union",
@@ -111,17 +111,17 @@
           {
             "option": "CT angiography of the subclavian vessels before treatment",
             "error": "Treats a possible injury as a present one",
-            "why": "The vessels lie close, but his pulse, sensation, and strength are normal."
+            "why": "The vessels lie close, but her pulse, sensation, and strength are normal."
           },
           {
             "option": "Emergency plate fixation tonight to prevent skin breakdown",
             "error": "Treats displacement as an emergency",
-            "why": "His skin is closed and not tented, so there is time to decide with him."
+            "why": "Her skin is closed and not tented, so there is time to decide with her."
           },
           {
             "option": "Sling treatment without discussion of operative fixation",
             "error": "Skips the conversation because most of these heal",
-            "why": "A sling may be right, but he should hear about the nonunion risk and the plate first."
+            "why": "A sling may be right, but she should hear about the nonunion risk and the plate first."
           }
         ]
       }
@@ -136,7 +136,7 @@
         "missRisk": "Skin compromise, neurovascular injury, symptomatic malunion/nonunion."
       },
       "pearl": "Midshaft + no contact + >~2 cm short in active patient: have the fixation conversation.",
-      "attendingTip": "Look at the skin before you look at the film. Then feel the pulse, test the hand, and listen to the chest. If those are fine, sit down and ask what he needs that shoulder to do."
+      "attendingTip": "Look at the skin before you look at the film. Then feel the pulse, test the hand, and listen to the chest. If those are fine, sit down and ask what she needs that shoulder to do."
     },
     "tags": [
       "trauma",
@@ -165,7 +165,7 @@
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: no orthopedist, plates must be bought by the family, and he cannot work while he recovers.",
+      "setting": "District hospital: no orthopedist, plates must be bought by the family, and she cannot work while she recovers.",
       "constraints": [
         "no-orthopedics",
         "limited-supplies",
@@ -180,10 +180,10 @@
         "Transfer tonight to a hospital that can plate it"
       ],
       "correctIndex": 3,
-      "explanation": "A sling now keeps fixation open for later. Pooled trials found surgery gave no clinically important gain in function, pain, or quality of life at 1 year, though more patients treated without surgery needed a later operation. In a small study, fixing a nonunion or malunion late restored strength similar to early fixation, with a small loss of endurance. So a loan for a plate now buys less than it seems, and nothing in his exam calls for a transfer tonight. A figure-of-eight brace adds discomfort without holding the bone better. He still needs the sling for comfort and follow-up films, because some of these do not heal.",
+      "explanation": "A sling now keeps fixation open for later. Pooled trials found surgery gave no clinically important gain in function, pain, or quality of life at 1 year, though more patients treated without surgery needed a later operation. In a small study, fixing a nonunion or malunion late restored strength similar to early fixation, with a small loss of endurance. So a loan for a plate now buys less than it seems, and nothing in her exam calls for a transfer tonight. A figure-of-eight brace adds discomfort without holding the bone better. She still needs the sling for comfort and follow-up films, because some of these do not heal.",
       "fieldNotes": {
         "changes": "The plate conversation still happens, but cost and lost work tip it toward the sling, because waiting does not close the door: a nonunion can still be fixed later.",
-        "unchanged": "A displaced, overlapped midshaft fracture carries a real nonunion risk. He needs follow-up films and should know the warning signs.",
+        "unchanged": "A displaced, overlapped midshaft fracture carries a real nonunion risk. She needs follow-up films and should know the warning signs.",
         "evidence": "A Cochrane review of 14 trials found no clinically important functional benefit from surgery at 1 year (low quality), while symptomatic nonunion occurred in 11.6% of patients treated without surgery.",
         "evidenceSource": 0,
         "transferTrigger": "Refer if the skin over the fragment tents or breaks, the hand loses pulse or feeling, or the fracture is still painful and moving months later."
@@ -212,7 +212,7 @@
         {
           "option": "Home rest without a sling or a follow-up film",
           "error": "Mistakes no surgery for no care",
-          "why": "He needs support for pain, and a film later to show whether it is healing."
+          "why": "She needs support for pain, and a film later to show whether it is healing."
         },
         {
           "option": "Plate fixation now, paid for with a family loan",
@@ -227,7 +227,7 @@
       ]
     },
     "keyInfo": [
-      "24-year-old",
+      "39-year-old",
       "works as a carpenter",
       "The skin is closed and not tented",
       "the radial pulse is 2+, and sensation and hand strength are intact"
@@ -240,7 +240,7 @@
     "fractureType": "clavicle",
     "classificationSystem": "Allman",
     "difficulty": 2,
-    "history": "A 34-year-old man comes to the emergency department 3 hours after slipping on a wet pool deck and landing on the point of his left shoulder. He did not hit his head. He swims and cycles competitively, works at a desk, does not smoke, and takes no medications. Pulse is 76/min, respirations are 14/min, and blood pressure is 122/74 mm Hg. There is a tender step-off near the outer end of the left collarbone. The skin over it is closed and moves freely. The radial pulse is 2+, and sensation and strength are intact in the hand. An AP left clavicle radiograph is shown.",
+    "history": "A 24-year-old man comes to the emergency department 3 hours after slipping on a wet pool deck and landing on the point of his left shoulder. He did not hit his head. He swims and cycles competitively, works at a desk, does not smoke, and takes no medications. Pulse is 76/min, respirations are 14/min, and blood pressure is 122/74 mm Hg. There is a tender step-off near the outer end of the left collarbone. The skin over it is closed and moves freely. The radial pulse is 2+, and sensation and strength are intact in the hand. An AP left clavicle radiograph is shown.",
     "image": {
       "src": "/images/clavicle-allman-002.webp",
       "alt": "AP left clavicle, displaced distal clavicle fracture with the medial fragment riding up",

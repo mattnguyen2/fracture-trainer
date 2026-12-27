@@ -15,7 +15,7 @@ Verdict: 13 usable, 2 flagged (distal-radius-003, clavicle-allman-003). Several 
 - Source: https://commons.wikimedia.org/wiki/File:Smith_Fracture_links_extraartikulaer_57W_-_CR_2_Ebenen_-_001.jpg
 - Creator: Hellerhoff. License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0
 - Attribution: "Smith Fracture links extraartikulär" by Hellerhoff, via Wikimedia Commons, CC BY-SA 4.0.
-- Assessment: PA+lateral left extra-articular, clear volar displacement/shortening, textbook Smith, side matches. Source 57F vs stem 34M, not identifiable.
+- Assessment: PA+lateral left extra-articular, clear volar displacement/shortening, textbook Smith, side matches. Source 57F. Since 2026-12-26 the stem is a 57-year-old woman too.
 - Confidence: High.
 
 ## distal-radius-003 — Post-reduction measurements ⚠️ NO GOOD LEGAL IMAGE
@@ -36,7 +36,7 @@ Verdict: 13 usable, 2 flagged (distal-radius-003, clavicle-allman-003). Several 
 - File: ankle-weber-002.jpg (1077×889, AP+lateral)
 - Source: https://commons.wikimedia.org/wiki/File:Weber-B_Fraktur_61W_-_CR_2_Ebenen_-_001.jpg
 - Creator: Hellerhoff. License: CC BY-SA 4.0.
-- Assessment: R marker matches; spiral at plafond level, minimally displaced, mortise congruent, medial intact; stress-view answer defensible. Source 61F vs stem 31M, provenance only.
+- Assessment: R marker matches; spiral at plafond level, minimally displaced, mortise congruent, medial intact; stress-view answer defensible. Source 61F. Since 2026-12-26 the stem is a 61-year-old woman too.
 - Confidence: High.
 
 ## ankle-weber-003 — Maisonneuve ✅
@@ -92,7 +92,7 @@ Verdict: 13 usable, 2 flagged (distal-radius-003, clavicle-allman-003). Several 
 - File: clavicle-allman-001.jpg (1741×618)
 - Source: https://commons.wikimedia.org/wiki/File:Typische_mittlere_Klavikulafraktur_mit_verkippten_Kleinfragmenten_39W_-_CR_-_001.jpg
 - Creator: Hellerhoff. License: CC BY-SA 4.0.
-- Assessment: Right comminuted midshaft, superior medial/inferior lateral, overlap/shortening, clean. Source 39F vs stem 24M, not discernible.
+- Assessment: Right comminuted midshaft, superior medial/inferior lateral, overlap/shortening, clean. Source 39F. Since 2026-12-26 the stem is a 39-year-old woman too.
 - Confidence: High.
 
 ## clavicle-allman-002 — Allman II ✅ (vignette edit, expert review)

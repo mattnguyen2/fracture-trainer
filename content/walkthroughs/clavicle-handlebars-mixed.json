@@ -8,11 +8,11 @@
       "type": "presentation",
       "tier": "health-post",
       "tierLine": "Health post: a nurse, slings and bandages, oral pain relief, a pulse oximeter and a phone. No X-ray. The district hospital is 90 minutes away by bus.",
-      "headline": "A 24-year-old carpenter went over his handlebars and landed on his right shoulder. He is holding his arm against his chest, and there is a lump over his collarbone.",
+      "headline": "A 39-year-old carpenter went over her handlebars and landed on her right shoulder. She is holding her arm against her chest, and there is a lump over her collarbone.",
       "facts": [
         {
           "label": "Age",
-          "text": "24, right-handed"
+          "text": "39, right-handed"
         },
         {
           "label": "Mechanism",
@@ -33,7 +33,7 @@
           "text": "Radial pulse 2+, normal feeling, full hand and wrist movement."
         },
         {
-          "label": "Check his breathing",
+          "label": "Check her breathing",
           "text": "Comfortable, equal breath sounds, oxygen saturation 98% on room air."
         },
         {
@@ -50,11 +50,11 @@
       "type": "gate",
       "tier": "health-post",
       "question": {
-        "prompt": "The middle of his collarbone is clearly broken. What do you do here?",
+        "prompt": "The middle of her collarbone is clearly broken. What do you do here?",
         "options": [
           {
             "text": "Sling, ibuprofen, and a trip for a film in the next few days",
-            "why": "With healthy skin, a good pulse and normal breathing, nothing here is urgent. The sling is the treatment that starts now, and the film can be planned around his work.",
+            "why": "With healthy skin, a good pulse and normal breathing, nothing here is urgent. The sling is the treatment that starts now, and the film can be planned around her work.",
             "requires": [
               "splint",
               "analgesia",
@@ -70,7 +70,7 @@
           },
           {
             "text": "Night transfer now, because a displaced collarbone is an emergency",
-            "why": "Threatened skin, a cold or numb arm, or trouble breathing would make it one. He has none of these.",
+            "why": "Threatened skin, a cold or numb arm, or trouble breathing would make it one. She has none of these.",
             "requires": [
               "transfer"
             ]
@@ -102,7 +102,7 @@
     {
       "type": "imaging",
       "mode": "delayed-film",
-      "text": "Two days later he takes the morning bus to the district hospital, arm still in the sling, and has an AP film of the right clavicle. The health post had no X-ray, and nothing in his exam needed one that night."
+      "text": "Two days later she takes the morning bus to the district hospital, arm still in the sling, and has an AP film of the right clavicle. The health post had no X-ray, and nothing in her exam needed one that night."
     },
     {
       "type": "locate"
@@ -116,11 +116,11 @@
       "track": "standard",
       "tierLine": "Standard clinical: fracture clinic with a shoulder surgeon, where plates are in stock and covered.",
       "question": {
-        "prompt": "The fragments have lost contact and overlap. He asks what you would do. What is the right next step?",
+        "prompt": "The fragments have lost contact and overlap. She asks what you would do. What is the right next step?",
         "options": [
           {
-            "text": "Lay out plate and sling with the odds of each, and decide with him",
-            "why": "Both are reasonable. A plate makes nonunion less likely, and a sling avoids surgical risks for about the same shoulder at a year. Which matters more is his call.",
+            "text": "Lay out plate and sling with the odds of each, and decide with her",
+            "why": "Both are reasonable. A plate makes nonunion less likely, and a sling avoids surgical risks for about the same shoulder at a year. Which matters more is her call.",
             "requires": [
               "orthopedist",
               "internal-fixation",
@@ -137,8 +137,8 @@
             ]
           },
           {
-            "text": "Sling, and tell him surgery has no role",
-            "why": "A sling is a fair choice, but he should know that about 1 in 9 sling patients needed later surgery for a painful nonunion.",
+            "text": "Sling, and tell her surgery has no role",
+            "why": "A sling is a fair choice, but she should know that about 1 in 9 sling patients needed later surgery for a painful nonunion.",
             "requires": [
               "splint"
             ]
@@ -152,7 +152,7 @@
           }
         ],
         "correctIndex": 0,
-        "explanation": "Displaced and shortened is a reason for a conversation, not an automatic plate. Know the two numbers to give him: nonunion with a sling, and complications with a plate.",
+        "explanation": "Displaced and shortened is a reason for a conversation, not an automatic plate. Know the two numbers to give her: nonunion with a sling, and complications with a plate.",
         "claims": [
           {
             "text": "In a Cochrane review of 14 trials, surgery gave no clinically important gain in function, pain or quality of life at a year (low-quality evidence).",
@@ -171,9 +171,9 @@
       "type": "manage",
       "tier": "district",
       "track": "field",
-      "tierLine": "District hospital: X-ray and slings, no orthopedist. The regional hospital can plate it, but that is a day's travel and the family must buy the plate. He is paid by the day.",
+      "tierLine": "District hospital: X-ray and slings, no orthopedist. The regional hospital can plate it, but that is a day's travel and the family must buy the plate. She is paid by the day.",
       "question": {
-        "prompt": "Same film, different story. His father is ready to borrow money for the plate tomorrow. What do you advise?",
+        "prompt": "Same film, different story. Her father is ready to borrow money for the plate tomorrow. What do you advise?",
         "options": [
           {
             "text": "Stay in the sling, get checked with films, and buy a plate later only if it fails to heal",
@@ -198,7 +198,7 @@
             ]
           },
           {
-            "text": "Strap the arm to his chest for 12 weeks to be certain",
+            "text": "Strap the arm to her chest for 12 weeks to be certain",
             "why": "Three months strapped means three months without wages and a stiff shoulder, with nothing to show it heals better.",
             "requires": [
               "splint"
@@ -224,17 +224,17 @@
     {
       "type": "outcome",
       "standard": {
-        "right": "He hears both sets of odds, chooses, and knows what to expect. Either path can end with a good shoulder.",
-        "wrong": "He is steered into one path without knowing what he traded: a higher chance of nonunion, or the risks of an operation."
+        "right": "She hears both sets of odds, chooses, and knows what to expect. Either path can end with a good shoulder.",
+        "wrong": "She is steered into one path without knowing what she traded: a higher chance of nonunion, or the risks of an operation."
       },
       "field": {
-        "right": "The family keeps its savings. He returns for films, and a plate remains possible if the bone has not healed.",
+        "right": "The family keeps its savings. She returns for films, and a plate remains possible if the bone has not healed.",
         "wrong": "Either the family takes on a debt it probably did not need, or a fracture that fails to heal goes unnoticed."
       },
-      "followUp": "Movement as pain allows, no heavy lifting until it has healed, and follow-up films. Tell him the lump may stay. Pain and movement at the fracture months later mean a possible nonunion and a surgical opinion.",
+      "followUp": "Movement as pain allows, no heavy lifting until it has healed, and follow-up films. Tell her the lump may stay. Pain and movement at the fracture months later mean a possible nonunion and a surgical opinion.",
       "claims": [
         {
-          "text": "Symptomatic malunion was also more common without surgery (11.3% versus 1.2%), so tell him before he chooses.",
+          "text": "Symptomatic malunion was also more common without surgery (11.3% versus 1.2%), so tell her before she chooses.",
           "source": 2,
           "grade": "B"
         }
@@ -246,7 +246,7 @@
     "contrastBecause": "the bone has the same odds of healing in both stories. Where a plate is covered, it is a matter of preference. Where the family has to borrow for it, the option to plate later is worth a great deal.",
     "fieldNotes": {
       "changes": "The plate is paid for by the family, so the sling becomes the first choice and surgery is held back for the minority who need it.",
-      "unchanged": "A displaced midshaft fracture has a real nonunion risk. He is told so, and he is followed with films.",
+      "unchanged": "A displaced midshaft fracture has a real nonunion risk. She is told so, and she is followed with films.",
       "transferTrigger": "Skin stretched white or broken over the bone, a cold or numb arm, or breathlessness: go the same day."
     }
   },

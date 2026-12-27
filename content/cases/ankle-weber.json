@@ -154,7 +154,7 @@
     "fractureType": "ankle",
     "classificationSystem": "Danis-Weber",
     "difficulty": 2,
-    "history": "A 31-year-old man is evaluated in the emergency department after twisting his right ankle playing basketball 3 hours ago. He has lateral ankle pain and swelling and bruising over the medial ankle. He can bear weight with a limp. Dorsalis pedis pulse is 2+, sensation is intact, and there is no tenderness over the proximal fibula. Mortise and lateral radiographs are shown.",
+    "history": "A 61-year-old woman is evaluated in the emergency department after twisting her right ankle stepping off a curb 3 hours ago. She has lateral ankle pain and swelling and bruising over the medial ankle. She can bear weight with a limp. Dorsalis pedis pulse is 2+, sensation is intact, and there is no tenderness over the proximal fibula. Mortise and lateral radiographs are shown.",
     "image": {
       "src": "/images/ankle-weber-002.webp",
       "alt": "mortise + lateral ankle, spiral distal fibula fracture at syndesmosis level",
@@ -239,7 +239,7 @@
     "fractureType": "ankle",
     "classificationSystem": "Danis-Weber",
     "difficulty": 3,
-    "history": "A 40-year-old woman is evaluated in the emergency department after twisting her right ankle stepping off a curb. She has medial ankle pain and swelling, cannot bear weight, and has tenderness over the proximal fibula near the knee. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. Ankle radiographs, a contralateral comparison view, and a full-length lower-leg film are shown.",
+    "history": "A 39-year-old man is evaluated in the emergency department after twisting his right ankle while skateboarding. He has medial ankle pain and swelling, cannot bear weight, and has tenderness over the proximal fibula near the knee. The skin is closed, dorsalis pedis pulse is 2+, and sensation is intact. Ankle radiographs, a contralateral comparison view, and a full-length lower-leg film are shown.",
     "image": {
       "src": "/images/ankle-weber-003-mortise.webp",
       "alt": "Mortise right ankle with widened medial clear space",

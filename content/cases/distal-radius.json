@@ -240,7 +240,7 @@
     "fractureType": "distal-radius",
     "classificationSystem": "Colles vs Smith",
     "difficulty": 2,
-    "history": "A 34-year-old man comes to the emergency department 90 minutes after he fell while skateboarding and landed on the back of his flexed left hand. He was wearing a helmet, did not hit his head, and recalls the whole event. He has severe left wrist pain, and his thumb and first two fingers have felt numb since the fall. He has mild intermittent asthma and broke his right clavicle at age 19. He uses an albuterol inhaler about once a month and takes no other medications. His last tetanus booster was 3 years ago. He is left-hand dominant and works as an electrician. Temperature is 36.9 C, pulse is 96/min, respirations are 16/min, blood pressure is 134/82 mm Hg, and oxygen saturation is 98% on room air. The airway is patent, breath sounds are equal, and the abdomen and pelvis are nontender. There is a superficial abrasion over the left elbow, which moves fully without pain. The left wrist is swollen and deformed, and the skin over it is closed. The radial pulse is 2+, and capillary refill is under 2 seconds. Light touch is reduced over the palmar thumb, index, and middle fingers and normal over the small finger. He can flex and extend all fingers, and the forearm is soft. PA and lateral radiographs are shown. Closed reduction is performed and a splint is applied. One hour later, the numbness has not improved.",
+    "history": "A 57-year-old woman comes to the emergency department 90 minutes after she slipped on a wet step and landed on the back of her flexed left hand. She did not hit her head and recalls the whole event. She has severe left wrist pain, and her thumb and first two fingers have felt numb since the fall. She has mild intermittent asthma and broke her right clavicle at age 19. She uses an albuterol inhaler about once a month and takes no other medications. Her last tetanus booster was 3 years ago. She is left-hand dominant and works as an electrician. Temperature is 36.9 C, pulse is 96/min, respirations are 16/min, blood pressure is 134/82 mm Hg, and oxygen saturation is 98% on room air. The airway is patent, breath sounds are equal, and the abdomen and pelvis are nontender. There is a superficial abrasion over the left elbow, which moves fully without pain. The left wrist is swollen and deformed, and the skin over it is closed. The radial pulse is 2+, and capillary refill is under 2 seconds. Light touch is reduced over the palmar thumb, index, and middle fingers and normal over the small finger. She can flex and extend all fingers, and the forearm is soft. PA and lateral radiographs are shown. Closed reduction is performed and a splint is applied. One hour later, the numbness has not improved.",
     "image": {
       "src": "/images/distal-radius-002.webp",
       "alt": "lateral wrist, distal radius fracture, distal fragment volarly displaced",
@@ -393,7 +393,7 @@
     ],
     "lengthTier": "extraction",
     "keyInfo": [
-      "landed on the back of his flexed left hand",
+      "landed on the back of her flexed left hand",
       "thumb and first two fingers have felt numb since the fall",
       "Light touch is reduced over the palmar thumb, index, and middle fingers",
       "One hour later, the numbness has not improved"

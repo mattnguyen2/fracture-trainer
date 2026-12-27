@@ -242,7 +242,7 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 2,
-    "history": "A 38-year-old man comes to the emergency department 3 hours after tripping at a work site and landing on his outstretched right arm. The right shoulder was dislocated anteriorly, and closed reduction succeeded on the first attempt. He is right-hand dominant, works overhead as an electrician, and takes no medications. One hour after the reduction, he still has lateral shoulder pain and weak abduction. The skin is closed, the radial pulse is 2+, and sensation over the lateral deltoid is intact. A post-reduction AP shoulder radiograph is shown.",
+    "history": "A 59-year-old woman comes to the emergency department 3 hours after tripping at a work site and landing on her outstretched right arm. The right shoulder was dislocated anteriorly, and closed reduction succeeded on the first attempt. She is right-hand dominant, works overhead as an electrician, and takes no medications. One hour after the reduction, she still has lateral shoulder pain and weak abduction. The skin is closed, the radial pulse is 2+, and sensation over the lateral deltoid is intact. A post-reduction AP shoulder radiograph is shown.",
     "image": {
       "src": "/images/proximal-humerus-neer-002.webp",
       "alt": "AP shoulder, greater tuberosity fragment displaced superiorly",
@@ -288,7 +288,7 @@
           {
             "option": "Lesser tuberosity of the proximal humerus",
             "error": "Wrong tuberosity",
-            "why": "The lesser tuberosity sits in front and holds subscapularis, which turns the arm inward. His weakness is in abduction."
+            "why": "The lesser tuberosity sits in front and holds subscapularis, which turns the arm inward. Her weakness is in abduction."
           }
         ]
       },
@@ -338,12 +338,12 @@
           "Sling immobilization with repeat films in 6 weeks"
         ],
         "correctIndex": 1,
-        "explanation": "He works overhead, and his greater tuberosity is displaced up and back, where it can catch under the acromion and weaken the cuff. Surgery is considered at about 5 mm of displacement, and at as little as 3 mm in overhead athletes, well below the 1 cm that Neer uses to count a part. A sling with films in 6 weeks applies the one-part plan and may let the fragment heal out of place. Repeat reduction treats a joint that is already in place. Labral repair treats the dislocation and forgets the fracture. Overhead strengthening pulls on the loose fragment.",
+        "explanation": "She works overhead, and her greater tuberosity is displaced up and back, where it can catch under the acromion and weaken the cuff. Surgery is considered at about 5 mm of displacement, and at as little as 3 mm in overhead athletes, well below the 1 cm that Neer uses to count a part. A sling with films in 6 weeks applies the one-part plan and may let the fragment heal out of place. Repeat reduction treats a joint that is already in place. Labral repair treats the dislocation and forgets the fracture. Overhead strengthening pulls on the loose fragment.",
         "distractors": [
           {
             "option": "Arthroscopic labral repair for shoulder instability",
             "error": "Treats the dislocation and forgets the fracture",
-            "why": "The displaced tuberosity explains his pain and weakness, and it comes first."
+            "why": "The displaced tuberosity explains her pain and weakness, and it comes first."
           },
           {
             "option": "Overhead strengthening with physical therapy",
@@ -393,14 +393,14 @@
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: X-ray only, the shoulder surgeon is 5 hours away, films can be sent by phone, and he is paid by the day.",
+      "setting": "District hospital: X-ray only, the shoulder surgeon is 5 hours away, films can be sent by phone, and she is paid by the day.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
         "work-constraint",
         "telehealth-available"
       ],
-      "stem": "He wants to go back to work tomorrow and skip the trip. Which of the following is the most appropriate next step in management?",
+      "stem": "She wants to go back to work tomorrow and skip the trip. Which of the following is the most appropriate next step in management?",
       "options": [
         "Ambulance transfer tonight for emergency surgery",
         "Home exercises with gentle motion from about 1 week",
@@ -409,13 +409,13 @@
         "Sling immobilization with telehealth review of the films"
       ],
       "correctIndex": 4,
-      "explanation": "Whether he needs surgery turns on how far the tuberosity has moved, and a surgeon can give a first opinion from the films without a 5-hour trip. He stays in the sling and off overhead work until then, and travels if fixation is advised. Transfer tonight is the distance error, because this is not an emergency. Light overhead work pulls on the fragment. Home exercises are the one-part plan. A sling with films in 6 weeks finds a problem after the fragment may have healed out of place.",
+      "explanation": "Whether she needs surgery turns on how far the tuberosity has moved, and a surgeon can give a first opinion from the films without a 5-hour trip. She stays in the sling and off overhead work until then, and travels if fixation is advised. Transfer tonight is the distance error, because this is not an emergency. Light overhead work pulls on the fragment. Home exercises are the one-part plan. A sling with films in 6 weeks finds a problem after the fragment may have healed out of place.",
       "fieldNotes": {
-        "changes": "The trip and lost wages decide whether he goes at all, so the films travel first. A telehealth opinion sorts out whether surgery is needed before he spends the days.",
+        "changes": "The trip and lost wages decide whether she goes at all, so the films travel first. A telehealth opinion sorts out whether surgery is needed before she spends the days.",
         "unchanged": "A displaced greater tuberosity in an active overhead worker can need fixation even though it is a 2-part fracture, and randomized trials do not cover tuberosity fractures, so a specialist should judge it. No overhead work until then.",
         "evidence": "Trials of orthopedic telemedicine found patient satisfaction similar to in-person visits and saved about 180 minutes including travel, but did not measure missed diagnoses.",
         "evidenceSource": 0,
-        "transferTrigger": "Go in person if the reviewer advises fixation or wants to examine him, or if new numbness or weakness appears in the arm."
+        "transferTrigger": "Go in person if the reviewer advises fixation or wants to examine her, or if new numbness or weakness appears in the arm."
       },
       "evidenceGrade": "B",
       "sources": [
@@ -436,7 +436,7 @@
         {
           "option": "Ambulance transfer tonight for emergency surgery",
           "error": "Distance error",
-          "why": "The joint is reduced and the hand has a pulse and feeling, so a surgeon can judge the films before he travels."
+          "why": "The joint is reduced and the hand has a pulse and feeling, so a surgeon can judge the films before she travels."
         },
         {
           "option": "Home exercises with gentle motion from about 1 week",
@@ -468,7 +468,7 @@
     "fractureType": "proximal-humerus",
     "classificationSystem": "Neer",
     "difficulty": 3,
-    "history": "An 81-year-old woman is brought to the emergency department 5 hours after losing her footing while getting up from a chair and landing on her left shoulder. She did not hit her head or lose consciousness, and she recalls the fall. She has osteoporosis, hypertension, and mild hearing loss. She had a right cataract removed 4 years ago, and a left wrist fracture healed in a cast 12 years ago. She takes amlodipine and vitamin D and no anticoagulants. She is right-hand dominant, lives with her daughter, and needs help with bathing. She uses her left arm mainly to dress and to steady a plate. Temperature is 36.7 C, pulse is 84/min, respirations are 16/min, blood pressure is 142/76 mm Hg, and oxygen saturation is 97% on room air. The neck, chest wall, pelvis, and hips are nontender. The left shoulder is swollen and bruised, and she holds the arm still. The skin is closed. The left radial pulse is 2+, the deltoid contracts, and sensation is intact over the lateral shoulder and in the hand. The left elbow and wrist are nontender. AP and axillary shoulder radiographs are shown. She asks what her choices are, and nobody has talked them through with her yet.",
+    "history": "An 88-year-old woman is brought to the emergency department 5 hours after losing her footing while getting up from a chair and landing on her left shoulder. She did not hit her head or lose consciousness, and she recalls the fall. She has osteoporosis, hypertension, and mild hearing loss. She had a right cataract removed 4 years ago, and a left wrist fracture healed in a cast 12 years ago. She takes amlodipine and vitamin D and no anticoagulants. She is right-hand dominant, lives with her daughter, and needs help with bathing. She uses her left arm mainly to dress and to steady a plate. Temperature is 36.7 C, pulse is 84/min, respirations are 16/min, blood pressure is 142/76 mm Hg, and oxygen saturation is 97% on room air. The neck, chest wall, pelvis, and hips are nontender. The left shoulder is swollen and bruised, and she holds the arm still. The skin is closed. The left radial pulse is 2+, the deltoid contracts, and sensation is intact over the lateral shoulder and in the hand. The left elbow and wrist are nontender. AP and axillary shoulder radiographs are shown. She asks what her choices are, and nobody has talked them through with her yet.",
     "image": {
       "src": "/images/proximal-humerus-neer-003.webp",
       "alt": "AP and axillary left shoulder, displaced proximal humerus fracture with several fragments",
@@ -564,7 +564,7 @@
           "Strict sling immobilization until bony union"
         ],
         "correctIndex": 3,
-        "explanation": "She is 81, asks little of this arm, and has not heard her choices. In trials of mostly older adults with displaced fractures, surgery gave no better shoulder function at 1 and 2 years than a sling, so nonoperative care is a real option to discuss, not a failure. A locking plate is the reflex answer to a displaced film, and it fails more often in weak bone. Reverse arthroplasty is one choice, but a small trial at 80 and older found little benefit beyond slightly less pain. Pinning ignores bone quality. A strict sling until union confuses nonoperative with motionless.",
+        "explanation": "She is 88, asks little of this arm, and has not heard her choices. In trials of mostly older adults with displaced fractures, surgery gave no better shoulder function at 1 and 2 years than a sling, so nonoperative care is a real option to discuss, not a failure. A locking plate is the reflex answer to a displaced film, and it fails more often in weak bone. Reverse arthroplasty is one choice, but a small trial at 80 and older found little benefit beyond slightly less pain. Pinning ignores bone quality. A strict sling until union confuses nonoperative with motionless.",
         "distractors": [
           {
             "option": "Closed reduction with percutaneous pinning",
@@ -639,7 +639,7 @@
         "Transfer for reverse shoulder arthroplasty this week"
       ],
       "correctIndex": 1,
-      "explanation": "In trials of mostly older adults with displaced fractures, surgery gave no better shoulder function at 1 and 2 years than a sling, and it may lead to more repeat operations. For an 81-year-old who asks little of this arm, care close to home is a sound default. She can still choose the trip after hearing that. Transfer for a plate treats four parts as an automatic operation. Transfer for a reverse arthroplasty spends 6 hours of travel and her own money on a small benefit. A sling until union forgets early motion, and discharge without support or follow-up confuses no surgery with no care.",
+      "explanation": "In trials of mostly older adults with displaced fractures, surgery gave no better shoulder function at 1 and 2 years than a sling, and it may lead to more repeat operations. For an 88-year-old who asks little of this arm, care close to home is a sound default. She can still choose the trip after hearing that. Transfer for a plate treats four parts as an automatic operation. Transfer for a reverse arthroplasty spends 6 hours of travel and her own money on a small benefit. A sling until union forgets early motion, and discharge without support or follow-up confuses no surgery with no care.",
       "fieldNotes": {
         "changes": "The shared decision is still made, but the trip, the cost, and her low demand all weigh toward the nonoperative choice, which the evidence already supports.",
         "unchanged": "4-part describes anatomy, not an automatic operation. She still needs a sling, pain control, and early motion.",
@@ -693,7 +693,7 @@
     },
     "lengthTier": "extraction",
     "keyInfo": [
-      "81-year-old",
+      "88-year-old",
       "needs help with bathing",
       "She uses her left arm mainly to dress and to steady a plate",
       "She asks what her choices are"
