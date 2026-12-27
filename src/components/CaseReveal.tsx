@@ -188,10 +188,10 @@ function AnswerRows({ c, answers, mode }: { c: Case; answers: (number | null)[];
   const points = asked.every(Boolean) ? scoreCase(schedulerCorrect(mode, right)).points : null;
   return (
     <>
-      <div className="flex items-baseline justify-between">
+      <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-2xl font-semibold">{c.classificationSystem}</h2>
         {points !== null && (
-          <span className="text-muted">
+          <span className="shrink-0 tabular-nums text-muted">
             {points}/{MAX_CASE_POINTS} pts
           </span>
         )}
