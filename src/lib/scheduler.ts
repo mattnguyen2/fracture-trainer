@@ -1,6 +1,7 @@
 // Spaced repetition scheduler (specs/case-flow.md §3). Pure functions only:
 // "today" is always injected as a YYYY-MM-DD string, never read from the clock.
 
+import { dueReviews, GUESSED_INTERVAL, type SchedulableCase } from "./concepts";
 import { addDays } from "./dates";
 import { standardCounts } from "./field";
 import { permutation, seededRng } from "./shuffle";
@@ -8,11 +9,12 @@ import type { CaseProgress, CaseResult, Progress, Streak } from "./types";
 
 /** "Fairly sure" ladder (DECISIONS.md 2026-12-19: 1 -> 3 -> 7 -> 14, not strict doubling). */
 export const FAIRLY_SURE_LADDER = [1, 3, 7, 14] as const;
-export const GUESSED_INTERVAL = 2;
 export const WRONG_INTERVAL = 1;
 export const RETIRE_INTERVAL = 30;
 export const RETIRE_AFTER_CERTAIN = 3;
 export const DAILY_SET_SIZE = 5;
+/** Most reviews in one daily set; the other slots are for new cases. */
+export const MAX_DAILY_REVIEWS = 3;
 
 /** A case counts as correct when classify (Q2) and decide (Q3) are right. Q1 is warm-up. */
 export function isCaseCorrect(result: CaseResult): boolean {
@@ -35,7 +37,10 @@ export function nextLadderInterval(current: number): number {
   return rung ?? FAIRLY_SURE_LADDER[FAIRLY_SURE_LADDER.length - 1];
 }
 
-/** Apply one finished attempt to a case's stored progress. */
+/**
+ * Apply one finished attempt to a case's (or walkthrough's) stored progress. The daily set does not
+ * read a case's interval or due date: it schedules concepts (src/lib/concepts.ts).
+ */
 export function scheduleCase(
   prev: CaseProgress | undefined,
   result: CaseResult,
@@ -78,11 +83,6 @@ export function scheduleCase(
   };
 }
 
-export interface SchedulableCase {
-  id: string;
-  fractureType: string;
-}
-
 /**
  * Case-level accuracy per fractureType, from stored progress. Types with no attempts are omitted.
  * Standard attempts only: Field setting attempts are tracked separately (src/lib/field.ts).
@@ -116,36 +116,30 @@ export function weakestType(cases: SchedulableCase[], progress: Progress): strin
 }
 
 /**
- * Build today's set. `cases` must be in pack order. The whole pack is shuffled once, seeded by
+ * Plan today's set. `cases` must be in pack order. The whole pack is shuffled once, seeded by
  * `today`, so the order changes daily but not within a day (Home and Learn agree).
- * 1. Due reviews (dueDate <= today), oldest due first, ties in shuffled order. They leave one
- *    slot for a new case while any is unseen.
+ * 1. Reviews: due concepts (src/lib/concepts.ts), at most MAX_DAILY_REVIEWS. The rest wait.
  * 2. New cases, mixed across fractureTypes: one per type in turn (round-robin), the weakest
  *    type first, everything else in shuffled order. So a fresh user's set covers five types.
- * A case already attempted today is never included.
+ * With no new cases left the set is only its reviews. A case attempted today is never included.
  */
-export function buildDailySet(
+export function planDailySet(
   cases: SchedulableCase[],
   progress: Progress,
   today: string,
   size: number = DAILY_SET_SIZE,
-): string[] {
+): { reviews: string[]; fresh: string[] } {
   const shuffled = permutation(cases.length, seededRng(Number(today.replaceAll("-", "")))).map((i) => cases[i]);
+  const reviews = dueReviews(shuffled, progress, today).slice(0, Math.min(MAX_DAILY_REVIEWS, size)).map((c) => c.id);
+  const unseen = shuffled.filter((c) => !progress.cases[c.id] && !reviews.includes(c.id));
+  const fresh = interleaveByType(unseen, weakestType(cases, progress)).slice(0, size - reviews.length).map((c) => c.id);
+  return { reviews, fresh };
+}
 
-  const due = shuffled
-    .filter((c) => {
-      const p = progress.cases[c.id];
-      return p && p.lastSeen !== today && p.dueDate <= today;
-    })
-    .sort((a, b) => {
-      const da = progress.cases[a.id].dueDate;
-      const db = progress.cases[b.id].dueDate;
-      return da === db ? 0 : da < db ? -1 : 1; // sort is stable: ties keep the shuffled order
-    });
-
-  const fresh = shuffled.filter((c) => !progress.cases[c.id]);
-  const reviews = due.slice(0, fresh.length > 0 ? size - 1 : size);
-  return [...reviews, ...interleaveByType(fresh, weakestType(cases, progress))].slice(0, size).map((c) => c.id);
+/** Today's set in the order Learn serves it: reviews, then new cases. */
+export function buildDailySet(cases: SchedulableCase[], progress: Progress, today: string, size?: number): string[] {
+  const { reviews, fresh } = planDailySet(cases, progress, today, size);
+  return [...reviews, ...fresh];
 }
 
 /**

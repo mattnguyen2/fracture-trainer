@@ -199,6 +199,15 @@ export interface CaseProgress {
   confidentWrong: boolean;
 }
 
+/** Schedule of one missed concept: a skill on a fracture type (src/lib/concepts.ts). */
+export interface ConceptProgress {
+  intervalDays: number;
+  /** YYYY-MM-DD */
+  dueDate: string;
+  /** Case the schedule was last set on, so the next review can use a different film. */
+  lastCase: string;
+}
+
 export interface Streak {
   count: number;
   /** YYYY-MM-DD of the last completed daily set, or null if never. */
@@ -217,6 +226,11 @@ export interface Progress {
   streak: Streak;
   /** Every attempt, any mode. The scheduler uses Q3 as asked; in paired mode, the weaker of the two. */
   cases: Record<string, CaseProgress>;
+  /**
+   * Missed concepts by concept id, which the daily set reviews. Absent in progress saved before
+   * concepts existed: conceptsOf derives it from `cases`.
+   */
+  concepts?: Record<string, ConceptProgress>;
   /** Standard decide track: attempts where the standard Q3 was asked (standard and paired). */
   standard?: Record<string, FieldProgress>;
   /** Field decide track: attempts where the field Q3 was asked (field and paired). */

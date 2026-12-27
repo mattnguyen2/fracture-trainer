@@ -163,7 +163,7 @@ export function LearnSession({ cases, credits }: Props) {
   const continueQuestion = () => {
     const nextFlow = flowReducer(flow, { type: "continue" }, keyFor);
     if (nextFlow.phase !== "reveal") return setSession({ ...session, flow: nextFlow });
-    const progress = saveReveal(session.progress, nextFlow, session.today, !session.review);
+    const progress = saveReveal(cases, session.progress, nextFlow, session.today, !session.review);
     writeProgress(progress);
     setSession({ ...session, progress, flow: nextFlow });
   };

@@ -4,6 +4,7 @@ import { STORAGE_KEY, emptyProgress, onStorageProblem, readProgress, storageProb
 
 const TODAY = "2026-12-19";
 const key = () => [0, 1, 2];
+const CASES = ["a", "b"].map((id) => ({ id, fractureType: id }));
 const step = (s: FlowState, ...actions: FlowAction[]) => actions.reduce((st, a) => flowReducer(st, a, key), s);
 /** Film to open reveal, everything right. */
 const toReveal = (s: FlowState) =>
@@ -33,7 +34,7 @@ describe("a case is saved when its reveal opens", () => {
   it("survives closing the app on the reveal, without streak credit for an unfinished set", () => {
     const flow = toReveal(initFlow(["a", "b"]));
     expect(flow.phase).toBe("reveal");
-    writeProgress(saveReveal(readProgress(), flow, TODAY, true));
+    writeProgress(saveReveal(CASES, readProgress(), flow, TODAY, true));
     const reopened = readProgress();
     expect(reopened.cases.a).toMatchObject({ attempts: 1, lastCorrect: true, lastSeen: TODAY, confidence: "certain" });
     expect(reopened.streak).toEqual({ count: 0, lastDay: null });
@@ -46,8 +47,8 @@ describe("a case is saved when its reveal opens", () => {
 
   it("the last case of a daily set earns the streak; a one-tap review does not", () => {
     const flow = toReveal(step(toReveal(initFlow(["a", "b"])), { type: "continue" }));
-    expect(saveReveal(emptyProgress(), flow, TODAY, true).streak).toEqual({ count: 1, lastDay: TODAY });
-    expect(saveReveal(emptyProgress(), flow, TODAY, false).streak.count).toBe(0);
+    expect(saveReveal(CASES, emptyProgress(), flow, TODAY, true).streak).toEqual({ count: 1, lastDay: TODAY });
+    expect(saveReveal(CASES, emptyProgress(), flow, TODAY, false).streak.count).toBe(0);
   });
 });
 

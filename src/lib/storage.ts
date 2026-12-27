@@ -3,7 +3,7 @@
 
 import { APP_NAME } from "./brand";
 import { deriveStandardTrack } from "./field";
-import type { CaseProgress, FieldProgress, Progress } from "./types";
+import type { CaseProgress, ConceptProgress, FieldProgress, Progress } from "./types";
 
 export const STORAGE_KEY = "ft:v1";
 
@@ -44,6 +44,17 @@ function migrateField(raw: unknown): FieldProgress | null {
   return { attempts: r.attempts, correctCount: r.correctCount };
 }
 
+function migrateConcept(raw: unknown): ConceptProgress | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.dueDate !== "string" || !DAY.test(r.dueDate)) return null;
+  return {
+    intervalDays: typeof r.intervalDays === "number" ? r.intervalDays : 1,
+    dueDate: r.dueDate,
+    lastCase: typeof r.lastCase === "string" ? r.lastCase : "",
+  };
+}
+
 /** Bring any stored shape up to the current version. Unknown or corrupt data becomes empty progress. */
 export function migrate(raw: unknown): Progress {
   const base = emptyProgress();
@@ -62,6 +73,14 @@ export function migrate(raw: unknown): Progress {
     for (const [id, c] of Object.entries(r.cases as Record<string, unknown>)) {
       const m = migrateCase(c);
       if (m) base.cases[id] = m;
+    }
+  }
+  // Left absent when absent or unusable: conceptsOf then derives it from the cases.
+  if (r.concepts && typeof r.concepts === "object" && !Array.isArray(r.concepts)) {
+    base.concepts = {};
+    for (const [id, c] of Object.entries(r.concepts as Record<string, unknown>)) {
+      const m = migrateConcept(c);
+      if (m) base.concepts[id] = m;
     }
   }
   const track = (raw: unknown): Record<string, FieldProgress> | undefined => {

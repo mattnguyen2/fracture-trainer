@@ -3,6 +3,7 @@
 // Pure reducer: no clock, no storage. The case is recorded when its reveal opens;
 // the component then persists it with saveReveal.
 
+import { recordConcepts, type SchedulableCase } from "./concepts";
 import { recordTracks, schedulerCorrect, type DecideMode } from "./field";
 import { recordAttempt, updateStreak } from "./scheduler";
 import type { Confidence, Progress } from "./types";
@@ -141,11 +142,13 @@ function leaveReveal(state: FlowState): FlowState {
  * Progress with the case whose reveal just opened added. The set is finished, and counts for the
  * streak, once its last case is answered. `daily` is false for one-tap reviews, which earn no streak.
  */
-export function saveReveal(progress: Progress, flow: FlowState, today: string, daily: boolean): Progress {
+export function saveReveal(cases: SchedulableCase[], progress: Progress, flow: FlowState, today: string, daily: boolean): Progress {
   const rec = flow.records[flow.records.length - 1];
-  // Paired: the scheduler sees the weaker of the two decide results, so a field miss resurfaces the case.
+  // Paired: the scheduler sees the weaker of the two decide results, so a field miss brings the concept back.
   const correct = schedulerCorrect(rec.mode, rec.correct);
-  let next = recordAttempt(progress, rec.caseId, { correct, confidence: rec.confidence }, today);
+  const result = { correct, confidence: rec.confidence };
+  let next = recordConcepts(cases, progress, rec.caseId, result, today);
+  next = recordAttempt(next, rec.caseId, result, today);
   next = recordTracks(next, rec.caseId, rec.mode, rec.correct);
   return daily && onLastCase(flow) ? { ...next, streak: updateStreak(next.streak, today) } : next;
 }

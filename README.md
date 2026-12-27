@@ -7,7 +7,7 @@ and Decide, then get an annotated reveal with a science card and a one-line pear
 > Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.
 
 ## Modes
-- **Learn**: a daily set of 5 cases with spaced repetition and a confidence tap after each case.
+- **Learn**: a daily set of 5 cases, spaced repetition of the concepts you missed, and a confidence tap after each case.
 - **Rounds**: 10 quick-fire cases, a 45-second soft timer, scored at the end.
 - **Browse**: every case by pack; study any case with the full reveal.
 - **Progress** and **Settings**: accuracy by type, the danger zone (confident and wrong), and progress export/import.

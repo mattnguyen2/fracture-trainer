@@ -122,17 +122,16 @@ describe("summarize: with history", () => {
     expect(s.today.leadType).not.toBe("femoral-neck");
   });
 
-  it("due count: due today or overdue, not already seen today", () => {
+  it("due count: missed concepts due today or overdue, reviewed on another film", () => {
     const p = withCases({
-      r1: cp({ dueDate: "2026-12-19", lastSeen: "2026-12-16" }),
-      r2: cp({ dueDate: "2026-12-10", lastSeen: "2026-12-09" }),
-      a1: cp({ dueDate: "2026-12-19", lastSeen: "2026-12-19" }),
-      a2: cp({ dueDate: "2026-12-20", lastSeen: "2026-12-18" }),
+      r1: cp({ correctCount: 0, lastCorrect: false, dueDate: "2026-12-19", lastSeen: "2026-12-16" }),
+      h1: cp({ correctCount: 0, lastCorrect: false, dueDate: "2026-12-10", lastSeen: "2026-12-09" }),
+      a1: cp({ correctCount: 0, lastCorrect: false, dueDate: "2026-12-20", lastSeen: "2026-12-19" }),
     });
     const s = summarize(CASES, PACKS, p, TODAY);
     expect(s.dueToday).toBe(2);
     expect(s.today).toMatchObject({ reviews: 2 });
-    expect(s.today.caseIds.slice(0, 2)).toEqual(["r2", "r1"]);
+    expect(s.today.caseIds.slice(0, 2)).toEqual(["h2", "r2"]);
   });
 
   it("today's set is done once the streak records today", () => {

@@ -74,6 +74,8 @@ function prog(over: Partial<CaseProgress>): CaseProgress {
   };
 }
 
+const missed = (over: Partial<CaseProgress>) => prog({ lastCorrect: false, intervalDays: 1, ...over });
+
 describe("confidence on Classify: the four combinations, from a 7-day interval", () => {
   it.each([
     ["confident and wrong", false, "certain", 1, true],
@@ -209,41 +211,28 @@ describe("buildDailySet", () => {
     expect([typesOf(set.slice(0, 2)).size, typesOf(set.slice(2)).size]).toEqual([2, 2]);
   });
 
-  it("due reviews come first, oldest due first, then new cases", () => {
+  it("due reviews come first, oldest due first, on another film of the type, then new cases", () => {
     const p = withCases({
-      "an-1": prog({ dueDate: "2026-12-18" }),
-      "fn-1": prog({ dueDate: "2026-12-10" }),
-      "dr-1": prog({ dueDate: "2026-12-25" }), // not due yet
+      "an-1": missed({ dueDate: "2026-12-18" }),
+      "fn-1": missed({ dueDate: "2026-12-10" }),
+      "dr-1": missed({ dueDate: "2026-12-25" }), // not due yet
     });
     const set = buildDailySet(CASES, p, TODAY);
-    expect(set.slice(0, 2)).toEqual(["fn-1", "an-1"]);
+    expect(set.slice(0, 2)).toEqual(["fn-2", "an-2"]);
     expect(set).not.toContain("dr-1");
     expect(set).toHaveLength(5);
   });
 
   it("reviews due on the same date reorder across days, older due dates stay first", () => {
     const p = withCases({
-      "ph-1": prog({ dueDate: "2026-12-10" }),
-      "cl-1": prog({ dueDate: "2026-12-15" }),
-      "dr-2": prog({ dueDate: "2026-12-15" }),
-      "an-1": prog({ dueDate: "2026-12-15" }),
+      "ph-1": missed({ dueDate: "2026-12-10" }),
+      "cl-1": missed({ dueDate: "2026-12-15" }),
+      "dr-2": missed({ dueDate: "2026-12-15" }),
+      "an-1": missed({ dueDate: "2026-12-15" }),
     });
     const sets = DAYS.map((d) => buildDailySet(CASES, p, d));
-    for (const s of sets) {
-      expect(s[0]).toBe("ph-1");
-      expect(s.slice(1, 4).sort()).toEqual(["an-1", "cl-1", "dr-2"]);
-    }
-    expect(new Set(sets.map((s) => s.slice(1, 4).join())).size).toBeGreaterThan(1);
-  });
-
-  it("keeps one slot for a new case while any is unseen: the four oldest reviews fill the rest", () => {
-    const due = Object.fromEntries(CASES.slice(0, 7).map((c, i) => [c.id, prog({ dueDate: `2026-12-1${i}` })]));
-    expect(buildDailySet(CASES, withCases(due), TODAY)).toEqual(["dr-1", "dr-2", "an-1", "an-2", "cl-1"]);
-  });
-
-  it("no new cases left: all five slots go to reviews", () => {
-    const due = Object.fromEntries(CASES.map((c, i) => [c.id, prog({ dueDate: `2026-12-1${i}` })]));
-    expect(buildDailySet(CASES, withCases(due), TODAY)).toEqual(["dr-1", "dr-2", "an-1", "an-2", "fn-1"]);
+    for (const s of sets) expect(s[0]).toBe("ph-1"); // the only film of its type
+    expect(new Set(sets.map((s) => s.slice(1, 3).join())).size).toBeGreaterThan(1);
   });
 
   it("empty progress over 14 days: the first case varies, no two days in a row share a set, five types each day", () => {
@@ -283,7 +272,7 @@ describe("buildDailySet", () => {
 
   it("returns fewer than 5 when nothing else is due or new", () => {
     const all = Object.fromEntries(CASES.map((c) => [c.id, prog({ dueDate: "2027-02-01" })]));
-    all["cl-1"] = prog({ dueDate: TODAY });
+    all["cl-1"] = missed({ dueDate: TODAY });
     expect(buildDailySet(CASES, withCases(all), TODAY)).toEqual(["cl-1"]);
   });
 
@@ -292,7 +281,9 @@ describe("buildDailySet", () => {
     const set = buildDailySet(CASES.slice(0, 5), p, TODAY);
     for (const id of set) p = recordAttempt(p, id, r(true, false, true, "guessed"), TODAY);
     expect(buildDailySet(CASES.slice(0, 5), p, TODAY)).toEqual([]);
-    expect([...buildDailySet(CASES.slice(0, 5), p, "2026-12-20")].sort()).toEqual([...set].sort()); // all wrong -> all due tomorrow
+    // All wrong: tomorrow has one review for each of the three types.
+    expect(typesOf(buildDailySet(CASES.slice(0, 5), p, "2026-12-20"))).toEqual(typesOf(CASES.slice(0, 5).map((c) => c.id)));
+    expect(buildDailySet(CASES.slice(0, 5), p, "2026-12-20")).toHaveLength(3);
   });
 });
 

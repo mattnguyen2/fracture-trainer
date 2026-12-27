@@ -132,7 +132,7 @@ version is coming. The mode is fixed when "Begin questions" is tapped.
 - Field: Q1, Q2, then the field decide question in place of Q3; the REVEAL
   adds the Field notes card.
 Scheduling uses the weaker of the two decide results in Paired, so a miss on
-either one brings the case back tomorrow. Case points count decide only when
+either one brings the decide concept back tomorrow. Case points count decide only when
 both are right. Rounds follows the same setting (§5). Compare and Browse are
 unchanged.
 
@@ -141,21 +141,29 @@ Scoring: per-question correct/incorrect; case score = Q2+Q3 weighted most
 attempts, last result, confidence, next due date.
 
 ## 3. Spaced repetition rules
-Simplified SM-2 style intervals, stored per case in localStorage:
-- Wrong on Q2 or Q3: due tomorrow (interval 1d), ease resets.
-- Confident-and-wrong = Q2 wrong while fairly sure or certain. Also due
-  tomorrow, and listed in the danger zone (§4). Q1 and Q3 never count.
-- Confidence not recorded (Walkthrough, older data): as fairly sure for the
-  interval, never as guessed, and never toward retirement.
-- Correct but "guessed": due in 2 days.
-- Correct + fairly sure: interval x2 (1→3→7→14 days).
-- Correct + certain, 3rd consecutive: retire to 30-day maintenance.
-- Daily set composition (5 cases): due reviews first (oldest first), up
-  to four while any case is unseen, so at least one slot is always a new
-  case. With no new cases left, reviews may fill all five. New cases are
-  mixed across fracture types, one per type in turn, weakest-accuracy
-  type first, so day one covers five types. Never serve the same case
-  twice in one day.
+What is scheduled is the missed concept, not the film. A concept is one
+skill (classify or decide) on one fractureType, for example "classify,
+ankle". It can be reviewed on any film of that type, so a repeat cannot be
+passed by remembering the picture. Stored per concept in `concepts` (§7):
+- Wrong on Q2 schedules the type's classify concept, wrong on Q3 its decide
+  concept: due tomorrow (interval 1d), whatever the interval was.
+- Right when due: the next rung of 1, 3, 7, 14, 30 days. Holds at 30.
+- Right before it is due: no change, so early practice never stretches a gap.
+- Right but Classify "guessed": the classify concept is due in 2 days.
+- Never missed and never guessed: not scheduled.
+- Confident-and-wrong = Q2 wrong while fairly sure or certain. Due tomorrow
+  too, ahead of other reviews due the same day, and listed in the danger
+  zone (§4). Q1 and Q3 never count.
+- Film for a review: one not yet seen, else the longest unseen, and the film
+  last used for that concept only when it is the only one. One case per type
+  reviews both of its concepts.
+- Daily set composition (5 cases): at most 3 reviews, oldest due first; the
+  rest wait for the next day. The other slots are new cases, mixed across
+  fracture types, one per type in turn, weakest-accuracy type first, so day
+  one covers five types. With no new cases left the set is only its reviews.
+  Never serve the same case twice in one day.
+- Each case (and walkthrough) still stores its own interval and due date.
+  The daily set does not read them.
 - Order changes daily: the pack is shuffled with the local date as the
   seed. That order decides new cases and ties between reviews due on the
   same date. Same day and same progress always give the same set, so Home
@@ -170,7 +178,7 @@ inject today).
 ## 4. Dashboard
 - Streak, total cases, overall accuracy.
 - Accuracy by fractureType (bar per type, min 5 attempts to display %).
-- Due today count; "confident and wrong" list (the danger zone) with
+- Due today count (types with a due concept); "confident and wrong" list (the danger zone) with
   one-tap review.
 - Pack progress: seen/total per pack.
 - Two decide tracks, stored apart: progress.standard counts attempts where
@@ -236,7 +244,12 @@ screens. The other mode screens keep their own back links.
 
 ## 7. Persistence (localStorage v1)
 Key `ft:v1`: { streak: {count, lastDay}, cases: { [id]: {attempts,
-lastCorrect, confidence, intervalDays, dueDate} }, settings }.
+lastCorrect, confidence, intervalDays, dueDate} }, concepts:
+{ ["<fractureType>:<classify|decide>"]: {intervalDays, dueDate, lastCase} },
+settings }. `concepts` is optional and additive, still storage version 1.
+Without it (older data, or an older version saved last), it is rebuilt from
+`cases`: every case ever missed or last guessed becomes a concept with the
+same interval and due date.
 Versioned key; migration function on load; export/import JSON button in
 settings (user owns their data; also the future study-data bridge).
 If progress cannot be read (blocked, corrupt, unknown version) the app

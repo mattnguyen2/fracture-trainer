@@ -378,3 +378,9 @@ Dated one-line decision log. Newest at the bottom.
   - Source unknown, left alone: ankle-weber-001, distal-radius-001, femoral-neck-garden-001, scaphoid-002, scaphoid-003.
   - Open, for Mathew: distal-radius-003 (film 72, history 45) would likely flip its key at the real age. femoral-neck-garden-003 (film 51, history 79) uses figures for older patients.
   - Open, needs a qualified reader: the open-fracture-gustilo-002 film looks like a left leg, but its article says right.
+- 2026-12-26: Spaced repetition schedules missed concepts, not films, asked for by Mathew (specs/case-flow.md §3, src/lib/concepts.ts). Reason: a repeated film can be passed by remembering the picture (specs/learning-science-evidence.md).
+  - A concept is one skill (classify or decide) on one fracture type. It is derived from existing case fields, so no content changed. Builder's choice: finer concepts that cross types, such as occult fractures, would need tags on every case.
+  - A daily set has at most 3 reviews of 5. The rest wait for the next day. Replaces "up to four reviews, or five with no new cases left". With no new cases left, a set is 0 to 3 cases.
+  - Intervals expand 1, 3, 7, 14, 30 days and hold at 30. A miss resets to 1. A right answer before the due date changes nothing. Three "certain" answers in a row no longer jump to 30 for the daily set; Walkthrough keeps the older rules.
+  - Kept: right but guessed comes back in 2 days, and confident and wrong goes first.
+  - Storage stays ft:v1. `concepts` is a new optional field, rebuilt from the case history when absent, so nothing is lost on update, on an old import, or if an older version saves last.

@@ -147,7 +147,7 @@ function Targeting({ s }: { s: Summary }) {
           ? "New cases in your next set lead with it."
           : s.today.fresh === 0
             ? "No new cases left in the next set, so reviews drive practice."
-            : `Every ${w.label.toLowerCase()} case has been seen; missed ones come back as reviews.`}
+            : `What you missed in ${w.label.toLowerCase()} comes back as reviews, on a different film when there is one.`}
       </>
     );
   }
@@ -210,7 +210,7 @@ function DangerZone({ s }: { s: Summary }) {
     <section id="danger-zone" className="scroll-mt-4">
       <SectionTitle>Confident and wrong</SectionTitle>
       <p className="mt-1 text-sm text-muted">
-        Cases you classified wrong while fairly sure or certain. These come back soonest. Tap one to review it now.
+        Cases you classified wrong while fairly sure or certain. The idea comes back soonest, on a different film when there is one. Tap a case to review it now.
       </p>
       {s.dangerZone.length === 0 ? (
         <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">

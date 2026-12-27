@@ -2,8 +2,9 @@
 // progress in, plain data out; "today" is injected. Uses the scheduler so what the home screen
 // promises is exactly what Learn serves.
 
+import { conceptId, conceptsOf, dueReviews } from "./concepts";
 import { standardCounts } from "./field";
-import { accuracyByType, buildDailySet, currentStreak } from "./scheduler";
+import { accuracyByType, currentStreak, planDailySet } from "./scheduler";
 import type { Progress } from "./types";
 
 /** Attempts a type needs before its accuracy is shown as a percentage (spec §4). */
@@ -66,7 +67,7 @@ export interface Summary {
   totalAttempts: number;
   /** Case-level accuracy over standard attempts (Q2 and Q3 right), or null with none. */
   overallAccuracy: number | null;
-  /** Reviews due today or earlier and not yet seen today. */
+  /** Every review due now, one per fracture type; today's set takes at most three. */
   dueToday: number;
   today: TodaySet;
   /** One row per fractureType in pack order, including types not yet attempted. */
@@ -180,14 +181,8 @@ export function summarize(
   const totalAttempts = seen.reduce((s, c) => s + standardCounts(progress, c.id).attempts, 0);
   const totalCorrect = seen.reduce((s, c) => s + standardCounts(progress, c.id).correctCount, 0);
 
-  const isDue = (id: string) => {
-    const p = progress.cases[id];
-    return !!p && p.lastSeen !== today && p.dueDate <= today;
-  };
-
-  const caseIds = buildDailySet(cases, progress, today);
-  const reviews = caseIds.filter((id) => progress.cases[id]).length;
-  const firstFresh = caseIds.find((id) => !progress.cases[id]);
+  const { reviews, fresh } = planDailySet(cases, progress, today);
+  const concepts = conceptsOf(cases, progress);
 
   const dangerZone: DangerItem[] = seen
     .filter((c) => progress.cases[c.id].confidentWrong)
@@ -195,7 +190,8 @@ export function summarize(
       caseId: c.id,
       packTitle: packTitle.get(c.pack) ?? c.pack,
       teaser: c.teaser,
-      dueDate: progress.cases[c.id].dueDate,
+      // When its concept comes back, usually on another film.
+      dueDate: (concepts[conceptId(c.fractureType, "classify")] ?? progress.cases[c.id]).dueDate,
     }))
     .sort((a, b) => (a.dueDate === b.dueDate ? 0 : a.dueDate < b.dueDate ? -1 : 1));
 
@@ -206,13 +202,13 @@ export function summarize(
     totalCases: cases.length,
     totalAttempts,
     overallAccuracy: totalAttempts > 0 ? totalCorrect / totalAttempts : null,
-    dueToday: cases.filter((c) => isDue(c.id)).length,
+    dueToday: dueReviews(cases, progress, today).length,
     today: {
       done: progress.streak.lastDay === today,
-      caseIds,
-      reviews,
-      fresh: caseIds.length - reviews,
-      leadType: firstFresh ? byId.get(firstFresh)!.fractureType : null,
+      caseIds: [...reviews, ...fresh],
+      reviews: reviews.length,
+      fresh: fresh.length,
+      leadType: fresh.length > 0 ? byId.get(fresh[0])!.fractureType : null,
     },
     byType,
     weakest,

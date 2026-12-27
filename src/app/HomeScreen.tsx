@@ -80,7 +80,7 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
       cta = t.caseIds.length > 0 ? "Practice more" : "See today\u2019s set";
     } else if (t.caseIds.length === 0) {
       status = "Nothing due today";
-      detail = "Every case is scheduled for later. Come back tomorrow.";
+      detail = "You have seen every case, and nothing you missed is due yet. Try Rounds, or come back tomorrow.";
     } else {
       status = `${t.caseIds.length} case${t.caseIds.length === 1 ? "" : "s"} ready`;
       const parts = [];
