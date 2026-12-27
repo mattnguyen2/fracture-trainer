@@ -4,9 +4,9 @@ export function Skeleton({ className }: { className: string }) {
 }
 
 /** A screen that is still reading this device's progress. `blocks`: one size class per placeholder, shaped like the screen. */
-export function PageSkeleton({ label, blocks }: { label: string; blocks: string[] }) {
+export function PageSkeleton({ label, blocks, wide }: { label: string; blocks: string[]; wide?: boolean }) {
   return (
-    <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
+    <main data-wide={wide || undefined} className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
       <p role="status" className="sr-only">
         {label}
       </p>

@@ -13,7 +13,7 @@ export interface BroReaction {
   screenShake?: boolean;
 }
 
-/** Idle: shoulder press with a bone overhead. Not on screen since Home was cut to one phone screen. */
+/** Idle: shoulder press with a bone overhead. On Home on a desktop only: a phone has no room for him. */
 export const BRO_IDLE: BroReaction = { pose: "press", line: "Ready?" };
 
 /**
@@ -41,6 +41,12 @@ export function revealReaction(correct: [boolean, boolean, boolean], answerMs: n
   }
   return { pose: "thumbs", line: "Nice." };
 }
+
+/** Quiet moments: an empty or finished screen says so with him instead of a blank box. */
+export const BRO_DONE_TODAY: BroReaction = { pose: "thumbs", line: "See you tomorrow." };
+export const BRO_REST_DAY: BroReaction = { pose: "press", line: "Rest day." };
+export const BRO_FIRST_CASE: BroReaction = { pose: "press", line: "Warm up first." };
+export const BRO_ALL_PATIENTS: BroReaction = { pose: "deadlift", line: "Full list done." };
 
 /** Set or review complete, which is also when a streak milestone is reached. */
 export const BRO_SET_COMPLETE: BroReaction = { pose: "deadlift", line: "Gains secured." };

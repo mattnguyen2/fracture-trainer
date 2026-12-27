@@ -2,14 +2,16 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Bro } from "@/components/Bro";
 import { TopBar } from "@/components/Menu";
 import { reviewHref, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
 import { ERROR_LABEL } from "@/lib/errors";
 import { daysBetween } from "@/lib/dates";
-import { Bar, Flame, pct, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
+import { Bar, EmptyNote, Flame, pct, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
 import { RiseIn } from "@/components/Motion";
 import { Skeleton } from "@/components/Skeleton";
 import { useSummary } from "@/components/useSummary";
+import { BRO_FIRST_CASE } from "@/lib/mascot";
 
 interface Props {
   cases: CaseSummary[];
@@ -21,13 +23,13 @@ export function Dashboard({ cases, packs }: Props) {
   const s = useSummary(cases, packs);
 
   return (
-    <main className="flex flex-col gap-section px-gutter pt-4 pb-6">
+    <main data-wide className="flex flex-col gap-section px-gutter pt-4 lg:pt-8 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
         </Link>
       </TopBar>
-      <h1 className="-mt-4 text-2xl font-semibold">Progress</h1>
+      <h1 className="-mt-4 text-2xl lg:mt-0 font-semibold">Progress</h1>
 
       {!s ? (
         <div className="grid grid-cols-2 gap-3">
@@ -40,9 +42,22 @@ export function Dashboard({ cases, packs }: Props) {
           <Skeleton className="col-span-2 mt-4 h-[134px] rounded-card" />
           <Skeleton className="col-span-2 mt-4 h-[600px] rounded-card" />
         </div>
+      ) : s.casesSeen === 0 && s.errors.length === 0 ? (
+        <section className="flex flex-col items-start rounded-sheet bg-surface p-5 lg:p-8">
+          <Bro reaction={BRO_FIRST_CASE} size={96} />
+          <p className="mt-4 text-3xl font-bold">Nothing to measure yet</p>
+          <p className="mt-1 text-muted">Finish one case and your streak, accuracy by type and mistakes show up here.</p>
+          <Link
+            href="/learn"
+            data-go
+            className="press mt-5 flex min-h-14 w-full items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press lg:w-64"
+          >
+            Start today&rsquo;s cases
+          </Link>
+        </section>
       ) : (
-        <RiseIn className="flex flex-col gap-7">
-          <div className="grid grid-cols-2 gap-3">
+        <RiseIn className="flex flex-col gap-section">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Stat label="Streak">
               <span className="flex items-center gap-1">
                 <Flame lit={s.streak > 0} />
@@ -65,6 +80,8 @@ export function Dashboard({ cases, packs }: Props) {
             </Stat>
           </div>
 
+          <div className="flex flex-col gap-section lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+          <div className="flex flex-col gap-section">
           <Targeting s={s} />
 
           <ErrorPatterns s={s} />
@@ -81,6 +98,8 @@ export function Dashboard({ cases, packs }: Props) {
             </ul>
           </section>
 
+          </div>
+          <div className="flex flex-col gap-section">
           <FieldAccuracy s={s} />
 
           <DangerZone s={s} />
@@ -105,6 +124,9 @@ export function Dashboard({ cases, packs }: Props) {
               ))}
             </ul>
           </section>
+
+          </div>
+          </div>
 
           <p className="text-sm text-muted">
             Progress is stored on this device only. Your answers and scores are never sent anywhere.
@@ -172,7 +194,7 @@ function ErrorPatterns({ s }: { s: Summary }) {
         not sorted this way yet and do not count.
       </p>
       {s.errors.length === 0 ? (
-        <p className="mt-3 rounded-card border border-dashed border-line p-4 text-muted">No mistakes to rank yet.</p>
+        <EmptyNote>No mistakes to rank yet.</EmptyNote>
       ) : (
         <ol className="mt-3 divide-y divide-line rounded-card border border-line">
           {s.errors.map((e, i) => (
@@ -209,9 +231,7 @@ function FieldAccuracy({ s }: { s: Summary }) {
         rural version so far.
       </p>
       {f.attempts === 0 ? (
-        <p className="mt-3 rounded-card border border-dashed border-line p-4 text-muted">
-          No rural attempts yet. Choose Rural or Mixed in Settings.
-        </p>
+        <EmptyNote>No rural attempts yet. Choose Rural or Mixed in Settings.</EmptyNote>
       ) : (
         <>
           <p className="mt-3 text-ink">
@@ -250,9 +270,7 @@ function DangerZone({ s }: { s: Summary }) {
         Cases you classified wrong while fairly sure or certain. The idea comes back soonest, on a different film when there is one. Tap a case to review it now.
       </p>
       {s.dangerZone.length === 0 ? (
-        <p className="mt-3 rounded-card border border-dashed border-line p-4 text-muted">
-          None right now.
-        </p>
+        <EmptyNote good>None right now.</EmptyNote>
       ) : (
         <>
           <ul className="mt-3 flex flex-col gap-2">

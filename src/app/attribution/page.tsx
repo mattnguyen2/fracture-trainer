@@ -22,7 +22,7 @@ export default function AttributionPage() {
   const rows = ids.flatMap((id) => byId.get(id) ?? []);
   const pending = cases.filter(hasPendingFilm).length;
   return (
-    <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
+    <main className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useDrawer } from "@/lib/motion";
-import { NAV_LINKS } from "@/lib/nav";
+import { APP_NAME } from "@/lib/brand";
+import { isUnder, NAV_LINKS, SIDEBAR_LINKS } from "@/lib/nav";
 
 const DRAWER_ID = "menu-drawer";
 const MenuContext = createContext<{ open: boolean; show: () => void }>({ open: false, show: () => {} });
@@ -67,8 +68,9 @@ export function MenuProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <MenuContext value={{ open, show }}>
-      <div className="flex flex-1 flex-col" inert={open}>
-        {children}
+      <div className="flex flex-1 flex-col lg:flex-row" inert={open} data-menu-open={open || undefined}>
+        <Sidebar pathname={pathname} />
+        <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       </div>
       <div ref={backdrop} data-open={open || undefined} onClick={close} aria-hidden className="drawer-backdrop fixed inset-0 z-[60] touch-none bg-canvas/80" />
       <div
@@ -117,11 +119,42 @@ export function MenuProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Top bar of the drawer's own screens: menu button at the left, then `children`. */
+/** From 1024px: every screen in one column at the left, in place of the menu button and the drawer. */
+function Sidebar({ pathname }: { pathname: string }) {
+  return (
+    <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line px-3 py-6 lg:flex">
+      <Link href="/" className="press rounded-control px-3 py-1 text-xl font-bold">
+        {APP_NAME}
+      </Link>
+      <nav aria-label="Main" className="flex flex-1 flex-col justify-between gap-6">
+        {SIDEBAR_LINKS.map((group, i) => (
+          <ul key={i} className="flex flex-col gap-1">
+            {group.map((l) => {
+              const here = isUnder(pathname, l.href);
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    aria-current={pathname === l.href ? "page" : here || undefined}
+                    className={`press flex min-h-11 items-center rounded-control px-3 font-medium ${here ? "bg-raised text-ink" : "text-muted hover:text-ink"}`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </nav>
+    </aside>
+  );
+}
+
+/** Top bar of the drawer's own screens: menu button at the left, then `children`. Empty on desktop, where the sidebar does its job. */
 export function TopBar({ children }: { children?: React.ReactNode }) {
   const { open, show } = useContext(MenuContext);
   return (
-    <div className="-ml-2.5 flex min-h-11 items-center gap-2">
+    <div className="-ml-2.5 flex min-h-11 items-center gap-2 lg:hidden">
       <button
         type="button"
         data-menu-button

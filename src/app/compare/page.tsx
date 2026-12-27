@@ -13,8 +13,8 @@ export default function ComparePage() {
   const packs = loadPacks();
   const packOf = (caseId: string) => cases.find((c) => c.id === caseId)?.pack;
   return (
-    <main className="flex flex-col gap-5 px-gutter pt-4 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
+    <main data-wide className="flex flex-col gap-5 px-gutter pt-4 lg:pt-8 pb-6">
+      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2 lg:hidden">
         Home
       </Link>
       <div>
@@ -30,12 +30,13 @@ export default function ComparePage() {
         <Link
           href={compareHref(pairs[0].id)}
           prefetch
-          className="press flex min-h-14 items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+          data-go
+          className="press flex min-h-14 lg:self-start items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
         >
           Start with pair 1
         </Link>
       )}
-      <ol className="flex flex-col gap-2">
+      <ol className="grid gap-2 lg:grid-cols-2 lg:gap-3">
         {pairs.map((p, i) => (
           <li key={p.id}>
             <Link

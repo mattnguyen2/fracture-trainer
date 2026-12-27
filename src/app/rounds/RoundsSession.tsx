@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
+import { CaseSplit } from "@/components/CaseSplit";
 import { FilmViewer } from "@/components/FilmViewer";
 import { Icon } from "@/components/Icon";
 import { Celebration, CountUp, RiseIn, SharedTarget, StepEnter } from "@/components/Motion";
@@ -128,9 +129,9 @@ const CALLS: Record<DecideMode, string> = {
 
 function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode: DecideMode; someStandardOnly: boolean; onStart: () => void }) {
   return (
-    <main className="px-gutter pt-4 pb-6">
+    <main className="px-gutter pt-4 lg:pt-8 pb-6">
       <RiseIn className="flex flex-col gap-5">
-        <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
+        <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2 lg:hidden">
           Home
         </Link>
         <div>
@@ -150,6 +151,7 @@ function Intro({ count, mode, someStandardOnly, onStart }: { count: number; mode
         <p className="text-sm text-muted">Rounds is practice only. It does not change your daily set or streak.</p>
         <button
           type="button"
+          data-go
           onClick={onStart}
           disabled={count === 0}
           className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press disabled:opacity-40"
@@ -210,7 +212,7 @@ function CaseScreen({
   };
 
   return (
-    <main className="flex flex-col gap-3 px-gutter pt-4 pb-6">
+    <main data-wide className="flex flex-col gap-3 px-gutter pt-4 lg:pt-8 pb-6">
       <div className="flex items-center justify-between text-sm text-muted">
         <button type="button" onClick={onQuit} className="min-h-11 py-3 underline underline-offset-2">
           Quit
@@ -221,10 +223,14 @@ function CaseScreen({
       </div>
       <SoftTimer />
       <StepEnter className="flex flex-col gap-3">
-      <section className="rounded-control border border-line bg-surface px-4 py-3">
-        <p className="leading-snug">{c.history}</p>
-      </section>
-      <FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />
+      <CaseSplit
+        before={
+          <section className="rounded-card bg-surface px-4 py-3">
+            <p className="leading-snug">{c.history}</p>
+          </section>
+        }
+        film={<FilmViewer films={films} initialIndex={primaryFilmIndex(c, films)} credits={{}} compact />}
+      >
       <section ref={questionRef} className="flex scroll-mt-4 flex-col gap-2">
         {isFieldQuestion(mode, step + 1) && <RuralSetting setting={c.fieldVariant!.setting} />}
         <StepEnter key={step} still={step === 0} className="flex flex-col gap-2">
@@ -232,6 +238,7 @@ function CaseScreen({
           <AnswerOptions options={order[c.id][step].map((id) => ({ id, text: q.options[id] }))} selected={chosen} correct={null} onAnswer={tap} />
         </StepEnter>
       </section>
+      </CaseSplit>
       </StepEnter>
     </main>
   );
@@ -298,7 +305,7 @@ function Summary({
   };
 
   return (
-    <main className="relative px-gutter pt-4 pb-6">
+    <main className="relative px-gutter pt-4 lg:pt-8 pb-6">
       {fresh && s.casesCorrect * 2 >= s.cases && <Celebration />}
       <RiseIn className="flex flex-col gap-5">
         <div>

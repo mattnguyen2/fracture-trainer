@@ -1,5 +1,5 @@
 # Spec: Case Flow, Data Model, Learning Engine, Modes
-Version 0.7, Dec 26, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; v0.5: View case on questions; v0.6: tap on the film for cases with pins; v0.7: only target pins score, keyboard placement; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
+Version 0.8, Dec 26, 2026 (v0.2: views list, mixed daily sets; v0.3: Browse = case library + reference pages, Compare data and rules; v0.4: confidence tap on Classify; v0.5: View case on questions; v0.6: tap on the film for cases with pins; v0.7: only target pins score, keyboard placement; v0.8: desktop layout, feedback sheet, keyboard, trust footer; see DECISIONS.md). Build from this spec; flag conflicts with CLAUDE.md.
 
 ## 1. Case data model (JSON schema)
 One file per pack: `content/cases/<pack>.json`, an array of Case objects.
@@ -122,7 +122,10 @@ States: FILM (+ tap, cases with a target pin) → Q1 → Q2 + confidence tap →
    scheduling, not stored. Learn only, not Rounds, Walkthrough or Compare.
 2. Q1/Q2/Q3: one question per screen, film stays visible (shrinks to top
    half on phone). Four options (Classify may have five), large tap targets. Selecting locks the
-   answer, shows correct/incorrect + one-line explanation, then Continue.
+   answer and brings up the feedback sheet: right or wrong, the key after a
+   miss, the explanation, then Continue. The sheet sits at the bottom of the
+   screen, takes its own space after the answers, and scrolls the picked
+   answer clear of itself.
    No going back, because the answer has been shown.
    Classify only: after the pick, "How sure are you?" Guessed / Fairly sure /
    Certain, on the same screen, before any right or wrong. The pick can
@@ -139,8 +142,20 @@ States: FILM (+ tap, cases with a target pin) → Q1 → Q2 + confidence tap →
    pin, how sure), and the film opens on the graded pin with its tolerance
    circle, the tap and a line between them. Annotated film (annotation pins toggleable), then the teaching
    image when the case has one (labeled as not this patient), science card in
-   five labeled rows, pearl highlighted, sources collapsed at bottom.
+   five labeled rows, pearl highlighted, then the trust footer: how many
+   sources, that the film is openly licensed and credited, not for clinical
+   use, and the collapsed sources.
 4. NEXT: next case or set summary (score, accuracy by type, streak).
+
+Desktop (from 1024px; the phone layout does not change): the film stays put
+at the left and history, question, feedback and reveal scroll at the right
+(src/components/CaseSplit.tsx). Rounds, Walkthrough and Browse study pages
+use the same split; Compare puts its two films side by side.
+
+Keyboard (src/lib/caseKeys.ts), every case screen: 1 to 5 answer, up and down
+move between answers, left and right switch the film's view, any arrow moves
+between the confidence buttons once they show, Enter moves on. Enter never
+skips an unanswered question, and a focused control keeps its own keys.
 
 Decide mode (specs/paired-decide.md): Standard / Paired / Field, chosen on
 the FILM screen and in Settings, stored in progress.settings.decideMode.
@@ -271,12 +286,18 @@ Progress (/dashboard). The menu is a left drawer with Home, 3D
 Identifier, Progress, Settings and Credits; the button is on those five
 screens. The other mode screens keep their own back links.
 
+Desktop: a sidebar with every mode and menu screen replaces the menu button,
+content is at most 1200px wide, and Home is a grid: Today (large), streak and
+accuracy with the three weakest types beside it, modes in a row below.
+
 ## 7. Persistence (localStorage v1)
 Key `ft:v1`: { streak: {count, lastDay}, cases: { [id]: {attempts,
 lastCorrect, confidence, intervalDays, dueDate} }, concepts:
 { ["<fractureType>:<classify|decide>"]: {intervalDays, dueDate, lastCase} },
 settings }. `concepts` is optional and additive, still storage version 1.
-Without it (older data, or an older version saved last), it is rebuilt from
+`walkthroughRun` { id, setting, pos, answers, examined } is optional too: the
+one walkthrough left part way.
+Without `concepts` (older data, or an older version saved last), it is rebuilt from
 `cases`: every case ever missed or last guessed becomes a concept with the
 same interval and due date.
 Versioned key; migration function on load; export/import JSON button in

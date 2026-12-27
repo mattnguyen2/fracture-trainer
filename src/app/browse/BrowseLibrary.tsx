@@ -44,8 +44,8 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
   const count = (id: string | null) => cases.filter((c) => !id || c.pack === id).length;
 
   return (
-    <main className="flex flex-col gap-5 px-gutter pt-4 pb-6">
-      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
+    <main data-wide className="flex flex-col gap-5 px-gutter pt-4 lg:pt-8 pb-6">
+      <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2 lg:hidden">
         Home
       </Link>
       <div>
@@ -59,7 +59,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
         <h2 id="references" className="text-sm font-semibold text-muted">
           Classification references
         </h2>
-        <ul className="mt-2 grid gap-2">
+        <ul className="mt-2 grid gap-2 lg:grid-cols-2 lg:gap-3">
           {references.map((r) => (
             <li key={r.slug}>
               <Link
@@ -85,7 +85,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
         </p>
       </div>
 
-      <div role="group" aria-label="Filter by pack" className="-mx-gutter flex gap-2 overflow-x-auto overscroll-x-contain px-gutter pb-1">
+      <div role="group" aria-label="Filter by pack" className="-mx-gutter flex gap-2 overflow-x-auto overscroll-x-contain px-gutter pb-1 lg:flex-wrap">
         {[null, ...packs.map((p) => p.id)].map((id) => {
           const p = packs.find((x) => x.id === id);
           const on = pack === id;
@@ -113,7 +113,7 @@ export function BrowseLibrary({ cases, packs, references }: Props) {
             <h2 id={`pack-${p.id}`} className="text-sm font-semibold text-muted">
               {p.title} <span className="normal-case text-muted">· {p.system}</span>
             </h2>
-            <ul className="mt-2 flex flex-col gap-2">
+            <ul className="mt-2 grid gap-2 lg:grid-cols-2 lg:gap-3">
               {list.map((item) => (
                 <CaseRow key={item.id} item={item} showStatus={progress !== null} />
               ))}

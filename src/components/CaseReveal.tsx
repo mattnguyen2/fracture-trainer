@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnatomyButton } from "@/components/AnatomyButton";
+import { CaseSplit } from "@/components/CaseSplit";
 import { FilmViewer } from "@/components/FilmViewer";
 import { Icon } from "@/components/Icon";
 import { ResultRows } from "@/components/ResultRows";
 import { Sources } from "@/components/Sources";
+import { TrustFooter } from "@/components/TrustFooter";
 import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
@@ -72,7 +74,9 @@ export function CaseReveal({
   // Cases written before these fields keep the older reveal.
   const detailed = c.questions.some((q) => q.distractors?.length);
   return (
-    <>
+    <CaseSplit
+      before={
+        <>
       {answers ? (
         <AnswerRows c={c} answers={answers} mode={askedMode} />
       ) : (
@@ -92,6 +96,9 @@ export function CaseReveal({
         </section>
       )}
 
+        </>
+      }
+      film={
       <FilmViewer
         key={`${c.id}-reveal`}
         films={films}
@@ -102,6 +109,8 @@ export function CaseReveal({
         tap={tap}
         grade={grade}
       />
+      }
+    >
 
       {teaching && c.reveal.teachingImage && (
         <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">
@@ -145,18 +154,18 @@ export function CaseReveal({
 
       {fieldVariant && <FieldNotes v={fieldVariant} />}
 
-      <Sources sources={c.sources} />
+      <TrustFooter sources={c.sources} hasFilm={films.some((f) => !f.noFilm && !f.pending)} />
 
       {continueHref ? (
-        <Link href={continueHref} className={PRIMARY}>
+        <Link href={continueHref} data-go className={PRIMARY}>
           {continueLabel}
         </Link>
       ) : onContinue ? (
-        <button type="button" onClick={onContinue} className={PRIMARY}>
+        <button type="button" data-go onClick={onContinue} className={PRIMARY}>
           {continueLabel}
         </button>
       ) : null}
-    </>
+    </CaseSplit>
   );
 }
 

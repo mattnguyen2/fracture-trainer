@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { NAV_LINKS, streakPill } from "@/lib/nav";
+import { isUnder, MODES, NAV_LINKS, SIDEBAR_LINKS, streakPill } from "@/lib/nav";
 import { SHELL_PAGES } from "@/lib/offline";
 
 describe("menu", () => {
@@ -16,6 +16,22 @@ describe("menu", () => {
     for (const f of ["HomeScreen", "dashboard/Dashboard", "settings/SettingsPanel", "attribution/page", "anatomy/page"]) {
       expect(readFileSync(`src/app/${f}.tsx`, "utf8"), f).toContain("<TopBar>");
     }
+  });
+});
+
+describe("desktop sidebar", () => {
+  it("has every mode and every menu screen once", () => {
+    const hrefs = SIDEBAR_LINKS.flat().map((l) => l.href);
+    expect(new Set(hrefs)).toEqual(new Set([...MODES, ...NAV_LINKS].map((l) => l.href)));
+    expect(hrefs).toHaveLength(new Set(hrefs).size);
+    for (const href of hrefs) expect(SHELL_PAGES).toContain(href);
+  });
+
+  it("lights one entry on every screen", () => {
+    const lit = (path: string) => SIDEBAR_LINKS.flat().filter((l) => isUnder(path, l.href)).map((l) => l.href);
+    expect(lit("/learn")).toEqual(["/"]);
+    expect(lit("/browse/case/ankle-weber-001")).toEqual(["/browse"]);
+    for (const p of SHELL_PAGES) expect(lit(p), p).toHaveLength(1);
   });
 });
 

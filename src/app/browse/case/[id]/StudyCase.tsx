@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { CaseReveal } from "@/components/CaseReveal";
+import { CaseSplit } from "@/components/CaseSplit";
 import { FilmViewer } from "@/components/FilmViewer";
 import { Icon } from "@/components/Icon";
 import { RevealStage } from "@/components/Motion";
@@ -36,8 +37,15 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
 
+  const history = (
+    <section className="rounded-card bg-surface p-4">
+      <p className="text-sm font-semibold text-muted">History</p>
+      <p className="mt-1 text-lg leading-snug">{c.history}</p>
+    </section>
+  );
+
   return (
-    <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
+    <main data-wide className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
       <div className="flex items-center justify-between gap-3 text-sm text-muted">
         <Link href={browseHref(c.pack)} className="min-h-11 py-3 underline underline-offset-2">
           {pack.title} cases
@@ -47,16 +55,10 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         </span>
       </div>
 
-      {/* The reveal's Key info card repeats the whole history, so only one of the two shows. */}
-      {!(revealed && c.keyInfo?.length) && (
-        <section className="rounded-control border border-line bg-surface p-4">
-          <p className="text-sm text-muted">History</p>
-          <p className="mt-1 text-lg leading-snug">{c.history}</p>
-        </section>
-      )}
-
       {revealed ? (
-        <div ref={revealRef} className="scroll-mt-4">
+        <div ref={revealRef} className="flex scroll-mt-4 flex-col gap-4">
+        {/* The reveal's Key info card repeats the whole history, so only one of the two shows. */}
+        {!c.keyInfo?.length && history}
         <RevealStage>
           <CaseReveal c={c} films={films} first={first} credits={credits} />
           {reference && (
@@ -70,11 +72,11 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
         </RevealStage>
         </div>
       ) : (
-        <>
-          <FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />
+        <CaseSplit before={history} film={<FilmViewer key={c.id} films={films} initialIndex={first} credits={credits} />}>
           <p className="text-sm text-muted">Make your read first: where is it, what class, what next?</p>
           <button
             type="button"
+            data-go
             onClick={reveal}
             className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
           >
@@ -86,7 +88,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           >
             Quiz me on this case
           </Link>
-        </>
+        </CaseSplit>
       )}
 
       <nav aria-label="Other cases in this pack" className="mt-2 grid grid-cols-2 gap-2">

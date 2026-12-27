@@ -4,21 +4,22 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { ContrastCard, SCIENCE_ROWS } from "@/components/CaseReveal";
+import { CaseSplit } from "@/components/CaseSplit";
 import { Icon } from "@/components/Icon";
 import { ResultRows } from "@/components/ResultRows";
 import { FilmViewer } from "@/components/FilmViewer";
-import { AnswerReveal, Celebration, RevealStage, RiseIn, StepEnter } from "@/components/Motion";
+import { Celebration, FeedbackSheet, RevealStage, RiseIn, StepEnter } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
-import { Sources } from "@/components/Sources";
+import { TrustFooter } from "@/components/TrustFooter";
 import { localDay } from "@/lib/dates";
 import { decideModeOf, type DecideMode } from "@/lib/field";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
 import { permutation } from "@/lib/shuffle";
 import { readProgress, writeProgress } from "@/lib/storage";
-import type { Case, FieldSource } from "@/lib/types";
+import type { Case, FieldSource, Progress } from "@/lib/types";
 import {
   caseQuestion,
   filmsVisibleAt,
@@ -27,6 +28,7 @@ import {
   keyOf,
   optionCount,
   recordWalkthrough,
+  resumeWalk,
   stepTitle,
   TIER_LABEL,
   tracksOf,
@@ -59,6 +61,8 @@ interface Session {
   order: number[][];
   setting: ReturnType<typeof decideModeOf>;
   result: WalkResult | null;
+  /** Step this visit picked the case up at; null when it began at the start. */
+  resumedAt: number | null;
 }
 
 /** Walkthrough mode (specs/walkthrough.md): one patient's care, step by step, under the learner's setting. */
@@ -66,25 +70,36 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   const [session, setSession] = useState<Session | null>(null);
   /** Examine items the learner has opened (sparse presentation), in the order they opened them. */
   const [examined, setExamined] = useState<number[]>([]);
+  const pres = w.steps[0].type === "presentation" ? w.steps[0] : null;
   const topRef = useRef<HTMLDivElement>(null);
   usePreloadFilm(c.image.src ?? null);
 
-  const start = () => {
+  /** `over`: from the first step, even when the case was left part way. */
+  const start = (over: boolean) => {
+    const progress = readProgress();
+    const run = !over && progress.walkthroughRun?.id === w.id ? progress.walkthroughRun : null;
+    const resumed = run && resumeWalk(w, c, run);
     // The setting is read from Settings before the case starts, never changed mid-case.
-    const setting = decideModeOf(readProgress());
-    const flow = initWalk(w, setting);
+    const setting = resumed ? run.setting : decideModeOf(progress);
+    const flow = resumed ?? initWalk(w, setting);
+    if (over && progress.walkthroughRun?.id === w.id) {
+      const rest: Progress = { ...progress };
+      delete rest.walkthroughRun;
+      writeProgress(rest);
+    }
     setSession({
       flow,
       order: flow.steps.map((s) => (isQuestionStep(s) ? permutation(optionCount(c, s), Math.random) : [])),
       setting,
       result: null,
+      resumedAt: resumed ? flow.pos : null,
     });
-    setExamined([]);
+    setExamined(resumed && pres?.examine ? run.examined.filter((i) => i < pres.examine!.length) : []);
   };
 
   useLayoutEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage and Math.random exist only in the browser
-    start();
+    start(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per visit
   }, []);
 
@@ -99,41 +114,31 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   // One step's content, remounted per step so each new question slides in. The summary turns over like the Learn reveal.
   const Stage = flow.phase === "summary" ? RevealStage : StepEnter;
   const step = flow.phase === "step" ? flow.steps[flow.pos] : null;
-  const dispatch = (a: WAction) => setSession((s) => (s ? { ...s, flow: walkReducer(s.flow, a) } : s));
+  /** Imaging and the summary place their own film. */
+  const ownsFilm = !step || step.type === "imaging";
   const films = filmsFor(c);
   const first = primaryFilmIndex(c, films);
-  const pres = w.steps[0].type === "presentation" ? w.steps[0] : null;
   const mode = walkthroughMode(w, session.setting);
 
+  /** Every step on is saved, so the case can be left at any point. Looking at the first screen is not a start. */
+  const advance = (a: WAction) => {
+    const next = walkReducer(flow, a);
+    if (next === flow || next.phase === "summary") return next;
+    writeProgress({ ...readProgress(), walkthroughRun: { id: w.id, setting: session.setting, pos: next.pos, answers: next.answers, examined } });
+    setSession({ ...session, flow: next });
+    return next;
+  };
+
   const goOn = () => {
-    const next = walkReducer(flow, { type: "continue" });
-    if (next.phase !== "summary") return setSession({ ...session, flow: next });
+    const next = advance({ type: "continue" });
+    if (next.phase !== "summary") return;
     const result = walkResult(next, c);
     // Walkthroughs are stored in their own map: Learn stats and the daily set never see them.
     writeProgress(recordWalkthrough(readProgress(), w.id, result, localDay(new Date())));
     setSession({ ...session, flow: next, result });
   };
 
-  return (
-    <main ref={topRef} className="relative flex scroll-mt-0 flex-col gap-4 px-gutter pt-4 pb-6">
-      <div className="flex items-center justify-between gap-3 text-sm text-muted">
-        <Link href="/walkthrough" className="min-h-11 py-3 underline underline-offset-2">
-          Walkthroughs
-        </Link>
-        <span className="text-right">
-          {flow.phase === "step"
-            ? `Step ${flow.pos + 1} of ${flow.steps.length} · ${stepTitle(flow.steps[flow.pos])}`
-            : "Summary"}
-        </span>
-      </div>
-
-      <Bar slim value={flow.phase === "step" ? flow.pos / flow.steps.length : 1} label="Progress through this walkthrough" />
-
-      {/* Outside the stage: one film stays put, with its zoom, while the questions about it change. */}
-      {step && (isQuestionStep(step) || step.type === "info") && filmsVisibleAt(flow.steps, flow.pos) && (
-        <FilmViewer key={`${c.id}-q`} films={films} initialIndex={first} credits={credits} compact />
-      )}
-
+  const stage = (
       <Stage key={key}>
         {flow.phase === "step" && (
           <StepView
@@ -150,15 +155,53 @@ export function WalkthroughSession({ w, c, credits }: Props) {
             first={first}
             credits={credits}
             result={flow.steps[flow.pos].type === "outcome" ? walkResult(flow, c) : null}
-            onAnswer={(i) => dispatch({ type: "answer", authoredIndex: i })}
+            onAnswer={(i) => advance({ type: "answer", authoredIndex: i })}
             onContinue={goOn}
           />
         )}
 
         {flow.phase === "summary" && session.result && (
-          <Summary w={w} c={c} flow={flow} result={session.result} mode={mode} films={films} first={first} credits={credits} onRestart={start} />
+          <Summary w={w} c={c} flow={flow} result={session.result} mode={mode} films={films} first={first} credits={credits} onRestart={() => start(true)} />
         )}
       </Stage>
+  );
+
+  return (
+    <main ref={topRef} data-wide className="relative flex scroll-mt-0 flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
+      <div className="flex items-center justify-between gap-3 text-sm text-muted">
+        <Link href="/walkthrough" className="min-h-11 py-3 underline underline-offset-2">
+          Walkthroughs
+        </Link>
+        <span className="text-right">
+          {flow.phase === "step"
+            ? `Step ${flow.pos + 1} of ${flow.steps.length} · ${stepTitle(flow.steps[flow.pos])}`
+            : "Summary"}
+        </span>
+      </div>
+
+      <Bar slim value={flow.phase === "step" ? flow.pos / flow.steps.length : 1} label="Progress through this walkthrough" />
+
+      {session.resumedAt !== null && step && flow.pos === session.resumedAt && (
+        <p className="text-sm text-muted">
+          Picked up at step {flow.pos + 1}.{" "}
+          <button type="button" onClick={() => start(true)} className="min-h-11 text-ink underline underline-offset-2">
+            Start over
+          </button>
+        </p>
+      )}
+
+      {/* Outside the stage: one film stays put, with its zoom, while the questions about it change. */}
+      {ownsFilm ? (
+        stage
+      ) : (
+        <CaseSplit
+          film={
+            step.type !== "outcome" && filmsVisibleAt(flow.steps, flow.pos) ? <FilmViewer key={`${c.id}-q`} films={films} initialIndex={first} credits={credits} compact /> : undefined
+          }
+        >
+          {stage}
+        </CaseSplit>
+      )}
       {flow.phase === "summary" && session.result && !session.result.failed && <Celebration />}
     </main>
   );
@@ -234,7 +277,7 @@ function StepView(props: {
               })}
             </section>
           )}
-          <button type="button" onClick={props.onContinue} className={PRIMARY}>
+          <button type="button" data-go onClick={props.onContinue} className={PRIMARY}>
             Continue
           </button>
         </>
@@ -242,17 +285,22 @@ function StepView(props: {
 
     case "imaging":
       return (
-        <>
+        <CaseSplit
+          before={
+            <>
           {patientCard}
-          <section className="rounded-card border border-line bg-surface p-4">
+          <section className="rounded-card bg-surface p-4">
             <p className={LABEL}>{step.mode === "delayed-film" ? "Imaging, after transfer" : "Imaging"}</p>
             <p className="mt-1 leading-snug text-ink">{step.text}</p>
           </section>
-          <FilmViewer key={`${c.id}-img`} films={films} initialIndex={first} credits={credits} />
-          <button type="button" onClick={props.onContinue} className={PRIMARY}>
+            </>
+          }
+          film={<FilmViewer key={`${c.id}-img`} films={films} initialIndex={first} credits={credits} />}
+        >
+          <button type="button" data-go onClick={props.onContinue} className={PRIMARY}>
             Continue
           </button>
-        </>
+        </CaseSplit>
       );
 
     case "info":
@@ -262,7 +310,7 @@ function StepView(props: {
             <p className={LABEL}>{step.title}</p>
             <p className="mt-1 leading-snug text-ink">{step.text}</p>
           </section>
-          <button type="button" onClick={props.onContinue} className={PRIMARY}>
+          <button type="button" data-go onClick={props.onContinue} className={PRIMARY}>
             Continue
           </button>
         </>
@@ -293,7 +341,7 @@ function StepView(props: {
             <p className="mt-1 leading-snug text-ink">{step.followUp}</p>
           </section>
           <Claims claims={step.claims} sources={w.sources} />
-          <button type="button" onClick={props.onContinue} className={PRIMARY}>
+          <button type="button" data-go onClick={props.onContinue} className={PRIMARY}>
             Continue
           </button>
         </>
@@ -323,45 +371,47 @@ function StepView(props: {
           <h2 className="pt-1 text-xl font-semibold leading-snug">{prompt}</h2>
           <AnswerOptions options={props.order.map((id) => ({ id, text: texts[id] }))} selected={props.selected} correct={key} onAnswer={props.onAnswer} />
 
-          {answered && (
-            <div aria-live="polite" className="mt-1">
+          {answered && authored && (
             <RiseIn>
-              {step.type === "hardStop" && !right && (
-                <section className="rounded-card border border-danger/50 bg-danger/15 p-4">
-                  <p className="font-semibold text-danger">{step.fail.title}</p>
-                  <p className="mt-1 leading-snug text-ink">{step.fail.detail}</p>
-                </section>
-              )}
-              <AnswerReveal right={right}>{cq ? cq.explanation : authored!.explanation}</AnswerReveal>
-              {authored && (
-                <ul aria-label="Why each option" className="flex flex-col gap-2">
-                  {props.order.map((i) => {
-                    const o = authored.options[i];
-                    const isKey = i === key;
-                    return (
-                      <li
-                        key={i}
-                        className={`rounded-control border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-correct/50 bg-correct/15" : "border-line"}`}
-                      >
-                        <p className={`flex gap-2 ${isKey ? "font-semibold text-correct" : i === props.selected ? "font-semibold text-danger" : "text-muted"}`}>
-                          <Icon name={isKey ? "check" : "x"} className="mt-0.5 h-4 w-4 stroke-3" />
-                          <span>
-                            <span className="sr-only">{isKey ? "Right: " : "Wrong: "}</span>
-                            {o.text}
-                          </span>
-                        </p>
-                        <p className="mt-1 text-ink">{o.error && `${o.error}. `}{o.why}</p>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-              {authored && <Claims claims={authored.claims} sources={w.sources} />}
-              <button type="button" data-steady onClick={props.onContinue} className={PRIMARY}>
-                {step.type === "hardStop" && !right ? "Case stopped: see summary" : "Continue"}
-              </button>
+              <ul aria-label="Why each option" className="flex flex-col gap-2">
+                {props.order.map((i) => {
+                  const o = authored.options[i];
+                  const isKey = i === key;
+                  return (
+                    <li key={i} className={`rounded-control border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-correct/50 bg-correct/15" : "border-line"}`}>
+                      <p className={`flex gap-2 ${isKey ? "font-semibold text-correct" : i === props.selected ? "font-semibold text-danger" : "text-muted"}`}>
+                        <Icon name={isKey ? "check" : "x"} className="mt-0.5 h-4 w-4 stroke-3" />
+                        <span>
+                          <span className="sr-only">{isKey ? "Right: " : "Wrong: "}</span>
+                          {o.text}
+                        </span>
+                      </p>
+                      <p className="mt-1 text-ink">{o.error && `${o.error}. `}{o.why}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Claims claims={authored.claims} sources={w.sources} />
             </RiseIn>
-            </div>
+          )}
+          {answered && (
+            <FeedbackSheet
+              right={right}
+              answer={texts[key]}
+              action={
+                <button type="button" data-go onClick={props.onContinue} className={PRIMARY}>
+                  {step.type === "hardStop" && !right ? "Case stopped: see summary" : "Continue"}
+                </button>
+              }
+            >
+              {step.type === "hardStop" && !right && (
+                <p>
+                  <span className="font-semibold text-danger">{step.fail.title}</span> {step.fail.detail}
+                </p>
+              )}
+              <p>{cq ? cq.explanation : authored!.explanation}</p>
+              {authored && <p className="text-sm text-muted">Scroll the page for why each option is right or wrong, and the evidence.</p>}
+            </FeedbackSheet>
           )}
         </>
       );
@@ -444,7 +494,9 @@ function Summary(props: {
   const sources = [...w.sources, ...c.sources].filter((s, i, all) => all.findIndex((x) => x.url === s.url) === i);
 
   return (
-    <>
+    <CaseSplit
+      before={
+        <>
       <h1 className="text-2xl font-semibold">{result.failed ? "Case stopped" : "Walkthrough complete"}</h1>
       {result.failed && hardStop?.type === "hardStop" && (
         <section className="rounded-card border border-danger/50 bg-danger/15 p-4">
@@ -466,7 +518,10 @@ function Summary(props: {
         })}
       />
 
-      <FilmViewer key={`${c.id}-summary`} films={films} initialIndex={first} credits={credits} withPins withCredits />
+        </>
+      }
+      film={<FilmViewer key={`${c.id}-summary`} films={films} initialIndex={first} credits={credits} withPins withCredits />}
+    >
       {teaching && c.reveal.teachingImage && (
         <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">
           <h3 className="text-sm font-semibold text-muted">{c.reveal.teachingImage.label}</h3>
@@ -514,17 +569,14 @@ function Summary(props: {
         </section>
       )}
 
-      <Sources sources={sources} />
+      <TrustFooter sources={sources} hasFilm />
 
-      <button type="button" onClick={props.onRestart} className={PRIMARY}>
+      <Link href="/walkthrough" data-go className={PRIMARY}>
+        Next patient
+      </Link>
+      <button type="button" onClick={props.onRestart} className="press min-h-14 rounded-card border border-line text-lg font-medium active:bg-raised">
         Walk through again
       </button>
-      <Link
-        href="/walkthrough"
-        className="press flex min-h-14 items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised"
-      >
-        All walkthroughs
-      </Link>
-    </>
+    </CaseSplit>
   );
 }

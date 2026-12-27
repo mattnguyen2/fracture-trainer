@@ -58,7 +58,7 @@ export function StatsPanel() {
   };
 
   return (
-    <main className="flex flex-col gap-section px-gutter pt-4 pb-6">
+    <main className="flex flex-col gap-section px-gutter pt-4 lg:pt-8 pb-6">
       <h1 className="text-2xl font-semibold">Stats</h1>
       {view.at === "loading" && <p className="text-muted">Loading…</p>}
       {view.at === "error" && (

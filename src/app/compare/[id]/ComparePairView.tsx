@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { AnswerOptions } from "@/components/AnswerOptions";
 import { FilmViewer } from "@/components/FilmViewer";
 import { RiseIn } from "@/components/Motion";
-import { Sources } from "@/components/Sources";
+import { TrustFooter } from "@/components/TrustFooter";
 import { studyHref } from "@/lib/browse";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
@@ -50,7 +50,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
   };
 
   return (
-    <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
+    <main data-wide className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
       <div className="flex items-center justify-between text-sm text-muted">
         <Link href="/compare" className="min-h-11 py-3 underline underline-offset-2">
           All pairs
@@ -62,6 +62,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
 
       <h1 className="text-xl font-semibold leading-snug">{pair.prompt}</h1>
 
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-8">
       {cases.map((c, i) => {
         const films = filmsFor(c);
         return (
@@ -93,11 +94,12 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
           </section>
         );
       })}
+      </div>
 
       <AnswerOptions label="Which film?" options={pair.options.map((text, id) => ({ id, text }))} selected={choice} correct={answer} onAnswer={choose} />
 
       {answered && (
-        <div ref={resultRef} className="scroll-mt-4" aria-live="polite">
+        <div ref={resultRef} className="scroll-mt-4 lg:mx-auto lg:max-w-3xl" aria-live="polite">
           <RiseIn>
             <div>
               <p className={`text-lg font-semibold ${choice === answer ? "text-correct" : "text-danger"}`}>
@@ -135,7 +137,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
               <p className="mt-1 text-lg font-medium leading-snug">{pair.pearl}</p>
             </section>
 
-            <Sources sources={pair.sources} />
+            <TrustFooter sources={pair.sources} hasFilm />
 
             {reference && (
               <Link
@@ -148,6 +150,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
             <Link
               href={position.next ? compareHref(position.next) : "/compare"}
               prefetch
+              data-go
               className="press flex min-h-14 items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
             >
               {position.next ? "Next pair" : "All pairs"}

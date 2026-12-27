@@ -49,7 +49,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
   const [, ...cols] = r.criteriaTable.columns; // first column is the row name
 
   return (
-    <main className="flex flex-col gap-section px-gutter pt-4 pb-6">
+    <main className="flex flex-col gap-section px-gutter pt-4 lg:pt-8 pb-6">
       <Link href="/browse" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         All references and cases
       </Link>

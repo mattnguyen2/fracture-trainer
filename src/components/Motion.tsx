@@ -1,17 +1,19 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { Icon } from "@/components/Icon";
 import {
+  motionOK,
   useBadgePop,
   useBarFill,
   useBurst,
   useCountUp,
-  useOpening,
   usePageEnter,
   useReveal,
   useRiseIn,
   useSharedArrival,
+  useSheet,
   useSlideUp,
   useStepEnter,
 } from "@/lib/motion";
@@ -29,7 +31,7 @@ export function PageMotion({ children }: { children: React.ReactNode }) {
   usePageEnter(ref, usePathname());
   return (
     <div className="flex flex-1 flex-col overflow-x-clip">
-      <div ref={ref} className="mx-auto flex w-full max-w-xl flex-1 flex-col">
+      <div ref={ref} className="mx-auto flex w-full max-w-xl flex-1 flex-col lg:max-w-[75rem]">
         {children}
       </div>
     </div>
@@ -55,20 +57,37 @@ export function SlideUp({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * The explanation card opens downward from under the answers. Its space is there from the first frame, so the button
- * below never moves.
+ * What comes after an answer: right or wrong, the reason, and the one button that moves on, in thumb reach at the bottom of the
+ * screen. It takes its own space after the answers and sticks while they scroll, so nothing under it is ever lost. Its parent
+ * must hold the question too, or it has no room to stick. A long reason scrolls inside it.
  */
-export function AnswerReveal({ right, children }: { right: boolean; children: React.ReactNode }) {
-  const card = useRef<HTMLDivElement>(null);
-  const text = useRef<HTMLDivElement>(null);
-  useOpening(card, text);
+export function FeedbackSheet({ right, answer, children, action }: { right: boolean; /** The key, named after a miss. */ answer?: string; children: React.ReactNode; action: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const place = useRef<HTMLDivElement>(null);
+  useSheet(ref);
+  // It may land on the answer just picked: bring that answer back above it.
+  useEffect(() => {
+    const picked = place.current!.parentElement!.querySelector("[data-option][aria-pressed=true]");
+    const over = picked ? picked.getBoundingClientRect().bottom + 12 - place.current!.getBoundingClientRect().top : 0;
+    if (over > 0) window.scrollBy({ top: over, behavior: motionOK() ? "smooth" : "auto" });
+  }, []);
   return (
-    <div data-steady className="overflow-hidden rounded-card">
-      <div ref={card} className={`overflow-hidden rounded-card border bg-surface ${right ? "border-correct" : "border-danger"}`}>
-        <div ref={text} className="px-4 py-3">
-          <p className={`font-semibold ${right ? "text-correct" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
-          <p className="mt-1 leading-snug text-ink">{children}</p>
+    <div ref={place} className="sticky bottom-0 z-10 -mx-gutter mt-1 overflow-hidden rounded-t-sheet lg:bottom-4 lg:mx-0 lg:rounded-sheet">
+      <div
+        ref={ref}
+        role="status"
+        data-sheet
+        className={`rounded-t-sheet border-t-2 bg-surface px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:rounded-sheet lg:border-2 lg:px-5 ${right ? "border-correct" : "border-danger"}`}
+      >
+        <p className={`flex items-center gap-2 text-lg font-bold ${right ? "text-correct" : "text-danger"}`}>
+          <Icon name={right ? "check" : "x"} className="h-5 w-5 stroke-3" />
+          {right ? "Correct." : "Not quite."}
+        </p>
+        <div className="mt-1 flex max-h-[32svh] flex-col gap-2 overflow-y-auto overscroll-contain leading-snug lg:max-h-[45svh]">
+          {!right && answer && <p className="font-semibold">Answer: {answer}</p>}
+          {children}
         </div>
+        <div className="mt-4 flex flex-col">{action}</div>
       </div>
     </div>
   );

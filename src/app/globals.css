@@ -56,6 +56,24 @@
   --spacing-section: 1.75rem;
 }
 
+/* From 1024px the sidebar is there and the page column is up to 1200px wide (Motion.tsx). A screen that is mostly text keeps
+   a readable width; one laid out in columns says data-wide. */
+@layer base {
+  @media (width >= 64rem) {
+    :root {
+      --spacing-gutter: 2rem;
+    }
+    main {
+      width: 100%;
+      max-width: 48rem;
+      margin-inline: auto;
+    }
+    main[data-wide] {
+      max-width: none;
+    }
+  }
+}
+
 html {
   color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
