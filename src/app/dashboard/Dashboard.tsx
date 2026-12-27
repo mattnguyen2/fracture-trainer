@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { TopBar } from "@/components/Menu";
 import { reviewHref, type CaseSummary, type PackSummary, type Summary } from "@/lib/dashboard";
+import { ERROR_LABEL } from "@/lib/errors";
 import { daysBetween } from "@/lib/dates";
 import { Bar, Flame, pct, SectionTitle, TypeAccuracy } from "@/components/ProgressParts";
 import { RiseIn } from "@/components/Motion";
@@ -65,6 +66,8 @@ export function Dashboard({ cases, packs }: Props) {
           </div>
 
           <Targeting s={s} />
+
+          <WeakestConcepts s={s} />
 
           <section>
             <SectionTitle>Accuracy by type</SectionTitle>
@@ -155,6 +158,40 @@ function Targeting({ s }: { s: Summary }) {
     <section className="rounded-2xl border border-line bg-surface p-4">
       <SectionTitle>Weakness targeting</SectionTitle>
       <p className="mt-2 text-ink">{body}</p>
+    </section>
+  );
+}
+
+/** The kinds of mistake behind wrong answers, weakest first (specs/error-taxonomy.md). */
+function WeakestConcepts({ s }: { s: Summary }) {
+  return (
+    <section>
+      <SectionTitle>Weakest concepts</SectionTitle>
+      <p className="mt-1 text-sm text-muted">
+        The kinds of mistake behind your wrong answers in Learn and Rounds, ranked by how often you pick one when it is offered. Some cases are
+        not sorted this way yet and do not count.
+      </p>
+      {s.errors.length === 0 ? (
+        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">No mistakes to rank yet.</p>
+      ) : (
+        <ol className="mt-3 divide-y divide-line rounded-2xl border border-line">
+          {s.errors.map((e, i) => (
+            <li key={e.category} className="flex gap-3 px-4 py-3">
+              <span className="tabular-nums text-muted">{i + 1}.</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{ERROR_LABEL[e.category].label}</span>
+                <span className="block text-sm text-muted">{ERROR_LABEL[e.category].hint}</span>
+              </span>
+              <span className="shrink-0 text-right tabular-nums">
+                <span className="block font-medium">{e.rate === null ? "Too few" : pct(e.rate)}</span>
+                <span className="block text-sm text-muted">
+                  {e.picked} of {e.seen}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }

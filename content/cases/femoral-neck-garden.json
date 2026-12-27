@@ -36,21 +36,25 @@
           {
             "option": "Acetabular roof",
             "error": "Follows the groin pain to the socket",
+            "category": "location",
             "why": "The socket outline is smooth. Groin pain comes from the hip joint, and the femoral neck is part of it."
           },
           {
             "option": "Greater trochanter",
             "error": "Follows the point of impact",
+            "category": "location",
             "why": "She landed there, but its outline is whole. The break is closer to the head."
           },
           {
             "option": "Intertrochanteric femur",
             "error": "Reads the level too low",
+            "category": "location",
             "why": "This region lies between the trochanters, outside the joint capsule. The break is above it."
           },
           {
             "option": "Pubic ramus",
             "error": "Blames the other common cause of groin pain",
+            "category": "location",
             "why": "The rami seen on this film are whole, and rolling the leg points to the hip."
           }
         ]
@@ -71,21 +75,25 @@
           {
             "option": "Garden II",
             "error": "Misses the valgus tilt",
+            "category": "pattern",
             "why": "Garden II is a complete break with the head still in line. Here the head is tipped and impacted."
           },
           {
             "option": "Garden III",
             "error": "Takes any tilt for displacement",
+            "category": "pattern",
             "why": "In Garden III the head usually tips into varus and the neck shifts. Here it is wedged in valgus."
           },
           {
             "option": "Garden IV",
             "error": "Grades by how bad a hip fracture sounds",
+            "category": "system",
             "why": "Garden IV fragments have lost contact. These are jammed together."
           },
           {
             "option": "Unclassifiable",
             "error": "Treats a subtle fracture as an occult one",
+            "category": "pattern",
             "why": "The impaction shows on this film, so it can be graded."
           }
         ]
@@ -106,21 +114,25 @@
           {
             "option": "Admission for cephalomedullary nail fixation",
             "error": "Treats it as an intertrochanteric fracture",
+            "category": "fit",
             "why": "A nail suits fractures lower down, outside the capsule. This one is in the neck."
           },
           {
             "option": "Admission for MRI to confirm the fracture",
             "error": "Treats a visible fracture as occult",
+            "category": "workup",
             "why": "MRI is for a painful hip with a negative or unclear film. This film already shows the break."
           },
           {
             "option": "Bed rest for 6 weeks with skin traction",
             "error": "Uses rest to avoid an operation",
+            "category": "undertreatment",
             "why": "Traction showed no benefit before hip surgery, and weeks in bed carry their own harm."
           },
           {
             "option": "Discharge on a walker with repeat films in 2 weeks",
             "error": "Trusts the walking",
+            "category": "undertreatment",
             "why": "In pooled studies, about 23% of these fractures displaced without surgery, versus about 3% after fixation."
           }
         ]
@@ -217,21 +229,25 @@
         {
           "option": "Home rest with a return visit if the pain worsens",
           "error": "Waits for a warning that comes too late",
+          "category": "timing",
           "why": "Worse pain may mean it has already displaced, and then the operation is bigger."
         },
         {
           "option": "Home walking on her walker as pain allows",
           "error": "Trusts the walking",
+          "category": "undertreatment",
           "why": "Walking does not prove the fracture is stable, and load can displace it."
         },
         {
           "option": "Local skin traction for 6 weeks",
           "error": "Uses traction as a substitute for surgery",
+          "category": "undertreatment",
           "why": "Traction showed no benefit before hip surgery, and it keeps her in bed for weeks."
         },
         {
           "option": "Local weekly films with transfer if it displaces",
           "error": "Watches for the harm instead of preventing it",
+          "category": "timing",
           "why": "About 1 in 5 displace without surgery. A film finds that after it has happened."
         }
       ]
@@ -281,21 +297,25 @@
           {
             "option": "Acetabular roof",
             "error": "Looks at the socket and misses the neck",
+            "category": "location",
             "why": "Both sockets are smooth, and the left femoral head still sits in its socket."
           },
           {
             "option": "Greater trochanter",
             "error": "Names the point of impact",
+            "category": "location",
             "why": "The trochanter has moved up with the shaft, but it is whole."
           },
           {
             "option": "Intertrochanteric femur",
             "error": "Reads the level too low",
+            "category": "location",
             "why": "It also gives a short, turned-out leg, but the bone between the trochanters is whole here."
           },
           {
             "option": "Pubic ramus",
             "error": "Stops at the pelvic ring",
+            "category": "location",
             "why": "The rami are whole on both sides, and a ramus fracture does not shorten the leg."
           }
         ]
@@ -316,21 +336,25 @@
           {
             "option": "Garden I",
             "error": "Takes the overlap for impaction",
+            "category": "pattern",
             "why": "A Garden I head is wedged in valgus. This one has tipped into varus."
           },
           {
             "option": "Garden II",
             "error": "Sees a complete break and stops there",
+            "category": "pattern",
             "why": "Garden II is complete but still in line. This neck has shifted."
           },
           {
             "option": "Garden IV",
             "error": "Calls every displaced neck a IV",
+            "category": "system",
             "why": "Garden IV has no contact between the fragments. These still touch."
           },
           {
             "option": "Unclassifiable",
             "error": "Asks for more imaging than the grade needs",
+            "category": "system",
             "why": "The displacement is plain on this film."
           }
         ]
@@ -351,21 +375,25 @@
           {
             "option": "Cannulated screw fixation",
             "error": "Applies the nondisplaced answer",
+            "category": "fit",
             "why": "In displaced fractures at her age, arthroplasty has fewer reoperations and better function than fixation."
           },
           {
             "option": "Cephalomedullary nail fixation",
             "error": "Treats it as an intertrochanteric fracture",
+            "category": "fit",
             "why": "A nail suits fractures lower down, outside the capsule. Hers is in the neck."
           },
           {
             "option": "Hemiarthroplasty",
             "error": "Lets age alone choose the implant",
+            "category": "fit",
             "why": "It is a sound operation, and fits frail or low-demand patients best. She is fit, active, and clear-headed."
           },
           {
             "option": "Protected weight-bearing without surgery",
             "error": "Avoids surgery because she is 72",
+            "category": "undertreatment",
             "why": "A displaced fracture left alone means pain and immobility, and she was walking 2 miles a day."
           }
         ]
@@ -462,21 +490,25 @@
         {
           "option": "Bed rest here with opioids for pain",
           "error": "Treats the distance as a reason not to operate",
+          "category": "undertreatment",
           "why": "Bed rest leaves a displaced fracture untreated and adds pressure sores and confusion."
         },
         {
           "option": "Nerve block with transfer after the money is raised",
           "error": "Lets the cost set the clock",
+          "category": "timing",
           "why": "The block is right, but surgery after about 48 hours is linked to more deaths and pressure sores."
         },
         {
           "option": "Skin traction with prompt transfer for replacement",
           "error": "Reaches for traction out of habit",
+          "category": "fit",
           "why": "The transfer is right, but trials found no pain relief from traction before hip surgery."
         },
         {
           "option": "Transfer to the nearer hospital for screw fixation",
           "error": "Picks the nearest operation, not the right one",
+          "category": "fit",
           "why": "Screws in a displaced neck at her age lead to more reoperations than replacement."
         }
       ]
@@ -526,21 +558,25 @@
           {
             "option": "Acute flare of hip osteoarthritis",
             "error": "Blames age for new pain",
+            "category": "location",
             "why": "The joint space is preserved, and she walked without a cane until she fell."
           },
           {
             "option": "Displaced intertrochanteric fracture",
             "error": "Names a fracture this film would show",
+            "category": "pattern",
             "why": "A displaced fracture there shows on the film and usually shortens and turns the leg."
           },
           {
             "option": "Greater trochanteric bursitis",
             "error": "Settles for a bruise on the side of the hip",
+            "category": "location",
             "why": "Bursitis hurts over the outer hip. It does not cause groin pain on rolling the leg."
           },
           {
             "option": "Septic arthritis of the hip",
             "error": "Explains the exam and ignores the fall",
+            "category": "location",
             "why": "She has no fever, and the pain began with the fall."
           }
         ]
@@ -561,21 +597,25 @@
           {
             "option": "Garden I valgus-impacted fracture",
             "error": "Reads impaction into a clean film",
+            "category": "pattern",
             "why": "The head is not tipped, and no impaction line is seen."
           },
           {
             "option": "Garden II nondisplaced fracture",
             "error": "Grades the suspicion instead of the film",
+            "category": "system",
             "why": "This may be what MRI shows, but Garden II needs a visible fracture line."
           },
           {
             "option": "Garden III partially displaced fracture",
             "error": "Grades by the pain",
+            "category": "system",
             "why": "A Garden III neck is visibly shifted. This one lines up."
           },
           {
             "option": "Garden IV fully displaced fracture",
             "error": "Takes no weight-bearing to mean displacement",
+            "category": "system",
             "why": "Garden IV fragments have lost contact. This neck is in one line."
           }
         ]
@@ -596,21 +636,25 @@
           {
             "option": "Admission for cannulated screw fixation",
             "error": "Operates before the diagnosis",
+            "category": "workup",
             "why": "No fracture has been shown yet. MRI decides whether there is one, and where."
           },
           {
             "option": "Corticosteroid injection into the hip joint",
             "error": "Treats inflammation after an injury",
+            "category": "fit",
             "why": "A steroid does nothing for a fracture and delays finding it."
           },
           {
             "option": "Discharge home with a walker",
             "error": "Treats the film instead of the patient",
+            "category": "undertreatment",
             "why": "In pooled studies, about 4 in 10 older patients like her had a fracture that needed surgery."
           },
           {
             "option": "Repeat radiographs in 6 weeks",
             "error": "Waits for the fracture to show itself",
+            "category": "timing",
             "why": "A hidden fracture can displace long before then."
           }
         ]
@@ -694,21 +738,25 @@
         {
           "option": "Home rest with a repeat film in 2 weeks",
           "error": "Waits for the fracture to show itself",
+          "category": "timing",
           "why": "A hidden fracture can displace at home before the second film."
         },
         {
           "option": "MRI at the distant center once the family can pay",
           "error": "Holds out for the perfect test",
+          "category": "workup",
           "why": "MRI is the better test, but a good one is an hour away today."
         },
         {
           "option": "Screw fixation at the provincial hospital",
           "error": "Operates before the diagnosis",
+          "category": "workup",
           "why": "Nobody has seen a fracture yet, so there is nothing to plan fixation around."
         },
         {
           "option": "Walker training here with review if it gets worse",
           "error": "Calls it a bruise",
+          "category": "undertreatment",
           "why": "She cannot bear weight, and a negative plain film does not rule out a hip fracture."
         }
       ]

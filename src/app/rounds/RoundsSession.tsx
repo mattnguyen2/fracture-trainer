@@ -9,6 +9,7 @@ import { Celebration, CountUp, RiseIn, SharedTarget, StepEnter } from "@/compone
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
 import { teaserOf } from "@/lib/dashboard";
+import { recordErrors } from "@/lib/errors";
 import { caseMode, decideModeOf, isFieldQuestion, stepLabel, type DecideMode } from "@/lib/field";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
 import {
@@ -27,7 +28,7 @@ import {
   type Tally,
 } from "@/lib/rounds";
 import { permutation } from "@/lib/shuffle";
-import { readProgress } from "@/lib/storage";
+import { readProgress, writeProgress } from "@/lib/storage";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import type { Case } from "@/lib/types";
 
@@ -79,6 +80,8 @@ export function RoundsSession({ cases }: Props) {
   };
 
   const finish = (records: RoundRecord[]) => {
+    // Kinds of mistake only: a round leaves the schedule, streak and accuracy alone.
+    writeProgress(records.reduce((p, r) => recordErrors(p, roundQuestions(byId.get(r.caseId)!, r.mode), r.answers), readProgress()));
     try {
       sessionStorage.setItem(LAST_ROUND_KEY, JSON.stringify(records));
     } catch {

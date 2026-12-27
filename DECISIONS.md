@@ -384,3 +384,7 @@ Dated one-line decision log. Newest at the bottom.
   - Intervals expand 1, 3, 7, 14, 30 days and hold at 30. A miss resets to 1. A right answer before the due date changes nothing. Three "certain" answers in a row no longer jump to 30 for the daily set; Walkthrough keeps the older rules.
   - Kept: right but guessed comes back in 2 days, and confident and wrong goes first.
   - Storage stays ft:v1. `concepts` is a new optional field, rebuilt from the case history when absent, so nothing is lost on update, on an old import, or if an older version saves last.
+- 2026-12-26: error taxonomy, asked for by Mathew. Every distractor has one of nine categories, picks are counted on the device, and the Progress page ranks them as "Weakest concepts" (specs/error-taxonomy.md).
+  - Builder's choice, needs Mathew's OK: the nine categories. The brief gave the number, not the list.
+  - Builder's choice: ranked by rate, not count, so a category is not weak only because it is offered more often. Rounds picks count here and nowhere else.
+  - No case text changed. The ankle, tibial plateau and open fracture packs have no named errors yet, so they do not count until their Step 2 rewrite.

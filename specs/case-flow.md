@@ -181,6 +181,8 @@ inject today).
 - Due today count (types with a due concept); "confident and wrong" list (the danger zone) with
   one-tap review.
 - Pack progress: seen/total per pack.
+- Weakest concepts: kinds of mistake ranked by how often they are picked
+  (specs/error-taxonomy.md).
 - Two decide tracks, stored apart: progress.standard counts attempts where
   the standard Q3 was asked (Standard and Paired), progress.field counts
   attempts where the field Q3 was asked (Field and Paired), each judged on

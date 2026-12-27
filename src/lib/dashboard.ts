@@ -3,6 +3,7 @@
 // promises is exactly what Learn serves.
 
 import { conceptId, conceptsOf, dueReviews } from "./concepts";
+import { rankErrors, type ErrorRow } from "./errors";
 import { standardCounts } from "./field";
 import { accuracyByType, currentStreak, planDailySet } from "./scheduler";
 import type { Progress } from "./types";
@@ -78,6 +79,8 @@ export interface Summary {
    */
   weakest: TypeRow | null;
   dangerZone: DangerItem[];
+  /** Kinds of mistake the learner falls for, weakest first (specs/error-taxonomy.md). */
+  errors: ErrorRow[];
   packs: { id: string; title: string; system: string; seen: number; total: number }[];
   /** Field Setting accuracy, kept apart from the standard numbers above. */
   field: FieldSummary;
@@ -213,6 +216,7 @@ export function summarize(
     byType,
     weakest,
     dangerZone,
+    errors: rankErrors(progress),
     packs: packs.map((p) => {
       const inPack = cases.filter((c) => c.pack === p.id);
       return {

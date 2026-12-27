@@ -93,7 +93,7 @@ The validator warns outside 50 to 120 and 130 to 280. Aim for the ranges above.
 |---|---|---|
 | `lengthTier` | case | `short` or `extraction` |
 | `keyInfo` | case | List of exact pieces of `history` |
-| `distractors` | each question and `fieldVariant` | One `{ option, error, why }` per wrong option, `option` copied word for word |
+| `distractors` | each question and `fieldVariant` | One `{ option, error, category, why }` per wrong option, `option` copied word for word, `category` from `error-taxonomy.md` |
 | `attendingTip` | `reveal` | 40 words at most |
 | `tags` | case | `trauma` (vitals with numbers required), `homogeneous-options` (you checked section 4), `non-limb`, `demographics-relevant` |
 
@@ -112,6 +112,7 @@ The validator warns outside 50 to 120 and 130 to 280. Aim for the ranges above.
       "distractors": [
         { "option": "Casting in the current position for 6 weeks",
           "error": "Applies the older-adult answer",
+          "category": "fit",
           "why": "Under 65, these numbers favor surgery over accepting the position." }
       ]
     }

@@ -23,6 +23,7 @@ import {
   stepLabel,
   type DecideMode,
 } from "@/lib/field";
+import { recordErrors } from "@/lib/errors";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex } from "@/lib/films";
 import { CLASSIFY, confidenceNote, flowProgress, flowReducer, initFlow, isSettled, saveReveal, type FlowAction, type FlowState } from "@/lib/learnFlow";
@@ -163,7 +164,9 @@ export function LearnSession({ cases, credits }: Props) {
   const continueQuestion = () => {
     const nextFlow = flowReducer(flow, { type: "continue" }, keyFor);
     if (nextFlow.phase !== "reveal") return setSession({ ...session, flow: nextFlow });
-    const progress = saveReveal(cases, session.progress, nextFlow, session.today, !session.review);
+    const saved = saveReveal(cases, session.progress, nextFlow, session.today, !session.review);
+    const rec = nextFlow.records[nextFlow.records.length - 1];
+    const progress = recordErrors(saved, askedQuestions(byId.get(rec.caseId)!, rec.mode), rec.answers);
     writeProgress(progress);
     setSession({ ...session, progress, flow: nextFlow });
   };

@@ -47,7 +47,7 @@ export function caseMode(c: Case, mode: DecideMode): DecideMode {
 /** The field variant as a decide Question. Caller checks c.fieldVariant. */
 export function fieldQuestion(c: Case): Question {
   const v = c.fieldVariant!;
-  return { kind: "decide", prompt: v.stem, options: v.options, correctIndex: v.correctIndex, explanation: v.explanation };
+  return { kind: "decide", prompt: v.stem, options: v.options, correctIndex: v.correctIndex, explanation: v.explanation, distractors: v.distractors };
 }
 
 /** Questions in the order asked: 3, or 4 in paired mode (standard Q3 then field Q3). */

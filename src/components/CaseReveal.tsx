@@ -7,7 +7,7 @@ import { FilmViewer } from "@/components/FilmViewer";
 import { Icon } from "@/components/Icon";
 import { ResultRows } from "@/components/ResultRows";
 import { Sources } from "@/components/Sources";
-import { askedQuestions, contrastLine, isFieldQuestion, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
+import { askedQuestions, contrastLine, schedulerCorrect, stepLabel, type DecideMode } from "@/lib/field";
 import { teachingFilmFor, type Film } from "@/lib/films";
 import { MAX_CASE_POINTS, scoreCase } from "@/lib/scoring";
 import type { Case, Distractor, FieldVariant, ScienceCard } from "@/lib/types";
@@ -200,14 +200,13 @@ function Explanations({ c, mode, withPrompts }: { c: Case; mode: DecideMode; wit
   return (
     <ol className="flex flex-col gap-3">
       {askedQuestions(c, mode).map((q, i) => {
-        const distractors = isFieldQuestion(mode, i) ? c.fieldVariant?.distractors : q.distractors;
         return (
           <li key={i} className="rounded-2xl border border-line p-4">
             <p className={LABEL}>{stepLabel(mode, i)}</p>
             {withPrompts && <p className="mt-1 text-sm text-muted">{q.prompt}</p>}
             <p className="mt-2 font-semibold text-primary">{q.options[q.correctIndex]}</p>
             <p className="mt-2 leading-snug text-ink">{q.explanation}</p>
-            {distractors?.length ? <Rationale key={`${c.id}:${i}`} id={`${c.id}:${i}`} items={distractors} /> : null}
+            {q.distractors?.length ? <Rationale key={`${c.id}:${i}`} id={`${c.id}:${i}`} items={q.distractors} /> : null}
           </li>
         );
       })}

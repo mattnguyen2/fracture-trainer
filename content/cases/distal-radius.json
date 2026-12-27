@@ -36,21 +36,25 @@
           {
             "option": "Fifth metacarpal",
             "error": "Stops at the ulnar side of the film",
+            "category": "location",
             "why": "The fifth metacarpal is whole, and her tenderness is proximal to the wrist joint."
           },
           {
             "option": "Lunate",
             "error": "Names the bone next to the fracture",
+            "category": "location",
             "why": "The lunate sits distal to the fracture line and its outline is whole."
           },
           {
             "option": "Scaphoid",
             "error": "Reflex answer after a fall on an outstretched hand",
+            "category": "reflex",
             "why": "The snuffbox is nontender and the scaphoid outline is smooth."
           },
           {
             "option": "Triquetrum",
             "error": "Mistakes the ulnar-sided fragment for a carpal chip",
+            "category": "location",
             "why": "The small ulnar fragment is the tip of the ulnar styloid, not the triquetrum."
           }
         ]
@@ -71,21 +75,25 @@
           {
             "option": "Barton fracture",
             "error": "Joint error",
+            "category": "pattern",
             "why": "A rim fragment shears off and the carpus moves with it. Here the whole distal end moved."
           },
           {
             "option": "Chauffeur fracture",
             "error": "Location error",
+            "category": "location",
             "why": "This is a fracture of the radial styloid alone."
           },
           {
             "option": "Galeazzi fracture",
             "error": "Level error",
+            "category": "location",
             "why": "This pairs a radial shaft fracture with distal radioulnar joint dislocation."
           },
           {
             "option": "Smith fracture",
             "error": "Direction error",
+            "category": "pattern",
             "why": "A Smith fracture displaces volarly."
           }
         ]
@@ -106,21 +114,25 @@
           {
             "option": "Percutaneous pinning followed by a short arm cast",
             "error": "Treats an acceptable reduction as an unstable one",
+            "category": "overtreatment",
             "why": "The position is acceptable, and surgery gives no better long-term patient-reported outcomes at 65 and older."
           },
           {
             "option": "Removable wrist brace with early range of motion",
             "error": "Treats a reduced fracture like a nondisplaced one",
+            "category": "undertreatment",
             "why": "This fracture needed a reduction, and a brace may not hold it."
           },
           {
             "option": "Repeat closed reduction under general anesthesia",
             "error": "Chases a perfect film",
+            "category": "overtreatment",
             "why": "Shortening, tilt, and joint surface are already within accepted limits."
           },
           {
             "option": "Volar plate fixation within the next 2 weeks",
             "error": "Treats the film instead of the patient",
+            "category": "overtreatment",
             "why": "At 65 and older, surgery does not improve long-term patient-reported outcomes over casting."
           }
         ]
@@ -208,21 +220,25 @@
         {
           "option": "Circumferential casting with a film in 6 weeks",
           "error": "Casts a fresh, swelling wrist",
+          "category": "timing",
           "why": "A full cast leaves no room for swelling, and a film at 6 weeks finds a slip after it has healed."
         },
         {
           "option": "Local splinting with repeat films for new numbness",
           "error": "Watches the nerve and forgets the bone",
+          "category": "timing",
           "why": "A reduction can slip without any numbness, so the repeat films cannot wait for symptoms."
         },
         {
           "option": "Morning transfer for volar plate fixation",
           "error": "Treats the film instead of the patient",
+          "category": "overtreatment",
           "why": "At 65 and older, surgery does not improve long-term patient-reported outcomes over casting."
         },
         {
           "option": "Same-night transfer after telehealth review of her films",
           "error": "Treats every displaced wrist as an emergency",
+          "category": "timing",
           "why": "With an acceptable reduction and a normal hand, the drive tonight does not change treatment."
         }
       ]
@@ -271,21 +287,25 @@
           {
             "option": "Lunate",
             "error": "Blames a lunate dislocation for the numbness",
+            "category": "location",
             "why": "The lunate sits in line between the radius and the capitate."
           },
           {
             "option": "Scaphoid",
             "error": "Reflex answer after a wrist fall",
+            "category": "reflex",
             "why": "The scaphoid outline is smooth, and the break is in the radius."
           },
           {
             "option": "Triquetrum",
             "error": "Looks for a carpal chip and misses the main break",
+            "category": "location",
             "why": "The triquetrum is whole, and the deformity is proximal to it."
           },
           {
             "option": "Ulnar diaphysis",
             "error": "Reads bone overlap as a fracture",
+            "category": "location",
             "why": "The ulna crosses the radius on the lateral but is continuous on the PA."
           }
         ]
@@ -306,21 +326,25 @@
           {
             "option": "Barton fracture",
             "error": "Joint error",
+            "category": "pattern",
             "why": "A rim fragment shears off and the carpus moves with it. Here the whole distal end moved."
           },
           {
             "option": "Chauffeur fracture",
             "error": "Location error",
+            "category": "location",
             "why": "This is a fracture of the radial styloid alone."
           },
           {
             "option": "Colles fracture",
             "error": "Direction error",
+            "category": "pattern",
             "why": "A Colles fracture displaces dorsally."
           },
           {
             "option": "Galeazzi fracture",
             "error": "Level error",
+            "category": "location",
             "why": "This pairs a radial shaft fracture with distal radioulnar joint dislocation."
           }
         ]
@@ -341,21 +365,25 @@
           {
             "option": "Electrodiagnostic testing of the median nerve in 3 weeks",
             "error": "Works up acute compression as chronic",
+            "category": "timing",
             "why": "Waiting for a nerve test delays release of a nerve that may be under pressure now."
           },
           {
             "option": "Overnight elevation with reassessment in the hand clinic",
             "error": "Assumes a bruised nerve that will settle",
+            "category": "timing",
             "why": "The numbness has not improved after reduction, so it needs a surgeon tonight."
           },
           {
             "option": "Short arm cast with repeat radiographs in 1 week",
             "error": "Applies the Colles pathway to a Smith fracture",
+            "category": "fit",
             "why": "Volar patterns tend to slip in a cast, and this plan ignores the nerve."
           },
           {
             "option": "Systemic corticosteroids with a neutral wrist splint",
             "error": "Treats acute compression as chronic carpal tunnel syndrome",
+            "category": "fit",
             "why": "Steroids do not relieve pressure from an acute fracture and swelling."
           }
         ]
@@ -436,21 +464,25 @@
           {
             "option": "Distal third of the radial shaft",
             "error": "Reads the level too proximal",
+            "category": "location",
             "why": "The shaft is whole. The break is at the wide end of the bone, next to the joint."
           },
           {
             "option": "Extra-articular distal radius",
             "error": "Stops at the metaphysis",
+            "category": "pattern",
             "why": "Fracture lines continue into the joint surface."
           },
           {
             "option": "Lunate",
             "error": "Names the bone sitting on the fracture",
+            "category": "location",
             "why": "The lunate rests on the broken joint surface but keeps its outline."
           },
           {
             "option": "Scaphoid waist",
             "error": "Reflex answer after a fall on an outstretched hand",
+            "category": "reflex",
             "why": "The break is in the radius, just proximal to the scaphoid."
           }
         ]
@@ -471,21 +503,25 @@
           {
             "option": "Barton fracture with dorsal carpal subluxation",
             "error": "Takes any joint fracture for a rim shear",
+            "category": "pattern",
             "why": "The whole distal end is broken, not one rim fragment carrying the carpus."
           },
           {
             "option": "Colles pattern confined to the metaphysis",
             "error": "Assumes Colles means extra-articular",
+            "category": "system",
             "why": "Colles names the direction. This one also enters the joint."
           },
           {
             "option": "Galeazzi injury with radioulnar dislocation",
             "error": "Level error",
+            "category": "location",
             "why": "This needs a radial shaft fracture, and the shaft is whole."
           },
           {
             "option": "Smith pattern with intra-articular extension",
             "error": "Direction error",
+            "category": "pattern",
             "why": "A Smith pattern displaces volarly. This fragment is dorsal."
           }
         ]
@@ -506,21 +542,25 @@
           {
             "option": "Casting in the current position for 6 weeks",
             "error": "Applies the older-adult answer",
+            "category": "fit",
             "why": "Under 65, these numbers favor surgery over accepting the position."
           },
           {
             "option": "Removable wrist brace with early range of motion",
             "error": "Moves an unreduced joint",
+            "category": "undertreatment",
             "why": "A brace does not hold a joint surface that is out of place."
           },
           {
             "option": "Repeat closed reduction at each weekly visit",
             "error": "Repeats what already failed",
+            "category": "fit",
             "why": "Each attempt adds swelling, and nothing holds the joint surface afterwards."
           },
           {
             "option": "Splinting with repeat radiographs in 3 weeks",
             "error": "Waits for a slip that has already happened",
+            "category": "timing",
             "why": "The position is already past the limits, and bone starts to heal while you wait."
           }
         ]

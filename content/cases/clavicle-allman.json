@@ -36,21 +36,25 @@
           {
             "option": "Acromion at the top of the scapula",
             "error": "Names the point of impact",
+            "category": "location",
             "why": "She landed on the point of the shoulder, but the acromion is whole."
           },
           {
             "option": "Coracoid process of the scapula",
             "error": "Mistakes a nearby landmark for the injury",
+            "category": "location",
             "why": "The coracoid sits below the clavicle and its outline is whole."
           },
           {
             "option": "Distal third of the clavicle near the acromion",
             "error": "Reads the break too far out",
+            "category": "location",
             "why": "The outer end is whole up to the acromioclavicular joint. The break is well inside it."
           },
           {
             "option": "Medial third of the clavicle near the sternum",
             "error": "Reads the break too far in",
+            "category": "location",
             "why": "The sternal end is whole. The break is closer to the middle of the bone."
           }
         ]
@@ -71,21 +75,25 @@
           {
             "option": "Allman group II, Neer type I",
             "error": "Puts a midshaft break in the distal third",
+            "category": "location",
             "why": "Neer type I is a distal fracture held by intact coracoclavicular ligaments. This break is in the middle third."
           },
           {
             "option": "Allman group II, Neer type II",
             "error": "Takes the raised medial end for a Neer type II",
+            "category": "system",
             "why": "The medial end rides up in both. The level of the break decides, and this one is midshaft."
           },
           {
             "option": "Allman group II, Neer type III",
             "error": "Mixes up group and type numbers",
+            "category": "system",
             "why": "Neer type III runs into the acromioclavicular joint, which is clear of this break."
           },
           {
             "option": "Allman group III",
             "error": "Counts the thirds from the wrong place",
+            "category": "system",
             "why": "Group III is the medial third. The numbers do not run in order along the bone."
           }
         ]
@@ -106,21 +114,25 @@
           {
             "option": "Closed reduction with figure-of-eight bracing until union",
             "error": "Reaches for the brace to hold the length",
+            "category": "fit",
             "why": "In a randomized trial it hurt more than a sling on day 1, and shortening was similar."
           },
           {
             "option": "CT angiography of the subclavian vessels before treatment",
             "error": "Treats a possible injury as a present one",
+            "category": "workup",
             "why": "The vessels lie close, but her pulse, sensation, and strength are normal."
           },
           {
             "option": "Emergency plate fixation tonight to prevent skin breakdown",
             "error": "Treats displacement as an emergency",
+            "category": "timing",
             "why": "Her skin is closed and not tented, so there is time to decide with her."
           },
           {
             "option": "Sling treatment without discussion of operative fixation",
             "error": "Skips the conversation because most of these heal",
+            "category": "undertreatment",
             "why": "A sling may be right, but she should hear about the nonunion risk and the plate first."
           }
         ]
@@ -207,21 +219,25 @@
         {
           "option": "Figure-of-eight brace until the bone is fully united",
           "error": "Uses the brace as a substitute for a plate",
+          "category": "fit",
           "why": "It does not hold the bone out to length, and it hurt more than a sling early on."
         },
         {
           "option": "Home rest without a sling or a follow-up film",
           "error": "Mistakes no surgery for no care",
+          "category": "undertreatment",
           "why": "She needs support for pain, and a film later to show whether it is healing."
         },
         {
           "option": "Plate fixation now, paid for with a family loan",
           "error": "Assumes a displaced break cannot heal in a sling",
+          "category": "overtreatment",
           "why": "Most do heal, and a plate can still be placed later if this one does not."
         },
         {
           "option": "Transfer tonight to a hospital that can plate it",
           "error": "Treats distance as urgency",
+          "category": "timing",
           "why": "Closed skin, a good pulse, and a normal hand exam mean there is no emergency."
         }
       ]
@@ -271,21 +287,25 @@
           {
             "option": "Acromion at the top of the scapula",
             "error": "Names the point of impact",
+            "category": "location",
             "why": "He landed there, but the acromion is whole. The break is in the bone beside it."
           },
           {
             "option": "Coracoid process of the scapula",
             "error": "Mistakes a nearby landmark for the injury",
+            "category": "location",
             "why": "The coracoid is whole. It matters because ligaments tie the clavicle down to it."
           },
           {
             "option": "Medial third of the clavicle near the sternum",
             "error": "Reads the wrong end of the bone",
+            "category": "location",
             "why": "The sternal end is whole. The step-off is at the outer end."
           },
           {
             "option": "Middle third of the clavicle at the midshaft",
             "error": "Follows the most common site",
+            "category": "reflex",
             "why": "Most clavicle fractures are midshaft, but the outer piece here is short, so this one is distal."
           }
         ]
@@ -306,21 +326,25 @@
           {
             "option": "Allman group I",
             "error": "Follows the most common group",
+            "category": "reflex",
             "why": "Group I is the middle third. The outer piece here is too short for that."
           },
           {
             "option": "Allman group II, Neer type I",
             "error": "Stops at the location and skips the ligaments",
+            "category": "pattern",
             "why": "In type I the ligaments still hold the medial fragment down. Here it has ridden up."
           },
           {
             "option": "Allman group II, Neer type III",
             "error": "Takes a break near the joint for one into it",
+            "category": "pattern",
             "why": "Type III runs into the acromioclavicular joint and tends not to displace. This break is medial to the joint."
           },
           {
             "option": "Allman group III",
             "error": "Counts the thirds in order",
+            "category": "system",
             "why": "Group III is the medial third, by the sternum. Group II is the distal third."
           }
         ]
@@ -341,21 +365,25 @@
           {
             "option": "Acromioclavicular ligament reconstruction with a tendon graft",
             "error": "Reads the step-off as a joint separation",
+            "category": "fit",
             "why": "The clavicle itself is broken. The joint beside it is not the main injury."
           },
           {
             "option": "Distal clavicle excision to prevent later arthritis",
             "error": "Uses a late operation for an acute injury",
+            "category": "fit",
             "why": "Excision is for painful joint arthritis later on. It does not stabilize this break."
           },
           {
             "option": "Figure-of-eight bracing to hold the fragment down",
             "error": "Reaches for the brace to push the bone down",
+            "category": "fit",
             "why": "A strap cannot replace the ligaments that held the medial fragment down."
           },
           {
             "option": "Sling treatment with reassurance that nonunion is rare",
             "error": "Applies the Neer type I answer",
+            "category": "undertreatment",
             "why": "Type I is stable and heals well. About 31% of type II fractures did not unite without surgery."
           }
         ]
@@ -438,21 +466,25 @@
         {
           "option": "Discharge without a sling or a follow-up visit",
           "error": "Mistakes no surgery for no care",
+          "category": "undertreatment",
           "why": "He needs the sling for comfort, and films to follow an unstable fracture."
         },
         {
           "option": "Emergency transfer tonight for surgery",
           "error": "Treats displacement as an emergency",
+          "category": "timing",
           "why": "With healthy skin and a good pulse, surgery can wait or be skipped."
         },
         {
           "option": "Figure-of-eight bracing until the films show union",
           "error": "Uses the brace as a substitute for surgery",
+          "category": "fit",
           "why": "A strap cannot do the work of the ligaments, and it is less comfortable than a sling."
         },
         {
           "option": "Sling now, with reassurance that the bone will unite",
           "error": "Hides the risk to make the plan easier",
+          "category": "undertreatment",
           "why": "Average union was about 63% without surgery. He needs to hear that before he chooses."
         }
       ]
@@ -502,21 +534,25 @@
           {
             "option": "Acromion at the top of the scapula",
             "error": "Checks the shoulder because the film is of the shoulder",
+            "category": "location",
             "why": "The acromion is whole, and his pain is at the other end of the clavicle."
           },
           {
             "option": "Coracoid process of the scapula",
             "error": "Mistakes a normal bump for a fragment",
+            "category": "location",
             "why": "The coracoid is seen end-on here, but it is whole."
           },
           {
             "option": "Distal third of the clavicle near the acromion",
             "error": "Stops at the easiest part of the bone to see",
+            "category": "location",
             "why": "The outer end is clear of the ribs, and it is whole."
           },
           {
             "option": "Middle third of the clavicle at the midshaft",
             "error": "Follows the most common site",
+            "category": "reflex",
             "why": "The midshaft is whole. The break is further in, where the ribs overlap it."
           }
         ]
@@ -537,21 +573,25 @@
           {
             "option": "Allman group I",
             "error": "Follows the most common group",
+            "category": "reflex",
             "why": "Group I is the middle third. This break is close to the sternum."
           },
           {
             "option": "Allman group II, Neer type I",
             "error": "Counts from the wrong end",
+            "category": "system",
             "why": "Neer type I is a stable distal fracture, by the acromion."
           },
           {
             "option": "Allman group II, Neer type II",
             "error": "Lets displacement choose the type",
+            "category": "system",
             "why": "Neer type II is also displaced, but it is at the distal end."
           },
           {
             "option": "Allman group II, Neer type III",
             "error": "Sees III and stops reading",
+            "category": "system",
             "why": "Neer type III is a distal fracture that enters the acromioclavicular joint."
           }
         ]
@@ -572,21 +612,25 @@
           {
             "option": "Closed reduction attempted in the emergency department",
             "error": "Acts before looking",
+            "category": "workup",
             "why": "A blind pull could move a fragment toward the vessels. Image first, with surgeons ready."
           },
           {
             "option": "Operative exploration tonight without further imaging",
             "error": "Skips the map because the skin looks bad",
+            "category": "workup",
             "why": "He is stable, so there is time for the CT that tells the surgeon what lies behind the bone."
           },
           {
             "option": "Repeat radiographs with discharge if they look unchanged",
             "error": "Asks the same film a second time",
+            "category": "workup",
             "why": "More plain films still show this end poorly. CT answers the question."
           },
           {
             "option": "Sling immobilization with routine clinic follow-up",
             "error": "Applies the midshaft answer",
+            "category": "fit",
             "why": "A sling may be the final treatment, but threatened skin and a high-energy crash need CT first."
           }
         ]
@@ -680,21 +724,25 @@
         {
           "option": "Closed reduction here to relieve the skin before transfer",
           "error": "Acts before looking, far from help",
+          "category": "fit",
           "why": "If a vessel tears during the pull, there is no surgeon here to control it."
         },
         {
           "option": "Overnight observation here with a repeat film at dawn",
           "error": "Trusts the normal vital signs",
+          "category": "timing",
           "why": "A second plain film cannot show the direction either, and the skin stays under pressure all night."
         },
         {
           "option": "Routine referral for an outpatient CT next week",
           "error": "Orders the right test at the wrong speed",
+          "category": "timing",
           "why": "Threatened skin after a high-energy crash cannot wait for a clinic slot."
         },
         {
           "option": "Sling immobilization here with plate fixation if it fails",
           "error": "Applies the midshaft answer",
+          "category": "fit",
           "why": "This is the medial third. The danger is what lies behind it, not a slow union."
         }
       ]

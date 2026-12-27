@@ -36,21 +36,25 @@
           {
             "option": "Carpal scaphoid across its waist",
             "error": "Expects the adult injury",
+            "category": "reflex",
             "why": "A fall on the hand breaks the scaphoid more often in older patients. Here its outline is whole."
           },
           {
             "option": "Distal radial epiphysis and joint surface",
             "error": "Reads the shifted piece as the broken piece",
+            "category": "location",
             "why": "The epiphysis has moved, but it moved in one piece. No line runs through it to the joint."
           },
           {
             "option": "Distal radial metaphysis above the physis",
             "error": "Sees the metaphyseal chip and stops there",
+            "category": "location",
             "why": "The chip is only the exit. The rest of the break runs along the growth plate."
           },
           {
             "option": "Radial shaft above the metaphysis",
             "error": "Reads the break too far up the arm",
+            "category": "location",
             "why": "The shaft is whole on both views."
           }
         ]
@@ -71,21 +75,25 @@
           {
             "option": "Salter-Harris I",
             "error": "Misses the metaphyseal corner",
+            "category": "pattern",
             "why": "Type I stays in the growth plate. The dorsal chip on the lateral view rules it out."
           },
           {
             "option": "Salter-Harris III",
             "error": "Turns the line toward the joint",
+            "category": "pattern",
             "why": "Type III leaves through the epiphysis. Here the epiphysis is whole."
           },
           {
             "option": "Salter-Harris IV",
             "error": "Takes any metaphyseal piece as type IV",
+            "category": "system",
             "why": "Type IV crosses the epiphysis as well as the metaphysis. This break spares the epiphysis."
           },
           {
             "option": "Salter-Harris V",
             "error": "Reads a displaced fracture as a crush",
+            "category": "pattern",
             "why": "Type V is a crushed growth plate, usually recognized later. This one slid, and the break is plain to see."
           }
         ]
@@ -106,21 +114,25 @@
           {
             "option": "Closed reduction in 2 weeks, once the swelling settles",
             "error": "Waits as if this were an adult bone",
+            "category": "timing",
             "why": "From 5 days on, closed reduction is not advised, because it can injure the growth plate."
           },
           {
             "option": "Discharge in a removable splint without follow-up",
             "error": "Trusts remodeling to do everything",
+            "category": "undertreatment",
             "why": "The epiphysis has shifted and needs reduction. These also slip again fairly often, so he needs an early film."
           },
           {
             "option": "Open reduction with transphyseal threaded screws",
             "error": "Applies the treatment for a joint fracture",
+            "category": "fit",
             "why": "The joint is spared, and type II is usually treated closed. Threads across the plate add risk to growth."
           },
           {
             "option": "Repeated closed reductions until the film looks perfect",
             "error": "Chases a perfect film",
+            "category": "overtreatment",
             "why": "Several attempts are a known risk factor for growth arrest. At 9, small leftover tilt can remodel."
           }
         ]
@@ -214,21 +226,25 @@
         {
           "option": "Cast here as it lies, without growth follow-up",
           "error": "Trusts remodeling to do everything",
+          "category": "undertreatment",
           "why": "The epiphysis is displaced, and a growth problem shows up months later, when nobody is looking."
         },
         {
           "option": "Closed reduction here tonight without anesthesia",
           "error": "Puts speed ahead of gentleness",
+          "category": "timing",
           "why": "A pull on a frightened, awake child is rough. If it fails, the next team is on a second attempt."
         },
         {
           "option": "Emergency ambulance tonight to save the growth plate",
           "error": "Treats distance as urgency",
+          "category": "timing",
           "why": "A pink hand with normal feeling can wait for morning. A cold or numb hand could not."
         },
         {
           "option": "Splint for 2 weeks, with reduction after the swelling settles",
           "error": "Turns a short delay into a long one",
+          "category": "timing",
           "why": "From 5 days on, closed reduction is not advised. Tomorrow is fine, and 2 weeks is not."
         }
       ]
@@ -278,21 +294,25 @@
           {
             "option": "Distal fibular physis",
             "error": "Takes an open growth plate for a fracture",
+            "category": "location",
             "why": "The dark line across the fibula is her normal growth plate, and her pain is in front of it."
           },
           {
             "option": "Distal tibial metaphysis",
             "error": "Looks above the growth plate",
+            "category": "location",
             "why": "The metaphysis is whole, and the CT shows no line in it."
           },
           {
             "option": "Medial malleolus of the tibia",
             "error": "Checks the wrong side of the joint",
+            "category": "location",
             "why": "The medial malleolus is whole. The break and her tenderness are on the outer side."
           },
           {
             "option": "Talar dome",
             "error": "Blames the bone under the step",
+            "category": "location",
             "why": "The step is in the tibial side of the joint. The talus is whole."
           }
         ]
@@ -313,21 +333,25 @@
           {
             "option": "Distal tibial fracture, Salter-Harris II",
             "error": "Expects the most common type",
+            "category": "reflex",
             "why": "Type II leaves through the metaphysis, which is whole on CT."
           },
           {
             "option": "Distal tibial separation, Salter-Harris I",
             "error": "Sees the growth plate and misses the joint",
+            "category": "pattern",
             "why": "Type I stays in the growth plate. This break goes on into the joint."
           },
           {
             "option": "Medial malleolar fracture, Salter-Harris III",
             "error": "Right type, wrong corner",
+            "category": "location",
             "why": "This pattern can also be type III, but it is on the inner side of the ankle."
           },
           {
             "option": "Triplane fracture, Salter-Harris IV",
             "error": "Confuses the two teenage ankle fractures",
+            "category": "system",
             "why": "A triplane also has a line in the metaphysis. The CT shows none."
           }
         ]
@@ -348,21 +372,25 @@
           {
             "option": "Casting with acceptance of the joint step",
             "error": "Treats it like a nondisplaced Tillaux",
+            "category": "fit",
             "why": "A cast suits a step under about 2 mm. Hers is 3 mm."
           },
           {
             "option": "Delayed fixation once the growth plate closes",
             "error": "Protects growth and forgets the joint",
+            "category": "timing",
             "why": "Little growth is left, and by then the joint would have healed with the step in it."
           },
           {
             "option": "Repeated closed reduction until the step improves",
             "error": "Keeps pulling instead of fixing",
+            "category": "fit",
             "why": "One closed attempt can be reasonable. Repeated pulls add injury, and the fragment still needs to be held."
           },
           {
             "option": "Walking boot with weight-bearing as tolerated",
             "error": "Treats it as a sprain",
+            "category": "undertreatment",
             "why": "Weight on a displaced joint fragment can move it further."
           }
         ]
@@ -449,21 +477,25 @@
         {
           "option": "Below-knee cast here for 6 weeks without CT",
           "error": "Assumes the step is small",
+          "category": "workup",
           "why": "If the step is over about 2 mm, she heals with an uneven joint."
         },
         {
           "option": "Emergency transfer tonight for fixation within hours",
           "error": "Treats a joint fracture as a limb emergency",
+          "category": "timing",
           "why": "Closed skin, a good pulse, and normal feeling give her days, not hours."
         },
         {
           "option": "Repeat radiographs here in 2 weeks",
           "error": "Asks the same film a second time",
+          "category": "workup",
           "why": "Plain films miss steps that CT finds, and 2 weeks of healing makes the fragment harder to move."
         },
         {
           "option": "Walking boot here until the growth plate closes",
           "error": "Thinks the growth plate is the main worry",
+          "category": "undertreatment",
           "why": "Little growth is left. The joint surface is what needs protecting, and walking loads it."
         }
       ]
@@ -508,21 +540,25 @@
           {
             "option": "Base of the fifth metatarsal or its growth plate",
             "error": "Forgets that the foot was examined",
+            "category": "location",
             "why": "This also follows an inward roll, but his foot is nontender."
           },
           {
             "option": "Medial ligaments or distal tibial physis",
             "error": "Picks the wrong side of the ankle",
+            "category": "location",
             "why": "His inner ankle is nontender, and the swelling is on the outer side."
           },
           {
             "option": "Proximal fibula or fibular neck",
             "error": "Looks for a high fibular fracture",
+            "category": "location",
             "why": "Checking the upper fibula is a good habit. His is nontender."
           },
           {
             "option": "Syndesmotic ligaments or lateral tibial epiphysis",
             "error": "Suspects a Tillaux at the wrong age",
+            "category": "location",
             "why": "That is an outward twist in a young teenager, with tenderness at the front of the tibia."
           }
         ]
@@ -543,21 +579,25 @@
           {
             "option": "Definite Salter-Harris I fracture",
             "error": "Lets one tender spot make the diagnosis",
+            "category": "system",
             "why": "MRI found a type I in about 3% of children like him, so it is possible but unlikely."
           },
           {
             "option": "Juvenile Tillaux, Salter-Harris III",
             "error": "Names a teenage tibial fracture",
+            "category": "location",
             "why": "A Tillaux is at the front outer tibia, near the end of growth."
           },
           {
             "option": "Salter-Harris II with metaphyseal fragment",
             "error": "Diagnoses a fragment that is not there",
+            "category": "pattern",
             "why": "The films show no fracture line and no fragment."
           },
           {
             "option": "Triplane fracture, Salter-Harris IV",
             "error": "Names a teenage tibial fracture",
+            "category": "location",
             "why": "A triplane breaks the tibia near the end of growth. His tibia is nontender, and the films show no line."
           }
         ]
@@ -578,21 +618,25 @@
           {
             "option": "Below-knee cast, non-weight-bearing, recheck in 1 week",
             "error": "Treats a presumed type I as a definite one",
+            "category": "overtreatment",
             "why": "Some guidelines still advise this, but in a trial of low-risk ankle fractures, children did better in a brace."
           },
           {
             "option": "Discharge without support or return precautions",
             "error": "Hears sprain and stops there",
+            "category": "undertreatment",
             "why": "He needs support for pain, and a plan if he does not improve."
           },
           {
             "option": "MRI of the ankle before discharge",
             "error": "Orders a test to settle the name",
+            "category": "workup",
             "why": "Children with a type I on MRI recovered about as well in the same brace."
           },
           {
             "option": "Stress radiographs to look for physeal widening",
             "error": "Hurts him to prove a point",
+            "category": "workup",
             "why": "Forcing the ankle is painful, and a positive film would lead to the same brace."
           }
         ]
@@ -691,21 +735,25 @@
         {
           "option": "Below-knee cast here, without walking, until a film is arranged",
           "error": "Treats a missing film as a fracture",
+          "category": "overtreatment",
           "why": "A cast is more burden than a sprain or a type I needs, and children did better in a brace."
         },
         {
           "option": "Discharge home without support or a return plan",
           "error": "Mistakes low risk for no risk",
+          "category": "undertreatment",
           "why": "MRI does find other injuries in some of these children, so he needs a way back."
         },
         {
           "option": "Referral to the children's hospital for MRI",
           "error": "Orders a test to settle the name",
+          "category": "workup",
           "why": "It would cost far more travel and most likely lead to the same support."
         },
         {
           "option": "Same-day trip to the district hospital for a film",
           "error": "Thinks every growth plate needs a film",
+          "category": "workup",
           "why": "His exam is low risk. A film would cost a day of work and not change the treatment."
         }
       ]

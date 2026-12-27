@@ -2,6 +2,7 @@
 // only readProgress/writeProgress touch the browser.
 
 import { APP_NAME } from "./brand";
+import { ERROR_CATEGORIES, type ErrorCount } from "./errors";
 import { deriveStandardTrack } from "./field";
 import type { CaseProgress, ConceptProgress, FieldProgress, Progress } from "./types";
 
@@ -55,6 +56,16 @@ function migrateConcept(raw: unknown): ConceptProgress | null {
   };
 }
 
+function migrateErrors(raw: unknown): Progress["errors"] {
+  if (!raw || typeof raw !== "object") return undefined;
+  const out: NonNullable<Progress["errors"]> = {};
+  for (const category of ERROR_CATEGORIES) {
+    const { seen, picked } = ((raw as Record<string, unknown>)[category] ?? {}) as Partial<ErrorCount>;
+    if (typeof seen === "number" && typeof picked === "number" && picked >= 0 && seen >= picked) out[category] = { seen, picked };
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
 /** Bring any stored shape up to the current version. Unknown or corrupt data becomes empty progress. */
 export function migrate(raw: unknown): Progress {
   const base = emptyProgress();
@@ -104,6 +115,8 @@ export function migrate(raw: unknown): Progress {
     }
     if (Object.keys(w).length > 0) base.walkthroughs = w;
   }
+  const errors = migrateErrors(r.errors);
+  if (errors) base.errors = errors;
   if (r.settings && typeof r.settings === "object") base.settings = r.settings as Record<string, unknown>;
   return base;
 }

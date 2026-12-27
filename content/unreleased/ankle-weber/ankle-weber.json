@@ -43,21 +43,25 @@
           {
             "option": "Fifth metatarsal base",
             "error": "Looks at the foot instead of the ankle",
+            "category": "location",
             "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
           },
           {
             "option": "Medial malleolus",
             "error": "Skips the exam",
+            "category": "location",
             "why": "The inner ankle is nontender, so it is checked second."
           },
           {
             "option": "Proximal fibula",
             "error": "Applies the whole-fibula rule without the exam",
+            "category": "location",
             "why": "It was pressed and does not hurt. Pressing it is right, but it is not where she points."
           },
           {
             "option": "Syndesmosis",
             "error": "Treats every twist as a high sprain",
+            "category": "reflex",
             "why": "The squeeze test does not hurt the ankle, so this is less likely."
           }
         ]
@@ -78,21 +82,25 @@
           {
             "option": "Maisonneuve injury",
             "error": "Expects a high fracture",
+            "category": "reflex",
             "why": "That is a proximal fibula fracture with a torn syndesmosis. Her proximal fibula is nontender and the medial side is quiet."
           },
           {
             "option": "Weber B",
             "error": "Misjudges the level",
+            "category": "location",
             "why": "Weber B starts at the level of the syndesmosis. This line is lower."
           },
           {
             "option": "Weber C",
             "error": "Reverses the letters",
+            "category": "system",
             "why": "Weber C is above the syndesmosis. The letters climb from A to C."
           },
           {
             "option": "No fracture visible",
             "error": "Stops before the tip",
+            "category": "pattern",
             "why": "Follow the outer edge of the fibula down to its tip. The line crosses it."
           }
         ]
@@ -113,21 +121,25 @@
           {
             "option": "MRI of the lateral ligaments",
             "error": "Images what will not change care",
+            "category": "workup",
             "why": "The mortise is stable and the plan is the same whatever the ligaments show."
           },
           {
             "option": "Non-weight-bearing cast for 12 weeks",
             "error": "Overprotects a stable fracture",
+            "category": "overtreatment",
             "why": "Long casting adds stiffness without adding stability."
           },
           {
             "option": "Open reduction and internal fixation of the fibula",
             "error": "Treats every fracture as unstable",
+            "category": "overtreatment",
             "why": "Fixation is for an unstable or displaced ankle. Nothing here suggests that."
           },
           {
             "option": "Syndesmotic screw fixation",
             "error": "Confuses the level",
+            "category": "fit",
             "why": "The syndesmosis sits above this fracture and the squeeze test does not hurt."
           }
         ]
@@ -245,21 +257,25 @@
         {
           "option": "No: a strong pulse makes a serious injury unlikely",
           "error": "Mixes up two questions",
+          "category": "workup",
           "why": "A pulse tells you the foot has blood flow. It says nothing about the bone."
         },
         {
           "option": "No: she can bear weight, so the Ottawa rule is negative",
           "error": "Uses half of the rule",
+          "category": "workup",
           "why": "Walking clears her if she is also nontender. One positive item is enough."
         },
         {
           "option": "No: swelling without deformity rules out a fracture",
           "error": "Waits for deformity",
+          "category": "workup",
           "why": "Swelling and deformity are not part of the rule. Stable fractures keep their shape."
         },
         {
           "option": "No: treat it as a sprain, with a film if pain lasts 2 weeks",
           "error": "Delays on a positive rule",
+          "category": "timing",
           "why": "She could walk for 2 weeks on a fracture nobody has seen."
         }
       ]
@@ -315,21 +331,25 @@
           {
             "option": "Fifth metatarsal base",
             "error": "Looks at the foot instead of the ankle",
+            "category": "location",
             "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
           },
           {
             "option": "Medial malleolus",
             "error": "Skips the exam",
+            "category": "location",
             "why": "The inner ankle is nontender, so it is checked second."
           },
           {
             "option": "Proximal fibula",
             "error": "Applies the whole-fibula rule without the exam",
+            "category": "location",
             "why": "It was pressed and does not hurt, so it is not the first place to look."
           },
           {
             "option": "Syndesmosis",
             "error": "Takes the pop as a high sprain",
+            "category": "location",
             "why": "A pop is common with any ligament tear. The squeeze and external rotation tests are painless."
           }
         ]
@@ -350,21 +370,25 @@
           {
             "option": "Maisonneuve injury",
             "error": "Fears the missed high fracture",
+            "category": "reflex",
             "why": "The ankle would show a widened medial or syndesmotic space, and his proximal fibula would be tender. Neither is present."
           },
           {
             "option": "Weber A",
             "error": "Lets the bruise read the film",
+            "category": "pattern",
             "why": "This would show a line across the fibula below the joint. The tip is smooth here."
           },
           {
             "option": "Weber B",
             "error": "Reads an overlap line as a fracture",
+            "category": "pattern",
             "why": "The tibia and fibula overlap at the syndesmosis. A fracture line would also break the outer edge of the bone."
           },
           {
             "option": "Weber C",
             "error": "Reads the shaft without tracing it",
+            "category": "pattern",
             "why": "The fibula above the syndesmosis has smooth edges on both views."
           }
         ]
@@ -385,21 +409,25 @@
           {
             "option": "Below-knee cast for 6 weeks",
             "error": "Treats a sprain as a fracture",
+            "category": "overtreatment",
             "why": "A short rest of up to about 10 days can help a severe sprain. Six weeks brings stiffness without better function."
           },
           {
             "option": "MRI of the lateral ligaments",
             "error": "Images what will not change care",
+            "category": "workup",
             "why": "A torn lateral ligament is still treated with a brace and exercise first."
           },
           {
             "option": "Open repair of the lateral ligaments",
             "error": "Operates too early",
+            "category": "timing",
             "why": "Surgery is kept for ankles that stay unstable after thorough exercise treatment."
           },
           {
             "option": "Weight-bearing CT of both ankles",
             "error": "Scans a cleared syndesmosis",
+            "category": "workup",
             "why": "The squeeze and external rotation tests are painless, so there is little to look for."
           }
         ]
@@ -478,21 +506,25 @@
         {
           "option": "Compare both ankles with a drawer test today",
           "error": "Examines too early",
+          "category": "timing",
           "why": "Pain and swelling in the first 48 hours make the test less accurate, above all for less experienced examiners."
         },
         {
           "option": "Immobilize the ankle in plaster until it can be tested",
           "error": "Rests a stable ankle",
+          "category": "overtreatment",
           "why": "Walking in a brace is safe and speeds recovery. Plaster also costs him work."
         },
         {
           "option": "Send him back to the hospital for an MRI this week",
           "error": "Pays for a scan that changes nothing",
+          "category": "workup",
           "why": "The first treatment is the same with or without a complete tear."
         },
         {
           "option": "Tell him that a pop confirms a complete tear",
           "error": "Trusts one symptom",
+          "category": "workup",
           "why": "A pop does not grade the ligament. The delayed exam does it better."
         }
       ],
@@ -571,21 +603,25 @@
           {
             "option": "Distal fibula",
             "error": "Goes to the usual site",
+            "category": "reflex",
             "why": "Most ankle twists hurt on the outside, but hers does not. The lateral malleolus is nontender."
           },
           {
             "option": "Fifth metatarsal base",
             "error": "Looks at the foot instead of the ankle",
+            "category": "location",
             "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
           },
           {
             "option": "Proximal fibula",
             "error": "Applies the whole-fibula rule without the exam",
+            "category": "location",
             "why": "It was pressed and does not hurt."
           },
           {
             "option": "Syndesmosis",
             "error": "Treats every twist as a high sprain",
+            "category": "reflex",
             "why": "The heat and swelling center on the inner ankle."
           }
         ]
@@ -606,21 +642,25 @@
           {
             "option": "Maisonneuve injury",
             "error": "Lets the medial swelling read the film",
+            "category": "pattern",
             "why": "The medial space would be widened. It is even here, and the proximal fibula is nontender."
           },
           {
             "option": "Weber A",
             "error": "Reads the tip as broken",
+            "category": "pattern",
             "why": "The tip of the fibula is smooth, and it is nontender."
           },
           {
             "option": "Weber B",
             "error": "Reads an overlap line as a fracture",
+            "category": "pattern",
             "why": "The tibia overlaps the fibula on this view. The outer edge of the fibula stays unbroken."
           },
           {
             "option": "Weber C",
             "error": "Reads the shaft without tracing it",
+            "category": "pattern",
             "why": "The fibula above the syndesmosis is smooth as far as the film shows."
           }
         ]
@@ -641,21 +681,25 @@
           {
             "option": "Ankle brace with early walking exercises",
             "error": "Calls it a sprain",
+            "category": "undertreatment",
             "why": "Walking on an active Charcot joint can lead to fracture, collapse and ulcers. Little pain is a warning here, not comfort."
           },
           {
             "option": "CRP level to decide on treatment",
             "error": "Looks for a blood test",
+            "category": "workup",
             "why": "The guideline advises against CRP, ESR or white cell count to confirm or rule out Charcot disease."
           },
           {
             "option": "Oral antibiotics with a recheck in 1 week",
             "error": "Calls it cellulitis",
+            "category": "fit",
             "why": "She has no fever, ulcer or skin break, and the redness fades when the leg is raised."
           },
           {
             "option": "Repeat radiographs in 3 weeks in her regular shoes",
             "error": "Waits for the film to turn",
+            "category": "timing",
             "why": "By the time it shows on a film, the joint may already have collapsed."
           }
         ]
@@ -723,21 +767,25 @@
         {
           "option": "Compression stocking with usual work until the scan",
           "error": "Treats the swelling",
+          "category": "undertreatment",
           "why": "Standing work loads the joint while the bone is weakest."
         },
         {
           "option": "Daily skin checks in a postoperative shoe until the scan",
           "error": "Offloads below the ankle",
+          "category": "undertreatment",
           "why": "The guideline advises against devices below the ankle, because they do not hold the joint still enough."
         },
         {
           "option": "Plaster later, if the ESR comes back raised",
           "error": "Looks for a blood test",
+          "category": "workup",
           "why": "ESR neither confirms nor rules out Charcot disease."
         },
         {
           "option": "Weekly films, with plaster once a fracture shows",
           "error": "Waits for the film to turn",
+          "category": "timing",
           "why": "A fracture on the film is the damage that early plaster tries to prevent."
         }
       ],
@@ -803,21 +851,25 @@
           {
             "option": "Fifth metatarsal base",
             "error": "Looks at the foot instead of the ankle",
+            "category": "location",
             "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
           },
           {
             "option": "Medial malleolus",
             "error": "Follows the bruise",
+            "category": "location",
             "why": "The bruise matters for stability, but the greatest tenderness is on the outer side."
           },
           {
             "option": "Proximal fibula",
             "error": "Applies the whole-fibula rule without the exam",
+            "category": "location",
             "why": "Pressing it was right. It does not hurt."
           },
           {
             "option": "Syndesmosis",
             "error": "Names the neighbor",
+            "category": "location",
             "why": "It lies beside the tender bone. Trace the bone first, then judge the space."
           }
         ]
@@ -838,21 +890,25 @@
           {
             "option": "Maisonneuve injury",
             "error": "Expects a high fracture",
+            "category": "reflex",
             "why": "That breaks near the knee and leaves the distal fibula whole. Here the break is at the ankle."
           },
           {
             "option": "Weber A",
             "error": "Misjudges the level",
+            "category": "location",
             "why": "Weber A lies below the syndesmosis and tends to run straight across."
           },
           {
             "option": "Weber C",
             "error": "Follows the line too high",
+            "category": "location",
             "why": "Judge the level where the fracture starts at the joint, not where its tip ends."
           },
           {
             "option": "No fracture visible",
             "error": "Misses a nearly aligned fracture",
+            "category": "pattern",
             "why": "Trace the outer edge of the fibula. It steps at the level of the joint."
           }
         ]
@@ -873,21 +929,25 @@
           {
             "option": "Discharge in a boot without repeat imaging",
             "error": "Assumes stability",
+            "category": "workup",
             "why": "If the deltoid is torn, the talus can shift and wear out the joint."
           },
           {
             "option": "Non-weight-bearing cast for 12 weeks",
             "error": "Overtreats before testing",
+            "category": "overtreatment",
             "why": "A trial of stable Weber B fractures found 3 weeks of support no worse than 6 weeks in a cast."
           },
           {
             "option": "Open reduction and internal fixation of the fibula",
             "error": "Assumes instability",
+            "category": "workup",
             "why": "Fixation is for a shifted talus or proven instability, not for the letter B."
           },
           {
             "option": "Syndesmotic screw fixation",
             "error": "Treats a finding that is not there",
+            "category": "overtreatment",
             "why": "A screw needs a syndesmosis that has been shown to open."
           }
         ]
@@ -984,21 +1044,25 @@
           {
             "option": "Distal fibula",
             "error": "Goes to the usual site",
+            "category": "reflex",
             "why": "The lateral malleolus is nontender. The pain is between the two bones, above it."
           },
           {
             "option": "Fifth metatarsal base",
             "error": "Looks at the foot instead of the ankle",
+            "category": "location",
             "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
           },
           {
             "option": "Medial malleolus",
             "error": "Follows the outward twist",
+            "category": "location",
             "why": "That twist can hurt the inner side, but hers is nontender."
           },
           {
             "option": "Proximal fibula",
             "error": "Stops at the squeeze test",
+            "category": "location",
             "why": "The squeeze hurt at the ankle, not at the calf. The proximal fibula was pressed and does not hurt."
           }
         ]
@@ -1019,21 +1083,25 @@
           {
             "option": "Maisonneuve injury",
             "error": "Right worry, wrong finding",
+            "category": "pattern",
             "why": "It shares the torn syndesmosis, but it needs a proximal fibula fracture. Hers is nontender."
           },
           {
             "option": "Weber A",
             "error": "Reads the uneven tip as broken",
+            "category": "pattern",
             "why": "The texture at the fibula tip has no line that crosses the edge."
           },
           {
             "option": "Weber B",
             "error": "Reads an overlap line as a fracture",
+            "category": "pattern",
             "why": "The line where the tibia crosses the fibula does not break the edge of either bone."
           },
           {
             "option": "Weber C",
             "error": "Lets the exam read the film",
+            "category": "pattern",
             "why": "A torn syndesmosis makes you look for a break above it. The visible fibula shows none."
           }
         ]
@@ -1054,21 +1122,25 @@
           {
             "option": "Brace with return to play in 1 week",
             "error": "Treats it as a common sprain",
+            "category": "undertreatment",
             "why": "High sprains recover more slowly, and a missed unstable one can wear out the joint."
           },
           {
             "option": "Reconstruction of the lateral ligaments",
             "error": "Picks the wrong ligament",
+            "category": "fit",
             "why": "She is tender above the joint, not over the lateral ligaments."
           },
           {
             "option": "Syndesmotic screw fixation this week",
             "error": "Operates before proving instability",
+            "category": "workup",
             "why": "The spaces are even at rest. Fixation needs instability on imaging, under stress or at arthroscopy."
           },
           {
             "option": "Walking cast for 6 weeks without any further imaging",
             "error": "Hides the question",
+            "category": "workup",
             "why": "A cast without a diagnosis can miss an unstable joint that needs surgery."
           }
         ]
@@ -1198,21 +1270,25 @@
           {
             "option": "Distal fibula",
             "error": "Goes to the usual site",
+            "category": "reflex",
             "why": "The lateral malleolus is less tender than the swelling suggests. That mismatch should send you up the leg."
           },
           {
             "option": "Fifth metatarsal base",
             "error": "Looks at the foot instead of the ankle",
+            "category": "location",
             "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
           },
           {
             "option": "Medial malleolus",
             "error": "Stops at the first painful spot",
+            "category": "location",
             "why": "The inner ankle matters, but it is already on every ankle view. The upper leg is the part that gets missed."
           },
           {
             "option": "Syndesmosis",
             "error": "Stops at the squeeze test",
+            "category": "location",
             "why": "The squeeze points here too, but it does not explain sharp pain just below the knee."
           }
         ]
@@ -1233,21 +1309,25 @@
           {
             "option": "Weber A",
             "error": "Looks for the common pattern",
+            "category": "reflex",
             "why": "The fibula is whole below the syndesmosis."
           },
           {
             "option": "Weber B",
             "error": "Looks for the common pattern",
+            "category": "reflex",
             "why": "The fibula is whole at the level of the joint."
           },
           {
             "option": "Weber C",
             "error": "Close, but stops at the ankle",
+            "category": "location",
             "why": "It behaves like a Weber C. The name Maisonneuve marks a break in the upper fibula with ankle ligament injury."
           },
           {
             "option": "No fracture visible",
             "error": "Reads the ankle views alone",
+            "category": "pattern",
             "why": "The ankle bones look whole, but the medial space is wide. That should send you to the full-length view."
           }
         ]
@@ -1268,21 +1348,25 @@
           {
             "option": "Isolated fixation of the proximal fibula",
             "error": "Fixes the bone, not the joint",
+            "category": "fit",
             "why": "The upper fibula tends to heal by itself. The ankle would stay loose."
           },
           {
             "option": "Knee brace with early walking",
             "error": "Treats the wrong joint",
+            "category": "fit",
             "why": "The knee is stable. The problem is at the ankle."
           },
           {
             "option": "Non-weight-bearing cast with routine follow-up",
             "error": "Trusts a cast to hold it",
+            "category": "undertreatment",
             "why": "A cast does not reliably hold a shifted talus in place."
           },
           {
             "option": "Walking boot with weight-bearing as tolerated",
             "error": "Treats it as a sprain",
+            "category": "undertreatment",
             "why": "Walking on a shifted talus wears out the joint."
           }
         ]

@@ -19,7 +19,7 @@ const packs: PackFile[] = readdirSync(CASES_DIR)
 
 const question = (kind: string, prompt: string, options: string[], correctIndex: number) => ({
   kind, prompt, options, correctIndex, explanation: "Because.",
-  distractors: options.filter((_, i) => i !== correctIndex).map((option) => ({ option, error: "Misreads the level", why: "The level does not fit." })),
+  distractors: options.filter((_, i) => i !== correctIndex).map((option) => ({ option, error: "Misreads the level", category: kind === "decide" ? "fit" : "location", why: "The level does not fit." })),
 });
 
 function fixture(id = "new-1"): any {
@@ -80,6 +80,8 @@ const BREAKS: [Step2Rule, string, (c: any) => void][] = [
   ["all-none-of-above", "none of the above", (c) => setOption(c, 2, 0, "None of the above")],
   ["distractor-rationale", "missing", (c) => delete c.questions[2].distractors],
   ["distractor-rationale", "blank why", (c) => (c.questions[2].distractors[0].why = " ")],
+  ["error-category", "missing", (c) => delete c.questions[2].distractors[0].category],
+  ["error-category", "a film mistake on a plan question", (c) => (c.questions[2].distractors[0].category = "location")],
   ["distractor-rationale", "names no real option", (c) => (c.questions[2].distractors[0].option = "Brace")],
   ["key-info", "missing", (c) => delete c.keyInfo],
   ["key-info", "not in the history", (c) => (c.keyInfo = ["proximal fibula pain"])],
@@ -132,7 +134,7 @@ describe("Step 2 rules", () => {
       c.questions[0].prompt = MIXED_LOCATE_PROMPT;
       c.questions[1].prompt = MIXED_CLASSIFY_PROMPT;
       ["Maisonneuve", "Weber A", "Weber B", "Weber C", NO_FRACTURE].forEach((o, i) => setOption(c, 1, i, o));
-      c.questions[1].distractors = c.questions[1].options.filter((_: string, i: number) => i !== 3).map((option: string) => ({ option, error: "e", why: "w" }));
+      c.questions[1].distractors = c.questions[1].options.filter((_: string, i: number) => i !== 3).map((option: string) => ({ option, error: "e", category: "pattern", why: "w" }));
     })]).filter((f) => f.rule !== "longest-option")).toEqual([]));
 
   it("vitals are asked for only on a trauma tag", () =>

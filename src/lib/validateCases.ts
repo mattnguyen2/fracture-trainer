@@ -3,6 +3,7 @@
 
 import Ajv from "ajv";
 import { isPlaceholderAttribution, type AttributionRow } from "./attribution";
+import { FILM_ERRORS, PLAN_ERRORS, type ErrorCategory } from "./errors";
 import type { Case, Question } from "./types";
 import { filmsFor, shippedAttributionIds } from "./films";
 import { cosmeticReasons, variantStrings } from "./field";
@@ -295,6 +296,7 @@ export interface DistractorNote {
   option: string;
   /** The mistake that leads here. */
   error: string;
+  category: ErrorCategory;
   why: string;
 }
 
@@ -320,7 +322,7 @@ function step2Schema(base: object): object {
     type: "array",
     items: {
       type: "object", additionalProperties: false, required: ["option", "error", "why"],
-      properties: { option: text, error: text, why: text },
+      properties: { option: text, error: text, category: text, why: text },
     },
   };
   const { question, case: c, fieldVariant } = s.definitions;
@@ -357,7 +359,7 @@ export const LEAD_INS: readonly string[] = [
 export const STEP2_RULES = {
   opener: "fail", timeline: "fail", setting: "fail", vitals: "fail",
   "lead-in-approved": "fail", "lead-in-question-mark": "fail", "lead-in-single-task": "fail", "negative-stem": "fail",
-  "five-options": "fail", absolutes: "fail", "all-none-of-above": "fail", "distractor-rationale": "fail",
+  "five-options": "fail", absolutes: "fail", "all-none-of-above": "fail", "distractor-rationale": "fail", "error-category": "fail",
   "key-info": "fail", "attending-tip": "fail", "attending-tip-length": "fail", "em-dash": "fail",
   "stem-length": "warn", neurovascular: "warn", homogeneity: "warn", "longest-option": "warn", "key-longest-share": "warn",
   "vague-frequency": "warn", "option-order": "warn", "cue-word": "warn", "double-option": "warn", demographics: "warn",
@@ -494,6 +496,8 @@ export function step2Findings(name: string, pack: Case[]): Step2Finding[] {
       }
       for (const d of q.distractors ?? []) {
         if (!wrong.includes(d.option)) add("distractor-rationale", `${q.kind} distractors entry "${d.option}" is not a wrong option`);
+        const allowed: readonly string[] = q.kind === "locate" || q.kind === "classify" ? FILM_ERRORS : PLAN_ERRORS;
+        if (!allowed.includes(d.category)) add("error-category", `${q.kind} option "${d.option}" needs one of: ${allowed.join(", ")}`);
       }
 
       const lengths = q.options.map((o) => o.length);

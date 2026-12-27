@@ -36,21 +36,25 @@
           {
             "option": "Acetabulum",
             "error": "Blames the socket for groin pain",
+            "category": "location",
             "why": "Groin pain fits any hip fracture. The socket outline is smooth and whole here."
           },
           {
             "option": "Midshaft femur",
             "error": "Reads too far down the bone",
+            "category": "location",
             "why": "The break is between the trochanters. The shaft below it is whole."
           },
           {
             "option": "Subcapital femoral neck",
             "error": "Follows the other common hip fracture",
+            "category": "reflex",
             "why": "A subcapital break sits just below the head. Here the head and neck are one piece."
           },
           {
             "option": "Superior pubic ramus",
             "error": "Expects a low-energy pelvic fracture",
+            "category": "reflex",
             "why": "A ramus fracture also causes groin pain after a fall, but it would not shorten and rotate the leg."
           }
         ]
@@ -71,21 +75,25 @@
           {
             "option": "AO/OTA 31-A2, unstable multifragmentary",
             "error": "Upgrades any trochanteric fracture to unstable",
+            "category": "pattern",
             "why": "A2 has several fragments and a thin lateral wall. This wall looks thick."
           },
           {
             "option": "AO/OTA 31-A3, reverse oblique",
             "error": "Misreads the direction of the line",
+            "category": "pattern",
             "why": "A3 breaks through the lateral cortex below the greater trochanter. This lateral cortex is whole."
           },
           {
             "option": "AO/OTA 31-B, femoral neck",
             "error": "Uses the wrong region code",
+            "category": "system",
             "why": "31-B is the neck, inside the capsule. This line is lower, between the trochanters."
           },
           {
             "option": "AO/OTA 31-C, femoral head",
             "error": "Uses the wrong region code",
+            "category": "system",
             "why": "31-C is the head. The head is round and whole here."
           }
         ]
@@ -106,21 +114,25 @@
           {
             "option": "Hemiarthroplasty within 48 hours",
             "error": "Imports femoral neck logic",
+            "category": "fit",
             "why": "Replacing the head answers a blood supply problem. His head is likely to survive, so fix the fracture."
           },
           {
             "option": "Protected weight-bearing on crutches for 6 weeks",
             "error": "Takes stable to mean safe without surgery",
+            "category": "undertreatment",
             "why": "Stable means it will hold once fixed. He cannot bear weight, and walking on it unfixed risks displacement."
           },
           {
             "option": "Skin traction in bed for 6 weeks",
             "error": "Chooses rest over surgery",
+            "category": "undertreatment",
             "why": "Weeks in bed bring clots, pressure sores and pneumonia. He is fit enough for an operation."
           },
           {
             "option": "Three cannulated screws within 48 hours",
             "error": "Uses the implant for a femoral neck fracture",
+            "category": "fit",
             "why": "These screws suit some neck fractures. They do not control a break between the trochanters."
           }
         ]
@@ -210,21 +222,25 @@
         {
           "option": "Bed rest at home for 6 weeks",
           "error": "Hears stable as no surgery needed",
+          "category": "undertreatment",
           "why": "He would trade one operation for weeks of immobility, which is the main danger to him."
         },
         {
           "option": "Skin traction here for 6 weeks",
           "error": "Uses what the hospital has",
+          "category": "undertreatment",
           "why": "Traction keeps him in bed. It does not replace fixation, and trials found no benefit from it before surgery."
         },
         {
           "option": "Transfer after 1 week of pain control",
           "error": "Waits for comfort first",
+          "category": "timing",
           "why": "Give pain relief for the trip instead. He has already lost 2 days."
         },
         {
           "option": "Walking practice at home on crutches",
           "error": "Mobilizes before fixation",
+          "category": "undertreatment",
           "why": "Early walking is the goal, but the fracture must be fixed first. He cannot bear weight on it now."
         }
       ]
@@ -274,21 +290,25 @@
           {
             "option": "Acetabulum",
             "error": "Blames the socket for hip pain",
+            "category": "location",
             "why": "The socket outline is whole, and the head sits normally inside it."
           },
           {
             "option": "Midshaft femur",
             "error": "Follows the long medial piece down the shaft",
+            "category": "location",
             "why": "That piece comes from the lesser trochanter area. The shaft itself is whole."
           },
           {
             "option": "Subcapital femoral neck",
             "error": "Assumes a short, rotated leg means a neck fracture",
+            "category": "reflex",
             "why": "Both fractures shorten and rotate the leg. Here the head and neck are still joined."
           },
           {
             "option": "Superior pubic ramus",
             "error": "Expects a low-energy pelvic fracture",
+            "category": "reflex",
             "why": "A ramus fracture would not shorten and rotate the leg like this."
           }
         ]
@@ -309,21 +329,25 @@
           {
             "option": "AO/OTA 31-A1, stable pertrochanteric",
             "error": "Sees the usual line direction and stops",
+            "category": "pattern",
             "why": "A1 keeps a thick lateral wall. This one looks thin, and the medial support is gone."
           },
           {
             "option": "AO/OTA 31-A3, reverse oblique",
             "error": "Takes unstable to mean reverse oblique",
+            "category": "system",
             "why": "A3 breaks out through the lateral cortex. This line runs in the standard direction."
           },
           {
             "option": "AO/OTA 31-B, femoral neck",
             "error": "Uses the wrong region code",
+            "category": "system",
             "why": "31-B is the neck, inside the capsule. This break is between the trochanters."
           },
           {
             "option": "AO/OTA 31-C, femoral head",
             "error": "Uses the wrong region code",
+            "category": "system",
             "why": "31-C is the head. The head is whole and seated in the socket."
           }
         ]
@@ -344,21 +368,25 @@
           {
             "option": "Cannulated screw fixation within 24 to 48 hours",
             "error": "Uses the implant for a femoral neck fracture",
+            "category": "fit",
             "why": "These screws suit some neck fractures. They cannot hold a multifragmentary break between the trochanters."
           },
           {
             "option": "Cephalomedullary nail after 5 days of cardiac testing",
             "error": "Turns optimization into delay",
+            "category": "timing",
             "why": "She has no chest pain, fainting or ischemic ECG changes. Longer waits are linked to more deaths and pressure sores."
           },
           {
             "option": "Hemiarthroplasty within 24 to 48 hours",
             "error": "Imports femoral neck logic",
+            "category": "fit",
             "why": "The head usually keeps its blood supply in this fracture, so fixation comes first."
           },
           {
             "option": "Skeletal traction until the apixaban has cleared",
             "error": "Treats the medication instead of the patient",
+            "category": "timing",
             "why": "The fracture keeps bleeding while she lies in bed, and routine traction before surgery has no proven benefit."
           }
         ]
@@ -456,21 +484,25 @@
         {
           "option": "Observation in this hospital overnight",
           "error": "Watches the number instead of acting on it",
+          "category": "undertreatment",
           "why": "A second low result would find her in a hospital with no blood and no surgeon."
         },
         {
           "option": "Skin traction until hemoglobin recovers",
           "error": "Expects the bleeding to settle in bed",
+          "category": "undertreatment",
           "why": "Traction treats neither the bleeding nor the fracture."
         },
         {
           "option": "Transfer in 2 days off apixaban",
           "error": "Lets the medication set the clock",
+          "category": "timing",
           "why": "She would spend those 2 days where nobody can replace blood, and lose the window linked to better survival."
         },
         {
           "option": "Transfer now to the nearer clinic",
           "error": "Chooses by distance",
+          "category": "fit",
           "why": "It can operate but keeps no blood. Three hours saved on the road do not help if she bleeds in surgery."
         }
       ]
@@ -521,21 +553,25 @@
           {
             "option": "Acetabulum",
             "error": "Blames the socket for hip pain",
+            "category": "location",
             "why": "The head still sits in a whole socket."
           },
           {
             "option": "Midshaft femur",
             "error": "Follows the displaced shaft instead of the break",
+            "category": "location",
             "why": "The shaft has moved, but the break is at its top end, between the trochanters."
           },
           {
             "option": "Subcapital femoral neck",
             "error": "Assumes a short, rotated leg means a neck fracture",
+            "category": "reflex",
             "why": "The head and neck are still joined to the greater trochanter."
           },
           {
             "option": "Superior pubic ramus",
             "error": "Expects a low-energy pelvic fracture",
+            "category": "reflex",
             "why": "The superior ramus can be followed on this film, and it is whole."
           }
         ]
@@ -556,21 +592,25 @@
           {
             "option": "AO/OTA 31-A1, stable pertrochanteric",
             "error": "Names the region and skips the direction",
+            "category": "pattern",
             "why": "A1 keeps the lateral wall. Here the fracture breaks through it."
           },
           {
             "option": "AO/OTA 31-A2, unstable multifragmentary",
             "error": "Calls every displaced fracture A2",
+            "category": "system",
             "why": "In A2 the wall is thin but the main line does not cross it. Here it does."
           },
           {
             "option": "AO/OTA 31-B, femoral neck",
             "error": "Uses the wrong region code",
+            "category": "system",
             "why": "31-B is the neck. The neck is still joined to the greater trochanter here."
           },
           {
             "option": "AO/OTA 31-C, femoral head",
             "error": "Uses the wrong region code",
+            "category": "system",
             "why": "31-C is the head. The head is whole and seated in the socket."
           }
         ]
@@ -591,21 +631,25 @@
           {
             "option": "Cannulated screw fixation",
             "error": "Uses the implant for a femoral neck fracture",
+            "category": "fit",
             "why": "These screws hold some neck fractures. They cannot hold the shaft against the pull of the thigh muscles."
           },
           {
             "option": "Hemiarthroplasty",
             "error": "Imports femoral neck logic",
+            "category": "fit",
             "why": "The head usually keeps its blood supply here, and a standard stem would not fix the broken lateral wall."
           },
           {
             "option": "Skeletal traction",
             "error": "Avoids surgery because of age",
+            "category": "undertreatment",
             "why": "Weeks in bed are more dangerous for her than an operation."
           },
           {
             "option": "Sliding hip screw",
             "error": "Repeats what works for 31-A1",
+            "category": "fit",
             "why": "In this pattern the screw lets the shaft slide inward. In one series, 9 of 16 failed."
           }
         ]
@@ -704,21 +748,25 @@
         {
           "option": "Cannulated screws here tomorrow",
           "error": "Uses the implant that is on the shelf",
+          "category": "fit",
           "why": "These are for femoral neck fractures and cannot hold this pattern."
         },
         {
           "option": "Hemiarthroplasty here tomorrow",
           "error": "Uses the implant that is on the shelf",
+          "category": "fit",
           "why": "Replacing the head leaves the broken lateral wall and shaft unfixed."
         },
         {
           "option": "Sliding hip screw here tomorrow",
           "error": "Puts speed ahead of the right implant",
+          "category": "fit",
           "why": "An operation likely to fail can mean a second one. The trip costs hours."
         },
         {
           "option": "Traction here until a nail is shipped in",
           "error": "Moves the implant instead of the patient",
+          "category": "timing",
           "why": "Shipping has no fixed date, and she would wait in bed."
         }
       ]

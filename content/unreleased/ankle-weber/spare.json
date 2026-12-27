@@ -49,21 +49,25 @@
           {
             "option": "Fifth metatarsal base",
             "error": "Looks at the foot instead of the ankle",
+            "category": "location",
             "why": "This breaks with the same twist, but the tenderness is not on the outer border of the foot."
           },
           {
             "option": "Medial malleolus",
             "error": "Skips the exam",
+            "category": "location",
             "why": "The inner ankle is nontender, so it is checked second."
           },
           {
             "option": "Proximal fibula",
             "error": "Applies the whole-fibula rule without the exam",
+            "category": "location",
             "why": "It was pressed and does not hurt."
           },
           {
             "option": "Syndesmosis",
             "error": "Treats every twist as a high sprain",
+            "category": "reflex",
             "why": "The squeeze test is painless."
           }
         ]
@@ -84,21 +88,25 @@
           {
             "option": "Maisonneuve injury",
             "error": "Fears the missed high fracture",
+            "category": "reflex",
             "why": "The medial space is even and the proximal fibula is nontender."
           },
           {
             "option": "Weber A",
             "error": "Lets the bruise read the film",
+            "category": "pattern",
             "why": "A line would cross the fibula below the joint. The small notch at the tip has smooth edges."
           },
           {
             "option": "Weber B",
             "error": "Reads an overlap line as a fracture",
+            "category": "pattern",
             "why": "The edge of the fibula is unbroken at the level of the joint."
           },
           {
             "option": "Weber C",
             "error": "Reads the shaft without tracing it",
+            "category": "pattern",
             "why": "The fibula above the syndesmosis has smooth edges."
           }
         ]
@@ -119,21 +127,25 @@
           {
             "option": "Ibuprofen with a brace for early walking",
             "error": "Skips the medicine list",
+            "category": "fit",
             "why": "The brace is right. Ibuprofen with an anticoagulant raised bleeding by about 80% in the same cohort."
           },
           {
             "option": "Naproxen with a walking boot for 6 weeks",
             "error": "Two errors in one",
+            "category": "fit",
             "why": "Naproxen carried a higher bleeding rate than ibuprofen, and 6 weeks in a boot is too long for a sprain."
           },
           {
             "option": "Stopping apixaban until the bruise fades",
             "error": "Treats the bruise",
+            "category": "fit",
             "why": "His clot is 2 months old. Stopping now risks another one."
           },
           {
             "option": "Tramadol with a cast for 4 weeks",
             "error": "Overtreats the pain",
+            "category": "overtreatment",
             "why": "Tramadol did not beat placebo for acute injuries, and a cast adds clot risk and stiffness."
           }
         ]

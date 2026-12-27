@@ -36,21 +36,25 @@
           {
             "option": "Capitate",
             "error": "Picks the largest carpal bone",
+            "category": "location",
             "why": "The capitate is in the center of the wrist, in line with the middle finger. The snuffbox is on the thumb side."
           },
           {
             "option": "Lunate",
             "error": "Names the wrong carpal bone",
+            "category": "location",
             "why": "The lunate sits in the middle of the wrist, on the little finger side of the snuffbox."
           },
           {
             "option": "Radius",
             "error": "Picks the most familiar wrist fracture",
+            "category": "reflex",
             "why": "A distal radius fracture hurts over the end of the radius. His pain is in the snuffbox, just past it."
           },
           {
             "option": "Trapezium",
             "error": "Stops one bone short",
+            "category": "location",
             "why": "The trapezium is at the far edge of the snuffbox, under the thumb. It is broken far less often than the scaphoid."
           }
         ]
@@ -71,21 +75,25 @@
           {
             "option": "Herbert A1 tubercle fracture",
             "error": "Grades the tender spot instead of the film",
+            "category": "system",
             "why": "A1 needs a visible break at the tubercle. None is seen."
           },
           {
             "option": "Herbert B2 complete waist fracture",
             "error": "Assumes the most common site",
+            "category": "reflex",
             "why": "Two-thirds of scaphoid fractures are at the waist, but B2 needs a line across the whole bone."
           },
           {
             "option": "Herbert B3 proximal pole fracture",
             "error": "Jumps to the most feared type",
+            "category": "reflex",
             "why": "A hidden proximal pole fracture is possible, but it cannot be named until imaging shows it."
           },
           {
             "option": "Scapholunate dissociation",
             "error": "Turns to the ligament once the bone looks whole",
+            "category": "pattern",
             "why": "The gap between the scaphoid and lunate is not widened here. Keep it in mind if pain lasts and MRI shows no fracture."
           }
         ]
@@ -106,21 +114,25 @@
           {
             "option": "Bone scan of the wrist as the first advanced test",
             "error": "Picks the test that misses least",
+            "category": "workup",
             "why": "A bone scan misses few fractures, but it is falsely positive in about 1 in 7 unbroken wrists and has to wait about 3 days."
           },
           {
             "option": "Discharge as a wrist sprain with NSAIDs",
             "error": "Trusts the film over the exam",
+            "category": "undertreatment",
             "why": "This is the classic miss. A normal first film does not clear a tender snuffbox."
           },
           {
             "option": "Elastic thumb wrap with a clinic review in 6 weeks",
             "error": "Plans the second look too late",
+            "category": "timing",
             "why": "Six weeks is a long time to leave a possible fracture without an answer."
           },
           {
             "option": "Percutaneous screw fixation of the scaphoid",
             "error": "Treats a suspicion as a diagnosis",
+            "category": "workup",
             "why": "Most patients with this exam and a normal film have no fracture. Surgery needs a confirmed one."
           }
         ]
@@ -208,21 +220,25 @@
         {
           "option": "Discharge as a sprain because the films were normal",
           "error": "Lets the cost of MRI decide the diagnosis",
+          "category": "undertreatment",
           "why": "MRI is out of reach, but a splint and a second film are not."
         },
         {
           "option": "MRI trip this week, paid for with a family loan",
           "error": "Treats the best test as the only safe one",
+          "category": "workup",
           "why": "A splint and repeat films are a safe first step. Save the trip for pain that lasts or a film that demands it."
         },
         {
           "option": "Return visit in 6 weeks if the wrist still hurts",
           "error": "Makes the second look optional",
+          "category": "timing",
           "why": "Without a splint or a date, a real fracture goes back to heavy work unprotected."
         },
         {
           "option": "Thumb spica cast for 12 weeks with no further films",
           "error": "Treats every suspicion as a fracture",
+          "category": "overtreatment",
           "why": "At least 4 in 5 patients like him are not broken. Twelve weeks in a cast costs him his income."
         }
       ]
@@ -272,21 +288,25 @@
           {
             "option": "Capitate neck",
             "error": "Reads the bone next door",
+            "category": "location",
             "why": "The capitate is the large central bone. Its outline is unbroken."
           },
           {
             "option": "Radial styloid",
             "error": "Follows the pain to the radius",
+            "category": "location",
             "why": "The styloid is the tip of the radius beside the scaphoid. Its edge is smooth here."
           },
           {
             "option": "Scaphoid distal pole",
             "error": "Reads the line too far toward the thumb",
+            "category": "location",
             "why": "The distal pole is the end that meets the trapezium. The line is well short of it."
           },
           {
             "option": "Scaphoid proximal pole",
             "error": "Reads the line too close to the radius",
+            "category": "location",
             "why": "The proximal pole is the end beside the lunate. The proximal piece here is about half the bone, not a small tip."
           }
         ]
@@ -307,21 +327,25 @@
           {
             "option": "Herbert A1 tubercle fracture",
             "error": "Places the fracture at the bony bump",
+            "category": "location",
             "why": "A1 is a break at the tubercle, on the thumb end of the bone."
           },
           {
             "option": "Herbert A2 incomplete waist fracture",
             "error": "Finds the right site but stops the line early",
+            "category": "pattern",
             "why": "A2 crosses one cortex. This line reaches both sides."
           },
           {
             "option": "Herbert B1 distal oblique fracture, nondisplaced",
             "error": "Reads the wrong level",
+            "category": "location",
             "why": "B1 slants through the distal part. This line runs across the middle."
           },
           {
             "option": "Herbert B3 proximal pole fracture, nondisplaced",
             "error": "Calls the proximal piece the proximal pole",
+            "category": "location",
             "why": "In B3 the proximal piece is a small tip beside the lunate. Here it is about half the bone."
           }
         ]
@@ -342,21 +366,25 @@
           {
             "option": "Long-arm cast for 6 months without follow-up imaging",
             "error": "Confuses more cast with better care",
+            "category": "overtreatment",
             "why": "Most of these unite within 10 to 12 weeks in a short cast, and healing has to be checked."
           },
           {
             "option": "Open bone grafting of the waist",
             "error": "Uses the nonunion operation for a fresh break",
+            "category": "fit",
             "why": "Grafting is for a fracture that has failed to heal. Hers is 2 days old."
           },
           {
             "option": "Proximal row carpectomy",
             "error": "Uses a salvage operation for a fresh break",
+            "category": "fit",
             "why": "Removing the first row of wrist bones is for late arthritis or collapse."
           },
           {
             "option": "Removable brace with return to play this week",
             "error": "Takes a thin line for a minor injury",
+            "category": "undertreatment",
             "why": "Playing on an unprotected fracture risks displacement and nonunion."
           }
         ]
@@ -437,21 +465,25 @@
         {
           "option": "Long-arm cast for 6 months without follow-up films",
           "error": "Makes up for distance with more cast",
+          "category": "overtreatment",
           "why": "A longer cast does not replace checking. Without films, a nonunion goes unseen."
         },
         {
           "option": "Removable wrist brace while she keeps training",
           "error": "Trades protection for fitness",
+          "category": "undertreatment",
           "why": "Training on an unprotected fracture risks displacement and nonunion."
         },
         {
           "option": "Transfer tonight for emergency screw fixation",
           "error": "Treats a fracture line as an emergency",
+          "category": "timing",
           "why": "Her skin, pulse, and sensation are normal, and the pieces line up. Nothing here has to happen tonight."
         },
         {
           "option": "Trip this week for a screw to prevent nonunion",
           "error": "Assumes a cast is second best",
+          "category": "overtreatment",
           "why": "About 9 in 10 of these heal in a cast, and the few that do not can still be fixed."
         }
       ]
@@ -501,21 +533,25 @@
           {
             "option": "Distal radius articular rim",
             "error": "Picks the more common fracture",
+            "category": "reflex",
             "why": "The radius is the cup at the bottom of the slice. Its surface is whole."
           },
           {
             "option": "Scaphoid distal pole",
             "error": "Turns the slice upside down",
+            "category": "location",
             "why": "The distal pole is at the top, beside the trapezium. It is whole."
           },
           {
             "option": "Scaphoid waist",
             "error": "Follows the most common site",
+            "category": "reflex",
             "why": "The waist is the narrow middle. This break is closer to the radius and leaves a small proximal piece."
           },
           {
             "option": "Trapezium body",
             "error": "Reads the bone above",
+            "category": "location",
             "why": "The trapezium side of the wrist is at the top of the slice, away from the break."
           }
         ]
@@ -536,21 +572,25 @@
           {
             "option": "Herbert A1 tubercle fracture",
             "error": "Reads the wrong end of the bone",
+            "category": "location",
             "why": "A1 is at the tubercle, on the thumb end. This break is at the radius end."
           },
           {
             "option": "Herbert A2 incomplete waist fracture",
             "error": "Underreads the depth of the break",
+            "category": "pattern",
             "why": "A2 crosses one cortex at the waist. This break separates the proximal piece."
           },
           {
             "option": "Herbert B1 distal oblique fracture, displaced",
             "error": "Matches the slant and skips the level",
+            "category": "location",
             "why": "The line does slant, but B1 is in the distal part of the bone."
           },
           {
             "option": "Herbert B2 complete waist fracture, displaced",
             "error": "Defaults to the common type",
+            "category": "reflex",
             "why": "B2 crosses the middle and leaves two large pieces. The proximal piece here is small."
           }
         ]
@@ -571,21 +611,25 @@
           {
             "option": "Excision of the small proximal fragment",
             "error": "Discards the piece because it is small",
+            "category": "fit",
             "why": "The fragment carries joint surface against the radius. In a fresh fracture the aim is to save it."
           },
           {
             "option": "Observation in a removable splint",
             "error": "Takes a small fragment for a minor injury",
+            "category": "undertreatment",
             "why": "Small and proximal is the reason for concern: less blood supply and less stability."
           },
           {
             "option": "Repeat radiographs in 10 to 14 days",
             "error": "Applies the occult fracture plan",
+            "category": "workup",
             "why": "That plan is for a fracture no one can see. The CT already shows this one."
           },
           {
             "option": "Thumb spica cast for 6 weeks",
             "error": "Applies the nondisplaced waist answer",
+            "category": "fit",
             "why": "About 90% of nondisplaced waist fractures heal that way. A displaced proximal pole is far less likely to."
           }
         ]
@@ -676,21 +720,25 @@
         {
           "option": "Cast here for 12 weeks, with a hand surgeon if it fails",
           "error": "Applies the waist fracture trade",
+          "category": "fit",
           "why": "That plan suits a nondisplaced waist fracture. Here the chance of failure is much higher from the start."
         },
         {
           "option": "Emergency transfer tonight to save the blood supply",
           "error": "Turns a poor blood supply into a race of hours",
+          "category": "timing",
           "why": "His hand is well perfused and the skin is closed. A safe trip in daylight this week is soon enough."
         },
         {
           "option": "Repeat films here in 2 weeks before deciding",
           "error": "Waits for proof that is already there",
+          "category": "workup",
           "why": "The CT has shown the fracture and the displacement. New films would add delay, not information."
         },
         {
           "option": "Splint for 3 weeks, with no fixation planned",
           "error": "Takes a small fragment for a minor injury",
+          "category": "undertreatment",
           "why": "A small proximal piece is the least likely to heal without help."
         }
       ]

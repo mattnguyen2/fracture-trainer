@@ -36,21 +36,25 @@
           {
             "option": "Acromion process",
             "error": "Stops at the point of the shoulder",
+            "category": "location",
             "why": "The acromion is whole. The break is in the bone below it."
           },
           {
             "option": "Coracoid process",
             "error": "Reads a normal overlap as a fracture",
+            "category": "location",
             "why": "The ring beside the glenoid is the coracoid seen end on, and its outline is smooth."
           },
           {
             "option": "Distal clavicle",
             "error": "Blames the end of the clavicle after a fall on the shoulder",
+            "category": "location",
             "why": "The distal clavicle is whole, and he is tender over the lateral shoulder below it."
           },
           {
             "option": "Glenoid rim",
             "error": "Looks at the socket and misses the ball",
+            "category": "location",
             "why": "The glenoid outline is smooth and the humeral head sits next to it."
           }
         ]
@@ -71,21 +75,25 @@
           {
             "option": "Neer 2-part, greater tuberosity",
             "error": "Counts the line, not the displacement",
+            "category": "system",
             "why": "The line is at the greater tuberosity, but the fragment has barely moved, so it is not a separate part."
           },
           {
             "option": "Neer 2-part, surgical neck",
             "error": "Location error",
+            "category": "location",
             "why": "The surgical neck is whole on this film. The line is at the greater tuberosity."
           },
           {
             "option": "Neer 3-part, surgical neck and tuberosity",
             "error": "Counts parts that have not moved",
+            "category": "system",
             "why": "This needs two displaced segments, and here there are none."
           },
           {
             "option": "Neer 4-part, head and both tuberosities",
             "error": "Labels by severity instead of counting",
+            "category": "system",
             "why": "This needs the head, both tuberosities, and the shaft displaced from one another."
           }
         ]
@@ -106,21 +114,25 @@
           {
             "option": "Closed reduction with percutaneous pinning",
             "error": "Reduces a fracture that is already in place",
+            "category": "overtreatment",
             "why": "The fragment has barely moved, so there is nothing to reduce or pin."
           },
           {
             "option": "Open reduction and internal fixation",
             "error": "Treats the fracture line instead of the displacement",
+            "category": "overtreatment",
             "why": "Fixation is for displaced or unstable patterns, and this fragment has barely moved."
           },
           {
             "option": "Reverse shoulder arthroplasty",
             "error": "Replaces a joint that is intact",
+            "category": "overtreatment",
             "why": "Replacement is considered for displaced patterns that are hard to rebuild. This fragment has barely moved."
           },
           {
             "option": "Sling immobilization for 6 weeks without motion",
             "error": "Waits for union before moving",
+            "category": "timing",
             "why": "Gentle motion is started in the first 1 to 2 weeks. Six weeks of rest invites stiffness."
           }
         ]
@@ -210,21 +222,25 @@
         {
           "option": "Sling immobilization for 6 weeks without motion",
           "error": "Lets the missing therapist cancel the therapy",
+          "category": "timing",
           "why": "It delays the motion he needs, and he can be taught to do it himself."
         },
         {
           "option": "Transfer for plate fixation followed by inpatient therapy",
           "error": "Uses surgery to solve a rehabilitation problem",
+          "category": "overtreatment",
           "why": "The fragment has barely moved, and he would still need rehabilitation afterward."
         },
         {
           "option": "Unrestricted lifting at home from about 1 week",
           "error": "Confuses early motion with early loading",
+          "category": "timing",
           "why": "Gentle motion is safe early. Lifting pulls on a fragment that has not healed."
         },
         {
           "option": "Weekly 3-hour trips for supervised physiotherapy",
           "error": "Distance error",
+          "category": "fit",
           "why": "In small trials, home exercises taught well did about as well as supervised sessions."
         }
       ]
@@ -273,21 +289,25 @@
           {
             "option": "Acromion of the scapula",
             "error": "Blames the bone above the fragment",
+            "category": "location",
             "why": "The acromion is whole. The fragment sits below it and came from the humerus."
           },
           {
             "option": "Coracoid process of the scapula",
             "error": "Reads a normal overlap as a fracture",
+            "category": "location",
             "why": "The ring beside the glenoid is the coracoid seen end on, and its outline is smooth."
           },
           {
             "option": "Glenoid rim of the scapula",
             "error": "Reflex answer after an anterior dislocation",
+            "category": "reflex",
             "why": "A rim fracture is a real companion injury, but the fragment here is lateral, on the humeral side."
           },
           {
             "option": "Lesser tuberosity of the proximal humerus",
             "error": "Wrong tuberosity",
+            "category": "location",
             "why": "The lesser tuberosity sits in front and holds subscapularis, which turns the arm inward. Her weakness is in abduction."
           }
         ]
@@ -308,21 +328,25 @@
           {
             "option": "Neer 1-part, minimally displaced segments",
             "error": "Misses the displaced fragment",
+            "category": "pattern",
             "why": "The greater tuberosity has moved up and back, far enough to count as a part."
           },
           {
             "option": "Neer 2-part, surgical neck",
             "error": "Names the wrong part",
+            "category": "location",
             "why": "The surgical neck is whole. The displaced segment is the greater tuberosity."
           },
           {
             "option": "Neer 3-part, surgical neck and tuberosity",
             "error": "Counts a second part that is not there",
+            "category": "pattern",
             "why": "The head and shaft are still one piece, so the surgical neck does not count."
           },
           {
             "option": "Neer 4-part, head and both tuberosities",
             "error": "Labels by severity instead of counting",
+            "category": "system",
             "why": "The head, the shaft, and the lesser tuberosity have stayed together."
           }
         ]
@@ -343,21 +367,25 @@
           {
             "option": "Arthroscopic labral repair for shoulder instability",
             "error": "Treats the dislocation and forgets the fracture",
+            "category": "fit",
             "why": "The displaced tuberosity explains her pain and weakness, and it comes first."
           },
           {
             "option": "Overhead strengthening with physical therapy",
             "error": "Treats a fracture like a cuff strain",
+            "category": "fit",
             "why": "Loading the cuff pulls on the loose fragment and can displace it further."
           },
           {
             "option": "Repeat closed reduction under procedural sedation",
             "error": "Treats a joint that is already reduced",
+            "category": "overtreatment",
             "why": "The humeral head is back in place. What remains displaced is the tuberosity."
           },
           {
             "option": "Sling immobilization with repeat films in 6 weeks",
             "error": "Applies the one-part plan to a displaced tuberosity",
+            "category": "fit",
             "why": "By 6 weeks the fragment may have healed in a position that blocks the shoulder."
           }
         ]
@@ -436,21 +464,25 @@
         {
           "option": "Ambulance transfer tonight for emergency surgery",
           "error": "Distance error",
+          "category": "timing",
           "why": "The joint is reduced and the hand has a pulse and feeling, so a surgeon can judge the films before she travels."
         },
         {
           "option": "Home exercises with gentle motion from about 1 week",
           "error": "Applies the one-part plan to a displaced tuberosity",
+          "category": "fit",
           "why": "Motion can pull the fragment further before anyone has decided on fixation."
         },
         {
           "option": "Light overhead work in a sling from tomorrow",
           "error": "Lets lost wages set the plan",
+          "category": "undertreatment",
           "why": "Using the arm overhead loads the cuff, which pulls on the fragment."
         },
         {
           "option": "Sling immobilization with repeat films in 6 weeks",
           "error": "Reads 2-part as minor",
+          "category": "undertreatment",
           "why": "A displaced tuberosity can need fixation, and 6 weeks is too late to find out."
         }
       ]
@@ -499,21 +531,25 @@
           {
             "option": "Acromion process",
             "error": "Stops at the point of the shoulder",
+            "category": "location",
             "why": "The acromion is whole. The fragments lie between the humeral head and the shaft."
           },
           {
             "option": "Coracoid process",
             "error": "Assigns a loose fragment to the nearest scapular landmark",
+            "category": "location",
             "why": "The loose pieces come from the broken humerus, not from the coracoid."
           },
           {
             "option": "Midshaft humerus",
             "error": "Level error",
+            "category": "location",
             "why": "The shaft is whole at its middle. The break is at its upper end, next to the head."
           },
           {
             "option": "Scapular neck",
             "error": "Looks at the socket side of the joint",
+            "category": "location",
             "why": "The gap is between the humeral head and the shaft, not behind the glenoid."
           }
         ]
@@ -534,21 +570,25 @@
           {
             "option": "Neer 1-part, minimally displaced segments",
             "error": "Lets age or demand set the label",
+            "category": "system",
             "why": "These segments are clearly displaced, so this cannot be 1-part, however she is treated."
           },
           {
             "option": "Neer 2-part, greater tuberosity",
             "error": "Stops at the first displaced part",
+            "category": "pattern",
             "why": "The greater tuberosity is one of several displaced parts. The head and shaft have separated too."
           },
           {
             "option": "Neer 2-part, surgical neck",
             "error": "Sees the gap and stops counting",
+            "category": "pattern",
             "why": "The head and shaft have separated, but both tuberosities are displaced as well."
           },
           {
             "option": "Neer 3-part, surgical neck and tuberosity",
             "error": "Undercounts the tuberosities",
+            "category": "pattern",
             "why": "This fits when one tuberosity stays with the head. Here both are displaced."
           }
         ]
@@ -569,21 +609,25 @@
           {
             "option": "Closed reduction with percutaneous pinning",
             "error": "Ignores bone quality",
+            "category": "fit",
             "why": "Osteoporotic bone holds pins poorly, and manipulating it risks new breaks and lost reduction."
           },
           {
             "option": "Early fixation with a locking plate",
             "error": "Reflex answer to a displaced film",
+            "category": "overtreatment",
             "why": "In trials of displaced fractures, surgery gave no better function at 1 and 2 years, and plates fail more in weak bone."
           },
           {
             "option": "Reverse shoulder arthroplasty within 2 weeks",
             "error": "Treats four parts as an automatic replacement",
+            "category": "overtreatment",
             "why": "At 80 and older, a small trial found little benefit at 1 year beyond slightly less pain. It is one choice, not the default."
           },
           {
             "option": "Strict sling immobilization until bony union",
             "error": "Confuses nonoperative with motionless",
+            "category": "timing",
             "why": "Nonoperative care still includes early gentle motion and follow-up."
           }
         ]
@@ -672,21 +716,25 @@
         {
           "option": "Discharge without a sling or a follow-up visit",
           "error": "Confuses no surgery with no care",
+          "category": "undertreatment",
           "why": "She still needs support, pain control, exercises, and someone to check the arm."
         },
         {
           "option": "Sling immobilization here until bony union",
           "error": "Confuses nonoperative with motionless",
+          "category": "timing",
           "why": "Early gentle motion is part of nonoperative care."
         },
         {
           "option": "Transfer for locking plate fixation this week",
           "error": "Treats four parts as an automatic operation",
+          "category": "overtreatment",
           "why": "Surgery gave no better function at 1 and 2 years in trials, and the trip and the cost are certain."
         },
         {
           "option": "Transfer for reverse shoulder arthroplasty this week",
           "error": "Distance error",
+          "category": "overtreatment",
           "why": "At 80 and older, a small trial found little benefit at 1 year. Offer it if she still wants surgery after hearing that."
         }
       ]

@@ -2,6 +2,8 @@
 // The JSON Schema in content/cases/case.schema.json is the source of truth for Case;
 // keep the two in step.
 
+import type { ErrorCategory, ErrorCount } from "./errors";
+
 export type QuestionKind = "locate" | "classify" | "decide";
 
 /** Why one wrong option is wrong, shown on the reveal. */
@@ -10,6 +12,8 @@ export interface Distractor {
   option: string;
   /** The mistake that leads here. */
   error: string;
+  /** The kind of mistake (specs/error-taxonomy.md). */
+  category: ErrorCategory;
   why: string;
 }
 
@@ -240,5 +244,7 @@ export interface Progress {
    * apart so Walkthrough accuracy never changes Learn stats or the daily set.
    */
   walkthroughs?: Record<string, CaseProgress>;
+  /** Wrong options offered and picked, by kind of mistake (specs/error-taxonomy.md). Learn and Rounds. */
+  errors?: Partial<Record<ErrorCategory, ErrorCount>>;
   settings: Record<string, unknown>;
 }
