@@ -6,10 +6,10 @@
   "pack": "tibial-plateau-schatzker",
   "overview": "Schatzker sorts tibial plateau fractures by which condyle fails and how: types I to III are lateral plateau patterns of rising depression and falling bone quality, type IV is the medial plateau, and types V and VI involve both condyles. Numbers rise roughly with energy and soft tissue risk. The film shows the pattern, but CT defines depression, widening, and fragments, and the decision turns on articular step, condylar widening, alignment, stability, and the soft tissue envelope.",
   "keyFacts": {
-    "lateralVsMedial": "Lateral plateau fractures (I to III) are common, usually valgus and lower energy. Medial plateau fractures (IV) need more force and behave like a knee dislocation equivalent.",
+    "lateralVsMedial": "Lateral plateau fractures (I to III) are common, usually valgus and lower energy. Medial plateau fractures (IV) need more force. They are often taught as a knee dislocation equivalent, but recent series found artery and nerve injuries uncommon in this type.",
     "operativeThresholds": "Commonly taught operative triggers: articular depression or step-off over about 2 to 3 mm, condylar widening over about 5 mm, malalignment, or instability. Exact numbers vary by source and by type.",
     "imaging": "CT is standard for planning; plain AP films underestimate depression and miss posterior fragments.",
-    "softTissue": "High-energy patterns (IV to VI) carry compartment syndrome, popliteal artery, and peroneal nerve risk. Swelling and fracture blisters often delay definitive fixation."
+    "softTissue": "High-energy patterns (IV to VI) carry compartment syndrome risk. In a 2025 series of 320 operated fractures, artery and nerve injuries were uncommon, and most were in type VI. Swelling and fracture blisters often delay definitive fixation."
   },
   "criteriaTable": {
     "columns": [
@@ -83,12 +83,15 @@
         "condyle": "Medial",
         "pattern": "Medial plateau split or depression, sometimes with a posteromedial fragment",
         "typicalHost": "Higher energy; varus load",
-        "keyRisk": "Knee dislocation equivalent: popliteal artery, peroneal nerve, and ligament injury",
+        "keyRisk": "Compartment syndrome and ligament injury. Popliteal artery and peroneal nerve injuries are uncommon but threaten the limb",
         "managementImplication": "Vascular check (pulses, ABI, CT angiography when abnormal) and peroneal exam first; usually fixed with medial or posteromedial buttress",
         "sourceLabels": [
           "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
           "StatPearls: Tibial Plateau Fractures (PubMed)",
-          "Orthobullets: Tibial Plateau Fractures"
+          "Orthobullets: Tibial Plateau Fractures",
+          "Franulic et al. 2025, neurovascular injuries in 320 operated tibial plateau fractures (PubMed)",
+          "Vogel et al. 2024, Schatzker IV fractures, series of 70 (PubMed)",
+          "Gamulin et al. 2017, compartment syndrome in tibial plateau fractures, cohort of 265 (PubMed)"
         ]
       },
       {
@@ -109,12 +112,14 @@
         "condyle": "Both, plus metaphysis",
         "pattern": "Plateau fracture with metaphyseal to diaphyseal dissociation",
         "typicalHost": "Highest energy; fall from height or vehicle crash",
-        "keyRisk": "Compartment syndrome, blisters, and wound breakdown after early open surgery",
+        "keyRisk": "Compartment syndrome, blisters, and wound breakdown after early open surgery. Most artery and nerve injuries in a 2025 series were in this type",
         "managementImplication": "Temporary knee-spanning external fixation, then delayed definitive fixation once swelling settles",
         "sourceLabels": [
           "Schatzker et al. 1979, The tibial plateau fracture: the Toronto experience (PubMed)",
           "StatPearls: Tibial Plateau Fractures (PubMed)",
-          "Staged treatment of bicondylar tibial plateau fracture, Schatzker V or VI (PMC)"
+          "Staged treatment of bicondylar tibial plateau fracture, Schatzker V or VI (PMC)",
+          "Franulic et al. 2025, neurovascular injuries in 320 operated tibial plateau fractures (PubMed)",
+          "Gamulin et al. 2017, compartment syndrome in tibial plateau fractures, cohort of 265 (PubMed)"
         ]
       }
     ]
@@ -127,11 +132,11 @@
   ],
   "pearls": [
     "Schatzker II is split plus sink. Depression, widening, and instability drive surgery.",
-    "Medial plateau means menace. Check vessels, peroneal nerve, and compartments.",
+    "Act on the exam, not the type number. Any high-energy plateau fracture gets pulses, peroneal nerve, and compartments checked.",
     "High-energy bicondylar fractures: span, scan, and plan. Definitive fixation waits for the soft tissues."
   ],
   "pitfalls": [
-    "Treating a medial plateau fracture as a simple plateau fracture and missing a popliteal artery or peroneal nerve injury.",
+    "Letting the type number stand in for the exam. A weak pulse or a foot drop needs a workup in any type.",
     "Calling a type V when the metaphysis is dissociated from the shaft (type VI).",
     "Early open fixation through swollen, blistered skin in high-energy patterns.",
     "Grading depression from the AP film alone when CT shows more."
@@ -174,6 +179,7 @@
   ],
   "uncertainties": [
     "Operative thresholds for depression and widening vary across sources, and older sources accepted more depression (for example under 4 mm in type I); this page teaches the common modern range, not a single cutoff.",
+    "How dangerous type IV is to the artery and nerve is debated. It is traditionally taught as the highest-risk type. A 2025 series of 320 operated fractures found no artery or nerve injuries in type IV, and a 2024 series of 70 operated type IV fractures found one artery injury and two peroneal nerve palsies. Both looked back at one center's operated patients.",
     "Relative frequency of each type varies widely between series, so no percentages are taught here.",
     "Inter-observer agreement for exact Schatzker type is moderate and improves with CT."
   ],
@@ -193,6 +199,18 @@
     {
       "label": "Staged treatment of bicondylar tibial plateau fracture, Schatzker V or VI (PMC)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6122938/"
+    },
+    {
+      "label": "Franulic et al. 2025, neurovascular injuries in 320 operated tibial plateau fractures (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41237662/"
+    },
+    {
+      "label": "Vogel et al. 2024, Schatzker IV fractures, series of 70 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39006125/"
+    },
+    {
+      "label": "Gamulin et al. 2017, compartment syndrome in tibial plateau fractures, cohort of 265 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28720096/"
     }
   ]
 }

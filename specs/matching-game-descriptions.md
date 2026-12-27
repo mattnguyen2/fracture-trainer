@@ -1,5 +1,5 @@
 # Matching game descriptions: Name it and Find it
-Version 0.2, Dec 26, 2026. Status: in the app. The app reads `content/bone-descriptions.json`, made from these tables; edit both together. Left out there: every part in section 7 "Out of games", mirrored left parts, and the "Why it matters" line of the hyoid horns (section 8, item 5, still open).
+Version 0.2, Dec 26, 2026. Status: in the app. The app reads `content/bone-descriptions.json`, made from these tables; edit both together. Left out there: every part in section 7 "Out of games" and mirrored left parts.
 
 Covers every bone in the 3D Identifier regions: **134 entries for 173 part names**, used by 199 parts across 13 regions. Names match `content/anatomy/*.json` exactly, checked by script. When two regions name the same bone differently, both names share a row.
 
@@ -202,7 +202,7 @@ Right palatine bone, Left palatine bone (`own-skull`); Trapezoid, Metacarpal 2, 
 2. **The light body is simplified.** Small features may be gone, so use whole-bone clues there.
 3. **Spine and body are different people.** The male spine has five lumbar vertebrae and the female donor has six. Never ask for lumbar levels in the body view.
 4. **Hyoid horns.** The clue describes the long greater horn. Whether the small lesser horn is part of our mesh was not checked.
-5. **Hyoid fracture line.** It mentions strangulation. Mathew should decide if that suits a matching game.
+5. **Hyoid fracture line.** It mentions strangulation. Mathew decided to include it (2026-12-26).
 6. **Gray's is from 1918.** It is good for shape and is cited here only for anatomy. It calls the scaphoid "navicular", the trapezium "greater multangular" and the trapezoid "lesser multangular".
 7. **Sources disagree on skull base fractures.** StatPearls says the temporal bone breaks most often. Unger 1990 found the sphenoid did. No line here ranks them.
 8. **Two lines were not rechecked in full:** the Weber line (fibula) and the Lisfranc ligament line (medial cuneiform). Their facts come from `ankle.json`, and the abstracts I read do not spell them out.

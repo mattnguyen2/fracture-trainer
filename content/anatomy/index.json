@@ -2,7 +2,7 @@
   "packs": {
     "ankle-weber": "ankle"
   },
-  "games": { "title": "Ankle and foot", "region": "ankle" },
+  "games": { "title": "Skeleton", "region": "own-body" },
   "hero": { "title": "Skeleton", "region": "own-body", "blurb": "The whole skeleton in one light model. Tap a part, then open its region." },
   "groups": [
     {

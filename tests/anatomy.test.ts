@@ -465,7 +465,7 @@ describe("foot bones and landmarks", () => {
 });
 
 describe("3D Identifier page", () => {
-  it("lists the skeleton, then every own region once in four groups, and plays the games on a region that has both", () => {
+  it("lists the skeleton, then every own region once in four groups, and plays the games on the skeleton", () => {
     const listed = [HUB.hero, ...HUB.groups.flatMap((g) => g.regions)].map((h) => h.region);
     expect(listed.sort()).toEqual(own.map((r) => r.region).sort());
     expect(HUB.groups.map((g) => [g.title, ...g.regions.map((h) => h.title)])).toEqual([
@@ -474,6 +474,7 @@ describe("3D Identifier page", () => {
       ["Upper limb", "Shoulder and arm", "Elbow and forearm", "Wrist and hand"],
       ["Lower limb", "Thigh and knee", "Leg", "Ankle", "Foot"],
     ]);
+    expect(HUB.games.region).toBe("own-body");
     const quiz = regions.find((r) => r.region === HUB.games.region)!.quiz;
     expect(new Set(quiz.map((q) => q.type))).toEqual(new Set(["find", "name"]));
   });

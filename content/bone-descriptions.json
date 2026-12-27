@@ -14,6 +14,8 @@
     "10": {"label": "Le Fort Fractures, Hohman 2024, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30252316/"},
     "12": {"label": "Hoppe 2020, Palatal fractures", "url": "https://pubmed.ncbi.nlm.nih.gov/28663775/"},
     "14": {"label": "Alwasiyah 2023, Isolated hyoid fracture", "url": "https://doi.org/10.7759/cureus.37165"},
+    "15": {"label": "Ubelaker 1992, Hyoid fracture and strangulation", "url": "https://pubmed.ncbi.nlm.nih.gov/1402747/"},
+    "16": {"label": "Saternus 2022, Hyoid fracture experiments", "url": "https://doi.org/10.1016/j.legalmed.2022.102093"},
     "17": {"label": "Martinez-Romo 2023, Jefferson fracture", "url": "https://doi.org/10.21980/J88P9C"},
     "18": {"label": "Gassend 2021, Jefferson fracture", "url": "https://doi.org/10.1007/s12024-020-00333-1"},
     "19": {"label": "Hangman's Fractures, LeFever 2026, StatPearls", "url": "https://pubmed.ncbi.nlm.nih.gov/30137780/"},
@@ -171,7 +173,8 @@
     {
       "names": ["Right horn of the hyoid", "Left horn of the hyoid"],
       "identify": {"text": "Slim bar pointing backward from one side of a small U-shaped bone in the upper neck.", "sources": ["O", "G"]},
-      "lookAlike": {"text": "Versus the body: long and tapering, running front to back instead of across the midline.", "sources": ["G"]}
+      "lookAlike": {"text": "Versus the body: long and tapering, running front to back instead of across the midline.", "sources": ["G"]},
+      "why": {"text": "Fractures here can be a sign of strangulation.", "sources": ["15", "16"]}
     },
     {
       "names": ["C1"],

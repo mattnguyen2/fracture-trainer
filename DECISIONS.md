@@ -418,3 +418,7 @@ Dated one-line decision log. Newest at the bottom.
   - Builder's choice: the skull has a "From below" view, or the palatine bones cannot be seen. Ten bones open from a better side.
   - Builder's choice: four sesamoid lines no longer say which one is larger, because our models show the opposite of "usually".
   - Left out, open for Mathew: the hyoid horn line that mentions strangulation.
+- 2026-12-26: Three open points settled by Mathew.
+  - Schatzker type IV is no longer taught as the dangerous type for artery and nerve. The tibial-plateau-schatzker-002 pearl and the Browse page now say to act on the exam in any high-energy plateau fracture. Franulic 2025 (320 operated, none in type IV, most in type VI) and Vogel 2024 (70 operated type IV: 1 artery, 2 nerve) are cited, and the debate is listed under uncertainties. Keys, films and grades are unchanged. Replaces the "open, for Mathew" line in the tibial-plateau-schatzker entry.
+  - The hyoid horns now show "Fractures here can be a sign of strangulation." after the answer (Ubelaker 1992, Saternus 2022).
+  - The games row on the 3D Identifier page opens the skeleton, not the older ankle model. That model, with its ligament questions, now opens only from "See it in 3D" on Weber pages.
