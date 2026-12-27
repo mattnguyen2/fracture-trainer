@@ -27,7 +27,8 @@ import { SlideUp } from "./Motion";
 import { createAnatomyScene, createRenderer, type AnatomyScene } from "@/lib/anatomyScene";
 
 export interface AnatomyViewerProps {
-  region: string;
+  /** Already loaded, so the first frame has the final layout. */
+  region: AnatomyRegion;
   credits: Record<string, string>;
   /** Which of the three to open in. */
   start?: AnatomyMode;
@@ -92,18 +93,20 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   const boxRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<AnatomyScene | null>(null);
   /** The region on screen. The body view opens others from here, one at a time. */
-  const [regionId, setRegionId] = useState(firstRegion);
-  const [region, setRegion] = useState<AnatomyRegion | null>(null);
+  const [regionId, setRegionId] = useState(firstRegion.region);
+  const [region, setRegion] = useState<AnatomyRegion | null>(firstRegion);
   const [status, setStatus] = useState<Status>("loading");
   const [attempt, setAttempt] = useState(0);
-  const [mode, setMode] = useState<AnatomyMode>("explore");
-  const [layers, setLayers] = useState<ReadonlySet<LayerGroup>>(new Set());
+  const [mode, setMode] = useState<AnatomyMode>(startMode);
+  const [layers, setLayers] = useState<ReadonlySet<LayerGroup>>(() => openingGroups(firstRegion));
   /** The region's layer files. Missing: not asked for yet. */
   const [files, setFiles] = useState<Partial<Record<LayerGroup, "loading" | "ready" | "failed">>>({});
   const [ghostOn, setGhostOn] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
-  const [q, setQ] = useState<Question | null>(null);
+  /** Kept, because its answers are shuffled. */
+  const [opener] = useState(() => (startMode === "explore" ? null : question(firstRegion, startMode, 0)));
+  const [q, setQ] = useState<Question | null>(opener);
 
   useEffect(() => {
     const dialog = dialogRef.current!;
@@ -130,9 +133,16 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       try {
         renderer = createRenderer();
       } catch {
+        setMode("explore"); // the games need the model
+        setQ(null);
         setStatus("no-webgl");
         return;
       }
+      // Before the model, so nothing moves when it arrives. A region opened from the skeleton is there to be explored, and may have no games.
+      const home = regionId === firstRegion.region;
+      setMode(home ? startMode : "explore");
+      setQ(home ? opener : null);
+      setIndex(0);
       const box = boxRef.current!;
       const free = () => {
         renderer.dispose();
@@ -152,12 +162,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       renderer.domElement.setAttribute("aria-hidden", "true"); // the list and view buttons are the accessible way in
       box.appendChild(renderer.domElement);
       sceneRef.current = scene;
-      setMode(startMode);
-      if (startMode !== "explore") {
-        const first = question(r, startMode, 0);
-        setQ(first);
-        scene.setView(startView(r, startMode, first.target));
-      }
+      if (home && startMode !== "explore" && opener) scene.setView(startView(r, startMode, opener.target));
       setStatus("ready");
     };
     start().catch(() => {
@@ -169,7 +174,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       live = false;
       cleanup();
     };
-  }, [regionId, attempt, startMode]);
+  }, [regionId, firstRegion, opener, attempt, startMode]);
 
   // Keep the picture in step with the state.
   // Joint cartilage is thin and lies between bones, so a selected one shows through them.
@@ -200,7 +205,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
     if (status === "ready") sceneRef.current?.setOnTap(onTap);
   }, [status, onTap]);
 
-  const nested = regionId !== firstRegion;
+  const nested = regionId !== firstRegion.region;
   const go = (id: string) => {
     setStatus("loading");
     setRegion(null); // the old title and list must not stand beside the new model
@@ -268,7 +273,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       aria-labelledby="anatomy-title"
       onCancel={(e) => {
         e.preventDefault(); // React owns open/closed
-        if (nested) go(firstRegion);
+        if (nested) go(firstRegion.region);
         else onClose();
       }}
       className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-canvas text-ink backdrop:bg-canvas"
@@ -280,7 +285,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           </h2>
           <div className="-mr-2 flex shrink-0 items-center">
             {nested && (
-              <button type="button" onClick={() => go(firstRegion)} className="press min-h-11 rounded-full px-3 text-sm text-muted">
+              <button type="button" onClick={() => go(firstRegion.region)} className="press min-h-11 rounded-full px-3 text-sm text-muted">
                 Back to skeleton
               </button>
             )}
@@ -361,8 +366,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           </figure>
         )}
 
-        {status === "ready" && region && (
-          <div role="group" aria-label="Turn the model" className="flex shrink-0 overflow-x-auto px-2 pt-1 lg:sticky lg:top-[calc(100dvh-4rem)] lg:z-20 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:h-12 lg:max-w-full lg:self-start lg:justify-self-center">
+        {status !== "no-webgl" && region && (
+          <div role="group" aria-label="Turn the model" inert={status !== "ready"} className="flex inert:opacity-50 shrink-0 overflow-x-auto px-2 pt-1 lg:sticky lg:top-[calc(100dvh-4rem)] lg:z-20 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:h-12 lg:max-w-full lg:self-start lg:justify-self-center">
             {region.views.map((v) => (
               <button key={v.id} type="button" onClick={() => view(v.id)} className="press min-h-11 shrink-0 rounded-full px-3 text-sm text-muted first:ml-auto last:mr-auto active:text-ink">
                 {v.label}
@@ -374,8 +379,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         <div className="flex flex-1 flex-col gap-4 px-5 pt-1 pb-6 lg:col-start-2 lg:row-start-4 lg:pt-4">
           {region && mode === "explore" && (
             <>
-              {status === "ready" && (
-                <div role="group" aria-label="Show or hide" className="-mx-1 flex flex-wrap justify-center gap-x-1">
+              {status !== "no-webgl" && (
+                <div role="group" aria-label="Show or hide" inert={status !== "ready"} className="inert:opacity-50 -mx-1 flex flex-wrap justify-center gap-x-1">
                   {LAYER_GROUPS.filter((l) => switchFor(region, l.id) === "live").map((l) => {
                     const on = layers.has(l.id);
                     return (
@@ -426,7 +431,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   </SlideUp>
                 ) : (
                   <p className="text-center text-sm text-muted">
-                    {status === "ready" ? "Drag to turn, pinch to zoom, tap a structure to name it." : status !== "loading" && "Pick a structure below."}
+                    {status === "ready" || status === "loading" ? "Drag to turn, pinch to zoom, tap a structure to name it." : "Pick a structure below."}
                   </p>
                 )}
               </div>
@@ -443,7 +448,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           )}
 
           {region && mode === "find" && q && (
-            <div aria-live="polite" className="flex flex-col gap-3">
+            <div aria-live="polite" inert={status !== "ready"} className="flex flex-col gap-3 inert:opacity-50">
               {q.done ? (
                 <>
                   <p className={`font-semibold ${q.done === "right" ? "text-correct" : "text-ink"}`}>
@@ -454,7 +459,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   </SlideUp>
                 </>
               ) : (
-                <p className="min-h-6 text-ink">
+                // Room for two lines, so Show me stays put after a miss.
+                <p className="min-h-12 text-ink">
                   {!q.picked
                     ? "Turn the model if you need another side. Pinch to zoom in."
                     : inGames(byId(q.picked)!)
@@ -478,7 +484,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           )}
 
           {region && mode === "name" && q && (
-            <div className="flex flex-col gap-2">
+            <div inert={status !== "ready"} className="flex flex-col gap-2 inert:opacity-50">
               {q.options.map((o) => {
                 const right = q.done && o.id === q.target.id;
                 const wrong = q.done && o.id === q.picked && !right;

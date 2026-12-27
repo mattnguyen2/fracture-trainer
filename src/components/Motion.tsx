@@ -59,7 +59,8 @@ export function SlideUp({ children }: { children: React.ReactNode }) {
 /**
  * What comes after an answer: right or wrong, the reason, and the one button that moves on, in thumb reach at the bottom of the
  * screen. It takes its own space after the answers and sticks while they scroll, so nothing under it is ever lost. Its parent
- * must hold the question too, or it has no room to stick. A long reason scrolls inside it.
+ * must hold the question too, or it has no room to stick. At most half the screen on a phone: a long reason scrolls inside it,
+ * and the verdict and the button stay put. The floor is for a phone on its side.
  */
 export function FeedbackSheet({ right, answer, children, action }: { right: boolean; /** The key, named after a miss. */ answer?: string; children: React.ReactNode; action: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -68,7 +69,10 @@ export function FeedbackSheet({ right, answer, children, action }: { right: bool
   // It may land on the answer just picked: bring that answer back above it.
   useEffect(() => {
     const picked = place.current!.parentElement!.querySelector("[data-option][aria-pressed=true]");
-    const over = picked ? picked.getBoundingClientRect().bottom + 12 - place.current!.getBoundingClientRect().top : 0;
+    const sheet = place.current!.getBoundingClientRect();
+    // Safari first reports a sticky box lower than it ends up, so work out where it sticks as well.
+    const top = Math.min(sheet.top, window.innerHeight - parseFloat(getComputedStyle(place.current!).bottom) - sheet.height);
+    const over = picked ? picked.getBoundingClientRect().bottom + 12 - top : 0;
     if (over > 0) window.scrollBy({ top: over, behavior: motionOK() ? "smooth" : "auto" });
   }, []);
   return (
@@ -77,17 +81,17 @@ export function FeedbackSheet({ right, answer, children, action }: { right: bool
         ref={ref}
         role="status"
         data-sheet
-        className={`rounded-t-sheet border-t-2 bg-surface px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:rounded-sheet lg:border-2 lg:px-5 ${right ? "border-correct" : "border-danger"}`}
+        className={`flex max-h-[max(50svh,14rem)] flex-col rounded-t-sheet border-t-2 bg-surface px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:max-h-[60svh] lg:rounded-sheet lg:border-2 lg:px-5 ${right ? "border-correct" : "border-danger"}`}
       >
-        <p className={`flex items-center gap-2 text-lg font-bold ${right ? "text-correct" : "text-danger"}`}>
+        <p className={`flex shrink-0 items-center gap-2 text-lg font-bold ${right ? "text-correct" : "text-danger"}`}>
           <Icon name={right ? "check" : "x"} className="h-5 w-5 stroke-3" />
           {right ? "Correct." : "Not quite."}
         </p>
-        <div className="mt-1 flex max-h-[32svh] flex-col gap-2 overflow-y-auto overscroll-contain leading-snug lg:max-h-[45svh]">
+        <div className="mt-1 flex min-h-0 flex-col gap-2 overflow-y-auto overscroll-contain leading-snug *:shrink-0">
           {!right && answer && <p className="font-semibold">Answer: {answer}</p>}
           {children}
         </div>
-        <div className="mt-4 flex flex-col">{action}</div>
+        <div className="mt-4 flex shrink-0 flex-col">{action}</div>
       </div>
     </div>
   );

@@ -45,6 +45,18 @@ describe("motion", () => {
     expect(css).toContain(`scale: ${PRESS_SCALE};`);
   });
 
+  it("keeps the feedback sheet to half a phone screen, with only its reason scrolling", () => {
+    const sheet = read("components/Motion.tsx").match(/data-sheet[\s\S]*?\{action\}/)![0];
+    expect(sheet).toContain("max-h-[max(50svh,14rem)] flex-col");
+    expect(sheet.match(/overflow-y-auto/g)).toHaveLength(1);
+    expect(sheet).toMatch(/shrink-0 flex-col">\{action\}/);
+  });
+
+  it("does not flash placeholders on a fast load", () => {
+    expect(read("components/Skeleton.tsx")).toContain("`skeleton ");
+    expect(readFileSync("src/app/globals.css", "utf8").match(/skeleton-in 200ms linear 250ms both/g)).toHaveLength(2);
+  });
+
   it("gives every card and button press feedback", () => {
     for (const f of files) {
       const s = read(f);

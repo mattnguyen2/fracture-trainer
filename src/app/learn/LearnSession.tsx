@@ -153,7 +153,7 @@ export function LearnSession({ cases, credits }: Props) {
   }
 
   if (!session) {
-    return <PageSkeleton label="Loading today’s cases" blocks={["h-11", "h-1", "h-[54px]", "h-80", "h-[34rem]"]} wide />;
+    return <PageSkeleton label="Loading today’s cases" blocks={["h-11", "my-1 h-1", "h-[54px]", "h-80", "h-[34rem]"]} wide />;
   }
 
   const { flow } = session;
@@ -208,7 +208,8 @@ export function LearnSession({ cases, credits }: Props) {
           {flow.phase === "question" && ` · ${stepLabel(flow.mode, flow.qIndex)}`}
         </span>
       </div>
-      <div className="flex items-center gap-4">
+      {/* As tall as with View case, so the bar does not move when it comes and goes. */}
+      <div className="flex min-h-3 items-center gap-4">
         <div className="flex-1">
           <Bar slim value={flowProgress(flow)} label="Progress through this set" />
         </div>
