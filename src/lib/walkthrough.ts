@@ -7,7 +7,7 @@
 import type { ErrorCategory } from "./errors";
 import { wordOverlap, type DecideMode } from "./field";
 import { scheduleCase } from "./scheduler";
-import type { Case, FieldSource, Progress, Question } from "./types";
+import type { Case, FieldSource, Progress, Question, WalkRun } from "./types";
 
 // ---------------------------------------------------------------------------------------------
 // Content shapes
@@ -594,7 +594,50 @@ export function recordWalkthrough(
 ): Progress {
   const prev = progress.walkthroughs?.[walkthroughId];
   const next = scheduleCase(prev, { correct: walkSchedulerCorrect(result), confidence: null }, today);
-  return { ...progress, walkthroughs: { ...progress.walkthroughs, [walkthroughId]: next } };
+  const after: Progress = { ...progress, walkthroughs: { ...progress.walkthroughs, [walkthroughId]: next } };
+  if (after.walkthroughRun?.id === walkthroughId) delete after.walkthroughRun;
+  return after;
+}
+
+/**
+ * A run left part way, back where it was. Null when it no longer fits the walkthrough (its steps changed since), so the
+ * patient starts over.
+ * shortcut: answers are option indexes, so reordering a question's options in the content would show a past pick on the wrong
+ * option for a run left open across that update; store option text if content starts to be reordered.
+ */
+export function resumeWalk(w: Walkthrough, c: Case, run: WalkRun): WFlowState | null {
+  const fresh = initWalk(w, run.setting);
+  if (run.id !== w.id || run.answers.length !== fresh.steps.length || run.pos >= fresh.steps.length) return null;
+  const fits = fresh.steps.every((s, i) => {
+    const a = run.answers[i];
+    if (!isQuestionStep(s) || i > run.pos) return a === null;
+    // Every question before this one was answered, and a missed hard stop would have ended the case.
+    if (a === null) return i === run.pos;
+    return a < optionCount(c, s) && (s.type !== "hardStop" || i === run.pos || a === keyOf(c, s));
+  });
+  return fits ? { ...fresh, pos: run.pos, answers: run.answers } : null;
+}
+
+export interface NextUp {
+  kind: "resume" | "start" | "review";
+  id: string;
+}
+
+/**
+ * The one patient the hub offers: the case left part way, else the first not done yet, else the weakest. Weakest: missed last
+ * time first, then the lowest share of runs right, then the longest unseen. `steps`: how many steps a run's patient has.
+ */
+export function nextUp(ids: string[], progress: Progress, steps: (id: string, mode: DecideMode) => number): NextUp | null {
+  const run = progress.walkthroughRun;
+  if (run && ids.includes(run.id) && run.answers.length === steps(run.id, run.setting)) return { kind: "resume", id: run.id };
+  const done = progress.walkthroughs ?? {};
+  const fresh = ids.find((id) => !done[id]);
+  if (fresh) return { kind: "start", id: fresh };
+  const [weakest] = [...ids].sort((a, b) => {
+    const [x, y] = [done[a], done[b]];
+    return +x.lastCorrect - +y.lastCorrect || x.correctCount / x.attempts - y.correctCount / y.attempts || x.lastSeen.localeCompare(y.lastSeen);
+  });
+  return weakest ? { kind: "review", id: weakest } : null;
 }
 
 /** Page of one walkthrough (also precached by the service worker). */
