@@ -52,17 +52,20 @@ const noVariant = byId.get("ankle-weber-002")!;
 const TODAY = "2026-12-20";
 
 describe("field variants in content", () => {
-  it("ships exactly Phase 1 plus the wave 1 and wave 2 batches", () => {
+  it("ships exactly Phase 1 plus the wave 1, wave 2 and wave 3 batches", () => {
     expect(fieldVariantCases(packs).sort()).toEqual([
       "ankle-weber-001",
       "clavicle-allman-001", "clavicle-allman-002", "clavicle-allman-003",
       "distal-radius-001",
       "femoral-neck-garden-001", "femoral-neck-garden-002", "femoral-neck-garden-003",
+      "galeazzi-001",
       "hip-intertrochanteric-001", "hip-intertrochanteric-002", "hip-intertrochanteric-003",
+      "humeral-shaft-001", "jones-001", "monteggia-001",
       "open-fracture-gustilo-001", "open-fracture-gustilo-002", "open-fracture-gustilo-003",
       "proximal-humerus-neer-001", "proximal-humerus-neer-002", "proximal-humerus-neer-003",
       "salter-harris-001", "salter-harris-002", "salter-harris-003",
       "scaphoid-001", "scaphoid-002", "scaphoid-003",
+      "supracondylar-humerus-001",
       "tibial-plateau-schatzker-001", "tibial-plateau-schatzker-002", "tibial-plateau-schatzker-003",
     ]);
   });

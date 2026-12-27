@@ -1,0 +1,276 @@
+[
+  {
+    "id": "supracondylar-humerus-001",
+    "pack": "supracondylar-humerus",
+    "fractureType": "supracondylar-humerus",
+    "classificationSystem": "Gartland",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "An 11-year-old girl is brought to the emergency department 2 hours after falling from a trampoline onto her outstretched right hand. She did not hit her head and has no other pain. Pulse is 108/min, respirations are 20/min, and blood pressure is 108/68 mm Hg. The elbow is swollen and deformed, and she will not move it. The skin is closed. The hand is pale and cool, capillary refill is 5 seconds, and the radial and ulnar pulses cannot be felt. Her fingers feel numb, but she can flex and extend them. AP and lateral elbow radiographs are shown.",
+    "keyInfo": [
+      "outstretched right hand",
+      "pale and cool",
+      "capillary refill is 5 seconds",
+      "radial and ulnar pulses cannot be felt"
+    ],
+    "image": {
+      "src": "/images/elbow-201-ap.webp",
+      "alt": "AP right elbow, transverse comminuted distal humeral fracture above the condyles",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/elbow-201-ap.webp",
+          "alt": "AP right elbow, transverse comminuted distal humeral fracture above the condyles",
+          "attributionId": "attr-0141"
+        },
+        {
+          "label": "Lateral",
+          "src": "/images/elbow-201-lateral.webp",
+          "alt": "Lateral right elbow, distal humeral fragment completely displaced behind the shaft",
+          "attributionId": "attr-0141"
+        }
+      ],
+      "attributionId": "attr-0141"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal humerus above the condyles",
+          "Lateral condyle of the humerus",
+          "Medial epicondyle of the humerus",
+          "Neck of the proximal radius",
+          "Olecranon process of the proximal ulna"
+        ],
+        "correctIndex": 0,
+        "explanation": "The break crosses the humeral metaphysis above both condyles. The olecranon and the radial neck keep their outlines and move with the distal fragment. The small separate piece behind the olecranon fits its growth center, which appears at about age 9.",
+        "distractors": [
+          {
+            "option": "Lateral condyle of the humerus",
+            "error": "Picks the other common elbow fracture in children",
+            "category": "reflex",
+            "why": "A lateral condyle fracture runs obliquely down into the joint. This line crosses the whole bone above it."
+          },
+          {
+            "option": "Medial epicondyle of the humerus",
+            "error": "Blames the bump on the inner side",
+            "category": "location",
+            "why": "The medial epicondyle is a small piece on one side. This break goes across the full width of the humerus."
+          },
+          {
+            "option": "Neck of the proximal radius",
+            "error": "Looks below the joint",
+            "category": "location",
+            "why": "The radial neck has a smooth outline on both views."
+          },
+          {
+            "option": "Olecranon process of the proximal ulna",
+            "error": "Reads a growth center as a fracture",
+            "category": "pattern",
+            "why": "The small piece at the tip fits a growth center at this age. The main break is in the humerus."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "Flexion-type injury",
+          "Gartland type I",
+          "Gartland type II",
+          "Gartland type III",
+          "Gartland type IV"
+        ],
+        "correctIndex": 3,
+        "explanation": "The distal fragment is completely displaced backward with no cortical contact, which is type III. Type II is angulated but hinges on an intact posterior cortex, and type I is not displaced. In a flexion-type injury the distal fragment goes forward.",
+        "distractors": [
+          {
+            "option": "Flexion-type injury",
+            "error": "Reverses the direction of displacement",
+            "category": "pattern",
+            "why": "A flexion-type injury pushes the distal fragment forward. This one lies behind the shaft."
+          },
+          {
+            "option": "Gartland type I",
+            "error": "Undercalls the displacement",
+            "category": "pattern",
+            "why": "Type I is not displaced. These bone ends do not meet."
+          },
+          {
+            "option": "Gartland type II",
+            "error": "Assumes a posterior hinge",
+            "category": "pattern",
+            "why": "Type II still hinges on the posterior cortex. No cortex is in contact here."
+          },
+          {
+            "option": "Gartland type IV",
+            "error": "Reads the highest grade as the most displaced",
+            "category": "system",
+            "why": "Type IV is unstable in flexion and extension. It is diagnosed during surgery, not on these films."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "CT angiography of the arm before any reduction",
+          "Emergency closed reduction with pinning",
+          "Long-arm splint with the elbow flexed to 120 degrees",
+          "Open exploration of the artery before any reduction",
+          "Overnight arm traction with pinning on the next list"
+        ],
+        "correctIndex": 1,
+        "explanation": "A pale, pulseless hand is an ischemic limb, and the displaced fracture is the likely cause. Reduce and pin now, then check the hand again. Reduction restores blood flow in most cases. If the hand stays pale and cold, the artery is explored in the same operation.",
+        "distractors": [
+          {
+            "option": "CT angiography of the arm before any reduction",
+            "error": "Images before treating the cause",
+            "category": "workup",
+            "why": "The level of the problem is already known: it is at the fracture. A scan delays the reduction that may restore flow."
+          },
+          {
+            "option": "Long-arm splint with the elbow flexed to 120 degrees",
+            "error": "Holds the bone at the cost of the hand",
+            "category": "fit",
+            "why": "Flexion past 90 degrees raises forearm pressure in a limb that is already short of blood."
+          },
+          {
+            "option": "Open exploration of the artery before any reduction",
+            "error": "Goes to the artery before the bone",
+            "category": "timing",
+            "why": "Reduction often frees the artery. Explore if the hand is still pale once the bone is back in place."
+          },
+          {
+            "option": "Overnight arm traction with pinning on the next list",
+            "error": "Treats it like a fracture with a warm hand",
+            "category": "timing",
+            "why": "Waiting overnight leaves the hand without enough blood."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall on an outstretched hand with the elbow extended. The olecranon levers the thin metaphysis, and the distal fragment goes backward.",
+        "stability": "Type III has no cortex in contact, so a cast alone holds it poorly.",
+        "bloodSupply": "The brachial artery passes close in front of the sharp proximal fragment and can be kinked, trapped or torn.",
+        "healing": "Children usually unite within weeks. The lasting problems are malunion (cubitus varus), stiffness and missed ischemia.",
+        "missRisk": "Recording a missing pulse but not the hand color. Pale and pulseless is a different emergency from pink and pulseless."
+      },
+      "pearl": "Pulse tells you about the artery. Color tells you about the hand. Pale means now.",
+      "attendingTip": "Before you look at the film, look at the hand. Say color, refill and pulse out loud, and write down the time. You will repeat all three after the reduction."
+    },
+    "tags": [
+      "wave3",
+      "trauma",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Kazemtash M et al 2026, supracondylar fractures with vascular compromise, source of this film, CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13318381/"
+      },
+      {
+        "label": "Haoyang C 2026, Is there a need for exploration in pulseless supracondylar fractures of the humerus? A systematic review and individual patient data meta-analysis (PMID 41689724)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41689724/"
+      },
+      {
+        "label": "Itte VN 2026, The management of pink pulseless hands in paediatric supracondylar humerus fractures: A systematic review and meta-analysis (PMID 42378950)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42378950/"
+      },
+      {
+        "label": "Battaglia TC 2002, Factors affecting forearm compartment pressures in children with supracondylar fractures of the humerus (PMID 12131436)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12131436/"
+      },
+      {
+        "label": "Vaquero-Picado A 2018, Management of supracondylar fractures of the humerus in children (PMID 30662761)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30662761/"
+      },
+      {
+        "label": "Chomba D 2026, Pediatric Supracondylar Humerus Fractures: Evaluation and Management Approach in Resource-limited Settings (PMID 41557466)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41557466/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "Health post: a nurse, splints, oral pain relief and a phone. No X-ray. The nearest hospital that can operate is 4 hours away by road.",
+      "constraints": [
+        "no-imaging",
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "The same girl is seen here first, 1 hour after the fall. The elbow is deformed, and the hand is pale with no radial pulse. A vehicle is available. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Firm wrap against swelling with transfer now",
+        "Loose splint at 30 to 40 degrees with transfer in the morning",
+        "Loose splint at 30 to 40 degrees with transfer now",
+        "Pulse checks here every hour until it returns",
+        "Splint past 90 degrees of flexion with transfer now"
+      ],
+      "correctIndex": 2,
+      "explanation": "Distance does not change the emergency, so the vehicle leaves now, and a phone call on the way saves time at the other end. Flexing the elbow past 90 degrees raised forearm pressure in children with this fracture. A review advises a splint at 30 to 40 degrees until surgery. Keep the wraps loose, because the limb is already short of blood.",
+      "distractors": [
+        {
+          "option": "Firm wrap against swelling with transfer now",
+          "error": "Treats swelling with pressure",
+          "category": "fit",
+          "why": "A tight wrap adds pressure to a limb that is already short of blood."
+        },
+        {
+          "option": "Loose splint at 30 to 40 degrees with transfer in the morning",
+          "error": "Right splint, wrong hour",
+          "category": "timing",
+          "why": "Waiting for morning spends the hours that matter to the hand."
+        },
+        {
+          "option": "Pulse checks here every hour until it returns",
+          "error": "Watches an ischemic hand",
+          "category": "timing",
+          "why": "The hand is pale now. Check it on the road, not in place of the trip."
+        },
+        {
+          "option": "Splint past 90 degrees of flexion with transfer now",
+          "error": "Uses flexion to hold the bone",
+          "category": "fit",
+          "why": "Flexion past 90 degrees raises forearm pressure and can cut off flow to the hand."
+        }
+      ],
+      "fieldNotes": {
+        "changes": "Reduction is hours away, so splint position and departure time are the treatment you control.",
+        "unchanged": "A pale, pulseless hand still needs emergency reduction, and exploration if it stays pale.",
+        "evidence": "In children with supracondylar fractures, elbow flexion beyond 90 degrees produced significant rises in forearm compartment pressure. Two reviews repeat the 90 degree limit.",
+        "evidenceSource": 0,
+        "transferTrigger": "Leave at once for a pale or cold hand, a missing pulse, rising pain, or pain when the fingers are straightened for her. Recheck color, refill and pulse through the trip, because a pulse can fade over hours."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Battaglia TC 2002, Factors affecting forearm compartment pressures in children with supracondylar fractures of the humerus (PMID 12131436)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12131436/",
+          "pmid": "12131436",
+          "doi": "10.1097/00004694-200207000-00004"
+        },
+        {
+          "label": "Haoyang C 2026, Is there a need for exploration in pulseless supracondylar fractures of the humerus? A systematic review and individual patient data meta-analysis (PMID 41689724)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41689724/",
+          "pmid": "41689724",
+          "doi": "10.1186/s10195-026-00908-8"
+        },
+        {
+          "label": "Chomba D 2026, Pediatric Supracondylar Humerus Fractures: Evaluation and Management Approach in Resource-limited Settings (PMID 41557466)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41557466/",
+          "pmid": "41557466",
+          "doi": "10.5435/jaaosglobal-d-23-00270"
+        },
+        {
+          "label": "Vaquero-Picado A 2018, Management of supracondylar fractures of the humerus in children (PMID 30662761)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30662761/",
+          "pmid": "30662761",
+          "doi": "10.1302/2058-5241.3.170049"
+        }
+      ]
+    }
+  }
+]

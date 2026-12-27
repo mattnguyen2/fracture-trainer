@@ -79,7 +79,7 @@ describe("a correct mixed pack", () => {
     for (const pack of new Set(live.map((c) => c.pack))) {
       const cases = live.filter((c) => c.pack === pack);
       expect(isMixedPack(cases), pack).toBe(false);
-      expect(cases, pack).toHaveLength(3);
+      expect(cases.length, pack).toBeLessThanOrEqual(3); // wave 3 packs open with one case
     }
   });
 

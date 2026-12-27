@@ -1,0 +1,141 @@
+{
+  "system": "AO/OTA 12 (humeral shaft)",
+  "slug": "ao-ota-humeral-shaft",
+  "title": "AO/OTA Classification of Humeral Shaft Fractures",
+  "fractureType": "humeral-shaft",
+  "pack": "humeral-shaft",
+  "overview": "In the AO/OTA system the humerus is bone 1 and its shaft is segment 2, so every humeral shaft fracture starts with 12. The letter describes the pattern: A is simple, B is a wedge, and C is multifragmentary. The question to ask is whether the two main ends would touch once the bone is reduced.",
+  "keyFacts": {
+    "segments": [
+      "11: proximal end",
+      "12: shaft",
+      "13: distal end"
+    ],
+    "braceLimits": "Commonly accepted for a brace: under 20 degrees of tilt front to back, under 30 degrees side to side, and under 3 cm of shortening.",
+    "radialNerve": "About 1 in 10 closed fractures has a radial nerve palsy from the start, and more than 90% of those recover."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "fragments",
+        "label": "Fragments"
+      },
+      {
+        "key": "contact",
+        "label": "Main ends after reduction"
+      },
+      {
+        "key": "subtypes",
+        "label": "Subtypes"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "12A, simple",
+        "fragments": "Two",
+        "contact": "In contact",
+        "subtypes": "A1 spiral, A2 oblique, A3 transverse",
+        "managementImplication": "Functional brace if alignment holds; plate or nail if it does not",
+        "sourceLabels": [
+          "AO Surgery Reference: humeral shaft",
+          "Ibounig et al. Treatment of adults with a humeral shaft fracture, 2026 (PMC)",
+          "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)"
+        ]
+      },
+      {
+        "classification": "12B, wedge",
+        "fragments": "Two main ends and a wedge",
+        "contact": "Some contact",
+        "subtypes": "B2 intact wedge, B3 fragmentary wedge",
+        "managementImplication": "Functional brace or surgery, by alignment and patient",
+        "sourceLabels": [
+          "AO Surgery Reference: humeral shaft",
+          "Ibounig et al. Treatment of adults with a humeral shaft fracture, 2026 (PMC)",
+          "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)"
+        ]
+      },
+      {
+        "classification": "12C, multifragmentary",
+        "fragments": "Two main ends with fragments between them",
+        "contact": "No contact",
+        "subtypes": "C2 intact segment, C3 fragmentary segment",
+        "managementImplication": "Functional brace or surgery, by alignment and patient",
+        "sourceLabels": [
+          "AO Surgery Reference: humeral shaft",
+          "Ibounig et al. Treatment of adults with a humeral shaft fracture, 2026 (PMC)",
+          "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "A against B: look for a third piece.",
+    "B against C: ask whether the main ends would touch once reduced.",
+    "Wide displacement does not make a simple fracture complex."
+  ],
+  "pearls": [
+    "Closed fracture, wrist drop from the start: brace the bone, splint the wrist, watch the nerve.",
+    "Check for movement at the fracture at 6 weeks. It warns of nonunion."
+  ],
+  "pitfalls": [
+    "Not recording wrist extension before splinting.",
+    "Exploring the nerve only because the wrist drops, in a closed fracture with a palsy from the start."
+  ],
+  "schematic": {
+    "description": "AP humeral shaft in three panels: transverse two-part break, butterfly wedge with the main ends touching, and a segment between main ends that do not touch.",
+    "labels": [
+      "Simple",
+      "Wedge",
+      "Multifragmentary"
+    ]
+  },
+  "exampleCaseIds": [
+    "humeral-shaft-001"
+  ],
+  "exampleCases": [
+    {
+      "id": "humeral-shaft-001",
+      "classification": "12A",
+      "imageStatus": "licensed",
+      "note": "Cannon and Hull 2026 Fig. 1, CC BY 4.0 (attr-0142). The authors describe a midshaft fracture with bayonet apposition and give no AO/OTA code; 12A is our reading."
+    }
+  ],
+  "uncertainties": [
+    "Early exploration of a radial palsy is debated. One review found no clear gain, and another found better recovery with exploration within 3 weeks.",
+    "Trials show more nonunion with a brace than with surgery, but similar function by 1 year."
+  ],
+  "sources": [
+    {
+      "label": "AO Surgery Reference: humeral shaft",
+      "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft"
+    },
+    {
+      "label": "Meinberg et al. Fracture and Dislocation Classification Compendium 2018 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29256945/"
+    },
+    {
+      "label": "Ibounig et al. Treatment of adults with a humeral shaft fracture, 2026 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12994134/"
+    },
+    {
+      "label": "Hendrickx et al. Radial nerve palsy with closed humeral shaft fractures, 2021 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7966639/"
+    },
+    {
+      "label": "Ilyas et al. Radial nerve palsy recovery, 2020 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31714418/"
+    },
+    {
+      "label": "Cannon and Hull. Sarmiento brace for a humeral shaft fracture, 2026 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110351/"
+    }
+  ]
+}

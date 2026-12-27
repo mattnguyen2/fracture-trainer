@@ -1,0 +1,128 @@
+{
+  "system": "Gartland",
+  "slug": "gartland",
+  "title": "Gartland Classification of Supracondylar Humerus Fractures in Children",
+  "fractureType": "supracondylar-humerus",
+  "pack": "supracondylar-humerus",
+  "overview": "Gartland sorts extension-type supracondylar fractures in children by how far the distal fragment has moved backward and whether the posterior cortex still acts as a hinge. Flexion-type fractures, about 2 to 5%, are considered separately. The grade guides fixation, but the hand decides the hurry: a pale, pulseless hand is an emergency whatever the number.",
+  "keyFacts": {
+    "anteriorHumeralLine": "On a true lateral view, a line down the front of the humerus should cross the middle third of the capitellum. In a displaced extension-type fracture it passes in front.",
+    "splintAngle": "A splint at 30 to 40 degrees of flexion is enough until surgery. Flexion past 90 degrees raises forearm pressure.",
+    "vascularChange": "About 10 to 20% of displaced fractures arrive with a change in circulation. Reduction restores it in most cases."
+  },
+  "criteriaTable": {
+    "columns": [
+      {
+        "key": "classification",
+        "label": "Classification"
+      },
+      {
+        "key": "displacement",
+        "label": "Displacement"
+      },
+      {
+        "key": "posteriorCortex",
+        "label": "Posterior cortex"
+      },
+      {
+        "key": "humeralLine",
+        "label": "Anterior humeral line"
+      },
+      {
+        "key": "managementImplication",
+        "label": "Management implication"
+      }
+    ],
+    "rows": [
+      {
+        "classification": "Type I",
+        "displacement": "None, or under 2 mm",
+        "posteriorCortex": "Intact",
+        "humeralLine": "Crosses the capitellum",
+        "managementImplication": "Long-arm cast or splint, elbow at 90 degrees or less",
+        "sourceLabels": [
+          "Vaquero-Picado et al. Supracondylar fractures of the humerus in children, 2018 (PMC)",
+          "Chomba et al. Supracondylar fractures in resource-limited settings, 2026 (PMC)"
+        ]
+      },
+      {
+        "classification": "Type II",
+        "displacement": "Angulated, more than 2 mm",
+        "posteriorCortex": "Intact, acts as a hinge",
+        "humeralLine": "Passes in front of the center of the capitellum",
+        "managementImplication": "Usually closed reduction and pinning; the best plan for milder type II is debated",
+        "sourceLabels": [
+          "Vaquero-Picado et al. Supracondylar fractures of the humerus in children, 2018 (PMC)",
+          "Chomba et al. Supracondylar fractures in resource-limited settings, 2026 (PMC)"
+        ]
+      },
+      {
+        "classification": "Type III",
+        "displacement": "Complete",
+        "posteriorCortex": "No cortex in contact",
+        "humeralLine": "Passes in front of the capitellum",
+        "managementImplication": "Closed reduction and pinning; emergency if the hand is pale",
+        "sourceLabels": [
+          "Vaquero-Picado et al. Supracondylar fractures of the humerus in children, 2018 (PMC)",
+          "Chomba et al. Supracondylar fractures in resource-limited settings, 2026 (PMC)"
+        ]
+      }
+    ]
+  },
+  "discriminators": [
+    "Type I against II: check the anterior humeral line on a true lateral view.",
+    "Type II against III: look for any contact at the posterior cortex.",
+    "Extension against flexion type: the distal fragment goes backward in extension type and forward in flexion type.",
+    "Type IV is unstable in flexion and extension. It is diagnosed during surgery, not on the first films."
+  ],
+  "pearls": [
+    "Pulse tells you about the artery. Color tells you about the hand. Pale means now.",
+    "Reduce first. Explore if the hand stays pale and cold after reduction."
+  ],
+  "pitfalls": [
+    "Splinting the elbow past 90 degrees to hold the bone.",
+    "Recording a missing pulse but not the hand color.",
+    "Reading a growth center at the elbow as a fracture."
+  ],
+  "schematic": {
+    "description": "Lateral distal humerus in three panels: nondisplaced, hinged on the posterior cortex, and completely displaced backward.",
+    "labels": [
+      "Anterior humeral line",
+      "Posterior hinge",
+      "No cortical contact"
+    ]
+  },
+  "exampleCaseIds": [
+    "supracondylar-humerus-001"
+  ],
+  "exampleCases": [
+    {
+      "id": "supracondylar-humerus-001",
+      "classification": "Type III",
+      "imageStatus": "licensed",
+      "note": "Kazemtash et al 2026 Fig. 2, CC BY 4.0 (attr-0141); authors classify it Gartland type III."
+    }
+  ],
+  "uncertainties": [
+    "How to treat type II, and whether surgery can safely wait, are debated.",
+    "A pink hand with no pulse may be watched or explored after reduction. Studies disagree."
+  ],
+  "sources": [
+    {
+      "label": "Vaquero-Picado et al. Supracondylar fractures of the humerus in children, 2018 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6335593/"
+    },
+    {
+      "label": "Chomba et al. Supracondylar fractures in resource-limited settings, 2026 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12818852/"
+    },
+    {
+      "label": "Battaglia et al. Forearm compartment pressures in supracondylar fractures, 2002 (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12131436/"
+    },
+    {
+      "label": "Haoyang et al. Pulseless supracondylar fractures, meta-analysis, 2026 (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13009295/"
+    }
+  ]
+}

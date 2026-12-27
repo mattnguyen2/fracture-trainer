@@ -1,0 +1,289 @@
+[
+  {
+    "id": "monteggia-001",
+    "pack": "monteggia",
+    "fractureType": "monteggia",
+    "classificationSystem": "Bado",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "A 6-year-old girl is brought to the emergency department 3 hours after falling from playground bars onto her right hand. She did not hit her head, is healthy, and takes no medications. The forearm is swollen and bent, and she cries when anyone tries to rotate it. The front of the elbow looks full. The skin is closed, the radial pulse is 2+, and capillary refill is normal. She can extend her thumb and fingers, and sensation is intact. AP and lateral forearm radiographs are shown.",
+    "keyInfo": [
+      "cries when anyone tries to rotate it",
+      "The front of the elbow looks full",
+      "extend her thumb and fingers"
+    ],
+    "image": {
+      "src": "/images/forearm-201-ap.webp",
+      "alt": "AP right forearm of a child, displaced ulnar shaft fracture",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/forearm-201-ap.webp",
+          "alt": "AP right forearm of a child, displaced ulnar shaft fracture",
+          "attributionId": "attr-0143"
+        },
+        {
+          "label": "Lateral",
+          "src": "/images/forearm-201-lateral.webp",
+          "alt": "Lateral right forearm of a child, ulnar shaft fracture with the radial head in front of the capitellum",
+          "attributionId": "attr-0143"
+        }
+      ],
+      "attributionId": "attr-0143"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal radius",
+          "Olecranon",
+          "Radial neck",
+          "Radial shaft",
+          "Ulnar shaft"
+        ],
+        "correctIndex": 4,
+        "explanation": "The broken bone is the ulnar shaft. The radius is not fractured, but its head is out of place, which is the second half of this injury. The olecranon is intact above the break.",
+        "distractors": [
+          {
+            "option": "Distal radius",
+            "error": "Picks the common fracture after a fall on the hand",
+            "category": "reflex",
+            "why": "The distal radius is smooth on both views. The break is higher, in the other bone."
+          },
+          {
+            "option": "Olecranon",
+            "error": "Places the break too close to the elbow",
+            "category": "location",
+            "why": "The olecranon is whole. The break is lower, in the shaft."
+          },
+          {
+            "option": "Radial neck",
+            "error": "Blames the bone that is out of place",
+            "category": "pattern",
+            "why": "The radial head has moved, but the neck is not broken."
+          },
+          {
+            "option": "Radial shaft",
+            "error": "Mixes up the two forearm bones",
+            "category": "location",
+            "why": "Follow each bone from end to end. The radial shaft is unbroken, and the ulna is not."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "Bado type I",
+          "Bado type II",
+          "Bado type III",
+          "Bado type IV",
+          "Isolated ulnar shaft fracture"
+        ],
+        "correctIndex": 0,
+        "explanation": "The radial head points forward and the ulna is angulated the same way, which is Bado type I. Type II is posterior and type III is lateral. Type IV adds a fracture of the radial shaft, which is intact here.",
+        "distractors": [
+          {
+            "option": "Bado type II",
+            "error": "Reverses the direction of the radial head",
+            "category": "pattern",
+            "why": "In type II the head goes backward. Here it lies in front of the capitellum."
+          },
+          {
+            "option": "Bado type III",
+            "error": "Mixes up the lateral type",
+            "category": "system",
+            "why": "In type III the head goes to the side. On the lateral view this one is in front."
+          },
+          {
+            "option": "Bado type IV",
+            "error": "Counts the dislocation as a second fracture",
+            "category": "system",
+            "why": "Type IV needs a broken radius as well. The radius is whole."
+          },
+          {
+            "option": "Isolated ulnar shaft fracture",
+            "error": "Stops at the first finding",
+            "category": "reflex",
+            "why": "The radial head no longer points at the capitellum, so the injury is not isolated."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Forearm splint with fracture clinic review in 3 weeks",
+          "Long-arm cast now with radial head reduction at 2 weeks",
+          "Open annular ligament reconstruction with a long-arm cast",
+          "Open radial head reduction with a cast for the ulna",
+          "Restoration of ulnar length with a radial head check"
+        ],
+        "correctIndex": 4,
+        "explanation": "The radial head usually follows the ulna. Restore ulnar length, hold it, and then check the head on true AP and lateral views. How to hold it is debated: some surgeons fix every complete ulnar fracture, while others try a cast first at this age.",
+        "distractors": [
+          {
+            "option": "Forearm splint with fracture clinic review in 3 weeks",
+            "error": "Treats it as a simple forearm fracture",
+            "category": "undertreatment",
+            "why": "This leaves the radial head out of joint for weeks and risks a late reconstruction."
+          },
+          {
+            "option": "Long-arm cast now with radial head reduction at 2 weeks",
+            "error": "Leaves the dislocation for later",
+            "category": "timing",
+            "why": "The head should be back in place now. Delay makes it harder to reduce."
+          },
+          {
+            "option": "Open annular ligament reconstruction with a long-arm cast",
+            "error": "Treats a fresh injury like an old one",
+            "category": "overtreatment",
+            "why": "Reconstruction is for a missed, chronic dislocation. In a fresh one the head usually goes back when the ulna is straight."
+          },
+          {
+            "option": "Open radial head reduction with a cast for the ulna",
+            "error": "Treats the result and not the cause",
+            "category": "fit",
+            "why": "If the ulna stays short, the head comes out again. Start with the ulna."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Fall on an outstretched hand with the forearm forced into pronation, or a direct blow. The ulna breaks and shortens, and the radial head is pushed out.",
+        "stability": "The ulna is the key. If it shortens again, the head comes out again.",
+        "bloodSupply": "Rarely the problem. The posterior interosseous nerve, close to the radial head, is the structure to test.",
+        "healing": "Children do well when it is caught early. In one series of 80, closed reduction and casting worked in 72.5%, less often over age 6.",
+        "missRisk": "Calling it an isolated ulna fracture. In one series 8 of 39 Monteggia injuries were missed, and in 7 of the 8 the ulna was bent, not broken."
+      },
+      "pearl": "Never accept an isolated ulna fracture until the radial head points at the capitellum.",
+      "attendingTip": "One broken forearm bone means you go looking for the joint that gave way. Draw the line up the radial neck on both views. One view can look fine when the other does not."
+    },
+    "tags": [
+      "wave3",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Fan Y et al 2026, ultrasound versus arthrography in Monteggia fractures in young children, source of this film, CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13726549/"
+      },
+      {
+        "label": "Ramski DE 2015, Pediatric monteggia fractures: a multicenter examination of treatment strategy and early clinical and radiographic results (PMID 24978320)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24978320/"
+      },
+      {
+        "label": "Schaibley C 2025, The Role of Closed Reduction in the Treatment of Pediatric Monteggia Fractures (PMID 40130374)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40130374/"
+      },
+      {
+        "label": "Thompson HE 2025, Surgical and Nonsurgical Treatment of Pediatric Monteggia Fractures: A Systematic Review (PMID 41141577)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41141577/"
+      },
+      {
+        "label": "David-West KS 2005, Missed Monteggia injuries (PMID 16214464)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16214464/"
+      },
+      {
+        "label": "Cao YQ 2020, Clinical effect of manual reduction of humeroradial joint in fresh Monteggia fracture in children (PMID 32680703)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32680703/"
+      },
+      {
+        "label": "Choi MH 2025, Challenges in Diagnosing Pediatric Monteggia Fractures: Role of Clinical Experience and Imaging (PMID 40870502)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40870502/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, with a clinical officer reading the films. No orthopedic surgeon. The referral hospital is 5 hours away and takes phone calls.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "A forearm film of the same child is read as an isolated ulna fracture. The elbow sits at the edge of the film and is hard to judge. The hand is normal. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Closed reduction of the ulna here without elbow films",
+        "Long-arm cast with repeat forearm films in 4 weeks",
+        "Referral if the elbow is still stiff after the cast",
+        "Short-arm cast with finger exercises at home",
+        "True AP and lateral elbow films before casting"
+      ],
+      "correctIndex": 4,
+      "explanation": "One more set of films decides this. Follow a line up the radial neck: it should meet the capitellum on every view, though the line is less exact in young children. If it misses, splint, call and transfer. In one study, closed reduction worked in 77 of 82 children treated within 3 days and in 2 of 6 treated later. The late group is tiny, so read it as sooner is better, not as a cutoff.",
+      "distractors": [
+        {
+          "option": "Closed reduction of the ulna here without elbow films",
+          "error": "Acts before the test that decides",
+          "category": "workup",
+          "why": "Without an elbow film nobody can tell if the radial head is in place, before or after."
+        },
+        {
+          "option": "Long-arm cast with repeat forearm films in 4 weeks",
+          "error": "Repeats the film that cannot answer",
+          "category": "workup",
+          "why": "The question is at the elbow, and in 4 weeks a dislocated head is much harder to treat."
+        },
+        {
+          "option": "Referral if the elbow is still stiff after the cast",
+          "error": "Waits for a late sign",
+          "category": "timing",
+          "why": "Stiffness shows up after the easy window for reduction has passed."
+        },
+        {
+          "option": "Short-arm cast with finger exercises at home",
+          "error": "Accepts the isolated ulna reading",
+          "category": "undertreatment",
+          "why": "It leaves the elbow free and the radial head unchecked."
+        }
+      ],
+      "fieldNotes": {
+        "changes": "The skill that matters here is recognition. A dedicated elbow film can be taken on site and decides who travels.",
+        "unchanged": "A dislocated radial head still needs prompt reduction by someone who can hold the ulna out to length.",
+        "evidence": "Of 8 missed injuries in one series, the 2 diagnosed within 4 weeks were treated closed, and the other 6 needed ulnar osteotomy and open reconstruction. Seven of the 8 had a bent ulna with no break, unlike this child.",
+        "evidenceSource": 0,
+        "transferTrigger": "Transfer now, aiming for treatment within days, if the radial head is off the capitellum on any view or you cannot get a clear view. Go the same day if she cannot extend the thumb or fingers, or if the hand is pale."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "David-West KS 2005, Missed Monteggia injuries (PMID 16214464)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16214464/",
+          "pmid": "16214464",
+          "doi": "10.1016/j.injury.2004.12.033"
+        },
+        {
+          "label": "Cao YQ 2020, Clinical effect of manual reduction of humeroradial joint in fresh Monteggia fracture in children (PMID 32680703)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32680703/",
+          "pmid": "32680703",
+          "doi": "10.1016/j.cjtee.2020.05.004"
+        },
+        {
+          "label": "Choi MH 2025, Challenges in Diagnosing Pediatric Monteggia Fractures: Role of Clinical Experience and Imaging (PMID 40870502)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40870502/",
+          "pmid": "40870502",
+          "doi": "10.3390/medicina61081457"
+        },
+        {
+          "label": "Kunkel S 2011, Limitations of the radiocapitellar line for assessment of pediatric elbow radiographs (PMID 21841436)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21841436/",
+          "pmid": "21841436",
+          "doi": "10.1097/bpo.0b013e3182210988"
+        },
+        {
+          "label": "Thompson HE 2025, Surgical and Nonsurgical Treatment of Pediatric Monteggia Fractures: A Systematic Review (PMID 41141577)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41141577/",
+          "pmid": "41141577",
+          "doi": "10.1016/j.jposna.2025.100264"
+        },
+        {
+          "label": "Zivanovic D 2022, Neglected Monteggia Fractures in Children-A Retrospective Study (PMID 35892603)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35892603/",
+          "pmid": "35892603",
+          "doi": "10.3390/children9081100"
+        }
+      ]
+    }
+  }
+]

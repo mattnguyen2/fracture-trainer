@@ -1,0 +1,285 @@
+[
+  {
+    "id": "humeral-shaft-001",
+    "pack": "humeral-shaft",
+    "fractureType": "humeral-shaft",
+    "classificationSystem": "AO/OTA 12",
+    "difficulty": 2,
+    "lengthTier": "short",
+    "history": "A 73-year-old woman is evaluated in the emergency department 3 hours after a fall at home onto her left arm. She did not hit her head. She takes lisinopril, amlodipine and levothyroxine, lives independently, and does not smoke. The mid-arm is swollen, tender and deformed, and the skin is closed. The radial pulse is 2+. Since the fall she has not been able to extend her wrist or fingers, and sensation is reduced over the dorsal first web space. Median and ulnar nerve function is intact. AP and lateral radiographs of the humerus are shown.",
+    "keyInfo": [
+      "the skin is closed",
+      "Since the fall",
+      "extend her wrist or fingers",
+      "reduced over the dorsal first web space"
+    ],
+    "image": {
+      "src": "/images/arm-201-ap.webp",
+      "alt": "AP left humerus, transverse midshaft fracture with the ends side by side",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/arm-201-ap.webp",
+          "alt": "AP left humerus, transverse midshaft fracture with the ends side by side",
+          "attributionId": "attr-0142"
+        },
+        {
+          "label": "Lateral",
+          "src": "/images/arm-201-lateral.webp",
+          "alt": "Lateral left humerus, midshaft fracture angulated with its apex forward",
+          "attributionId": "attr-0142"
+        }
+      ],
+      "attributionId": "attr-0142"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Distal humerus above the condyles",
+          "Greater tuberosity of the humerus",
+          "Middle third of the humeral shaft",
+          "Proximal third of the humeral shaft",
+          "Surgical neck of the humerus"
+        ],
+        "correctIndex": 2,
+        "explanation": "The break is in the middle third of the shaft, well clear of either end. The surgical neck and greater tuberosity are intact near the shoulder. A supracondylar fracture would sit in the flared bone just above the elbow.",
+        "distractors": [
+          {
+            "option": "Distal humerus above the condyles",
+            "error": "Reads too close to the elbow",
+            "category": "location",
+            "why": "That fracture sits in the flared bone just above the elbow. This break is mid-arm."
+          },
+          {
+            "option": "Greater tuberosity of the humerus",
+            "error": "Expects a shoulder injury after a fall",
+            "category": "reflex",
+            "why": "The tuberosity keeps its outline. The break is much lower."
+          },
+          {
+            "option": "Proximal third of the humeral shaft",
+            "error": "Misjudges the level on the shaft",
+            "category": "location",
+            "why": "Compare the length of bone above and below the break. They are about equal."
+          },
+          {
+            "option": "Surgical neck of the humerus",
+            "error": "Picks the common fracture at this age",
+            "category": "reflex",
+            "why": "The surgical neck is common after a fall at her age, but it is in one piece here."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "AO/OTA 11A, proximal humerus",
+          "AO/OTA 12A, simple pattern",
+          "AO/OTA 12B, wedge pattern",
+          "AO/OTA 12C, multifragmentary pattern",
+          "AO/OTA 13A, distal humerus"
+        ],
+        "correctIndex": 1,
+        "explanation": "One transverse line with two main fragments is a simple shaft fracture, 12A. A wedge (12B) has a third fragment, but the main ends still touch once reduced. In a multifragmentary pattern (12C) the main ends do not touch. Codes 11 and 13 are for the two ends of the humerus.",
+        "distractors": [
+          {
+            "option": "AO/OTA 11A, proximal humerus",
+            "error": "Uses the code for the shoulder end",
+            "category": "system",
+            "why": "The 11 codes are for the proximal end. This break is in the shaft, segment 12."
+          },
+          {
+            "option": "AO/OTA 12B, wedge pattern",
+            "error": "Sees a third fragment",
+            "category": "pattern",
+            "why": "A wedge needs a third piece. Two main fragments are seen here."
+          },
+          {
+            "option": "AO/OTA 12C, multifragmentary pattern",
+            "error": "Takes wide displacement for a complex pattern",
+            "category": "pattern",
+            "why": "The ends are far apart, but there are only two. Displacement does not change the pattern."
+          },
+          {
+            "option": "AO/OTA 13A, distal humerus",
+            "error": "Uses the code for the elbow end",
+            "category": "system",
+            "why": "The 13 codes are for the distal end. This break is in the shaft, segment 12."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "External fixation until the radial nerve recovers",
+          "Functional bracing with observation of the radial nerve",
+          "Immediate radial nerve exploration with plate fixation",
+          "Nerve conduction studies today to decide on exploration",
+          "Shoulder spica cast until the radial nerve has recovered"
+        ],
+        "correctIndex": 1,
+        "explanation": "In a closed fracture with a palsy present from the start, the nerve usually recovers. Pooled recovery was about 91% without surgery and 98% with early exploration, which was not a significant difference. One review found better recovery with exploration within 3 weeks, so this is debated. The usual plan is still to brace the arm, splint the wrist and follow the nerve. This fracture is tilted about 35 degrees, past the usual brace limit of 20, so film it again in the brace. If the tilt stays past the limit, discuss surgery.",
+        "distractors": [
+          {
+            "option": "External fixation until the radial nerve recovers",
+            "error": "Uses a frame meant for other injuries",
+            "category": "overtreatment",
+            "why": "External fixation is mainly for open fractures with soft tissue loss, vascular injury or a patient with many injuries. Her skin is closed."
+          },
+          {
+            "option": "Immediate radial nerve exploration with plate fixation",
+            "error": "Reads a palsy as a cut nerve",
+            "category": "overtreatment",
+            "why": "A palsy from the start in a closed fracture usually recovers. Plating is a fair choice if a brace cannot hold the bone, but the nerve alone is not a reason to explore today."
+          },
+          {
+            "option": "Nerve conduction studies today to decide on exploration",
+            "error": "Tests before the test can answer",
+            "category": "workup",
+            "why": "On day one, conduction studies cannot yet show how badly the nerve is hurt."
+          },
+          {
+            "option": "Shoulder spica cast until the radial nerve has recovered",
+            "error": "Immobilizes more than the injury needs",
+            "category": "overtreatment",
+            "why": "A spica stiffens the shoulder and elbow and does nothing for the nerve."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "A bending force from a direct fall gives a transverse break. Muscle pull then overlaps the ends.",
+        "stability": "The arm tolerates some tilt and shortening. A brace works by squeezing the soft tissue around the bone.",
+        "bloodSupply": "Blood supply is not the usual worry in a closed fracture. The radial nerve runs against the bone and is hurt in about 1 in 10.",
+        "healing": "Bracing trials show nonunion in roughly 15 to 25%, more than with surgery, with similar function by 1 year. The patient on this film had no nerve injury. She was braced and her fracture did not unite at first.",
+        "missRisk": "Not recording wrist extension before splinting. A palsy found afterward is then hard to interpret."
+      },
+      "pearl": "Closed fracture, wrist drop from the start: brace the bone, splint the wrist, watch the nerve.",
+      "attendingTip": "Ask for a thumbs up before anyone touches the arm, and chart the answer with the time. The same wrist drop means one thing before a splint and another thing after it."
+    },
+    "tags": [
+      "wave3",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Cannon DJ and Hull BR 2026, Sarmiento brace for a humeral shaft fracture, source of this film and the brace limits (PMID 42046562), CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13110351/"
+      },
+      {
+        "label": "Hendrickx LAM 2021, Radial nerve palsy associated with closed humeral shaft fractures: a systematic review of 1758 patients (PMID 32285189)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32285189/"
+      },
+      {
+        "label": "Ibounig T 2026, Treatment of adult patients with a humeral shaft fracture (PMID 41842657)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41842657/"
+      },
+      {
+        "label": "Zavras AG 2023, Conservative Management with Functional Brace Versus Various Surgical Fixation Techniques for Humeral Shaft Fractures: A Network Meta-Analysis (PMID 37224234)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37224234/"
+      },
+      {
+        "label": "Oliver WM 2025, Operative vs Nonoperative Management of Fractures of the Humeral Diaphysis: The Humeral Shaft Fracture Fixation Randomized Clinical Trial (PMID 40136271)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40136271/"
+      },
+      {
+        "label": "Shao YC 2005, Radial nerve palsy associated with fractures of the shaft of the humerus: a systematic review (PMID 16326879)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16326879/"
+      },
+      {
+        "label": "Ilyas AM 2020, Radial Nerve Palsy Recovery With Fractures of the Humerus: An Updated Systematic Review (PMID 31714418)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31714418/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, no functional braces and no orthopedic surgeon. The referral hospital is a day's travel away.",
+      "constraints": [
+        "no-orthopedics",
+        "limited-supplies",
+        "transfer-delay"
+      ],
+      "stem": "The film shows the same closed fracture, and she has the same wrist drop. The radial pulse is normal. No brace can be bought locally. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Broad arm sling alone until a review at 3 months",
+        "Hanging cast until a single review at 12 weeks",
+        "Transfer today for urgent radial nerve exploration",
+        "U-slab for 12 weeks without any review",
+        "U-slab with a wrist splint under regular review"
+      ],
+      "correctIndex": 4,
+      "explanation": "Plaster can stand in for the brace. In a Rwandan cohort of 73 adults treated with a U-shaped slab, about 89% united by 12 weeks. Her odds may be lower: 4 of the 7 transverse fractures and 3 of the 4 patients over 65 had not united by then. That study also took only fractures tilted less than 20 degrees, so film hers again in the slab. The plan depends on review, because slabs loosen as swelling falls.",
+      "distractors": [
+        {
+          "option": "Broad arm sling alone until a review at 3 months",
+          "error": "Trusts gravity to hold the bone",
+          "category": "undertreatment",
+          "why": "A sling gives little control, and 3 months is too late to find that it slipped."
+        },
+        {
+          "option": "Hanging cast until a single review at 12 weeks",
+          "error": "Leaves the fracture unwatched",
+          "category": "undertreatment",
+          "why": "One visit at 12 weeks finds problems late. Fracture movement at 6 weeks already warns of nonunion."
+        },
+        {
+          "option": "Transfer today for urgent radial nerve exploration",
+          "error": "Treats every wrist drop as an emergency",
+          "category": "overtreatment",
+          "why": "A closed fracture with a palsy from the start is not by itself a reason for a same-day trip."
+        },
+        {
+          "option": "U-slab for 12 weeks without any review",
+          "error": "Right splint, no follow-up",
+          "category": "undertreatment",
+          "why": "Slabs loosen as swelling falls. Without review nobody tightens it or checks the nerve."
+        }
+      ],
+      "fieldNotes": {
+        "changes": "Plaster replaces the brace, and scheduled review replaces easy access to a surgeon.",
+        "unchanged": "The nerve is still watched, not explored, when the fracture is closed and the palsy was there from the start.",
+        "evidence": "In 73 adults treated with a U-slab at Rwandan public tertiary hospitals, 89% united by 12 weeks. All 3 patients with a radial palsy recovered, which is too few to predict her nerve.",
+        "evidenceSource": 0,
+        "transferTrigger": "Refer now for an open fracture, a lost pulse, a palsy that appears after manipulation, or a tilt the slab cannot bring under about 20 degrees. Check the fracture by hand at 6 weeks and refer if it still moves. If the nerve shows no recovery, have a surgeon see her by about 3 months."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Nshimiyimana A 2024, The outcome of nonoperative treatment for adult humeral shaft fractures using a U-shaped slab in resource-limited settings: a prospective cohort study (PMID 38807217)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38807217/",
+          "pmid": "38807217",
+          "doi": "10.1186/s13018-024-04794-w"
+        },
+        {
+          "label": "Hendrickx LAM 2021, Radial nerve palsy associated with closed humeral shaft fractures: a systematic review of 1758 patients (PMID 32285189)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32285189/",
+          "pmid": "32285189",
+          "doi": "10.1007/s00402-020-03446-y"
+        },
+        {
+          "label": "Driesman AS 2017, Fracture Site Mobility at 6 Weeks After Humeral Shaft Fracture Predicts Nonunion Without Surgery (PMID 28708781)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28708781/",
+          "pmid": "28708781",
+          "doi": "10.1097/bot.0000000000000960"
+        },
+        {
+          "label": "Dekker AP 2021, Predicting the Behavior of Humeral Shaft Fractures: An Independent Validation Study of the Radiographic Union Score for HUmeral Fractures and Value of Assessing Fracture Mobility (PMID 33480643)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33480643/",
+          "pmid": "33480643",
+          "doi": "10.1097/bot.0000000000002063"
+        },
+        {
+          "label": "Niver GE 2013, Management of radial nerve palsy following fractures of the humerus (PMID 23827843)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23827843/",
+          "pmid": "23827843",
+          "doi": "10.1016/j.ocl.2013.03.012"
+        }
+      ]
+    }
+  }
+]
