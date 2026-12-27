@@ -126,7 +126,9 @@ States: FILM (+ tap, cases with a target pin) → Q1 → Q2 + confidence tap →
    miss, the explanation, then Continue. The sheet sits at the bottom of the
    screen, takes its own space after the answers, and scrolls the picked
    answer clear of itself. On a phone it is at most half the screen: a long
-   reason scrolls inside it, and the verdict and Continue stay in view.
+   reason scrolls inside it, and the verdict and Continue stay in view. The
+   picked answer stays clear when Safari's toolbar comes back, until the
+   learner scrolls the page.
    No going back, because the answer has been shown.
    Classify only: after the pick, "How sure are you?" Guessed / Fairly sure /
    Certain, on the same screen, before any right or wrong. The pick can

@@ -14,6 +14,7 @@ import {
   shownIds,
   switchFor,
   tapFinds,
+  unmirrorTap,
   type AnatomyRegion,
   type AnatomyStructure,
   type LayerGroup,
@@ -191,6 +192,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   const onTap = useCallback(
     (tap: Tap) => {
       if (!region) return;
+      if (mode === "find") tap = unmirrorTap(region, tap);
       const hit = resolveTap(tap, (id) => region.structures.find((s) => s.id === id)!.layer);
       if (mode === "explore") {
         setSelected(hit);

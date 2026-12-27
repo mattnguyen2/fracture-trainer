@@ -57,6 +57,41 @@ export function SlideUp({ children }: { children: React.ReactNode }) {
 }
 
 /**
+ * Keeps the answer just picked above a bar stuck to the bottom of the screen. Checked again when the window changes size,
+ * because Safari's toolbar comes back after a tap low on the screen and lifts the bar, and once more in case a scroll was cut short.
+ * A finger or wheel on the page ends it: from then on the learner decides what is in view.
+ */
+export function useKeepPickClear(bar: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = bar.current!;
+    const clear = () => {
+      const picked = el.parentElement!.querySelector("[data-option][aria-pressed=true]");
+      if (!picked) return;
+      const box = el.getBoundingClientRect();
+      // Safari first reports a sticky box lower than it ends up, so work out where it sticks as well.
+      const top = Math.min(box.top, window.innerHeight - parseFloat(getComputedStyle(el).bottom) - box.height);
+      const over = picked.getBoundingClientRect().bottom + 12 - top;
+      if (over > 0) window.scrollBy({ top: over, behavior: motionOK() ? "smooth" : "auto" });
+    };
+    const again = setTimeout(clear, 600);
+    const stop = () => {
+      clearTimeout(again);
+      window.removeEventListener("resize", clear);
+      window.removeEventListener("touchmove", moved);
+      window.removeEventListener("wheel", moved);
+    };
+    const moved = (e: Event) => {
+      if (!el.contains(e.target as Node)) stop(); // inside the bar only its own text scrolls
+    };
+    window.addEventListener("resize", clear);
+    window.addEventListener("touchmove", moved, { passive: true });
+    window.addEventListener("wheel", moved, { passive: true });
+    clear();
+    return stop;
+  }, [bar]);
+}
+
+/**
  * What comes after an answer: right or wrong, the reason, and the one button that moves on, in thumb reach at the bottom of the
  * screen. It takes its own space after the answers and sticks while they scroll, so nothing under it is ever lost. Its parent
  * must hold the question too, or it has no room to stick. At most half the screen on a phone: a long reason scrolls inside it,
@@ -66,15 +101,7 @@ export function FeedbackSheet({ right, answer, children, action }: { right: bool
   const ref = useRef<HTMLDivElement>(null);
   const place = useRef<HTMLDivElement>(null);
   useSheet(ref);
-  // It may land on the answer just picked: bring that answer back above it.
-  useEffect(() => {
-    const picked = place.current!.parentElement!.querySelector("[data-option][aria-pressed=true]");
-    const sheet = place.current!.getBoundingClientRect();
-    // Safari first reports a sticky box lower than it ends up, so work out where it sticks as well.
-    const top = Math.min(sheet.top, window.innerHeight - parseFloat(getComputedStyle(place.current!).bottom) - sheet.height);
-    const over = picked ? picked.getBoundingClientRect().bottom + 12 - top : 0;
-    if (over > 0) window.scrollBy({ top: over, behavior: motionOK() ? "smooth" : "auto" });
-  }, []);
+  useKeepPickClear(place);
   return (
     <div ref={place} className="sticky bottom-0 z-10 -mx-gutter mt-1 overflow-hidden rounded-t-sheet lg:bottom-4 lg:mx-0 lg:rounded-sheet">
       <div

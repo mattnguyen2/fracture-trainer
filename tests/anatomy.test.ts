@@ -28,6 +28,7 @@ import {
   shownIds,
   switchFor,
   tapFinds,
+  unmirrorTap,
   validateRegion,
   type AnatomyLayer,
   type AnatomyRegion,
@@ -450,12 +451,28 @@ describe("bones in the games", () => {
     expect([inGames(c1), inGames({ ...c1, drawn: true }), inGames({ ...c1, mirrored: "x" })]).toEqual([true, false, false]);
   });
 
-  it("on screen: uncertain bones stay, so levels can be counted; mirrored bones and cartilage do not", () => {
+  it("on screen: uncertain and mirrored bones stay, so levels can be counted and the skeleton is whole; cartilage does not", () => {
     const shown = (id: string) => { const r = own.find((x) => x.region === id)!; return shownIds(r, openingGroups(r), true); };
     expect(shown("own-spine").size).toBe(24);
     expect(shown("own-ribs-sternum").has("rib11")).toBe(true);
     expect([...shown("own-ribs-sternum")].filter((id) => id.startsWith("cartilage"))).toEqual([]);
-    expect([...shown("own-body")].filter((id) => /(?<!hip-bone)-left$|^spine$/.test(id))).toEqual([]);
+    for (const r of own.filter((x) => x.region.startsWith("own-body"))) {
+      const game = shown(r.region);
+      expect(r.structures.filter((s) => s.mirrored && s.layer === "bone" && !game.has(s.id)), r.region).toEqual([]);
+      expect([...game].filter((id) => /cartilage|^spine$/.test(id)), r.region).toEqual([]);
+    }
+  });
+
+  it("Find it: a tap on a mirrored left bone counts as its right one, but her real left hip bone stays itself", () => {
+    const bodies = own.filter((x) => x.region.startsWith("own-body"));
+    expect(bodies.length).toBeGreaterThan(0);
+    for (const r of bodies) {
+      for (const s of r.structures.filter((x) => x.mirrored)) {
+        const [t] = unmirrorTap(r, [{ id: s.id, px: 0 }]);
+        expect(r.structures.some((x) => x.id === t.id && !x.mirrored), s.id).toBe(true);
+      }
+      expect(unmirrorTap(r, [{ id: "hip-bone-left", px: 0 }])).toEqual([{ id: "hip-bone-left", px: 0 }]);
+    }
   });
 
   it("content/bone-descriptions.json covers exactly the bones in the games, with sources and no name in its own clue", () => {

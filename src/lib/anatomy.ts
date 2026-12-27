@@ -106,11 +106,12 @@ export const inSentence = (name: string): string => {
   return /\d$/.test(name) ? lower : `the ${lower}`;
 };
 
-/** Ids on screen. A game hides gated and mirrored parts, whatever the switches say in Explore. Tier C bones stay, or levels would be miscounted.
+/** Ids on screen. A game hides gated parts, whatever the switches say in Explore. Tier C bones stay, or levels would be
+ * miscounted, and so do mirrored ones, or half a skeleton would show.
  * The ghost has its own switch. */
 export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean, ghost = false): Set<string> {
   return new Set(
-    r.structures.filter((s) => (game ? !isGated(s) && !s.ghost && !s.mirrored : groups.has(groupOf(s.layer)) && (ghost || !s.ghost))).map((s) => s.id),
+    r.structures.filter((s) => (game ? !isGated(s) && !s.ghost : groups.has(groupOf(s.layer)) && (ghost || !s.ghost))).map((s) => s.id),
   );
 }
 
@@ -236,6 +237,10 @@ export function resolveTap(tap: Tap, layerOf: (id: string) => AnatomyLayer): str
   if (center && THIN.includes(layerOf(center.id))) return center.id;
   return closest(tap.filter((t) => t.px <= EXPLORE_GRAB_PX && THIN.includes(layerOf(t.id)))) ?? center?.id ?? closest(tap);
 }
+
+/** Find it: a mirrored left bone counts as the right one it was copied from, "femur-left" as "femur". */
+export const unmirrorTap = (r: AnatomyRegion, tap: Tap): Tap =>
+  tap.map((t) => (r.structures.find((s) => s.id === t.id)?.mirrored ? { ...t, id: t.id.replace(/-left$/, "") } : t));
 
 /** Find it: does this tap find the target? */
 export function tapFinds(target: AnatomyStructure, tap: Tap): boolean {

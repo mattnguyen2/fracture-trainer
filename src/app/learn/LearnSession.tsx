@@ -6,7 +6,7 @@ import { AnswerOptions } from "@/components/AnswerOptions";
 import { CaseReveal } from "@/components/CaseReveal";
 import { CaseSplit } from "@/components/CaseSplit";
 import { FilmViewer } from "@/components/FilmViewer";
-import { Celebration, CountUp, FeedbackSheet, RevealStage, SharedTarget, StepEnter } from "@/components/Motion";
+import { Celebration, CountUp, FeedbackSheet, RevealStage, SharedTarget, StepEnter, useKeepPickClear } from "@/components/Motion";
 import { Bar } from "@/components/ProgressParts";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
@@ -305,8 +305,10 @@ const BOTTOM_BAR =
   "sticky bottom-0 z-10 -mx-gutter flex flex-col gap-2 rounded-t-sheet border-t border-line bg-surface px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:bottom-4 lg:mx-0 lg:rounded-sheet lg:border lg:px-5";
 
 function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (confidence: Confidence) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useKeepPickClear(ref);
   return (
-    <div className={BOTTOM_BAR}>
+    <div ref={ref} className={BOTTOM_BAR}>
       <p id="confidence-label" className="font-semibold">
         How sure are you? <span className="font-normal text-muted">{hint}</span>
       </p>

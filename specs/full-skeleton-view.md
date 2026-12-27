@@ -103,7 +103,7 @@ Without it the clavicle sits about 1.3 m from where it belongs.
 - **Legs:** a plane fitted to the two real hip bones works. The mirrored femur sits 1.0 mm from the left hip bone, against 1.2 mm on the right [measured].
 - **Arm and ribs need their own plane.** The hip plane moves the body of the sternum by 21 mm sideways and 18 mm back [measured]. Fit one to the sternum, then check the ribs and clavicle for overlap. **Done, with one change:** only the sideways position comes from the sternum. Its tilt does not, because her sternum leans about 5 degrees (section 14).
 - The left hip bone is never replaced by a mirrored one.
-- Mirrored bones can be tapped in Explore and are hidden in games.
+- Mirrored bones can be tapped in Explore. In games they are on screen but never asked (2026-12-27, replaces "hidden in games"). In Find it a tap on one counts as its right-side bone.
 
 ## 4. Donors and labels
 
@@ -567,7 +567,7 @@ Region views keep today's limits.
 - **Under 40,000 is not permission to ship.** It only means the triangle limit is met. The frame rate test gates the whole view.
 - **A mirrored part** opens the right-side region. The card says "Detail is shown on the right side". The real left hip bone is in the pelvis file.
 - **Hyoid:** drawn, not a tap target. It is in the skull region.
-- **In body games,** mirrored parts are hidden (section 3).
+- **In body games,** mirrored bones are shown but never asked (section 3).
 
 ### The skull copy
 
