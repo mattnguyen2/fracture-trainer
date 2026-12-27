@@ -1,5 +1,6 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
+**Update 2026-12-26, no male vertebra in the body (Mathew):** C5 to C7 are dropped, because they float with nothing behind the ribs. With her own V1 to V6 in, T12 and L1 to L4 no longer fit either, so the next light body has no ghost at all (section 17). This replaces "8 stay" and "C5 to C7 and T12 to L4" everywhere below. **The app still ships the older body** (`light-body.1cecb24704.glb`, with those 8 behind the switch) until the next one passes the phone test.
 **Update 2026-12-26 (Mathew):** our own whole bones are in Name it and Find it, with clues from `matching-game-descriptions.md`. Tier C, drawn, mirrored and see-through parts stay out. This replaces every "out of games until certified" line for bones; soft tissue still waits for an expert.
 **Released 2026-12-25:** the skeleton and all 13 detailed regions are in the normal build, after the phone test passed on an iPhone 17 Pro (`phone-frame-rate-test.md` section 10). This overrides every "not released", "does not ship" and `ANATOMY_PREVIEW` line below, the two-phone rule, and "the app never loads the skull master" in section 8.
 **Update 2026-12-25, light body rebuilt:** section 16 replaces the sizes, the overlap counts and "no patella, no rib cartilage" in sections 1, 7, 8, 13 and 14. **Labels moved:** donor, tier, variant, drawn and review labels show on the credits page only (`/attribution`, section 16). This replaces the "Text shown" table in section 4, the evidence sheet page, and "Explore only" on cards in section 5.
@@ -17,7 +18,7 @@ Builds on `own-3d-model.md`, `anatomy-3d.md`, `anatomy-3d-accuracy.md` section 6
 
 1. **One frame fix covers nine of the eleven frozen files.** Arm and hand are not the only ones carrying the stored move: pelvis, thigh, leg and foot carry the same one. Undo it on all of them together, or the arm fits the ribs and the pelvis does not.
 2. **Two levels of detail.** A light body (37,596 triangles drawn, left side and ghost included, 18 tap targets) and one detailed file per region, loaded on tap. Never all detail at once: that is about 380,000 triangles before the skull, whose master adds 120,970.
-3. **The male spine does not fit the female body.** The 8 vertebrae that clear her bones are shown as a labelled ghost, never as a joined part.
+3. **The male spine does not fit the female body.** None of it is in the next light body, which has her own V1 to V6 instead (section 17). The released body still has 8 of his vertebrae as a labelled ghost, never as a joined part.
 4. **Tier C bones stay visible but are never asked, offered or marked as an answer.** Bones with one doubtful joint edge can be named, but that edge is never asked about.
 5. **Ankle first,** in the viewer we already have. The body view comes after it.
 
@@ -114,7 +115,7 @@ Without it the clavicle sits about 1.3 m from where it belongs.
 She also has six lumbar vertebrae, and he has five.
 
 - **Body view:** see-through and in its own tint, placed by that best shift, behind a switch: **Spine (different donor)**, on by default.
-- **Trimmed (decided 2026-12-25):** C3 and every vertebra that cuts into any of her bones are hidden. 16 are hidden and 8 stay: C5 to C7 and T12 to L4 (section 14). The Spine region itself still shows all 24.
+- **Trimmed (decided 2026-12-25):** C3 and every vertebra that cuts into any of her bones are hidden. In the released body 16 are hidden and 8 stay: C5 to C7 and T12 to L4 (section 14). **Replaced 2026-12-26:** all 24 are hidden in the next body (section 17), so the switch, its label and the lines below on gaps go with it. The Spine region itself still shows all 24.
 - **No scaling or bending to make it fit.**
 - **Always visible while it is on:** "Male spine, see-through. Vertebrae hidden where they do not fit her body." The card adds: "From a different person: a man, 38."
 - **Tap:** opens the Spine region, where it is solid and correct on its own.
@@ -415,7 +416,7 @@ The file is `light-body.b4f99c2463.glb` in the cache's `assembly/` folder, not i
 
 **Rule (Mathew, 2026-12-25, replaces the skull-only rule of the same day):** hide C3 and every ghost vertebra that cuts into any of her bones, ribs and sacrum included. All 24 were tested in full detail against all her bones, mirrored left side included.
 
-**16 hidden, 8 stay: C5, C6, C7, T12, L1, L2, L3, L4.** Three of the 16 (C1, C2, C4) were already hidden. This pass tested the other 21 and hid 13 more.
+**Released body only; section 17 replaces it.** 16 hidden, 8 stay: C5, C6, C7, T12, L1, L2, L3, L4. Three of the 16 (C1, C2, C4) were already hidden. This pass tested the other 21 and hid 13 more.
 
 | Hidden | Cuts into | Deepest |
 |---|---|---|
@@ -590,7 +591,7 @@ File: `light-body.1cecb24704.glb`, 167,928 bytes (164 KB), 34 draw calls. Same s
 - **30 triangles are left.** Anything added to the body view now needs something else simplified. No bone was simplified harder for this build.
 - **Added:** kneecap 210 a side, mirrored on the hip plane. Rib cartilage 1,954 for both sides.
 - **Loss of the new parts:** kneecap 0.34 mm on average, 1.94 worst. Rib cartilage 0.56 on average, 3.62 worst (left cartilage 7). Every other region is as in section 14, except ribs and sternum: 0.54 on average, 3.55 worst (sternal body).
-- **Ghost trim rerun** against the kneecaps and cartilage too: same 16 hidden, same 8 left.
+- **Ghost trim rerun** against the kneecaps and cartilage too: same 16 hidden, same 8 left. Section 17 drops these 8 too.
 
 **Left rib cartilage is a trimmed mesh of its own,** not a mirrored copy of the right. Everything within 0.5 mm of the sternum or the right cartilage, or past the midline, is taken off. The right side is untouched.
 - Trimmed: 1 and 3 to 8, by 1 to 9% of their volume. Cartilage 8 reached 6.2 mm past the midline plane and 7 reached 1.8. Untouched: 2, 9 and 10.
@@ -603,3 +604,47 @@ File: `light-body.1cecb24704.glb`, 167,928 bytes (164 KB), 34 draw calls. Same s
 **Ribs region** now holds the ten right cartilages: 70,398 triangles, 351,236 bytes. The 80,000 opening allowance was for bones only, so releasing it with cartilage needs Mathew's word as well as the phone test.
 
 **Text in view now:** the region's pose note, "Mirrored from the right" on mirrored parts, the cartilage caption, and the ghost's label while it is on. A link in the viewer's footer leads to the credits.
+
+## 17. Next light body: her V1 to V6, no male vertebra, 2026-12-26 [measured]
+
+File: `light-body.c296250ff9.glb`, 174,336 bytes (170 KB), 35 draw calls (was 34), in the cache's `assembly/next/`. Numbers: `tools/own-model/light-body-next.json`, checked by `tests/lightBodyNext.test.ts`.
+**Not in the app.** It waits for the phone test, and for the open points at the end of this section. Until then `light-body.json` stays the record of the released body.
+
+| | Released | Next |
+|---|---|---|
+| Her bones without V1 to V6 | 38,272 | 36,390 |
+| V1 to V6 | 0 | 3,598 |
+| Male vertebrae | 1,698 (8) | 0 |
+| **Drawn, limit 40,000** | **39,970** | **39,988** |
+
+**12 triangles are left.**
+
+### No male vertebra
+- 20 of his 24 cut into a bone drawn as hers. Deepest: T12 into V1, 8.1 mm.
+- C3, C5, C6 and C7 are clear of her and hidden by decision: they would float.
+- So the neck and chest have no vertebrae: 383 mm from the skull to V1. V1 starts 9 mm from right rib 12.
+
+### Her V1 to V6
+- From `own-lumbar.9097ad94e0.glb`, frozen 2026-12-26, record in `tools/own-model/provenance/own-lumbar.json`. Same shape as `7df40a9927`, which it replaces: every triangle is in the same place.
+- **V1 to V6 are places in the column, not levels.** The scan does not settle L1 to L6. Never teach or ask a level from them.
+- **V6's Tier C zones are wider** (Mathew): both side processes and all surface drawn at the bases of its joints. They grew from 2,135 to 4,212 mm2. No drawn surface beside the joints is left outside. The zones also take in some surface the CT does show, which errs to the careful side.
+- Still not marked: about 75 mm2 at the joint bases of V4 and of V5, and about 190 mm2 elsewhere on V6, mostly the spinous process.
+
+### Tier C zones in the light file
+Compression reorders triangles, so a zone kept as a triangle range would be lost. The zones are now split off first: the lower spine is one tap target in two pieces, 3,067 triangles and a Tier C piece of 531 (`tier: "C"`).
+- A light triangle that touches a frozen zone at all goes into the Tier C piece, so the zone is never smaller than the frozen one. All of it is covered.
+- Read back from the packed file: the two pieces hold the right triangles and meet without a crack.
+- V3 has no zone.
+
+### What the other bones gave up
+Rule, set before the trial (builder's, not Mathew's): a region may lose at most 0.05 mm more on average and 0.15 mm more at the 95th percentile. **All pass.** Highest: 0.03 and 0.08 mm.
+- **Hands: identical,** corner for corner, to the released body. The build stops if they are not.
+- Sternum, sacrum, talus and seventh cartilages keep their old share, because thinning broke them.
+- Overlaps: none after nudging, mirrored side included. 15 skull seams touch, was 17.
+- New small flaw: one pinched edge on the left cheekbone. No holes.
+
+### Before the app uses it
+1. **Phone test** of this file (`phone-frame-rate-test.md` section 11). Not run.
+2. **What a tap on the lower spine opens.** No region of ours holds V1 to V6, and the Spine region is the male donor. Mathew decides.
+3. The Spine switch, its label and "her own spine is not built" come out of the app, and the note says that the neck and chest vertebrae are missing.
+4. An ATTRIBUTION.md line for the new file, and the zones shown as Tier C.

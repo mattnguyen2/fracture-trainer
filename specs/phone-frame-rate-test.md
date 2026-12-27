@@ -1,6 +1,7 @@
 # Phone frame rate test: protocol (2026-12-25)
 
-**Status: passed on an iPhone 17 Pro, 2026-12-25 (section 10). Regions released the same day.** No Android was tested: Mathew released on the iPhone alone, which replaces the two-phone rule below.
+**Open: the next light body has not been tested on any phone (section 11).**
+**Status of the released body: passed on an iPhone 17 Pro, 2026-12-25 (section 10). Regions released the same day.** No Android was tested: Mathew released on the iPhone alone, which replaces the two-phone rule below.
 It was the shipping gate in `full-skeleton-view.md` sections 8 and 13.
 The pass marks below were fixed before any phone was measured. Do not change them after seeing a result.
 
@@ -119,3 +120,23 @@ See-through layers cost more than solid ones, so use the **Auto faded** result f
 - **Slowest tap:** 49 ms, limit 50. It passes with 1 ms to spare, so a slower phone may miss it.
 - As reported by Mathew. The per-mode figures (solid, faded, turn, pinch), stutter, worst frame and model 4 were not passed on, so they are not recorded here.
 - **Release decision:** all regions, the ribs at 70,398 triangles included. See DECISIONS.md 2026-12-25.
+
+## 11. Retest: the next light body (set up 2026-12-26, not run)
+
+**Why:** `light-body.c296250ff9.glb` (`full-skeleton-view.md` section 17) has 39,988 triangles in 35 draw calls. The one that passed had 39,970 in 34. A small change, but it is a different file and must pass itself.
+
+**The app's 3D scene also changed since the last run** (2026-12-25, the polish merge: lighting, glide, fades), so the old pass does not cover it. Run model 2 again too.
+**The page was broken by that change** and is fixed: it loads, turns and swaps in a phone-sized WebKit window on the Mac. That run says nothing about a phone's speed. The page now stops with an error if the full triangle count is not on screen, so an empty view cannot pass.
+
+The page now holds the new file as model 1, "Light body, candidate". Models 2 to 4 are unchanged. To test the released body again: `LIGHT=released ./start.sh`.
+
+1. Start as in section 1.
+2. Models 1 and 2: Auto run, Turn, Pinch, 5 taps (section 3). On model 1, tap the lower spine once: all six bones should turn blue together, with no line between the pieces.
+3. Swap test, 10 rounds.
+4. Screenshot the whole table, and note the iPhone's system version. The last run did not record it.
+
+Pass marks are those of section 5. The slowest tap was 49 ms against a limit of 50 last time, so watch that one.
+
+| Date | Phone | System version | File | Result |
+|---|---|---|---|---|
+| Not run | | | `light-body.c296250ff9.glb` | |
