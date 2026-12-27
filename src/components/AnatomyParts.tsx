@@ -12,7 +12,7 @@ interface CardProps {
 
 export function StructureCard({ s, region, onOpen }: CardProps) {
   return (
-    <section data-testid="structure-card" className="rounded-2xl border border-sky/50 bg-sky/10 p-4">
+    <section data-testid="structure-card" className="rounded-3xl bg-sky/10 p-5 shadow-[0_0_32px_-8px] shadow-sky/50">
       <h3 className="text-lg font-semibold leading-snug text-sky">{s.name}</h3>
       <p className={`mt-1 leading-snug ${s.whyItMatters ? "text-ink" : "text-muted"}`}>{s.whyItMatters ?? "Name only. No sourced teaching point yet."}</p>
       {s.shapeNote && <p className="mt-1 text-sm leading-snug text-ink">{s.shapeNote}</p>}
@@ -33,7 +33,7 @@ export function StructureCard({ s, region, onOpen }: CardProps) {
             key={o.region}
             type="button"
             onClick={() => onOpen(o.region)}
-            className="press mt-2 min-h-12 w-full rounded-xl border border-line px-4 font-medium active:bg-raised"
+            className="press mt-3 min-h-12 w-full rounded-full bg-raised px-4 font-medium active:bg-line"
           >
             {o.title} in detail ({formatSize(o.bytes)})
           </button>
@@ -53,8 +53,8 @@ export function StructureList({ region, selected, onSelect }: ListProps) {
   return LAYERS.map((l) => {
     const items = region.structures.filter((s) => s.layer === l.id);
     return items.length ? (
-      <div key={l.id} className="mt-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">{l.label}</h3>
+      <div key={l.id} className="mt-4">
+        <h3 className="text-sm text-muted">{l.label}</h3>
         <ul>
           {items.map((s) => (
             <li key={s.id}>

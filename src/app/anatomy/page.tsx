@@ -23,7 +23,7 @@ export default function AnatomyHub() {
   };
   const games = regionOf(HUB.games.region);
   return (
-    <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-8 px-4 pt-4 pb-8">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
@@ -37,15 +37,15 @@ export default function AnatomyHub() {
           Turn a model, tap its parts, then test yourself. A teaching model, not an exact copy of anyone. Practice only; nothing is recorded.
         </p>
       </header>
-      <section aria-label="Games" className="flex flex-col gap-2">
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Games: {HUB.games.title}</h2>
+      <section aria-label="Games" className="flex flex-col gap-3">
+        <h2 className="text-sm text-muted">Games: {HUB.games.title}</h2>
         <GameButtons region={games.region} credits={creditsFor(games)} />
       </section>
       {card(HUB.hero, regionOf(HUB.hero.region).fallbackImage.src)}
       {HUB.groups.map((g) => (
-        <section key={g.title} aria-label={g.title} className="flex flex-col gap-2">
+        <section key={g.title} aria-label={g.title} className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">{g.title}</h2>
-          {g.regions.map((h) => card(h))}
+          <div className="rounded-3xl bg-surface/50 py-1">{g.regions.map((h) => card(h))}</div>
         </section>
       ))}
       <Link href="/attribution#models" className="min-h-11 py-3 text-sm text-sky underline underline-offset-2">

@@ -80,17 +80,17 @@ export function GameButtons({ region, credits }: Props & { region: string }) {
   const { open, loading, viewer } = useViewer(region, credits);
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-3">
         {GAMES.map((g) => (
           <button
             key={g.id}
             type="button"
             onClick={() => open(g.id)}
             disabled={loading !== null}
-            className="press min-h-14 rounded-xl border border-line bg-raised px-3 py-2 text-left active:bg-line"
+            className="press min-h-14 rounded-2xl bg-surface px-4 py-3 text-left active:bg-raised"
           >
             <span className="block font-medium text-gold">{loading === g.id ? "Opening\u2026" : g.label}</span>
-            <span className="block text-sm leading-snug text-muted">{g.blurb}</span>
+            <span className="block mt-0.5 text-sm leading-snug text-muted">{g.blurb}</span>
           </button>
         ))}
       </div>
@@ -108,7 +108,7 @@ interface RegionCardProps extends Props {
   image?: string;
 }
 
-/** One region on the 3D Identifier page: the whole row opens it. */
+/** One region on the 3D Identifier page: the whole row opens it. With a picture it is the skeleton's large card. */
 export function RegionCard({ region, credits, title, blurb, size, image }: RegionCardProps) {
   const { open, loading, viewer } = useViewer(region, credits);
   return (
@@ -117,13 +117,14 @@ export function RegionCard({ region, credits, title, blurb, size, image }: Regio
         type="button"
         onClick={() => open()}
         disabled={loading !== null}
-        className={`press flex w-full items-center gap-3 rounded-2xl border bg-surface px-4 text-left active:bg-raised ${image ? "min-h-40 border-gold/60 py-3" : "min-h-14 border-line py-2"}`}
+        className={`press flex w-full items-center text-left active:bg-raised ${image ? "gap-5 rounded-3xl bg-surface p-5" : "min-h-16 gap-4 rounded-2xl px-5 py-3"}`}
       >
-        {image && <Image src={image} alt="" width={780} height={860} unoptimized priority className="h-36 w-auto shrink-0 rounded-xl" />}
+        {/* Lighten drops the picture's dark background, so the bones stand on the card itself. */}
+        {image && <Image src={image} alt="" width={780} height={860} unoptimized priority className="-my-1 h-52 w-28 shrink-0 object-cover mix-blend-lighten" />}
         <span className="flex-1">
-          <span className={`block text-ink ${image ? "text-xl font-semibold" : "font-medium"}`}>{loading ? "Opening\u2026" : title}</span>
-          <span className="block text-sm leading-snug text-muted">
-            {blurb} ({size})
+          <span className={`block text-ink ${image ? "text-2xl font-semibold" : "font-medium"}`}>{loading ? "Opening\u2026" : title}</span>
+          <span className={`block text-sm leading-snug text-muted ${image ? "mt-2" : "mt-0.5"}`}>
+            {blurb} <span className="whitespace-nowrap">{size}</span>
           </span>
         </span>
         <Icon name="chevron-right" className="h-5 w-5 text-gold" />

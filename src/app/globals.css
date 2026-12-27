@@ -102,6 +102,38 @@ input[type="range"] {
   transform-origin: 50% 0;
 }
 
+/* 3D viewer (AnatomyViewer.tsx). The stage is a soft pool of light with no edge of its own; the veil fades a zoomed-in model out before the canvas ends. */
+.anatomy-stage {
+  background: radial-gradient(closest-side, var(--color-surface), var(--color-canvas));
+}
+.anatomy-veil {
+  background: linear-gradient(var(--color-canvas), transparent 9%, transparent 91%, var(--color-canvas));
+}
+/* The still picture's bright parts, as a shape in one color. */
+.anatomy-silhouette {
+  background: var(--color-line);
+  mask: var(--still) center / auto 100% no-repeat luminance;
+}
+.anatomy-silhouette[data-done] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .anatomy-silhouette {
+    animation: silhouette-breathe 1.8s ease-in-out infinite;
+  }
+  .anatomy-silhouette[data-done] {
+    animation: silhouette-out 0.36s ease-out;
+  }
+}
+@keyframes silhouette-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes silhouette-out {
+  from { opacity: 0.8; }
+  to { opacity: 0; }
+}
+
 /* Menu drawer (src/components/Menu.tsx) at rest; useDrawer in motion.ts moves it between the two. */
 .drawer-panel:not([data-open]) {
   transform: translateX(-100%);

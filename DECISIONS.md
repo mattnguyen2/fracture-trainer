@@ -335,3 +335,9 @@ Dated one-line decision log. Newest at the bottom.
   - Standard keys are word for word the same. All three rural keys were reworded, because the old ones broke option rules ("only", or several actions in one option). The decisions did not change.
   - clavicle-allman-003 now cites a review of 220 medial clavicle fractures (Asadollahi 2019), replacing the sternoclavicular dislocation evidence line. This answers the 2026-12-20 note that no such review was found. The rural grade stays D: imaging before reduction is still expert practice.
   - Open: the clavicle-allman-001 film is from a 39-year-old woman, but the stem says a 24-year-old man. The clavicle-handlebars-mixed walkthrough shares that patient, so both must change together.
+- 2026-12-26: 3D Identifier design polish, asked for by Mathew. The games row, skeleton hero, four groups, region views and layer switches stay.
+  - Cards, switches and buttons have no outlines. A switch that is on is a filled pill with a solid dot; off is bare text with a ring, no longer struck through.
+  - Light is a key from the upper left, a cool rim from behind and a soft fill, on matte bone. The far side darkens a little. Shape and color only: no mesh changed.
+  - A turn or a pinch glides to a stop, views turn instead of jumping, and layers fade. The viewer still draws only while something moves. Under reduced motion all of it is instant.
+  - Builder's choice: "Ligaments" and "Cartilage" that are not built yet are one line in the small print instead of two disabled switches. Replaces the disabled switches of 2026-12-26.
+  - Nerves and vessels stay one switch, on the older ankle model only.
