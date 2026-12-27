@@ -471,3 +471,4 @@ Dated one-line decision log. Newest at the bottom.
   - `light-body.2991f5296d.glb` replaces `light-body.c296250ff9.glb`: 39,988 of 40,000 triangles, hands identical to the released body, no male vertebra.
   - Builder's choice: the gate is one line in `content/anatomy/index.json`. It names the exact file, so a rebuilt body needs a new test. It holds back the Lower spine region and the "Male spine" name too, because the released body still says that her own spine is not built.
   - V1 to V6 are Explore only: no game asks them, because their levels are not settled.
+- 2026-12-26: Phone gate open. `light-body.2991f5296d.glb` passed on an iPhone (iOS 18.7, as reported by Mathew): 60 fps, slowest tap 32 ms, male spine 60 fps with a 35 ms tap, swap 10 rounds clean. The app now shows the skeleton with her V1 to V6, the Lower spine region, and the "Male spine" name.

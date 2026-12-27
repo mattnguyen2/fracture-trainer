@@ -37,7 +37,7 @@
       ]
     }
   ],
-  "phoneGate": { "file": "light-body.2991f5296d.glb", "sha256": "2991f5296d7c47820fec3da1d6b68ce5e74bffbeb46e3649d415257e9125acc6", "passed": null },
+  "phoneGate": { "file": "light-body.2991f5296d.glb", "sha256": "2991f5296d7c47820fec3da1d6b68ce5e74bffbeb46e3649d415257e9125acc6", "passed": { "date": "2026-12-26", "phone": "iPhone", "system": "iOS 18.7" } },
   "next": {
     "games": { "title": "Skeleton", "region": "own-body-next" },
     "hero": { "title": "Skeleton", "region": "own-body-next", "blurb": "The whole skeleton in one light model. Tap a part, then open its region." },

@@ -121,7 +121,7 @@ See-through layers cost more than solid ones, so use the **Auto faded** result f
 - As reported by Mathew. The per-mode figures (solid, faded, turn, pinch), stutter, worst frame and model 4 were not passed on, so they are not recorded here.
 - **Release decision:** all regions, the ribs at 70,398 triangles included. See DECISIONS.md 2026-12-25.
 
-## 11. Retest: the next light body (set up 2026-12-26, not run)
+## 11. Retest: the next light body (passed 2026-12-26)
 
 **Why:** `light-body.2991f5296d.glb` (`full-skeleton-view.md` section 17; it replaces `c296250ff9`, same shape, wider Tier C zones on V4 and V5) has 39,988 triangles in 35 draw calls. The one that passed had 39,970 in 34. A small change, but it is a different file and must pass itself.
 
@@ -139,7 +139,9 @@ Pass marks are those of section 5. The slowest tap was 49 ms against a limit of 
 
 | Date | Phone | System version | File | Result |
 |---|---|---|---|---|
-| Not run | | | `light-body.2991f5296d.glb` | |
+| 2026-12-26 | iPhone, model not given | iOS 18.7 | `light-body.2991f5296d.glb` | **Pass:** 60 fps, slowest tap 32 ms. Male spine 60 fps, tap 35 ms. Swap 10 rounds clean |
+
+As reported by Mathew. Per-mode figures and stutter were not passed on. The gate is open in `content/anatomy/index.json`.
 
 On model 1 the side processes of the lower spine are now paler than the rest. That is the Tier C color, not a fault.
 

@@ -608,7 +608,7 @@ File: `light-body.1cecb24704.glb`, 167,928 bytes (164 KB), 34 draw calls. Same s
 ## 17. Next light body: her V1 to V6, no male vertebra, 2026-12-26 [measured]
 
 File: `light-body.2991f5296d.glb`, 174,528 bytes (170 KB), 35 draw calls (was 34), in the cache's `assembly/next/`. Numbers: `tools/own-model/light-body-next.json`, checked by `tests/lightBodyNext.test.ts`.
-**Behind the phone gate** (end of this section): built and wired, but the app shows the released body until a phone pass is recorded. Until then `light-body.json` stays the record of the released body.
+**Released 2026-12-26:** the phone pass is recorded, so the phone gate (end of this section) is open and the app shows this body. `light-body.json` is now the record of the body before it.
 
 | | Released | Next |
 |---|---|---|
@@ -659,5 +659,5 @@ Rule, set before the trial (builder's, not Mathew's): a region may lose at most 
 - The Spine switch, its label and "her own spine is not built" are gone from the new body. Its note says the vertebrae of the neck and chest are missing.
 
 ### Still to do
-1. **Phone test.** Not run.
+1. ~~Phone test.~~ Passed 2026-12-26 (`phone-frame-rate-test.md` section 11).
 2. Nobody with anatomy training has looked at V1 to V6.
