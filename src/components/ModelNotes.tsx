@@ -6,6 +6,7 @@ const tierNote = (s: AnatomyStructure) =>
   [
     s.tier === "C" && `${s.drawn ? "Drawn, not fully seen in the scan." : "Uncertain."} ${s.tierReason}`,
     s.tierCEdge && `One joint edge is uncertain. ${s.tierCEdge}`,
+    s.tierCZone && `The paler parts are uncertain. ${s.tierCZone}`,
     s.variant && `${s.variant.label}. ${s.variant.note}`,
     s.holdsTierC,
     s.ghost && `${s.ghost.card} ${s.ghost.label}`,

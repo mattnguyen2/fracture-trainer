@@ -1,0 +1,207 @@
+{
+  "region": "own-lumbar",
+  "title": "Lower spine",
+  "packs": [],
+  "note": "Her own six vertebrae below the ribs, V1 to V6, as she lay in the scanner. Not the curve of a standing spine. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "This scan does not settle which level each vertebra is, so none is named as one and none is in a game. A little more surface drawn on V4, V5 and V6, mostly on the spinous process of V6, is not marked.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-lumbar.6a607c2893.glb",
+    "sha256": "6a607c28934137c512df1e02cb149b0c8140f8ca15458065eb98a7335ca98c15",
+    "triangles": 24914,
+    "provenance": "tools/own-model/provenance/own-lumbar.json"
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (6 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-lumbar.982a0c8a66.glb",
+    "attributionId": "attr-3d-19",
+    "bytes": 135272,
+    "triangles": 24914
+  },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-lumbar.webp",
+    "alt": "Lower spine model, seen from the front."
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.0023,
+        -0.3269,
+        0.3605
+      ],
+      "target": [
+        -0.0023,
+        -0.3269,
+        -0.08
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.4428,
+        -0.3269,
+        -0.08
+      ],
+      "target": [
+        -0.0023,
+        -0.3269,
+        -0.08
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.0023,
+        -0.3269,
+        -0.5206
+      ],
+      "target": [
+        -0.0023,
+        -0.3269,
+        -0.08
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.4382,
+        -0.3269,
+        -0.08
+      ],
+      "target": [
+        -0.0023,
+        -0.3269,
+        -0.08
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "v1",
+      "name": "V1",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_lumbar_v1"
+      ],
+      "side": "middle",
+      "triangles": 4152,
+      "tierCZone": "Both side processes: their walls hardly show in the scan.",
+      "exploreOnly": true,
+      "shapeNote": "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "v2",
+      "name": "V2",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_lumbar_v2"
+      ],
+      "side": "middle",
+      "triangles": 4064,
+      "tierCZone": "Both side processes: their walls hardly show in the scan.",
+      "exploreOnly": true,
+      "shapeNote": "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "v3",
+      "name": "V3",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_lumbar_v3"
+      ],
+      "side": "middle",
+      "triangles": 4110,
+      "exploreOnly": true,
+      "shapeNote": "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "v4",
+      "name": "V4",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_lumbar_v4"
+      ],
+      "side": "middle",
+      "triangles": 4170,
+      "tierCZone": "Both side processes: their walls hardly show in the scan. Also the surface drawn at the bases of its joints.",
+      "exploreOnly": true,
+      "shapeNote": "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "v5",
+      "name": "V5",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_lumbar_v5"
+      ],
+      "side": "middle",
+      "triangles": 4158,
+      "tierCZone": "Both side processes: their walls hardly show in the scan. Also the surface drawn at the bases of its joints.",
+      "exploreOnly": true,
+      "shapeNote": "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "v6",
+      "name": "V6",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_lumbar_v6"
+      ],
+      "side": "middle",
+      "triangles": 4260,
+      "tierCZone": "Both side processes: their walls hardly show in the scan. Also the surface drawn at the bases of its joints.",
+      "exploreOnly": true,
+      "shapeNote": "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

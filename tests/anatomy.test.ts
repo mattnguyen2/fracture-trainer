@@ -10,7 +10,8 @@ import { describe, expect, it } from "vitest";
 import {
   allRegions,
   groupOf,
-  HUB,
+  HUB as OPEN_HUB,
+  hubFor,
   inGames,
   inSentence,
   isUnreviewed,
@@ -21,6 +22,7 @@ import {
   modelFiles,
   nameOptions,
   openingGroups,
+  PHONE_GATE,
   regionForPack,
   resolveTap,
   shownIds,
@@ -35,7 +37,11 @@ import { loadAnatomy, loadAttribution, loadCredits, loadPacks } from "@/lib/cont
 
 const ROOT = join(__dirname, "..");
 const PUBLIC = join(ROOT, "public");
-const regions = loadAnatomy();
+/** The released hub. The one behind the phone gate has its own tests, "behind the phone gate". Both are checked whichever is open. */
+const HUB = hubFor(false);
+const regions = loadAnatomy(HUB);
+const gated = loadAnatomy(hubFor(true));
+const every = [...regions, ...gated.filter((r) => !regions.some((x) => x.region === r.region))];
 const own = regions.filter((r) => r.donor);
 const ankle = regions.find((r) => r.region === "ankle")!;
 const readJson = (f: string) => JSON.parse(readFileSync(join(ROOT, f), "utf8"));
@@ -46,7 +52,7 @@ const clone = (r: AnatomyRegion): AnatomyRegion => structuredClone(r);
 interface Gltf {
   asset: { copyright?: string };
   nodes: { name: string; mesh?: number; extras?: { source?: string; structure?: string } }[];
-  meshes: { primitives: { indices: number; material?: number }[] }[];
+  meshes: { primitives: { indices: number; material?: number; extras?: { tier?: string } }[] }[];
   accessors: { count: number }[];
   images?: unknown[];
   textures?: unknown[];
@@ -63,12 +69,12 @@ function readGlb(src: string): Gltf {
 describe("content/anatomy", () => {
   it("every region passes the content checks", () => {
     expect(regions.length).toBeGreaterThan(0);
-    expect(regions.flatMap(validateRegion)).toEqual([]);
+    expect(every.flatMap(validateRegion)).toEqual([]);
   });
 
   it("the pack index, region files and packs.json agree", () => {
     const files = readdirSync(join(ROOT, "content/anatomy")).filter((f) => f !== "index.json");
-    expect(files.sort()).toEqual(regions.map((r) => `${r.region}.json`).sort());
+    expect(files.sort()).toEqual(every.map((r) => `${r.region}.json`).sort());
     const known = loadPacks().map((p) => p.id);
     for (const r of regions) {
       for (const p of r.packs) {
@@ -84,7 +90,7 @@ describe("content/anatomy", () => {
   });
 });
 
-describe.each(regions.map((r) => [r.region, r] as const))("model file: %s", (_, r) => {
+describe.each(every.map((r) => [r.region, r] as const))("model file: %s", (_, r) => {
   const gltf = readGlb(r.model.src);
   const meshNodes = gltf.nodes.filter((n) => n.mesh !== undefined);
   const byNode = new Map(inFirstFile(r).flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])));
@@ -159,7 +165,7 @@ describe("our own bones", () => {
   });
 
   it("match the frozen files: hash, donor, side and triangles", () => {
-    for (const { region } of own.filter((p) => p.region !== "own-body")) {
+    for (const { region } of [...own.filter((p) => p.region !== "own-body"), { region: "own-lumbar" }]) {
       const r = readJson(`content/anatomy/${region}.json`);
       const p = readJson(r.frozen.provenance);
       expect([r.frozen.file, r.frozen.sha256]).toEqual([p.file, p.sha256]);
@@ -213,6 +219,66 @@ describe("our own bones", () => {
     const opens = own.flatMap((r) => r.structures.flatMap((s) => s.opens ?? []));
     for (const o of opens) expect(own.find((r) => r.region === o.region)?.model.bytes, o.region).toBe(o.bytes);
     expect(new Set(opens.map((o) => o.region)).size).toBe(own.length - 1);
+  });
+});
+
+describe("behind the phone gate", () => {
+  const at = (id: string) => gated.find((r) => r.region === id)!;
+  const body = at("own-body-next"), lumbar = at("own-lumbar");
+  const record = readJson("tools/own-model/light-body-next.json");
+  const V = ["v1", "v2", "v3", "v4", "v5", "v6"];
+  const ids = (hub: typeof HUB) => [hub.hero, ...hub.groups.flatMap((g) => g.regions)].map((h) => h.region);
+
+  it("the app shows the released body until a phone has passed this exact file", () => {
+    const hash = createHash("sha256").update(readFileSync(join(PUBLIC, body.model.src))).digest("hex");
+    expect([PHONE_GATE.file, PHONE_GATE.sha256]).toEqual([record.file.name, record.file.sha256]);
+    expect(hash).toBe(PHONE_GATE.sha256);
+    expect(OPEN_HUB).toEqual(hubFor(PHONE_GATE.passed !== null));
+    if (PHONE_GATE.passed) for (const k of ["date", "phone", "system"] as const) expect(PHONE_GATE.passed[k], k).toMatch(/\S/);
+    else expect(allRegions().filter((r) => ["own-body-next", "own-lumbar"].includes(r))).toEqual([]);
+    expect(ids(HUB)).not.toContain("own-lumbar");
+  });
+
+  it("changes only the skeleton, adds Lower spine, and labels the male spine", () => {
+    expect([hubFor(true).hero.region, hubFor(true).games.region]).toEqual(["own-body-next", "own-body-next"]);
+    expect(ids(hubFor(true)).filter((r) => !ids(HUB).includes(r)).sort()).toEqual(["own-body-next", "own-lumbar"]);
+    expect(ids(HUB).filter((r) => !ids(hubFor(true)).includes(r))).toEqual(["own-body"]);
+    const spine = hubFor(true).groups.flatMap((g) => g.regions).find((h) => h.region === "own-spine")!;
+    expect(spine.title).toBe("Male spine");
+    expect(spine.blurb).toMatch(/different person.*Not part of the skeleton/);
+  });
+
+  it("a tap on the lower spine opens her own V1 to V6, and nothing in the body is his or opens his spine", () => {
+    const part = body.structures.find((s) => s.id === "lumbar")!;
+    expect(part.opens).toEqual([{ region: "own-lumbar", title: "Lower spine", bytes: lumbar.model.bytes }]);
+    expect(body.structures.some((s) => s.ghost || s.sources.some((x) => !x.endsWith("Female")))).toBe(false);
+    const opens = body.structures.flatMap((s) => s.opens ?? []);
+    for (const o of opens) expect(at(o.region).model.bytes, o.region).toBe(o.bytes);
+    expect(new Set(opens.map((o) => o.region))).toEqual(new Set(ids(hubFor(true)).filter((r) => !["own-body-next", "own-spine"].includes(r))));
+    expect(body.note).toMatch(/Not here: the vertebrae of her neck and chest/);
+  });
+
+  it("V1 to V6 are places, never levels, and never in a game", () => {
+    expect(lumbar.structures.map((s) => s.name)).toEqual(V.map((v) => v.toUpperCase()));
+    expect(lumbar.donor?.id).toBe("Visible Human Female");
+    for (const s of [...lumbar.structures, body.structures.find((x) => x.id === "lumbar")!]) {
+      expect(s.shapeNote).toMatch(/They are not level names/);
+      expect(inGames({ ...s, certified: { by: "x", date: "x" } })).toBe(false);
+    }
+    expect(lumbar.quiz).toEqual([]);
+    expect(body.quiz).toHaveLength(regions.find((r) => r.region === "own-body")!.quiz.length);
+  });
+
+  it("the Tier C zones are pieces of their own in both files, as large as recorded", () => {
+    const zones = (src: string) => {
+      const g = readGlb(src);
+      return Object.fromEntries(g.nodes.filter((n) => n.mesh !== undefined).map((n) =>
+        [n.name, g.meshes[n.mesh!].primitives.filter((p) => p.extras?.tier === "C").reduce((sum, p) => sum + g.accessors[p.indices].count / 3, 0)] as const).filter(([, n]) => n > 0));
+    };
+    expect(zones(lumbar.model.src)).toEqual({ own_lumbar_v1: 497, own_lumbar_v2: 318, own_lumbar_v4: 665, own_lumbar_v5: 692, own_lumbar_v6: 1335 });
+    expect(zones(body.model.src)).toEqual({ lumbar: record.nodes.find((n: { name: string }) => n.name === "lumbar").tierCTriangles });
+    expect(lumbar.structures.filter((s) => s.tierCZone).map((s) => s.id)).toEqual(["v1", "v2", "v4", "v5", "v6"]);
+    for (const v of ["v4", "v5", "v6"]) expect(lumbar.structures.find((s) => s.id === v)!.tierCZone).toMatch(/bases of its joints/);
   });
 });
 describe("our own ankle ligaments", () => {
@@ -515,7 +581,7 @@ it("nothing laid over the 3D canvas takes its touches", () => {
 describe("public/models", () => {
   it("has no leftover files and stays within the total budget", () => {
     const files = readdirSync(join(PUBLIC, "models"));
-    expect(files.map((f) => `/models/${f}`).sort()).toEqual(modelFiles(regions).map((m) => m.src).sort());
+    expect(files.map((f) => `/models/${f}`).sort()).toEqual(modelFiles(every).map((m) => m.src).sort());
     expect(files.reduce((n, f) => n + statSync(join(PUBLIC, "models", f)).size, 0)).toBeLessThanOrEqual(MAX_ALL_MODELS_BYTES);
   });
 });

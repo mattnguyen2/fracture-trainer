@@ -10,7 +10,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StructureCard, StructureList } from "@/components/AnatomyParts";
 import { ModelNotes } from "@/components/ModelNotes";
-import { isGated, isUnreviewed, LAYER_GROUPS, nameOptions, openingGroups, shownIds, validateRegion } from "@/lib/anatomy";
+import { hubFor, isGated, isUnreviewed, LAYER_GROUPS, nameOptions, openingGroups, shownIds, validateRegion } from "@/lib/anatomy";
 import { loadAnatomy, loadCases, loadCredits, loadWalkthroughs } from "@/lib/content";
 import { noFilmCases, pendingImageCases, STEP2_LEGACY_PACKS, step2Report, walkthroughCoverage, type PackFile } from "@/lib/validateCases";
 
@@ -32,7 +32,7 @@ function checkNotes(r: Noted) {
   const variant = r.donor?.variant;
   for (const t of [r.donor?.label, variant?.label, variant?.note, r.limits, ...Object.values(r.layerFiles ?? {}).map((f) => f.limits)]) if (t) expect(html).toContain(t);
   for (const s of r.structures) {
-    for (const t of [s.tierReason, s.tierCEdge, s.variant?.label, s.variant?.note, s.holdsTierC, s.ghost?.card, s.ghost?.label]) if (t) expect(html, s.id).toContain(t);
+    for (const t of [s.tierReason, s.tierCEdge, s.tierCZone, s.variant?.label, s.variant?.note, s.holdsTierC, s.ghost?.card, s.ghost?.label]) if (t) expect(html, s.id).toContain(t);
     if (s.drawn) expect(html).toContain(`${s.name}:</span> Drawn`);
   }
 }
@@ -44,7 +44,9 @@ describe.skipIf(!process.env.LAUNCH_CHECK)("launch readiness", () => {
   });
 
   // Parts no expert has checked may ship. Only whole bones among them are quizzed (Mathew, 2026-12-26). Review status, donor, tiers and variants are on the credits page only (Mathew, 2026-12-25).
-  describe.each(loadAnatomy().map((r) => [r.region, r] as const))("3D region: %s", (_, r) => {
+  // Both hubs, so what waits behind the phone gate is ready before it opens.
+  const every = new Map([...loadAnatomy(hubFor(false)), ...loadAnatomy(hubFor(true))].map((r) => [r.region, r]));
+  describe.each([...every])("3D region: %s", (_, r) => {
     const gated = r.structures.filter(isUnreviewed);
 
     it("gates every nerve, vessel and small ligament without a named expert", () => {

@@ -61,6 +61,10 @@ export interface AnatomyStructure {
   drawn?: boolean;
   /** One joint edge is uncertain, the rest of the bone is not. */
   tierCEdge?: string;
+  /** Part of the bone is Tier C: a piece of the mesh marked tier C in the file, drawn paler. */
+  tierCZone?: string;
+  /** Never in a game, because its name is not certain. */
+  exploreOnly?: true;
   variant?: Variant;
   /** What not to read from the shape. On the card, unlike tiers and review status. */
   shapeNote?: string;
@@ -94,7 +98,7 @@ export const isGated = (s: AnatomyStructure): boolean => isUnreviewed(s) && s.la
 
 /** May be asked, or offered as an answer. Tier C, drawn parts and cartilage stay out even after an expert certifies them. */
 export const inGames = (s: AnatomyStructure): boolean =>
-  !isGated(s) && s.tier !== "C" && !s.drawn && s.layer !== "cartilage" && s.layer !== "joint-cartilage" && !s.ghost && !s.mirrored;
+  !isGated(s) && s.tier !== "C" && !s.drawn && s.layer !== "cartilage" && s.layer !== "joint-cartilage" && !s.ghost && !s.mirrored && !s.exploreOnly;
 
 /** "the talus", but "L2" and "rib 3": numbered bones take no article, and vertebrae keep their capital. */
 export const inSentence = (name: string): string => {
@@ -184,7 +188,18 @@ interface HubIndex {
   hero: HubEntry;
   groups: { title: string; regions: HubEntry[] }[];
 }
-export const HUB: HubIndex = packIndex;
+
+/** `phoneGate` in content/anatomy/index.json: the light body that waits for its phone test (specs/phone-frame-rate-test.md section 11). */
+export interface PhoneGate {
+  file: string;
+  sha256: string;
+  /** Filled in once that exact file has passed. Opens the hub in `next`. */
+  passed: { date: string; phone: string; system: string } | null;
+}
+export const PHONE_GATE = packIndex.phoneGate as PhoneGate;
+/** The hub before the phone test has passed, and after. */
+export const hubFor = (passed: boolean): HubIndex => (passed ? { ...packIndex, ...packIndex.next } : packIndex);
+export const HUB: HubIndex = hubFor(PHONE_GATE.passed !== null);
 
 /** The region a case pack opens in 3D, or null when it has no model. */
 export function regionForPack(pack: string): string | null {

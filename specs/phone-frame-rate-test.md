@@ -123,7 +123,7 @@ See-through layers cost more than solid ones, so use the **Auto faded** result f
 
 ## 11. Retest: the next light body (set up 2026-12-26, not run)
 
-**Why:** `light-body.c296250ff9.glb` (`full-skeleton-view.md` section 17) has 39,988 triangles in 35 draw calls. The one that passed had 39,970 in 34. A small change, but it is a different file and must pass itself.
+**Why:** `light-body.2991f5296d.glb` (`full-skeleton-view.md` section 17; it replaces `c296250ff9`, same shape, wider Tier C zones on V4 and V5) has 39,988 triangles in 35 draw calls. The one that passed had 39,970 in 34. A small change, but it is a different file and must pass itself.
 
 **The app's 3D scene also changed since the last run** (2026-12-25, the polish merge: lighting, glide, fades), so the old pass does not cover it. Run model 2 again too.
 **The page was broken by that change** and is fixed: it loads, turns and swaps in a phone-sized WebKit window on the Mac. That run says nothing about a phone's speed. The page now stops with an error if the full triangle count is not on screen, so an empty view cannot pass.
@@ -139,4 +139,10 @@ Pass marks are those of section 5. The slowest tap was 49 ms against a limit of 
 
 | Date | Phone | System version | File | Result |
 |---|---|---|---|---|
-| Not run | | | `light-body.c296250ff9.glb` | |
+| Not run | | | `light-body.2991f5296d.glb` | |
+
+On model 1 the side processes of the lower spine are now paler than the rest. That is the Tier C color, not a fault.
+
+**After a pass: open the gate.** In `content/anatomy/index.json`, `phoneGate`, replace `"passed": null` with
+`"passed": { "date": "2026-12-..", "phone": "iPhone 17 Pro", "system": "iOS .." }`, fill in the table above, run `npm test`, `npm run check:launch` and `npm run build`, and commit. Nothing else changes by hand.
+**After a fail:** leave `passed` at null. The app keeps the released body.

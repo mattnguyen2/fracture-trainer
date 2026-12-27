@@ -607,8 +607,8 @@ File: `light-body.1cecb24704.glb`, 167,928 bytes (164 KB), 34 draw calls. Same s
 
 ## 17. Next light body: her V1 to V6, no male vertebra, 2026-12-26 [measured]
 
-File: `light-body.c296250ff9.glb`, 174,336 bytes (170 KB), 35 draw calls (was 34), in the cache's `assembly/next/`. Numbers: `tools/own-model/light-body-next.json`, checked by `tests/lightBodyNext.test.ts`.
-**Not in the app.** It waits for the phone test, and for the open points at the end of this section. Until then `light-body.json` stays the record of the released body.
+File: `light-body.2991f5296d.glb`, 174,528 bytes (170 KB), 35 draw calls (was 34), in the cache's `assembly/next/`. Numbers: `tools/own-model/light-body-next.json`, checked by `tests/lightBodyNext.test.ts`.
+**Behind the phone gate** (end of this section): built and wired, but the app shows the released body until a phone pass is recorded. Until then `light-body.json` stays the record of the released body.
 
 | | Released | Next |
 |---|---|---|
@@ -625,14 +625,14 @@ File: `light-body.c296250ff9.glb`, 174,336 bytes (170 KB), 35 draw calls (was 34
 - So the neck and chest have no vertebrae: 383 mm from the skull to V1. V1 starts 9 mm from right rib 12.
 
 ### Her V1 to V6
-- From `own-lumbar.9097ad94e0.glb`, frozen 2026-12-26, record in `tools/own-model/provenance/own-lumbar.json`. Same shape as `7df40a9927`, which it replaces: every triangle is in the same place.
+- From `own-lumbar.6a607c2893.glb`, frozen 2026-12-26, record in `tools/own-model/provenance/own-lumbar.json`. Same shape as `9097ad94e0`, which it replaces, and `7df40a9927` before it: every triangle is in the same place.
 - **V1 to V6 are places in the column, not levels.** The scan does not settle L1 to L6. Never teach or ask a level from them.
 - **V6's Tier C zones are wider** (Mathew): both side processes and all surface drawn at the bases of its joints. They grew from 2,135 to 4,212 mm2. No drawn surface beside the joints is left outside. The zones also take in some surface the CT does show, which errs to the careful side.
-- **V4 and V5 follow V6** (Mathew, 2026-12-26): the surface drawn at their joint bases, about 75 mm2 on each, is Tier C. Refreeze pending: neither the frozen file nor this light file marks it yet.
-- Still not marked: about 190 mm2 elsewhere on V6, mostly the spinous process.
+- **V4 and V5 follow V6** (Mathew, 2026-12-26): the surface drawn at their joint bases, about 75 mm2 on each, is Tier C. Marked by the same rule as V6, in the frozen file and here. V4 grew from 1,413 to 1,850 mm2 and V5 from 1,262 to 1,841. No drawn surface beside the joints is left outside.
+- Still not marked: about 190 mm2 elsewhere on V6, mostly the spinous process, and about 83 on V4 and 58 on V5.
 
 ### Tier C zones in the light file
-Compression reorders triangles, so a zone kept as a triangle range would be lost. The zones are now split off first: the lower spine is one tap target in two pieces, 3,067 triangles and a Tier C piece of 531 (`tier: "C"`).
+Compression reorders triangles, so a zone kept as a triangle range would be lost. The zones are now split off first: the lower spine is one tap target in two pieces, 2,985 triangles and a Tier C piece of 613 (`tier: "C"`).
 - A light triangle that touches a frozen zone at all goes into the Tier C piece, so the zone is never smaller than the frozen one. All of it is covered.
 - Read back from the packed file: the two pieces hold the right triangles and meet without a crack.
 - V3 has no zone.
@@ -644,8 +644,20 @@ Rule, set before the trial (builder's, not Mathew's): a region may lose at most 
 - Overlaps: none after nudging, mirrored side included. 15 skull seams touch, was 17.
 - New small flaw: one pinched edge on the left cheekbone. No holes.
 
-### Before the app uses it
-1. **Phone test** of this file (`phone-frame-rate-test.md` section 11). Not run.
-2. **A lumbar region of her own V1 to V6.** A tap on the lower spine opens it (Mathew, 2026-12-26). The male Spine stays a separate region, labelled as a variant. Not built.
-3. The Spine switch, its label and "her own spine is not built" come out of the app, and the note says that the neck and chest vertebrae are missing.
-4. An ATTRIBUTION.md line for the new file, and the zones shown as Tier C, with V4 and V5 marked first (refreeze, then rebuild this file).
+### The phone gate
+- `phoneGate` in `content/anatomy/index.json` names the exact file and its SHA-256. While `passed` is null, the app uses the released hub. When it holds a date, phone and system, the app uses the hub under `next`.
+- Tests stop a gate whose hash is not the file in `public/models`. A rebuilt body needs a new hash there, and a new phone test.
+- **Behind it:** the skeleton with her V1 to V6 (`own-body-next`), the Lower spine region, and the new name of the male spine. The two model files are in `public/models` with ATTRIBUTION.md lines, but no page, credit list or offline save links to them.
+- How to run the test and open the gate: `phone-frame-rate-test.md` section 11.
+- After the pass: a later session can remove `own-body` and the old hub.
+
+### Lower spine region
+- `own-lumbar`: V1 to V6 in full detail, 24,914 triangles, 135,272 bytes, under the 40,000 opening limit. A tap on the lower spine shows its card, and the button on it opens the region, as for every other part.
+- The Tier C zones are pieces of their own in this file too, drawn paler. What they mean is on the credits page, like all tiers.
+- Each card says that V1 to V6 are places, not level names. Nothing in it is asked in a game, and the region has no game tabs (`exploreOnly`).
+- **Male spine:** its hub row becomes "Male spine", with "from a different person: a man, 38. Not part of the skeleton". No part of the body opens it. The region file itself is unchanged, so inside the viewer its title is still "Spine".
+- The Spine switch, its label and "her own spine is not built" are gone from the new body. Its note says the vertebrae of the neck and chest are missing.
+
+### Still to do
+1. **Phone test.** Not run.
+2. Nobody with anatomy training has looked at V1 to V6.

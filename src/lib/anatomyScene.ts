@@ -107,7 +107,7 @@ export async function createAnatomyScene(
   const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial; color: number; opacity: number; alpha: number; goal: number }[] = [];
   const addPart = (mesh: Mesh, id: string) => {
     const s = byId.get(id);
-    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" ? (PALE[s.layer] ?? "tierC") : s.layer];
+    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" || mesh.geometry.userData.tier === "C" ? (PALE[s.layer] ?? "tierC") : s.layer];
     const opacity = s?.ghost ? GHOST_OPACITY : 1;
     const material = new MeshStandardMaterial({ color, roughness: 0.95, opacity, transparent: opacity < 1, depthWrite: opacity === 1 });
     mesh.material = material;

@@ -3,7 +3,7 @@
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { allRegions, type AnatomyRegion } from "./anatomy";
+import { allRegions, HUB, type AnatomyRegion } from "./anatomy";
 import { creditLine, parseAttribution, type AttributionRow } from "./attribution";
 import { teaserOf, type CaseSummary } from "./dashboard";
 import type { ComparePair, ReferenceSystem } from "./reference";
@@ -93,7 +93,7 @@ export function loadComparePairs(): ComparePair[] {
 const readRegion = (r: string) => JSON.parse(readFileSync(join(ROOT, "content/anatomy", `${r}.json`), "utf8")) as AnatomyRegion;
 
 /** Released 3D anatomy regions (specs/anatomy-3d.md), as listed in content/anatomy/index.json. */
-export const loadAnatomy = (): AnatomyRegion[] => allRegions().map(readRegion);
+export const loadAnatomy = (hub = HUB): AnatomyRegion[] => allRegions(hub).map(readRegion);
 
 
 /** Walkthroughs (specs/walkthrough.md), in content/walkthroughs/index.json order. */
