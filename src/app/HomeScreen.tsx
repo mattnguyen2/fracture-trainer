@@ -80,12 +80,13 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
       cta = t.caseIds.length > 0 ? "Practice more" : "See today\u2019s set";
     } else if (t.caseIds.length === 0) {
       status = "Nothing due today";
-      detail = "You have seen every case, and nothing you missed is due yet. Try Rounds, or come back tomorrow.";
+      detail = "You have done every case today. Try Rounds, or come back tomorrow.";
     } else {
       status = `${t.caseIds.length} case${t.caseIds.length === 1 ? "" : "s"} ready`;
       const parts = [];
       if (t.reviews) parts.push(`${t.reviews} review${t.reviews === 1 ? "" : "s"}`);
       if (t.fresh) parts.push(`${t.fresh} new`);
+      if (t.topUp) parts.push(`${t.topUp} seen longest ago`);
       detail = parts.join(", ");
       if (t.leadType && s.weakest?.fractureType === t.leadType) {
         detail += `. New cases lead with ${labelOf(t.leadType).toLowerCase()}, your weakest type.`;

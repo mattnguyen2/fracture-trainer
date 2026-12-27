@@ -67,7 +67,7 @@ export function Dashboard({ cases, packs }: Props) {
 
           <Targeting s={s} />
 
-          <WeakestConcepts s={s} />
+          <ErrorPatterns s={s} />
 
           <section>
             <SectionTitle>Accuracy by type</SectionTitle>
@@ -149,7 +149,7 @@ function Targeting({ s }: { s: Summary }) {
         {leading
           ? "New cases in your next set lead with it."
           : s.today.fresh === 0
-            ? "No new cases left in the next set, so reviews drive practice."
+            ? "No new cases left in the next set, so it is made of reviews and the cases you saw longest ago."
             : `What you missed in ${w.label.toLowerCase()} comes back as reviews, on a different film when there is one.`}
       </>
     );
@@ -163,10 +163,10 @@ function Targeting({ s }: { s: Summary }) {
 }
 
 /** The kinds of mistake behind wrong answers, weakest first (specs/error-taxonomy.md). */
-function WeakestConcepts({ s }: { s: Summary }) {
+function ErrorPatterns({ s }: { s: Summary }) {
   return (
     <section>
-      <SectionTitle>Weakest concepts</SectionTitle>
+      <SectionTitle>Error patterns</SectionTitle>
       <p className="mt-1 text-sm text-muted">
         The kinds of mistake behind your wrong answers in Learn and Rounds, ranked by how often you pick one when it is offered. Some cases are
         not sorted this way yet and do not count.

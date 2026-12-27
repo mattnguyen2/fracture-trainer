@@ -96,10 +96,10 @@ describe("daily set: at most 3 reviews of 5", () => {
     expect(planDailySet(CASES, p, day(2)).reviews.map((id) => id.split("-")[0]).sort()).toEqual(types.filter((t) => !reviewed.includes(t)).sort());
   });
 
-  it("with every case seen the cap still holds", () => {
+  it("with every case seen the cap still holds and the top-up fills the set", () => {
     const p = CASES.reduce((acc, c) => play(acc, c.id, false, false, TODAY), emptyProgress());
-    expect(planDailySet(CASES, p, day(1))).toMatchObject({ fresh: [] });
-    expect(buildDailySet(CASES, p, day(1))).toHaveLength(MAX_DAILY_REVIEWS);
+    const { reviews, fresh, topUp } = planDailySet(CASES, p, day(1));
+    expect([reviews.length, fresh.length, topUp.length]).toEqual([MAX_DAILY_REVIEWS, 0, 2]);
   });
 
   it("confident and wrong goes first among reviews due the same day", () => {
@@ -109,16 +109,17 @@ describe("daily set: at most 3 reviews of 5", () => {
     expect(buildDailySet(CASES, p, day(1))[0]).toMatch(/^hip/); // older due date still wins
   });
 
-  it("real content, 60 days of mixed answers: never over 3 reviews or 5 cases, no case twice in a set", () => {
+  it("real content, 60 days of mixed answers: never over 3 reviews, always 5 cases, no case twice in a set", () => {
     const real = loadCases();
     let p = emptyProgress();
     let n = 0;
     for (let d = 0; d < 60; d++) {
-      const { reviews, fresh } = planDailySet(real, p, day(d));
+      const { reviews, fresh, topUp } = planDailySet(real, p, day(d));
+      const set = [...reviews, ...fresh, ...topUp];
       expect(reviews.length).toBeLessThanOrEqual(3);
-      expect(reviews.length + fresh.length).toBeLessThanOrEqual(5);
-      expect(new Set([...reviews, ...fresh]).size).toBe(reviews.length + fresh.length);
-      for (const id of [...reviews, ...fresh]) p = play(p, id, ++n % 3 !== 0, n % 4 !== 0, day(d), "fairly-sure", real);
+      expect(set).toHaveLength(5);
+      expect(new Set(set).size).toBe(5);
+      for (const id of set) p = play(p, id, ++n % 3 !== 0, n % 4 !== 0, day(d), "fairly-sure", real);
     }
     expect(Object.keys(p.cases)).toHaveLength(real.length);
   });

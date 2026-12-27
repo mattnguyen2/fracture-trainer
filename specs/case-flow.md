@@ -160,7 +160,9 @@ passed by remembering the picture. Stored per concept in `concepts` (§7):
 - Daily set composition (5 cases): at most 3 reviews, oldest due first; the
   rest wait for the next day. The other slots are new cases, mixed across
   fracture types, one per type in turn, weakest-accuracy type first, so day
-  one covers five types. With no new cases left the set is only its reviews.
+  one covers five types. Once every case has been seen, the cases seen
+  longest ago fill the set to 5, after the reviews. They do not count as
+  reviews, so the cap of 3 does not apply to them.
   Never serve the same case twice in one day.
 - Each case (and walkthrough) still stores its own interval and due date.
   The daily set does not read them.
@@ -181,7 +183,7 @@ inject today).
 - Due today count (types with a due concept); "confident and wrong" list (the danger zone) with
   one-tap review.
 - Pack progress: seen/total per pack.
-- Weakest concepts: kinds of mistake ranked by how often they are picked
+- Error patterns: kinds of mistake ranked by how often they are picked
   (specs/error-taxonomy.md).
 - Two decide tracks, stored apart: progress.standard counts attempts where
   the standard Q3 was asked (Standard and Paired), progress.field counts

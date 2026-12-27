@@ -388,3 +388,6 @@ Dated one-line decision log. Newest at the bottom.
   - Builder's choice, needs Mathew's OK: the nine categories. The brief gave the number, not the list.
   - Builder's choice: ranked by rate, not count, so a category is not weak only because it is offered more often. Rounds picks count here and nowhere else.
   - No case text changed. The ankle, tibial plateau and open fracture packs have no named errors yet, so they do not count until their Step 2 rewrite.
+- 2026-12-26: Once every case has been seen, the cases seen longest ago fill the daily set to 5, asked for by Mathew. Replaces "With no new cases left, a set is 0 to 3 cases" (spaced repetition entry above).
+  - Reviews stay capped at 3 and go first. A top-up case is not counted as a review, even when its type has one waiting.
+- 2026-12-26: "Weakest concepts" on the Progress page is now called "Error patterns", asked for by Mathew.

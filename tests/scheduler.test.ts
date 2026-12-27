@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildDailySet,
+  planDailySet,
   currentStreak,
   nextLadderInterval,
   recordAttempt,
@@ -270,10 +271,27 @@ describe("buildDailySet", () => {
     expect(new Set(buildDailySet(CASES, p, TODAY)).size).toBe(buildDailySet(CASES, p, TODAY).length);
   });
 
-  it("returns fewer than 5 when nothing else is due or new", () => {
-    const all = Object.fromEntries(CASES.map((c) => [c.id, prog({ dueDate: "2027-02-01" })]));
-    all["cl-1"] = missed({ dueDate: TODAY });
-    expect(buildDailySet(CASES, withCases(all), TODAY)).toEqual(["cl-1"]);
+  it("with every case seen, the ones seen longest ago fill the set to 5, after the reviews", () => {
+    const seen = (lastSeen: string) => prog({ dueDate: "2027-02-01", lastSeen });
+    const all = {
+      "dr-1": seen("2026-12-09"),
+      "dr-2": seen("2026-12-01"),
+      "an-1": seen("2026-12-03"),
+      "an-2": seen("2026-12-02"),
+      "fn-1": seen("2026-12-08"),
+      "fn-2": seen("2026-12-04"),
+      "ph-1": seen(TODAY), // never twice in one day
+      "cl-1": missed({ dueDate: TODAY, lastSeen: "2026-11-01" }),
+    };
+    expect(planDailySet(CASES, withCases(all), TODAY)).toEqual({ reviews: ["cl-1"], fresh: [], topUp: ["dr-2", "an-2", "an-1", "fn-2"] });
+    expect(buildDailySet(CASES, withCases(all), TODAY)).toEqual(["cl-1", "dr-2", "an-2", "an-1", "fn-2"]);
+  });
+
+  it("no top-up while new cases can fill the set; the last new cases come before it", () => {
+    const seen = (n: number) => withCases(Object.fromEntries(CASES.slice(0, n).map((c) => [c.id, prog({ dueDate: "2027-02-01" })])));
+    expect(planDailySet(CASES, seen(3), TODAY).topUp).toEqual([]);
+    const { fresh, topUp } = planDailySet(CASES, seen(6), TODAY);
+    expect([[...fresh].sort(), topUp.length]).toEqual([["cl-1", "ph-1"], 3]);
   });
 
   it("after finishing today's set, the same day yields nothing new from that set", () => {
@@ -281,9 +299,10 @@ describe("buildDailySet", () => {
     const set = buildDailySet(CASES.slice(0, 5), p, TODAY);
     for (const id of set) p = recordAttempt(p, id, r(true, false, true, "guessed"), TODAY);
     expect(buildDailySet(CASES.slice(0, 5), p, TODAY)).toEqual([]);
-    // All wrong: tomorrow has one review for each of the three types.
-    expect(typesOf(buildDailySet(CASES.slice(0, 5), p, "2026-12-20"))).toEqual(typesOf(CASES.slice(0, 5).map((c) => c.id)));
-    expect(buildDailySet(CASES.slice(0, 5), p, "2026-12-20")).toHaveLength(3);
+    // All wrong: tomorrow has one review for each of the three types, then the other two cases.
+    const { reviews, topUp } = planDailySet(CASES.slice(0, 5), p, "2026-12-20");
+    expect(typesOf(reviews)).toEqual(typesOf(CASES.slice(0, 5).map((c) => c.id)));
+    expect([reviews.length, topUp.length]).toEqual([3, 2]);
   });
 });
 

@@ -1,6 +1,6 @@
 # Error taxonomy: nine kinds of mistake
 
-Version 1.0, 2026-12-26. Every wrong option carries one category. The app counts which ones the learner picks and ranks them on the Progress page as "Weakest concepts".
+Version 1.0, 2026-12-26. Every wrong option carries one category. The app counts which ones the learner picks and ranks them on the Progress page as "Error patterns".
 
 **Open, for Mathew:** the brief asked for nine categories but no list was in the repo. These nine condense the error names in `case-template.md` section 4. Changing the list means retagging, and counts under a removed category are dropped.
 

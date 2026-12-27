@@ -13,7 +13,7 @@ export const WRONG_INTERVAL = 1;
 export const RETIRE_INTERVAL = 30;
 export const RETIRE_AFTER_CERTAIN = 3;
 export const DAILY_SET_SIZE = 5;
-/** Most reviews in one daily set; the other slots are for new cases. */
+/** Most reviews in one daily set; the other slots are for new cases, then the top-up. */
 export const MAX_DAILY_REVIEWS = 3;
 
 /** A case counts as correct when classify (Q2) and decide (Q3) are right. Q1 is warm-up. */
@@ -121,25 +121,32 @@ export function weakestType(cases: SchedulableCase[], progress: Progress): strin
  * 1. Reviews: due concepts (src/lib/concepts.ts), at most MAX_DAILY_REVIEWS. The rest wait.
  * 2. New cases, mixed across fractureTypes: one per type in turn (round-robin), the weakest
  *    type first, everything else in shuffled order. So a fresh user's set covers five types.
- * With no new cases left the set is only its reviews. A case attempted today is never included.
+ * 3. Top-up: once every case is seen, the ones seen longest ago fill the set, same-day ties in shuffled order.
+ * A case attempted today is never included.
  */
 export function planDailySet(
   cases: SchedulableCase[],
   progress: Progress,
   today: string,
   size: number = DAILY_SET_SIZE,
-): { reviews: string[]; fresh: string[] } {
+): { reviews: string[]; fresh: string[]; topUp: string[] } {
   const shuffled = permutation(cases.length, seededRng(Number(today.replaceAll("-", "")))).map((i) => cases[i]);
   const reviews = dueReviews(shuffled, progress, today).slice(0, Math.min(MAX_DAILY_REVIEWS, size)).map((c) => c.id);
   const unseen = shuffled.filter((c) => !progress.cases[c.id] && !reviews.includes(c.id));
   const fresh = interleaveByType(unseen, weakestType(cases, progress)).slice(0, size - reviews.length).map((c) => c.id);
-  return { reviews, fresh };
+  // Short here means every unseen case is already in the set.
+  const topUp = shuffled
+    .filter((c) => progress.cases[c.id] && progress.cases[c.id].lastSeen !== today && !reviews.includes(c.id))
+    .sort((a, b) => progress.cases[a.id].lastSeen.localeCompare(progress.cases[b.id].lastSeen))
+    .slice(0, size - reviews.length - fresh.length)
+    .map((c) => c.id);
+  return { reviews, fresh, topUp };
 }
 
-/** Today's set in the order Learn serves it: reviews, then new cases. */
+/** Today's set in the order Learn serves it: reviews, new cases, then the top-up. */
 export function buildDailySet(cases: SchedulableCase[], progress: Progress, today: string, size?: number): string[] {
-  const { reviews, fresh } = planDailySet(cases, progress, today, size);
-  return [...reviews, ...fresh];
+  const { reviews, fresh, topUp } = planDailySet(cases, progress, today, size);
+  return [...reviews, ...fresh, ...topUp];
 }
 
 /**

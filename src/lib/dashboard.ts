@@ -46,6 +46,8 @@ export interface TodaySet {
   caseIds: string[];
   reviews: number;
   fresh: number;
+  /** Cases seen longest ago, filling the set once every case is seen. */
+  topUp: number;
   /** Type the new cases lead with (weakness targeting), or null when the set has no new cases. */
   leadType: string | null;
 }
@@ -184,7 +186,7 @@ export function summarize(
   const totalAttempts = seen.reduce((s, c) => s + standardCounts(progress, c.id).attempts, 0);
   const totalCorrect = seen.reduce((s, c) => s + standardCounts(progress, c.id).correctCount, 0);
 
-  const { reviews, fresh } = planDailySet(cases, progress, today);
+  const { reviews, fresh, topUp } = planDailySet(cases, progress, today);
   const concepts = conceptsOf(cases, progress);
 
   const dangerZone: DangerItem[] = seen
@@ -208,9 +210,10 @@ export function summarize(
     dueToday: dueReviews(cases, progress, today).length,
     today: {
       done: progress.streak.lastDay === today,
-      caseIds: [...reviews, ...fresh],
+      caseIds: [...reviews, ...fresh, ...topUp],
       reviews: reviews.length,
       fresh: fresh.length,
+      topUp: topUp.length,
       leadType: fresh.length > 0 ? byId.get(fresh[0])!.fractureType : null,
     },
     byType,
