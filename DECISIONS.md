@@ -484,6 +484,6 @@ Dated one-line decision log. Newest at the bottom.
   - Problem reports now go to `fracturewise.feedback@gmail.com` (`REPORT_EMAIL` in `src/lib/report.ts`).
   - Unchanged on purpose, so saved progress survives: the site address (localStorage belongs to it), the "ft:v1" storage key and the export tag "fracture-trainer" (older exports still import). Also unchanged: repo and package name, schema $id, and the own-model cache folder and generator tag.
   - Older specs, reports and log entries keep the old name as history.
-- 2026-12-27: Two fixes on preview-fluidity2 after Mathew's iPhone test failed. Not merged until he retests:
+- 2026-12-27: Two fixes on preview-fluidity2 after Mathew's iPhone test failed. He retested on his iPhone the same day and both passed:
   - The feedback sheet and the confidence bar keep the picked answer in view when the browser toolbar comes back, not only when they open. Scrolling the page by hand ends that.
   - Skeleton games show the whole body. Mirrored left bones used to be hidden there, which left half a skeleton. They are still never asked. In Find it a tap on one counts as its right-side bone (builder's choice).
