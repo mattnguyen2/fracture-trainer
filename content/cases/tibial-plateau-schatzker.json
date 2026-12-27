@@ -5,7 +5,7 @@
     "fractureType": "tibial-plateau",
     "classificationSystem": "Schatzker",
     "difficulty": 2,
-    "history": "A 62-year-old man is evaluated after falling from a ladder onto his right leg with a valgus load at the knee. The knee is swollen with a hemarthrosis and he cannot bear weight. Pulses and peroneal nerve function are intact and compartments are soft. Radiographs show a lateral plateau split with a depressed articular segment and widening of the lateral condyle.",
+    "history": "A 62-year-old man comes to the emergency department 2 hours after falling from a ladder onto his right leg. His knee buckled inward, and he has not been able to stand on it since. He did not hit his head. He takes no anticoagulants and had no knee pain before the fall. Pulse is 88/min, respirations are 16/min, and blood pressure is 138/82 mm Hg. The knee is swollen, and the skin is closed without blisters. In full extension, the knee opens 12 degrees with valgus stress. The foot pulses are 2+, sensation is intact, he lifts his toes, and the calf is soft. An AP knee radiograph is shown.",
     "image": {
       "src": "/images/knee-120.webp",
       "alt": "AP right knee, lateral tibial plateau split with depressed articular segment and condylar widening, medial plateau intact",
@@ -24,37 +24,118 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Medial tibial plateau",
+          "Lateral femoral condyle",
           "Lateral tibial plateau",
-          "Intercondylar eminence only",
-          "Fibular head"
+          "Medial femoral condyle",
+          "Medial tibial plateau",
+          "Patella"
         ],
         "correctIndex": 1,
-        "explanation": "The split fragment and depressed articular segment are in the lateral plateau. The medial plateau and intercondylar eminence are intact, and the fibular head is not the fractured structure."
+        "explanation": "Find the fibula first: it marks the lateral side. On that side the top of the tibia has split, part of the joint surface has sunk, and the plateau is wider than it should be. The medial plateau keeps its smooth outline.",
+        "distractors": [
+          {
+            "option": "Lateral femoral condyle",
+            "error": "Blames the bone above the joint",
+            "category": "location",
+            "why": "The outline of the femoral condyle is smooth. The damage is in the tibia below it."
+          },
+          {
+            "option": "Medial femoral condyle",
+            "error": "Picks the wrong bone and the wrong side",
+            "category": "location",
+            "why": "The medial femoral condyle is whole, and the sunken surface is on the fibular side."
+          },
+          {
+            "option": "Medial tibial plateau",
+            "error": "Reads the wrong side of the joint",
+            "category": "location",
+            "why": "The fibula marks the lateral side. The plateau away from the fibula is whole."
+          },
+          {
+            "option": "Patella",
+            "error": "Expects the bone that hits the ground",
+            "category": "reflex",
+            "why": "The patella overlies the femur on this view, and no fracture line shows in it."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
           "Schatzker I",
-          "Schatzker III",
           "Schatzker II",
+          "Schatzker III",
+          "Schatzker IV",
           "Schatzker V"
         ],
-        "correctIndex": 2,
-        "explanation": "A lateral split plus a depressed articular segment is Schatzker II. Type I is split without meaningful depression, type III is depression without a split, and type V involves both condyles."
+        "correctIndex": 1,
+        "explanation": "Two things happened on the lateral side: the plateau split, and part of its surface sank. Split plus depression is type II. The femur was driven down into the lateral plateau as the knee buckled inward. CT shows the depth better than this film does.",
+        "distractors": [
+          {
+            "option": "Schatzker I",
+            "error": "Sees the split and misses the sunken surface",
+            "category": "pattern",
+            "why": "Type I is a split without meaningful depression. Here part of the joint surface has dropped."
+          },
+          {
+            "option": "Schatzker III",
+            "error": "Sees the sunken surface and misses the split",
+            "category": "pattern",
+            "why": "Type III is depression with the lateral rim intact. Here the rim has split and moved outward."
+          },
+          {
+            "option": "Schatzker IV",
+            "error": "Puts the fracture on the medial side",
+            "category": "location",
+            "why": "Type IV is the medial plateau, which is whole on this film."
+          },
+          {
+            "option": "Schatzker V",
+            "error": "Counts one broken side as two",
+            "category": "pattern",
+            "why": "Type V breaks both plateaus. Here the medial side is whole."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
+          "Arthroscopic ligament reconstruction as the first operation",
           "Hinged brace with weight-bearing as tolerated",
-          "Arthroscopic ACL reconstruction first",
+          "Long-leg casting for 12 weeks without surgery",
           "Open reduction, elevation, and internal fixation",
-          "Cast immobilization for 12 weeks"
+          "Spanning external fixator with plating weeks later"
         ],
-        "correctIndex": 2,
-        "explanation": "Articular depression with condylar widening and instability exceeds operative thresholds, so the depressed segment is elevated and fixed with raft screws and a lateral plate. Bracing or casting accepts articular incongruity and valgus collapse. Ligament surgery is not the first priority."
+        "correctIndex": 3,
+        "explanation": "The knee opens in full extension, so the plateau no longer supports the femur. The sunken surface has to be lifted and held with screws and a plate. One review tolerates a step under about 2 mm or a gap under 5 mm, but there is no agreed cutoff, and an unstable knee is linked to poor results. His skin is in good shape, so fixation does not need a temporary frame first. Get a CT to plan it.",
+        "distractors": [
+          {
+            "option": "Arthroscopic ligament reconstruction as the first operation",
+            "error": "Treats the loose knee as a torn ligament",
+            "category": "fit",
+            "why": "The knee opens because the bone under it has sunk. Ligaments are checked again once the plateau is restored."
+          },
+          {
+            "option": "Hinged brace with weight-bearing as tolerated",
+            "error": "Treats it like a stable, nondisplaced fracture",
+            "category": "undertreatment",
+            "why": "Early weight would push the sunken surface down further."
+          },
+          {
+            "option": "Long-leg casting for 12 weeks without surgery",
+            "error": "Expects a cast to lift the joint surface",
+            "category": "fit",
+            "why": "A cast cannot raise a sunken fragment, and 12 weeks in one stiffens the knee."
+          },
+          {
+            "option": "Spanning external fixator with plating weeks later",
+            "error": "Uses the plan for blistered skin",
+            "category": "overtreatment",
+            "why": "A frame buys time for damaged skin. His skin is closed without blisters."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,10 +147,13 @@
         "healing": "Protected weight-bearing for weeks with early motion after fixation.",
         "missRisk": "Missing lateral meniscus entrapment or a posterior fragment on CT."
       },
-      "pearl": "Schatzker II is split plus sink. Depression, widening, and instability drive surgery."
+      "pearl": "Schatzker II is split plus sink. Depression, widening, and instability drive surgery.",
+      "attendingTip": "Test the knee in full extension, gently and with good pain relief. If it opens there, the joint surface is no longer holding him up. Then check the skin, because the skin picks the day of surgery."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
@@ -79,6 +163,10 @@
       {
         "label": "Orthobullets tibial plateau",
         "url": "https://www.orthobullets.com/trauma/1044/tibial-plateau-fractures"
+      },
+      {
+        "label": "Gahr et al 2023, management of proximal tibial fractures, current concepts review (PMID 37035564)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10076678/"
       }
     ],
     "fieldVariant": {
@@ -87,19 +175,20 @@
         "no-orthopedics",
         "transfer-delay"
       ],
-      "stem": "It is 11 at night. His foot is warm, the pulses are strong, and the compartments are soft. What is the plan?",
+      "stem": "It is 11 at night. His foot is warm with strong pulses, and his calf is still soft. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Splint, keep weight off, elevate, and book transfer for surgery within days",
-        "Emergency ambulance tonight, since plateau surgery cannot wait until morning",
-        "Long-leg cast for 12 weeks here as his definitive treatment",
-        "Hinged brace, walk as tolerated, and review in clinic in 6 weeks"
+        "Emergency ambulance transfer tonight for surgery",
+        "Hinged brace here, with walking as tolerated",
+        "Long-leg cast here for 12 weeks without transfer",
+        "Splinting here, with a repeat film in 6 weeks",
+        "Splinting now, with planned transfer within days"
       ],
-      "correctIndex": 0,
-      "explanation": "This fracture still needs an operation to lift the sunken joint surface, but it is a planned operation, not a night emergency: surgeons often wait for the swelling to settle, and in one series of 364 plateau fractures the mean wait to fixation was about 15 days. In that same series, delays of 10 to 30 days were linked to more infections, so the plan is days, not weeks. A splint, no weight-bearing and elevation protect the knee while the transfer is booked. A night ambulance spends scarce money and staff without helping the knee, and a long cast or a brace with walking accepts a depressed, widened joint surface that collapses into valgus.",
+      "correctIndex": 4,
+      "explanation": "He still needs an operation to lift the joint surface, but not tonight. In one series of 364 plateau fractures, the mean wait for fixation was about 15 days. Waits of 10 to 30 days were linked to more infections, so book days, not weeks. Until he goes, splint the knee, keep him off it, and check the calf and foot often.",
       "fieldNotes": {
-        "changes": "This is a booked transfer, not an emergency one, so the money and the ambulance are saved for the night that needs them. The job here is protecting the knee and watching the leg until he goes.",
-        "unchanged": "A depressed, widened lateral plateau still needs elevation and fixation. Bracing or casting it as definitive care accepts a collapsing joint.",
-        "evidence": "In a cohort of 364 plateau fractures, mean time to fixation was about 15 days, and definitive surgery delayed 10 to 30 days was linked to more surgical site infections.",
+        "changes": "Surgery is 5 hours away and can wait a few days, so the transfer is booked by day instead of rushed at night. The job here is to protect the knee and watch the leg until he goes.",
+        "unchanged": "A sunken, widened lateral plateau in an unstable knee still needs to be lifted and fixed.",
+        "evidence": "In a cohort of 364 plateau fractures, the mean time to fixation was about 15 days, and definitive surgery delayed 10 to 30 days was linked to more surgical site infections. That a night transfer adds nothing is reasoning, not data.",
         "evidenceSource": 0,
         "transferTrigger": "Send him tonight if compartment syndrome appears: pain out of proportion, pain on passive toe stretch, or a tense calf. In one cohort it complicated about 10% of plateau fractures, more often in higher-energy patterns."
       },
@@ -117,8 +206,40 @@
           "pmid": "28720096",
           "doi": "10.1186/s12891-017-1680-4"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Emergency ambulance transfer tonight for surgery",
+          "error": "Treats a planned operation as an emergency",
+          "category": "timing",
+          "why": "Warm foot, strong pulses, and a soft calf give him days. A night ambulance would not change the operation."
+        },
+        {
+          "option": "Hinged brace here, with walking as tolerated",
+          "error": "Lets distance lower the standard of care",
+          "category": "undertreatment",
+          "why": "The knee is unstable, and walking on it would drive the surface down further."
+        },
+        {
+          "option": "Long-leg cast here for 12 weeks without transfer",
+          "error": "Uses the cast because it is what is here",
+          "category": "fit",
+          "why": "Plaster cannot lift the sunken surface, wherever it is applied."
+        },
+        {
+          "option": "Splinting here, with a repeat film in 6 weeks",
+          "error": "Waits until the bone has set",
+          "category": "timing",
+          "why": "By 6 weeks the surface is healing where it sank, and it is much harder to restore."
+        }
       ]
-    }
+    },
+    "keyInfo": [
+      "buckled inward",
+      "the skin is closed without blisters",
+      "opens 12 degrees with valgus stress"
+    ],
+    "lengthTier": "short"
   },
   {
     "id": "tibial-plateau-schatzker-002",
@@ -126,7 +247,7 @@
     "fractureType": "tibial-plateau",
     "classificationSystem": "Schatzker",
     "difficulty": 3,
-    "history": "A 35-year-old man is brought in after a motorcycle crash with a varus axial load to the left knee. The knee is swollen and deformed and he cannot bear weight. Dorsiflexion is weak, dorsal foot sensation is reduced, and the dorsalis pedis pulse is diminished compared with the other side. CT shows a medial plateau fracture with a posteromedial fragment.",
+    "history": "A 35-year-old man is brought to the emergency department 90 minutes after a motorcycle crash. He wore a helmet, did not lose consciousness, and remembers the crash. The motorcycle landed on his left leg and forced the knee into varus. He has pain in the left knee and nowhere else. He has mild asthma and uses an albuterol inhaler about once a month. He broke his right collarbone at age 19, and it healed well. He smokes half a pack of cigarettes a day. His last tetanus booster was 3 years ago. Temperature is 36.8 C, pulse is 104/min, respirations are 18/min, and blood pressure is 132/78 mm Hg. Breath sounds are equal, and the abdomen and pelvis are nontender. There is a shallow graze on the left forearm. The left knee is swollen, with the most tenderness over the inner side of the upper tibia, and the skin over it is closed. The left foot is warm, but its dorsalis pedis pulse is weaker than the right. Sensation is reduced over the top of the left foot, and he lifts the foot and big toe weakly. The calf is soft, and moving his toes does not add pain. An AP knee radiograph is shown.",
     "image": {
       "src": "/images/knee-046.webp",
       "alt": "AP knee, medial tibial plateau fracture, lateral plateau intact",
@@ -145,37 +266,118 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
+          "Lateral femoral condyle",
           "Lateral tibial plateau",
-          "Patella",
+          "Medial femoral condyle",
           "Medial tibial plateau",
-          "Tibial shaft"
+          "Patella"
         ],
-        "correctIndex": 2,
-        "explanation": "The fracture involves the medial plateau with a posteromedial fragment. The lateral plateau, patella, and shaft are not the primary injury."
+        "correctIndex": 3,
+        "explanation": "Start at the tibial spines and follow the thin dark line downward. It cuts through the medial side of the upper tibia, the side away from the fibula. His tenderness is on the same side. The surface has barely moved, so the fracture is easy to miss.",
+        "distractors": [
+          {
+            "option": "Lateral femoral condyle",
+            "error": "Blames the bone above the joint",
+            "category": "location",
+            "why": "The femoral condyles are smooth. The line is in the tibia."
+          },
+          {
+            "option": "Lateral tibial plateau",
+            "error": "Expects the more common side",
+            "category": "reflex",
+            "why": "Lateral plateau fractures are more common. Here the tenderness and the line from the spines point to the medial side."
+          },
+          {
+            "option": "Medial femoral condyle",
+            "error": "Picks the right side but the wrong bone",
+            "category": "location",
+            "why": "The medial femoral condyle is whole. The line starts at the tibial spines and runs down."
+          },
+          {
+            "option": "Patella",
+            "error": "Expects the bone that takes a direct blow",
+            "category": "reflex",
+            "why": "The patella overlies the femur on this view, and no fracture line shows in it."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
+          "Schatzker I",
           "Schatzker II",
+          "Schatzker III",
           "Schatzker IV",
-          "Schatzker VI",
-          "Schatzker III"
+          "Schatzker V"
         ],
-        "correctIndex": 1,
-        "explanation": "A medial plateau fracture is Schatzker IV. Type II and III are lateral patterns, and type VI requires metaphyseal to diaphyseal dissociation."
+        "correctIndex": 3,
+        "explanation": "A fracture of the medial plateau is type IV. Types I, II, and III are all lateral. The film's source also labels it type IV. The lower part of the line runs toward the outer cortex, so CT is needed to show how far the fracture goes.",
+        "distractors": [
+          {
+            "option": "Schatzker I",
+            "error": "Sees a split and forgets which side",
+            "category": "system",
+            "why": "Type I is a split of the lateral plateau. This one is medial."
+          },
+          {
+            "option": "Schatzker II",
+            "error": "Picks the most familiar type",
+            "category": "reflex",
+            "why": "Type II is lateral, with a split and a sunken surface."
+          },
+          {
+            "option": "Schatzker III",
+            "error": "Reads any plateau fracture as depression",
+            "category": "pattern",
+            "why": "Type III is a sunken lateral surface. This is a line through the medial side."
+          },
+          {
+            "option": "Schatzker V",
+            "error": "Counts one broken side as two",
+            "category": "pattern",
+            "why": "Type V separates both plateaus. The source reads the main fragment here as medial."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Discharge in a hinged brace",
-          "MRI before any vascular assessment",
-          "Urgent vascular assessment with ABI and CT angiography",
-          "Closed reduction and casting in the emergency department"
+          "Admission with pulse checks every 4 hours",
+          "Closed reduction with casting in the emergency department",
+          "Hinged bracing with clinic follow-up in a week",
+          "MRI of the knee for ligament injury",
+          "Urgent vascular assessment with ABI and CT angiography"
         ],
-        "correctIndex": 2,
-        "explanation": "Medial plateau fractures can be fracture-dislocation equivalents, and a diminished pulse with peroneal weakness needs urgent orthopedic and vascular assessment with ABI and CT angiography. MRI and discharge delay limb-threatening injury care. Casting does not control this unstable pattern."
+        "correctIndex": 4,
+        "explanation": "One foot pulse is weaker after a high-energy knee injury, so assume the popliteal artery is hurt until tests say otherwise. Measure the ankle-brachial index (ABI) now and get CT angiography. In 38 knee dislocations, an ABI under 0.90 found every artery that needed surgery. The weak toe lift and numb foot also point to the peroneal nerve. Type IV is taught as the dangerous one, but a 2025 study of 320 operated plateau fractures found no artery or nerve injuries in type IV. Act on the pulse, not the number.",
+        "distractors": [
+          {
+            "option": "Admission with pulse checks every 4 hours",
+            "error": "Waits for a weak pulse to become no pulse",
+            "category": "timing",
+            "why": "The pulse is already abnormal. Four hours is time the muscle may not have."
+          },
+          {
+            "option": "Closed reduction with casting in the emergency department",
+            "error": "Treats the bone before the blood supply",
+            "category": "fit",
+            "why": "A cast does not control this fracture, and it covers the leg you need to examine."
+          },
+          {
+            "option": "Hinged bracing with clinic follow-up in a week",
+            "error": "Trusts a film that looks mild",
+            "category": "undertreatment",
+            "why": "The bone has barely moved, but the pulse and nerve findings are not mild."
+          },
+          {
+            "option": "MRI of the knee for ligament injury",
+            "error": "Orders the ligament test first",
+            "category": "workup",
+            "why": "Ligaments matter later. MRI now delays the test that could save the leg."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -187,10 +389,13 @@
         "healing": "Buttress fixation after vascular and soft tissue assessment.",
         "missRisk": "Calling it minor because displacement looks small and missing vascular injury."
       },
-      "pearl": "Medial plateau means menace. Check vessels, peroneal nerve, and compartments."
+      "pearl": "Medial plateau means menace. Check vessels, peroneal nerve, and compartments.",
+      "attendingTip": "Feel both feet at the same time and say out loud whether they match. A warm foot does not settle it. If one pulse is weaker, get a cuff and a Doppler before anyone wheels him off to another scan."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
@@ -200,6 +405,18 @@
       {
         "label": "EMDocs tibial plateau",
         "url": "https://www.emdocs.net/em3am-tibial-plateau-fracture/"
+      },
+      {
+        "label": "Gahr et al 2023, management of proximal tibial fractures, current concepts review (PMID 37035564)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10076678/"
+      },
+      {
+        "label": "Mills et al 2004, ankle-brachial index for arterial injury after knee dislocation, prospective study of 38 (PMID 15211135)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15211135/"
+      },
+      {
+        "label": "Franulic et al 2025, neurovascular injuries in tibial plateau fractures, retrospective study of 320 patients (PMID 41237662)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41237662/"
       }
     ],
     "fieldVariant": {
@@ -209,19 +426,20 @@
         "no-orthopedics",
         "transfer-delay"
       ],
-      "stem": "Here there is no CT. Films show a medial plateau fracture, and his foot pulse is weaker than the other side but present on Doppler. What now?",
+      "stem": "The left pulse can be heard on Doppler but is still weaker than the right. No ankle-brachial index has been measured yet. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Splint, mark the pulses, and send him now to vascular surgery",
-        "Admit overnight and transfer only if the foot pulse disappears",
-        "Discharge in a splint with an orthopedic clinic visit next week",
-        "Reduce and cast here, then recheck the pulse in the morning"
+        "Admission here, with transfer if the pulse disappears",
+        "Casting here, with a pulse check in the morning",
+        "Discharge in a splint, with a clinic visit next week",
+        "Immediate transfer in a splint for vascular care",
+        "Planned transfer for vascular imaging later this week"
       ],
-      "correctIndex": 0,
-      "explanation": "A weak pulse next to a medial plateau fracture is a warning, not reassurance: an artery can be badly injured even when the fracture looks minor on film, and he also has a peroneal nerve deficit. Without CT angiography here, the safe move is to splint the leg, mark where the pulses are felt, and send him now to a center that can image and repair a vessel. The Doppler and a cuff give you an ankle-brachial index to send with him: in a prospective knee dislocation series, an index below 0.90 found every arterial injury that needed surgery. Whatever the number, he still leaves now, because nobody here can treat an unstable medial plateau fracture with a nerve deficit. Waiting for the pulse to disappear means waiting for ischemia, and time to restoring flow is one of the factors that decides whether the leg is saved. A clinic visit or a cast here leaves a possible arterial injury unmanaged.",
+      "correctIndex": 3,
+      "explanation": "A pulse you can hear is not a normal pulse. Nobody here can image or repair an artery, so the weaker pulse alone is enough to send him now. While the ambulance comes, splint the leg, mark where you hear the pulses, and measure the ankle-brachial index with the cuff and Doppler. Send the number with him. A good number does not keep him here, because he also has a nerve deficit and an unstable fracture.",
       "fieldNotes": {
-        "changes": "There is no CT angiography here, so the decision to transfer rests on the exam, and a weak pulse is enough. Marking the pulses and measuring an ankle-brachial index give the receiving team a baseline to compare against.",
-        "unchanged": "A medial plateau fracture with a weak pulse and a peroneal deficit is a limb threat until a vascular team proves otherwise.",
-        "evidence": "In a prospective series of 38 knee dislocations, an ankle-brachial index below 0.90 identified all 11 arterial injuries that needed surgery and none were found at 0.90 or above; a systematic review found vascular injury in about 18% of knee dislocations.",
+        "changes": "There is no CT angiography or vascular surgeon here, so a weaker pulse on exam is enough to send him now. Marked pulses and an ankle-brachial index give the receiving team a baseline.",
+        "unchanged": "A weaker foot pulse with a nerve deficit after a knee injury is a limb threat until a vascular team says otherwise.",
+        "evidence": "In a prospective series of 38 knee dislocations, an ankle-brachial index below 0.90 identified all 11 arterial injuries that needed surgery, and none were found at 0.90 or above. These were dislocations, so applying the number to a plateau fracture is by analogy.",
         "evidenceSource": 0,
         "transferTrigger": "A foot that turns pale or cool, a pulse that fades, or growing calf pain on the road mean the leg is losing blood flow or a compartment is filling: call ahead so the vascular team is waiting."
       },
@@ -257,8 +475,41 @@
           "pmid": "28720096",
           "doi": "10.1186/s12891-017-1680-4"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Admission here, with transfer if the pulse disappears",
+          "error": "Waits for a weak pulse to become no pulse",
+          "category": "timing",
+          "why": "By the time the pulse is gone, the leg is short of blood and still 3 hours from a surgeon."
+        },
+        {
+          "option": "Casting here, with a pulse check in the morning",
+          "error": "Treats the bone before the blood supply",
+          "category": "fit",
+          "why": "A cast covers the leg and does nothing for an injured artery."
+        },
+        {
+          "option": "Discharge in a splint, with a clinic visit next week",
+          "error": "Takes a Doppler signal as reassurance",
+          "category": "undertreatment",
+          "why": "Blood can still be heard past an injured artery. The weaker side is the warning."
+        },
+        {
+          "option": "Planned transfer for vascular imaging later this week",
+          "error": "Books an emergency as a routine scan",
+          "category": "timing",
+          "why": "Time to restoring blood flow affects whether a leg survives. Days are too long."
+        }
       ]
-    }
+    },
+    "keyInfo": [
+      "forced the knee into varus",
+      "dorsalis pedis pulse is weaker than the right",
+      "Sensation is reduced over the top of the left foot",
+      "lifts the foot and big toe weakly"
+    ],
+    "lengthTier": "extraction"
   },
   {
     "id": "tibial-plateau-schatzker-003",
@@ -266,7 +517,7 @@
     "fractureType": "tibial-plateau",
     "classificationSystem": "Schatzker",
     "difficulty": 3,
-    "history": "A 62-year-old man falls from a height and lands on both feet. The right knee is markedly swollen with hemorrhagic fracture blisters and he cannot bear weight. Pulses are present, sensation is intact, and compartments are tense. Radiographs show fractures of both tibial plateaus with a transverse subcondylar fracture separating the articular block from the tibial shaft.",
+    "history": "A 62-year-old man is brought to the emergency department 10 hours after falling 3 meters from scaffolding and landing on both feet. He did not hit his head, and his heels, pelvis, and spine are nontender. He takes no medications. Pulse is 102/min, respirations are 18/min, and blood pressure is 138/82 mm Hg. The right knee is badly swollen, and blood-filled blisters cover the front of the upper shin. There is no open wound. The foot pulses are 2+ and equal, and sensation is intact. The calf is swollen but soft, and moving his toes does not add pain. An AP knee radiograph is shown.",
     "image": {
       "src": "/images/knee-040.webp",
       "alt": "AP knee, bicondylar tibial plateau fracture with metaphyseal diaphyseal dissociation",
@@ -285,37 +536,118 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Lateral plateau only",
           "Both tibial plateaus",
-          "Medial plateau only",
-          "Distal femur"
+          "Distal femoral condyles",
+          "Lateral tibial plateau alone",
+          "Medial tibial plateau alone",
+          "Patella"
         ],
-        "correctIndex": 1,
-        "explanation": "Both condyles are fractured and a transverse subcondylar line disconnects the articular block from the shaft. It is not a single-condyle or distal femur injury."
+        "correctIndex": 0,
+        "explanation": "Trace the top of the tibia from one side to the other. Both plateaus have broken away, and more breaks run across the bone below them. The fibular neck is broken too, which fits a hard fall.",
+        "distractors": [
+          {
+            "option": "Distal femoral condyles",
+            "error": "Blames the bone above the joint",
+            "category": "location",
+            "why": "The femoral condyles are smooth and whole. The damage starts below the joint."
+          },
+          {
+            "option": "Lateral tibial plateau alone",
+            "error": "Stops after the first fracture",
+            "category": "pattern",
+            "why": "The lateral side is broken, but so is the medial side."
+          },
+          {
+            "option": "Medial tibial plateau alone",
+            "error": "Reads one side and stops",
+            "category": "pattern",
+            "why": "The medial side is broken, but follow the surface across: the lateral side is too."
+          },
+          {
+            "option": "Patella",
+            "error": "Expects the bone that hits the ground",
+            "category": "reflex",
+            "why": "He landed on his feet, and no fracture line shows in the patella."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Schatzker V",
+          "Schatzker II",
+          "Schatzker III",
           "Schatzker IV",
-          "Schatzker VI",
-          "Schatzker II"
+          "Schatzker V",
+          "Schatzker VI"
         ],
-        "correctIndex": 2,
-        "explanation": "Plateau fracture with metaphyseal to diaphyseal dissociation is Schatzker VI. Type V is bicondylar but the metaphysis remains connected to the shaft. Types II and IV are single-condyle patterns."
+        "correctIndex": 4,
+        "explanation": "Look below the joint. The broken plateaus are no longer connected to the shaft, because the fracture crosses the whole metaphysis. That separation makes it type VI. In type V, both plateaus break but the middle of the joint stays in line with the shaft.",
+        "distractors": [
+          {
+            "option": "Schatzker II",
+            "error": "Reads the lateral side and stops",
+            "category": "pattern",
+            "why": "Type II is a lateral split with a sunken surface. Here the medial side and metaphysis are broken too."
+          },
+          {
+            "option": "Schatzker III",
+            "error": "Reads any sunken surface as type III",
+            "category": "pattern",
+            "why": "Type III is depression of the lateral side with the rest of the bone whole."
+          },
+          {
+            "option": "Schatzker IV",
+            "error": "Reads the medial side and stops",
+            "category": "pattern",
+            "why": "Type IV is the medial plateau. Here both sides are broken."
+          },
+          {
+            "option": "Schatzker V",
+            "error": "Stops at both plateaus without looking below",
+            "category": "system",
+            "why": "Type V keeps a connection to the shaft. Here the fracture crosses the whole metaphysis."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
+          "Closed reduction followed by a long-leg cast for 6 weeks",
+          "Emergency fasciotomy of the lower leg before any fixation",
           "Immediate dual-plate fixation through the blistered skin",
           "Knee-spanning external fixator now, definitive plates later",
-          "Cast and non-weight-bearing for 6 weeks",
-          "Arthroscopic washout and early weight-bearing"
+          "Splinting without a fixator until the blisters have healed"
         ],
-        "correctIndex": 1,
-        "explanation": "Blistered, swollen soft tissues need staged care: spanning external fixation restores length and protects skin, then definitive plating follows when the envelope recovers. Immediate dual plating risks wound necrosis and infection. Casting cannot control a dissociated bicondylar injury."
+        "correctIndex": 3,
+        "explanation": "The skin sets the schedule. A frame across the knee holds length and keeps the skin and calf in view. The plates go in when the swelling settles. In 57 high-energy fractures treated this way, 5% had a deep infection, though there was no comparison group. Now means early in this admission: a study of 159 leg fractures found no difference in infection when the frame went on after 12 hours. Keep checking the calf, because compartment syndrome followed about 10% of plateau fractures in one cohort, more often in the severe types.",
+        "distractors": [
+          {
+            "option": "Closed reduction followed by a long-leg cast for 6 weeks",
+            "error": "Expects a cast to hold a detached joint",
+            "category": "fit",
+            "why": "A cast cannot hold the joint block out to length, and it squeezes and hides a swelling leg."
+          },
+          {
+            "option": "Emergency fasciotomy of the lower leg before any fixation",
+            "error": "Treats a risk as if it had happened",
+            "category": "overtreatment",
+            "why": "His calf is soft, and moving his toes does not hurt. Check it again and again, and operate if that changes."
+          },
+          {
+            "option": "Immediate dual-plate fixation through the blistered skin",
+            "error": "Fixes the bone and forgets the skin",
+            "category": "timing",
+            "why": "Long incisions through blistered, swollen skin risk wound breakdown and deep infection."
+          },
+          {
+            "option": "Splinting without a fixator until the blisters have healed",
+            "error": "Protects the skin and forgets the bone",
+            "category": "undertreatment",
+            "why": "A splint cannot hold length when the joint block is off the shaft."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -327,10 +659,13 @@
         "healing": "Staged fixation, early motion once definitive fixation is stable.",
         "missRisk": "Plating through compromised skin or missing compartment syndrome."
       },
-      "pearl": "V versus VI is decided below the joint. Is the articular block connected to the shaft?"
+      "pearl": "V versus VI is decided below the joint. Is the articular block connected to the shaft?",
+      "attendingTip": "One soft calf is a starting point, not an all clear. Write down the time, stretch the toes, and come back to do it again. Rising opioid need counts as an exam finding."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
@@ -340,6 +675,22 @@
       {
         "label": "StatPearls tibial plateau",
         "url": "https://www.statpearls.com/point-of-care/30177"
+      },
+      {
+        "label": "Gahr et al 2023, management of proximal tibial fractures, current concepts review (PMID 37035564)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10076678/"
+      },
+      {
+        "label": "Egol et al 2005, staged management of high-energy proximal tibia fractures, prospective protocol, 57 fractures (PMID 16056075)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16056075/"
+      },
+      {
+        "label": "Haller et al 2016, early versus delayed spanning external fixation, retrospective comparison (PMID 26481122)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26481122/"
+      },
+      {
+        "label": "Gamulin et al 2017, predictors of acute compartment syndrome in tibial plateau fractures, cohort of 265 (PMID 28720096)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28720096/"
       }
     ],
     "fieldVariant": {
@@ -349,21 +700,22 @@
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "His calf is tense and the skin is blistering. How do you protect the leg, and when does he leave?",
+      "stem": "Two hours later his calf has become tense, and stretching his toes now hurts. His foot pulses are still 2+. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Bulky splint, no cast, hourly calf checks, and transfer him now",
-        "Circumferential long-leg cast so the leg is secure for the trip",
-        "Splint and elevate overnight, then transfer in the morning light",
-        "Keep him here until the blisters settle, then send him for surgery"
+        "Blister care here, with transfer once the skin heals",
+        "Circumferential long-leg cast for a secure transfer tonight",
+        "Hourly calf checks here, with transfer in the morning",
+        "Immediate transfer in a loose splint for fasciotomy",
+        "Opioid dose increase, with a calf check in 4 hours"
       ],
-      "correctIndex": 0,
-      "explanation": "A bicondylar plateau fracture with a tense calf is the setting for compartment syndrome, and in one cohort the risk was higher in high-energy patterns like this one. Nobody here can release a compartment tonight, so he goes now, not in the morning. A bulky padded splint holds the leg without squeezing it; a circumferential cast cannot expand as the leg swells and hides the calf from the hourly checks. Waiting for the blisters to settle is the trauma center's job, after a spanning external fixator is on, not a reason to keep him here.",
+      "correctIndex": 3,
+      "explanation": "The question has changed from the bone to the calf. A tense calf with pain on toe stretch is compartment syndrome until proven otherwise, and a strong foot pulse does not rule it out. The treatment is emergency fasciotomy, and the nearest surgeon is 4 hours away, so he leaves now. Hold the leg in a loose padded splint, open anything tight down to the skin, and call ahead.",
       "fieldNotes": {
-        "changes": "Nobody here can release a compartment, so the tense calf sets the clock and he leaves tonight. The splint must leave the calf free to swell and free to examine.",
-        "unchanged": "The skin still decides when definitive plating happens: span the knee first, fix later.",
-        "evidence": "In a cohort of 265 plateau fractures, acute compartment syndrome occurred in 10.4%, and higher-energy patterns (AO/OTA 41-C, Schatzker IV to VI) were associated with it.",
+        "changes": "Nobody here can release a compartment, so the tense calf sets the clock and he leaves tonight. The splint must leave the calf room to swell and easy to examine.",
+        "unchanged": "The skin still decides when the plates go in: span the knee first, fix it later.",
+        "evidence": "In a cohort of 265 patients with plateau fractures, acute compartment syndrome complicated 10.4% of fractures, and higher-energy patterns (AO/OTA 41-C, Schatzker IV to VI) were associated with it. The loose splint is expert practice, supported by an animal study of casts.",
         "evidenceSource": 0,
-        "transferTrigger": "Pain on passive toe stretch, pain beyond what the fracture explains, or new numbness on the way are compartment syndrome until proven otherwise: call ahead so a surgeon is ready to decompress on arrival."
+        "transferTrigger": "New numbness, weak toes, or pain that keeps climbing on the way mean the pressure is still rising: loosen the splint again and call ahead so a surgeon is ready on arrival."
       },
       "evidenceGrade": "C",
       "sources": [
@@ -378,8 +730,52 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/34107953/",
           "pmid": "34107953",
           "doi": "10.1186/s12891-021-04402-6"
+        },
+        {
+          "label": "Long et al 2019, acute compartment syndrome in the emergency department, review (PMID 30685220)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30685220/",
+          "pmid": "30685220",
+          "doi": "10.1016/j.jemermed.2018.12.021"
+        },
+        {
+          "label": "Garfin et al 1981, compartment pressure under plaster casts, animal study (PMID 7204445)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7204445/",
+          "pmid": "7204445"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Blister care here, with transfer once the skin heals",
+          "error": "Lets the skin set the clock",
+          "category": "timing",
+          "why": "Blisters decide when plates go in. They do not decide when a tense calf leaves."
+        },
+        {
+          "option": "Circumferential long-leg cast for a secure transfer tonight",
+          "error": "Puts a secure leg ahead of a swelling one",
+          "category": "fit",
+          "why": "A closed cast cannot expand, and it hides the calf from whoever rides with him."
+        },
+        {
+          "option": "Hourly calf checks here, with transfer in the morning",
+          "error": "Watches a problem nobody here can treat",
+          "category": "timing",
+          "why": "The calf is already tense. Checks help only where someone can act on them."
+        },
+        {
+          "option": "Opioid dose increase, with a calf check in 4 hours",
+          "error": "Treats the warning sign as the problem",
+          "category": "undertreatment",
+          "why": "Pain on toe stretch is the alarm. More opioid quiets it while the muscle is dying."
         }
       ]
-    }
+    },
+    "keyInfo": [
+      "falling 3 meters",
+      "blood-filled blisters cover the front of the upper shin",
+      "The calf is swollen but soft",
+      "moving his toes does not add pain"
+    ],
+    "lengthTier": "short"
   }
 ]

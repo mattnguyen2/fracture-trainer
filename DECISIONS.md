@@ -391,3 +391,12 @@ Dated one-line decision log. Newest at the bottom.
 - 2026-12-26: Once every case has been seen, the cases seen longest ago fill the daily set to 5, asked for by Mathew. Replaces "With no new cases left, a set is 0 to 3 cases" (spaced repetition entry above).
   - Reviews stay capped at 3 and go first. A top-up case is not counted as a review, even when its type has one waiting.
 - 2026-12-26: "Weakest concepts" on the Progress page is now called "Error patterns", asked for by Mathew.
+- 2026-12-26: tibial-plateau-schatzker rewritten to the Step 2 format (specs/case-template.md) and taken off STEP2_LEGACY_PACKS. Films, grades and standard keys are unchanged, word for word.
+  - Age, sex, side and Schatzker type of all three films were checked against the PlaTiF metadata file on Zenodo (120: 62 M right, type 2. 046: 35 M left, type 4. 040: 62 M right, type 6). No patient changed.
+  - Histories no longer read the film or a CT. tibial-plateau-schatzker-002 lost its "CT shows a posteromedial fragment" line, which has no record behind it.
+  - tibial-plateau-schatzker-003 now starts with a swollen but soft calf. The old "compartments are tense" made fasciotomy a better answer than the key. The calf turns tense in the rural version, where it decides the transfer. Arrival is 10 hours after the fall, to leave time for blisters.
+  - Rural keys are reworded to one action each. The decisions are the same.
+  - Open, needs a qualified reader: the lower fracture line on the 002 film runs toward the lateral cortex, so it could be read as type VI. The dataset says IV. VI is not offered as a wrong option.
+  - Open, needs a qualified reader: the fibular neck on the 001 film looks irregular. The fibula is not offered as an option there.
+  - Open, for Mathew: Franulic 2025 (320 operated plateau fractures) found no artery or nerve injury in type IV and most in type VI. The 002 explanation says so, but its pearl ("Medial plateau means menace") and the Schatzker Browse page still teach the older view.
+  - StatPearls and EMDocs, cited since wave 2, block automated reading and were not re-read. New claims rest on the PubMed sources added to each case.
