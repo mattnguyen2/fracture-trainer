@@ -1,0 +1,1246 @@
+{
+ "replaces": {
+  "file": "own-lumbar.7df40a9927.glb",
+  "sha256": "7df40a9927fb275fe17047564243006116a2e96e2d8a110688af44e77cc19709",
+  "why": "V6 zones widened over the drawn surface at the joint bases. Same shape"
+ },
+ "file": "own-lumbar.9097ad94e0.glb",
+ "sha256": "9097ad94e03a84e40f1f99350aef11e293c6315f0b201002c259ef274a783294",
+ "bytes": 454320,
+ "frozen": "2026-12-26",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "status": "experiment, not shipped, not reviewed by a person with anatomy training",
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1503-1764.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "b2299b7dd30952a6980a76ab8f8d1c982d5ebcc2a15338b8b6b194d4c2739016",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "82e0de4dd2c6e6218c140bc2974f6ec4070fd92e164bda8b25979c6540d9dce2",
+   "licence": "MIT"
+  },
+  {
+   "name": "cache lumbar/scripts",
+   "sha256": {
+    "lum.py": "e1aa5463c0b8372c07e89884a13a31dbc18f38ca579530defb053c939f581d69",
+    "s2.py": "a2604d10ba91c193413873d24069ce049c53c6c50f0150509a67bf49a24bb04c",
+    "s3.py": "24fd91e1ed87343912b11697496612f23dc7c9f9b9650e0ae3faafd87cf4561f",
+    "s3_prof.py": "5b2db80dc77e58027e27a8fa0afd5b5270bcd4093580682b6249c2025d91d708",
+    "s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
+    "s4_freeze.py": "2138f00bb095af93eba89253629a9a9490596c0dbee264be977af9e4b7226e47"
+   }
+  }
+ ],
+ "handPlaced": {
+  "seedPoints": 163,
+  "linesInsideTheBone": 18,
+  "marrowLinesV6": 2,
+  "note": "the inner ends of the side process zones, the root rule and its margins were also set by hand (zones.json)"
+ },
+ "levels": "V1 to V6 are places in the column, counted from the first vertebra below the T12 rib level. Not L1 to L6: the CT does not settle the numbering. Never teach a level from this file.",
+ "tierC": {
+  "v1": "both side processes only",
+  "v2": "both side processes only",
+  "v4": "both side processes only",
+  "v5": "both side processes only",
+  "v6": "both side processes and the drawn surface at the bases of the joints",
+  "decided": "V1, V2, V4, V5 and V6 by Mathew, V6 on 2026-12-26: side processes first, joint bases the same day. Some of these zones pass 67% by number; they stay Tier C as decided"
+ },
+ "zones": {
+  "where": "node extras.zones: first triangle and count, this file only. The first triangles are the rest of the bone",
+  "how": "tip to root, plus the root where a faint wall was drawn; borders are cut into the mesh, no surface moved. V6 is then widened by whole triangles over all surface drawn beside the joints: any triangle over 0.6 mm from the CT surface, two rings out, one back, islands filled. Its planes below are the first step only, and its zone counts there are the old ones",
+  "v6Widened": {
+   "left": {
+    "areaMm2": 1831,
+    "drawnMm2": 877.7,
+    "seen": 62.6,
+    "seenOfDrawn": 24.9
+   },
+   "right": {
+    "areaMm2": 2381,
+    "drawnMm2": 1025.5,
+    "seen": 67.0,
+    "seenOfDrawn": 32.4
+   },
+   "rest": {
+    "areaMm2": 11825,
+    "drawnMm2": 0.0,
+    "seen": 90.0,
+    "seenOfDrawn": null
+   }
+  },
+  "planes": {
+   "v1 left": {
+    "rootMmFromTip": 12.0,
+    "rootOffMiddleMm": 29.1,
+    "zoneEndsOffMiddleMm": 25.0,
+    "zoneTriangles": 271,
+    "trianglesAddedByTheCut": 84,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       260.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       288.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1552.85,
+       311.58,
+       269.3
+      ],
+      "keeps": [
+       -0.0,
+       -0.8792,
+       0.4764
+      ]
+     },
+     {
+      "point": [
+       1547.6,
+       302.34,
+       275.17
+      ],
+      "keeps": [
+       0.9896,
+       -0.0684,
+       -0.1262
+      ]
+     },
+     {
+      "point": [
+       1560.61,
+       301.44,
+       273.51
+      ],
+      "keeps": [
+       -0.9896,
+       0.0684,
+       0.1262
+      ]
+     }
+    ]
+   },
+   "v1 right": {
+    "rootMmFromTip": 17.5,
+    "rootOffMiddleMm": 23.9,
+    "zoneEndsOffMiddleMm": 23.4,
+    "zoneTriangles": 226,
+    "trianglesAddedByTheCut": 68,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       211.65
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       -1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       288.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1558.7,
+       310.8,
+       197.8
+      ],
+      "keeps": [
+       0.0,
+       -0.9569,
+       -0.2905
+      ]
+     },
+     {
+      "point": [
+       1552.37,
+       300.13,
+       193.84
+      ],
+      "keeps": [
+       0.9942,
+       -0.0312,
+       0.1028
+      ]
+     },
+     {
+      "point": [
+       1565.55,
+       299.72,
+       195.21
+      ],
+      "keeps": [
+       -0.9942,
+       0.0312,
+       -0.1028
+      ]
+     }
+    ]
+   },
+   "v2 left": {
+    "rootMmFromTip": 14.0,
+    "rootOffMiddleMm": 26.6,
+    "zoneEndsOffMiddleMm": 25.0,
+    "zoneTriangles": 180,
+    "trianglesAddedByTheCut": 28,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       260.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       291.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1583.2,
+       309.12,
+       272.7
+      ],
+      "keeps": [
+       -0.0,
+       -0.9537,
+       0.3006
+      ]
+     },
+     {
+      "point": [
+       1575.85,
+       302.01,
+       274.12
+      ],
+      "keeps": [
+       0.9943,
+       0.0321,
+       0.1017
+      ]
+     },
+     {
+      "point": [
+       1591.66,
+       302.52,
+       275.74
+      ],
+      "keeps": [
+       -0.9943,
+       -0.0321,
+       -0.1017
+      ]
+     }
+    ]
+   },
+   "v2 right": {
+    "rootMmFromTip": 13.0,
+    "rootOffMiddleMm": 23.3,
+    "zoneEndsOffMiddleMm": 22.8,
+    "zoneTriangles": 138,
+    "trianglesAddedByTheCut": 38,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       212.22
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       -1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       291.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1586.09,
+       302.04,
+       199.52
+      ],
+      "keeps": [
+       -0.0,
+       -0.9927,
+       -0.1204
+      ]
+     },
+     {
+      "point": [
+       1581.12,
+       297.04,
+       198.32
+      ],
+      "keeps": [
+       0.9931,
+       -0.0141,
+       0.1163
+      ]
+     },
+     {
+      "point": [
+       1593.29,
+       296.87,
+       199.75
+      ],
+      "keeps": [
+       -0.9931,
+       0.0141,
+       -0.1163
+      ]
+     }
+    ]
+   },
+   "v3 left": {
+    "rootMmFromTip": 17.5,
+    "rootOffMiddleMm": 29.2,
+    "zoneEndsOffMiddleMm": 24.0,
+    "zoneTriangles": 226,
+    "trianglesAddedByTheCut": 68,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       259.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       284.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1619.89,
+       308.8,
+       275.81
+      ],
+      "keeps": [
+       -0.0,
+       -0.8899,
+       0.4561
+      ]
+     },
+     {
+      "point": [
+       1612.66,
+       301.08,
+       279.77
+      ],
+      "keeps": [
+       1.0,
+       -0.0001,
+       -0.0002
+      ]
+     },
+     {
+      "point": [
+       1628.86,
+       301.08,
+       279.76
+      ],
+      "keeps": [
+       -1.0,
+       0.0001,
+       0.0002
+      ]
+     }
+    ]
+   },
+   "v3 right": {
+    "rootMmFromTip": 17.5,
+    "rootOffMiddleMm": 26.5,
+    "zoneEndsOffMiddleMm": 24.0,
+    "zoneTriangles": 173,
+    "trianglesAddedByTheCut": 42,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       211.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       -1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       284.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1620.64,
+       302.86,
+       195.27
+      ],
+      "keeps": [
+       0.0,
+       -0.9267,
+       -0.3758
+      ]
+     },
+     {
+      "point": [
+       1613.9,
+       295.39,
+       192.28
+      ],
+      "keeps": [
+       1.0,
+       0.0018,
+       -0.0045
+      ]
+     },
+     {
+      "point": [
+       1629.21,
+       295.42,
+       192.21
+      ],
+      "keeps": [
+       -1.0,
+       -0.0018,
+       0.0045
+      ]
+     }
+    ]
+   },
+   "v4 left": {
+    "rootMmFromTip": 17.0,
+    "rootOffMiddleMm": 30.9,
+    "zoneEndsOffMiddleMm": 23.0,
+    "zoneTriangles": 271,
+    "trianglesAddedByTheCut": 102,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       258.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       274.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1655.42,
+       300.46,
+       278.89
+      ],
+      "keeps": [
+       0.0,
+       -0.9521,
+       0.3058
+      ]
+     },
+     {
+      "point": [
+       1648.82,
+       290.61,
+       282.23
+      ],
+      "keeps": [
+       0.9997,
+       -0.0078,
+       -0.0241
+      ]
+     },
+     {
+      "point": [
+       1663.54,
+       290.49,
+       281.87
+      ],
+      "keeps": [
+       -0.9997,
+       0.0078,
+       0.0241
+      ]
+     }
+    ]
+   },
+   "v4 right": {
+    "rootMmFromTip": 17.5,
+    "rootOffMiddleMm": 28.2,
+    "zoneEndsOffMiddleMm": 23.0,
+    "zoneTriangles": 188,
+    "trianglesAddedByTheCut": 68,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       212.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       -1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       274.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1657.12,
+       292.13,
+       191.65
+      ],
+      "keeps": [
+       0.0,
+       -0.9677,
+       -0.2522
+      ]
+     },
+     {
+      "point": [
+       1651.64,
+       286.89,
+       189.17
+      ],
+      "keeps": [
+       0.9814,
+       -0.0484,
+       0.1856
+      ]
+     },
+     {
+      "point": [
+       1665.68,
+       286.2,
+       191.83
+      ],
+      "keeps": [
+       -0.9814,
+       0.0484,
+       -0.1856
+      ]
+     }
+    ]
+   },
+   "v5 left": {
+    "rootMmFromTip": 15.0,
+    "rootOffMiddleMm": 32.3,
+    "zoneEndsOffMiddleMm": 23.0,
+    "zoneTriangles": 246,
+    "trianglesAddedByTheCut": 84,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       258.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       269.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1686.91,
+       289.91,
+       280.31
+      ],
+      "keeps": [
+       0.0,
+       -0.9782,
+       0.2078
+      ]
+     },
+     {
+      "point": [
+       1680.07,
+       283.08,
+       280.28
+      ],
+      "keeps": [
+       0.9782,
+       0.0431,
+       0.2029
+      ]
+     },
+     {
+      "point": [
+       1693.73,
+       283.69,
+       283.12
+      ],
+      "keeps": [
+       -0.9782,
+       -0.0431,
+       -0.2029
+      ]
+     }
+    ]
+   },
+   "v5 right": {
+    "rootMmFromTip": 15.5,
+    "rootOffMiddleMm": 29.9,
+    "zoneEndsOffMiddleMm": 23.0,
+    "zoneTriangles": 213,
+    "trianglesAddedByTheCut": 74,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       212.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       -1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       269.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1683.64,
+       287.3,
+       191.65
+      ],
+      "keeps": [
+       -0.0,
+       -0.986,
+       -0.1669
+      ]
+     },
+     {
+      "point": [
+       1675.92,
+       280.3,
+       192.88
+      ],
+      "keeps": [
+       0.9556,
+       0.0492,
+       -0.2906
+      ]
+     },
+     {
+      "point": [
+       1691.01,
+       281.07,
+       188.29
+      ],
+      "keeps": [
+       -0.9556,
+       -0.0492,
+       0.2906
+      ]
+     }
+    ]
+   },
+   "v6 left": {
+    "rootMmFromTip": 16.0,
+    "rootOffMiddleMm": 32.2,
+    "zoneEndsOffMiddleMm": 24.0,
+    "zoneTriangles": 266,
+    "trianglesAddedByTheCut": 126,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       259.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       264.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1717.14,
+       288.9,
+       279.42
+      ],
+      "keeps": [
+       -0.0,
+       -0.9623,
+       0.2721
+      ]
+     },
+     {
+      "point": [
+       1708.13,
+       277.7,
+       281.39
+      ],
+      "keeps": [
+       0.992,
+       0.0344,
+       0.1216
+      ]
+     },
+     {
+      "point": [
+       1725.81,
+       278.31,
+       283.56
+      ],
+      "keeps": [
+       -0.992,
+       -0.0344,
+       -0.1216
+      ]
+     }
+    ]
+   },
+   "v6 right": {
+    "rootMmFromTip": 16.0,
+    "rootOffMiddleMm": 36.8,
+    "zoneEndsOffMiddleMm": 24.0,
+    "zoneTriangles": 337,
+    "trianglesAddedByTheCut": 134,
+    "planes": [
+     {
+      "point": [
+       -0.0,
+       0.0,
+       211.0
+      ],
+      "keeps": [
+       -0.0,
+       -0.0,
+       -1.0
+      ]
+     },
+     {
+      "point": [
+       -0.0,
+       264.0,
+       0.0
+      ],
+      "keeps": [
+       -0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "point": [
+       1714.72,
+       287.14,
+       185.36
+      ],
+      "keeps": [
+       0.0,
+       -0.9733,
+       -0.2297
+      ]
+     },
+     {
+      "point": [
+       1706.35,
+       275.67,
+       183.46
+      ],
+      "keeps": [
+       0.9956,
+       0.0215,
+       -0.091
+      ]
+     },
+     {
+      "point": [
+       1725.26,
+       276.08,
+       181.73
+      ],
+      "keeps": [
+       -0.9956,
+       -0.0215,
+       0.091
+      ]
+     }
+    ]
+   }
+  },
+  "seenPct": {
+   "v1": {
+    "whole": 85.7,
+    "left": 64.6,
+    "right": 74.4,
+    "rest": 87.8
+   },
+   "v2": {
+    "whole": 89.4,
+    "left": 62.3,
+    "right": 54.7,
+    "rest": 91.0
+   },
+   "v3": {
+    "whole": 92.3,
+    "left": 90.4,
+    "right": 86.7,
+    "rest": 92.8
+   },
+   "v4": {
+    "whole": 88.9,
+    "left": 67.6,
+    "right": 69.6,
+    "rest": 90.8
+   },
+   "v5": {
+    "whole": 89.5,
+    "left": 63.7,
+    "right": 60.2,
+    "rest": 91.9
+   },
+   "v6": {
+    "whole": 83.3,
+    "left": 62.6,
+    "right": 67.0,
+    "rest": 90.0
+   }
+  }
+ },
+ "knownFlaws": [
+  "V4 and V5: about 75 mm2 each of drawn surface lies outside the side process zones, at the joint bases, not marked Tier C. The CT shows 23 to 63% of it.",
+  "V6: the wider zones also take in some surface the CT does show, and their borders follow triangle edges, so they are ragged. About 190 mm2 drawn elsewhere, mostly the spinous process, is not marked.",
+  "V1 and V2 end plates are levelled to remove streak ridges, up to 1.56 mm. Smoothed, not measured.",
+  "Side process walls were found at 105 to 170 HU, below the 250 HU used elsewhere. V6's back walls come from two hand-set lines and the crest of a faint wall.",
+  "Middle of the top plates and of the back wall: the edge is often under 250 HU.",
+  "Front spurs on V2 and V3 are kept as scanned. A small pit is left on the V5 spinous process."
+ ],
+ "notes": [
+  "Neighbours checked: sacrum, both hip bones, right rib 12. T12 and left rib 12 are not built.",
+  "Sizes were not judged: no sourced values in the repo.",
+  "Lying down, unloaded. Do not teach the curve of the standing spine from it.",
+  "Photographs were not used."
+ ],
+ "pose": [
+  "body frame of the frozen chest: a shift only, [5.15625, 1312.0, -37.96875] mm from the scan"
+ ],
+ "bones": [
+  {
+   "id": "v1",
+   "side": "middle",
+   "node": "own_lumbar_v1",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.04 ml of loose pieces",
+    "wall fill and closing made 25.74 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 0.58 ml added at 170 HU",
+    "clearance beside neighbours: 0.15 ml taken off",
+    "streak ridges, top plate: levelled, moved 0.20 mm on average, 0.71 at the 95th percentile, 1.56 mm at most",
+    "streak ridges, bottom plate: levelled, moved 0.15 mm on average, 0.53 at the 95th percentile, 1.16 mm at most",
+    "smoothing moved points by 0.132 mm on average, 0.42 mm at most; volume 47.08 -> 47.06 ml",
+    "simplified 141562 -> 20000 triangles; error 0.012 mm mean, 0.08 mm max",
+    "simplified to 4,000, joints stepped back, zone borders cut in: 4152 triangles"
+   ]
+  },
+  {
+   "id": "v2",
+   "side": "middle",
+   "node": "own_lumbar_v2",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.02 ml of loose pieces",
+    "wall fill and closing made 26.40 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 0.23 ml added at 140 HU",
+    "clearance beside neighbours: 0.14 ml taken off",
+    "streak ridges, top plate: levelled, moved 0.18 mm on average, 0.72 at the 95th percentile, 1.32 mm at most",
+    "streak ridges, bottom plate: levelled, moved 0.20 mm on average, 0.66 at the 95th percentile, 1.13 mm at most",
+    "smoothing moved points by 0.132 mm on average, 0.38 mm at most; volume 53.78 -> 53.76 ml",
+    "simplified 158464 -> 19998 triangles; error 0.011 mm mean, 0.07 mm max",
+    "simplified to 4,000, joints stepped back, zone borders cut in: 4064 triangles"
+   ]
+  },
+  {
+   "id": "v3",
+   "side": "middle",
+   "node": "own_lumbar_v3",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.48 ml of loose pieces",
+    "wall fill and closing made 28.63 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 0.71 ml added at 140 HU",
+    "clearance beside neighbours: 0.21 ml taken off",
+    "smoothing moved points by 0.134 mm on average, 0.37 mm at most; volume 62.36 -> 62.33 ml",
+    "simplified 182788 -> 20000 triangles; error 0.013 mm mean, 0.09 mm max",
+    "simplified to 4,000, joints stepped back, zone borders cut in: 4110 triangles"
+   ]
+  },
+  {
+   "id": "v4",
+   "side": "middle",
+   "node": "own_lumbar_v4",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.00 ml of loose pieces",
+    "wall fill and closing made 32.11 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 1.16 ml added at 130 HU",
+    "faint wall, spin: 0.37 ml added at 150 HU",
+    "clearance beside neighbours: 0.31 ml taken off",
+    "smoothing moved points by 0.132 mm on average, 0.36 mm at most; volume 65.88 -> 65.86 ml",
+    "simplified 185788 -> 20000 triangles; error 0.014 mm mean, 0.09 mm max",
+    "simplified to 4,000, joints stepped back, zone borders cut in: 4170 triangles"
+   ]
+  },
+  {
+   "id": "v5",
+   "side": "middle",
+   "node": "own_lumbar_v5",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 1.12 ml of loose pieces",
+    "wall fill and closing made 31.05 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 1.06 ml added at 130 HU",
+    "faint wall, spin: 0.30 ml added at 150 HU",
+    "clearance beside neighbours: 0.28 ml taken off",
+    "smoothing moved points by 0.134 mm on average, 0.38 mm at most; volume 63.08 -> 63.06 ml",
+    "simplified 178936 -> 20000 triangles; error 0.013 mm mean, 0.08 mm max",
+    "simplified to 4,000, joints stepped back, zone borders cut in: 4158 triangles"
+   ]
+  },
+  {
+   "id": "v6",
+   "side": "middle",
+   "node": "own_lumbar_v6",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.28 ml of loose pieces",
+    "wall fill and closing made 23.99 ml solid that the scan shows darker than 250 HU",
+    "marrow of the side processes, from lines set by hand: 6.68 ml added",
+    "faint wall, side: 1.46 ml added at 105 HU",
+    "faint wall, spin: 0.44 ml added at 140 HU",
+    "clearance beside neighbours: 0.30 ml taken off",
+    "smoothing moved points by 0.140 mm on average, 0.38 mm at most; volume 64.40 -> 64.40 ml",
+    "simplified 187740 -> 20000 triangles; error 0.014 mm mean, 0.09 mm max",
+    "simplified to 4,000, joints stepped back, zone borders cut in: 4260 triangles"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "v1": {
+    "triangles": 4152,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 46.99,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.045,
+    "lossMaxMm": 0.28
+   },
+   "v2": {
+    "triangles": 4064,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 53.66,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.044,
+    "lossMaxMm": 0.31
+   },
+   "v3": {
+    "triangles": 4110,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 62.2,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.053,
+    "lossMaxMm": 0.35
+   },
+   "v4": {
+    "triangles": 4170,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 65.71,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.056,
+    "lossMaxMm": 0.47
+   },
+   "v5": {
+    "triangles": 4158,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 62.93,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.052,
+    "lossMaxMm": 0.33
+   },
+   "v6": {
+    "triangles": 4260,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 64.27,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.054,
+    "lossMaxMm": 0.53
+   }
+  },
+  "pairs": {
+   "v1/v2": {
+    "closestMm": 0.13,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v1/rib12": {
+    "closestMm": 9.22,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v2/v3": {
+    "closestMm": 0.41,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v2/rib12": {
+    "closestMm": 29.7,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v3/v4": {
+    "closestMm": 0.11,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v3/v5": {
+    "closestMm": 12.7,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v3/rib12": {
+    "closestMm": 45.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v4/v5": {
+    "closestMm": 0.27,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v4/v6": {
+    "closestMm": 13.52,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v4/rib12": {
+    "closestMm": 62.79,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v5/v6": {
+    "closestMm": 0.17,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v5/sacrum": {
+    "closestMm": 7.25,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v5/hip-bone": {
+    "closestMm": 35.22,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v5/left-hip-bone": {
+    "closestMm": 33.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v6/sacrum": {
+    "closestMm": 0.1,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v6/hip-bone": {
+    "closestMm": 12.45,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   },
+   "v6/left-hip-bone": {
+    "closestMm": 12.46,
+    "verticesInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fails": []
+ }
+}
