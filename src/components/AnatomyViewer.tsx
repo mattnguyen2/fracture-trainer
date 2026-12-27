@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   formatSize,
   groupOf,
@@ -19,6 +19,8 @@ import {
 } from "@/lib/anatomy";
 import { loadRegion } from "@/lib/anatomyOffline";
 import { StructureCard, StructureList } from "./AnatomyParts";
+import { Icon } from "./Icon";
+import { SlideUp } from "./Motion";
 import { createAnatomyScene, createRenderer, type AnatomyScene } from "@/lib/anatomyScene";
 
 export interface AnatomyViewerProps {
@@ -43,9 +45,20 @@ const DOT: Record<LayerGroup, string> = {
   cartilage: "bg-[#c3dcea]",
   "nerves-vessels": "bg-[linear-gradient(90deg,#facc15_50%,#e5383b_50%)]",
 };
-const CHIP = "press flex min-h-11 shrink-0 items-center gap-2 rounded-full border text-sm";
-const SECONDARY = "press min-h-12 rounded-xl border border-line px-4 font-medium active:bg-raised";
-const PRIMARY = "press min-h-12 rounded-xl bg-primary px-4 font-semibold text-on-primary active:bg-primary-press";
+const SECONDARY = "press min-h-12 rounded-full bg-raised px-5 font-medium active:bg-line";
+const PRIMARY = "press min-h-12 rounded-full bg-primary px-4 font-semibold text-on-primary active:bg-primary-press";
+
+/** A layer switch. The finger gets 44px; the pill itself is smaller. On is filled with a solid dot, off is bare with a ring. */
+function LayerPill({ on, dot, label, onClick }: { on: boolean; dot: string; label: string; onClick: () => void }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={onClick} className="press flex min-h-11 items-center rounded-full">
+      <span className={`flex h-9 items-center gap-2 rounded-full px-3.5 text-sm ${on ? "bg-raised text-ink" : "text-muted"}`}>
+        <span aria-hidden className={`h-2 w-2 rounded-full ${on ? dot : "ring-1 ring-muted"}`} />
+        {label}
+      </span>
+    </button>
+  );
+}
 
 interface Question {
   target: AnatomyStructure;
@@ -192,6 +205,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
     dialogRef.current?.scrollTo({ top: 0 });
   };
   const ghost = region?.structures.find((s) => s.ghost);
+  const soon = region ? LAYER_GROUPS.filter((l) => switchFor(region, l.id) === "soon").map((l) => l.label.toLowerCase()) : [];
 
   const showGroup = (group: LayerGroup) => {
     setLayers((now) => new Set([...now, group]));
@@ -256,24 +270,24 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
       className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-canvas text-ink backdrop:bg-canvas"
     >
       <div className="mx-auto flex min-h-full max-w-xl flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
-        <header className="flex items-center justify-between gap-3 px-4 pt-2">
-          <h2 id="anatomy-title" className="text-lg font-semibold">
+        <header className="flex items-center justify-between gap-3 px-5 pt-3">
+          <h2 id="anatomy-title" className="text-xl font-semibold">
             {region?.title ?? "3D anatomy"}
           </h2>
-          <div className="flex shrink-0">
+          <div className="-mr-2 flex shrink-0 items-center">
             {nested && (
-              <button type="button" onClick={() => go(firstRegion)} className="press min-h-11 px-2 text-ink underline underline-offset-2">
+              <button type="button" onClick={() => go(firstRegion)} className="press min-h-11 rounded-full px-3 text-sm text-muted">
                 Back to skeleton
               </button>
             )}
-            <button type="button" onClick={onClose} className="press min-h-11 px-2 text-ink underline underline-offset-2">
-              Close
+            <button type="button" aria-label="Close" onClick={onClose} className="press grid h-11 w-11 place-items-center rounded-full text-muted">
+              <Icon name="x" />
             </button>
           </div>
         </header>
 
         {status !== "no-webgl" && region?.quiz.length !== 0 && (
-          <div role="group" aria-label="Mode" className="mx-4 mt-2 grid grid-cols-3 gap-1 rounded-xl bg-surface p-1">
+          <div role="group" aria-label="Mode" className="mx-5 mt-3 grid grid-cols-3 rounded-full bg-surface p-1">
             {MODES.map((m) => (
               <button
                 key={m.id}
@@ -281,7 +295,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                 aria-pressed={mode === m.id}
                 disabled={status !== "ready"}
                 onClick={() => switchMode(m.id)}
-                className={`press min-h-11 rounded-lg text-sm font-medium ${mode === m.id ? "bg-raised text-ink" : "text-muted"}`}
+                className={`press min-h-11 rounded-full text-sm font-medium ${mode === m.id ? "bg-raised text-ink" : "text-muted"}`}
               >
                 {m.label}
               </button>
@@ -290,7 +304,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         )}
 
         {mode !== "explore" && q && (
-          <p aria-live="polite" className="px-4 pt-3 text-lg font-medium leading-snug">
+          <p aria-live="polite" className="px-5 pt-4 text-lg font-medium leading-snug">
             <span className="mr-2 text-sm font-normal text-muted">
               {(index % total) + 1}/{total}{" "}
             </span>
@@ -298,14 +312,24 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           </p>
         )}
 
-        <div ref={boxRef} data-testid="anatomy-canvas" className={`relative mt-2 h-[46svh] min-h-64 w-full ${status === "no-webgl" ? "hidden" : ""}`}>
+        <div ref={boxRef} data-testid="anatomy-canvas" className={`anatomy-stage relative mt-2 min-h-64 w-full shrink-0 ${mode === "explore" ? "h-[50svh]" : "h-[44svh]"} ${status === "no-webgl" ? "hidden" : ""}`}>
+          {region && status !== "failed" && (
+            <div
+              key={region.region}
+              aria-hidden
+              data-done={status === "ready" ? "" : undefined}
+              className="anatomy-silhouette pointer-events-none absolute inset-0"
+              style={{ "--still": `url(${region.fallbackImage.src})` } as CSSProperties}
+            />
+          )}
+          <div aria-hidden className="anatomy-veil pointer-events-none absolute inset-0 z-10" />
           {status === "loading" && (
-            <p role="status" className="absolute inset-0 grid place-items-center text-muted">
+            <p role="status" className="absolute inset-x-0 bottom-3 z-20 text-center text-sm text-muted">
               Loading 3D model{region ? ` (${formatSize(region.model.bytes)})` : ""}…
             </p>
           )}
           {status === "failed" && (
-            <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+            <div role="alert" className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 px-6 text-center">
               <p className="text-ink">The model could not load. If you are offline, open it once with a connection to save it.</p>
               <button
                 type="button"
@@ -322,7 +346,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         </div>
 
         {status === "no-webgl" && region && (
-          <figure className="px-4 pt-3">
+          <figure className="px-5 pt-4">
             <Image src={region.fallbackImage.src} alt={region.fallbackImage.alt} width={780} height={860} unoptimized className="w-full rounded-2xl" />
             <figcaption className="mt-2 text-sm text-muted">
               This browser cannot show 3D, so here is a still picture and the list.
@@ -331,62 +355,47 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
         )}
 
         {status === "ready" && region && (
-          <div role="group" aria-label="Turn the model" className="flex shrink-0 gap-2 overflow-x-auto px-4 py-2">
+          <div role="group" aria-label="Turn the model" className="flex shrink-0 overflow-x-auto px-2 pt-1">
             {region.views.map((v) => (
-              <button key={v.id} type="button" onClick={() => view(v.id)} className={`${CHIP} px-4 border-line bg-surface text-ink`}>
+              <button key={v.id} type="button" onClick={() => view(v.id)} className="press min-h-11 shrink-0 rounded-full px-3 text-sm text-muted first:ml-auto last:mr-auto active:text-ink">
                 {v.label}
               </button>
             ))}
           </div>
         )}
 
-        <div className="flex flex-1 flex-col gap-4 px-4 pt-1 pb-4">
+        <div className="flex flex-1 flex-col gap-4 px-5 pt-1 pb-6">
           {region && mode === "explore" && (
             <>
               {status === "ready" && (
-                <div role="group" aria-label="Show or hide" className={region.donor ? "grid grid-cols-3 gap-1" : "flex flex-wrap gap-1"}>
-                  {LAYER_GROUPS.filter((l) => switchFor(region, l.id)).map((l) => {
+                <div role="group" aria-label="Show or hide" className="-mx-1 flex flex-wrap justify-center gap-x-1">
+                  {LAYER_GROUPS.filter((l) => switchFor(region, l.id) === "live").map((l) => {
                     const on = layers.has(l.id);
-                    if (switchFor(region, l.id) === "soon")
-                      return (
-                        <button key={l.id} type="button" disabled className={`${CHIP} justify-center border-dashed border-line px-2 text-muted`}>
-                          <span className="leading-tight">
-                            {l.label}
-                            <span className="block text-xs">coming soon</span>
-                          </span>
-                        </button>
-                      );
                     return (
-                      <button
+                      <LayerPill
                         key={l.id}
-                        type="button"
-                        aria-pressed={on}
+                        on={on}
+                        dot={DOT[l.id]}
+                        label={l.label}
                         onClick={() => {
                           if (on) setLayers(new Set([...layers].filter((g) => g !== l.id)));
                           else showGroup(l.id);
                           const now = byId(selected);
                           if (on && now && groupOf(now.layer) === l.id) setSelected(null);
                         }}
-                        className={`${CHIP} px-3 ${on ? "border-muted text-ink" : "border-line text-muted line-through"}`}
-                      >
-                        <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${DOT[l.id]} ${on ? "" : "opacity-30"}`} />
-                        {l.label}
-                      </button>
+                      />
                     );
                   })}
                   {ghost?.ghost && (
-                    <button
-                      type="button"
-                      aria-pressed={ghostOn}
+                    <LayerPill
+                      on={ghostOn}
+                      dot="bg-[#a9a3e0]"
+                      label={ghost.ghost.toggle}
                       onClick={() => {
                         setGhostOn(!ghostOn);
                         if (ghostOn && selected === ghost.id) setSelected(null);
                       }}
-                      className={`${CHIP} col-span-3 justify-self-start px-3 ${ghostOn ? "border-muted text-ink" : "border-line text-muted line-through"}`}
-                    >
-                      <span aria-hidden className={`h-2.5 w-2.5 rounded-full bg-[#a9a3e0] ${ghostOn ? "" : "opacity-30"}`} />
-                      {ghost.ghost.toggle}
-                    </button>
+                    />
                   )}
                 </div>
               )}
@@ -394,7 +403,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                 const file = region.layerFiles?.[id];
                 return (
                   file && (
-                    <p key={id} role="status" className="text-sm leading-snug text-muted empty:hidden">
+                    <p key={id} role="status" className="text-center text-sm leading-snug text-muted empty:hidden">
                       {files[id] === "failed"
                         ? `${label} could not load. Check your connection, then tap ${label} again.`
                         : layers.has(id) && (files[id] === "loading" ? `Loading ${label.toLowerCase()} (${formatSize(file.bytes)})\u2026` : file.note)}
@@ -402,18 +411,25 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   )
                 );
               })}
-              {ghost?.ghost && <p className="text-sm leading-snug text-muted">{ghostOn ? ghost.ghost.label : ghost.ghost.off}</p>}
+              {ghost?.ghost && <p className="text-center text-sm leading-snug text-muted">{ghostOn ? ghost.ghost.label : ghost.ghost.off}</p>}
               <div aria-live="polite">
                 {byId(selected) ? (
-                  <StructureCard s={byId(selected)!} region={region} onOpen={go} />
+                  <SlideUp key={selected}>
+                    <StructureCard s={byId(selected)!} region={region} onOpen={go} />
+                  </SlideUp>
                 ) : (
-                  <p className="text-muted">
-                    {status === "ready" ? "Drag to turn, pinch to zoom, tap a structure to name it." : "Pick a structure below."}
+                  <p className="text-center text-sm text-muted">
+                    {status === "ready" ? "Drag to turn, pinch to zoom, tap a structure to name it." : status !== "loading" && "Pick a structure below."}
                   </p>
                 )}
               </div>
-              <details open={status === "no-webgl"} className="rounded-2xl border border-line px-4">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">All structures ({region.structures.length})</summary>
+              <details open={status === "no-webgl"} className="group mt-2">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-ink [&::-webkit-details-marker]:hidden">
+                  <span>
+                    All structures <span className="text-sm text-muted">{region.structures.length}</span>
+                  </span>
+                  <Icon name="chevron-down" className="h-5 w-5 text-muted group-open:rotate-180" />
+                </summary>
                 <StructureList region={region} selected={selected} onSelect={select} />
               </details>
             </>
@@ -426,7 +442,9 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   <p className={`font-semibold ${q.done === "right" ? "text-primary" : "text-ink"}`}>
                     {q.done === "right" ? "Found it." : "Here it is, in blue."}
                   </p>
-                  <StructureCard s={q.target} region={region} />
+                  <SlideUp key={q.target.id}>
+                    <StructureCard s={q.target} region={region} />
+                  </SlideUp>
                 </>
               ) : (
                 <p className="min-h-6 text-ink">
@@ -459,12 +477,12 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                     type="button"
                     disabled={q.done !== null}
                     onClick={() => setQ({ ...q, picked: o.id, done: o.id === q.target.id ? "right" : "shown" })}
-                    className={`press min-h-12 rounded-xl border px-4 text-left font-medium ${
+                    className={`press min-h-12 rounded-2xl px-5 py-2 text-left font-medium ${
                       right
-                        ? "border-primary bg-primary/15 text-primary"
+                        ? "bg-primary/15 text-primary"
                         : wrong
-                          ? "border-danger bg-danger/15 text-danger"
-                          : "border-line text-ink"
+                          ? "bg-danger/15 text-danger"
+                          : "bg-surface text-ink"
                     }`}
                   >
                     {o.name}
@@ -473,7 +491,13 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   </button>
                 );
               })}
-              <div aria-live="polite">{q.done && <StructureCard s={q.target} region={region} />}</div>
+              <div aria-live="polite">
+                {q.done && (
+                  <SlideUp key={q.target.id}>
+                    <StructureCard s={q.target} region={region} />
+                  </SlideUp>
+                )}
+              </div>
             </div>
           )}
 
@@ -484,7 +508,8 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
           )}
 
           {region && (
-            <footer className="mt-auto flex flex-col gap-2 border-t border-line pt-3 text-xs leading-relaxed text-muted">
+            <footer className="mt-auto flex flex-col gap-2 pt-8 text-xs leading-relaxed text-muted">
+              {soon.length > 0 && <p>Coming soon for this region: {soon.join(" and ")}.</p>}
               <p>{region.note}</p>
               <p>Educational tool built by a medical student. Not for clinical use. Cases from public sources, cited.</p>
               <p className="[overflow-wrap:anywhere]">{credits[region.model.attributionId]}</p>

@@ -12,6 +12,7 @@ import {
   useReveal,
   useRiseIn,
   useSharedArrival,
+  useSlideUp,
   useStepEnter,
 } from "@/lib/motion";
 
@@ -44,6 +45,13 @@ export function StepEnter({ children, className = "flex flex-col gap-4", still =
       {children}
     </div>
   );
+}
+
+/** Comes up from below. Key it by what it shows, so a new pick plays it again. */
+export function SlideUp({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useSlideUp(ref);
+  return <div ref={ref}>{children}</div>;
 }
 
 /**

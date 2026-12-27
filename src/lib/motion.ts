@@ -282,6 +282,14 @@ export function useStepEnter(scope: Scope, still: boolean) {
   }, [scope]);
 }
 
+/** The 3D viewer's card comes up from below when a part is picked. */
+export function useSlideUp(scope: Scope) {
+  useLayoutEffect(() => {
+    if (!scope.current) return;
+    return play(scope.current, { opacity: [0, 1], transform: ["translateY(28px)", "translateY(0px)"] }, { duration: OPEN, ease: EASE.settle });
+  }, [scope]);
+}
+
 // ---------- Answers ----------
 
 /** The explanation: the card slides down inside a clip while its text slides up by as much, which keeps the text still. */

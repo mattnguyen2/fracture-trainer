@@ -441,6 +441,11 @@ describe("3D Identifier page", () => {
   });
 });
 
+it("nothing laid over the 3D canvas takes its touches", () => {
+  const viewer = readFileSync(join(ROOT, "src/components/AnatomyViewer.tsx"), "utf8");
+  for (const layer of ["anatomy-silhouette", "anatomy-veil"]) expect(viewer).toContain(`"${layer} pointer-events-none absolute inset-0`);
+});
+
 describe("public/models", () => {
   it("has no leftover files and stays within the total budget", () => {
     const files = readdirSync(join(PUBLIC, "models"));

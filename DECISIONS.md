@@ -358,3 +358,9 @@ Dated one-line decision log. Newest at the bottom.
   - salter-harris-002 now cites Lurie 2020 (57 patients, 2 to 5 mm gaps). The 2 mm threshold is still a convention.
   - Source conflict, key kept: for a suspected type I of the distal fibula, the Royal Children's Hospital advises a below-knee cast without weight-bearing. salter-harris-003 keys a brace, on Boutis 2007 (randomized trial) and Boutis 2016 (MRI). The note on the cast option says some guidelines differ.
   - No qualified reader has checked the two films.
+- 2026-12-26: 3D Identifier design polish, asked for by Mathew. The games row, skeleton hero, four groups, region views and layer switches stay.
+  - Cards, switches and buttons have no outlines. A switch that is on is a filled pill with a solid dot; off is bare text with a ring, no longer struck through.
+  - Light is a key from the upper left, a cool rim from behind and a soft fill, on matte bone. The far side darkens a little. Shape and color only: no mesh changed.
+  - A turn or a pinch glides to a stop, views turn instead of jumping, and layers fade. The viewer still draws only while something moves. Under reduced motion all of it is instant.
+  - Builder's choice: "Ligaments" and "Cartilage" that are not built yet are one line in the small print instead of two disabled switches. Replaces the disabled switches of 2026-12-26.
+  - Nerves and vessels stay one switch, on the older ankle model only.
