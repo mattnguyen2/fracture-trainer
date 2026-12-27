@@ -1,112 +1,101 @@
-# Name research 2
+# Name research 2: conflict check and 20 more names
 
-Checked 2026-12-26. Research only: nothing is renamed, bought or registered. Mathew decides.
+Checked 2026-12-26. Research only. **No rebrand: the app stays Fracturely** and nothing in `src/` changes.
+Not legal advice. A clean search here is a first screen, not a trademark clearance.
 
-## Short answer
+(No `name-research.md` or round 1 file exists in this repo, so this file does not build on one.)
 
-- **Best new name: Fracture Reps.** It says what the app does, spells itself after one hearing, and both domains look open. No live US trademark or US store app with that name turned up.
-- **Best brand: Greenstick.** A real fracture term and a more distinctive word, but the .com is a resale listing.
-- **Keeping Fracturely is reasonable.** No trademark or store conflict was found. Its weak spots are a .com and an Instagram handle that are both taken.
-- **Drop Ossify, Union, Cortex, Boneset and Peri.** Callus Ortho survives, at rank 6.
+## Bottom line
 
-## How to read the checks
+1. **Keep Fracturely.** Of the 7 names, only it and Callus Ortho showed no app store hit under the name, no live US trademark and no med-ed product. Its one real problem: `fracturely.com` is taken. `fracturely.app` and `fracturely.org` were open.
+2. **If one ever has to replace it: FractureWise.** `.com`, `.app` and `.org` were all open, with no exact conflict found.
+3. **Drop Cortex, Peri, Union, Ossify and Boneset.** Each has a conflict described below.
 
-| Check | Source | What it proves |
+## How it was checked, and what that can miss
+
+| Check | Source | Limit |
 |---|---|---|
-| Domain | Registry RDAP records (Verisign for .com, Google Registry for .app) | "Open" means no registration record that day. It does not rule out a premium price or a reserved name. |
-| Instagram | Public profile page title, signed out | "Taken" is solid. "None seen" is weak: @peri also returned the blank page, and private limits, bans or reserved handles can look the same. Try the handle in the app. |
-| App Store | Apple search API, US store, up to 50 results | Counts apps with the name in the title. |
-| Google Play | US search page, first results | Same, but only the first page. |
-| USPTO | Federal trademark search, word marks | A knockout search, not legal clearance. It misses unregistered use, state marks and foreign marks. Lookalike marks were checked only for Bonedex and "fracture" words. |
-| Existing products | Web search | Finding nothing is weak evidence. Not run for every new name (noted below). |
+| Domain | Registry RDAP for .com, .app, .org | "Open" means no registration record that day. Premium pricing not checked. |
+| App Store | Apple search API, US store, top 25 per name | US only. Loose matches filtered by name. |
+| Google Play | Play search page, US | First page only. |
+| USPTO | tmsearch.uspto.gov, live marks containing the exact phrase | No sound-alikes or respellings, no state, foreign or unregistered marks. A separate search for marks containing "fracture" or "fractures" was read for classes 9 and 41 only, up to 100 hits per word. |
+| Med-ed | Web search | Finds indexed products only. |
+| **Instagram** | **Handles NOT verified** | Instagram shows logged-out visitors the same page for real and made-up handles (tested with @nasa and a nonsense handle). Only accounts found by web search are listed. Check handles by hand while logged in. |
 
-## The seven names you listed
+## The 7 names
 
-| Name | .com | .app | Instagram | App stores | Live US trademarks | Verdict |
-|---|---|---|---|---|---|---|
-| Callus Ortho | Open | Open | None seen | No title match | None for the pair. "Callus" marks are mostly foot care. | Possible |
-| Ossify | Taken (web agency) | Taken (live jiu jitsu app) | Taken | Ossify on both stores | None live. Four dead, two of them for bone graft products. | Drop |
-| Fracturely | Taken since 2024-11-02, no page loaded | Open | Taken (personal account) | No title match | None | Keep as fallback |
-| Union | Taken | Taken (Union network) | Taken | Dozens | Many, including spinal implants (reg. 4875773) | Drop |
-| Cortex | Taken | Taken (resale page) | Taken | Dozens, including health apps | Many in software, including a fitness app (reg. 6048460) | Drop |
-| Boneset | Taken | Open | Taken | Boneset: Domino Puzzle on both | None in software or education. One bourbon tonic application. | Drop |
-| Peri | Taken | Taken | Unclear | Dozens, including menopause trackers | Several in software, including a menopause app (reg. 7944609) | Drop |
-
-Notes:
-
-- **Callus** alone is not usable: both domains are taken, and Callus apps already exist for climbing and movement coaching.
-- **Boneset** also sounds like "bonesetter", a traditional healer. Our own treatment reference cites bonesetter complications, so the link hurts.
-- **Fracturely:** if Mathew did not register fracturely.com in 2024, someone else owns it. Worth confirming first. The registrar is GoDaddy.
-
-## Twenty new names
-
-None of these had a title match on either store, and none had a live exact US trademark.
-
-| Name | Angle | .com | .app | Instagram | Main problem |
+| Name | Domains | App stores | USPTO, live | Med-ed or medical conflict | Verdict |
 |---|---|---|---|---|---|
-| Fracture Reps | Classification | Open | Open | None seen | Descriptive, so weak as a trademark |
-| Bone Reps | Ortho slang | Open | Open | None seen | "Bone" jokes |
-| Greenstick | Classification | Resale listing | Open | None seen | Suggests pediatrics only |
-| Film Rounds | Film reading | Open | Open | Taken | Sounds like movies |
-| Bone Read | Film reading | Open | Open | None seen | Heard as "bone red" or "bone reed" |
-| Fracture Rounds | Film reading | Taken, parked | Open | None seen | Generic teaching phrase |
-| Fracture Five | Daily set of 5 | Open | Open | None seen | Locks in the number five |
-| Wet Read | Film reading | StatRad, a teleradiology company | Open | None seen | Real clinical service on the .com |
-| Bonedex | Classification | Open | Open | None seen | Near live Pokedex and Bondex marks |
-| Fracture Dex | Classification | Open | Open | None seen | Same Pokedex echo, clumsier |
-| Bone Rounds | Film reading | Taken | Open | None seen | Generic |
-| Ortho Reps | Ortho slang | Taken (careers site) | Open | Taken | "Reps" reads as device sales reps |
-| Break Rounds | Film reading | Live BreakRounds site | Open | None seen | Name in use, purpose unclear |
-| Break Call | Film reading | Open | Open | None seen | Stores return Call Break card games |
-| Name The Break | Classification | Open | Open | None seen | Long, sounds like a quiz segment |
-| Woven Bone | Bone healing | Open | Open | None seen | Obscure to early students |
-| Hard Callus | Bone healing | Open | Open | None seen | Heard as "callous", sounds like foot care |
-| Closed Reduction | Ortho slang | Open | Open | Taken | Names a treatment, not a skill |
-| Bone Type | Classification | Open | Open | Taken | Vague |
-| Bone Signs | Film reading | Open | Open | Taken | Vague |
+| **Fracturely** | .com taken (registered 2024-11-02 via GoDaddy, site did not load). .app, .org open | None found | None found | None by name. Crowded field of "Fracture..." apps | **Keep** |
+| **Callus Ortho** | All three open. callus.com, .app, .org taken | No "Callus Ortho". "Callus" is a climbing log and an AI movement coach | None for the pair. "Callus" marks found are mostly foot care | None found | Usable, weak |
+| **Boneset** | .com, .org taken (.org since 2026-10-22). .app open | Boneset: Domino Puzzle, both stores | Only BONESET BOURBON TONIC (class 33, drinks) | **Bonesetter**: free ortho planning and teaching app, 2024 AO Trauma education award project | Avoid |
+| **Ossify** | All three taken. ossify.app is a jiu-jitsu app, ossify.com a web agency | Two apps named Ossify on iOS, two on Play | None live. Abandoned bone-product filings: 98680340, 87614085 | Bone graft companies have tried to register it | Avoid |
+| **Union** | All three taken. unionortho.com taken; unionortho.app, .org open | Many, including Union Health (a hospital) | 2,736 live marks match the word (translations count too). UNION for spinal implants (86481444) and for education (87978784) | Union County Orthopaedic Group and other clinics | Avoid |
+| **Cortex** | All three taken. cortexortho.com, .app taken; .org open | Many, including **Cortex: Nepal Medical Exams** (Education) and Cortex Care Coordination (Medical) | 137 live marks match the word (translations count too). CORTEX for medical devices and software (98424855), school software (97256709) | Direct: a medical exam prep app already uses it. Instagram: @cortex.med, @medicalcortex | **Avoid, worst of the 7** |
+| **Peri** | All three taken. periortho .com, .app, .org open | Several perimenopause trackers, PERI construction apps | 127 live marks match the word (translations count too). PERI for menopause apps (98925143), several for software | Health users read it as perimenopause | Avoid |
 
-Also checked and dropped, mostly for taken domains or crowded stores: Lucent, Lucency, Step Off, Two Views, Fat Pad, Sail Sign, Torus, Osteon, Knit, Remodel, Malunion, Nonunion, Ex Fix, Bone Up, Fracture Line, Read The Film, Film First, Cast Off, Hairline, Break Type, Know The Break, Break Down, Bony, Cortical, Sclerotic, Boneyard, Bonewise, Fracdex, Five Films, Film Reps, Bone Call, Bone Drill, Ortho Dex, Bone Sense, Splintly, Snapline, Bone Bro, Callusly.
+Instagram, by index search only: no account named Fracturely, Callus Ortho, Boneset or Ossify turned up. That does not show the handles are free.
 
-## Top 10
+## 20 more names
 
-The order is my judgment. I weighed, in order: clear and professional on a residency application, spelled right after one hearing, conflicts found, and domains.
+T = taken, O = open, in the order .com / .app / .org. "None" means no exact live mark or no app under that name was found.
 
-1. **Fracture Reps.** Clear to a program director and a first-year alike, and "reps" matches daily practice. *Risks:* descriptive names are hard to protect. "Reps" can also mean sales reps. It boxes the app into fractures.
-2. **Greenstick.** One memorable word with real orthopaedic meaning, and room to grow. *Risks:* implies pediatrics, the .com may be costly, and it could be typed as two words.
-3. **Bone Reps.** Shortest and friendliest, with room beyond fractures, and it suits the mascot. *Risks:* innuendo, and less serious on an application.
-4. **Fracturely (current).** No switching cost and no store or trademark conflict found. *Risks:* the .com and Instagram handle are taken, and people may hear "fracture lee" or type "fracturly".
-5. **Film Rounds.** Sounds like hospital teaching, and both domains look open. *Risks:* movie apps crowd the search results, the Instagram handle is taken, and it does not say bones.
-6. **Callus Ortho.** Healing bone is a good story, and both domains look open. *Risks:* "callus" and "callous" get mixed up, most people think of feet, and it could pass for a clinic.
-7. **Fracture Rounds.** Natural phrase that needs no explanation. *Risks:* the .com is parked, and it is too generic to own or rank for in search.
-8. **Fracture Five.** Describes the daily habit exactly. *Risks:* breaks if the set size changes. "5 FRACTURES" is a live education-class mark for personal development seminars (reg. 7792711).
-9. **Bone Read.** Short, about film reading, and both domains look open. *Risks:* fails the hear-it-once test because "read" has two pronunciations.
-10. **Wet Read.** Real radiology slang that insiders will like. *Risks:* it means a preliminary clinical read, which fights our "not for clinical use" rule, and StatRad uses the .com.
+| # | Name | Domains | USPTO, live | Stores and other use |
+|---|---|---|---|---|
+| 1 | FractureWise | O / O / O | None. Near: FRACTURE IQ | None |
+| 2 | Film Rounds | O / O / O | None | None |
+| 3 | Fracture Reps | O / O / O | None | None |
+| 4 | Fracture Daily | O / O / O | None | None |
+| 5 | Fracture Five | O / O / O | None. Near: 5 FRACTURES (98699986, class 41 seminars) | None |
+| 6 | Bone Reps | O / O / O | None | None. Sounds like bone density exercise |
+| 7 | Greenstick | T / O / T | None | None |
+| 8 | Fracture Rounds | T / O / O | None | None. OTA runs "Fracture Night" |
+| 9 | Bone Rounds | T / O / O | None | None |
+| 10 | Wet Read | T / O / T | None | None. Common radiology term |
+| 11 | Knitbone | T / O / O | None | None. Folk name for the herb comfrey |
+| 12 | Read the Break | T / O / O | Clothing only (98406035) | None. Surf and golf phrase |
+| 13 | Boneline | T / O / O | THE BONELINE, wine (79263497) | None |
+| 14 | FilmFirst | T / O / T | None | None. Reads as cinema |
+| 15 | Boneward | T / O / O | None | boneward.com is a browser game |
+| 16 | Trabecula | T / T / O | None | None. Hard to spell |
+| 17 | Breakwise | T / T / O | None | Breakwise (iOS break timer), BreakWise Kids (Play) |
+| 18 | Lucency | T / T / O | LUCENCY, software (88032530, 88786213) | None |
+| 19 | Cortical | T / T / T | CORTICAL, dental implants (79434512), plus Cortical Labs marks | None |
+| 20 | Osteon | T / T / T | OSTEON (77513569) and HALL OSTEON (74117584, Zimmer ortho drills) | Osteon apps on both stores |
 
-**Bonedex was left out of the top 10** despite open domains. Nintendo holds live Pokedex marks for software and online encyclopedias (reg. 7032989, 4199684), and Bondex is live for software and education (reg. 7496753). That is an avoidable argument for a free app.
+## Top 10, ranked, with the main risk of each
 
-## Similar products to stay clear of
+Covers all 27 names. The order is a judgment: conflicts first, then domains, then how well the name says "fracture teaching".
 
-- [SnapOrtho](https://apps.apple.com/app/id6742800145): the closest competitor found. Practice mode covers reading X-rays, classifying injuries and basic trauma decisions. Avoid any "Snap" name. It has a live trademark application (serial 99684615).
-- [Bone Academy](https://appadvice.com/app/bone-academy/6743687363): ortho question bank, with a live mark for medical training (reg. 7825107).
-- [Fractures: Splinting App](https://apps.apple.com/us/app/id1664530786), [Fractures Classification App](https://apps.apple.com/app/id1666343420), [AO/OTA Fracture Classification](https://apps.apple.com/us/app/id399757053) and [Medical QZ Fractures & Trauma](https://apps.apple.com/us/app/id6444231255): any "Fracture" name will sit beside these in search.
-- Live education-class marks using "fracture": OTA FRACTUREBOOK (reg. 8315937), CAPTURE THE FRACTURE (reg. 4753733) and FRACTURE IQ (pending, serial 50053834). None matches a name above, but the word is crowded.
+| Rank | Name | Main risk | Size |
+|---|---|---|---|
+| 1 | **Fracturely** (current) | Someone else may own `fracturely.com`. Typed-in traffic goes there, and the owner could launch on it | Medium |
+| 2 | **FractureWise** | FRACTURE IQ (50053834, OsteoCore, classes 41 and 44) covers fracture-prevention education, a similar idea in a nearby field | Medium |
+| 3 | **Film Rounds** | Does not say bone or fracture, and "film" can read as movies | Low |
+| 4 | **Greenstick** | Names one childhood fracture, so it undersells the scope. .com and .org taken | Low |
+| 5 | **Fracture Rounds** | Descriptive, so hard to protect, and close to OTA "Fracture Night". Also clashes with the app's own Rounds screen | Medium |
+| 6 | **Fracture Reps** | Descriptive. "Reps" suggests gym or device sales reps | Low |
+| 7 | **Callus Ortho** | Most people think of foot or hand calluses. "Ortho" can suggest a clinic or orthodontics | Medium |
+| 8 | **Fracture Daily** | Descriptive, reads like a news site | Low |
+| 9 | **Wet Read** | A preliminary clinical read. Can suggest real diagnosis, which this app must never offer | Medium |
+| 10 | **Fracture Five** | Ties the brand to a daily set of 5, and is close to 5 FRACTURES (class 41) | Medium |
 
-## What a name does for residency
+## For Mathew, none of it needs a rebrand
 
-The name will not be the standout. Users, outcomes and a faculty reviewer will. The name only has to avoid a wince and be easy to repeat in an interview. "I built Fracture Reps, a free fracture classification trainer" passes. Names that need explaining, or that sound like a clinic, do not.
+1. Check whether you own `fracturely.com`. The registry does not show the owner. If not, consider registering `fracturely.app`.
+2. While logged in to Instagram, check @fracturely.
+3. Before spending money on the brand or filing a mark, have a trademark attorney or law school clinic run a full search.
+4. Aside: **SnapOrtho**, a free ortho teaching app with X-ray classification practice, has a feature called **BroBot**. Compare it with our Bro mascot before promoting Bro by name.
 
-## Before choosing
+## Sources
 
-1. Say the top three aloud to five classmates and ask them to type what they heard. This has not been tested; the hearing notes above are my judgment.
-2. Try the Instagram handle while signed in.
-3. Check the domain price at a registrar on the day. Open names can go at any time.
-4. Search again for the chosen name, including lookalike spellings. For real clearance, ask a trademark attorney or a law school clinic.
-5. If the name changes, treat it as its own session: `src/lib/brand.ts`, the feedback email, the store of saved progress and installed copies all need care.
-
-## Gaps
-
-- Web searches for existing products covered the seven listed names only in part: Union and Peri were ruled out on store and trademark conflicts alone. Of the new names, Bonedex, Wet Read, Greenstick, Ortho Reps, Bone Reps, Bone Read, Fracture Reps, Fracture Five and the Bone, Fracture, Film and Break Rounds names were searched.
-- Only US app stores and US trademarks were checked.
-- Owners of parked or blank domains were not identified or contacted.
-
-Sources: [Verisign RDAP](https://rdap.verisign.com/com/v1/), [Google Registry RDAP](https://pubapi.registry.google/rdap/), [Apple search API](https://itunes.apple.com/search), [Google Play](https://play.google.com/store/search?c=apps), [USPTO trademark search](https://tmsearch.uspto.gov/), Instagram profile pages, and the product pages linked above.
+- Domains: [Verisign RDAP](https://rdap.verisign.com/com/v1/domain/fracturely.com), Google Registry RDAP, Public Interest Registry RDAP
+- Trademarks: [USPTO search](https://tmsearch.uspto.gov/), using the serial numbers above; [87614085 on Justia](https://trademark.justia.com/876/14/ossify-87614085.html)
+- Bonesetter: [AO Foundation](https://www.aofoundation.org/trauma/about-aotrauma/news/News-2024/2024_05-Rahul-Vaidya-free-Bonesetter-App), [App Store](https://apps.apple.com/py/app/bonesetter-learning/id1336318369)
+- [Boneset: Domino Puzzle](https://apps.apple.com/us/app/boneset-domino-puzzle/id6811079159)
+- Ossify: [iOS sports app](https://apps.apple.com/us/app/ossify/id6752580973), [iOS game](https://apps.apple.com/us/app/ossify/id6796608292), [ossify.app](https://ossify.app/en)
+- Cortex: [Nepal Medical Exams](https://apps.apple.com/us/app/cortex-nepal-medical-exams/id6845206216), [Care Coordination](https://apps.apple.com/us/app/cortex-care-coordination/id1551768761), [@cortex.med](https://www.instagram.com/cortex.med/), [@medicalcortex](https://www.instagram.com/medicalcortex/)
+- Peri: [Perimenopause Tracker](https://apps.apple.com/us/app/peri-perimenopause-tracker/id6762806616), [Perimenopause and HRT](https://apps.apple.com/us/app/peri-perimenopause-hrt/id6790128526)
+- Union: [Union Health](https://apps.apple.com/us/app/union-health/id6497229848), [Union County Orthopaedic Group](https://www.instagram.com/unioncountyortho/)
+- Callus: [climbing log](https://apps.apple.com/us/app/callus-climbing-log/id6776736020), [AI Movement Coach](https://apps.apple.com/us/app/callus-ai-movement-coach/id6787280115)
+- [Breakwise](https://apps.apple.com/us/app/breakwise-eye-stand-breaks/id6828457505), [OTA Fracture Night](https://www.ota.org/node/4800), [SnapOrtho](https://apps.apple.com/app/id6742800145)
