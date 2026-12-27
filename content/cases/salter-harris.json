@@ -5,7 +5,7 @@
     "fractureType": "physis",
     "classificationSystem": "Salter-Harris",
     "difficulty": 1,
-    "history": "A 9-year-old boy falls on an outstretched hand skateboarding and has dorsal wrist swelling and deformity. Sensation, pulses, and finger motion are intact and the skin is closed. Radiographs show the distal radial epiphysis displaced dorsally, with the fracture line traversing the physis and exiting the dorsal metaphysis, leaving a triangular metaphyseal fragment attached to the epiphysis. The joint surface is intact.",
+    "history": "A 9-year-old boy is brought to the emergency department 1 hour after falling off his skateboard onto an outstretched hand. He wore a helmet and did not hit his head. He is healthy and takes no medications. Pulse is 102/min, respirations are 20/min, and blood pressure is 106/66 mm Hg. The wrist is swollen and bent backward, and the skin is closed. The elbow is nontender. The hand is pink, the radial pulse is 2+, sensation is intact, and he moves all of his fingers. AP and lateral wrist radiographs are shown.",
     "image": {
       "src": "/images/wrist-203.webp",
       "alt": "AP and lateral wrist, distal radius physeal fracture with metaphyseal fragment",
@@ -24,37 +24,106 @@
         "kind": "locate",
         "prompt": "Which structure is fractured?",
         "options": [
-          "Distal radial physis and dorsal metaphysis",
+          "Carpal scaphoid across its waist",
           "Distal radial epiphysis and joint surface",
-          "Radial shaft",
-          "Scaphoid waist"
+          "Distal radial metaphysis above the physis",
+          "Distal radial physis and dorsal metaphysis",
+          "Radial shaft above the metaphysis"
         ],
-        "correctIndex": 0,
-        "explanation": "The line crosses the distal radial physis and exits the metaphysis with a Thurstan-Holland fragment. The epiphysis and joint are spared, and this is not a shaft or scaphoid fracture."
+        "correctIndex": 3,
+        "explanation": "Start with the lateral view. The epiphysis has slid backward off the end of the radius, so the break runs through the growth plate. A corner of the dorsal metaphysis went with it. The epiphysis itself is whole, and so is the joint surface.",
+        "distractors": [
+          {
+            "option": "Carpal scaphoid across its waist",
+            "error": "Expects the adult injury",
+            "why": "A fall on the hand breaks the scaphoid more often in older patients. Here its outline is whole."
+          },
+          {
+            "option": "Distal radial epiphysis and joint surface",
+            "error": "Reads the shifted piece as the broken piece",
+            "why": "The epiphysis has moved, but it moved in one piece. No line runs through it to the joint."
+          },
+          {
+            "option": "Distal radial metaphysis above the physis",
+            "error": "Sees the metaphyseal chip and stops there",
+            "why": "The chip is only the exit. The rest of the break runs along the growth plate."
+          },
+          {
+            "option": "Radial shaft above the metaphysis",
+            "error": "Reads the break too far up the arm",
+            "why": "The shaft is whole on both views."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
           "Salter-Harris I",
-          "Salter-Harris III",
           "Salter-Harris II",
-          "Salter-Harris IV"
+          "Salter-Harris III",
+          "Salter-Harris IV",
+          "Salter-Harris V"
         ],
-        "correctIndex": 2,
-        "explanation": "Physis plus metaphysis, sparing the epiphysis, is Salter-Harris II. Type I is physis only, and types III and IV enter the epiphysis and joint."
+        "correctIndex": 1,
+        "explanation": "The break runs along the growth plate and leaves through the metaphysis. That is type II, the most common type at this site. The metaphyseal corner that stays with the epiphysis is called the Thurstan-Holland fragment. Types III and IV cross the epiphysis into the joint.",
+        "distractors": [
+          {
+            "option": "Salter-Harris I",
+            "error": "Misses the metaphyseal corner",
+            "why": "Type I stays in the growth plate. The dorsal chip on the lateral view rules it out."
+          },
+          {
+            "option": "Salter-Harris III",
+            "error": "Turns the line toward the joint",
+            "why": "Type III leaves through the epiphysis. Here the epiphysis is whole."
+          },
+          {
+            "option": "Salter-Harris IV",
+            "error": "Takes any metaphyseal piece as type IV",
+            "why": "Type IV crosses the epiphysis as well as the metaphysis. This break spares the epiphysis."
+          },
+          {
+            "option": "Salter-Harris V",
+            "error": "Reads a displaced fracture as a crush",
+            "why": "Type V is a crushed growth plate, usually recognized later. This one slid, and the break is plain to see."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
+          "Closed reduction in 2 weeks, once the swelling settles",
+          "Discharge in a removable splint without follow-up",
           "Gentle closed reduction today, cast, and close follow-up",
-          "Repeated forceful manipulations over the next 10 days",
           "Open reduction with transphyseal threaded screws",
-          "Discharge in a removable splint without follow-up"
+          "Repeated closed reductions until the film looks perfect"
         ],
-        "correctIndex": 0,
-        "explanation": "Displaced type II fractures need prompt gentle reduction, casting, post-reduction films, and growth follow-up. Repeated or late forceful manipulation injures the physis. Transphyseal threaded fixation and no follow-up risk arrest and missed displacement."
+        "correctIndex": 2,
+        "explanation": "The epiphysis is displaced and the injury is fresh, so reduce it now, gently, with sedation or anesthesia. Then cast it and repeat the film within about 5 days, because losing the position is fairly common. Growth arrest is uncommon here, about 0% to 4% in studies of this fracture. Avoid what raises that risk: several attempts, or a late one.",
+        "distractors": [
+          {
+            "option": "Closed reduction in 2 weeks, once the swelling settles",
+            "error": "Waits as if this were an adult bone",
+            "why": "From 5 days on, closed reduction is not advised, because it can injure the growth plate."
+          },
+          {
+            "option": "Discharge in a removable splint without follow-up",
+            "error": "Trusts remodeling to do everything",
+            "why": "The epiphysis has shifted and needs reduction. These also slip again fairly often, so he needs an early film."
+          },
+          {
+            "option": "Open reduction with transphyseal threaded screws",
+            "error": "Applies the treatment for a joint fracture",
+            "why": "The joint is spared, and type II is usually treated closed. Threads across the plate add risk to growth."
+          },
+          {
+            "option": "Repeated closed reductions until the film looks perfect",
+            "error": "Chases a perfect film",
+            "why": "Several attempts are a known risk factor for growth arrest. At 9, small leftover tilt can remodel."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -66,60 +135,111 @@
         "healing": "Remodeling is substantial in younger children; monitor growth 6 to 12 months.",
         "missRisk": "Missing the metaphyseal fragment and calling it type I."
       },
-      "pearl": "Type II exits into metaphysis. The triangular fragment is the tell."
+      "pearl": "Type II exits into metaphysis. The triangular fragment is the tell.",
+      "attendingTip": "Give pain relief first, then look at the lateral. Plan on one good reduction, not three fair ones. Before they leave, tell the parents why you want to see this wrist again after the cast is off."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "Salter-Harris review",
+        "label": "Cepela et al 2016, Classifications in Brief: Salter-Harris (PMID 27206505)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
       },
       {
-        "label": "Distal radius physeal review",
+        "label": "Larsen et al 2016, outcomes of nonoperative treatment of Salter-Harris II distal radius fractures, systematic review of 434 fractures (PMID 27418886)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920512/"
+      },
+      {
+        "label": "Royal Children's Hospital Melbourne, distal radial physeal fractures, emergency department guideline",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Distal_radial_physeal_fractures_Emergency_Department_setting/"
+      },
+      {
+        "label": "Royal Children's Hospital Melbourne, distal radial physeal fractures, fracture clinic guideline",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Distal_radial_physeal_fractures_Outpatient_fracture_clinics/"
+      },
+      {
+        "label": "Abzug et al 2014, physeal arrest of the distal radius, review (PMID 24860134)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24860134/"
       }
     ],
     "fieldVariant": {
-      "setting": "District hospital: X-ray and plaster, no orthopedist and no procedural sedation, and the children's hospital is 4 hours away.",
+      "setting": "District hospital: X-ray and plaster, no orthopedist, and nobody who can sedate or numb a child for a reduction. The children's hospital is 4 hours away.",
       "constraints": [
         "no-orthopedics",
         "transfer-delay",
         "limited-supplies"
       ],
-      "stem": "His hand is pink and his fingers move well. Nobody here can sedate a child for a reduction. What now?",
+      "stem": "It is evening. His hand is still pink, and he feels and moves his fingers. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Splint as it lies and send him for one gentle reduction tomorrow",
-        "Pull it straight here without anesthesia so it is done tonight",
-        "Cast it as it lies and skip follow-up; children remodel everything",
-        "Splint now, then a reduction after the swelling settles in 2 weeks"
+        "Cast here as it lies, without growth follow-up",
+        "Closed reduction here tonight without anesthesia",
+        "Emergency ambulance tonight to save the growth plate",
+        "Splint for 2 weeks, with reduction after the swelling settles",
+        "Splint tonight, with transfer tomorrow for gentle reduction"
       ],
-      "correctIndex": 0,
-      "explanation": "The standard answer is a gentle reduction today, but gentle needs analgesia or sedation, and a forced pull on an awake child is exactly the rough manipulation that injures the growth plate. With a pink hand and working fingers, a padded splint as it lies and one reduction by the children's team the next day is safe. Waiting 2 weeks is the opposite error: late manipulation of a healing physeal fracture risks growth arrest. Skipping follow-up misses the growth problems that only show months later.",
+      "correctIndex": 4,
+      "explanation": "He still needs one gentle reduction, and gentle takes sedation or anesthesia, which this hospital does not have. With a pink hand and normal feeling, a padded splint can hold the wrist overnight while the children's hospital gets ready. That keeps him well inside 5 days, after which closed reduction is not advised. Check his fingers before and after the splint goes on, and give pain relief.",
       "fieldNotes": {
-        "changes": "Nobody here can make the reduction gentle, so the reduction moves to the children's hospital tomorrow and the splint holds the wrist until then. Timing still matters: early, not after 2 weeks.",
-        "unchanged": "A displaced type II physeal fracture gets one gentle reduction, a cast and growth follow-up, never repeated or late forceful manipulation.",
-        "evidence": "In a prospective study of physeal fractures, growth arrest was found in 30.1% at follow-up, higher than the up to 5.5% older literature reports, though the authors note diagnostic criteria vary and the true rate may be lower.",
+        "changes": "Nobody here can make the reduction gentle, so it moves to the children's hospital tomorrow, and the splint holds the wrist until then.",
+        "unchanged": "A displaced type II fracture gets one gentle reduction, a cast, an early repeat film, and growth follow-up.",
+        "evidence": "In a review of 434 type II distal radius fractures, five studies reported growth arrest, at rates from 0% to 4.3%. Advice to avoid several attempts comes from a review, and no trial tests an overnight wait.",
         "evidenceSource": 0,
         "transferTrigger": "A hand that turns pale or cold, numb fingers, or pain that climbs despite the splint mean swelling is threatening nerves or blood flow: loosen the splint and send him now, not tomorrow."
       },
       "evidenceGrade": "C",
       "sources": [
         {
+          "label": "Larsen et al 2016, outcomes of nonoperative treatment of Salter-Harris II distal radius fractures, systematic review of 434 fractures (PMID 27418886)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27418886/",
+          "pmid": "27418886",
+          "doi": "10.1177/1558944715614861"
+        },
+        {
+          "label": "Abzug et al 2014, physeal arrest of the distal radius, review (PMID 24860134)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24860134/",
+          "pmid": "24860134",
+          "doi": "10.5435/JAAOS-22-06-381"
+        },
+        {
           "label": "Hooper et al 2024, risk factors for growth arrest after pediatric physeal fractures, prospective cohort (PMID 38792486), CC BY 4.0",
           "url": "https://pubmed.ncbi.nlm.nih.gov/38792486/",
           "pmid": "38792486",
           "doi": "10.3390/jcm13102946"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Cast here as it lies, without growth follow-up",
+          "error": "Trusts remodeling to do everything",
+          "why": "The epiphysis is displaced, and a growth problem shows up months later, when nobody is looking."
         },
         {
-          "label": "Liebs et al 2022, quality of life after distal forearm fractures in 432 children and adolescents (PMID 36291423), CC BY 4.0",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/36291423/",
-          "pmid": "36291423",
-          "doi": "10.3390/children9101487"
+          "option": "Closed reduction here tonight without anesthesia",
+          "error": "Puts speed ahead of gentleness",
+          "why": "A pull on a frightened, awake child is rough. If it fails, the next team is on a second attempt."
+        },
+        {
+          "option": "Emergency ambulance tonight to save the growth plate",
+          "error": "Treats distance as urgency",
+          "why": "A pink hand with normal feeling can wait for morning. A cold or numb hand could not."
+        },
+        {
+          "option": "Splint for 2 weeks, with reduction after the swelling settles",
+          "error": "Turns a short delay into a long one",
+          "why": "From 5 days on, closed reduction is not advised. Tomorrow is fine, and 2 weeks is not."
         }
       ]
-    }
+    },
+    "keyInfo": [
+      "9-year-old",
+      "1 hour after",
+      "bent backward",
+      "the radial pulse is 2+, sensation is intact"
+    ],
+    "lengthTier": "short"
   },
   {
     "id": "salter-harris-002",
@@ -127,7 +247,7 @@
     "fractureType": "physis",
     "classificationSystem": "Salter-Harris",
     "difficulty": 3,
-    "history": "A 14-year-old girl twists her ankle externally playing soccer and cannot bear weight. There is anterolateral ankle swelling and tenderness, pulses and sensation are intact, and the skin is closed. Radiographs show a vertical lucency through the anterolateral distal tibial epiphysis into the plafond with lateral physeal widening and no metaphyseal fragment. CT shows a 3 mm articular step.",
+    "history": "A 14-year-old girl is brought to the emergency department 2 hours after hurting her right ankle in a soccer game. Her foot was planted when another player fell against her leg, and her body turned over it. She felt a pop and has not been able to put weight on the foot since. She did not hit her head and has no other pain. She has seasonal allergies, takes cetirizine, and had her tonsils removed at age 6. She sprained her left ankle a year ago, and it recovered fully. Her periods began 2 years ago. Temperature is 36.7 C, pulse is 88/min, respirations are 16/min, and blood pressure is 112/68 mm Hg. The right ankle is swollen, with the most tenderness at the front and outer side of the joint. The skin is closed, and there is a small graze on the right knee, which moves freely. The upper fibula and the foot are nontender. The dorsalis pedis pulse is 2+, sensation is intact, the calf is soft, and she moves her toes without pain. AP and lateral ankle radiographs are shown. CT shows a 3 mm step at the joint surface and no fracture line in the metaphysis.",
     "image": {
       "src": "/images/ankle-101.webp",
       "alt": "AP and lateral ankle, anterolateral distal tibial epiphyseal fragment into plafond",
@@ -148,35 +268,104 @@
         "options": [
           "Distal fibular physis",
           "Distal tibial epiphysis",
-          "Talar dome",
-          "Medial malleolus of the tibia"
+          "Distal tibial metaphysis",
+          "Medial malleolus of the tibia",
+          "Talar dome"
         ],
         "correctIndex": 1,
-        "explanation": "The fragment is the anterolateral distal tibial epiphysis splitting into the plafond. Fibular physis, talus, and medial malleolus are not the fractured structures."
+        "explanation": "On the AP view, follow the joint surface of the tibia from the inner side to the outer side. It breaks near the outer end, and the front outer corner of the epiphysis has separated. Her tenderness is over the same corner. The dark line across the fibula is a normal open growth plate.",
+        "distractors": [
+          {
+            "option": "Distal fibular physis",
+            "error": "Takes an open growth plate for a fracture",
+            "why": "The dark line across the fibula is her normal growth plate, and her pain is in front of it."
+          },
+          {
+            "option": "Distal tibial metaphysis",
+            "error": "Looks above the growth plate",
+            "why": "The metaphysis is whole, and the CT shows no line in it."
+          },
+          {
+            "option": "Medial malleolus of the tibia",
+            "error": "Checks the wrong side of the joint",
+            "why": "The medial malleolus is whole. The break and her tenderness are on the outer side."
+          },
+          {
+            "option": "Talar dome",
+            "error": "Blames the bone under the step",
+            "why": "The step is in the tibial side of the joint. The talus is whole."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Salter-Harris II",
+          "Distal tibial fracture, Salter-Harris II",
+          "Distal tibial separation, Salter-Harris I",
           "Juvenile Tillaux, Salter-Harris III",
-          "Triplane fracture, Salter-Harris IV pattern",
-          "Salter-Harris I"
+          "Medial malleolar fracture, Salter-Harris III",
+          "Triplane fracture, Salter-Harris IV"
         ],
-        "correctIndex": 1,
-        "explanation": "Physis plus epiphysis into the joint without a metaphyseal fragment is Salter-Harris III, here a juvenile Tillaux fracture. Type II has a metaphyseal fragment, triplane adds a coronal metaphyseal component, and type I is physis only."
+        "correctIndex": 2,
+        "explanation": "The break runs along the growth plate and then down through the epiphysis into the joint, which is type III. At the front outer corner of the tibia it is called a juvenile Tillaux fracture. That corner is the last part of the plate to close, so it is the weak spot at her age. When the foot turns out, the ligament to the fibula pulls it off.",
+        "distractors": [
+          {
+            "option": "Distal tibial fracture, Salter-Harris II",
+            "error": "Expects the most common type",
+            "why": "Type II leaves through the metaphysis, which is whole on CT."
+          },
+          {
+            "option": "Distal tibial separation, Salter-Harris I",
+            "error": "Sees the growth plate and misses the joint",
+            "why": "Type I stays in the growth plate. This break goes on into the joint."
+          },
+          {
+            "option": "Medial malleolar fracture, Salter-Harris III",
+            "error": "Right type, wrong corner",
+            "why": "This pattern can also be type III, but it is on the inner side of the ankle."
+          },
+          {
+            "option": "Triplane fracture, Salter-Harris IV",
+            "error": "Confuses the two teenage ankle fractures",
+            "why": "A triplane also has a line in the metaphysis. The CT shows none."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Walking boot with weight-bearing as tolerated",
-          "Cast and accept the 3 mm articular step",
+          "Casting with acceptance of the joint step",
+          "Delayed fixation once the growth plate closes",
+          "Repeated closed reduction until the step improves",
           "Urgent anatomic fixation of the fragment",
-          "Closed manipulation repeated until the step improves"
+          "Walking boot with weight-bearing as tolerated"
         ],
-        "correctIndex": 2,
-        "explanation": "Splint her non-weight-bearing and get urgent orthopedic care. Intra-articular displacement over about 2 mm needs anatomic fixation, usually an epiphyseal screw parallel to the physis, with growth surveillance. Weight-bearing or accepting the step risks arthritis and arrest. Repeated manipulation injures the physis."
+        "correctIndex": 3,
+        "explanation": "The joint surface decides this one. A step over about 2 mm is the usual reason to reduce and fix a Tillaux fracture, and hers is 3 mm. In 57 teenagers with 2 to 5 mm of displacement in Tillaux or triplane fractures, a larger gap and treatment without surgery went with worse function, and surgery seemed to help most above 2.5 mm. That study looked back at past patients, so 2 mm is a convention, not a proven line. Until surgery, splint the ankle and keep her off it.",
+        "distractors": [
+          {
+            "option": "Casting with acceptance of the joint step",
+            "error": "Treats it like a nondisplaced Tillaux",
+            "why": "A cast suits a step under about 2 mm. Hers is 3 mm."
+          },
+          {
+            "option": "Delayed fixation once the growth plate closes",
+            "error": "Protects growth and forgets the joint",
+            "why": "Little growth is left, and by then the joint would have healed with the step in it."
+          },
+          {
+            "option": "Repeated closed reduction until the step improves",
+            "error": "Keeps pulling instead of fixing",
+            "why": "One closed attempt can be reasonable. Repeated pulls add injury, and the fragment still needs to be held."
+          },
+          {
+            "option": "Walking boot with weight-bearing as tolerated",
+            "error": "Treats it as a sprain",
+            "why": "Weight on a displaced joint fragment can move it further."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -188,19 +377,34 @@
         "healing": "Fixation respecting the physis, follow growth 12 to 24 months.",
         "missRisk": "Calling it an ankle sprain or adult Chaput fracture."
       },
-      "pearl": "Tillaux is type III. Articular step over 2 mm needs anatomic fixation."
+      "pearl": "Tillaux is type III. Articular step over 2 mm needs anatomic fixation.",
+      "attendingTip": "In a young teenager with a twisted ankle, press on the front outer corner of the tibia before you say sprain. If it hurts there, trace the joint line on the film, then ask for a CT."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "trauma",
+      "homogeneous-options"
     ],
     "sources": [
       {
-        "label": "Royal Childrens ankle guideline",
+        "label": "Royal Children's Hospital Melbourne, ankle fractures, emergency department guideline",
         "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/ankle_emergency/"
       },
       {
-        "label": "Salter-Harris review",
+        "label": "Cepela et al 2016, Classifications in Brief: Salter-Harris (PMID 27206505)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
+      },
+      {
+        "label": "Lurie et al 2020, Tillaux and triplane fractures with 2 to 5 mm of intra-articular gap, retrospective study of 57 patients (PMID 32079882)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32079882/"
+      },
+      {
+        "label": "Tiefenboeck et al 2017, displaced juvenile Tillaux fractures, case series, source of this film (PMID 27534865)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5346147/"
+      },
+      {
+        "label": "Tak et al 2021, adolescent Tillaux fractures, systematic review of 114 patients (PMID 33643731)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33643731/"
       }
     ],
     "fieldVariant": {
@@ -210,18 +414,19 @@
         "no-orthopedics",
         "transfer-delay"
       ],
-      "stem": "Here there is no CT. Her films show the vertical epiphyseal line, but nobody can measure the joint step. What is the plan?",
+      "stem": "No CT has been done here. The films show the fracture, but nobody can measure the joint step with confidence. Which of the following is the most appropriate next step in management?",
       "options": [
-        "Splint, no weight on it, and send her for CT and a surgeon within days",
-        "Walking boot, since her growth plate is nearly closed anyway",
-        "Emergency transfer tonight, because the fragment must be fixed within hours",
-        "Below-knee cast here for 6 weeks without further imaging"
+        "Below-knee cast here for 6 weeks without CT",
+        "Emergency transfer tonight for fixation within hours",
+        "Planned transfer within days for CT with a surgeon",
+        "Repeat radiographs here in 2 weeks",
+        "Walking boot here until the growth plate closes"
       ],
-      "correctIndex": 0,
-      "explanation": "At 14 her growth plate is closing, which is why a Tillaux fracture happens at all, so the growth risk is small and the joint surface is what matters. Plain films cannot measure the step reliably, and a step over about 2 mm needs anatomic fixation, so she needs CT and a surgeon, within days rather than tonight. A boot or a 6-week cast here gambles that the step is small, and losing that bet leaves a teenager with an incongruent ankle joint.",
+      "correctIndex": 2,
+      "explanation": "At 14 her growth plate is closing, so the joint surface matters more than growth. Plain films cannot measure the step reliably, and a step over about 2 mm usually needs fixation. So she needs a CT and a surgeon in the same trip, booked within days. Until then, splint the ankle and keep her off it. A cast or a boot here bets that the step is small.",
       "fieldNotes": {
         "changes": "Without CT the step cannot be measured here, so the trip is for imaging and a surgeon, planned in days rather than made as an emergency. Her nearly closed physis takes growth arrest off the top of the worry list.",
-        "unchanged": "A displaced Tillaux fracture with an articular step needs anatomic reduction and fixation, and weight-bearing waits until a surgeon has seen the CT.",
+        "unchanged": "A Tillaux fracture with a step over about 2 mm needs anatomic reduction and fixation, and she stays off the ankle until a surgeon has seen the CT.",
         "evidence": "In a cadaver model of Tillaux fractures, plain radiographs and CT were each within 1 mm of the true displacement only about half the time, and CT was more sensitive for displacement over 2 mm, the usual threshold for reduction.",
         "evidenceSource": 0,
         "transferTrigger": "Rising pain, numb toes or a tense, swollen ankle despite the splint mean she should go today, and so does any wound over the fracture, which makes it an open injury."
@@ -234,19 +439,42 @@
           "pmid": "11242242"
         },
         {
-          "label": "Hooper et al 2024, risk factors for growth arrest after pediatric physeal fractures, prospective cohort (PMID 38792486), CC BY 4.0",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/38792486/",
-          "pmid": "38792486",
-          "doi": "10.3390/jcm13102946"
+          "label": "Lurie et al 2020, Tillaux and triplane fractures with 2 to 5 mm of intra-articular gap, retrospective study (PMID 32079882)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32079882/",
+          "pmid": "32079882",
+          "doi": "10.2106/JBJS.19.01170"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Below-knee cast here for 6 weeks without CT",
+          "error": "Assumes the step is small",
+          "why": "If the step is over about 2 mm, she heals with an uneven joint."
         },
         {
-          "label": "Fuchs et al 2022, physeal fractures in the US National Trauma Data Bank (PMID 35740851), CC BY 4.0",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/35740851/",
-          "pmid": "35740851",
-          "doi": "10.3390/children9060914"
+          "option": "Emergency transfer tonight for fixation within hours",
+          "error": "Treats a joint fracture as a limb emergency",
+          "why": "Closed skin, a good pulse, and normal feeling give her days, not hours."
+        },
+        {
+          "option": "Repeat radiographs here in 2 weeks",
+          "error": "Asks the same film a second time",
+          "why": "Plain films miss steps that CT finds, and 2 weeks of healing makes the fragment harder to move."
+        },
+        {
+          "option": "Walking boot here until the growth plate closes",
+          "error": "Thinks the growth plate is the main worry",
+          "why": "Little growth is left. The joint surface is what needs protecting, and walking loads it."
         }
       ]
-    }
+    },
+    "keyInfo": [
+      "14-year-old",
+      "her body turned over it",
+      "the front and outer side of the joint",
+      "a 3 mm step at the joint surface and no fracture line in the metaphysis"
+    ],
+    "lengthTier": "extraction"
   },
   {
     "id": "salter-harris-003",
@@ -254,7 +482,7 @@
     "fractureType": "physis",
     "classificationSystem": "Salter-Harris",
     "difficulty": 2,
-    "history": "A 9-year-old boy inverts his ankle at recess and has lateral ankle swelling. Tenderness is maximal directly over the distal fibular physis, not over the anterior talofibular ligament or the tip of the lateral malleolus. He limps but pulses and sensation are intact. Ankle radiographs show soft tissue swelling with no fracture line, no physeal widening, and normal alignment.",
+    "history": "A 9-year-old boy comes to the clinic with his mother 3 hours after rolling his ankle inward at recess. He is healthy and takes no medications. He limps but can take more than four steps. The outer ankle is swollen, and the skin is closed. Tenderness is greatest directly over the distal fibular physis, not over the anterior talofibular ligament or the tip of the lateral malleolus. The inner ankle, the upper fibula, and the foot are nontender. The dorsalis pedis pulse is 2+, and sensation is intact. Ankle radiographs show soft tissue swelling with no fracture line, no physeal widening, and normal alignment.",
     "image": {
       "noFilm": {
         "label": "Radiographs read as normal",
@@ -268,37 +496,106 @@
         "kind": "locate",
         "prompt": "Which of the following best describes the injury?",
         "options": [
+          "Base of the fifth metatarsal or its growth plate",
           "Lateral ligaments or distal fibular physis",
-          "Anterolateral distal tibial epiphysis",
-          "Base of the fifth metatarsal",
-          "Proximal fibula"
+          "Medial ligaments or distal tibial physis",
+          "Proximal fibula or fibular neck",
+          "Syndesmotic ligaments or lateral tibial epiphysis"
         ],
-        "correctIndex": 0,
-        "explanation": "Lateral swelling with tenderness over the distal fibula and normal films localizes the injury to the lateral ankle, but the exam cannot separate a sprain from an occult physeal injury. A Tillaux fragment of the anterolateral tibial epiphysis shows on film, fifth metatarsal tenderness is on the foot, and the proximal fibula is not tender."
+        "correctIndex": 1,
+        "explanation": "The swelling and tenderness are over the outer ankle, so the injury is in the lateral ligaments or the growth plate beside them. The exam cannot separate the two, even with the sorest spot over the bone. The inner ankle, upper fibula, and foot are nontender, which clears the other common sites.",
+        "distractors": [
+          {
+            "option": "Base of the fifth metatarsal or its growth plate",
+            "error": "Forgets that the foot was examined",
+            "why": "This also follows an inward roll, but his foot is nontender."
+          },
+          {
+            "option": "Medial ligaments or distal tibial physis",
+            "error": "Picks the wrong side of the ankle",
+            "why": "His inner ankle is nontender, and the swelling is on the outer side."
+          },
+          {
+            "option": "Proximal fibula or fibular neck",
+            "error": "Looks for a high fibular fracture",
+            "why": "Checking the upper fibula is a good habit. His is nontender."
+          },
+          {
+            "option": "Syndesmotic ligaments or lateral tibial epiphysis",
+            "error": "Suspects a Tillaux at the wrong age",
+            "why": "That is an outward twist in a young teenager, with tenderness at the front of the tibia."
+          }
+        ]
       },
       {
         "kind": "classify",
-        "prompt": "Which classification best applies to this injury?",
+        "prompt": "Which of the following is the most likely diagnosis?",
         "options": [
-          "Sprain or occult Salter-Harris I",
-          "Salter-Harris II with metaphyseal fragment",
+          "Definite Salter-Harris I fracture",
           "Juvenile Tillaux, Salter-Harris III",
-          "Definite Salter-Harris I fracture"
+          "Salter-Harris II with metaphyseal fragment",
+          "Sprain or occult Salter-Harris I",
+          "Triplane fracture, Salter-Harris IV"
         ],
-        "correctIndex": 0,
-        "explanation": "With normal films the injury cannot be classified with certainty. In MRI studies of children with this exact presentation, a true Salter-Harris I of the distal fibula was rare (about 3% in one series and 2 of 100 in another), and most had ligament injuries or bone bruises. Type II needs a metaphyseal fragment on film, Tillaux is a distal tibial injury, and calling it a definite Salter-Harris I overstates what the film and exam show."
+        "correctIndex": 3,
+        "explanation": "With normal films, nobody can say for certain which one he has. Older teaching called this a Salter-Harris I. MRI says otherwise: in 135 children with this presentation, 4 had a type I fracture and 108 had ligament injuries. In a second series it was 2 of 100. So name both, and tell the family a sprain is far more likely.",
+        "distractors": [
+          {
+            "option": "Definite Salter-Harris I fracture",
+            "error": "Lets one tender spot make the diagnosis",
+            "why": "MRI found a type I in about 3% of children like him, so it is possible but unlikely."
+          },
+          {
+            "option": "Juvenile Tillaux, Salter-Harris III",
+            "error": "Names a teenage tibial fracture",
+            "why": "A Tillaux is at the front outer tibia, near the end of growth."
+          },
+          {
+            "option": "Salter-Harris II with metaphyseal fragment",
+            "error": "Diagnoses a fragment that is not there",
+            "why": "The films show no fracture line and no fragment."
+          },
+          {
+            "option": "Triplane fracture, Salter-Harris IV",
+            "error": "Names a teenage tibial fracture",
+            "why": "A triplane breaks the tibia near the end of growth. His tibia is nontender, and the films show no line."
+          }
+        ]
       },
       {
         "kind": "decide",
         "prompt": "Which of the following is the most appropriate next step in management?",
         "options": [
-          "Removable brace or boot, weight-bearing as tolerated",
           "Below-knee cast, non-weight-bearing, recheck in 1 week",
+          "Discharge without support or return precautions",
           "MRI of the ankle before discharge",
-          "Discharge without support or return precautions"
+          "Removable brace or boot, weight-bearing as tolerated",
+          "Stress radiographs to look for physeal widening"
         ],
-        "correctIndex": 0,
-        "explanation": "Sprain and occult type I injury are managed the same way: a removable brace or boot, weight-bearing as tolerated, and self-paced return, with review if not improving. Children treated this way recover as well as those immobilized. Casting and non-weight-bearing add burden without benefit, MRI does not change management, and discharge without support or precautions leaves the rare child who fails to improve without a plan."
+        "correctIndex": 3,
+        "explanation": "A sprain and a hidden type I get the same care: a removable brace or boot, walking as comfort allows, and a return visit if he is not improving. In a randomized trial of children with low-risk ankle fractures, 81% in a brace were back to their usual activities at 4 weeks, against 60% in a cast.",
+        "distractors": [
+          {
+            "option": "Below-knee cast, non-weight-bearing, recheck in 1 week",
+            "error": "Treats a presumed type I as a definite one",
+            "why": "Some guidelines still advise this, but in a trial of low-risk ankle fractures, children did better in a brace."
+          },
+          {
+            "option": "Discharge without support or return precautions",
+            "error": "Hears sprain and stops there",
+            "why": "He needs support for pain, and a plan if he does not improve."
+          },
+          {
+            "option": "MRI of the ankle before discharge",
+            "error": "Orders a test to settle the name",
+            "why": "Children with a type I on MRI recovered about as well in the same brace."
+          },
+          {
+            "option": "Stress radiographs to look for physeal widening",
+            "error": "Hurts him to prove a point",
+            "why": "Forcing the ankle is painful, and a positive film would lead to the same brace."
+          }
+        ]
       }
     ],
     "reveal": {
@@ -317,10 +614,12 @@
         "src": "/images/ankle-mri-101.webp",
         "alt": "Coronal ankle MRI, fluid-sensitive and T1-weighted, arrows at the distal fibular physis and a subperiosteal hematoma",
         "attributionId": "attr-0134"
-      }
+      },
+      "attendingTip": "Before you call it a sprain, press on the front of the tibia, the base of the fifth metatarsal, and the upper fibula. If all three are quiet, brace him, let him walk, and say when to come back."
     },
     "tags": [
-      "wave2"
+      "wave2",
+      "homogeneous-options"
     ],
     "sources": [
       {
@@ -328,7 +627,7 @@
         "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/distal-tibia-fibula/distal-fibula-epiphyseal-salter-harris-i-and-ii-simple/definition"
       },
       {
-        "label": "Salter-Harris review",
+        "label": "Cepela et al 2016, Classifications in Brief: Salter-Harris (PMID 27206505)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5052189/"
       },
       {
@@ -350,15 +649,16 @@
         "imaging-is-a-trip",
         "work-constraint"
       ],
-      "stem": "Here there is no X-ray. He walks with a limp, and tenderness is only over the distal fibular physis. Does he need the trip?",
+      "stem": "No film has been taken here. He walks with a limp, and the tenderness is only over the distal fibula. Which of the following is the most appropriate next step in management?",
       "options": [
-        "No trip today: support it, let him walk, and return if not better in a week",
-        "Make the trip today; a growth plate injury cannot be judged without film",
-        "Below-knee cast here and no walking until a film can be arranged",
-        "No support needed; send him home with no follow-up plan"
+        "Below-knee cast here, without walking, until a film is arranged",
+        "Discharge home without support or a return plan",
+        "Referral to the children's hospital for MRI",
+        "Removable support here, with review if not better in 1 week",
+        "Same-day trip to the district hospital for a film"
       ],
-      "correctIndex": 0,
-      "explanation": "He can walk, the tenderness sits only over the distal fibula, and there is no deformity: whatever a film showed, a sprain or a hidden type I injury, the treatment would be the same removable support and walking as able. That exam fits the Low Risk Ankle Rule, which in a six-center trial in children cut ankle films sharply without missing a high-risk fracture. On MRI after normal ankle films in children, a type I fibular physeal fracture turned up in only 2 of 100. MRI did find other injuries in that series, which is why a child who is not improving at a week does get imaged. A cast with no walking is more burden than either diagnosis needs, and sending him home with no plan leaves the rare child who does not improve without a next step.",
+      "correctIndex": 3,
+      "explanation": "He can walk, he is tender only over the distal fibula, and nothing is deformed. That fits the Low Risk Ankle Rule, which cut ankle films in children without missing a high-risk fracture. Whether this is a sprain or a hidden type I, he would get the same removable support and walk as able. The review matters because MRI does find other injuries in some of these children. If he is not clearly better in a week, he makes the trip.",
       "fieldNotes": {
         "changes": "The film is a paid trip, so the exam decides whether it is needed, and a walking child tender only over the distal fibula can skip it. The review at a week replaces the film as the safety net.",
         "unchanged": "Sprain and occult type I injury get the same care: removable support, walking as able, and review if not improving.",
@@ -386,7 +686,36 @@
           "pmid": "40954486",
           "doi": "10.1186/s12891-025-09155-0"
         }
+      ],
+      "distractors": [
+        {
+          "option": "Below-knee cast here, without walking, until a film is arranged",
+          "error": "Treats a missing film as a fracture",
+          "why": "A cast is more burden than a sprain or a type I needs, and children did better in a brace."
+        },
+        {
+          "option": "Discharge home without support or a return plan",
+          "error": "Mistakes low risk for no risk",
+          "why": "MRI does find other injuries in some of these children, so he needs a way back."
+        },
+        {
+          "option": "Referral to the children's hospital for MRI",
+          "error": "Orders a test to settle the name",
+          "why": "It would cost far more travel and most likely lead to the same support."
+        },
+        {
+          "option": "Same-day trip to the district hospital for a film",
+          "error": "Thinks every growth plate needs a film",
+          "why": "His exam is low risk. A film would cost a day of work and not change the treatment."
+        }
       ]
-    }
+    },
+    "keyInfo": [
+      "can take more than four steps",
+      "directly over the distal fibular physis",
+      "The inner ankle, the upper fibula, and the foot are nontender",
+      "no fracture line, no physeal widening, and normal alignment"
+    ],
+    "lengthTier": "short"
   }
 ]

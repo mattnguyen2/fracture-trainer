@@ -349,3 +349,12 @@ Dated one-line decision log. Newest at the bottom.
   - hip-intertrochanteric-002 is the extraction case. It uses the vitals, tablet time and hemoglobin values of the hip-apixaban-mixed walkthrough, which shares the patient.
   - The old stems read the film for the student, so those lines were cut. "Two-part" (001) and "subtrochanteric extension" (003) are gone everywhere in the pack, because the source captions do not say them and the films do not clearly show them.
   - Open, needs a qualified reader: on the 001 film the lesser trochanter may be a separate piece. The authors call it 31-A1, and the 2018 edition allows that when the lateral wall is thick, but the wall cannot be measured on this film. The authors also do not say which edition they used. The same reader should confirm the thin wall on 002 and the reverse oblique line on 003.
+- 2026-12-26: salter-harris pack rewritten to the Step 2 format and moved to the validator's fail mode.
+  - Films, grades and all standard keys are unchanged, word for word. The three rural keys were reworded, because the old ones joined several actions. The decisions did not change.
+  - salter-harris-001 matches its film (Hellerhoff, 9M). The source gives no side, so the history names none. The skateboard walkthrough shares the patient and still fits.
+  - salter-harris-002 is now a right ankle, to match the film's R markers. The paper says 14 years old but not the sex. Its table lists three girls aged 13.7 to 13.8 with a CT, and one boy aged 14.2 without one. The figure patient had a CT, so a girl fits best. This is an inference.
+  - salter-harris-001 rural now cites growth arrest of 0% to 4.3% for this fracture (Larsen 2016, abstract read). It replaces 30.1% from Hooper 2024, which covers many growth plates. The walkthrough still uses the Hooper figure.
+  - Royal Children's Hospital Melbourne advises against closed reduction 5 days or more after injury. This closes the 2026-12-20 note that late reduction had no source. Still unsourced: that an overnight wait is safe with a normal hand.
+  - salter-harris-002 now cites Lurie 2020 (57 patients, 2 to 5 mm gaps). The 2 mm threshold is still a convention.
+  - Source conflict, key kept: for a suspected type I of the distal fibula, the Royal Children's Hospital advises a below-knee cast without weight-bearing. salter-harris-003 keys a brace, on Boutis 2007 (randomized trial) and Boutis 2016 (MRI). The note on the cast option says some guidelines differ.
+  - No qualified reader has checked the two films.
