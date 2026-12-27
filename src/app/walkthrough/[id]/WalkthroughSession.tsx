@@ -350,7 +350,7 @@ function StepView(props: {
                             {o.text}
                           </span>
                         </p>
-                        <p className="mt-1 text-ink">{o.why}</p>
+                        <p className="mt-1 text-ink">{o.error && `${o.error}. `}{o.why}</p>
                       </li>
                     );
                   })}

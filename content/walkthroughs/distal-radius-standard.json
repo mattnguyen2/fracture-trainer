@@ -58,6 +58,8 @@
           },
           {
             "text": "Reduce without anaesthesia, because it is over in seconds",
+            "error": "Skips pain relief because it is quick",
+            "category": "undertreatment",
             "why": "Reduction hurts, and a cheap, quick block exists that relieves pain during reduction as well as sedation in pooled trials. There is no reason to skip it.",
             "requires": [
               "splint"
@@ -65,6 +67,8 @@
           },
           {
             "text": "Procedural sedation as the first choice for every wrist reduction",
+            "error": "Uses sedation where a block is enough",
+            "category": "overtreatment",
             "why": "Sedation works, but in adults the pooled trials found the block no worse for pain during reduction and better after it, and most reported side effects (nausea, vomiting, breathing problems) came from sedation. Keep it for when a block is not enough.",
             "requires": [
               "procedural-sedation"
@@ -72,11 +76,22 @@
           },
           {
             "text": "Skip the reduction and book plate fixation, because she will need an operation anyway",
+            "error": "Books surgery before the reduction",
+            "category": "timing",
             "why": "Nothing yet says she needs an operation. The accept or operate decision is made on the post-reduction films, so reduce first.",
             "requires": [
               "operating-room",
               "orthopedist",
               "internal-fixation"
+            ]
+          },
+          {
+            "text": "Splint it as it lies, and reduce it in clinic next week",
+            "error": "Delays a reduction that can be done now",
+            "category": "timing",
+            "why": "Everything the reduction needs is here today. A week of waiting leaves the wrist bent and painful, and a fracture that has started to heal is harder to move.",
+            "requires": [
+              "splint"
             ]
           }
         ],
@@ -130,6 +145,8 @@
           },
           {
             "text": "Volar plate fixation, because an operation guarantees the alignment",
+            "error": "Expects surgery to guarantee a better result",
+            "category": "overtreatment",
             "why": "In the same trial, plating did not beat casting on pain or function at 12 or 24 months in people 60 and older. Plated patients did rate their treatment as successful more often, so it is a fair conversation, but not the default for an acceptable reduction.",
             "requires": [
               "operating-room",
@@ -139,6 +156,8 @@
           },
           {
             "text": "A removable brace and no more films, since the reduction is already acceptable",
+            "error": "Trusts one good film",
+            "category": "undertreatment",
             "why": "An acceptable reduction can still settle in the first weeks. Without repeat films nobody sees the slip until it has healed crooked.",
             "requires": [
               "splint"
@@ -146,9 +165,20 @@
           },
           {
             "text": "Buddy tape the fingers and start free wrist movement now",
+            "error": "Supports the fingers, not the wrist",
+            "category": "fit",
             "why": "Buddy taping does not immobilize the wrist, so nothing holds the reduction.",
             "requires": [
               "splint"
+            ]
+          },
+          {
+            "text": "Another reduction under general anaesthesia, to get the alignment perfect",
+            "error": "Chases a perfect film",
+            "category": "overtreatment",
+            "why": "Her numbers are already acceptable: shortening under 3 mm, tilt under 10 degrees and no step-off. A second reduction adds an anaesthetic and its risks for nothing she needs.",
+            "requires": [
+              "operating-room"
             ]
           }
         ],

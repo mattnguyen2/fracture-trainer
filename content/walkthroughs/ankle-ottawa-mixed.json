@@ -58,6 +58,8 @@
           },
           {
             "text": "No film, because she took four steps",
+            "error": "Lets walking cancel bone tenderness",
+            "category": "workup",
             "why": "Walking only clears her if she is also nontender over the malleoli. Bone tenderness alone makes the rule positive.",
             "requires": [
               "analgesia"
@@ -65,6 +67,8 @@
           },
           {
             "text": "No film, because there is no deformity",
+            "error": "Judges the ankle by how it looks",
+            "category": "workup",
             "why": "Deformity and swelling are not part of the rule. Plenty of fractures, Weber A included, come without deformity.",
             "requires": [
               "analgesia"
@@ -72,9 +76,20 @@
           },
           {
             "text": "Sprain care now, with a film if the pain lasts 2 weeks",
+            "error": "Films late instead of now",
+            "category": "timing",
             "why": "A positive rule means film now. Waiting 2 weeks means walking on a fracture nobody has seen.",
             "requires": [
               "splint"
+            ]
+          },
+          {
+            "text": "Stress X-rays now, to test whether the mortise holds",
+            "error": "Tests stability before finding a fracture",
+            "category": "workup",
+            "why": "Stress views ask whether a known fracture is stable. Nobody has seen a fracture yet, so plain ankle films come first.",
+            "requires": [
+              "xray"
             ]
           }
         ],
@@ -122,6 +137,8 @@
           },
           {
             "text": "Open reduction and internal fixation of the fibula",
+            "error": "Operates on a stable fracture",
+            "category": "overtreatment",
             "why": "Fixation treats instability she does not have: the medial side and syndesmosis are intact and the talus is centered.",
             "requires": [
               "operating-room",
@@ -131,6 +148,8 @@
           },
           {
             "text": "Syndesmotic screw fixation to hold the mortise",
+            "error": "Fixes a syndesmosis that is intact",
+            "category": "overtreatment",
             "why": "The syndesmosis is intact in a Weber A, so there is nothing to fix.",
             "requires": [
               "operating-room",
@@ -140,9 +159,20 @@
           },
           {
             "text": "Non-weight-bearing cast for 12 weeks to protect the fracture",
+            "error": "Protects a stable fracture from weight",
+            "category": "overtreatment",
             "why": "Long casting adds stiffness and weeks off her feet without adding stability to a fracture that is already stable.",
             "requires": [
               "plaster"
+            ]
+          },
+          {
+            "text": "Elastic bandage, and back to running this week",
+            "error": "Treats a fracture as a sprain",
+            "category": "undertreatment",
+            "why": "She needs support she can walk in and a visit to confirm the mortise stays congruent. A bandage and an early return to running give her neither.",
+            "requires": [
+              "dressing"
             ]
           }
         ],
@@ -184,6 +214,8 @@
           },
           {
             "text": "Send her back to the district hospital for a walking boot and a fracture clinic visit",
+            "error": "Sends her away for care the station already has",
+            "category": "overtreatment",
             "why": "A second trip costs another day of wages and changes nothing: the treatment is nonoperative either way, and support she can walk in is already here.",
             "requires": [
               "transfer"
@@ -191,6 +223,8 @@
           },
           {
             "text": "An oral opioid so she can keep working on the farm",
+            "error": "Reaches for an opioid first",
+            "category": "overtreatment",
             "why": "No opioid relieved acute injury pain better than NSAIDs in pooled trials, and opioids caused the most harm. Start with a topical NSAID.",
             "requires": [
               "opioid"
@@ -198,9 +232,20 @@
           },
           {
             "text": "Crutches and a rigid splint, no weight on the foot for 6 weeks, to be safe",
+            "error": "Protects a stable fracture from weight",
+            "category": "overtreatment",
             "why": "Nothing here needs protecting from weight. Six weeks off her feet costs her work and adds stiffness without adding stability.",
             "requires": [
               "splint"
+            ]
+          },
+          {
+            "text": "Paracetamol and home, with no splint and no review",
+            "error": "Stops at pain relief",
+            "category": "undertreatment",
+            "why": "Pain relief alone leaves her without support to walk in, and nobody checks that she is walking or that the medial side stays quiet.",
+            "requires": [
+              "analgesia"
             ]
           }
         ],

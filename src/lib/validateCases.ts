@@ -545,7 +545,6 @@ export interface WalkthroughCoverage {
   questions: number;
   leadIns: number;
   conversational: number;
-  /** Reported only: walkthroughs may offer 3 or more options. */
   fiveOptions: number;
   /** Empty means every blocking rule passes. */
   errors: string[];
@@ -583,6 +582,15 @@ export function walkthroughCoverage(w: Walkthrough, c: Case): WalkthroughCoverag
     if (APPROVED_LEAD_INS.includes(q.prompt) === Boolean(q.conversational)) {
       add("lead-in", q.conversational ? "an approved lead-in is marked conversational" : `"${q.prompt}" is not one of the five approved lead-ins`);
     }
+    if (q.options.length !== 5) add("five-options", `"${q.prompt}" has ${q.options.length} options; needs exactly 5`);
+    q.options.forEach((o, i) => {
+      if (i === q.correctIndex) {
+        if (o.error || o.category) add("distractor-error", `the key "${o.text}" carries an error`);
+        return;
+      }
+      if (!o.error?.trim()) add("distractor-error", `option "${o.text}" needs a named error`);
+      if (!(PLAN_ERRORS as readonly (string | undefined)[]).includes(o.category)) add("error-category", `option "${o.text}" needs one of: ${PLAN_ERRORS.join(", ")}`);
+    });
   }
   return {
     id: w.id, preceptor: missing.length === 0, nodes, trauma, errors,

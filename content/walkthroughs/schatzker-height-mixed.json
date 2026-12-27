@@ -70,6 +70,8 @@
           },
           {
             "text": "A full long-leg plaster cast so nothing moves",
+            "error": "Casts a swelling leg",
+            "category": "fit",
             "why": "A closed cast cannot expand as the leg swells, and it hides the calf you need to examine again.",
             "requires": [
               "plaster"
@@ -77,6 +79,8 @@
           },
           {
             "text": "Pain relief, then let him sleep and check the leg in the morning",
+            "error": "Skips the checks overnight",
+            "category": "undertreatment",
             "why": "The dangerous hours are the ones he would sleep through. A leg that is soft at 8 pm can be tense by midnight.",
             "requires": [
               "analgesia"
@@ -84,9 +88,20 @@
           },
           {
             "text": "MRI of the knee first, to look for torn ligaments",
+            "error": "Orders a scan that can wait",
+            "category": "workup",
             "why": "Ligaments and menisci matter later. They do not decide what happens tonight, and an hour in the scanner is an hour without calf checks.",
             "requires": [
               "mri"
+            ]
+          },
+          {
+            "text": "A tight compression wrap from foot to thigh, to limit the swelling",
+            "error": "Squeezes a leg at risk",
+            "category": "fit",
+            "why": "A tight wrap adds pressure to a leg that may be heading for compartment syndrome, and it covers the calf you need to feel.",
+            "requires": [
+              "dressing"
             ]
           }
         ],
@@ -135,6 +150,8 @@
           },
           {
             "text": "Recheck in 4 hours, because a strong pulse means blood is getting through",
+            "error": "Trusts the pulse",
+            "category": "timing",
             "why": "A pulse in the foot does not tell you the muscle is being perfused. Waiting for it to fade means waiting until very late.",
             "requires": [
               "analgesia"
@@ -142,6 +159,8 @@
           },
           {
             "text": "Increase the opioid and let him rest",
+            "error": "Treats the pain, not its cause",
+            "category": "undertreatment",
             "why": "Rising opioid need is the warning sign. Treating it as a pain problem silences the alarm.",
             "requires": [
               "analgesia"
@@ -149,10 +168,18 @@
           },
           {
             "text": "Send him for CT first, to plan the fixation",
+            "error": "Plans the plates before the release",
+            "category": "workup",
             "why": "CT is useful for planning plates, days from now. It does nothing for a closed compartment tonight.",
             "requires": [
               "ct"
             ]
+          },
+          {
+            "text": "Raise the leg on pillows and put ice on the calf",
+            "error": "Treats compartment pressure as simple swelling",
+            "category": "undertreatment",
+            "why": "Pillows and ice do not open a tight compartment. The treatment is release, and this spends time he does not have."
           }
         ],
         "correctIndex": 0,
@@ -194,6 +221,8 @@
           },
           {
             "text": "Plate both sides tonight, since he is already in the operating room",
+            "error": "Plates through injured skin",
+            "category": "timing",
             "why": "It means long incisions through blistered, swollen skin. The convenience is real, and so is the risk of wound breakdown and deep infection.",
             "requires": [
               "operating-room",
@@ -203,6 +232,8 @@
           },
           {
             "text": "Long-leg cast over the fasciotomy wounds for 6 weeks",
+            "error": "Hides the wounds in a cast",
+            "category": "fit",
             "why": "A cast cannot hold a joint block that is detached from the shaft, and it buries wounds that must be watched.",
             "requires": [
               "plaster"
@@ -210,7 +241,18 @@
           },
           {
             "text": "Knee brace and early walking",
+            "error": "Lets him walk on a loose joint",
+            "category": "undertreatment",
             "why": "Nothing connects his joint surface to his shin. Weight would drive the fragments down.",
+            "requires": [
+              "splint"
+            ]
+          },
+          {
+            "text": "Padded splint alone until the blisters heal, then plates",
+            "error": "Leaves an unstable fracture unheld",
+            "category": "undertreatment",
+            "why": "Waiting for the skin is right, but a splint does not hold this fracture out to length in the meantime, and it covers the fasciotomy wounds.",
             "requires": [
               "splint"
             ]
@@ -252,6 +294,8 @@
           },
           {
             "text": "Hourly calf checks here, and transfer at first light",
+            "error": "Checks with nobody who can act",
+            "category": "timing",
             "why": "Checks only help if someone can act on them. Here a worse calf at 2 am leads to the same drive, four hours later.",
             "requires": [
               "splint"
@@ -259,6 +303,8 @@
           },
           {
             "text": "Plaster the leg so it is safe for the ambulance",
+            "error": "Casts a tightening leg",
+            "category": "fit",
             "why": "A closed cast around a tightening calf adds pressure and hides it from whoever rides with him.",
             "requires": [
               "plaster"
@@ -266,9 +312,21 @@
           },
           {
             "text": "Keep him here until the blisters settle, then refer him for surgery",
+            "error": "Lets the skin decide when he leaves",
+            "category": "timing",
             "why": "Blisters decide when the plates go in. They do not decide when a tight calf leaves.",
             "requires": [
               "dressing"
+            ]
+          },
+          {
+            "text": "Send him tonight with more opioid and the splint left closed",
+            "error": "Quiets the alarm and leaves the pressure",
+            "category": "undertreatment",
+            "why": "Leaving tonight is right, and so is pain relief for the road. But the closed splint keeps pressing on the calf, so open it to skin before he goes.",
+            "requires": [
+              "opioid",
+              "transfer"
             ]
           }
         ],

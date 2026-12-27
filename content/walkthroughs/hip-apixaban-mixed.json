@@ -66,6 +66,8 @@
           },
           {
             "text": "Ibuprofen, because it works well for bone pain",
+            "error": "Adds an NSAID to an anticoagulant",
+            "category": "fit",
             "why": "She is on apixaban with a fresh fracture. In a large trial cohort, starting an NSAID on top of an anticoagulant went with more major bleeding.",
             "requires": [
               "analgesia"
@@ -73,6 +75,8 @@
           },
           {
             "text": "Skin traction, to ease the pain and hold the leg out until surgery",
+            "error": "Uses traction out of habit",
+            "category": "fit",
             "why": "It is an old habit that trials do not support: no measurable pain relief, and a leg tied to a weight.",
             "requires": [
               "traction"
@@ -80,9 +84,20 @@
           },
           {
             "text": "High-flow oxygen, as for any hip fracture",
+            "error": "Gives oxygen at a safe saturation",
+            "category": "overtreatment",
             "why": "Her saturation is 96%. A patient at 94% or above does not need oxygen, and a mask would not help her hip.",
             "requires": [
               "oxygen"
+            ]
+          },
+          {
+            "text": "Paracetamol, and a repeat hemoglobin only if she looks pale",
+            "error": "Waits for a hidden bleed to show",
+            "category": "undertreatment",
+            "why": "This fracture can bleed into the thigh with nothing to see. The second hemoglobin is how you find it, so plan it now.",
+            "requires": [
+              "analgesia"
             ]
           }
         ],
@@ -143,6 +158,8 @@
           },
           {
             "text": "Wait 5 days for cardiac stress testing and for the apixaban to clear",
+            "error": "Lets tests and a washout set the clock",
+            "category": "timing",
             "why": "Longer waits are linked to more deaths and pressure sores, and to a bigger hemoglobin drop. She has no new cardiac symptoms that a stress test would explain.",
             "requires": [
               "orthopedist"
@@ -150,6 +167,8 @@
           },
           {
             "text": "Hemiarthroplasty, because she is over 60",
+            "error": "Uses femoral neck logic",
+            "category": "fit",
             "why": "That is femoral neck logic. This fracture is outside the capsule, where the blood supply to the head is usually preserved, so it is fixed.",
             "requires": [
               "operating-room",
@@ -158,9 +177,20 @@
           },
           {
             "text": "Bed rest until her hemoglobin comes back up",
+            "error": "Waits for the count to recover by itself",
+            "category": "undertreatment",
             "why": "It will not come up while the fracture is loose and bleeding, and bed rest brings its own harm.",
             "requires": [
               "analgesia"
+            ]
+          },
+          {
+            "text": "CT angiogram of the thigh first, to look for a bleeding vessel",
+            "error": "Hunts for a vessel when the fracture explains it",
+            "category": "workup",
+            "why": "Fractures outside the capsule bleed, and that explains her falling count. Her pulse and blood pressure are holding, so the scan would only delay fixing the source.",
+            "requires": [
+              "ct"
             ]
           }
         ],
@@ -203,6 +233,8 @@
           },
           {
             "text": "Transfer to the clinic an hour away, because the shorter trip is safer",
+            "error": "Picks the shorter road over the right hospital",
+            "category": "fit",
             "why": "Three hours saved on the road mean little if she bleeds in an operating room without blood.",
             "requires": [
               "transfer"
@@ -210,6 +242,8 @@
           },
           {
             "text": "Stay here for 2 days until the apixaban wears off, then go",
+            "error": "Waits out the apixaban",
+            "category": "timing",
             "why": "The delay costs her two of the days that matter and she would spend them bleeding in a hospital with no blood.",
             "requires": [
               "analgesia"
@@ -217,9 +251,20 @@
           },
           {
             "text": "Stay here in traction and repeat the blood test each morning",
+            "error": "Watches a falling count",
+            "category": "undertreatment",
             "why": "Watching a number fall is not treatment. Traction neither stops the bleeding nor fixes the hip.",
             "requires": [
               "traction"
+            ]
+          },
+          {
+            "text": "Transfer to the provincial hospital tomorrow, if the morning test is lower again",
+            "error": "Waits for one more number",
+            "category": "timing",
+            "why": "The count has already fallen by almost 2 g/dL. One more test costs her a night in a hospital with no blood, and she would still need the same trip.",
+            "requires": [
+              "transfer"
             ]
           }
         ],

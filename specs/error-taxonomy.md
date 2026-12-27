@@ -22,6 +22,8 @@ Set `category` on each `distractors` entry. Film categories go on Locate and Cla
 
 **When two fit,** follow the option's `error` line first, then its `why`. If the wrong thing is when, use `timing`. If the plan would be right for someone else, use `fit`.
 
+In walkthroughs, `error` and `category` sit on the wrong option itself. Plan categories only.
+
 Labels and hints live in `src/lib/errors.ts`.
 
 ## Counting

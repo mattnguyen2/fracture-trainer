@@ -4,6 +4,7 @@
 // optional hard stop (compartment syndrome style fail state), and an outcome reveal.
 // Pure: no clock, no storage, no Math.random. Content lives in content/walkthroughs/*.json.
 
+import type { ErrorCategory } from "./errors";
 import { wordOverlap, type DecideMode } from "./field";
 import { scheduleCase } from "./scheduler";
 import type { Case, FieldSource, Progress, Question } from "./types";
@@ -128,6 +129,9 @@ export interface Claim {
 
 export interface WOption {
   text: string;
+  /** Wrong options only: the mistake that leads here, and its category (specs/error-taxonomy.md). */
+  error?: string;
+  category?: ErrorCategory;
   /** Why this option is right (the key) or wrong (a distractor). Shown after the answer locks. */
   why: string;
   /** What the place must have for this option to be possible. */
@@ -448,7 +452,7 @@ export function walkthroughStrings(w: Walkthrough): string[] {
     if (s.type === "presentation") out.push(s.tierLine, s.headline, ...[...s.facts, ...(s.examine ?? [])].flatMap((f) => [f.label, f.text]));
     if (s.type === "gate" || s.type === "manage" || s.type === "hardStop") {
       const q = s.question;
-      out.push(q.stem ?? "", q.prompt, q.explanation, ...q.options.flatMap((o) => [o.text, o.why]), ...q.claims.map((c) => c.text));
+      out.push(q.stem ?? "", q.prompt, q.explanation, ...q.options.flatMap((o) => [o.text, o.error ?? "", o.why]), ...q.claims.map((c) => c.text));
     }
     if (s.type === "manage" && s.tierLine) out.push(s.tierLine);
     if (s.type === "hardStop") out.push(s.fail.title, s.fail.detail);
@@ -540,7 +544,6 @@ export function validateWalkthrough(w: Walkthrough, cases: Map<string, Case>): s
   // Questions: explanation everywhere, a why for every option, cited claims with a grade, tier-honest options.
   for (const { where, tier, has, lines, q } of questionsOf(w)) {
     if (!q.explanation.trim()) at(`${where}: explanation is empty`);
-    if (q.options.length < 3) at(`${where}: needs at least 3 options`);
     if (q.correctIndex < 0 || q.correctIndex >= q.options.length) at(`${where}: correctIndex out of range`);
     q.options.forEach((o, k) => {
       if (!o.text.trim()) at(`${where}: option ${k} is empty`);

@@ -74,6 +74,8 @@
           },
           {
             "text": "Send her home with her walker, since she can walk on it",
+            "error": "Lets walking rule out a fracture",
+            "category": "undertreatment",
             "why": "A few painful steps do not clear a hip. If this is an undisplaced fracture, every step loads it.",
             "requires": [
               "analgesia"
@@ -81,6 +83,8 @@
           },
           {
             "text": "Ibuprofen and stretches for a groin strain, review in 2 weeks",
+            "error": "Settles on a strain before a film",
+            "category": "workup",
             "why": "A strain is a diagnosis to reach after a fracture has been excluded, not before. Two weeks of stretching loads a possible fracture.",
             "requires": [
               "analgesia"
@@ -88,9 +92,20 @@
           },
           {
             "text": "Bed rest at home for a week, then a trip for a film if it still hurts to walk",
+            "error": "Delays the film",
+            "category": "timing",
             "why": "It delays the one test that changes her care, and leaves an older woman in bed for a week without a diagnosis.",
             "requires": [
               "transfer"
+            ]
+          },
+          {
+            "text": "Splint the leg from thigh to heel, and keep her here for a week",
+            "error": "Splints the leg for a hip problem",
+            "category": "fit",
+            "why": "A leg splint does not hold a fracture at the hip, and the week still ends without a film.",
+            "requires": [
+              "splint"
             ]
           }
         ],
@@ -141,6 +156,8 @@
           },
           {
             "text": "Discharge with her walker and repeat the film in a week",
+            "error": "Sends her out to walk on it",
+            "category": "undertreatment",
             "why": "Walking is what can displace it. The repeat film would only tell you after the damage was done.",
             "requires": [
               "xray"
@@ -148,6 +165,8 @@
           },
           {
             "text": "Total hip replacement as the first choice at her age",
+            "error": "Uses the answer for displaced fractures",
+            "category": "fit",
             "why": "Replacement is the usual answer for displaced fractures in older adults. Here her own femoral head is still well placed, so fixing it in place is the smaller step.",
             "requires": [
               "operating-room",
@@ -157,9 +176,20 @@
           },
           {
             "text": "Six weeks of bed rest, no surgery",
+            "error": "Chooses bed rest over fixation",
+            "category": "undertreatment",
             "why": "Bed rest adds the harms of immobility and still leaves the fracture unfixed.",
             "requires": [
               "analgesia"
+            ]
+          },
+          {
+            "text": "MRI of the hip before any treatment decision",
+            "error": "Scans to confirm a fracture already seen",
+            "category": "workup",
+            "why": "MRI is for a painful hip with a normal film. Her fracture is already visible, so the scan would only delay surgery.",
+            "requires": [
+              "mri"
             ]
           }
         ],
@@ -201,6 +231,8 @@
           },
           {
             "text": "Rest at home with the walker, since she can bear weight",
+            "error": "Takes a few steps as proof it is stable",
+            "category": "undertreatment",
             "why": "It saves the fare today and gambles on displacement. If it slips, the trip still happens, for a bigger operation.",
             "requires": [
               "analgesia"
@@ -208,6 +240,8 @@
           },
           {
             "text": "Skin traction here for 6 weeks",
+            "error": "Relies on traction that holds nothing",
+            "category": "fit",
             "why": "Traction before hip fracture surgery showed no benefit in trials, and as the whole treatment it means 6 weeks in bed with nothing holding the fracture.",
             "requires": [
               "traction"
@@ -215,9 +249,20 @@
           },
           {
             "text": "Wait here a week and send her only if a new film shows it has moved",
+            "error": "Waits for the complication",
+            "category": "timing",
             "why": "That is waiting for the complication the trip exists to prevent.",
             "requires": [
               "xray"
+            ]
+          },
+          {
+            "text": "Plaster her from the waist to the foot here, so she can stay near home",
+            "error": "Swaps surgery for a cast",
+            "category": "fit",
+            "why": "A body cast keeps her in bed for weeks and still leaves the fracture unfixed. She gets the harms of bed rest without the hold of screws.",
+            "requires": [
+              "plaster"
             ]
           }
         ],

@@ -517,6 +517,12 @@ describe("Step 2 format", () => {
     ["neurovascular", (w) => (pres(w).examine.at(-1).text = "Fingers move.")],
     ["lead-in", (w) => (w.steps[1].question.prompt = "What now?")],
     ["lead-in", (w) => (w.steps[1].question.conversational = true)],
+    ["five-options", (w) => w.steps[1].question.options.pop()],
+    ["five-options", (w) => w.steps[1].question.options.push(clone(w).steps[1].question.options[4])],
+    ["distractor-error", (w) => (w.steps[1].question.options[2].error = " ")],
+    ["distractor-error", (w) => (w.steps[1].question.options[0].error = "Named on the key")],
+    ["error-category", (w) => delete w.steps[1].question.options[2].category],
+    ["error-category", (w) => (w.steps[1].question.options[2].category = "location")],
   ];
   it.each(BREAKS)("%s is caught", (rule, fn) => {
     const w = clone(gustilo);

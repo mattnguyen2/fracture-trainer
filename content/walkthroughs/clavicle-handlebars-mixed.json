@@ -66,6 +66,8 @@
           },
           {
             "text": "Figure-of-eight strap, pulled tight to hold the bone out to length",
+            "error": "Expects a strap to hold the bone",
+            "category": "fit",
             "why": "It hurt more on the first day than a sling in a randomized trial, was harder to put on, and did not leave the bone any less shortened.",
             "requires": [
               "splint"
@@ -73,6 +75,8 @@
           },
           {
             "text": "Night transfer now, because a displaced collarbone is an emergency",
+            "error": "Treats displacement as an emergency",
+            "category": "timing",
             "why": "Threatened skin, a cold or numb arm, or trouble breathing would make it one. She has none of these.",
             "requires": [
               "transfer"
@@ -80,9 +84,21 @@
           },
           {
             "text": "Press the lump down to reduce it, then bandage it flat",
+            "error": "Reduces what a bandage cannot hold",
+            "category": "overtreatment",
             "why": "A bandage cannot hold a collarbone in place, so it springs back. You would cause pain and risk the skin for nothing.",
             "requires": [
               "dressing"
+            ]
+          },
+          {
+            "text": "Sling and ibuprofen, and a trip for a film only if it still hurts in 6 weeks",
+            "error": "Skips the film that guides the plan",
+            "category": "undertreatment",
+            "why": "The film shows how far the ends have moved, and that decides whether surgery is worth discussing. Six weeks is late to start that talk.",
+            "requires": [
+              "splint",
+              "analgesia"
             ]
           }
         ],
@@ -133,6 +149,8 @@
           },
           {
             "text": "Plate it, because surgery gives a clearly better shoulder at one year",
+            "error": "Promises function the trials did not show",
+            "category": "overtreatment",
             "why": "The pooled gain was about 2 points on a 100-point shoulder score, too small to notice. The case for a plate is fewer failures to heal, not better function.",
             "requires": [
               "orthopedist",
@@ -142,6 +160,8 @@
           },
           {
             "text": "Sling, and tell her surgery has no role",
+            "error": "Leaves out a choice she should hear",
+            "category": "undertreatment",
             "why": "A sling is a fair choice, but she should know that about 1 in 9 sling patients needed later surgery for a painful nonunion.",
             "requires": [
               "splint"
@@ -149,9 +169,20 @@
           },
           {
             "text": "Figure-of-eight brace until the film shows union",
+            "error": "Picks the brace over the sling",
+            "category": "fit",
             "why": "It adds discomfort without holding the bone any better than a sling.",
             "requires": [
               "splint"
+            ]
+          },
+          {
+            "text": "CT of the shoulder before any talk of treatment",
+            "error": "Orders a scan that does not change the choice",
+            "category": "workup",
+            "why": "The film already shows a midshaft fracture with the ends out of contact. A CT would not change the two options she has to weigh.",
+            "requires": [
+              "ct"
             ]
           }
         ],
@@ -190,6 +221,8 @@
           },
           {
             "text": "Borrow for the plate now, because displaced fractures rarely heal in a sling",
+            "error": "Overestimates how many fail to heal",
+            "category": "overtreatment",
             "why": "They usually do. About 1 in 9 needed later surgery for nonunion, which means most families would have borrowed for nothing.",
             "requires": [
               "transfer"
@@ -197,6 +230,8 @@
           },
           {
             "text": "No sling and no follow-up, since collarbones always heal",
+            "error": "Assumes every collarbone heals",
+            "category": "undertreatment",
             "why": "Not always. Without follow-up, nobody finds the one that did not.",
             "requires": [
               "analgesia"
@@ -204,9 +239,20 @@
           },
           {
             "text": "Strap the arm to her chest for 12 weeks to be certain",
+            "error": "Immobilizes far too long",
+            "category": "overtreatment",
             "why": "Three months strapped means three months without wages and a stiff shoulder, with nothing to show it heals better.",
             "requires": [
               "splint"
+            ]
+          },
+          {
+            "text": "Go to the regional hospital tonight, so a surgeon can decide before it starts to heal",
+            "error": "Treats a planned decision as an emergency",
+            "category": "timing",
+            "why": "Nothing in her exam is urgent. Plating a nonunion later gave similar strength to plating early, so there is no window to catch tonight.",
+            "requires": [
+              "transfer"
             ]
           }
         ],

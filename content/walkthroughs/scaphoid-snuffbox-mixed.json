@@ -54,6 +54,8 @@
           },
           {
             "text": "Routine wrist films, and home without a splint if they are normal",
+            "error": "Trusts a normal first film",
+            "category": "workup",
             "why": "A normal first film does not exclude a scaphoid fracture. This plan hands the decision to the test that is known to miss it.",
             "requires": [
               "xray"
@@ -61,6 +63,8 @@
           },
           {
             "text": "No film: he has no deformity and can move his wrist",
+            "error": "Judges the wrist by how it looks",
+            "category": "workup",
             "why": "Scaphoid fractures often come with little swelling and no deformity. The place that hurts matters more than how it looks.",
             "requires": [
               "analgesia"
@@ -68,9 +72,20 @@
           },
           {
             "text": "Elastic bandage and ibuprofen, and a review in 6 weeks",
+            "error": "Plans the second look too late",
+            "category": "timing",
             "why": "Pain relief is fine. Six weeks without imaging is not, because an untreated scaphoid fracture can go on to nonunion.",
             "requires": [
               "analgesia"
+            ]
+          },
+          {
+            "text": "Thumb cast for 6 weeks, with no film needed",
+            "error": "Treats before looking",
+            "category": "overtreatment",
+            "why": "Protection starts today, but so do the films: a displaced or proximal fracture needs a different plan. Six weeks in a cast is a lot for a wrist that is probably not broken.",
+            "requires": [
+              "plaster"
             ]
           }
         ],
@@ -119,6 +134,8 @@
           },
           {
             "text": "Discharge as a sprain, since dedicated scaphoid views are normal",
+            "error": "Lets a normal film rule it out",
+            "category": "undertreatment",
             "why": "This is the classic miss. The film was never able to rule it out.",
             "requires": [
               "analgesia"
@@ -126,6 +143,8 @@
           },
           {
             "text": "Percutaneous screw fixation now",
+            "error": "Operates without a confirmed fracture",
+            "category": "overtreatment",
             "why": "Most patients with this exam and a normal film have no fracture at all. Surgery needs a confirmed one.",
             "requires": [
               "operating-room",
@@ -135,9 +154,20 @@
           },
           {
             "text": "Bone scan as the first test",
+            "error": "Picks the test with more false alarms",
+            "category": "workup",
             "why": "A bone scan misses very little, but it is also positive in about 1 in 7 wrists that are not broken, involves radiation, and has to wait about 3 days.",
             "requires": [
               "ct"
+            ]
+          },
+          {
+            "text": "Repeat the same scaphoid view tomorrow",
+            "error": "Repeats the film too soon",
+            "category": "timing",
+            "why": "A line that is invisible today is unlikely to show by tomorrow. A repeat film needs 10 to 14 days, and an MRI can answer sooner.",
+            "requires": [
+              "xray"
             ]
           }
         ],
@@ -181,6 +211,8 @@
           },
           {
             "text": "Send him for the MRI this week, whatever it costs",
+            "error": "Buys the best test when a cheaper one will do",
+            "category": "workup",
             "why": "MRI is the better test, but it is not the only safe route. With most of these wrists unbroken, a paid 8-hour trip can wait for a reason.",
             "requires": [
               "transfer"
@@ -188,6 +220,8 @@
           },
           {
             "text": "Call it a sprain so he can get back to work",
+            "error": "Lets a normal film rule it out",
+            "category": "undertreatment",
             "why": "Heavy work on an unprotected scaphoid fracture is how it fails to heal, and a nonunion would cost him far more than two weeks.",
             "requires": [
               "analgesia"
@@ -195,9 +229,21 @@
           },
           {
             "text": "Plaster for 12 weeks as if it were broken, with no more films",
+            "error": "Treats a fracture nobody has found",
+            "category": "overtreatment",
             "why": "Most men with this exam and film have no fracture. Twelve weeks in plaster takes his income to treat a break he probably does not have.",
             "requires": [
               "plaster"
+            ]
+          },
+          {
+            "text": "Splint it, and film it again only if it still hurts in 6 weeks",
+            "error": "Plans the second look too late",
+            "category": "timing",
+            "why": "The splint is right, but the second look is part of the plan, not a backup. Six weeks is a long time to leave a possible fracture unanswered.",
+            "requires": [
+              "splint",
+              "xray"
             ]
           }
         ],

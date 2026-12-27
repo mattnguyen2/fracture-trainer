@@ -40,7 +40,7 @@ The presentation is built from nodes, in this order. Each fact carries its `node
 - Gate, management and hard stop questions end with one of the five approved lead-ins (`case-template.md` section 3). What just happened goes in `stem`, above it.
 - When the patient or family asks the learner for advice ("What do you advise?"), the prompt keeps its own words and carries `conversational: true`.
 - These rules block `npm test` and `check:launch`. Coverage table: `npx vitest run tests/walkthrough.test.ts --silent=false`.
-- Not converted: options. Walkthroughs still have four per question, without named distractor errors. The table counts this but does not block.
+- Every question has exactly five options of the same kind. Each wrong option carries `error` (the mistake, no full stop) and `category` (a plan category from `error-taxonomy.md`). The key carries neither. This blocks too.
 
 ## Scope guardrails
 - Stabilization only at the gate. This is not a full emergency-medicine simulator; if a basic-medicine step does not change the ortho decision or the transfer decision, cut it.

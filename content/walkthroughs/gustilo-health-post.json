@@ -65,6 +65,8 @@
           },
           {
             "text": "Dress and splint, but hold antibiotics until the hospital surgeon has seen the wound",
+            "error": "Holds the antibiotic for the surgeon",
+            "category": "timing",
             "why": "Holding the antibiotic adds at least 4 hours of delay for nothing. No pooled data show that waiting is safe, and nobody on the road can give it sooner.",
             "requires": [
               "dressing",
@@ -73,6 +75,8 @@
           },
           {
             "text": "Stitch the wound closed to stop the bleeding, then splint",
+            "error": "Closes the wound before debridement",
+            "category": "timing",
             "why": "Closing the skin seals contamination in over the fracture. Pressure already controls the bleeding, and any closure belongs after debridement in an operating room.",
             "requires": [
               "dressing",
@@ -81,9 +85,21 @@
           },
           {
             "text": "Pull the forearm straight, give oral pain relief, and send him home in a sling",
+            "error": "Treats an open fracture as a closed one",
+            "category": "undertreatment",
             "why": "Straightening the arm does not treat the real problem. A wound over the fracture is an open fracture that needs debridement in an operating room, so home in a sling is never the plan.",
             "requires": [
               "analgesia"
+            ]
+          },
+          {
+            "text": "Swab the wound, send it to the district laboratory, and start cefazolin once it reports",
+            "error": "Waits for a culture before treating",
+            "category": "workup",
+            "why": "The first dose goes in as early as feasible, and the choice for this wound is already clear. Waiting for a laboratory is time without cover.",
+            "requires": [
+              "dressing",
+              "transfer"
             ]
           }
         ],
@@ -120,6 +136,8 @@
           },
           {
             "text": "Keep him here on IV antibiotics and wait for the visiting surgeon next week",
+            "error": "Swaps debridement for antibiotics",
+            "category": "undertreatment",
             "why": "Antibiotics do not replace debridement. A week of waiting leaves the contamination on the bone that the operation exists to remove.",
             "requires": [
               "parenteral-antibiotics"
@@ -127,6 +145,8 @@
           },
           {
             "text": "Oral antibiotics at home and an orthopedic clinic visit next week",
+            "error": "Sends an open fracture home",
+            "category": "undertreatment",
             "why": "Same problem plus less cover: no debridement for a week, and nobody watching the arm.",
             "requires": [
               "analgesia"
@@ -134,9 +154,20 @@
           },
           {
             "text": "Wash the wound out here with saline to beat the 6-hour rule, then go",
+            "error": "Chases the 6-hour rule",
+            "category": "fit",
             "why": "The 6-hour rule is not supported by pooled data, and a washout at a health post is not a debridement. It adds a procedure and a delay and still needs the operating room.",
             "requires": [
               "dressing"
+            ]
+          },
+          {
+            "text": "Transfer today for an X-ray only, then home again in the splint",
+            "error": "Goes for the film and skips the operation",
+            "category": "undertreatment",
+            "why": "The film shows the bones, not the contamination. Debridement is the reason for the trip, so it has to happen while he is there.",
+            "requires": [
+              "transfer"
             ]
           }
         ],
@@ -168,6 +199,8 @@
           },
           {
             "text": "Give more oral pain relief and carry on to the hospital as planned",
+            "error": "Treats the pain, not its cause",
+            "category": "undertreatment",
             "why": "Pain is the earliest sign of compartment syndrome. Treating it as a pain problem silences the only alarm you have.",
             "requires": [
               "analgesia"
@@ -175,6 +208,8 @@
           },
           {
             "text": "Turn back to the health post, where he can be watched closely overnight",
+            "error": "Moves away from the surgeon",
+            "category": "fit",
             "why": "Nothing at the health post can release a compartment. Turning back spends hours moving away from the only treatment.",
             "requires": [
               "transfer"
@@ -182,9 +217,20 @@
           },
           {
             "text": "Wrap the splint tighter to control the swelling",
+            "error": "Adds pressure to a tight forearm",
+            "category": "fit",
             "why": "Tightening adds pressure to a compartment that may already be too tight. The constriction must come off, not on.",
             "requires": [
               "splint"
+            ]
+          },
+          {
+            "text": "Keep driving, and open the splint only if his fingers turn pale or the pulse goes",
+            "error": "Waits for a late sign",
+            "category": "timing",
+            "why": "Color and pulse can still look normal in compartment syndrome. Pain on stretch is the early warning, and he has it now.",
+            "requires": [
+              "transfer"
             ]
           }
         ],
