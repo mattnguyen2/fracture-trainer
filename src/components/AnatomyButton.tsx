@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState, type ComponentType } from "react";
 import { Icon } from "@/components/Icon";
-import { regionForPack } from "@/lib/anatomy";
-import { loadViewer } from "@/lib/anatomyOffline";
+import { regionForPack, type AnatomyRegion } from "@/lib/anatomy";
+import { loadRegion, loadViewer } from "@/lib/anatomyOffline";
 import type { AnatomyMode, AnatomyViewerProps } from "./AnatomyViewer";
 
 /**
@@ -12,7 +12,7 @@ import type { AnatomyMode, AnatomyViewerProps } from "./AnatomyViewer";
  * model load when `open` is called, never before.
  */
 function useViewer(region: string, credits: Record<string, string>) {
-  const [Viewer, setViewer] = useState<ComponentType<AnatomyViewerProps> | null>(null);
+  const [ready, setReady] = useState<{ Viewer: ComponentType<AnatomyViewerProps>; region: AnatomyRegion } | null>(null);
   const [start, setStart] = useState<AnatomyMode>("explore");
   const [state, setState] = useState<"closed" | "loading" | "open" | "failed">("closed");
   // Left screens stay mounted but hidden (cacheComponents): coming back must not reopen the viewer.
@@ -22,8 +22,9 @@ function useViewer(region: string, credits: Record<string, string>) {
     setStart(mode);
     setState("loading");
     try {
-      const m = await loadViewer();
-      setViewer(() => m.AnatomyViewer);
+      // The region too: the viewer then opens with its layout already final.
+      const [m, r] = await Promise.all([loadViewer(), loadRegion(region)]);
+      setReady({ Viewer: m.AnatomyViewer, region: r });
       setState((s) => (s === "loading" ? "open" : s)); // the learner may have left while it loaded
     } catch {
       setState((s) => (s === "loading" ? "failed" : s));
@@ -37,7 +38,7 @@ function useViewer(region: string, credits: Record<string, string>) {
           The 3D viewer could not load. It needs a connection the first time. Check yours and try again.
         </p>
       )}
-      {state === "open" && Viewer && <Viewer region={region} credits={credits} start={start} onClose={() => setState("closed")} />}
+      {state === "open" && ready && <ready.Viewer region={ready.region} credits={credits} start={start} onClose={() => setState("closed")} />}
     </>
   );
   return { open, loading: state === "loading" ? start : null, viewer };

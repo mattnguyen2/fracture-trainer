@@ -1,6 +1,6 @@
-/** A placeholder block. The pulse is CSS because it shows before the app's scripts have loaded. */
+/** A placeholder block, unseen for the first moments so a fast load never flashes it (globals.css). CSS, because it shows before the app's scripts have loaded. */
 export function Skeleton({ className }: { className: string }) {
-  return <span aria-hidden className={`block rounded-control bg-surface motion-safe:animate-pulse ${className}`} />;
+  return <span aria-hidden className={`skeleton block rounded-control bg-surface ${className}`} />;
 }
 
 /** A screen that is still reading this device's progress. `blocks`: one size class per placeholder, shaped like the screen. */

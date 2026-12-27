@@ -366,11 +366,6 @@ function ZoomableFilm({ src, alt, size, annotations, credit, tap, onTap, grade }
         <button type="button" className={btn} onClick={() => zoom.zoomBy(1 / 1.5)} aria-label="Zoom out">
           <Icon name="minus" className="mx-auto h-4 w-4" />
         </button>
-        {zoomed && (
-          <button type="button" className={btn} onClick={zoom.reset}>
-            Reset
-          </button>
-        )}
         <button
           type="button"
           className={btn}
@@ -382,6 +377,12 @@ function ZoomableFilm({ src, alt, size, annotations, credit, tap, onTap, grade }
         {annotations && annotations.length > 0 && (
           <button type="button" className={btn} aria-pressed={showPins} onClick={() => setShowPins((v) => !v)}>
             {showPins ? "Hide pins" : "Show pins"}
+          </button>
+        )}
+        {/* Last, so the others do not move when it comes and goes. */}
+        {zoomed && (
+          <button type="button" className={btn} onClick={zoom.reset}>
+            Reset
           </button>
         )}
       </div>

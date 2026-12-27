@@ -146,6 +146,24 @@ input[type="range"] {
   }
 }
 
+/* Placeholders (Skeleton.tsx) wait a moment before they show: most loads are done by then. */
+.skeleton {
+  animation: skeleton-in 200ms linear 250ms both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation:
+      skeleton-in 200ms linear 250ms both,
+      skeleton-pulse 2s ease-in-out 450ms infinite;
+  }
+}
+@keyframes skeleton-in {
+  from { opacity: 0; }
+}
+@keyframes skeleton-pulse {
+  50% { opacity: 0.5; }
+}
+
 /* Reveal cards turn over about their top edge (useReveal in motion.ts). */
 [data-flip] {
   transform-origin: 50% 0;
