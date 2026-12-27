@@ -21,7 +21,7 @@ export function Bar({ value, label, slim = false }: { value: number; label: stri
       aria-valuemax={100}
       aria-valuenow={Math.round(value * 100)}
     >
-      <BarFill value={Math.min(1, value)} />
+      <BarFill value={Math.min(1, value)} tone={slim ? "bg-ink" : "bg-correct"} />
     </div>
   );
 }
@@ -63,5 +63,5 @@ export function Flame({ lit }: { lit: boolean }) {
 }
 
 export function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-sm font-medium uppercase tracking-wider text-muted">{children}</h2>;
+  return <h2 className="text-sm font-semibold text-muted">{children}</h2>;
 }

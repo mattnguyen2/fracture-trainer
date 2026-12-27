@@ -17,7 +17,7 @@ export function ModelNotes({ region }: { region: AnatomyRegion }) {
   const unreviewed = region.structures.filter(isUnreviewed);
   const noted = region.structures.map((s) => ({ s, note: tierNote(s) })).filter((x) => x.note);
   return (
-    <section aria-label={region.title} className="rounded-xl border border-line p-3 text-sm">
+    <section aria-label={region.title} className="rounded-control border border-line p-3 text-sm">
       <h3 className="font-semibold text-ink">{region.title}</h3>
       <p className="mt-1 text-ink">
         {region.donor

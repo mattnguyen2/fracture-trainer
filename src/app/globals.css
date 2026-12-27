@@ -6,7 +6,8 @@
 }
 
 /* Palette: deep teal slate. Screens use these names only; tests/palette.test.ts checks contrast and that no other
-   colors creep in. Mint means go or correct, coral is streak, highlight and warning, danger red is wrong.
+   colors creep in. Mint (primary) means one thing: tap here to go on. At most one mint button shows at a time, and nothing else is mint.
+   Correct is sea green, danger red is wrong, coral is streak, highlight and warning, sky is a link. Selected is ink on raised.
    True black is for the film viewer alone. */
 @theme {
   --color-canvas: #0e1b1e;
@@ -18,11 +19,41 @@
   --color-primary: #4ade80;
   --color-primary-press: #86efac;
   --color-on-primary: #06281a;
+  --color-correct: #5eead4;
   --color-accent: #ff8a70;
   --color-danger: #ff6b6b;
   --color-sky: #7dd3fc;
-  --color-violet: #c4b5fd;
-  --color-gold: #fbbf24;
+}
+
+/* The only sizes there are: tests/tokens.test.ts fails on any other. */
+@theme {
+  /* Type: caption, label, body, lead, title, page title, hero number. */
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.15;
+
+  /* Corners: a tag, a control (button, input, film), a card, a sheet. Pills use rounded-full. */
+  --radius-*: initial;
+  --radius-tag: 0.375rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-sheet: 1.5rem;
+
+  /* Space with a name: the page's side margin, and the gap between sections. */
+  --spacing-gutter: 1rem;
+  --spacing-section: 1.75rem;
 }
 
 html {
@@ -76,7 +107,7 @@ label {
 /* Hover is for a mouse only: on a phone it would stick after a tap. */
 @media (hover: hover) and (pointer: fine) {
   :is(a[class*="rounded"], button:not(:disabled)):hover {
-    box-shadow: 0 0 0 1px rgb(74 222 128 / 0.45);
+    box-shadow: 0 0 0 1px var(--color-muted);
   }
   .film-frame[data-zoomed] {
     cursor: grab;
@@ -84,7 +115,7 @@ label {
 }
 
 input[type="range"] {
-  accent-color: var(--color-primary);
+  accent-color: var(--color-ink);
 }
 
 /* Tap feedback, on every card and button (values: src/lib/motionTokens.ts). Uses the scale property, so it never fights an entrance's transform on the same element. */

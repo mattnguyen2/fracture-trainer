@@ -50,8 +50,8 @@ interface Props {
 }
 
 const PRIMARY =
-  "press flex min-h-14 w-full items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
-const LABEL = "text-xs font-semibold uppercase tracking-wider text-muted";
+  "press flex min-h-14 w-full items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
+const LABEL = "text-sm font-semibold text-muted";
 
 interface Session {
   flow: WFlowState;
@@ -115,7 +115,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
   };
 
   return (
-    <main ref={topRef} className="relative flex scroll-mt-0 flex-col gap-4 px-4 pt-4 pb-6">
+    <main ref={topRef} className="relative flex scroll-mt-0 flex-col gap-4 px-gutter pt-4 pb-6">
       <div className="flex items-center justify-between gap-3 text-sm text-muted">
         <Link href="/walkthrough" className="min-h-11 py-3 underline underline-offset-2">
           Walkthroughs
@@ -184,7 +184,7 @@ function StepView(props: {
 }) {
   const { w, c, step, films, first, credits, patient } = props;
   const patientCard = patient && patient.length > 0 && (
-    <details className="rounded-2xl border border-line px-4 py-2">
+    <details className="rounded-card border border-line px-4 py-2">
       <summary className="min-h-11 cursor-pointer py-3 text-sm text-muted">Patient so far</summary>
       <FactList facts={patient} />
     </details>
@@ -203,7 +203,7 @@ function StepView(props: {
             }
           />
           <TierBanner tier={TIER_LABEL[step.tier]} line={step.tierLine} />
-          <section className="rounded-2xl border border-line bg-surface p-4">
+          <section className="rounded-card border border-line bg-surface p-4">
             <p className={LABEL}>Preceptor presentation</p>
             <p className="mt-1 text-lg leading-snug">{step.headline}</p>
             <FactList facts={step.facts} />
@@ -220,7 +220,7 @@ function StepView(props: {
                     type="button"
                     aria-expanded={open}
                     onClick={() => props.onExamine(i)}
-                    className={`press min-h-14 rounded-xl border px-4 py-3 text-left leading-snug ${
+                    className={`press min-h-14 rounded-control border px-4 py-3 text-left leading-snug ${
                       open ? "border-line bg-surface" : "border-line active:bg-raised"
                     }`}
                   >
@@ -244,7 +244,7 @@ function StepView(props: {
       return (
         <>
           {patientCard}
-          <section className="rounded-2xl border border-line bg-surface p-4">
+          <section className="rounded-card border border-line bg-surface p-4">
             <p className={LABEL}>{step.mode === "delayed-film" ? "Imaging, after transfer" : "Imaging"}</p>
             <p className="mt-1 leading-snug text-ink">{step.text}</p>
           </section>
@@ -258,7 +258,7 @@ function StepView(props: {
     case "info":
       return (
         <>
-          <section className="rounded-2xl border border-line bg-surface p-4">
+          <section className="rounded-card border border-line bg-surface p-4">
             <p className={LABEL}>{step.title}</p>
             <p className="mt-1 leading-snug text-ink">{step.text}</p>
           </section>
@@ -278,9 +278,9 @@ function StepView(props: {
             if (!o || r.manage[t] === undefined) return null;
             const ok = r.manage[t];
             return (
-              <section key={t} className={`rounded-2xl border p-4 ${ok ? "border-primary/50" : "border-danger/50"}`}>
+              <section key={t} className={`rounded-card border p-4 ${ok ? "border-correct/50" : "border-danger/50"}`}>
                 <p className={LABEL}>{t === "standard" ? "Standard clinical path" : "Rural path"}</p>
-                <p className={`mt-1 text-sm font-semibold ${ok ? "text-primary" : "text-danger"}`}>
+                <p className={`mt-1 text-sm font-semibold ${ok ? "text-correct" : "text-danger"}`}>
                   {ok ? "The path you chose" : "The path you chose was not the key"}
                 </p>
                 <p className="mt-1 leading-snug text-ink">{ok ? o.right : o.wrong}</p>
@@ -288,7 +288,7 @@ function StepView(props: {
               </section>
             );
           })}
-          <section className="rounded-2xl border border-line p-4">
+          <section className="rounded-card border border-line p-4">
             <p className={LABEL}>Follow-up</p>
             <p className="mt-1 leading-snug text-ink">{step.followUp}</p>
           </section>
@@ -315,7 +315,7 @@ function StepView(props: {
           {step.type !== "locate" && step.type !== "classify" && patientCard}
           {step.type === "manage" && tierLine && <TierBanner tier={TIER_LABEL[step.tier]} line={tierLine} />}
           {step.type === "hardStop" && (
-            <p className="rounded-xl border border-danger/50 bg-danger/15 px-4 py-2 text-sm font-semibold text-danger">
+            <p className="rounded-control border border-danger/50 bg-danger/15 px-4 py-2 text-sm font-semibold text-danger">
               Something changes.
             </p>
           )}
@@ -327,7 +327,7 @@ function StepView(props: {
             <div aria-live="polite" className="mt-1">
             <RiseIn>
               {step.type === "hardStop" && !right && (
-                <section className="rounded-2xl border border-danger/50 bg-danger/15 p-4">
+                <section className="rounded-card border border-danger/50 bg-danger/15 p-4">
                   <p className="font-semibold text-danger">{step.fail.title}</p>
                   <p className="mt-1 leading-snug text-ink">{step.fail.detail}</p>
                 </section>
@@ -341,9 +341,9 @@ function StepView(props: {
                     return (
                       <li
                         key={i}
-                        className={`rounded-xl border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-primary/50 bg-primary/15" : "border-line"}`}
+                        className={`rounded-control border px-3 py-2.5 text-sm leading-snug ${isKey ? "border-correct/50 bg-correct/15" : "border-line"}`}
                       >
-                        <p className={`flex gap-2 ${isKey ? "font-semibold text-primary" : i === props.selected ? "font-semibold text-danger" : "text-muted"}`}>
+                        <p className={`flex gap-2 ${isKey ? "font-semibold text-correct" : i === props.selected ? "font-semibold text-danger" : "text-muted"}`}>
                           <Icon name={isKey ? "check" : "x"} className="mt-0.5 h-4 w-4 stroke-3" />
                           <span>
                             <span className="sr-only">{isKey ? "Right: " : "Wrong: "}</span>
@@ -371,8 +371,8 @@ function StepView(props: {
 
 function TierBanner({ tier, line }: { tier: string; line: string }) {
   return (
-    <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-snug text-ink">
-      <span className="block text-xs font-semibold uppercase tracking-wider text-accent">{tier}</span>
+    <p className="rounded-control border border-line bg-surface px-4 py-3 text-sm leading-snug text-ink">
+      <span className="block text-sm font-semibold text-accent">{tier}</span>
       {capitalize(line.replace(/^[^:]*:\s*/, ""))}
     </p>
   );
@@ -397,14 +397,14 @@ function FactList({ facts }: { facts: Fact[] }) {
 function Claims({ claims, sources }: { claims: Claim[]; sources: FieldSource[] }) {
   if (claims.length === 0) return null;
   return (
-    <section aria-label="Evidence" className="rounded-2xl border border-line px-4 py-3">
+    <section aria-label="Evidence" className="rounded-card border border-line px-4 py-3">
       <p className={LABEL}>Evidence</p>
       <ul className="mt-2 flex flex-col gap-3 text-sm leading-snug">
         {claims.map((cl) => {
           const s = sources[cl.source];
           return (
             <li key={cl.text}>
-              <span className="mr-2 inline-block rounded-md border border-line px-1.5 text-xs font-semibold text-ink">
+              <span className="mr-2 inline-block rounded-tag border border-line px-1.5 text-xs font-semibold text-ink">
                 Grade {cl.grade}
               </span>
               <span className="text-ink">{cl.text}</span>{" "}
@@ -447,7 +447,7 @@ function Summary(props: {
     <>
       <h1 className="text-2xl font-semibold">{result.failed ? "Case stopped" : "Walkthrough complete"}</h1>
       {result.failed && hardStop?.type === "hardStop" && (
-        <section className="rounded-2xl border border-danger/50 bg-danger/15 p-4">
+        <section className="rounded-card border border-danger/50 bg-danger/15 p-4">
           <p className="font-semibold text-danger">{hardStop.fail.title}</p>
           <p className="mt-1 leading-snug text-ink">{hardStop.fail.detail}</p>
         </section>
@@ -469,22 +469,22 @@ function Summary(props: {
       <FilmViewer key={`${c.id}-summary`} films={films} initialIndex={first} credits={credits} withPins withCredits />
       {teaching && c.reveal.teachingImage && (
         <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">
-          <h3 className="text-sm font-medium uppercase tracking-wider text-muted">{c.reveal.teachingImage.label}</h3>
+          <h3 className="text-sm font-semibold text-muted">{c.reveal.teachingImage.label}</h3>
           <p className="leading-snug text-ink">{c.reveal.teachingImage.caption}</p>
           <FilmViewer key={`${c.id}-teaching`} films={[teaching]} credits={credits} withCredits />
         </section>
       )}
 
-      <section data-flip className="rounded-2xl border border-accent/60 bg-accent/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Pearl</p>
+      <section data-flip className="rounded-card border border-accent/60 bg-accent/10 p-4">
+        <p className="text-sm font-semibold text-accent">Pearl</p>
         <p className="mt-1 text-lg font-medium leading-snug">{w.summary.pearl}</p>
       </section>
 
       {contrast && <ContrastCard line={contrast} />}
 
       <section>
-        <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Science card</h3>
-        <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
+        <h3 className="text-sm font-semibold text-muted">Science card</h3>
+        <dl className="mt-2 divide-y divide-line rounded-card border border-line">
           {SCIENCE_ROWS.map((r) => (
             <div key={r.key} className="px-4 py-3">
               <dt className={LABEL}>{r.label}</dt>
@@ -496,8 +496,8 @@ function Summary(props: {
 
       {fieldAsked && w.summary.fieldNotes && (
         <section aria-label="Field notes">
-          <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Field notes</h3>
-          <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
+          <h3 className="text-sm font-semibold text-muted">Field notes</h3>
+          <dl className="mt-2 divide-y divide-line rounded-card border border-line">
             <div className="px-4 py-3">
               <dt className={LABEL}>What changes</dt>
               <dd className="mt-1 leading-snug text-ink">{w.summary.fieldNotes.changes}</dd>
@@ -507,7 +507,7 @@ function Summary(props: {
               <dd className="mt-1 leading-snug text-ink">{w.summary.fieldNotes.unchanged}</dd>
             </div>
             <div className="px-4 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-danger">Transfer trigger</dt>
+              <dt className="text-sm font-semibold text-danger">Transfer trigger</dt>
               <dd className="mt-1 leading-snug text-ink">{w.summary.fieldNotes.transferTrigger}</dd>
             </div>
           </dl>
@@ -521,7 +521,7 @@ function Summary(props: {
       </button>
       <Link
         href="/walkthrough"
-        className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+        className="press flex min-h-14 items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised"
       >
         All walkthroughs
       </Link>

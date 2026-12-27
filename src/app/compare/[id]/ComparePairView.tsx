@@ -50,7 +50,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
   };
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
       <div className="flex items-center justify-between text-sm text-muted">
         <Link href="/compare" className="min-h-11 py-3 underline underline-offset-2">
           All pairs
@@ -67,9 +67,9 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
         return (
           <section key={c.id} aria-label={POSITION[i]} className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">{POSITION[i]}</h2>
+              <h2 className="text-sm font-semibold text-muted">{POSITION[i]}</h2>
               {answered && i === answer && (
-                <span className="rounded-full border border-primary/50 px-2 py-0.5 text-xs text-primary">The answer</span>
+                <span className="rounded-full border border-correct/50 px-2 py-0.5 text-xs text-correct">The answer</span>
               )}
             </div>
             <FilmViewer
@@ -85,7 +85,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
             {answered && (
               <Link
                 href={studyHref(c.id)}
-                className="press flex min-h-11 items-center justify-center rounded-xl border border-line text-sm active:bg-raised"
+                className="press flex min-h-11 items-center justify-center rounded-control border border-line text-sm active:bg-raised"
               >
                 Study this case: {c.classificationSystem}
               </Link>
@@ -100,7 +100,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
         <div ref={resultRef} className="scroll-mt-4" aria-live="polite">
           <RiseIn>
             <div>
-              <p className={`text-lg font-semibold ${choice === answer ? "text-primary" : "text-danger"}`}>
+              <p className={`text-lg font-semibold ${choice === answer ? "text-correct" : "text-danger"}`}>
                 {choice === answer ? "Correct." : "Not quite."}
               </p>
               <p className="mt-1 text-sm text-muted">{pair.title}</p>
@@ -108,17 +108,17 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
             </div>
 
             <section aria-labelledby="discriminators">
-              <h2 id="discriminators" className="text-sm font-medium uppercase tracking-wider text-muted">
+              <h2 id="discriminators" className="text-sm font-semibold text-muted">
                 What separates them
               </h2>
               <div className="mt-2 flex flex-col gap-3">
                 {pair.discriminatingFeatures.map((f) => (
-                  <article key={f.feature} className="rounded-2xl border border-line p-4">
+                  <article key={f.feature} className="rounded-card border border-line p-4">
                     <h3 className="font-semibold">{f.feature}</h3>
                     <dl className="mt-2 flex flex-col gap-2 text-sm">
                       {[f.caseA, f.caseB].map((v, i) => (
                         <div key={i}>
-                          <dt className={`text-xs font-semibold uppercase tracking-wider ${i === answer ? "text-primary" : "text-muted"}`}>
+                          <dt className={`text-sm font-semibold ${i === answer ? "text-correct" : "text-muted"}`}>
                             {POSITION[i]}
                           </dt>
                           <dd className="mt-0.5 leading-snug text-ink">{v}</dd>
@@ -130,8 +130,8 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
               </div>
             </section>
 
-            <section className="rounded-2xl border border-accent/60 bg-accent/10 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">Pearl</p>
+            <section className="rounded-card border border-accent/60 bg-accent/10 p-4">
+              <p className="text-sm font-semibold text-accent">Pearl</p>
               <p className="mt-1 text-lg font-medium leading-snug">{pair.pearl}</p>
             </section>
 
@@ -140,7 +140,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
             {reference && (
               <Link
                 href={reference.href}
-                className="press flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
+                className="press flex min-h-12 items-center justify-center rounded-control border border-line px-3 text-center text-sm font-medium active:bg-raised"
               >
                 {reference.system} reference
               </Link>
@@ -148,7 +148,7 @@ export function ComparePairView({ pair, cases, credits, position, nextFilms, ref
             <Link
               href={position.next ? compareHref(position.next) : "/compare"}
               prefetch
-              className="press flex min-h-14 items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+              className="press flex min-h-14 items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
             >
               {position.next ? "Next pair" : "All pairs"}
             </Link>

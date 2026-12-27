@@ -7,7 +7,7 @@ import { SETTING_LABEL, type DecideMode } from "@/lib/field";
  */
 export function SettingLine({ mode, note }: { mode: DecideMode; note?: string }) {
   return (
-    <div className="flex flex-col gap-1 rounded-xl border border-line px-4 py-1 text-sm">
+    <div className="flex flex-col gap-1 rounded-control border border-line px-4 py-1 text-sm">
       <div className="flex min-h-11 items-center justify-between gap-3">
         <span className="text-muted">
           Setting <span className="font-medium text-ink">{SETTING_LABEL[mode]}</span>
@@ -24,8 +24,8 @@ export function SettingLine({ mode, note }: { mode: DecideMode; note?: string })
 /** The rural scenario, shown above a rural decide question. */
 export function RuralSetting({ setting }: { setting: string }) {
   return (
-    <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-snug text-ink">
-      <span className="block text-xs font-semibold uppercase tracking-wider text-muted">Rural setting</span>
+    <p className="rounded-control border border-line bg-surface px-4 py-3 text-sm leading-snug text-ink">
+      <span className="block text-sm font-semibold text-muted">Rural setting</span>
       {setting}
     </p>
   );

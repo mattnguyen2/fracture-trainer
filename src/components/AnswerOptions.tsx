@@ -32,7 +32,7 @@ export function AnswerOptions({ options, selected, correct, onAnswer, changeable
         const isKey = graded && id === correct;
         const isMiss = graded && chosen && !isKey;
         let style = "border-line bg-surface active:bg-raised";
-        if (isKey) style = "border-primary bg-primary/15 text-ink";
+        if (isKey) style = "border-correct bg-correct/15 text-ink";
         else if (isMiss) style = "border-danger bg-danger/15 text-ink";
         else if (graded) style = "border-line bg-surface text-muted";
         // Ungraded: neither mint nor red, which would read as a verdict.
@@ -45,16 +45,16 @@ export function AnswerOptions({ options, selected, correct, onAnswer, changeable
             disabled={answered && !changeable}
             aria-pressed={chosen}
             onClick={(e) => onAnswer(id, e.timeStamp)}
-            className={`press relative min-h-14 scroll-mb-40 rounded-xl border px-4 py-3 text-left text-base leading-snug ${style}`}
+            className={`press relative min-h-14 scroll-mb-40 rounded-control border px-4 py-3 text-left text-base leading-snug ${style}`}
           >
             {text}
             {isKey && <span className="sr-only"> (correct answer)</span>}
             {isMiss && <span className="sr-only"> (your answer, incorrect)</span>}
-            {isKey && <span data-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-xl border-2 border-primary opacity-0" />}
+            {isKey && <span data-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-control border-2 border-correct opacity-0" />}
             {(isKey || isMiss) && (
               <Badge
                 delay={isKey && !chosen ? DURATION.keyDelay : 0}
-                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-on-primary ${isKey ? "bg-primary" : "bg-danger"}`}
+                className={`absolute -right-1.5 -top-2 flex h-6 w-6 items-center justify-center rounded-full text-on-primary ${isKey ? "bg-correct" : "bg-danger"}`}
               >
                 <Icon name={isKey ? "check" : "x"} className="h-4 w-4 stroke-3" />
               </Badge>

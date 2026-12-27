@@ -126,7 +126,7 @@ export function LearnSession({ cases, credits }: Props) {
     const rc = byId.get(revealOnly.caseId)!;
     const rFilms = filmsFor(rc);
     return (
-      <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+      <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
         <div className="flex items-center justify-between text-sm text-muted">
           <Link href="/rounds?done=1" className="min-h-11 py-3 underline underline-offset-2">
             Back to Rounds summary
@@ -195,7 +195,7 @@ export function LearnSession({ cases, credits }: Props) {
   };
 
   return (
-    <main ref={topRef} className="flex flex-col gap-4 px-4 pt-4 pb-6 scroll-mt-0">
+    <main ref={topRef} className="flex flex-col gap-4 px-gutter pt-4 pb-6 scroll-mt-0">
       <div className="flex items-center justify-between text-sm text-muted">
         <Link href="/" className="min-h-11 py-3 underline underline-offset-2">
           Home
@@ -218,8 +218,8 @@ export function LearnSession({ cases, credits }: Props) {
             mode={decideMode}
             note={decideMode !== "standard" && !c.fieldVariant ? "Rural version of this case coming. Standard clinical questions for now." : undefined}
           />
-          <SharedTarget path="/learn" className="rounded-xl border border-line bg-surface p-4">
-            <p className="text-xs uppercase tracking-wider text-muted">History</p>
+          <SharedTarget path="/learn" className="rounded-control border border-line bg-surface p-4">
+            <p className="text-sm text-muted">History</p>
             <p className="mt-1 text-lg leading-snug">{c.history}</p>
           </SharedTarget>
           {canTap(films) ? (
@@ -287,7 +287,7 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
     <button
       type="button"
       onClick={onClick}
-      className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+      className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
     >
       {children}
     </button>
@@ -296,7 +296,7 @@ function PrimaryButton({ children, onClick }: { children: React.ReactNode; onCli
 
 /** Sticks to the bottom of the screen, in thumb reach, however long the content above is. */
 const BOTTOM_BAR =
-  "sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-line bg-canvas px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]";
+  "sticky bottom-0 z-10 -mx-gutter flex flex-col gap-2 border-t border-line bg-canvas px-gutter pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]";
 
 function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (confidence: Confidence) => void }) {
   return (
@@ -310,7 +310,7 @@ function ConfidenceBar({ hint, onConfidence }: { hint: string; onConfidence: (co
             key={o.value}
             type="button"
             onClick={() => onConfidence(o.value)}
-            className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised"
+            className="press min-h-14 rounded-control border border-line bg-surface px-2 font-medium active:bg-raised"
           >
             {o.label}
           </button>
@@ -334,7 +334,7 @@ function TapStep({ films, first, credits, onDone }: { films: Film[]; first: numb
       ) : (
         <div className={BOTTOM_BAR}>
           <p className="font-semibold">Tap the fracture.</p>
-          <button type="button" onClick={() => onDone()} className="press min-h-14 rounded-xl border border-line bg-surface px-2 font-medium active:bg-raised">
+          <button type="button" onClick={() => onDone()} className="press min-h-14 rounded-control border border-line bg-surface px-2 font-medium active:bg-raised">
             Skip to questions
           </button>
         </div>
@@ -417,7 +417,7 @@ function Summary({
 
   if (flow.records.length === 0) {
     return (
-      <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+      <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
         <h1 className="text-2xl font-semibold">{doneToday ? "Today\u2019s set is done" : "Nothing due today"}</h1>
         <p className="text-muted">Come back tomorrow for your reviews.</p>
         {streak > 0 && <p className="text-lg">Streak: {streak} day{streak === 1 ? "" : "s"}</p>}
@@ -446,20 +446,20 @@ function Summary({
   }
 
   return (
-    <main className="relative flex flex-col gap-5 px-4 pt-4 pb-6">
+    <main className="relative flex flex-col gap-5 px-gutter pt-4 pb-6">
       {points * 2 >= max && <Celebration />}
       <Bro reaction={BRO_SET_COMPLETE} size={96} className="mt-4" />
       <h1 className="text-2xl font-semibold">{session.review ? "Review complete" : "Set complete"}</h1>
       <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-line p-4">
-          <p className="text-xs uppercase tracking-wider text-muted">Score</p>
+        <div className="rounded-card border border-line p-4">
+          <p className="text-sm text-muted">Score</p>
           <p className="mt-1 text-3xl font-semibold">
             <CountUp value={points} />
             <span className="text-lg text-muted">/{max}</span>
           </p>
         </div>
-        <div className="rounded-2xl border border-line p-4">
-          <p className="text-xs uppercase tracking-wider text-muted">Streak</p>
+        <div className="rounded-card border border-line p-4">
+          <p className="text-sm text-muted">Streak</p>
           <p className="mt-1 text-3xl font-semibold">
             <CountUp value={streak} />
             <span className="text-lg text-muted"> day{streak === 1 ? "" : "s"}</span>
@@ -467,7 +467,7 @@ function Summary({
         </div>
       </div>
       <section>
-        <h2 className="text-sm font-medium uppercase tracking-wider text-muted">Accuracy by type</h2>
+        <h2 className="text-sm font-semibold text-muted">Accuracy by type</h2>
         <p className="mt-1 text-xs text-muted">A case counts as correct when classify and decide are both right.</p>
         <ul className="mt-3 flex flex-col gap-3">
           {[...byType.entries()].map(([type, row]) => (
@@ -487,7 +487,7 @@ function Summary({
       </section>
       <Link
         href="/"
-        className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+        className="press flex min-h-14 items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised"
       >
         Done
       </Link>

@@ -37,7 +37,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
   const first = primaryFilmIndex(c, films);
 
   return (
-    <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
       <div className="flex items-center justify-between gap-3 text-sm text-muted">
         <Link href={browseHref(c.pack)} className="min-h-11 py-3 underline underline-offset-2">
           {pack.title} cases
@@ -49,8 +49,8 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
 
       {/* The reveal's Key info card repeats the whole history, so only one of the two shows. */}
       {!(revealed && c.keyInfo?.length) && (
-        <section className="rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs uppercase tracking-wider text-muted">History</p>
+        <section className="rounded-control border border-line bg-surface p-4">
+          <p className="text-sm text-muted">History</p>
           <p className="mt-1 text-lg leading-snug">{c.history}</p>
         </section>
       )}
@@ -62,7 +62,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           {reference && (
             <Link
               href={reference.href}
-              className="press flex min-h-14 items-center justify-center rounded-2xl border border-line px-4 text-center font-medium active:bg-raised"
+              className="press flex min-h-14 items-center justify-center rounded-card border border-line px-4 text-center font-medium active:bg-raised"
             >
               {reference.system} reference: criteria, pearls, pitfalls
             </Link>
@@ -76,13 +76,13 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           <button
             type="button"
             onClick={reveal}
-            className="press min-h-14 rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
+            className="press min-h-14 rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press"
           >
             Show answers and reveal
           </button>
           <Link
             href={`/learn?review=${encodeURIComponent(c.id)}`}
-            className="press flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+            className="press flex min-h-14 items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised"
           >
             Quiz me on this case
           </Link>
@@ -95,7 +95,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
             href={studyHref(position.prev)}
             onNavigate={() => goBackTo(studyHref(position.prev!))}
             prefetch
-            className="press flex min-h-12 items-center justify-center gap-1 rounded-xl border border-line text-sm active:bg-raised"
+            className="press flex min-h-12 items-center justify-center gap-1 rounded-control border border-line text-sm active:bg-raised"
           >
             <Icon name="chevron-left" className="h-4 w-4" />
             Previous case
@@ -107,7 +107,7 @@ export function StudyCase({ c, pack, position, credits, reference }: Props) {
           <Link
             href={studyHref(position.next)}
             prefetch
-            className="press flex min-h-12 items-center justify-center gap-1 rounded-xl border border-line text-sm active:bg-raised"
+            className="press flex min-h-12 items-center justify-center gap-1 rounded-control border border-line text-sm active:bg-raised"
           >
             Next case
             <Icon name="chevron-right" className="h-4 w-4" />

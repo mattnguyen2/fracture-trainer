@@ -63,10 +63,10 @@ export function AnswerReveal({ right, children }: { right: boolean; children: Re
   const text = useRef<HTMLDivElement>(null);
   useOpening(card, text);
   return (
-    <div data-steady className="overflow-hidden rounded-2xl">
-      <div ref={card} className={`overflow-hidden rounded-2xl border bg-surface ${right ? "border-primary" : "border-danger"}`}>
+    <div data-steady className="overflow-hidden rounded-card">
+      <div ref={card} className={`overflow-hidden rounded-card border bg-surface ${right ? "border-correct" : "border-danger"}`}>
         <div ref={text} className="px-4 py-3">
-          <p className={`font-semibold ${right ? "text-primary" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
+          <p className={`font-semibold ${right ? "text-correct" : "text-danger"}`}>{right ? "Correct." : "Not quite."}</p>
           <p className="mt-1 leading-snug text-ink">{children}</p>
         </div>
       </div>
@@ -85,11 +85,11 @@ export function Badge({ children, className, delay = 0 }: Wrap & { delay?: numbe
   );
 }
 
-/** A bar's fill, `value` from 0 to 1. Square end: scaling would squash a round one. */
-export function BarFill({ value }: { value: number }) {
+/** A bar's fill, `value` from 0 to 1. Square end: scaling would squash a round one. `tone`: its color class. */
+export function BarFill({ value, tone }: { value: number; tone: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useBarFill(ref, value);
-  return <div ref={ref} className="h-full origin-left transform-[scaleX(var(--fill))] bg-primary" style={{ "--fill": value } as React.CSSProperties} />;
+  return <div ref={ref} className={`h-full origin-left transform-[scaleX(var(--fill))] ${tone}`} style={{ "--fill": value } as React.CSSProperties} />;
 }
 
 /** Where a Home card lands when it opens `path` (see departFrom in HomeScreen). */
@@ -136,7 +136,7 @@ export function CountUp({ value }: { value: number }) {
   );
 }
 
-const PIECES = ["bg-primary", "bg-ink", "bg-accent", "bg-sky"];
+const PIECES = ["bg-correct", "bg-ink", "bg-accent", "bg-sky"];
 
 /** One small toss of confetti. Put it in a relative parent. Decorative, and invisible under reduced motion. */
 export function Celebration() {
@@ -145,7 +145,7 @@ export function Celebration() {
   return (
     <div ref={ref} aria-hidden className="pointer-events-none absolute left-1/2 top-20">
       {Array.from({ length: 16 }, (_, i) => (
-        <span key={i} className={`absolute rounded-sm opacity-0 ${i % 3 === 0 ? "h-2 w-2" : "h-1.5 w-3"} ${PIECES[i % PIECES.length]}`} />
+        <span key={i} className={`absolute rounded-tag opacity-0 ${i % 3 === 0 ? "h-2 w-2" : "h-1.5 w-3"} ${PIECES[i % PIECES.length]}`} />
       ))}
     </div>
   );

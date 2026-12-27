@@ -61,7 +61,7 @@ function OpenButton({ region, credits }: Props & { region: string }) {
         type="button"
         onClick={() => open()}
         disabled={loading !== null}
-        className="press flex min-h-14 w-full items-center justify-center rounded-2xl border border-gold/60 bg-gold/10 px-4 text-lg font-medium text-gold active:bg-gold/20"
+        className="press flex min-h-14 w-full items-center justify-center rounded-card border border-line bg-surface px-4 text-lg font-medium text-ink active:bg-raised"
       >
         {loading ? "Opening\u2026" : "See it in 3D"}
       </button>
@@ -87,9 +87,9 @@ export function GameButtons({ region, credits }: Props & { region: string }) {
             type="button"
             onClick={() => open(g.id)}
             disabled={loading !== null}
-            className="press min-h-14 rounded-2xl bg-surface px-4 py-3 text-left active:bg-raised"
+            className="press min-h-14 rounded-card bg-surface px-4 py-3 text-left active:bg-raised"
           >
-            <span className="block font-medium text-gold">{loading === g.id ? "Opening\u2026" : g.label}</span>
+            <span className="block font-medium text-ink">{loading === g.id ? "Opening\u2026" : g.label}</span>
             <span className="block mt-0.5 text-sm leading-snug text-muted">{g.blurb}</span>
           </button>
         ))}
@@ -117,7 +117,7 @@ export function RegionCard({ region, credits, title, blurb, size, image }: Regio
         type="button"
         onClick={() => open()}
         disabled={loading !== null}
-        className={`press flex w-full items-center text-left active:bg-raised ${image ? "gap-5 rounded-3xl bg-surface p-5" : "min-h-16 gap-4 rounded-2xl px-5 py-3"}`}
+        className={`press flex w-full items-center text-left active:bg-raised ${image ? "gap-5 rounded-sheet bg-surface p-5" : "min-h-16 gap-4 rounded-card px-5 py-3"}`}
       >
         {/* Lighten drops the picture's dark background, so the bones stand on the card itself. */}
         {image && <Image src={image} alt="" width={780} height={860} unoptimized priority className="-my-1 h-52 w-28 shrink-0 object-cover mix-blend-lighten" />}
@@ -127,7 +127,7 @@ export function RegionCard({ region, credits, title, blurb, size, image }: Regio
             {blurb} <span className="whitespace-nowrap">{size}</span>
           </span>
         </span>
-        <Icon name="chevron-right" className="h-5 w-5 text-gold" />
+        <Icon name="chevron-right" className="h-5 w-5 text-muted" />
       </button>
       {viewer}
     </>

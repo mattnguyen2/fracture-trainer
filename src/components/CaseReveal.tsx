@@ -22,9 +22,9 @@ export const SCIENCE_ROWS: { key: keyof ScienceCard; label: string }[] = [
 ];
 
 const PRIMARY =
-  "press flex min-h-14 items-center justify-center rounded-2xl bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
+  "press flex min-h-14 items-center justify-center rounded-card bg-primary px-6 text-lg font-semibold text-on-primary active:bg-primary-press";
 
-const LABEL = "text-xs font-semibold uppercase tracking-wider text-muted";
+const LABEL = "text-sm font-semibold text-muted";
 
 /**
  * The teaching reveal (specs/case-flow.md §2.3): annotated film with its credit (credits show
@@ -81,9 +81,9 @@ export function CaseReveal({
       {!answers && !detailed && <Explanations c={c} mode={askedMode} withPrompts />}
 
       {grade && lines && (
-        <section className="rounded-2xl border border-line bg-surface p-4">
+        <section className="rounded-card border border-line bg-surface p-4">
           <h3 className={LABEL}>Your tap</h3>
-          <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${grade.hit ? "text-primary" : "text-danger"}`}>
+          <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${grade.hit ? "text-correct" : "text-danger"}`}>
             <Icon name={grade.hit ? "check" : "x"} className="h-4 w-4 stroke-3" />
             {grade.hit ? "On target" : "Off target"}
           </p>
@@ -105,7 +105,7 @@ export function CaseReveal({
 
       {teaching && c.reveal.teachingImage && (
         <section aria-label={c.reveal.teachingImage.label} className="flex flex-col gap-2">
-          <h3 className="text-sm font-medium uppercase tracking-wider text-muted">{c.reveal.teachingImage.label}</h3>
+          <h3 className="text-sm font-semibold text-muted">{c.reveal.teachingImage.label}</h3>
           <p className="leading-snug text-ink">{c.reveal.teachingImage.caption}</p>
           <FilmViewer key={`${c.id}-teaching`} films={[teaching]} credits={credits} withCredits />
         </section>
@@ -114,7 +114,7 @@ export function CaseReveal({
       {c.keyInfo?.length ? <KeyInfo history={c.history} pieces={c.keyInfo} /> : null}
 
       {c.reveal.attendingTip && (
-        <section className="rounded-2xl border border-line bg-surface p-4">
+        <section className="rounded-card border border-line bg-surface p-4">
           <h3 className={LABEL}>Attending tip</h3>
           <p className="mt-1 text-lg leading-snug">{c.reveal.attendingTip}</p>
         </section>
@@ -122,8 +122,8 @@ export function CaseReveal({
 
       {detailed && <Explanations c={c} mode={askedMode} withPrompts={!answers} />}
 
-      <section data-flip className="rounded-2xl border border-accent/60 bg-accent/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Pearl</p>
+      <section data-flip className="rounded-card border border-accent/60 bg-accent/10 p-4">
+        <p className="text-sm font-semibold text-accent">Pearl</p>
         <p className="mt-1 text-lg font-medium leading-snug">{c.reveal.pearl}</p>
       </section>
 
@@ -132,11 +132,11 @@ export function CaseReveal({
       <AnatomyButton pack={c.pack} credits={credits} />
 
       <section>
-        <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Science card</h3>
-        <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
+        <h3 className="text-sm font-semibold text-muted">Science card</h3>
+        <dl className="mt-2 divide-y divide-line rounded-card border border-line">
           {SCIENCE_ROWS.map((r) => (
             <div key={r.key} className="px-4 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</dt>
+              <dt className="text-sm font-semibold text-muted">{r.label}</dt>
               <dd className="mt-1 leading-snug text-ink">{c.reveal.scienceCard[r.key]}</dd>
             </div>
           ))}
@@ -163,8 +163,8 @@ export function CaseReveal({
 /** Mixed (paired) contrast line, labeled so it reads as its own lesson next to the pearl. */
 export function ContrastCard({ line }: { line: string }) {
   return (
-    <section aria-label="Setting contrast" className="rounded-2xl border border-line bg-surface px-4 py-3">
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted">Standard clinical vs rural</p>
+    <section aria-label="Setting contrast" className="rounded-card border border-line bg-surface px-4 py-3">
+      <p className="text-sm font-semibold text-muted">Standard clinical vs rural</p>
       <p className="mt-1 leading-snug text-ink">{line}</p>
     </section>
   );
@@ -205,12 +205,12 @@ export function KeyInfo({ history, pieces }: { history: string; pieces: string[]
   // Splitting on one capture group puts the matches at the odd indexes.
   const parts = history.split(new RegExp(`(${escaped.join("|")})`));
   return (
-    <section className="rounded-2xl border border-line bg-surface p-4">
+    <section className="rounded-card border border-line bg-surface p-4">
       <h3 className={LABEL}>Key info</h3>
       <p className="mt-1 leading-relaxed text-ink">
         {parts.map((t, i) =>
           i % 2 ? (
-            <mark key={i} className="box-decoration-clone rounded bg-accent/25 px-0.5 font-semibold text-ink">
+            <mark key={i} className="box-decoration-clone rounded-tag bg-accent/25 px-0.5 font-semibold text-ink">
               {t}
             </mark>
           ) : (
@@ -228,10 +228,10 @@ function Explanations({ c, mode, withPrompts }: { c: Case; mode: DecideMode; wit
     <ol className="flex flex-col gap-3">
       {askedQuestions(c, mode).map((q, i) => {
         return (
-          <li key={i} className="rounded-2xl border border-line p-4">
+          <li key={i} className="rounded-card border border-line p-4">
             <p className={LABEL}>{stepLabel(mode, i)}</p>
             {withPrompts && <p className="mt-1 text-sm text-muted">{q.prompt}</p>}
-            <p className="mt-2 font-semibold text-primary">{q.options[q.correctIndex]}</p>
+            <p className="mt-2 font-semibold text-correct">{q.options[q.correctIndex]}</p>
             <p className="mt-2 leading-snug text-ink">{q.explanation}</p>
             {q.distractors?.length ? <Rationale key={`${c.id}:${i}`} id={`${c.id}:${i}`} items={q.distractors} /> : null}
           </li>
@@ -286,21 +286,21 @@ function FieldNotes({ v }: { v: FieldVariant }) {
   const cite = v.sources[n.evidenceSource];
   return (
     <section aria-label="Field notes">
-      <h3 className="text-sm font-medium uppercase tracking-wider text-muted">Field notes</h3>
-      <dl className="mt-2 divide-y divide-line rounded-2xl border border-line">
+      <h3 className="text-sm font-semibold text-muted">Field notes</h3>
+      <dl className="mt-2 divide-y divide-line rounded-card border border-line">
         <div className="px-4 py-3">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">Setting</dt>
+          <dt className="text-sm font-semibold text-muted">Setting</dt>
           <dd className="mt-1 leading-snug text-ink">{v.setting}</dd>
         </div>
         {FIELD_ROWS.slice(0, 2).map((r) => (
           <div key={r.key} className="px-4 py-3">
-            <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</dt>
+            <dt className="text-sm font-semibold text-muted">{r.label}</dt>
             <dd className="mt-1 leading-snug text-ink">{n[r.key]}</dd>
           </div>
         ))}
         <div className="px-4 py-3">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Evidence <span className="normal-case tracking-normal text-muted">· grade {v.evidenceGrade}</span>
+          <dt className="text-sm font-semibold text-muted">
+            Evidence <span className="normal-case text-muted">· grade {v.evidenceGrade}</span>
           </dt>
           <dd className="mt-1 leading-snug text-ink">
             {n.evidence}{" "}
@@ -312,7 +312,7 @@ function FieldNotes({ v }: { v: FieldVariant }) {
           </dd>
         </div>
         <div className="px-4 py-3">
-          <dt className="text-xs font-semibold uppercase tracking-wider text-danger">{FIELD_ROWS[2].label}</dt>
+          <dt className="text-sm font-semibold text-danger">{FIELD_ROWS[2].label}</dt>
           <dd className="mt-1 leading-snug text-ink">{n.transferTrigger}</dd>
         </div>
       </dl>

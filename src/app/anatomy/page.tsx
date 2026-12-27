@@ -23,7 +23,7 @@ export default function AnatomyHub() {
   };
   const games = regionOf(HUB.games.region);
   return (
-    <main className="flex flex-col gap-8 px-4 pt-4 pb-8">
+    <main className="flex flex-col gap-8 px-gutter pt-4 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
@@ -45,7 +45,7 @@ export default function AnatomyHub() {
       {HUB.groups.map((g) => (
         <section key={g.title} aria-label={g.title} className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold">{g.title}</h2>
-          <div className="rounded-3xl bg-surface/50 py-1">{g.regions.map((h) => card(h))}</div>
+          <div className="rounded-sheet bg-surface/50 py-1">{g.regions.map((h) => card(h))}</div>
         </section>
       ))}
       <Link href="/attribution#models" className="min-h-11 py-3 text-sm text-sky underline underline-offset-2">

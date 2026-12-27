@@ -1,12 +1,12 @@
 /** A placeholder block. The pulse is CSS because it shows before the app's scripts have loaded. */
 export function Skeleton({ className }: { className: string }) {
-  return <span aria-hidden className={`block rounded-xl bg-surface motion-safe:animate-pulse ${className}`} />;
+  return <span aria-hidden className={`block rounded-control bg-surface motion-safe:animate-pulse ${className}`} />;
 }
 
 /** A screen that is still reading this device's progress. `blocks`: one size class per placeholder, shaped like the screen. */
 export function PageSkeleton({ label, blocks }: { label: string; blocks: string[] }) {
   return (
-    <main className="flex flex-col gap-4 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-4 px-gutter pt-4 pb-6">
       <p role="status" className="sr-only">
         {label}
       </p>

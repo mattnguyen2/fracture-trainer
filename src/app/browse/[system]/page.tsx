@@ -31,7 +31,7 @@ const SECTIONS = [
   { id: "sources", label: "Sources" },
 ];
 
-const H2 = "scroll-mt-4 text-sm font-medium uppercase tracking-wider text-muted";
+const H2 = "scroll-mt-4 text-sm font-semibold text-muted";
 
 /** Browse reference page (spec §5): overview, key facts, criteria, discriminators, pearls, pitfalls, examples, sources. */
 export default async function ReferencePage({ params }: PageProps<"/browse/[system]">) {
@@ -49,18 +49,18 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
   const [, ...cols] = r.criteriaTable.columns; // first column is the row name
 
   return (
-    <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-section px-gutter pt-4 pb-6">
       <Link href="/browse" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         All references and cases
       </Link>
 
       <header>
-        <p className="text-sm font-medium uppercase tracking-widest text-primary">Reference</p>
+        <p className="text-sm font-semibold text-muted">Reference</p>
         <h1 className="mt-1 text-2xl font-semibold leading-tight">{r.title}</h1>
         <p className="mt-3 leading-relaxed text-ink">{r.overview}</p>
       </header>
 
-      <nav aria-label="On this page" className="-mx-4 flex gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1">
+      <nav aria-label="On this page" className="-mx-gutter flex gap-2 overflow-x-auto overscroll-x-contain px-gutter pb-1">
         {SECTIONS.map((s) => (
           <a
             key={s.id}
@@ -78,10 +78,10 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
         <h2 id="key-facts" className={H2}>
           Key facts
         </h2>
-        <dl className="mt-3 divide-y divide-line rounded-2xl border border-line">
+        <dl className="mt-3 divide-y divide-line rounded-card border border-line">
           {Object.entries(r.keyFacts).map(([k, v]) => (
             <div key={k} className="px-4 py-3">
-              <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{humanizeKey(k)}</dt>
+              <dt className="text-sm font-semibold text-muted">{humanizeKey(k)}</dt>
               <dd className="mt-1 leading-snug text-ink">
                 {Array.isArray(v) ? (
                   <ul className="list-disc space-y-1 pl-5">
@@ -105,12 +105,12 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
         <p className="mt-1 text-xs text-muted">One card per class. Numbers cite the sources at the bottom.</p>
         <div className="mt-3 flex flex-col gap-3">
           {r.criteriaTable.rows.map((row) => (
-            <article key={row.classification} className="rounded-2xl border border-line p-4">
-              <h3 className="text-lg font-semibold text-primary">{row.classification}</h3>
+            <article key={row.classification} className="rounded-card border border-line p-4">
+              <h3 className="text-lg font-semibold text-ink">{row.classification}</h3>
               <dl className="mt-2 flex flex-col gap-2">
                 {cols.map((c) => (
                   <div key={c.key}>
-                    <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{c.label}</dt>
+                    <dt className="text-sm font-semibold text-muted">{c.label}</dt>
                     <dd className="mt-0.5 leading-snug text-ink">{row[c.key] as string}</dd>
                   </div>
                 ))}
@@ -133,8 +133,8 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
 
       <ListSection id="tell-apart" title="Tell them apart on the film" items={r.discriminators} />
 
-      <section aria-labelledby="pearls" className="rounded-2xl border border-accent/60 bg-accent/10 p-4">
-        <h2 id="pearls" className="scroll-mt-4 text-xs font-semibold uppercase tracking-wider text-accent">
+      <section aria-labelledby="pearls" className="rounded-card border border-accent/60 bg-accent/10 p-4">
+        <h2 id="pearls" className="scroll-mt-4 text-sm font-semibold text-accent">
           Pearls
         </h2>
         <ul className="mt-2 flex flex-col gap-2">
@@ -160,13 +160,13 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
             <li key={e.id}>
               <Link
                 href={studyHref(e.id)}
-                className="press flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2 active:bg-raised"
+                className="press flex min-h-14 items-center justify-between gap-3 rounded-card border border-line px-4 py-2 active:bg-raised"
               >
                 <span>
                   <span className="font-medium">{e.classification}</span>
                   <span className="block text-sm text-muted">Case {e.position}: film, answers, science card</span>
                 </span>
-                <Icon name="chevron-right" className="h-5 w-5 text-primary" />
+                <Icon name="chevron-right" className="h-5 w-5 text-muted" />
               </Link>
             </li>
           ))}
@@ -174,7 +174,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
         <div className="mt-3 flex flex-col gap-2">
           <Link
             href={`/browse?pack=${r.pack}`}
-            className="press flex min-h-12 items-center justify-center rounded-xl border border-line text-sm font-medium active:bg-raised"
+            className="press flex min-h-12 items-center justify-center rounded-control border border-line text-sm font-medium active:bg-raised"
           >
             All cases in this pack
           </Link>
@@ -182,7 +182,7 @@ export default async function ReferencePage({ params }: PageProps<"/browse/[syst
             <Link
               key={p.id}
               href={compareHref(p.id)}
-              className="press flex min-h-12 items-center justify-center rounded-xl border border-line px-3 text-center text-sm font-medium active:bg-raised"
+              className="press flex min-h-12 items-center justify-center rounded-control border border-line px-3 text-center text-sm font-medium active:bg-raised"
             >
               Compare: {p.title}
             </Link>

@@ -112,7 +112,7 @@ export function useSharedArrival(scope: Scope, path: string) {
 function openSurface(from: DOMRect, column: DOMRect): Undo {
   const ghost = document.createElement("div");
   ghost.setAttribute("aria-hidden", "true");
-  ghost.className = "pointer-events-none fixed top-0 -z-10 origin-top-left rounded-2xl bg-raised";
+  ghost.className = "pointer-events-none fixed top-0 -z-10 origin-top-left rounded-card bg-raised";
   Object.assign(ghost.style, { left: `${column.left}px`, width: `${column.width}px`, height: `${window.innerHeight}px` });
   document.body.append(ghost);
   const start = `translate(${from.left - column.left}px, ${from.top}px) scale(${from.width / column.width}, ${from.height / window.innerHeight})`;

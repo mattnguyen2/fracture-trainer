@@ -354,7 +354,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
 
         {status === "no-webgl" && region && (
           <figure className="px-5 pt-4">
-            <Image src={region.fallbackImage.src} alt={region.fallbackImage.alt} width={780} height={860} unoptimized className="w-full rounded-2xl" />
+            <Image src={region.fallbackImage.src} alt={region.fallbackImage.alt} width={780} height={860} unoptimized className="w-full rounded-card" />
             <figcaption className="mt-2 text-sm text-muted">
               This browser cannot show 3D, so here is a still picture and the list.
             </figcaption>
@@ -446,7 +446,7 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
             <div aria-live="polite" className="flex flex-col gap-3">
               {q.done ? (
                 <>
-                  <p className={`font-semibold ${q.done === "right" ? "text-primary" : "text-ink"}`}>
+                  <p className={`font-semibold ${q.done === "right" ? "text-correct" : "text-ink"}`}>
                     {q.done === "right" ? "Found it." : "Here it is, in blue."}
                   </p>
                   <SlideUp key={q.target.id}>
@@ -488,9 +488,9 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                     type="button"
                     disabled={q.done !== null}
                     onClick={() => setQ({ ...q, picked: o.id, done: o.id === q.target.id ? "right" : "shown" })}
-                    className={`press min-h-12 rounded-2xl px-5 py-2 text-left font-medium ${
+                    className={`press min-h-12 rounded-card px-5 py-2 text-left font-medium ${
                       right
-                        ? "bg-primary/15 text-primary"
+                        ? "bg-correct/15 text-correct"
                         : wrong
                           ? "bg-danger/15 text-danger"
                           : "bg-surface text-ink"

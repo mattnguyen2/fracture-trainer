@@ -21,7 +21,7 @@ export function Dashboard({ cases, packs }: Props) {
   const s = useSummary(cases, packs);
 
   return (
-    <main className="flex flex-col gap-7 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-section px-gutter pt-4 pb-6">
       <TopBar>
         <Link href="/" className="min-h-11 py-3 text-sm text-muted underline underline-offset-2">
           Home
@@ -35,10 +35,10 @@ export function Dashboard({ cases, packs }: Props) {
             Loading your progress
           </p>
           {[0, 1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-[90px] rounded-2xl" />
+            <Skeleton key={i} className="h-[90px] rounded-card" />
           ))}
-          <Skeleton className="col-span-2 mt-4 h-[134px] rounded-2xl" />
-          <Skeleton className="col-span-2 mt-4 h-[600px] rounded-2xl" />
+          <Skeleton className="col-span-2 mt-4 h-[134px] rounded-card" />
+          <Skeleton className="col-span-2 mt-4 h-[600px] rounded-card" />
         </div>
       ) : (
         <RiseIn className="flex flex-col gap-7">
@@ -113,7 +113,7 @@ export function Dashboard({ cases, packs }: Props) {
       )}
       <Link
         href="/settings"
-        className="press flex min-h-14 items-center justify-between rounded-2xl border border-line px-4 text-ink active:bg-raised"
+        className="press flex min-h-14 items-center justify-between rounded-card border border-line px-4 text-ink active:bg-raised"
       >
         <span>
           Settings <span className="block text-sm text-muted">Export or import your progress</span>
@@ -126,8 +126,8 @@ export function Dashboard({ cases, packs }: Props) {
 
 function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-line p-4">
-      <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
+    <div className="rounded-card border border-line p-4">
+      <p className="text-sm text-muted">{label}</p>
       <div className="mt-1 text-3xl font-semibold tabular-nums">{children}</div>
     </div>
   );
@@ -155,7 +155,7 @@ function Targeting({ s }: { s: Summary }) {
     );
   }
   return (
-    <section className="rounded-2xl border border-line bg-surface p-4">
+    <section className="rounded-card border border-line bg-surface p-4">
       <SectionTitle>Weakness targeting</SectionTitle>
       <p className="mt-2 text-ink">{body}</p>
     </section>
@@ -172,9 +172,9 @@ function ErrorPatterns({ s }: { s: Summary }) {
         not sorted this way yet and do not count.
       </p>
       {s.errors.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">No mistakes to rank yet.</p>
+        <p className="mt-3 rounded-card border border-dashed border-line p-4 text-muted">No mistakes to rank yet.</p>
       ) : (
-        <ol className="mt-3 divide-y divide-line rounded-2xl border border-line">
+        <ol className="mt-3 divide-y divide-line rounded-card border border-line">
           {s.errors.map((e, i) => (
             <li key={e.category} className="flex gap-3 px-4 py-3">
               <span className="tabular-nums text-muted">{i + 1}.</span>
@@ -209,7 +209,7 @@ function FieldAccuracy({ s }: { s: Summary }) {
         rural version so far.
       </p>
       {f.attempts === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">
+        <p className="mt-3 rounded-card border border-dashed border-line p-4 text-muted">
           No rural attempts yet. Choose Rural or Mixed in Settings.
         </p>
       ) : (
@@ -250,7 +250,7 @@ function DangerZone({ s }: { s: Summary }) {
         Cases you classified wrong while fairly sure or certain. The idea comes back soonest, on a different film when there is one. Tap a case to review it now.
       </p>
       {s.dangerZone.length === 0 ? (
-        <p className="mt-3 rounded-2xl border border-dashed border-line p-4 text-muted">
+        <p className="mt-3 rounded-card border border-dashed border-line p-4 text-muted">
           None right now.
         </p>
       ) : (
@@ -260,7 +260,7 @@ function DangerZone({ s }: { s: Summary }) {
               <li key={d.caseId}>
                 <Link
                   href={reviewHref([d.caseId])}
-                  className="press flex min-h-16 items-center justify-between gap-3 rounded-2xl border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
+                  className="press flex min-h-16 items-center justify-between gap-3 rounded-card border border-danger/50 bg-danger/15 px-4 py-3 active:bg-danger/25"
                 >
                   <span className="min-w-0">
                     <span className="block font-medium">{d.packTitle}</span>
@@ -275,7 +275,7 @@ function DangerZone({ s }: { s: Summary }) {
           {s.dangerZone.length > 1 && (
             <Link
               href={reviewHref(s.dangerZone.map((d) => d.caseId))}
-              className="press mt-3 flex min-h-14 items-center justify-center rounded-2xl border border-line text-lg font-medium active:bg-raised"
+              className="press mt-3 flex min-h-14 items-center justify-center rounded-card border border-line text-lg font-medium active:bg-raised"
             >
               Review all {s.dangerZone.length}
             </Link>

@@ -17,12 +17,12 @@ interface Props {
   packs: PackSummary[];
 }
 
-const MODES: { name: string; blurb: string; href: string; tint: string }[] = [
-  { name: "Walkthrough", blurb: "One patient from first look to outcome, setting by setting", href: "/walkthrough", tint: "text-primary" },
-  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds", tint: "text-accent" },
-  { name: "Browse", blurb: "Classification references and every case", href: "/browse", tint: "text-sky" },
-  { name: "Compare", blurb: "Two films, one question", href: "/compare", tint: "text-violet" },
-  { name: "3D Identifier", blurb: "The skeleton and its regions in 3D, bone by bone", href: "/anatomy", tint: "text-gold" },
+const MODES: { name: string; blurb: string; href: string }[] = [
+  { name: "Walkthrough", blurb: "One patient from first look to outcome, setting by setting", href: "/walkthrough" },
+  { name: "Rounds", blurb: "10 cases, quick fire, scored at the end", href: "/rounds" },
+  { name: "Browse", blurb: "Classification references and every case", href: "/browse" },
+  { name: "Compare", blurb: "Two films, one question", href: "/compare" },
+  { name: "3D Identifier", blurb: "The skeleton and its regions in 3D, bone by bone", href: "/anatomy" },
 ];
 
 /** Home screen (specs/case-flow.md §6). Static shell; progress fills in after mount. */
@@ -35,10 +35,10 @@ export function HomeScreen({ cases, packs }: Props) {
   const labelOf = (type: string) => s?.byType.find((r) => r.fractureType === type)?.label ?? type;
 
   return (
-    <main ref={mainRef} className="flex flex-1 flex-col gap-5 px-4 pt-4 pb-4">
+    <main ref={mainRef} className="flex flex-1 flex-col gap-5 px-gutter pt-4 pb-6">
       <header>
         <TopBar>
-          <h1 className="whitespace-nowrap text-[1.3125rem] font-bold uppercase leading-none tracking-widest text-primary">{APP_NAME}</h1>
+          <h1 className="whitespace-nowrap text-xl font-bold text-ink">{APP_NAME}</h1>
         </TopBar>
       </header>
 
@@ -52,11 +52,11 @@ export function HomeScreen({ cases, packs }: Props) {
                 <Link
                   href={m.href}
                   onClick={(e) => departFrom(e.currentTarget, m.href)}
-                  className="press block h-full rounded-2xl border border-line bg-surface px-3 py-2.5 text-muted active:bg-raised"
+                  className="press block h-full rounded-card border border-line bg-surface px-3 py-2.5 text-muted active:bg-raised"
                 >
                   <span className="flex items-center justify-between gap-2">
                     <span data-shared-title className="block w-fit font-medium text-ink">{m.name}</span>
-                    <Icon name="chevron-right" className={`h-5 w-5 ${m.tint}`} />
+                    <Icon name="chevron-right" className="h-5 w-5 text-muted" />
                   </span>
                   <span className="mt-0.5 block text-sm leading-snug">{m.blurb}</span>
                 </Link>
@@ -98,9 +98,9 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
     }
   }
   return (
-    <section className="rounded-2xl border border-line bg-surface p-4">
+    <section className="rounded-card border border-line bg-surface p-4">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted">Today</p>
+        <p className="text-sm font-semibold text-muted">Today</p>
         <StreakPill s={s} />
       </div>
       <p className="mt-1 text-xl font-semibold" aria-live="polite">
@@ -112,7 +112,7 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
       <Link
         href="/learn"
         onClick={(e) => departFrom(e.currentTarget.closest("section")!, "/learn")}
-        className={`press mt-3 flex min-h-14 items-center justify-center rounded-2xl px-6 text-lg font-semibold ${
+        className={`press mt-3 flex min-h-14 items-center justify-center rounded-card px-6 text-lg font-semibold ${
           t?.done
             ? "border border-line text-ink active:bg-raised"
             : "bg-primary text-on-primary active:bg-primary-press"

@@ -46,7 +46,7 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
   }, []);
 
   return (
-    <main className="flex flex-col gap-5 px-4 pt-4 pb-6">
+    <main className="flex flex-col gap-5 px-gutter pt-4 pb-6">
       <Link href="/" className="min-h-11 self-start py-3 text-sm text-muted underline underline-offset-2">
         Home
       </Link>
@@ -65,16 +65,16 @@ export function WalkthroughList({ cards }: { cards: WalkthroughCard[] }) {
           const p = done[c.id];
           return (
             <li key={c.id}>
-              <Link href={c.href} prefetch className="press flex min-h-20 flex-col gap-1 rounded-2xl border border-line px-4 py-3 active:bg-raised">
+              <Link href={c.href} prefetch className="press flex min-h-20 flex-col gap-1 rounded-card border border-line px-4 py-3 active:bg-raised">
                 <span className="flex items-center justify-between gap-3">
                   <span className="text-lg font-medium leading-snug">{c.title}</span>
-                  <Icon name="chevron-right" className="h-5 w-5 text-primary" />
+                  <Icon name="chevron-right" className="h-5 w-5 text-muted" />
                 </span>
                 <span className="text-sm text-muted">
                   {c.tier} · {DENSITY[c.density]} · {trackNote(c.tracks, mode)}
                 </span>
                 {p && (
-                  <span className={`text-sm ${p.lastCorrect ? "text-primary" : "text-danger"}`}>
+                  <span className={`text-sm ${p.lastCorrect ? "text-correct" : "text-danger"}`}>
                     Last time: {p.lastCorrect ? "all calls right" : "review due"} · {p.attempts} attempt{p.attempts === 1 ? "" : "s"}
                   </span>
                 )}

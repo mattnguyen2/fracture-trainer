@@ -82,7 +82,7 @@ export function MenuProvider({ children }: { children: React.ReactNode }) {
         className="drawer-panel fixed inset-y-0 left-0 z-[60] w-72 max-w-[85vw] overflow-y-auto overscroll-contain border-r border-line bg-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
       >
         <div className="flex flex-col gap-2 px-2 pt-2 pb-4">
-          <button type="button" onClick={close} aria-label="Close menu" className="press flex h-11 w-11 items-center justify-center rounded-xl text-ink active:bg-raised">
+          <button type="button" onClick={close} aria-label="Close menu" className="press flex h-11 w-11 items-center justify-center rounded-control text-ink active:bg-raised">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -100,9 +100,9 @@ export function MenuProvider({ children }: { children: React.ReactNode }) {
                         close();
                       }}
                       aria-current={here ? "page" : undefined}
-                      className={`press relative flex min-h-12 items-center rounded-xl px-3 text-lg font-medium active:bg-raised ${
-                        here ? `bg-raised ${l.gold ? "text-gold" : "text-primary"}` : "text-ink"
-                      } ${l.gold ? "before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:bg-gold" : ""}`}
+                      className={`press relative flex min-h-12 items-center rounded-control px-3 text-lg font-medium active:bg-raised ${
+                        here ? "bg-raised text-ink" : "text-muted"
+                      }`}
                     >
                       {l.label}
                     </Link>
@@ -130,7 +130,7 @@ export function TopBar({ children }: { children?: React.ReactNode }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={DRAWER_ID}
-        className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink active:bg-raised"
+        className="press flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-ink active:bg-raised"
       >
         <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
           <path d="M4 6h16M4 12h16M4 18h16" />
