@@ -22,7 +22,18 @@ export function daysBetween(a: string, b: string): number {
   return Math.round((toUtcMs(b) - toUtcMs(a)) / DAY_MS);
 }
 
-/** The user's local calendar day for a given instant. Call only from event handlers or effects. */
+const EASTERN = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+
+/**
+ * The app's day for a given instant: the date in New York, wherever the user is, so the daily set, reviews
+ * and streak turn over at midnight Eastern for everyone. Call only from event handlers or effects.
+ */
+export function easternDay(d: Date): string {
+  const part = Object.fromEntries(EASTERN.formatToParts(d).map((p) => [p.type, p.value]));
+  return `${part.year}-${part.month}-${part.day}`;
+}
+
+/** The date on the user's own clock, for naming files only. The app's day is easternDay. */
 export function localDay(d: Date): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");

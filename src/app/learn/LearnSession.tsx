@@ -11,7 +11,7 @@ import { Bar } from "@/components/ProgressParts";
 import { RuralSetting, SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
 import { ViewCase } from "@/components/ViewCase";
-import { localDay } from "@/lib/dates";
+import { easternDay } from "@/lib/dates";
 import { parseReviewIds } from "@/lib/dashboard";
 import {
   answerKey,
@@ -28,7 +28,7 @@ import { recordErrors } from "@/lib/errors";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, type Film } from "@/lib/films";
 import { CLASSIFY, confidenceNote, flowProgress, flowReducer, initFlow, isSettled, saveReveal, type FlowAction, type FlowState } from "@/lib/learnFlow";
-import { buildDailySet, currentStreak } from "@/lib/scheduler";
+import { buildDailySet, currentStreak, isDoneToday } from "@/lib/scheduler";
 import { Bro } from "@/components/Bro";
 import {
   BRO_DONE_TODAY,
@@ -93,19 +93,19 @@ export function LearnSession({ cases, credits }: Props) {
   // Today, stored progress and option shuffles are browser-only values: read them after mount, before the
   // screen is painted, so a navigation never shows the skeleton or the case this screen was left on.
   useLayoutEffect(() => {
-    const today = localDay(new Date());
+    const today = easternDay(new Date());
     const progress = readProgress();
     const revealReq = parseRevealRequest(window.location.search, new Set(byId.keys()));
     // Always set (null included): with cacheComponents a hidden route keeps its state and
     // re-runs this effect when shown again, possibly under a different query string.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage, the query string, the local date and Math.random exist only in the browser; reading them after hydration avoids a server/client mismatch
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage, the query string, the date and Math.random exist only in the browser; reading them after hydration avoids a server/client mismatch
     setRevealOnly(revealReq);
     if (revealReq) return;
     const reviewIds = parseReviewIds(window.location.search, new Set(byId.keys()));
     const review = reviewIds.length > 0;
     const ids = review ? reviewIds : buildDailySet(cases, progress, today);
     // A daily set is one set: once it is completed today, offer more practice instead of starting another.
-    const doneToday = !review && progress.streak.lastDay === today;
+    const doneToday = !review && isDoneToday(progress.streak, today);
     setSession({
       today,
       progress,
@@ -474,7 +474,7 @@ function Summary({
       <main className="flex flex-col gap-4 px-gutter pt-4 lg:pt-8 pb-6">
         <Bro reaction={doneToday ? BRO_DONE_TODAY : BRO_REST_DAY} size={96} className="mt-4" />
         <h1 className="text-2xl font-semibold">{doneToday ? "Today\u2019s set is done" : "Nothing due today"}</h1>
-        <p className="text-muted">Come back tomorrow for your reviews.</p>
+        <p className="text-muted">New set at midnight Eastern.</p>
         {streak > 0 && <p className="text-lg">Streak: {streak} day{streak === 1 ? "" : "s"}</p>}
         {extra.length > 0 && (
           <PrimaryButton onClick={onPracticeMore}>

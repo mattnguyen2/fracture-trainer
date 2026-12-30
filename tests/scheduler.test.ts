@@ -3,6 +3,7 @@ import {
   buildDailySet,
   planDailySet,
   currentStreak,
+  isDoneToday,
   nextLadderInterval,
   recordAttempt,
   scheduleCase,
@@ -326,5 +327,15 @@ describe("streak", () => {
     expect(currentStreak(s, "2026-12-18")).toBe(4);
     expect(currentStreak(s, "2026-12-19")).toBe(0);
     expect(currentStreak({ count: 0, lastDay: null }, TODAY)).toBe(0);
+  });
+
+  it("keeps a streak saved on a device date one day ahead of Eastern, without counting it twice", () => {
+    const s = { count: 4, lastDay: "2026-12-30" };
+    expect(currentStreak(s, "2026-12-29")).toBe(4);
+    expect(isDoneToday(s, "2026-12-29")).toBe(true);
+    expect(updateStreak(s, "2026-12-29")).toBe(s);
+    expect(updateStreak(s, "2026-12-31").count).toBe(5);
+    // Further ahead is a wrong clock, not a time zone.
+    expect(currentStreak({ count: 4, lastDay: "2027-01-05" }, "2026-12-29")).toBe(0);
   });
 });

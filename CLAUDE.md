@@ -12,14 +12,15 @@ then gets an annotated reveal with a science card (mechanism, stability,
 blood supply, healing, miss risk) and a one-line pearl. Daily set of 5,
 spaced repetition, weakness targeting, streaks.
 
-Owner/builder: Mathew Nguyen (solo build, pre-med-school; matriculates
-Jul/Aug 2027). Content/research partner: Muse (chat). You (Claude Code)
+Owner/builder: Mathew Nguyen (solo build, medical student).
+Content/research partner: Muse (chat). You (Claude Code)
 are the builder: code, tests, commits. Mathew makes product decisions.
 
 ## Non-negotiable rules
 1. EDUCATIONAL ONLY. Every screen/footer carries: "Educational tool built
    by a medical student. Not for clinical use. Cases from public sources,
    cited." Never add diagnosis/treatment features for real patients.
+   Exception for reels: it goes in the post caption only, not in the video.
 2. NO patient data, ever. No PHI, no accounts in v1, no tracking beyond
    aggregate, privacy-respecting analytics.
 3. FREE and non-commercial. No ads, no paywall, no in-app purchases.

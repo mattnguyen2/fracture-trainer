@@ -223,13 +223,16 @@ passed by remembering the picture. Stored per concept in `concepts` (§7):
   Never serve the same case twice in one day.
 - Each case (and walkthrough) still stores its own interval and due date.
   The daily set does not read them.
-- Order changes daily: the pack is shuffled with the local date as the
+- Order changes daily: the pack is shuffled with the Eastern date as the
   seed. That order decides new cases and ties between reviews due on the
   same date. Same day and same progress always give the same set, so Home
   and Learn agree.
 - A case is saved when its reveal opens, so closing the app there loses
   nothing.
-- Streak: consecutive calendar days with a completed daily set. The set is
+- The day is the date in New York for every user, wherever they are. The
+  daily set, reviews and streak turn over at midnight Eastern, daylight
+  saving included. A set counts for the Eastern day it was opened on.
+- Streak: consecutive Eastern days with a completed daily set. The set is
   complete when its last case is answered (its reveal opens).
 All scheduler logic pure functions + Vitest tests (no Date.now inside;
 inject today).

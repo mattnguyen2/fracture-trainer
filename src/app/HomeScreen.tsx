@@ -77,7 +77,7 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
       cta = t.caseIds.length > 0 ? `Practice ${t.caseIds.length} more` : "See today\u2019s set";
     } else if (t.caseIds.length === 0) {
       status = "Nothing due today";
-      detail = "You have done every case today. Try Rounds, or come back tomorrow.";
+      detail = "You have done every case today. Try Rounds, or come back after midnight Eastern.";
     } else {
       status = `${t.caseIds.length} case${t.caseIds.length === 1 ? "" : "s"} ready`;
       const parts = [];
@@ -96,7 +96,7 @@ function TodayCard({ s, labelOf }: { s: Summary | null; labelOf: (type: string) 
   }
   return (
     <section className="relative flex flex-col rounded-sheet bg-surface p-5 lg:col-span-2 lg:row-span-2 lg:p-8">
-      <div className="flex min-h-9 items-center justify-between gap-3">
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <h2 className="text-sm font-semibold text-muted">Today</h2>
         <StreakPill s={s} />
       </div>
@@ -162,7 +162,7 @@ function StreakCard({ s }: { s: Summary | null }) {
       ) : (
         <Skeleton className="mt-2 h-9 w-24 bg-raised" />
       )}
-      <p className="mt-1 text-sm text-muted">{s && (s.streak === 0 ? "Finish today\u2019s set to start one." : s.today.done ? "Safe for today." : "Finish today\u2019s set to keep it.")}</p>
+      <p className="mt-1 text-sm text-muted">{s && (s.streak === 0 ? "Finish today\u2019s set to start one." : s.today.done ? "Safe for today." : "Finish today\u2019s set by midnight Eastern to keep it.")}</p>
     </section>
   );
 }

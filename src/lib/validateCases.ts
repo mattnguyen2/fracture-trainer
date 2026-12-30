@@ -173,7 +173,8 @@ function packRuleErrors(name: string, cases: Case[], attrById: Map<string, Attri
       errors.push(`${where}: a normal case cannot have a target pin, because a tap on it would score as a fracture`);
     }
     // Rule 9: checks the record, not whether the reading is right. A missing row is reported per case above.
-    if (mixed || cases.length > 3) {
+    // Mixed packs only: a fracture-only pack of any size ships with its films still marked TBD (DECISIONS.md 2026-12-27).
+    if (mixed) {
       for (const id of shippedAttributionIds([c])) {
         const row = attrById.get(id);
         if (!row) continue;

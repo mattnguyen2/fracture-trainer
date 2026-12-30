@@ -5,7 +5,7 @@
 import { conceptId, conceptsOf, dueReviews } from "./concepts";
 import { rankErrors, type ErrorRow } from "./errors";
 import { standardCounts } from "./field";
-import { accuracyByType, currentStreak, planDailySet } from "./scheduler";
+import { accuracyByType, currentStreak, isDoneToday, planDailySet } from "./scheduler";
 import type { Progress } from "./types";
 
 /** Attempts a type needs before its accuracy is shown as a percentage (spec §4). */
@@ -211,7 +211,7 @@ export function summarize(
     overallAccuracy: totalAttempts > 0 ? totalCorrect / totalAttempts : null,
     dueToday: dueReviews(cases, progress, today).length,
     today: {
-      done: progress.streak.lastDay === today,
+      done: isDoneToday(progress.streak, today),
       caseIds: [...reviews, ...fresh, ...topUp],
       reviews: reviews.length,
       fresh: fresh.length,

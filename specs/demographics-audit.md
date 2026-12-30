@@ -1,6 +1,6 @@
 # Demographics audit: does the patient in the history match the patient on the film?
 
-2026-12-26. Covers all 30 live cases in `content/cases/`, plus the unreleased ankle pack.
+2026-12-26, open items worked on 2026-12-27. Covers the 30 cases live on 2026-12-26 in `content/cases/`, plus the unreleased ankle pack.
 
 **How it was checked.** Age and sex come from the film's own source: the Commons file name or page, the article caption or case report, or the PlaTiF metadata file. Side comes from the source or the marker on the film, else from how the bones lie. Side by bone layout assumes the film is shown the usual way round. No qualified reader has confirmed it.
 
@@ -18,14 +18,14 @@ M man or boy, F woman or girl, R right, L left. "Before" is the history at the s
 | ankle-weber-002 | attr-0104 Hellerhoff | 61 F, R marker | 31 M R | 61 F R | **Fixed** |
 | ankle-weber-003 | attr-0117 Yoon | 39 M R | 40 F R | 39 M R | **Fixed** |
 | clavicle-allman-001 | attr-0112 Hellerhoff | 39 F, R by layout | 24 M R | 39 F R | **Fixed** just before this audit, committed with it |
-| clavicle-allman-002 | attr-0140 Gerdesmeyer | 24 M L | 34 M L | 24 M L | **Fixed** |
+| clavicle-allman-002 | attr-0140 Gerdesmeyer | 24 M L | 34 M L | 24 M L | **Fixed**, film swapped, **needs a reader** |
 | clavicle-allman-003 | attr-0115 Pokle | 28 M L | 29 M L | same | Match, 1 year off |
 | distal-radius-001 | attr-0116 Monfils | **Unknown** age and sex, L | 68 F L | same | Unknown source |
 | distal-radius-002 | attr-0102 Hellerhoff | 57 F L | 34 M L | 57 F L | **Fixed** |
-| distal-radius-003 | attr-0118 French | 72 F R | 45 F R | same | **Mismatch, needs Mathew** |
+| distal-radius-003 | attr-0118 French | 72 F R | 45 F R | same | **Mismatch, replacement accepted, waiting for a reader** |
 | femoral-neck-garden-001 | attr-0106 De Maria Prieto | **Unknown** age and sex, R by layout | 74 F R | same | Unknown source |
 | femoral-neck-garden-002 | attr-0107 Hellerhoff | 44 F L | 72 F L | same | Age differs on purpose, decided 2026-12-26 |
-| femoral-neck-garden-003 | attr-0108 Häggström | 51, sex **unknown**, R by layout | 79 F R | same | **Mismatch, needs Mathew** |
+| femoral-neck-garden-003 | attr-0108 Häggström | 51, sex not stated (likely F), R | 79 F R | same | **Mismatch, kept until the mixed pack** |
 | hip-intertrochanteric-001 | attr-0124 Mavrogenis | 75 M R | 75 M R | same | Match |
 | hip-intertrochanteric-002 | attr-0125 Mavrogenis | 65 F R | 65 F R | same | Match |
 | hip-intertrochanteric-003 | attr-0126 Mavrogenis | 81 F L | 81 F L | same | Match |
@@ -56,11 +56,48 @@ Films, grades, options and keys did not change. Besides age, sex and pronouns:
 - distal-radius-002: skateboarding became slipping on a wet step, and the helmet line was cut.
 - The overhead electrician in proximal-humerus-neer-002 keeps the job, because the key depends on it.
 
-## Needs Mathew
+## Open mismatches
 
-1. **distal-radius-003.** The film is from a 72-year-old, the history says 45. The key (fixation) and the pearl rest on being under 65. At 72 the key would likely flip toward nonoperative care. Keep 45 on purpose, like femoral-neck-garden-002, or find another film.
-2. **femoral-neck-garden-003.** The film is the healthy other hip of a 51-year-old nurse, and the source gives no sex. The history is a 79-year-old woman with osteoporosis. MRI would still be the next step at 51, but the 39% figure in the explanation is for older patients. This belongs with the open decision on moving the case to "No fracture visible".
+### distal-radius-003: no matching film found (2026-12-27)
 
-## Needs a qualified reader
+- **Mismatch.** The film (French 2021, [PMC7849924](https://pmc.ncbi.nlm.nih.gov/articles/PMC7849924/)) is from a 72-year-old woman, right wrist. The history says 45.
+- **Why the age stays 45.** The key (fixation) and the pearl rest on being under 65. The patient is not aged to 72, because the key would likely flip toward nonoperative care.
+- **What a replacement needs.** Untreated PA and lateral of a woman aged 40 to 50, right wrist. A break into the joint with dorsal displacement. CC0, CC BY or CC BY-SA. No marks on the finding. Short side at least 350 px.
+- **Exact blocker.** No film found meets all of these.
+- **What was searched.** Europe PMC, open-access CC BY and CC0 articles on distal radius fractures: 494 articles, of which 47 could not be opened. An age filter (35 to 59) and figure captions gave a shortlist, and the closest figures were opened. Wikimedia Commons was only partly searched, because its search kept refusing requests. OrthoFrac was not used, because its ages are unreliable.
 
-- **open-fracture-gustilo-002.** The article says right leg. On the film the fibula is on the viewer's right, which is a left leg unless the picture is flipped. The article also calls the fracture distal, near the ankle joint (AO 43C3), but the film shows a shaft fracture. The figure may not be the patient in the text. Since the Step 2 rewrite (2026-12-26) the history names no side.
+Closest films, all CC BY. Seen by Claude, which is a screen by eye and not a reading:
+
+| Film | Patient | Why it does not fit |
+|---|---|---|
+| [PMC7720610](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720610/) Fig. 1a, b | 42 M, L | **Best lead.** Clean, each panel about 743x965. Wrong sex and side. The source reports a dorsally displaced free fragment, not dorsal displacement of the whole distal end, so the Colles key is not proven |
+| [PMC10874134](https://pmc.ncbi.nlm.nih.gov/articles/PMC10874134/) Fig. 1A, B | 51 M, L by layout, bicycle fall | Wrong sex and side. The joint is subluxed dorsally, so the Barton option could also be right |
+| [PMC13645343](https://pmc.ncbi.nlm.nih.gov/articles/PMC13645343/) Fig. 2a, b | 51 F, L | Wrong side. House fire with a burn over the wrist. The source does not give the direction |
+| [PMC6712714](https://pmc.ncbi.nlm.nih.gov/articles/PMC6712714/) Fig. 1a, b | 52 F, L | Wrong side. About 300 px high, under the size floor |
+| [PMC8917704](https://pmc.ncbi.nlm.nih.gov/articles/PMC8917704/) Fig. 2A, B | 56 F | Yellow circle drawn on the fracture |
+| [PMC7500731](https://pmc.ncbi.nlm.nih.gov/articles/PMC7500731/) Fig. 1 | 44 M, L | AP only, no lateral |
+
+**Decided by Mathew, 2026-12-27:** PMC7720610 is accepted as the replacement, on one condition: a qualified reader first confirms the fracture is displaced dorsally. Until then the film, history and key all stay as they are, and nothing is imported.
+
+- **If confirmed:** import panels a and b with an ATTRIBUTION.md row. The history becomes a 42-year-old man with a left-sided injury, with hand dominance and alt text rewritten to match. The fixation key stays, because he is under 65.
+- **If not confirmed:** drop this film and keep looking.
+
+### femoral-neck-garden-003: key kept until the mixed pack
+
+- **Film.** [Commons, Häggström, CC0](https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_hip.jpg). The healthy right hip of a 51-year-old nurse who has avascular necrosis (bone death from lost blood supply) in the left femoral head. The page gives no sex. It says the pelvis film from the same set shows an IUD, so the patient is likely a woman. That is an inference.
+- **History.** A 79-year-old woman with osteoporosis who fell and cannot bear weight on the right leg.
+- **Mismatch.** The age is 28 years off. The film's patient had no reported fall, and nothing says a fracture was ever hidden on this side. The side matches. The 39% figure in the explanation is for older patients, so the history cannot simply become 51.
+- **Key.** Unchanged: "Unclassifiable until advanced imaging", then MRI. The approved change to "No fracture visible" waits for the mixed pack (specs/normal-packs.md).
+- **Replacement needed.** An openly licensed AP right hip of a woman about 74 to 84 with a negative first film after a fall. Best if MRI or CT later showed the fracture. Closest on file: [PMC13374083](https://pmc.ncbi.nlm.nih.gov/articles/PMC13374083/) Fig. 1A, a 64-year-old woman, left hip (specs/film-candidates-2.md). Age and side do not match.
+- **If this film stays.** Mathew accepts the age gap on purpose, as for femoral-neck-garden-002, and a qualified reader passes the film (Reader queue below).
+
+## Reader queue
+
+These need a radiologist, orthopaedic surgeon or senior resident. **No qualified reader has checked any of them.** Claude's view of a film does not count.
+
+| Case | Status | Ask the reader |
+|---|---|---|
+| clavicle-allman-002 | **Film swapped 2026-12-26, unconfirmed.** Gerdesmeyer 2024, [PMC10988895](https://pmc.ncbi.nlm.nih.gov/articles/PMC10988895/) Fig. 1a, 24 M, L marker on the film. The authors call it lateral, Neer type IIa. That label is theirs, not our reader's | Distal third or midshaft? Neer type IIa, or another type? Does the break stay out of the acromioclavicular joint? |
+| open-fracture-gustilo-002 | **Side unproven, so the history names none.** Gao 2024, [PMC11416071](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416071/) Fig. 1a. The text says right. The film has no side marker and looks like a left leg by layout. The caption gives no side | Left or right, or can it not be told? The text says distal, near the ankle joint (AO 43C3), but the film shows a shaft fracture. Is this the patient in the text? |
+| femoral-neck-garden-003 | Key kept. See above | Truly no fracture line? Any early avascular necrosis or spurs, since the other hip has it? Is the line across the head only the growth plate scar? |
+| distal-radius-003 | **Replacement accepted by Mathew, waiting on this read.** PMC7720610 Fig. 1a, b, not imported | Is the distal end displaced dorsally? Is Colles with joint extension the right name? |

@@ -93,11 +93,10 @@ describe("a correct mixed pack", () => {
     expect(errorsFor(mixedPack())).toBe("");
   });
 
-  it("no live pack is mixed or deepened yet", () => {
+  it("no live pack is mixed yet", () => {
     for (const pack of new Set(live.map((c) => c.pack))) {
       const cases = live.filter((c) => c.pack === pack);
       expect(isMixedPack(cases), pack).toBe(false);
-      expect(cases.length, pack).toBeLessThanOrEqual(3); // wave 3 packs open with one case
     }
   });
 
@@ -218,13 +217,12 @@ describe("rule 9: qualified reader recorded", () => {
     (r) => expect(errorsFor(mixedPack(), { "attr-mix1": r })).toContain(`attr-mix1 needs two recorded readers, one a radiologist, orthopaedic surgeon or senior resident; found "${r}"`),
   );
 
-  it("covers every film once a pack has more than 3 cases, mixed or not", () => {
-    const pack = (n: number) => {
-      const cases = Array.from({ length: n }, (_, i) => unmixed(CLASSIFY.slice(0, 4), `mix-${i + 1}`));
-      return errorsFor(cases, { "attr-mix1": "Mathew / faculty TBD" });
-    };
-    expect(pack(3)).toBe("");
-    expect(pack(4)).toMatch(/attr-mix1 needs two recorded readers/);
+  it("skips a fracture-only pack of any size, and stops skipping once it offers the option", () => {
+    const cases = Array.from({ length: 6 }, (_, i) => unmixed(CLASSIFY.slice(0, 4), `mix-${i + 1}`));
+    const unread = { "attr-mix1": "Reader TBD" };
+    expect(errorsFor(cases, unread)).toBe("");
+    cases[5].questions[1].options.push(NO_FRACTURE);
+    expect(errorsFor(cases, unread)).toMatch(/attr-mix1 needs two recorded readers/);
   });
 });
 

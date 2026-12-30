@@ -169,9 +169,17 @@ export function interleaveByType<T extends SchedulableCase>(cases: T[], first: s
   return out;
 }
 
+/**
+ * Today's set is finished. A last day of tomorrow counts too: days saved before 2026-12-29 used the device's
+ * own date, which can be one ahead of Eastern, and those streaks must survive.
+ */
+export function isDoneToday(streak: Streak, today: string): boolean {
+  return streak.lastDay === today || streak.lastDay === addDays(today, 1);
+}
+
 /** Record a completed daily set on `today`. Same day: unchanged. Yesterday: +1. Otherwise: restart at 1. */
 export function updateStreak(streak: Streak, today: string): Streak {
-  if (streak.lastDay === today) return streak;
+  if (isDoneToday(streak, today)) return streak;
   if (streak.lastDay !== null && addDays(streak.lastDay, 1) === today) {
     return { count: streak.count + 1, lastDay: today };
   }
@@ -181,7 +189,7 @@ export function updateStreak(streak: Streak, today: string): Streak {
 /** Streak to display on `today`: alive if the last set was today or yesterday, else 0. */
 export function currentStreak(streak: Streak, today: string): number {
   if (streak.lastDay === null) return 0;
-  if (streak.lastDay === today || addDays(streak.lastDay, 1) === today) return streak.count;
+  if (isDoneToday(streak, today) || addDays(streak.lastDay, 1) === today) return streak.count;
   return 0;
 }
 

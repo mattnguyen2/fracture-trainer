@@ -13,7 +13,7 @@ import { Bar } from "@/components/ProgressParts";
 import { SettingLine } from "@/components/SettingLine";
 import { PageSkeleton } from "@/components/Skeleton";
 import { TrustFooter } from "@/components/TrustFooter";
-import { localDay } from "@/lib/dates";
+import { easternDay } from "@/lib/dates";
 import { decideModeOf, type DecideMode } from "@/lib/field";
 import { usePreloadFilm } from "@/lib/filmPreload";
 import { filmsFor, primaryFilmIndex, teachingFilmFor } from "@/lib/films";
@@ -134,7 +134,7 @@ export function WalkthroughSession({ w, c, credits }: Props) {
     if (next.phase !== "summary") return;
     const result = walkResult(next, c);
     // Walkthroughs are stored in their own map: Learn stats and the daily set never see them.
-    writeProgress(recordWalkthrough(readProgress(), w.id, result, localDay(new Date())));
+    writeProgress(recordWalkthrough(readProgress(), w.id, result, easternDay(new Date())));
     setSession({ ...session, flow: next, result });
   };
 

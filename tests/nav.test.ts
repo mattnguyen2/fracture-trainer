@@ -55,7 +55,7 @@ describe("app icon", () => {
 describe("streak pill", () => {
   it("shows the count, with a cue only until today's set is done", () => {
     expect(streakPill(12, true)).toEqual({ label: "12-day streak", cue: null });
-    expect(streakPill(12, false)).toEqual({ label: "12-day streak", cue: "keep it going" });
+    expect(streakPill(12, false)).toEqual({ label: "12-day streak", cue: "resets 12 am ET" });
   });
 
   it("invites a start instead of showing a zero", () => {
