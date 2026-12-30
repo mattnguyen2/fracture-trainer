@@ -99,7 +99,8 @@
   "exampleCaseIds": [
     "hip-intertrochanteric-001",
     "hip-intertrochanteric-002",
-    "hip-intertrochanteric-003"
+    "hip-intertrochanteric-003",
+    "hip-intertrochanteric-004"
   ],
   "exampleCases": [
     {
@@ -119,6 +120,12 @@
       "classification": "31-A3",
       "imageStatus": "licensed",
       "note": "Mavrogenis et al 2017 Fig. 3A, CC BY 4.0 (attr-0126); authors classify it 31-A3."
+    },
+    {
+      "id": "hip-intertrochanteric-004",
+      "classification": "31-A, subtype not given",
+      "imageStatus": "licensed",
+      "note": "Häggström, Wikimedia Commons, two films of one 78-year-old man, CC0 1.0 (attr-0149). Pertrochanteric fracture confirmed by CT. The source gives no A1 to A3 subtype. Still needs a reader."
     }
   ],
   "uncertainties": [

@@ -23,6 +23,7 @@ import {
 import { loadRegion } from "@/lib/anatomyOffline";
 import { describeBone } from "@/lib/boneDescriptions";
 import { StructureCard, StructureList } from "./AnatomyParts";
+import { Credit } from "./Credit";
 import { Icon } from "./Icon";
 import { SlideUp } from "./Motion";
 import { createAnatomyScene, createRenderer, type AnatomyScene } from "@/lib/anatomyScene";
@@ -538,14 +539,14 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
               {soon.length > 0 && <p>Coming soon for this region: {soon.join(" and ")}.</p>}
               <p>{region.note}</p>
               {ghost?.ghost && <p>{ghost.ghost.off}</p>}
-              <p className="[overflow-wrap:anywhere]">{credits[region.model.attributionId]}</p>
+              <p className="[overflow-wrap:anywhere]"><Credit text={credits[region.model.attributionId]} /></p>
               {LAYER_GROUPS.map(({ id }) => {
                 const file = region.layerFiles?.[id];
                 return (
                   file &&
                   layers.has(id) && (
                     <p key={id} className="[overflow-wrap:anywhere]">
-                      {credits[file.attributionId]}
+                      <Credit text={credits[file.attributionId]} />
                     </p>
                   )
                 );

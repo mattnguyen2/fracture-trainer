@@ -20,6 +20,7 @@ M man or boy, F woman or girl, R right, L left. "Before" is the history at the s
 | clavicle-allman-001 | attr-0112 Hellerhoff | 39 F, R by layout | 24 M R | 39 F R | **Fixed** just before this audit, committed with it |
 | clavicle-allman-002 | attr-0140 Gerdesmeyer | 24 M L | 34 M L | 24 M L | **Fixed**, film swapped, **needs a reader** |
 | clavicle-allman-003 | attr-0115 Pokle | 28 M L | 29 M L | same | Match, 1 year off |
+| clavicle-allman-004 | attr-0151 Pillai | 12 M R | Added 2026-12-29 | 12 M R | Match. The real boy had an extra rib and venous congestion, said on the reveal, **needs a reader** |
 | distal-radius-001 | attr-0116 Monfils | **Unknown** age and sex, L | 68 F L | same | Unknown source |
 | distal-radius-002 | attr-0102 Hellerhoff | 57 F L | 34 M L | 57 F L | **Fixed** |
 | distal-radius-003 | attr-0118 French | 72 F R | 45 F R | same | **Mismatch, replacement accepted, waiting for a reader** |
@@ -29,6 +30,7 @@ M man or boy, F woman or girl, R right, L left. "Before" is the history at the s
 | hip-intertrochanteric-001 | attr-0124 Mavrogenis | 75 M R | 75 M R | same | Match |
 | hip-intertrochanteric-002 | attr-0125 Mavrogenis | 65 F R | 65 F R | same | Match |
 | hip-intertrochanteric-003 | attr-0126 Mavrogenis | 81 F L | 81 F L | same | Match |
+| hip-intertrochanteric-004 | attr-0149 Häggström | 78 M, R by layout | Added 2026-12-29 | 78 M R | Match. The real man had a replacement in the other hip, said on the reveal, **side needs a reader** |
 | open-fracture-gustilo-001 | attr-0123 Ventura | 16 M, R (from the follow-up text) | 16 M, no side | same | Match |
 | open-fracture-gustilo-002 | attr-0127 Gao | 19 M R, but the film **looks L** | 19 M R | 19 M, no side | Match, **side needs a reader** |
 | open-fracture-gustilo-003 | attr-0128, 0129 Ali | 34 M L | 34 M L | same | Match |
@@ -44,6 +46,7 @@ M man or boy, F woman or girl, R right, L left. "Before" is the history at the s
 | tibial-plateau-schatzker-001 | attr-0133 PlaTiF 120 | 62 M R | 62 M R | same | Match |
 | tibial-plateau-schatzker-002 | attr-0119 PlaTiF 046 | 35 M L | 35 M L | same | Match |
 | tibial-plateau-schatzker-003 | attr-0120 PlaTiF 040 | 62 M R | 62 M R | same | Match |
+| tibial-plateau-schatzker-004 | attr-0150 PlaTiF 059 | 74 F L | Added 2026-12-29 | 74 F L | Match, **needs a reader** |
 
 Unreleased ankle pack: 002 and 003 use the live films and got the same fix. 004 (24 M), 005 (60 F, R), 006 (26 F, R) and 007 (50 M, L) match the ages, sexes and sides recorded in ATTRIBUTION.md and `content-batch-next.md`. Those sources were not opened again.
 
@@ -101,3 +104,6 @@ These need a radiologist, orthopaedic surgeon or senior resident. **No qualified
 | open-fracture-gustilo-002 | **Side unproven, so the history names none.** Gao 2024, [PMC11416071](https://pmc.ncbi.nlm.nih.gov/articles/PMC11416071/) Fig. 1a. The text says right. The film has no side marker and looks like a left leg by layout. The caption gives no side | Left or right, or can it not be told? The text says distal, near the ankle joint (AO 43C3), but the film shows a shaft fracture. Is this the patient in the text? |
 | femoral-neck-garden-003 | Key kept. See above | Truly no fracture line? Any early avascular necrosis or spurs, since the other hip has it? Is the line across the head only the growth plate scar? |
 | distal-radius-003 | **Replacement accepted by Mathew, waiting on this read.** PMC7720610 Fig. 1a, b, not imported | Is the distal end displaced dorsally? Is Colles with joint extension the right name? |
+| hip-intertrochanteric-004 | Added 2026-12-29. Häggström, Commons, CC0 (attr-0149). The source says pertrochanteric, confirmed by CT, with no subtype | Is it intertrochanteric, with no spread below the lesser trochanter? Is the side right on both films? The full second file has a small "L" on the front view, cropped off, but its side view is marked "Dx" (right). Is the line visible at phone size on film 1 alone? A1 or A2, for the record only? |
+| tibial-plateau-schatzker-004 | Added 2026-12-29. PlaTiF 059 (attr-0150), dataset label type 1. No CT in the file, so the label cannot be checked again | Is the split visible at phone size? Type I, or type II with a small depression? **If type II, drop the case.** Any second fracture on the full film, including the fibula, which the crop partly hides? |
+| clavicle-allman-004 | Added 2026-12-29. Pillai, PMC12890044 Fig. 2 (attr-0151). The source calls it a depressed midshaft fracture, greenstick on CT | Middle third, and truly displaced? Is the extra rib or the inner fragment likely to confuse a learner? Does the film pass on a phone at 350 px tall? |

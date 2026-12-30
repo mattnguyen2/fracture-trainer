@@ -52,21 +52,21 @@ const noVariant = byId.get("ankle-weber-002")!;
 const TODAY = "2026-12-20";
 
 describe("field variants in content", () => {
-  it("ships exactly Phase 1 plus the wave 1, wave 2 and wave 3 batches", () => {
+  it("ships exactly Phase 1, waves 1 to 3 and the 2026-12-29 cases", () => {
     expect(fieldVariantCases(packs).sort()).toEqual([
       "ankle-weber-001",
-      "clavicle-allman-001", "clavicle-allman-002", "clavicle-allman-003",
+      "clavicle-allman-001", "clavicle-allman-002", "clavicle-allman-003", "clavicle-allman-004",
       "distal-radius-001",
       "femoral-neck-garden-001", "femoral-neck-garden-002", "femoral-neck-garden-003",
       "galeazzi-001",
-      "hip-intertrochanteric-001", "hip-intertrochanteric-002", "hip-intertrochanteric-003",
+      "hip-intertrochanteric-001", "hip-intertrochanteric-002", "hip-intertrochanteric-003", "hip-intertrochanteric-004",
       "humeral-shaft-001", "jones-001", "monteggia-001",
       "open-fracture-gustilo-001", "open-fracture-gustilo-002", "open-fracture-gustilo-003",
       "proximal-humerus-neer-001", "proximal-humerus-neer-002", "proximal-humerus-neer-003",
       "salter-harris-001", "salter-harris-002", "salter-harris-003",
       "scaphoid-001", "scaphoid-002", "scaphoid-003",
       "supracondylar-humerus-001",
-      "tibial-plateau-schatzker-001", "tibial-plateau-schatzker-002", "tibial-plateau-schatzker-003",
+      "tibial-plateau-schatzker-001", "tibial-plateau-schatzker-002", "tibial-plateau-schatzker-003", "tibial-plateau-schatzker-004",
     ]);
   });
 
@@ -75,7 +75,7 @@ describe("field variants in content", () => {
     const wave2 = cases.filter((c) => c.fieldVariant && WAVE2_PACKS.includes(c.pack) && c.id !== "open-fracture-gustilo-001");
 
     it("covers every case in those packs", () => {
-      expect(wave2).toHaveLength(14);
+      expect(wave2).toHaveLength(16);
       for (const c of cases.filter((x) => WAVE2_PACKS.includes(x.pack))) expect(c.fieldVariant, c.id).toBeDefined();
     });
 
@@ -125,6 +125,15 @@ describe("field variants in content", () => {
     const decide = byId.get("hip-intertrochanteric-002")!.questions[2];
     expect(decide.options.join(" ")).not.toMatch(/sliding hip screw/i);
     expect(decide.explanation).toMatch(/not proven essential/);
+  });
+
+  it("clavicle-004 says its film is from a boy with an extra rib and venous congestion, in every decide mode", () => {
+    const c = byId.get("clavicle-allman-004")!;
+    for (const mode of ["standard", "field", "paired"] as DecideMode[]) {
+      const shown = askedQuestions(c, mode).map((q) => q.explanation).join(" ");
+      expect(shown, mode).toMatch(/cervical\) rib/);
+      expect(shown, mode).toMatch(/venous congestion/);
+    }
   });
 
   it("every variant source carries a PMID or DOI", () => {

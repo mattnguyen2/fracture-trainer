@@ -778,5 +778,256 @@
       "cannot bear weight",
       "The left leg is short and externally rotated"
     ]
+  },
+  {
+    "id": "hip-intertrochanteric-004",
+    "pack": "hip-intertrochanteric",
+    "fractureType": "intertrochanteric-hip",
+    "classificationSystem": "AO/OTA 31-A",
+    "difficulty": 2,
+    "history": "A 78-year-old man is brought to the emergency department this morning after slipping on a wet kitchen floor and landing on his right side. He did not hit his head. He walked without aids before the fall and takes no anticoagulants. Pulse is 86/min, respirations are 16/min, and blood pressure is 138/76 mm Hg. He has right groin pain and cannot bear weight. The skin is closed. The foot pulses are 2+, sensation is intact, and he moves his toes. Two frontal radiographs of the right hip, taken at different angles, are shown.",
+    "image": {
+      "src": "/images/hip-204-ap.webp",
+      "alt": "Frontal radiograph of the right hip, first angle",
+      "views": [
+        {
+          "label": "Film 1",
+          "src": "/images/hip-204-ap.webp",
+          "alt": "Frontal radiograph of the right hip, first angle",
+          "attributionId": "attr-0149"
+        },
+        {
+          "label": "Film 2",
+          "src": "/images/hip-204-second.webp",
+          "alt": "Frontal radiograph of the same right hip, second angle",
+          "attributionId": "attr-0149"
+        }
+      ],
+      "attributionId": "attr-0149"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Acetabulum",
+          "Intertrochanteric femur",
+          "Midshaft femur",
+          "Subcapital femoral neck",
+          "Superior pubic ramus"
+        ],
+        "correctIndex": 1,
+        "explanation": "A dark line runs down and in between the greater and lesser trochanters, outside the hip capsule. On film 1 a skin fold crosses the same area. To tell them apart, follow each line past the edge of the bone: a skin fold carries on into the soft tissue, and a fracture does not. Film 2, taken at another angle, shows the break more clearly. CT confirmed it in the patient on these films. About these films: the real man also had a hip replacement on the other side, cropped out here. It is not part of this case.",
+        "distractors": [
+          {
+            "option": "Acetabulum",
+            "error": "Blames the socket for groin pain",
+            "category": "location",
+            "why": "Groin pain fits any hip fracture. The outline of the socket is whole here."
+          },
+          {
+            "option": "Midshaft femur",
+            "error": "Reads too far down the bone",
+            "category": "location",
+            "why": "The break is up between the trochanters. The shaft below is whole."
+          },
+          {
+            "option": "Subcapital femoral neck",
+            "error": "Follows the other common hip fracture",
+            "category": "reflex",
+            "why": "A subcapital break sits just below the head. Here the line is lower, between the trochanters."
+          },
+          {
+            "option": "Superior pubic ramus",
+            "error": "Expects a low-energy pelvic fracture",
+            "category": "reflex",
+            "why": "A ramus fracture is common after a fall too, but the ramus is not where this line runs."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "AO/OTA 31-A, trochanteric region",
+          "AO/OTA 31-B, femoral neck",
+          "AO/OTA 31-C, femoral head",
+          "AO/OTA 32-A, simple femoral shaft",
+          "AO/OTA 61-B, pelvic ring"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bone 3 is the femur and segment 1 is its upper end. Within that segment, A is the trochanteric region, B is the neck and C is the head. This line lies between the trochanters, so it is 31-A. The next step would be A1, A2 or A3. The source gives no subtype, and the lateral wall that separates A1 from A2 is hard to measure on an emergency film, so this case stops at the region.",
+        "distractors": [
+          {
+            "option": "AO/OTA 31-B, femoral neck",
+            "error": "Moves the break inside the capsule",
+            "category": "location",
+            "why": "31-B is the neck. This line is lower and outside the capsule."
+          },
+          {
+            "option": "AO/OTA 31-C, femoral head",
+            "error": "Mixes up the letters",
+            "category": "system",
+            "why": "31-C is the head, which is round and whole here."
+          },
+          {
+            "option": "AO/OTA 32-A, simple femoral shaft",
+            "error": "Uses the code for the next segment down",
+            "category": "system",
+            "why": "32 is the shaft. This break is in the upper end segment, 31."
+          },
+          {
+            "option": "AO/OTA 61-B, pelvic ring",
+            "error": "Picks the wrong bone",
+            "category": "location",
+            "why": "61 is the pelvic ring. The break is in the femur."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Hemiarthroplasty",
+          "Protected weight-bearing without surgery",
+          "Skeletal traction for 6 weeks",
+          "Surgical fixation within 24 to 48 hours",
+          "Three cannulated screws"
+        ],
+        "correctIndex": 3,
+        "explanation": "A break outside the capsule usually leaves the head its blood supply, so the bone is fixed, not replaced. The AAOS guideline supports surgery within 24 to 48 hours of admission. In pooled observational studies, earlier surgery was linked to lower mortality (adjusted relative risk 0.81, 95% CI 0.68 to 0.96). That is a link, not proof of cause. A1 and A2 both lead to fixation. The subtype helps the surgeon choose between a sliding hip screw and a nail.",
+        "distractors": [
+          {
+            "option": "Hemiarthroplasty",
+            "error": "Imports femoral neck logic",
+            "category": "fit",
+            "why": "Replacing the head answers a blood supply problem. His head is likely to survive."
+          },
+          {
+            "option": "Protected weight-bearing without surgery",
+            "error": "Trusts a line that looks small",
+            "category": "undertreatment",
+            "why": "He cannot bear weight, and walking on it unfixed risks displacement."
+          },
+          {
+            "option": "Skeletal traction for 6 weeks",
+            "error": "Chooses bed rest over surgery",
+            "category": "undertreatment",
+            "why": "Weeks in bed bring clots, pressure sores and pneumonia."
+          },
+          {
+            "option": "Three cannulated screws",
+            "error": "Uses the implant for a femoral neck fracture",
+            "category": "fit",
+            "why": "These screws suit some neck fractures. They do not control a break between the trochanters."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "Ground-level fall onto the hip, usually in osteoporotic bone.",
+        "stability": "Depends on the lateral wall and the posteromedial cortex. These two films do not settle the subtype.",
+        "bloodSupply": "Outside the capsule, so the supply to the head is usually preserved and avascular necrosis is uncommon.",
+        "healing": "Usually heals once fixed. Surgery within 24 to 48 hours, then early weight-bearing as tolerated.",
+        "missRisk": "Calling the fracture a skin fold, or a skin fold a fracture. If the lines overlap, get another view or a CT."
+      },
+      "pearl": "Follow the line past the bone. A skin fold keeps going. A fracture does not.",
+      "attendingTip": "When a line bothers you, trace it with your finger to the edge of the bone and beyond. Then ask for another angle. An older patient who cannot bear weight after a fall has earned a second look."
+    },
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "AAOS 2021 guideline, management of hip fractures in older adults",
+        "url": "https://www.aaos.org/globalassets/quality-and-practice-resources/hip-fractures-in-the-elderly/hipfxcpg.pdf"
+      },
+      {
+        "label": "Simunovic et al 2010, early surgery after hip fracture, systematic review of 16 observational studies (PMID 20837683)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20837683/"
+      },
+      {
+        "label": "AO/OTA 31A classification, 2018 edition and lateral wall appraisal (PMID 36117839)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9471135/"
+      },
+      {
+        "label": "StatPearls intertrochanteric fracture",
+        "url": "https://www.statpearls.com/articlelibrary/viewarticle/22891/"
+      },
+      {
+        "label": "Mikael Häggström, M.D., Wikimedia Commons, source of both films and the CT confirmation, CC0 1.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Skin_folds_over_a_hip_fracture.jpg"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray available, no CT, orthopedist or implants. The hospital that fixes hips is 4 hours away.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "A colleague thinks the line on film 1 is only a skin fold and suggests waiting. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Bed rest here for 6 weeks",
+        "Discharge home on crutches",
+        "Repeat film here in 2 weeks",
+        "Skin traction here for 6 weeks",
+        "Transfer today for hip surgery"
+      ],
+      "correctIndex": 4,
+      "explanation": "The second angle answers the question here, without a CT. The line stays between the trochanters on both films, and he cannot bear weight. Waiting to be sure costs him days in bed. In pooled observational studies, earlier hip surgery was linked to fewer deaths, less pneumonia and fewer pressure sores.",
+      "fieldNotes": {
+        "changes": "There is no CT to settle a doubtful line, so a second view does that job. The other task is getting him moving today.",
+        "unchanged": "An older adult with an intertrochanteric fracture needs it fixed early so he can get up.",
+        "evidence": "In a review of 16 observational studies, earlier surgery was linked to lower mortality (adjusted relative risk 0.81) and fewer pressure sores. Cause is not proven.",
+        "evidenceSource": 0,
+        "transferTrigger": "New breathlessness, chest pain, confusion or a cold foot means he needs the larger hospital now, by the fastest transport there is."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Simunovic et al 2010, early surgery after hip fracture, systematic review of 16 observational studies (PMID 20837683)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20837683/",
+          "pmid": "20837683",
+          "doi": "10.1503/cmaj.092220"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Bed rest here for 6 weeks",
+          "error": "Treats the pain and not the fracture",
+          "category": "undertreatment",
+          "why": "Weeks in bed are the main danger to him."
+        },
+        {
+          "option": "Discharge home on crutches",
+          "error": "Accepts the skin fold reading",
+          "category": "undertreatment",
+          "why": "He cannot bear weight, and both films show a line in the bone."
+        },
+        {
+          "option": "Repeat film here in 2 weeks",
+          "error": "Waits for proof that is already there",
+          "category": "timing",
+          "why": "The second angle already shows the break. Two weeks is far past the 24 to 48 hour goal."
+        },
+        {
+          "option": "Skin traction here for 6 weeks",
+          "error": "Uses what the hospital has",
+          "category": "undertreatment",
+          "why": "Traction keeps him in bed and does not replace fixation."
+        }
+      ]
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "78-year-old",
+      "walked without aids before the fall",
+      "cannot bear weight",
+      "taken at different angles"
+    ]
   }
 ]

@@ -777,5 +777,252 @@
       "moving his toes does not add pain"
     ],
     "lengthTier": "short"
+  },
+  {
+    "id": "tibial-plateau-schatzker-004",
+    "pack": "tibial-plateau-schatzker",
+    "fractureType": "tibial-plateau",
+    "classificationSystem": "Schatzker",
+    "difficulty": 3,
+    "history": "A 74-year-old woman comes to the emergency department 3 hours after missing a step and twisting her left knee as she landed. She did not hit her head and has no other injury. She walked without aids before the fall and takes no anticoagulants. Pulse is 84/min, respirations are 16/min, and blood pressure is 142/80 mm Hg. The knee is swollen and too painful to stand on. The skin is closed without blisters. The foot pulses are 2+, sensation is intact, she lifts her toes, and the calf is soft. An AP knee radiograph is shown.",
+    "image": {
+      "src": "/images/knee-059.webp",
+      "alt": "AP radiograph of the left knee",
+      "views": [
+        {
+          "label": "AP",
+          "src": "/images/knee-059.webp",
+          "alt": "AP radiograph of the left knee",
+          "attributionId": "attr-0150"
+        }
+      ],
+      "attributionId": "attr-0150"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Lateral femoral condyle",
+          "Lateral tibial plateau",
+          "Medial femoral condyle",
+          "Medial tibial plateau",
+          "Patella"
+        ],
+        "correctIndex": 1,
+        "explanation": "Find the fibula first: it marks the lateral side. Follow the top of the tibia out toward it. Near the outer edge the joint line breaks with a small step, and the piece beyond it is a wedge of the lateral plateau. The medial plateau keeps its smooth outline. This one is subtle, so zoom in on the outer edge.",
+        "distractors": [
+          {
+            "option": "Lateral femoral condyle",
+            "error": "Blames the bone above the joint",
+            "category": "location",
+            "why": "The outline of the condyle is smooth. The step is in the tibia below it."
+          },
+          {
+            "option": "Medial femoral condyle",
+            "error": "Picks the wrong bone and the wrong side",
+            "category": "location",
+            "why": "The medial condyle is whole, and the step is on the fibular side."
+          },
+          {
+            "option": "Medial tibial plateau",
+            "error": "Reads the wrong side of the joint",
+            "category": "location",
+            "why": "The fibula marks the lateral side. The plateau away from it is whole."
+          },
+          {
+            "option": "Patella",
+            "error": "Expects the bone that hits the ground",
+            "category": "reflex",
+            "why": "The patella overlies the femur on this view, and no break shows in it."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "Schatzker I",
+          "Schatzker II",
+          "Schatzker III",
+          "Schatzker IV",
+          "Schatzker V"
+        ],
+        "correctIndex": 0,
+        "explanation": "A wedge has split off the lateral plateau, and no sunken area is clear on this film. A split without depression is type I, which is also the label the dataset's surgeons gave. Type I is classic in younger, denser bone. At 74, softer bone sinks more easily, so treat type I as a first read and look hard for depression.",
+        "distractors": [
+          {
+            "option": "Schatzker II",
+            "error": "Adds a depression the film does not show",
+            "category": "pattern",
+            "why": "Type II is a split plus a sunken surface. None is clear here, though one film cannot rule it out."
+          },
+          {
+            "option": "Schatzker III",
+            "error": "Expects the older-bone pattern",
+            "category": "reflex",
+            "why": "Type III is a sunken surface with the rim whole. Here the rim itself has split."
+          },
+          {
+            "option": "Schatzker IV",
+            "error": "Puts the fracture on the medial side",
+            "category": "location",
+            "why": "Type IV is the medial plateau, which is whole on this film."
+          },
+          {
+            "option": "Schatzker V",
+            "error": "Counts one broken side as two",
+            "category": "pattern",
+            "why": "Type V breaks both plateaus. Here the medial side is whole."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Arthroscopic ligament reconstruction",
+          "CT of the knee",
+          "Long-leg cast for 12 weeks",
+          "Spanning external fixator",
+          "Weight-bearing as tolerated in a brace"
+        ],
+        "correctIndex": 1,
+        "explanation": "The plan depends on what the joint surface is doing, and one AP film cannot rule out a sunken area. A split that has not moved may be treated without surgery. A displaced or sunken one brings fixation into the discussion. A 2023 review calls CT the standard for judging bone injury, including depression. Do not oversell it: in one study, adding CT to films changed the Schatzker type in about 6% of readings. Splint the knee and keep her off it until the scan.",
+        "distractors": [
+          {
+            "option": "Arthroscopic ligament reconstruction",
+            "error": "Treats a swollen knee as a torn ligament",
+            "category": "fit",
+            "why": "The film shows a break in the bone. Define that first, then check the ligaments."
+          },
+          {
+            "option": "Long-leg cast for 12 weeks",
+            "error": "Commits before the injury is defined",
+            "category": "workup",
+            "why": "A sunken surface would be missed, and 12 weeks in a cast stiffens the knee."
+          },
+          {
+            "option": "Spanning external fixator",
+            "error": "Uses the plan for badly swollen or unstable knees",
+            "category": "overtreatment",
+            "why": "A frame buys time for damaged skin or a very unstable knee. Her skin is closed without blisters."
+          },
+          {
+            "option": "Weight-bearing as tolerated in a brace",
+            "error": "Trusts a small step on one film",
+            "category": "undertreatment",
+            "why": "Loading it before the surface is checked could push the fragment down."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "The lateral femoral condyle is driven into the lateral plateau, usually by a knee forced inward under load. The film's source gives no mechanism, so this history is a teaching story.",
+        "stability": "Depends on how far the wedge has moved and whether the surface has sunk. One AP film cannot settle either.",
+        "bloodSupply": "Metaphyseal bone with good perfusion. Damage to the cartilage and meniscus matters more for the outcome.",
+        "healing": "Partial or no weight-bearing for 10 to 12 weeks is commonly advised after fixation. Early motion limits stiffness.",
+        "missRisk": "Calling the film normal because the step is small, or calling it a pure split without checking for depression."
+      },
+      "pearl": "Split without sink is Schatzker I. In older bone, check for the sink before you believe it.",
+      "attendingTip": "If an older patient cannot stand on a swollen knee, do not stop at a film that looks almost normal. Trace the joint line from the middle to the outer edge, then check the calf and the foot."
+    },
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Gahr et al 2023, management of proximal tibial fractures, current concepts review (PMID 37035564)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10076678/"
+      },
+      {
+        "label": "Yacoubian et al 2002, effect of CT and MRI on tibial plateau classification and planning (PMID 12368643)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12368643/"
+      },
+      {
+        "label": "StatPearls tibial plateau",
+        "url": "https://www.statpearls.com/point-of-care/30177"
+      },
+      {
+        "label": "Kazemi et al 2025, PlaTiF tibial plateau fracture dataset, source of this film and its type I label, CC BY 4.0",
+        "url": "https://zenodo.org/records/18007397"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray and plaster, no CT or orthopedist. The regional hospital with both is 4 hours away by bus.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay",
+        "limited-supplies"
+      ],
+      "stem": "It is evening. Her foot is warm and her calf is still soft. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Emergency ambulance transfer tonight",
+        "Long-leg cast here for 12 weeks",
+        "Repeat film here in 6 weeks",
+        "Splint now, with referral for a scan this week",
+        "Walking as tolerated in a brace"
+      ],
+      "correctIndex": 3,
+      "explanation": "She still needs the joint surface checked, but nothing in her exam makes it an emergency tonight. Splint the knee, keep her off it, and book the trip within days. If the surface has sunk, 6 weeks is too late to find out. Check the calf and foot often until she goes, because swelling can build after the first exam.",
+      "fieldNotes": {
+        "changes": "The scan is a planned trip instead of a walk down the hall. The job here is to protect the knee and watch the leg.",
+        "unchanged": "One film cannot rule out a sunken surface, so the scan still comes before the final plan.",
+        "evidence": "A 2023 review calls CT the standard for judging bone injury in these fractures, including depression. That the trip can wait a few days is reasoning, not data.",
+        "evidenceSource": 0,
+        "transferTrigger": "Send her tonight for pain out of proportion, pain when the toes are stretched, a tense calf, or a cold or numb foot."
+      },
+      "evidenceGrade": "C",
+      "sources": [
+        {
+          "label": "Gahr et al 2023, management of proximal tibial fractures, current concepts review (PMID 37035564)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37035564/",
+          "pmid": "37035564",
+          "doi": "10.3389/fsurg.2023.1138274"
+        },
+        {
+          "label": "Gamulin et al 2017, predictors of acute compartment syndrome in tibial plateau fractures, cohort of 265 (PMID 28720096), CC BY 4.0",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28720096/",
+          "pmid": "28720096",
+          "doi": "10.1186/s12891-017-1680-4"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Emergency ambulance transfer tonight",
+          "error": "Treats a planned scan as an emergency",
+          "category": "timing",
+          "why": "A warm foot and a soft calf give her days."
+        },
+        {
+          "option": "Long-leg cast here for 12 weeks",
+          "error": "Uses the cast because it is what is here",
+          "category": "fit",
+          "why": "Plaster cannot lift a sunken surface, and nobody has checked for one."
+        },
+        {
+          "option": "Repeat film here in 6 weeks",
+          "error": "Waits until the bone has set",
+          "category": "timing",
+          "why": "By then a sunken surface is healing where it lies and is harder to restore."
+        },
+        {
+          "option": "Walking as tolerated in a brace",
+          "error": "Lets distance lower the standard of care",
+          "category": "undertreatment",
+          "why": "Weight could push the fragment down before anyone has seen the surface."
+        }
+      ]
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "74-year-old",
+      "too painful to stand on",
+      "The skin is closed without blisters",
+      "the calf is soft"
+    ]
   }
 ]

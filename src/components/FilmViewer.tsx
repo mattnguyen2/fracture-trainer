@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
+import { Credit } from "@/components/Credit";
 import { Icon } from "@/components/Icon";
 import { isDoubleTap, throwSpeed, type Tap } from "@/lib/filmZoom";
 import type { Film } from "@/lib/films";
@@ -423,7 +424,7 @@ function ZoomableFilm({ src, alt, size, annotations, credit, tap, onTap, grade }
         </ol>
       )}
 
-      {credit && <figcaption className="text-xs leading-snug text-muted [overflow-wrap:anywhere]">{credit}</figcaption>}
+      {credit && <figcaption className="text-xs leading-snug text-muted [overflow-wrap:anywhere]"><Credit text={credit} /></figcaption>}
     </figure>
   );
 }

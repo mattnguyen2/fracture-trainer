@@ -753,5 +753,253 @@
       "closed but stretched white over a hard lump"
     ],
     "lengthTier": "extraction"
+  },
+  {
+    "id": "clavicle-allman-004",
+    "pack": "clavicle-allman",
+    "fractureType": "clavicle",
+    "classificationSystem": "Allman",
+    "difficulty": 1,
+    "history": "A 12-year-old boy is brought to the emergency department 2 hours after a friend pulled him to the ground while play-fighting. He did not hit his head. He is right-handed, healthy, and takes no medications. Pulse is 88/min, respirations are 18/min, and blood pressure is 110/66 mm Hg. The right collarbone is swollen and tender. The skin is intact and not tented. Breath sounds are equal. The right hand is warm with normal color, the arm is not swollen, the radial pulse is 2+, and sensation and hand strength are intact. An AP right clavicle radiograph is shown.",
+    "image": {
+      "src": "/images/clavicle-allman-004.webp",
+      "alt": "AP radiograph of the right clavicle and shoulder of a child",
+      "views": [
+        {
+          "label": "AP clavicle",
+          "src": "/images/clavicle-allman-004.webp",
+          "alt": "AP radiograph of the right clavicle and shoulder of a child",
+          "attributionId": "attr-0151"
+        }
+      ],
+      "attributionId": "attr-0151"
+    },
+    "questions": [
+      {
+        "kind": "locate",
+        "prompt": "Which structure is fractured?",
+        "options": [
+          "Acromion",
+          "Coracoid process",
+          "Distal third of the clavicle",
+          "Medial third of the clavicle",
+          "Middle third of the clavicle"
+        ],
+        "correctIndex": 4,
+        "explanation": "The outer piece slopes down from the shoulder and meets the inner piece at a sharp angle in the middle third. The gap near the top of the humerus is an open growth plate, normal at 12. About this film: the real boy differed from the patient in this case. He had an extra (cervical) rib on the right, which is not a fracture, and mild venous congestion in his right hand. He was treated in a sling and watched overnight, and the congestion was gone by morning.",
+        "distractors": [
+          {
+            "option": "Acromion",
+            "error": "Names the point of the shoulder",
+            "category": "location",
+            "why": "The acromion is whole. The break is further in, along the clavicle."
+          },
+          {
+            "option": "Coracoid process",
+            "error": "Mistakes a nearby landmark for the injury",
+            "category": "location",
+            "why": "The coracoid sits below the clavicle, and no break shows in it."
+          },
+          {
+            "option": "Distal third of the clavicle",
+            "error": "Reads the break too far out",
+            "category": "location",
+            "why": "The outer end is whole up to the acromion. The break is well inside it."
+          },
+          {
+            "option": "Medial third of the clavicle",
+            "error": "Reads the break too far in",
+            "category": "location",
+            "why": "The inner piece runs on toward the sternum. The break is near the middle of the bone."
+          }
+        ]
+      },
+      {
+        "kind": "classify",
+        "prompt": "Which of the following is the most likely diagnosis?",
+        "options": [
+          "Allman group I",
+          "Allman group II, Neer type I",
+          "Allman group II, Neer type II",
+          "Allman group II, Neer type III",
+          "Allman group III"
+        ],
+        "correctIndex": 0,
+        "explanation": "Allman sorts clavicle fractures by thirds. The middle third is group I, the distal third is group II and the medial third is group III. Neer types describe distal fractures, so they do not apply. The group says where the break is, not how it looks or how old the patient is. Add those yourself, because age changes the plan.",
+        "distractors": [
+          {
+            "option": "Allman group II, Neer type I",
+            "error": "Puts a midshaft break in the distal third",
+            "category": "location",
+            "why": "Neer type I is a distal fracture with the ligaments intact. This break is midshaft."
+          },
+          {
+            "option": "Allman group II, Neer type II",
+            "error": "Lets the shape decide instead of the level",
+            "category": "system",
+            "why": "The level decides the group, and this one is the middle third."
+          },
+          {
+            "option": "Allman group II, Neer type III",
+            "error": "Mixes up group and type numbers",
+            "category": "system",
+            "why": "Neer type III runs into the acromioclavicular joint, which is clear of this break."
+          },
+          {
+            "option": "Allman group III",
+            "error": "Counts the thirds from the wrong place",
+            "category": "system",
+            "why": "Group III is the medial third. The numbers do not run in order along the bone."
+          }
+        ]
+      },
+      {
+        "kind": "decide",
+        "prompt": "Which of the following is the most appropriate next step in management?",
+        "options": [
+          "Closed reduction under sedation",
+          "Distal clavicle excision",
+          "Intramedullary nailing this week",
+          "Plate fixation this week",
+          "Sling with early follow-up"
+        ],
+        "correctIndex": 4,
+        "explanation": "At 12, the sling comes first, even when the ends are displaced. In a prospective study of patients aged 10 to 18 with completely displaced fractures, surgery gave no benefit at 2 years and more complications (20.8% against 5.2%). The groups were not randomized. Studies do not fully agree: a review of 12 studies found a faster return to activity and better Constant scores with surgery, again with more complications. Surgery is for an open fracture, threatened skin, nerve or vessel trouble, or a bone that does not heal. He has none of these.",
+        "distractors": [
+          {
+            "option": "Closed reduction under sedation",
+            "error": "Tries to make the film look straight",
+            "category": "overtreatment",
+            "why": "A sling does not hold a reduction, and children do well without one."
+          },
+          {
+            "option": "Distal clavicle excision",
+            "error": "Uses an operation for the wrong end of the bone",
+            "category": "fit",
+            "why": "His break is midshaft, and the outer end is healthy."
+          },
+          {
+            "option": "Intramedullary nailing this week",
+            "error": "Treats the film and not the patient",
+            "category": "overtreatment",
+            "why": "In patients aged 12 to 18, nails gave no better function than a sling."
+          },
+          {
+            "option": "Plate fixation this week",
+            "error": "Applies the adult discussion to a child",
+            "category": "fit",
+            "why": "In an active adult a plate is a fair discussion. At 12 it adds complications without a lasting gain."
+          }
+        ]
+      }
+    ],
+    "reveal": {
+      "annotations": [],
+      "scienceCard": {
+        "mechanism": "A fall with a direct load on the shoulder. The clavicle breaks at its middle, where it is thinnest.",
+        "stability": "A child's thick periosteum helps hold the ends. The source calls this a greenstick fracture on CT, although the film looks more displaced than that.",
+        "bloodSupply": "Good in a child. Nonunion was 0.4% in the 10 to 18 age group.",
+        "healing": "Usually heals in a sling, then gentle motion. The boy on this film went back to the playground at 3 weeks and broke it again about a month after the injury.",
+        "missRisk": "Not looking at the hand. The boy on this film had mild venous congestion, and CT showed the clavicle pressing on the vessels beneath it. A swollen or discolored hand needs an urgent specialist call."
+      },
+      "pearl": "Midshaft clavicle at 12: check the skin and the hand, then start with a sling.",
+      "attendingTip": "Put both hands side by side and compare color, warmth and swelling. Then tell the parents two things: expect a bump, and keep him off the playground until we say so."
+    },
+    "tags": [
+      "trauma",
+      "homogeneous-options"
+    ],
+    "sources": [
+      {
+        "label": "Heyworth et al 2022, operative versus nonoperative treatment of completely displaced midshaft clavicle fractures in adolescents, prospective cohort (PMID 35984091)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35984091/"
+      },
+      {
+        "label": "Gao et al 2019, displaced midshaft clavicle fractures in children and adolescents, systematic review of 12 studies (PMID 31633645)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31633645/"
+      },
+      {
+        "label": "Riiser and Molund 2021, displaced midshaft clavicle fractures at ages 12 to 18, retrospective comparison (PMID 33606445)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33606445/"
+      },
+      {
+        "label": "Song et al 2019, nonoperative versus operative treatment in adolescents, comparative study (PMID 30222625)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30222625/"
+      },
+      {
+        "label": "Pecci and Kreher 2008, Clavicle fractures, American Family Physician",
+        "url": "https://www.aafp.org/pubs/afp/issues/2008/0101/p65.html"
+      },
+      {
+        "label": "Pillai et al, depressed clavicle fracture in a child with venous congestion, source of this film (PMID 40525900), CC BY 4.0",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12890044/"
+      }
+    ],
+    "fieldVariant": {
+      "setting": "District hospital: X-ray available, no orthopedist. The nearest surgeon who treats children is 5 hours away at the family's cost.",
+      "constraints": [
+        "no-orthopedics",
+        "transfer-delay"
+      ],
+      "stem": "His parents ask if they should travel tonight to have the bone plated. Which of the following is the most appropriate next step in management?",
+      "options": [
+        "Closed reduction here without imaging",
+        "Discharge without a return visit",
+        "Referral this week for plate fixation",
+        "Sling with early follow-up",
+        "Transfer tonight for surgery"
+      ],
+      "correctIndex": 3,
+      "explanation": "He can be treated here. His skin is safe and his hand is normal, so a night trip adds cost and no benefit. The follow-up visit is what makes this safe: look at the skin and the hand again, and check that he is staying off the playground. Show the parents what a swollen or discolored hand looks like before they leave.",
+      "sameAnswerReason": "Distance does not change the plan, because a sling is the first choice for him even with a surgeon next door.",
+      "fieldNotes": {
+        "changes": "The parents are the ones watching the hand, so teach them the warning signs before they go home.",
+        "unchanged": "A closed midshaft fracture in a 12-year-old with a normal hand starts with a sling.",
+        "evidence": "In a prospective cohort aged 10 to 18 with completely displaced fractures, surgery gave no benefit at 2 years, with complications in 20.8% against 5.2%.",
+        "evidenceSource": 0,
+        "transferTrigger": "Send him now if the hand becomes swollen, discolored, cold or numb, if the skin over the bone tents or breaks, or if he is short of breath."
+      },
+      "evidenceGrade": "B",
+      "sources": [
+        {
+          "label": "Heyworth et al 2022, operative versus nonoperative treatment of completely displaced midshaft clavicle fractures in adolescents, prospective cohort (PMID 35984091)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35984091/",
+          "pmid": "35984091",
+          "doi": "10.1177/03635465221114420"
+        }
+      ],
+      "distractors": [
+        {
+          "option": "Closed reduction here without imaging",
+          "error": "Feels the need to do something",
+          "category": "overtreatment",
+          "why": "A sling would not hold the reduction, and he does not need one."
+        },
+        {
+          "option": "Discharge without a return visit",
+          "error": "Mistakes no surgery for no care",
+          "category": "undertreatment",
+          "why": "Someone must check the skin and the hand again, and tell him when he can play."
+        },
+        {
+          "option": "Referral this week for plate fixation",
+          "error": "Treats distance as a reason to operate",
+          "category": "overtreatment",
+          "why": "Surgery is not his first choice in any setting."
+        },
+        {
+          "option": "Transfer tonight for surgery",
+          "error": "Treats a crooked film as an emergency",
+          "category": "timing",
+          "why": "Safe skin, a good pulse and a normal hand mean there is no emergency."
+        }
+      ]
+    },
+    "lengthTier": "short",
+    "keyInfo": [
+      "12-year-old",
+      "The skin is intact and not tented",
+      "The right hand is warm with normal color, the arm is not swollen, the radial pulse is 2+"
+    ]
   }
 ]

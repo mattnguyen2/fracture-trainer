@@ -33,7 +33,7 @@ CC BY only. No CC BY-SA, NC or ND film is a candidate, including as a fallback. 
 | Humeral shaft | [PMC13110351](https://pmc.ncbi.nlm.nih.gov/articles/PMC13110351/), Figure 1 (AP and lateral) | CC BY 4.0 | No | Good, low resolution |
 | Femoral shaft | [PMC11625105](https://pmc.ncbi.nlm.nih.gov/articles/PMC11625105/), Figure 1, panel A only | CC BY 4.0 | Yes, 1, over soft tissue | Usable once retouched, one view. **Q2 unkeyed** |
 | Monteggia | [PMC13726549](https://pmc.ncbi.nlm.nih.gov/articles/PMC13726549/), Figure 1, panels a and b | CC BY 4.0 | No | Strong |
-| Galeazzi | [PMC8476194](https://pmc.ncbi.nlm.nih.gov/articles/PMC8476194/), Figure 1, right-arm panels of a and b | CC BY 3.0 | No | Good |
+| Galeazzi | [PMC8476194](https://pmc.ncbi.nlm.nih.gov/articles/PMC8476194/), Figure 1, right-arm panels of a and b | CC BY 4.0 | No | Good |
 | Maisonneuve | [PMC12809104](https://pmc.ncbi.nlm.nih.gov/articles/PMC12809104/), Figure 3, panels A and B (case 1) | CC BY 4.0 | Yes, 5, one over the fibula | **Reveal only.** No question film yet |
 | Bennett | [PMC4519440](https://pmc.ncbi.nlm.nih.gov/articles/PMC4519440/), Figure 7 | CC BY 4.0 | Yes, 2, one over the trapezium | **Reveal only.** No question film yet |
 | Lisfranc | [PMC13159756](https://pmc.ncbi.nlm.nih.gov/articles/PMC13159756/), Figure 1 | CC BY 4.0 | No | Strong, one view. **Q2 unkeyed** |
@@ -345,8 +345,8 @@ System: Galeazzi (distance from the wrist joint). Difficulty: 2.
 **Film.** Right forearm. Simple displaced fracture of the distal radial shaft, ulna intact, ulnar head out of line with the radius at the wrist.
 
 - File and crop: `cureus-0013-00000017491-i01.jpg`. Right AP (0,0,234,509); right lateral (412,0,592,509) of 750x509.
-- Caution: The source patient had BOTH forearms injured. The case uses the right arm only, so the stem is not his full history. The view labelled lateral shows the elbow nearly AP. License is 3.0, not 4.0.
-- Draft attribution: Panagopoulos A et al., Cureus 2021, Figure 1, right-arm panels of a and b, doi:10.7759/cureus.17491, CC BY 3.0, cropped.
+- Caution: The source patient had BOTH forearms injured. The case uses the right arm only, so the stem is not his full history. The view labelled lateral shows the elbow nearly AP. License is 4.0, per the article PDF. PMC's 3.0 tag is wrong (corrected 2026-12-29).
+- Draft attribution: Panagopoulos A et al., Cureus 2021, Figure 1, right-arm panels of a and b, doi:10.7759/cureus.17491, CC BY 4.0, cropped.
 
 **History.** A 31-year-old man is evaluated in the emergency department 2 hours after his bicycle hit the side of a car and he fell onto his right hand. The distal forearm is swollen and angulated, and the ulnar side of the wrist is prominent and tender. The skin is closed. The radial pulse is 2+, and median, ulnar and radial nerve function is intact. The forearm is soft. He works as a mechanic. Radiographs are shown.
 

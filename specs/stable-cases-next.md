@@ -1,6 +1,6 @@
 # Next easy cases: three picks from films already found
 
-2026-12-29. **Record only.** No film was imported, and no case, ATTRIBUTION.md row or app code was changed.
+**Built 2026-12-29:** picks 1 to 3, as attr-0149 to attr-0151. `content/cases/` is now the source for them. The checker flags are in the Reader queue in `demographics-audit.md`, all Reader TBD. The rest of this file is the record from before the build.
 
 "Stable" here means a dependable case: clear licence, matching patient, and an answer that holds even if the checker is strict. It does not mean every fracture is mechanically stable.
 

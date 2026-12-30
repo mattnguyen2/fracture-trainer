@@ -135,7 +135,8 @@
   "exampleCaseIds": [
     "clavicle-allman-001",
     "clavicle-allman-002",
-    "clavicle-allman-003"
+    "clavicle-allman-003",
+    "clavicle-allman-004"
   ],
   "exampleCases": [
     {
@@ -155,6 +156,12 @@
       "classification": "Allman Group III",
       "imageStatus": "licensed",
       "note": "CC BY 4.0 image (Pokle et al., Cureus 2024, Fig. 1) per final2 attribution rows; licensed Dec 19, 2026. Stem/explanation contradiction fixed: skin tenting and displacement justify urgent CT because AP cannot exclude posterior displacement."
+    },
+    {
+      "id": "clavicle-allman-004",
+      "classification": "Allman Group I",
+      "imageStatus": "licensed",
+      "note": "CC BY 4.0 image (Pillai et al., Ann R Coll Surg Engl, Fig. 2, attr-0151), right clavicle of a 12-year-old boy. The real boy had a cervical rib and mild venous congestion; the reveal says so. Still needs a reader."
     }
   ],
   "uncertainties": [

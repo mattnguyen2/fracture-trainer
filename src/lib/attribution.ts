@@ -52,5 +52,5 @@ export const OWN_LICENSE = "All rights reserved";
 /** Credit line in the format ATTRIBUTION.md asks for on the image / reveal screen. */
 export function creditLine(r: AttributionRow): string {
   if (r.license === OWN_LICENSE) return `"${r.title}" by ${r.author}. ${r.license}. Source: ${r.sourceUrl}. Changes: ${r.changes}.`;
-  return `"${r.title}" by ${r.author}, via ${r.sourceUrl}, licensed under ${r.license}. Changes: ${r.changes}.`;
+  return `"${r.title}" by ${r.author}, via ${r.sourceUrl}, licensed under ${r.license} (${r.licenseUrl}). Changes: ${r.changes}.`;
 }
