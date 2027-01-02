@@ -36,8 +36,8 @@ def topology(v, f):
             "pieces": len({find(i) for i in np.unique(f)}), "euler": int(len(np.unique(f)) - len(n) + len(f)), "zeroAreaTriangles": int((area < 1e-6).sum()), "volumeMl": round(float(vol), 2)}
 
 
-def crossings(v, f, w=None, g=None):
-    """Triangle pairs where an edge of one passes through the other. One mesh: self-intersection. Two: overlap."""
+def crossings(v, f, w=None, g=None, which=False):
+    """Triangle pairs where an edge of one passes through the other. One mesh: self-intersection. Two: overlap. With which, the pairs instead of their number."""
     same = w is None
     w, g = (v, f) if same else (w, g)
     A, B = v[f], w[g]
@@ -65,7 +65,7 @@ def crossings(v, f, w=None, g=None):
                 vv = inv * np.einsum("ij,ij->i", d, q)
                 t = inv * np.einsum("ij,ij->i", e2, q)
                 hit |= (np.abs(det) > 1e-12) & (u >= 0) & (vv >= 0) & (u + vv <= 1) & (t >= 0) & (t <= 1)
-    return int(hit.sum()) // (2 if same else 1)
+    return p[hit] if which else int(hit.sum()) // (2 if same else 1)
 
 
 def measure(P, G):

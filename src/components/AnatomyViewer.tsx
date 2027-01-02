@@ -103,7 +103,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   const [layers, setLayers] = useState<ReadonlySet<LayerGroup>>(() => openingGroups(firstRegion));
   /** The region's layer files. Missing: not asked for yet. */
   const [files, setFiles] = useState<Partial<Record<LayerGroup, "loading" | "ready" | "failed">>>({});
-  const [ghostOn, setGhostOn] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
   /** Kept, because its answers are shuffled. */
@@ -186,9 +185,9 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
   const lit = mode === "explore" ? selected : mode === "name" ? (q?.target.id ?? null) : q?.done ? q.target.id : null;
   useEffect(() => {
     if (status !== "ready" || !region) return;
-    sceneRef.current?.setShown(shownIds(region, layers, mode !== "explore", ghostOn));
+    sceneRef.current?.setShown(shownIds(region, layers, mode !== "explore"));
     sceneRef.current?.highlight(lit, solo);
-  }, [status, region, mode, layers, files, ghostOn, lit, solo]);
+  }, [status, region, mode, layers, files, lit, solo]);
 
   const onTap = useCallback(
     (tap: Tap) => {
@@ -216,7 +215,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
     setRegionId(id);
     dialogRef.current?.scrollTo({ top: 0 });
   };
-  const ghost = region?.structures.find((s) => s.ghost);
   const soon = region ? LAYER_GROUPS.filter((l) => switchFor(region, l.id) === "soon").map((l) => l.label.toLowerCase()) : [];
 
   const showGroup = (group: LayerGroup) => {
@@ -260,7 +258,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
     else ask(m, 0);
   };
   const select = (s: AnatomyStructure) => {
-    if (s.ghost) setGhostOn(true);
     if (!layers.has(groupOf(s.layer))) showGroup(groupOf(s.layer));
     setSelected(s.id);
     view(s.view);
@@ -401,17 +398,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                       />
                     );
                   })}
-                  {ghost?.ghost && (
-                    <LayerPill
-                      on={ghostOn}
-                      dot="bg-[#a9a3e0]"
-                      label={ghost.ghost.toggle}
-                      onClick={() => {
-                        setGhostOn(!ghostOn);
-                        if (ghostOn && selected === ghost.id) setSelected(null);
-                      }}
-                    />
-                  )}
                 </div>
               )}
               {LAYER_GROUPS.map(({ id, label }) => {
@@ -426,7 +412,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                   )
                 );
               })}
-              {ghost?.ghost && ghostOn && <p className="text-center text-sm leading-snug text-muted">{ghost.ghost.label}</p>}
               <div aria-live="polite">
                 {byId(selected) ? (
                   <SlideUp key={selected}>
@@ -538,7 +523,6 @@ export function AnatomyViewer({ region: firstRegion, credits, start: startMode =
                 <div className="flex flex-col gap-2 pb-2">
               {soon.length > 0 && <p>Coming soon for this region: {soon.join(" and ")}.</p>}
               <p>{region.note}</p>
-              {ghost?.ghost && <p>{ghost.ghost.off}</p>}
               <p className="[overflow-wrap:anywhere]"><Credit text={credits[region.model.attributionId]} /></p>
               {LAYER_GROUPS.map(({ id }) => {
                 const file = region.layerFiles?.[id];

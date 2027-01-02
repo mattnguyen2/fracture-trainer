@@ -1,0 +1,236 @@
+{
+ "file": "own-c1.fd3cdb0138.glb",
+ "sha256": "fd3cdb01389055ce06f7cd51989018474f75c58b98b7fa16164246b787dc8df8",
+ "bytes": 73356,
+ "frozen": "2026-12-31",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "status": "not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1118-1301.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "e990fd77630bc87ed3ff2f75e7785e13af3b138e8a4b0da845ed45741700dd77",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "8ba90fc2b37442120371ae452e87147836a396f8e036d219083aadf54f7cfb88",
+   "licence": "MIT"
+  },
+  {
+   "name": "cache lumbar/scripts and lumbar/neck",
+   "sha256": {
+    "scripts/lum.py": "e1aa5463c0b8372c07e89884a13a31dbc18f38ca579530defb053c939f581d69",
+    "scripts/s2.py": "a2604d10ba91c193413873d24069ce049c53c6c50f0150509a67bf49a24bb04c",
+    "scripts/s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
+    "neck/scripts/nb.py": "db4523d9b2bd5adf2fc439c3c331aee90194be1cee094526d6c6381caec864be",
+    "neck/scripts/build.py": "bda6b3727ea2cf899d1aa54871d3da64fa61502ecee188ecdd1742d5796afc52",
+    "neck/scripts/zone.py": "05dbcac5bde3c82118fce2966f8128f0781952d04e54abb7d788958d1534f21c",
+    "neck/scripts/score.py": "92efdc4c89df4dfb4cce3e32e7dbe23111034e3c4e0f870fc5d5e26f10a73060",
+    "neck/scripts/freeze.py": "c36108bd147efcb05e23e10733c9e1b6f6fac5846b2030ce9de7401784623f4a",
+    "neck/seeds.py": "e32f5e7da09f57fe3acc440d70349526e9420c2f334ef393315e8eaf84f62f29"
+   }
+  }
+ ],
+ "handPlaced": {
+  "seedPoints": 17,
+  "faint": 2,
+  "fill": 0,
+  "open": 15,
+  "note": "faint: boxes with a lower edge value. fill: balls where marrow was closed. open: spots where an opening was kept. The zone boxes were also set by hand"
+ },
+ "levels": "C1 because it is number 7 above the frozen T1, which carries the first rib, and it sits on the frozen C2. Counting down from the skull on the same scan gives the same number.",
+ "openings": {
+  "euler": -4,
+  "why": "the canal and one closed artery hole in each side process, both dark in the scan"
+ },
+ "tierC": {
+  "her-c1": "The left upper joint surface, facing the skull base. The right upper joint surface, facing the skull base. The back of the front arch, facing the dens",
+  "decided": "by the builder, by the rule used for T1 to T12. Under the two-thirds rule by number: zone left upper joint 53.6%, zone right upper joint 57.0%, zone back of the front arch 51.6%, facing occipital (3 mm) 56.3%. Not yet confirmed by Mathew"
+ },
+ "zones": {
+  "where": "node extras.zones: first triangle and count, this file only",
+  "seenPct": {
+   "whole": {
+    "seen": 89.7,
+    "control": 13.0,
+    "areaMm2": 7368
+   },
+   "left upper joint": {
+    "seen": 51.2,
+    "control": 10.6,
+    "areaMm2": 405
+   },
+   "right upper joint": {
+    "seen": 57.9,
+    "control": 10.5,
+    "areaMm2": 403
+   },
+   "back of the front arch": {
+    "seen": 50.9,
+    "control": 11.1,
+    "areaMm2": 448
+   },
+   "rest": {
+    "seen": 97.0,
+    "control": 13.1,
+    "areaMm2": 6112
+   }
+  },
+  "byPart": {
+   "whole": {
+    "points": 12000,
+    "seen": 89.8,
+    "faint": 85.8,
+    "control": 14.0
+   },
+   "spinous and arch": {
+    "points": 1090,
+    "seen": 100.0,
+    "faint": 99.4,
+    "control": 17.6
+   },
+   "joint pillar left": {
+    "points": 2178,
+    "seen": 98.6,
+    "faint": 96.7,
+    "control": 12.0
+   },
+   "joint pillar right": {
+    "points": 1902,
+    "seen": 93.8,
+    "faint": 97.4,
+    "control": 10.4
+   },
+   "zone left upper joint": {
+    "points": 686,
+    "seen": 53.6,
+    "faint": 43.7,
+    "control": 11.8
+   },
+   "zone right upper joint": {
+    "points": 702,
+    "seen": 57.0,
+    "faint": 52.0,
+    "control": 10.7
+   },
+   "zone back of the front arch": {
+    "points": 731,
+    "seen": 51.6,
+    "faint": 39.7,
+    "control": 11.2
+   },
+   "facing occipital (3 mm)": {
+    "points": 1646,
+    "seen": 56.3,
+    "faint": 46.1,
+    "control": 11.2
+   },
+   "facing her-c2 (3 mm)": {
+    "points": 1895,
+    "seen": 78.1,
+    "faint": 57.4,
+    "control": 13.0
+   },
+   "everything else": {
+    "points": 3503,
+    "seen": 99.4,
+    "faint": 99.4,
+    "control": 17.2
+   }
+  }
+ },
+ "knownFlaws": [
+  "The gaps to the skull base and to the dens are narrow. The edges there follow the dark line between the bones, but fewer of them pass the edge rule than elsewhere.",
+  "A loose fleck of calcium under the front arch was left out."
+ ],
+ "notes": [
+  "Neighbours checked: occipital, her-c2, from their frozen files. Bones above it that are not built yet are only marked as neighbours here.",
+  "Sizes were not judged: no sourced values in the repo.",
+  "Lying down, unloaded. Do not teach the curve of the standing spine from it.",
+  "Photographs were not used."
+ ],
+ "pose": [
+  "body frame of the frozen chest: a shift only, [5.15625, 1312.0, -37.96875] mm from the scan"
+ ],
+ "bones": [
+  {
+   "id": "her-c1",
+   "side": "middle",
+   "node": "own_cervical_c1",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 2 loose pieces, 0.01 ml in all",
+    "closing 1.0 mm and filling marrow added 2.04 ml",
+    "thin wall: 0.83 ml filled from the 130 HU copy, set in 1.0 mm",
+    "thin wall of a side process, cols 190 to 202: 0.12 ml added at 110 HU",
+    "thin wall of a side process, cols 199 to 207: 0.08 ml added at 110 HU",
+    "opening kept at slice 1166.2, row 216.3, col 226.5: 4.2 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 227.3: 4.2 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 228.1: 2.9 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 228.9: 3.4 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 229.7: 2.8 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 230.5: 1.8 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 231.3: 1.8 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 232.1: 2.1 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 232.9: 4.1 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 233.7: 4.0 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 234.5: 2.9 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 235.3: 2.5 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 236.1: 0.9 mm3",
+    "opening kept at slice 1166.2, row 216.3, col 236.9: 0.4 mm3",
+    "opening kept at slice 1165.4, row 218.2, col 237.3: 2.8 mm3",
+    "clearance beside neighbours: 0.28 ml taken off",
+    "smoothing moved points by 0.141 mm on average, 0.37 mm at most; volume 18.89 -> 18.87 ml",
+    "simplified 87390 -> 20000 triangles; error 0.007 mm mean, 0.05 mm max",
+    "simplified to 4000 triangles, joints stepped back"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "her-c1": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 18.82,
+    "selfIntersections": 0,
+    "eulerExpected": -4,
+    "lossMeanMm": 0.028,
+    "lossMaxMm": 0.16
+   }
+  },
+  "pairs": {
+   "her-c1/occipital": {
+    "closestMm": 0.42,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-c1/her-c2": {
+    "closestMm": 0.44,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fails": []
+ }
+}

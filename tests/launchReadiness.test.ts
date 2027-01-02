@@ -32,7 +32,7 @@ function checkNotes(r: Noted) {
   const variant = r.donor?.variant;
   for (const t of [r.donor?.label, variant?.label, variant?.note, r.limits, ...Object.values(r.layerFiles ?? {}).map((f) => f.limits)]) if (t) expect(html).toContain(t);
   for (const s of r.structures) {
-    for (const t of [s.tierReason, s.tierCEdge, s.tierCZone, s.variant?.label, s.variant?.note, s.holdsTierC, s.ghost?.card, s.ghost?.label]) if (t) expect(html, s.id).toContain(t);
+    for (const t of [s.tierReason, s.tierCEdge, s.tierCZone, s.variant?.label, s.variant?.note, s.holdsTierC]) if (t) expect(html, s.id).toContain(t);
     if (s.drawn) expect(html).toContain(`${s.name}:</span> Drawn`);
   }
 }

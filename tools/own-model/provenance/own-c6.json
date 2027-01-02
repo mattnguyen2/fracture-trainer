@@ -1,0 +1,217 @@
+{
+ "file": "own-c6.b62680c439.glb",
+ "sha256": "b62680c43910480df77d6841ef4e8678a656351eb31bd2f4d78add967cc8912e",
+ "bytes": 73288,
+ "frozen": "2026-12-31",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "status": "not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1118-1301.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "e990fd77630bc87ed3ff2f75e7785e13af3b138e8a4b0da845ed45741700dd77",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "1cb45ef10cedabbc6e931944383dcaabd5381c3c8621c04692d73f3038303579",
+   "licence": "MIT"
+  },
+  {
+   "name": "cache lumbar/scripts and lumbar/neck",
+   "sha256": {
+    "scripts/lum.py": "e1aa5463c0b8372c07e89884a13a31dbc18f38ca579530defb053c939f581d69",
+    "scripts/s2.py": "a2604d10ba91c193413873d24069ce049c53c6c50f0150509a67bf49a24bb04c",
+    "scripts/s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
+    "neck/scripts/nb.py": "f073d614829264d0702322622c60937254936aa890c83913972f4869dc047d08",
+    "neck/scripts/build.py": "bda6b3727ea2cf899d1aa54871d3da64fa61502ecee188ecdd1742d5796afc52",
+    "neck/scripts/zone.py": "05dbcac5bde3c82118fce2966f8128f0781952d04e54abb7d788958d1534f21c",
+    "neck/scripts/score.py": "92efdc4c89df4dfb4cce3e32e7dbe23111034e3c4e0f870fc5d5e26f10a73060",
+    "neck/scripts/freeze.py": "c36108bd147efcb05e23e10733c9e1b6f6fac5846b2030ce9de7401784623f4a",
+    "neck/seeds.py": "51234f2e967fe860fa8b9338aa26d52fe18843c80e58a8701c4719e4c6951910"
+   }
+  }
+ ],
+ "handPlaced": {
+  "seedPoints": 63,
+  "faint": 3,
+  "fill": 0,
+  "open": 0,
+  "note": "faint: boxes with a lower edge value. fill: balls where marrow was closed. open: spots where an opening was kept. The zone boxes were also set by hand"
+ },
+ "levels": "C6 because it is number 2 above the frozen T1, which carries the first rib, and it sits on the frozen C7. Counting down from the skull on the same scan gives the same number.",
+ "openings": {
+  "euler": -4,
+  "why": "the canal and one closed artery hole in each side process, both dark in the scan"
+ },
+ "tierC": {
+  "her-c6": "The left side process with its artery hole: the wall is fainter than the bone threshold. The right side process with its artery hole: the wall is fainter than the bone threshold",
+  "decided": "by the builder, by the rule used for T1 to T12. Under the two-thirds rule by number: zone left 61.4%, zone right 58.8%. Not yet confirmed by Mathew"
+ },
+ "zones": {
+  "where": "node extras.zones: first triangle and count, this file only",
+  "seenPct": {
+   "whole": {
+    "seen": 89.9,
+    "control": 12.9,
+    "areaMm2": 5700
+   },
+   "left": {
+    "seen": 63.4,
+    "control": 5.4,
+    "areaMm2": 605
+   },
+   "right": {
+    "seen": 59.2,
+    "control": 6.2,
+    "areaMm2": 443
+   },
+   "rest": {
+    "seen": 95.9,
+    "control": 13.9,
+    "areaMm2": 4652
+   }
+  },
+  "byPart": {
+   "whole": {
+    "points": 12000,
+    "seen": 89.5,
+    "faint": 90.9,
+    "control": 12.7
+   },
+   "body wall": {
+    "points": 1541,
+    "seen": 99.1,
+    "faint": 98.0,
+    "control": 10.8
+   },
+   "top of the body": {
+    "points": 688,
+    "seen": 99.1,
+    "faint": 93.3,
+    "control": 12.2
+   },
+   "bottom of the body": {
+    "points": 783,
+    "seen": 99.7,
+    "faint": 77.5,
+    "control": 12.0
+   },
+   "spinous and arch": {
+    "points": 2127,
+    "seen": 97.8,
+    "faint": 97.7,
+    "control": 16.6
+   },
+   "joint pillar left": {
+    "points": 1744,
+    "seen": 88.4,
+    "faint": 74.5,
+    "control": 16.2
+   },
+   "joint pillar right": {
+    "points": 1564,
+    "seen": 97.4,
+    "faint": 86.5,
+    "control": 16.4
+   },
+   "zone left": {
+    "points": 1220,
+    "seen": 61.4,
+    "faint": 99.8,
+    "control": 5.0
+   },
+   "zone right": {
+    "points": 930,
+    "seen": 58.8,
+    "faint": 98.7,
+    "control": 6.5
+   },
+   "facing her-c7 (3 mm)": {
+    "points": 1354,
+    "seen": 90.2,
+    "faint": 72.5,
+    "control": 15.3
+   },
+   "everything else": {
+    "points": 1312,
+    "seen": 92.8,
+    "faint": 91.2,
+    "control": 12.0
+   }
+  }
+ },
+ "knownFlaws": [
+  "Both side processes: their walls were found at 100 HU, below the 250 HU used elsewhere, inside boxes set by hand. Their outline can be off by about 1 mm."
+ ],
+ "notes": [
+  "Neighbours checked: her-c7, from their frozen files. Bones above it that are not built yet are only marked as neighbours here.",
+  "Sizes were not judged: no sourced values in the repo.",
+  "Lying down, unloaded. Do not teach the curve of the standing spine from it.",
+  "Photographs were not used."
+ ],
+ "pose": [
+  "body frame of the frozen chest: a shift only, [5.15625, 1312.0, -37.96875] mm from the scan"
+ ],
+ "bones": [
+  {
+   "id": "her-c6",
+   "side": "middle",
+   "node": "own_cervical_c6",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 15 loose pieces, 0.01 ml in all",
+    "closing 1.0 mm and filling marrow added 1.22 ml",
+    "thin wall: 0.47 ml filled from the 130 HU copy, set in 1.0 mm",
+    "thin wall of a side process, cols 246 to 262: 0.54 ml added at 100 HU",
+    "thin wall of a side process, cols 198 to 216: 0.34 ml added at 100 HU",
+    "thin wall of a side process, cols 213 to 219: 0.05 ml added at 80 HU",
+    "clearance beside neighbours: 0.07 ml taken off",
+    "smoothing moved points by 0.141 mm on average, 0.38 mm at most; volume 12.47 -> 12.46 ml",
+    "simplified 67772 -> 20000 triangles; error 0.006 mm mean, 0.04 mm max",
+    "simplified to 4000 triangles, joints stepped back"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "her-c6": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 12.43,
+    "selfIntersections": 0,
+    "eulerExpected": -4,
+    "lossMeanMm": 0.026,
+    "lossMaxMm": 0.19
+   }
+  },
+  "pairs": {
+   "her-c6/her-c7": {
+    "closestMm": 0.35,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fails": []
+ }
+}

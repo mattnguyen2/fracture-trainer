@@ -1,6 +1,6 @@
 # Phone frame rate test: protocol (2026-12-25)
 
-**Open: the next light body has not been tested on any phone (section 11).**
+**The light body with her whole spine passed on Mathew's iPhone, 2027-01-01 (section 12). It is the released body.**
 **Status of the released body: passed on an iPhone 17 Pro, 2026-12-25 (section 10). Regions released the same day.** No Android was tested: Mathew released on the iPhone alone, which replaces the two-phone rule below.
 It was the shipping gate in `full-skeleton-view.md` sections 8 and 13.
 The pass marks below were fixed before any phone was measured. Do not change them after seeing a result.
@@ -148,3 +148,29 @@ On model 1 the side processes of the lower spine are now paler than the rest. Th
 **After a pass: open the gate.** In `content/anatomy/index.json`, `phoneGate`, replace `"passed": null` with
 `"passed": { "date": "2026-12-..", "phone": "iPhone 17 Pro", "system": "iOS .." }`, fill in the table above, run `npm test`, `npm run check:launch` and `npm run build`, and commit. Nothing else changes by hand.
 **After a fail:** leave `passed` at null. The app keeps the released body.
+
+## 12. Retest: the skeleton with her whole spine (passed 2027-01-01)
+
+**Why:** `light-body.2ee139c3a3.glb` has 39,746 triangles in 39 draw calls. The last pass had 39,988 in 35. It is a new file, so it must pass itself.
+Checked on the Mac only: the page loads, shows the full count and swaps 10 rounds in a phone-sized WebKit window. That says nothing about a phone's speed.
+
+1. Mac and iPhone on the same home Wi-Fi. iPhone: Low Power Mode off, unplugged, not hot, other tabs closed.
+2. On the Mac, in Terminal: `REPO=~/Desktop/fracture-trainer-skeleton-finish ~/Desktop/fracturely-own-model-cache/phone-test/start.sh`. Without `REPO` it looks at main and stops with an error.
+3. On the iPhone, open the address it prints, in Safari. The line under the model must read **39,746 triangles, 39 parts**. If not, stop.
+4. Tap **Auto run**, hands off for about 20 seconds.
+5. Turn with one finger for 10 seconds, then pinch in and out for 10 seconds.
+6. Tap 5 bones. Include the neck, the upper back and the lower back: each should turn blue as one block, with no line between its pieces.
+7. Tap **Next model** and repeat steps 4 to 6 on the spine.
+8. Tap **Swap test, 10 rounds**, hands off.
+9. Scroll down, screenshot the whole table, and note the iPhone model and iOS version. Press Ctrl+C on the Mac.
+
+Pass marks are those of section 5: 30 fps or more, 5% slow frames or fewer, none over 100 ms, slowest tap 50 ms or less, 10 clean swaps.
+
+**After a pass:** fill in `passed` in `content/anatomy/index.json` as in section 11, and the table below.
+**After a fail:** leave it at null. The app keeps `light-body.2991f5296d.glb`.
+
+| Date | Phone | System | File | Result |
+|---|---|---|---|---|
+| 2027-01-01 | iPhone, model not given | iOS, version not given | `light-body.2ee139c3a3.glb` | **Pass**, as reported by Mathew. No figures passed on |
+
+The gate is open in `content/anatomy/index.json`. The test page built that day held this exact file (its build record names `2ee139c3a3`, 39,746 triangles).

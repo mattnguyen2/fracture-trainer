@@ -9,7 +9,6 @@ const tierNote = (s: AnatomyStructure) =>
     s.tierCZone && `The paler parts are uncertain. ${s.tierCZone}`,
     s.variant && `${s.variant.label}. ${s.variant.note}`,
     s.holdsTierC,
-    s.ghost && `${s.ghost.card} ${s.ghost.label}`,
   ]
     .filter(Boolean)
     .join(" ");

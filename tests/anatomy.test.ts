@@ -115,7 +115,7 @@ describe.each(every.map((r) => [r.region, r] as const))("model file: %s", (_, r)
       expect(bytes).toBeLessThanOrEqual(MAX_MODEL_BYTES);
       expect(tris).toBeLessThanOrEqual(MAX_TRIANGLES);
     }
-    const shown = shownIds(r, openingGroups(r), false, true); // the ghost counts, though it opens hidden
+    const shown = shownIds(r, openingGroups(r), false);
     const onOpening = meshNodes.filter((n) => idOf(n) === "" || shown.has(idOf(n)));
     const openingTris = onOpening.flatMap((n) => gltf.meshes[n.mesh!].primitives).reduce((n, p) => n + gltf.accessors[p.indices].count / 3, 0);
     if (!HEAVY.includes(r.region)) expect(openingTris).toBeLessThanOrEqual(MAX_TRIANGLES_DEFAULT);
@@ -138,13 +138,13 @@ describe.each(every.map((r) => [r.region, r] as const))("model file: %s", (_, r)
 const HEAVY = ["own-foot", "own-skull", "own-pelvis-hip", "own-wrist-hand", "own-ribs-sternum", "own-spine"];
 
 describe("our own bones", () => {
-  const tierC = (key: "tier" | "tierCEdge") =>
+  const tierC = (key: "tier" | "tierCEdge" | "tierCZone") =>
     own.flatMap((r) => inFirstFile(r).filter((s) => s[key]).map((s) => s.id));
 
-  it("are released: 12 regions, the skeleton first, and no case pack opens one", () => {
+  it("are released: 15 regions, the skeleton first, and no case pack opens one", () => {
     expect(own.map((r) => r.region).sort()).toEqual([
-      "own-ankle", "own-body", "own-elbow-forearm", "own-foot", "own-leg",
-      "own-pelvis-hip", "own-ribs-sternum", "own-shoulder-arm", "own-skull", "own-spine", "own-thigh-knee", "own-wrist-hand",
+      "own-ankle", "own-body", "own-elbow-forearm", "own-foot", "own-leg", "own-lumbar", "own-neck", "own-pelvis-hip",
+      "own-ribs-sternum", "own-shoulder-arm", "own-skull", "own-spine", "own-thigh-knee", "own-upper-spine", "own-wrist-hand",
     ]);
     expect(HUB.hero.region).toBe("own-body");
     for (const r of own) expect(r.packs).toEqual([]);
@@ -166,7 +166,7 @@ describe("our own bones", () => {
   });
 
   it("match the frozen files: hash, donor, side and triangles", () => {
-    for (const { region } of [...own.filter((p) => p.region !== "own-body"), { region: "own-lumbar" }]) {
+    for (const { region } of own.filter((p) => p.region !== "own-body")) {
       const r = readJson(`content/anatomy/${region}.json`);
       const p = readJson(r.frozen.provenance);
       expect([r.frozen.file, r.frozen.sha256]).toEqual([p.file, p.sha256]);
@@ -175,7 +175,7 @@ describe("our own bones", () => {
         expect([w.file, w.sha256]).toEqual([q.file, q.sha256]);
         return { ...q, bones: q.bones.filter((b: { id: string }) => !w.only || w.only.includes(b.id)) };
       });
-      expect(more).toHaveLength({ "own-ribs-sternum": 1, "own-thigh-knee": 1, "own-foot": 2 }[region] ?? 0);
+      expect(more).toHaveLength({ "own-ribs-sternum": 1, "own-thigh-knee": 1, "own-foot": 2, "own-lumbar": 3, "own-upper-spine": 8, "own-neck": 6 }[region] ?? 0);
       expect(p.source.donor).toContain(r.donor.id);
       type Bone = { id: string; node: string; side: string };
       expect(inFirstFile(r).map((s) => s as unknown as AnatomyStructureRow).map((s) => [s.id, s.nodes[0], s.side, s.triangles])).toEqual(
@@ -185,9 +185,10 @@ describe("our own bones", () => {
   });
 
   it("keep both Tier C lists as decided, and mark four size variants", () => {
-    const light = readJson("tools/own-model/light-body.json");
-    expect(tierC("tier").sort()).toEqual([...light.tierC].sort());
-    expect(tierC("tierCEdge").sort()).toEqual([...light.tierCEdge].sort());
+    const light = readJson("tools/own-model/light-body-next.json");
+    // T5 and T6 are the male ones, in his own region only. A vertebra of hers has a zone instead of an edge.
+    expect(tierC("tier").sort()).toEqual([...light.tierC, "t5", "t6"].sort());
+    expect([...tierC("tierCEdge"), ...tierC("tierCZone").filter((id) => id !== "lumbar")].sort()).toEqual([...light.tierCEdge].sort());
     const variants = own.flatMap((r) => r.structures.filter((s) => s.variant).map((s) => s.id));
     expect([...new Set(variants)].sort()).toEqual(["calcaneus", "cuboid", "medial-cuneiform", "talus"]);
   });
@@ -205,27 +206,16 @@ describe("our own bones", () => {
     }
   });
 
-  it("the body opens with the male ghost off, and never shows it in a game", () => {
-    const body = own.find((r) => r.region === "own-body")!;
-    const ghost = body.structures.filter((s) => s.ghost);
-    expect(ghost.map((s) => [s.id, s.ghost!.label])).toEqual([["spine", "Male spine, see-through. Vertebrae hidden where they do not fit her body."]]);
-    expect(shownIds(body, openingGroups(body), false).has("spine")).toBe(false);
-    expect(shownIds(body, openingGroups(body), false, true).has("spine")).toBe(true);
-    ghost[0].certified = { by: "x", date: "x" };
-    expect(shownIds(body, openingGroups(body), true, true).has("spine")).toBe(false);
-    delete ghost[0].certified;
-  });
-
-  it("every body part opens a released region at its real size, and between them they reach all 11", () => {
+  it("every body part opens a released region at its real size, and between them they reach all but the male spine, the neck and the upper spine", () => {
     const opens = own.flatMap((r) => r.structures.flatMap((s) => s.opens ?? []));
     for (const o of opens) expect(own.find((r) => r.region === o.region)?.model.bytes, o.region).toBe(o.bytes);
-    expect(new Set(opens.map((o) => o.region)).size).toBe(own.length - 1);
+    expect(own.map((r) => r.region).filter((r) => !opens.some((o) => o.region === r)).sort()).toEqual(["own-body", "own-neck", "own-spine", "own-upper-spine"]);
   });
 });
 
 describe("behind the phone gate", () => {
   const at = (id: string) => gated.find((r) => r.region === id)!;
-  const body = at("own-body-next"), lumbar = at("own-lumbar");
+  const body = at("own-body-next"), lumbar = at("own-lumbar"), upper = at("own-upper-spine"), neck = at("own-neck");
   const record = readJson("tools/own-model/light-body-next.json");
   const V = ["v1", "v2", "v3", "v4", "v5", "v6"];
   const ids = (hub: typeof HUB) => [hub.hero, ...hub.groups.flatMap((g) => g.regions)].map((h) => h.region);
@@ -236,33 +226,43 @@ describe("behind the phone gate", () => {
     expect(hash).toBe(PHONE_GATE.sha256);
     expect(OPEN_HUB).toEqual(hubFor(PHONE_GATE.passed !== null));
     if (PHONE_GATE.passed) for (const k of ["date", "phone", "system"] as const) expect(PHONE_GATE.passed[k], k).toMatch(/\S/);
-    else expect(allRegions().filter((r) => ["own-body-next", "own-lumbar"].includes(r))).toEqual([]);
-    expect(ids(HUB)).not.toContain("own-lumbar");
+    else expect(allRegions()).not.toContain("own-body-next");
   });
 
-  it("changes only the skeleton, adds Lower spine, and labels the male spine", () => {
+  it("changes only the skeleton, and the male spine is labelled and never part of it", () => {
     expect([hubFor(true).hero.region, hubFor(true).games.region]).toEqual(["own-body-next", "own-body-next"]);
-    expect(ids(hubFor(true)).filter((r) => !ids(HUB).includes(r)).sort()).toEqual(["own-body-next", "own-lumbar"]);
+    expect(ids(hubFor(true)).filter((r) => !ids(HUB).includes(r))).toEqual(["own-body-next"]);
     expect(ids(HUB).filter((r) => !ids(hubFor(true)).includes(r))).toEqual(["own-body"]);
     const spine = hubFor(true).groups.flatMap((g) => g.regions).find((h) => h.region === "own-spine")!;
     expect(spine.title).toBe("Male spine");
     expect(spine.blurb).toMatch(/different person.*Not part of the skeleton/);
   });
 
-  it("a tap on the lower spine opens her own V1 to V6, and nothing in the body is his or opens his spine", () => {
-    const part = body.structures.find((s) => s.id === "lumbar")!;
-    expect(part.opens).toEqual([{ region: "own-lumbar", title: "Lower spine", bytes: lumbar.model.bytes }]);
-    expect(body.structures.some((s) => s.ghost || s.sources.some((x) => !x.endsWith("Female")))).toBe(false);
+  it("each part of the spine opens its own region, and nothing in the body is his or opens his spine", () => {
+    for (const [id, name, r] of [["neck", "Neck, C1 to C7", neck], ["upper-spine", "Upper spine, T1 to T9", upper], ["lumbar", "Lower spine, T10 to T12 and V1 to V6", lumbar]] as const) {
+      const part = body.structures.find((s) => s.id === id)!;
+      expect([part.name, part.opens]).toEqual([name, [{ region: r.region, title: r.title, bytes: r.model.bytes }]]);
+      expect(inGames({ ...part, certified: { by: "x", date: "x" } })).toBe(false);
+    }
+    expect(body.structures.some((s) => s.sources.some((x) => !x.endsWith("Female")))).toBe(false);
     const opens = body.structures.flatMap((s) => s.opens ?? []);
     for (const o of opens) expect(at(o.region).model.bytes, o.region).toBe(o.bytes);
     expect(new Set(opens.map((o) => o.region))).toEqual(new Set(ids(hubFor(true)).filter((r) => !["own-body-next", "own-spine"].includes(r))));
-    expect(body.note).toMatch(/Not here: the vertebrae of her neck and chest/);
+    expect(body.note).not.toMatch(/Not here/);
+    expect(at("own-ribs-sternum").limits).not.toMatch(/whole skeleton/);
   });
 
-  it("V1 to V6 are places, never levels, and never in a game", () => {
-    expect(lumbar.structures.map((s) => s.name)).toEqual(V.map((v) => v.toUpperCase()));
+  it("V1 to V6 are places, never levels, T10 to T12 are named by their ribs, and none is ever in a game", () => {
+    expect(lumbar.structures.map((s) => s.name)).toEqual(["T10", "T11", "T12", ...V.map((v) => v.toUpperCase())]);
+    const [t10, t11, t12, ...places] = lumbar.structures;
+    expect(t12.shapeNote).toMatch(/carries the twelfth rib/);
+    expect(t11.shapeNote).toMatch(/carries the eleventh rib/);
+    expect(t10.shapeNote).toMatch(/carries the tenth rib/);
+    expect(inGames({ ...t10, certified: { by: "x", date: "x" } })).toBe(false);
+    expect(inGames({ ...t11, certified: { by: "x", date: "x" } })).toBe(false);
+    expect(inGames({ ...t12, certified: { by: "x", date: "x" } })).toBe(false);
     expect(lumbar.donor?.id).toBe("Visible Human Female");
-    for (const s of [...lumbar.structures, body.structures.find((x) => x.id === "lumbar")!]) {
+    for (const s of [...places, body.structures.find((x) => x.id === "lumbar")!]) {
       expect(s.shapeNote).toMatch(/They are not level names/);
       expect(inGames({ ...s, certified: { by: "x", date: "x" } })).toBe(false);
     }
@@ -270,15 +270,40 @@ describe("behind the phone gate", () => {
     expect(body.quiz).toHaveLength(regions.find((r) => r.region === "own-body")!.quiz.length);
   });
 
-  it("the Tier C zones are pieces of their own in both files, as large as recorded", () => {
+  it("Upper spine holds her T1, T2, T3, T4, T5, T6, T7, T8 and T9, each named by its rib, never in a game", () => {
+    expect(upper.structures.map((s) => s.name)).toEqual(["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]);
+    const ribs = [["first", "first and second ribs"], ["second", "second and third ribs"], ["third", "third and fourth ribs"], ["fourth", "fourth and fifth ribs"], ["fifth", "fifth and sixth ribs"], ["sixth", "sixth and seventh ribs"], ["seventh", "seventh and eighth ribs"], ["eighth", "eighth and ninth ribs"], ["ninth", "ninth ribs"]];
+    upper.structures.forEach((t, k) => {
+      expect(t.shapeNote).toContain(`carries the ${ribs[k][0]} rib`);
+      expect(t.tierCZone).toContain(`where the ${ribs[k][1]} meet it`);
+      expect(inGames({ ...t, certified: { by: "x", date: "x" } })).toBe(false);
+    });
+    expect(upper.quiz).toEqual([]);
+    expect(upper.donor?.id).toBe("Visible Human Female");
+  });
+
+  it("Neck holds her C1, C2, C3, C4, C5, C6 and C7, named by its place above T1, never in a game", () => {
+    expect(neck.structures.map((s) => s.name)).toEqual(["C1", "C2", "C3", "C4", "C5", "C6", "C7"]);
+    for (const c of neck.structures) {
+      expect(c.shapeNote).toMatch(/above T1, which carries the first rib/);
+      expect(c.tierCZone).toMatch(/show/);
+      expect(inGames({ ...c, certified: { by: "x", date: "x" } })).toBe(false);
+    }
+    expect(neck.quiz).toEqual([]);
+    expect(neck.donor?.id).toBe("Visible Human Female");
+  });
+
+  it("the Tier C zones are pieces of their own in all four files, as large as recorded", () => {
     const zones = (src: string) => {
       const g = readGlb(src);
       return Object.fromEntries(g.nodes.filter((n) => n.mesh !== undefined).map((n) =>
         [n.name, g.meshes[n.mesh!].primitives.filter((p) => p.extras?.tier === "C").reduce((sum, p) => sum + g.accessors[p.indices].count / 3, 0)] as const).filter(([, n]) => n > 0));
     };
-    expect(zones(lumbar.model.src)).toEqual({ own_lumbar_v1: 497, own_lumbar_v2: 318, own_lumbar_v4: 665, own_lumbar_v5: 692, own_lumbar_v6: 1335 });
-    expect(zones(body.model.src)).toEqual({ lumbar: record.nodes.find((n: { name: string }) => n.name === "lumbar").tierCTriangles });
-    expect(lumbar.structures.filter((s) => s.tierCZone).map((s) => s.id)).toEqual(["v1", "v2", "v4", "v5", "v6"]);
+    expect(zones(lumbar.model.src)).toEqual({ own_thoracic_t10: 864, own_thoracic_t11: 858, own_thoracic_t12: 419, own_lumbar_v1: 497, own_lumbar_v2: 318, own_lumbar_v4: 665, own_lumbar_v5: 692, own_lumbar_v6: 1335 });
+    expect(zones(upper.model.src)).toEqual({ own_thoracic_t1: 1086, own_thoracic_t2: 1204, own_thoracic_t3: 1219, own_thoracic_t4: 1035, own_thoracic_t5: 1123, own_thoracic_t6: 1216, own_thoracic_t7: 1356, own_thoracic_t8: 1324, own_thoracic_t9: 1017 });
+    expect(zones(neck.model.src)).toEqual({ own_cervical_c1: 713, own_cervical_c2: 1076, own_cervical_c3: 1456, own_cervical_c4: 1023, own_cervical_c5: 938, own_cervical_c6: 930, own_cervical_c7: 928 });
+    expect(zones(body.model.src)).toEqual(Object.fromEntries(record.nodes.filter((n: { tierCTriangles?: number }) => n.tierCTriangles).map((n: { name: string; tierCTriangles: number }) => [n.name, n.tierCTriangles])));
+    expect(lumbar.structures.filter((s) => s.tierCZone).map((s) => s.id)).toEqual(["her-t10", "her-t11", "her-t12", "v1", "v2", "v4", "v5", "v6"]);
     for (const v of ["v4", "v5", "v6"]) expect(lumbar.structures.find((s) => s.id === v)!.tierCZone).toMatch(/bases of its joints/);
   });
 });
@@ -441,11 +466,11 @@ describe("bones in the games", () => {
     }
   });
 
-  it("Tier C, drawn, see-through and mirrored bones are out, one doubtful edge is not", () => {
+  it("Tier C, drawn, Explore only and mirrored bones are out, one doubtful edge is not", () => {
     const out = own.flatMap((r) => r.structures.filter((s) => s.layer === "bone" && !inGames(s)));
-    for (const s of out) expect(s.tier === "C" || s.drawn || s.ghost || s.mirrored, s.id).toBeTruthy();
+    for (const s of out) expect(s.tier === "C" || s.drawn || s.exploreOnly || s.mirrored, s.id).toBeTruthy();
     const ids = out.map((s) => s.id);
-    for (const id of ["t5", "t6", "rib11", "vomer", "third-toe-middle-phalanx", "spine", "femur-left"]) expect(ids).toContain(id);
+    for (const id of ["t5", "t6", "rib11", "vomer", "third-toe-middle-phalanx", "her-t1", "femur-left"]) expect(ids).toContain(id);
     for (const id of ["trapezoid", "metacarpal-2", "palatine-left", "hip-bone-left"]) expect(ids).not.toContain(id);
     const c1 = own.find((r) => r.region === "own-spine")!.structures[0];
     expect([inGames(c1), inGames({ ...c1, drawn: true }), inGames({ ...c1, mirrored: "x" })]).toEqual([true, false, false]);
@@ -459,7 +484,7 @@ describe("bones in the games", () => {
     for (const r of own.filter((x) => x.region.startsWith("own-body"))) {
       const game = shown(r.region);
       expect(r.structures.filter((s) => s.mirrored && s.layer === "bone" && !game.has(s.id)), r.region).toEqual([]);
-      expect([...game].filter((id) => /cartilage|^spine$/.test(id)), r.region).toEqual([]);
+      expect([...game].filter((id) => /cartilage/.test(id)), r.region).toEqual([]);
     }
   });
 
@@ -552,8 +577,8 @@ describe("3D Identifier page", () => {
     const listed = [HUB.hero, ...HUB.groups.flatMap((g) => g.regions)].map((h) => h.region);
     expect(listed.sort()).toEqual(own.map((r) => r.region).sort());
     expect(HUB.groups.map((g) => [g.title, ...g.regions.map((h) => h.title)])).toEqual([
-      ["Head and neck", "Skull", "Spine"],
-      ["Trunk", "Ribs and sternum", "Pelvis and hip"],
+      ["Head and neck", "Skull", "Neck", "Male spine"],
+      ["Trunk", "Ribs and sternum", "Upper spine", "Lower spine", "Pelvis and hip"],
       ["Upper limb", "Shoulder and arm", "Elbow and forearm", "Wrist and hand"],
       ["Lower limb", "Thigh and knee", "Leg", "Ankle", "Foot"],
     ]);

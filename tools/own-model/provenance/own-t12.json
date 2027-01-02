@@ -1,0 +1,233 @@
+{
+ "file": "own-t12.d3cbc6511f.glb",
+ "sha256": "d3cbc6511fc88bbd8d95b40781d19c4e64db22e1af7b20f12f5dfbee97ea360f",
+ "bytes": 73272,
+ "frozen": "2026-12-29",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "status": "not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1463-1563.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "ff6610fc7198b8d8051b1aada16fcd380d984a5012954b1d607ef3a0344ea008",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "9c6c515c3f8ef726f1e4188bb404a017ce34ce2a96686fe739993ac7ecd38edf",
+   "licence": "MIT"
+  },
+  {
+   "name": "cache lumbar/scripts and lumbar/t12/scripts",
+   "sha256": {
+    "scripts/lum.py": "e1aa5463c0b8372c07e89884a13a31dbc18f38ca579530defb053c939f581d69",
+    "scripts/s2.py": "a2604d10ba91c193413873d24069ce049c53c6c50f0150509a67bf49a24bb04c",
+    "scripts/s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
+    "t12/scripts/t12b.py": "751d952e23dd120b887d5bcc1c160aa5761f40087ccd9797be33bcfd2e55ea6d",
+    "t12/scripts/join.py": "e7713ad07dcf7f7effaa68a4d29c5be15dea3c1edbc3817388ac56362dea2644",
+    "t12/scripts/score12.py": "f5be950bfa2b097097a7f332fea1c22e76e5b79a50bad0ff91f2efa8b7aac9f6",
+    "t12/scripts/freeze.py": "52354aeec5a0a63b9dd2bfafb24ccc7fd940391d626a773516beacac1fff028f"
+   }
+  }
+ ],
+ "handPlaced": {
+  "seedPoints": 68,
+  "linesInsideTheBone": 8,
+  "note": "the box that sets the rib joint zones was also set by hand"
+ },
+ "levels": "T12 because it carries the twelfth of the 12 frozen right ribs. The vertebrae of her neck and upper chest were not counted, and the numbering below it stays V1 to V6.",
+ "tierC": {
+  "her-t12": "both rib joint areas only: where rib 12 meets the bone, the scan hardly shows the border",
+  "decided": "by the two-thirds rule for the right side; the left is marked too because its border with the unbuilt left rib was set from seed points. Not yet confirmed by Mathew"
+ },
+ "zones": {
+  "where": "node extras.zones: first triangle and count, this file only",
+  "seenPct": {
+   "whole": {
+    "seen": 84.7,
+    "control": 15.5,
+    "areaMm2": 10772
+   },
+   "left": {
+    "seen": 75.1,
+    "control": 15.9,
+    "areaMm2": 380
+   },
+   "right": {
+    "seen": 67.2,
+    "control": 16.6,
+    "areaMm2": 440
+   },
+   "rest": {
+    "seen": 86.1,
+    "control": 14.8,
+    "areaMm2": 9952
+   }
+  },
+  "byPart": {
+   "whole": {
+    "points": 12000,
+    "seen": 85.0,
+    "faint": 77.3,
+    "control": 14.8
+   },
+   "body wall": {
+    "points": 1911,
+    "seen": 80.7,
+    "faint": 83.3,
+    "control": 10.9
+   },
+   "top plate": {
+    "points": 1073,
+    "seen": 82.0,
+    "faint": 65.4,
+    "control": 15.4
+   },
+   "bottom plate": {
+    "points": 1164,
+    "seen": 90.6,
+    "faint": 65.5,
+    "control": 15.6
+   },
+   "spinous": {
+    "points": 1086,
+    "seen": 90.9,
+    "faint": 94.0,
+    "control": 12.7
+   },
+   "facing rib 12 (3 mm)": {
+    "points": 246,
+    "seen": 59.8,
+    "faint": 43.9,
+    "control": 18.7
+   },
+   "pedicle side wall left": {
+    "points": 494,
+    "seen": 79.1,
+    "faint": 65.6,
+    "control": 15.8
+   },
+   "side processes left": {
+    "points": 579,
+    "seen": 80.0,
+    "faint": 90.5,
+    "control": 11.6
+   },
+   "upper facet left": {
+    "points": 344,
+    "seen": 79.4,
+    "faint": 59.3,
+    "control": 18.3
+   },
+   "pedicle side wall right": {
+    "points": 437,
+    "seen": 66.8,
+    "faint": 62.9,
+    "control": 16.5
+   },
+   "side processes right": {
+    "points": 614,
+    "seen": 81.9,
+    "faint": 88.9,
+    "control": 9.9
+   },
+   "upper facet right": {
+    "points": 416,
+    "seen": 79.3,
+    "faint": 56.5,
+    "control": 13.5
+   },
+   "everything else": {
+    "points": 3922,
+    "seen": 89.8,
+    "faint": 79.4,
+    "control": 17.6
+   }
+  }
+ },
+ "knownFlaws": [
+  "Both end plates are levelled to remove streak ridges, 1.65 mm at most. Smoothed, not measured.",
+  "Side process walls were found at 150 HU, below the 250 HU used elsewhere.",
+  "Front right of the body, near slice 1522: the wall is faint and the surface sits about 1.5 to 2 mm outside it in one small spot. It is not marked Tier C.",
+  "The left rib 12 is not built. Its border with this bone rests on seed points.",
+  "The frozen right rib 12 reaches slightly into the wall of this bone near slice 1525, so the wall is set back there to keep a gap."
+ ],
+ "notes": [
+  "Neighbours checked: right ribs 11 and 12, V1. T11 and the left ribs are only marked, not built.",
+  "Sizes were not judged: no sourced values in the repo.",
+  "Lying down, unloaded. Do not teach the curve of the standing spine from it.",
+  "Photographs were not used."
+ ],
+ "pose": [
+  "body frame of the frozen chest: a shift only, [5.15625, 1312.0, -37.96875] mm from the scan"
+ ],
+ "bones": [
+  {
+   "id": "her-t12",
+   "side": "middle",
+   "node": "own_thoracic_t12",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.01 ml of loose pieces",
+    "wall fill and closing made 20.47 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 0.63 ml added at 150 HU",
+    "clearance beside neighbours: 0.24 ml taken off",
+    "streak ridges, top plate: levelled, moved 0.19 mm on average, 0.87 at the 95th percentile, 1.60 mm at most",
+    "streak ridges, bottom plate: levelled, moved 0.16 mm on average, 0.53 at the 95th percentile, 1.65 mm at most",
+    "smoothing moved points by 0.132 mm on average, 0.38 mm at most; volume 40.22 -> 40.21 ml",
+    "simplified 122672 -> 20000 triangles; error 0.011 mm mean, 0.08 mm max",
+    "simplified to 4000 triangles, joints stepped back"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "her-t12": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 40.15,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.041,
+    "lossMaxMm": 0.26
+   }
+  },
+  "pairs": {
+   "her-t12/rib11": {
+    "closestMm": 5.73,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t12/rib12": {
+    "closestMm": 0.19,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t12/v1": {
+    "closestMm": 0.39,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fails": []
+ }
+}

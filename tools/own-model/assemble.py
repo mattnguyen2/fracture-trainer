@@ -1,6 +1,6 @@
 """Full skeleton: puts copies of the frozen regions into one body frame and checks how they meet (specs/full-skeleton-view.md section 3).
-Run: step.sh pelvis-hip assemble.py, then with render body, render body-no-spine or render upper for pictures. Needs the thigh's cached femur. Frozen files are only read; copies go to the cache's assembly/ folder.
-The numbers go to assembly.json here. The male spine is placed on its own and never counted as part of her body."""
+Run: step.sh pelvis-hip assemble.py, then with render body or render upper for pictures. Needs the thigh's cached femur. Frozen files are only read; copies go to the cache's assembly/ folder.
+The numbers go to assembly.json here. Every bone is hers: the male spine left the body on 2026-12-31."""
 import json, os, struct, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
@@ -14,7 +14,8 @@ from pelvis import frozen_femur
 from pose import normals, signed
 
 LEG = ["ankle", "hindfoot", "forefoot", "leg", "patella", "thigh-knee", "pelvis-hip", "shoulder-arm", "elbow-forearm", "wrist-hand"]
-CHEST = ["ribs-sternum", "rib-cartilage", "skull"]
+HER_SPINE = [f"c{n}" for n in range(1, 8)] + [f"t{n}" for n in range(1, 13)] + ["lumbar"]  # top first, one frozen file each, V1 to V6 in the last
+CHEST = ["ribs-sternum", "rib-cartilage", "skull", *HER_SPINE]
 TWICE = {"ankle": ["tibia", "fibula"], "thigh-knee": ["proximal-tibia"], "pelvis-hip": ["proximal-femur"]}  # the same bone is whole in another file
 OUT = os.path.join(CACHE, "assembly")
 conf = lambda r: json.load(open(os.path.join(HERE, r + ".json")))
@@ -37,13 +38,13 @@ def column(R, t):
     return [round(float(x), 6) + 0.0 for x in M.T.ravel()]
 
 
-def copy(region, matrix, ghost=False):
+def copy(region, matrix):
     """A copy of the frozen GLB with the matrix on each node and the doubled bones left out. The geometry bytes are the frozen ones."""
     man = json.load(open(f"{HERE}/provenance/own-{region}.json"))
     b = open(f"{CACHE}/frozen/{man['file']}", "rb").read()
     n = struct.unpack("<I", b[12:16])[0]
     doc = json.loads(b[20:20 + n])
-    doc["nodes"] = [{**q, "matrix": matrix, "extras": {**q["extras"], "ghost": ghost}} for q in doc["nodes"] if q["extras"]["structure"] not in TWICE.get(region, [])]
+    doc["nodes"] = [{**q, "matrix": matrix} for q in doc["nodes"] if q["extras"]["structure"] not in TWICE.get(region, [])]
     doc["scenes"] = [{"nodes": list(range(len(doc["nodes"])))}]
     j = json.dumps(doc, separators=(",", ":")).encode()
     j += b" " * (-len(j) % 4)
@@ -146,35 +147,6 @@ def slice_reader():
     return kept.__getitem__
 
 
-def heads(ribs):
-    """The inner end of each right rib: mean of the 3 mm nearest the midline at the back."""
-    out = {}
-    for k in range(1, 13):
-        v = ribs[f"rib{k}"]["v"]
-        v = v[v[:, 2] < np.median(v[:, 2])]
-        out[k] = v[v[:, 0] > v[:, 0].max() - 3].mean(0)
-    return out
-
-
-def ghost_shift(spine, ribs):
-    """Shift only, no turn, no scaling. Up and down: his vertebral bodies against her rib heads, least squares. Sideways and front to back:
-    the same rib heads 2 mm off the nearest of the two vertebrae each should meet."""
-    H = heads(ribs)
-    want = {}
-    for k in H:
-        v = spine[f"t{k}"]["v"]
-        body = v[v[:, 2] > np.percentile(v[:, 2], 60)]
-        want[k] = np.percentile(body[:, 1], 98)  # the upper edge of the body, where a rib head sits
-    y = float(np.mean([H[k][1] - want[k] for k in H]))
-    left = {k: round(float(want[k] + y - H[k][1]), 1) for k in H}
-    def off(p):
-        s = np.array([p[0], y, p[1]])
-        return [min(float(signed([H[k] - s], spine[n]["v"], spine[n]["f"])[0]) for n in {f"t{k}", f"t{max(k - 1, 1)}"}) - 2 for k in H]
-    at = np.mean([H[k] - spine[f"t{k}"]["v"].mean(0) for k in H], 0)
-    r = min((least_squares(off, [at[0] + dx, at[2] + dz], loss="soft_l1", diff_step=1e-2) for dx in (0, 15, 30) for dz in (0, 15, 30)), key=lambda r: r.cost)
-    return np.array([r.x[0], y, r.x[1]]), left, float(np.sqrt(np.mean(np.square(r.fun))))
-
-
 def sides(B, skull):
     """Both sides exist only in the pelvis and the skull. Left minus right, mm, plus where the midline runs from top to bottom."""
     mid = lambda v: round(float(v[:, 0].mean()), 1)
@@ -190,7 +162,7 @@ def sides(B, skull):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    regions = LEG + CHEST + ["spine"]
+    regions = LEG + CHEST
     mans = {r: json.load(open(f"{HERE}/provenance/own-{r}.json")) for r in regions}
     F = {r: read_frozen(f"own-{r}")[0] for r in regions}  # read_frozen stops on a wrong hash
     R, t = body_move()
@@ -200,16 +172,12 @@ def main():
     P = {r: tree(read_copy(copy(r, leg if r in LEG else none))) for r in LEG + CHEST}
     bones = {n: m for r in P for n, m in P[r].items()}
     assert len(bones) == sum(map(len, P.values())), "a bone is in the body twice"
-    ribs = {n: m for n, m in P["ribs-sternum"].items()}
-    male = {n: {"v": v, "f": f} for n, (v, f) in F["spine"].items()}
-    shift, left, rms = ghost_shift(male, ribs)
-    spine = tree(read_copy(copy("spine", column(np.eye(3), shift), ghost=True)))
     tri = lambda G: sum(len(m["f"]) for m in G.values())
-    out = {"legToBody": leg, "ghostShiftMm": [round(float(x), 1) for x in shift], "ghost": {"vertebraTooHighMmAtRib": left, "sidewaysAndDepthFitRmsMm": round(rms, 1)}}
-    out["regions"] = {r: {"file": mans[r]["file"], "sha256": mans[r]["sha256"], "bones": len(F[r]), "triangles": sum(len(f) for _, f in F[r].values()), "usedBones": len(P[r]) if r in P else len(spine),
-                          "usedTriangles": tri(P[r]) if r in P else tri(spine), "frame": "leg" if r in LEG else "chest" if r in CHEST else "male scan"} for r in regions}
-    out["triangles"] = {"her": tri(bones), "maleSpine": tri(spine), "all": tri(bones) + tri(spine)}
-    out["bones"] = {"her": len(bones), "maleSpine": len(spine)}
+    out = {"legToBody": leg}
+    out["regions"] = {r: {"file": mans[r]["file"], "sha256": mans[r]["sha256"], "bones": len(F[r]), "triangles": sum(len(f) for _, f in F[r].values()), "usedBones": len(P[r]),
+                          "usedTriangles": tri(P[r]), "frame": "leg" if r in LEG else "chest"} for r in regions}
+    out["triangles"] = {"her": tri(bones)}
+    out["bones"] = {"her": len(bones)}
     # a bone that is in two files must lie on itself: this ties the files of the leg frame together
     # (12 mm at the sawn end is left out: its flat lid lies inside the whole bone)
     out["sameBoneTwiceMm"] = {}
@@ -222,11 +190,12 @@ def main():
     for a, b in combinations(P, 2):
         q = between(P[a], P[b])
         tested += len(P[a]) * len(P[b])
-        out["pairs"][f"{a} to {b}"] = {k: x for k, x in q[:3]}
+        if q[0][1]["closestMm"] < 10:  # every pair is tested; only neighbours are worth a line in the record
+            out["pairs"][f"{a} to {b}"] = {k: x for k, x in q[:3]}
         out["overlaps"] |= {k: x for k, x in q if x["verticesInside"] or x["trianglesCrossing"]}
     out["pairsTested"] = tested
     named = ["clavicle/manubrium", "clavicle/rib1", "scapula/rib2", "humerus/radius", "humerus/ulna", "radius/scaphoid", "radius/lunate", "ulna/triquetrum", "femur/hip-bone", "tibia/femur", "tibia/talus", "fibula/talus",
-             "talus/calcaneus", "talus/navicular", "mandible/manubrium", "hyoid-body/manubrium", "occipital/rib1", "mandible/clavicle", "rib12/hip-bone", "rib11/hip-bone", "rib12/sacrum"]
+             "talus/calcaneus", "talus/navicular", "mandible/manubrium", "hyoid-body/manubrium", "occipital/rib1", "mandible/clavicle", "rib12/hip-bone", "rib11/hip-bone", "rib12/sacrum", "her-c1/occipital", "her-c7/her-t1", "her-t1/rib1", "her-t9/her-t10", "her-t12/rib12", "her-t12/v1", "v6/sacrum"]
     assert not out["overlaps"], "her bones overlap"
     out["named"] = {k: pair(*(bones[n] for n in k.split("/"))) for k in named}
     get = slice_reader()
@@ -234,8 +203,6 @@ def main():
     wrong = tree({n: {"v": m["v"] + [0, 0, 3.0], "f": m["f"]} for n, m in P["pelvis-hip"].items() if n == "hip-bone"})
     seen = on_scan(wrong, get)["hip-bone"]["shiftMm"][2]
     assert -4 < seen < -2, f"the scan check must notice a bone 3 mm out of place, it saw {seen}"
-    g = between(spine, {n: m for n, m in bones.items() if n in ribs or n in ("sacrum", "hip-bone", "left-hip-bone", "scapula", "clavicle", "occipital", "mandible") or n.startswith("hyoid")})
-    out["ghostAgainstHer"] = {"overlaps": {k: x for k, x in g if x["verticesInside"] or x["trianglesCrossing"]}, "c1ToOccipital": dict(g)["c1/occipital"], "l5ToSacrum": dict(g)["l5/sacrum"]}
     out["sides"] = sides(bones, P["skull"])
     allv = np.vstack([m["v"] for m in bones.values()])
     out["sizeMm"] = [round(float(x)) for x in np.ptp(allv, axis=0)]
@@ -251,19 +218,15 @@ def pictures(which):
     """Draws the copies the last full run wrote."""
     from render import COLOR, _SIX, shot, sheet
     bones = {n: m for r in LEG + CHEST for n, m in read_copy(f"{OUT}/body-{r}.glb").items()}
-    spine = read_copy(f"{OUT}/body-spine.glb")
     allv = np.vstack([m["v"] for m in bones.values()])
     tint = lambda n, i: COLOR.get(n, _SIX[i % 6])
     items = [(m["v"], m["f"], tint(n, i)) for i, (n, m) in enumerate(bones.items())]
-    ghost = [(m["v"], m["f"], (0.55, 0.75, 1.0, 0.35)) for m in spine.values()]
     views = ("front", "lateral", "back", "medial")
     if which == "body":
-        sheet([[shot(items + ghost, v, (560, 1300), v + ("" if v in ("front", "back") else " side"), heightMm=1.06 * np.ptp(allv[:, 1])) for v in views]], f"{OUT}/body.png")
-    if which == "body-no-spine":
-        sheet([[shot(items, v, (560, 1300), v + ", no spine", heightMm=1.06 * np.ptp(allv[:, 1])) for v in views]], f"{OUT}/body-no-spine.png")
+        sheet([[shot(items, v, (560, 1300), v + ("" if v in ("front", "back") else " side"), heightMm=1.06 * np.ptp(allv[:, 1])) for v in views]], f"{OUT}/body.png")
     if which == "upper":
         top = [x for x in items if x[0][:, 1].max() > -330]
-        sheet([[shot(top + ghost, v, (760, 900), v, heightMm=640, center=(-60, 10, -40)) for v in ("front", "lateral", "back")]], f"{OUT}/upper.png")
+        sheet([[shot(top, v, (760, 900), v, heightMm=640, center=(-60, 10, -40)) for v in ("front", "lateral", "back")]], f"{OUT}/upper.png")
     print("pictures in", OUT)
 
 

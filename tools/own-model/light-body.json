@@ -179,12 +179,15 @@
   },
   "nearestToMidlineMm": 0.45
  },
- "ghost": {
+ "male": {
   "hidden": [
    "c1",
    "c2",
    "c3",
    "c4",
+   "c5",
+   "c6",
+   "c7",
    "t1",
    "t2",
    "t3",
@@ -196,31 +199,69 @@
    "t9",
    "t10",
    "t11",
-   "l5"
-  ],
-  "hiddenThoughClear": [
-   "c3"
-  ],
-  "shown": [
-   "c5",
-   "c6",
-   "c7",
    "t12",
    "l1",
    "l2",
    "l3",
-   "l4"
+   "l4",
+   "l5"
+  ],
+  "hiddenThoughClear": [
+   "c3",
+   "c5",
+   "c6",
+   "c7"
   ],
   "cuts": {
+   "t12/v1": {
+    "closestMm": -8.14,
+    "verticesInside": 760,
+    "trianglesCrossing": 808
+   },
    "l5/sacrum": {
     "closestMm": -8.11,
     "verticesInside": 324,
     "trianglesCrossing": 356
    },
+   "l1/v2": {
+    "closestMm": -8.1,
+    "verticesInside": 888,
+    "trianglesCrossing": 1039
+   },
+   "l5/v6": {
+    "closestMm": -8.06,
+    "verticesInside": 825,
+    "trianglesCrossing": 828
+   },
+   "l3/v4": {
+    "closestMm": -8.05,
+    "verticesInside": 977,
+    "trianglesCrossing": 1034
+   },
    "t8/rib9": {
     "closestMm": -8.05,
     "verticesInside": 486,
     "trianglesCrossing": 390
+   },
+   "l2/v3": {
+    "closestMm": -8.04,
+    "verticesInside": 999,
+    "trianglesCrossing": 1167
+   },
+   "l4/v5": {
+    "closestMm": -8.03,
+    "verticesInside": 831,
+    "trianglesCrossing": 879
+   },
+   "l4/v6": {
+    "closestMm": -7.93,
+    "verticesInside": 293,
+    "trianglesCrossing": 426
+   },
+   "l3/v5": {
+    "closestMm": -7.88,
+    "verticesInside": 272,
+    "trianglesCrossing": 394
    },
    "t6/rib7": {
     "closestMm": -7.74,
@@ -241,6 +282,16 @@
     "closestMm": -6.22,
     "verticesInside": 328,
     "trianglesCrossing": 250
+   },
+   "l1/v3": {
+    "closestMm": -6.16,
+    "verticesInside": 83,
+    "trianglesCrossing": 133
+   },
+   "l2/v4": {
+    "closestMm": -5.97,
+    "verticesInside": 155,
+    "trianglesCrossing": 237
    },
    "t3/rib3": {
     "closestMm": -5.39,
@@ -272,6 +323,11 @@
     "verticesInside": 174,
     "trianglesCrossing": 260
    },
+   "t12/v2": {
+    "closestMm": -4.05,
+    "verticesInside": 65,
+    "trianglesCrossing": 108
+   },
    "t4/rib4": {
     "closestMm": -3.99,
     "verticesInside": 94,
@@ -296,6 +352,11 @@
     "closestMm": -3.57,
     "verticesInside": 103,
     "trianglesCrossing": 178
+   },
+   "t11/v1": {
+    "closestMm": -3.32,
+    "verticesInside": 39,
+    "trianglesCrossing": 72
    },
    "t1/rib1": {
     "closestMm": -3.12,
@@ -327,6 +388,16 @@
     "verticesInside": 74,
     "trianglesCrossing": 143
    },
+   "l1/v1": {
+    "closestMm": -1.71,
+    "verticesInside": 16,
+    "trianglesCrossing": 69
+   },
+   "l2/v2": {
+    "closestMm": -1.49,
+    "verticesInside": 5,
+    "trianglesCrossing": 34
+   },
    "c2/temporal-right": {
     "closestMm": -1.45,
     "verticesInside": 11,
@@ -348,98 +419,98 @@
     "trianglesCrossing": 16
    }
   },
-  "deepestCutRemovedMm": 8.11,
-  "deepestCutAt": "l5/sacrum",
-  "closestLeft": {
-   "t12/rib12": 2.3
-  },
+  "deepestCutMm": 8.14,
+  "deepestCutAt": "t12/v1",
   "gapsMm": {
-   "occipital/c5": 54.51,
-   "c7/t12": 262.04,
-   "l4/sacrum": 8.18
-  },
-  "lightCrossings": {}
+   "occipital/v1": 382.69,
+   "rib12/v1": 9.22,
+   "v6/sacrum": 0.1
+  }
  },
  "overlaps": {
-  "pairsTouchingAfterSimplifying": 57,
-  "ofThoseFromMirroring": 6,
+  "pairsTouchingAfterSimplifying": 65,
+  "ofThoseFromMirroring": 8,
   "roundsOfNudging": 23,
   "left": {},
-  "skullPlatesTouchingAtSeams": 17,
+  "skullPlatesTouchingAtSeams": 15,
   "leftFromMirroring": 0
+ },
+ "hands": {
+  "identicalTo": "light-body.1cecb24704.glb",
+  "bones": 29
  },
  "loss": {
   "ankle": {
    "fullTriangles": 5000,
    "lightTriangles": 210,
    "meanMm": 0.56,
-   "p95Mm": 1.42,
-   "maxMm": 3.48,
+   "p95Mm": 1.44,
+   "maxMm": 3.6,
    "worstBone": "talus"
   },
   "hindfoot": {
    "fullTriangles": 19000,
-   "lightTriangles": 872,
-   "meanMm": 0.45,
-   "p95Mm": 1.24,
+   "lightTriangles": 800,
+   "meanMm": 0.48,
+   "p95Mm": 1.3,
    "maxMm": 3.04,
    "worstBone": "calcaneus"
   },
   "forefoot": {
    "fullTriangles": 27598,
-   "lightTriangles": 1694,
-   "meanMm": 0.42,
-   "p95Mm": 1.17,
-   "maxMm": 2.32,
+   "lightTriangles": 1572,
+   "meanMm": 0.45,
+   "p95Mm": 1.25,
+   "maxMm": 2.45,
    "worstBone": "fifth-metatarsal"
   },
   "leg": {
    "fullTriangles": 15000,
-   "lightTriangles": 1000,
-   "meanMm": 0.51,
-   "p95Mm": 1.41,
+   "lightTriangles": 958,
+   "meanMm": 0.53,
+   "p95Mm": 1.45,
    "maxMm": 3.25,
    "worstBone": "fibula"
   },
   "patella": {
    "fullTriangles": 4000,
-   "lightTriangles": 210,
-   "meanMm": 0.34,
-   "p95Mm": 0.92,
+   "lightTriangles": 184,
+   "meanMm": 0.36,
+   "p95Mm": 1.0,
    "maxMm": 1.94,
    "worstBone": "patella"
   },
   "thigh-knee": {
    "fullTriangles": 11998,
-   "lightTriangles": 840,
-   "meanMm": 0.6,
-   "p95Mm": 1.65,
+   "lightTriangles": 806,
+   "meanMm": 0.63,
+   "p95Mm": 1.72,
    "maxMm": 4.29,
    "worstBone": "femur"
   },
   "pelvis-hip": {
    "fullTriangles": 45998,
-   "lightTriangles": 2898,
-   "meanMm": 0.52,
-   "p95Mm": 1.55,
+   "lightTriangles": 2798,
+   "meanMm": 0.55,
+   "p95Mm": 1.61,
    "maxMm": 4.45,
    "worstBone": "sacrum"
   },
   "shoulder-arm": {
    "fullTriangles": 36000,
-   "lightTriangles": 1830,
-   "meanMm": 0.44,
-   "p95Mm": 1.21,
-   "maxMm": 3.04,
+   "lightTriangles": 1708,
+   "meanMm": 0.46,
+   "p95Mm": 1.28,
+   "maxMm": 3.09,
    "worstBone": "humerus"
   },
   "elbow-forearm": {
    "fullTriangles": 16000,
-   "lightTriangles": 920,
-   "meanMm": 0.39,
-   "p95Mm": 1.1,
-   "maxMm": 2.23,
-   "worstBone": "radius"
+   "lightTriangles": 836,
+   "meanMm": 0.42,
+   "p95Mm": 1.17,
+   "maxMm": 2.41,
+   "worstBone": "ulna"
   },
   "wrist-hand": {
    "fullTriangles": 70394,
@@ -451,42 +522,42 @@
   },
   "ribs-sternum": {
    "fullTriangles": 56400,
-   "lightTriangles": 3278,
-   "meanMm": 0.54,
-   "p95Mm": 1.49,
-   "maxMm": 3.55,
-   "worstBone": "sternal-body"
+   "lightTriangles": 3094,
+   "meanMm": 0.56,
+   "p95Mm": 1.55,
+   "maxMm": 3.77,
+   "worstBone": "rib7"
   },
   "rib-cartilage": {
    "fullTriangles": 37794,
-   "lightTriangles": 1954,
+   "lightTriangles": 1858,
    "meanMm": 0.56,
-   "p95Mm": 1.51,
+   "p95Mm": 1.53,
    "maxMm": 3.62,
    "worstBone": "cartilage7-left"
   },
   "skull": {
    "fullTriangles": 120970,
-   "lightTriangles": 5598,
-   "meanMm": 0.7,
-   "p95Mm": 2.12,
+   "lightTriangles": 5284,
+   "meanMm": 0.73,
+   "p95Mm": 2.16,
    "maxMm": 7.57,
    "worstBone": "temporal-right"
   },
-  "spine": {
-   "fullTriangles": 26200,
-   "lightTriangles": 1698,
-   "meanMm": 0.83,
-   "p95Mm": 2.32,
-   "maxMm": 6.4,
-   "worstBone": "l1"
+  "lumbar": {
+   "fullTriangles": 24914,
+   "lightTriangles": 3598,
+   "meanMm": 0.34,
+   "p95Mm": 0.89,
+   "maxMm": 3.64,
+   "worstBone": "v5"
   }
  },
  "meshFlaws": {
   "occipital": {
    "nonManifoldEdges": 8,
    "misorientedEdges": 16,
-   "selfIntersections": 4
+   "selfIntersections": 3
   },
   "temporal-right": {
    "nonManifoldEdges": 5,
@@ -498,8 +569,8 @@
    "selfIntersections": 1
   },
   "sphenoid": {
-   "nonManifoldEdges": 26,
-   "misorientedEdges": 58,
+   "nonManifoldEdges": 29,
+   "misorientedEdges": 62,
    "selfIntersections": 6
   },
   "frontal": {
@@ -507,15 +578,19 @@
    "misorientedEdges": 14,
    "selfIntersections": 8
   },
+  "zygomatic-left": {
+   "nonManifoldEdges": 1,
+   "misorientedEdges": 2
+  },
   "maxilla-right": {
-   "nonManifoldEdges": 20,
-   "misorientedEdges": 40,
-   "selfIntersections": 43
+   "nonManifoldEdges": 17,
+   "misorientedEdges": 34,
+   "selfIntersections": 36
   },
   "maxilla-left": {
-   "nonManifoldEdges": 13,
-   "misorientedEdges": 26,
-   "selfIntersections": 44
+   "nonManifoldEdges": 8,
+   "misorientedEdges": 16,
+   "selfIntersections": 23
   },
   "lacrimal-left": {
    "nonManifoldEdges": 3,
@@ -525,26 +600,18 @@
    "nonManifoldEdges": 4,
    "misorientedEdges": 8
   },
-  "palatine-left": {
-   "nonManifoldEdges": 2,
-   "misorientedEdges": 4
-  },
   "concha-right": {
    "nonManifoldEdges": 1,
    "misorientedEdges": 2
   },
-  "concha-left": {
-   "nonManifoldEdges": 1,
-   "misorientedEdges": 2
-  },
   "vomer": {
-   "nonManifoldEdges": 5,
-   "misorientedEdges": 12
+   "nonManifoldEdges": 2,
+   "misorientedEdges": 4
   },
   "ethmoid": {
-   "nonManifoldEdges": 85,
-   "misorientedEdges": 174,
-   "selfIntersections": 37
+   "nonManifoldEdges": 79,
+   "misorientedEdges": 160,
+   "selfIntersections": 22
   },
   "hyoid-left-horn": {
    "nonManifoldEdges": 2,
@@ -573,24 +640,6 @@
   "cartilage10-left": {
    "nonManifoldEdges": 1,
    "misorientedEdges": 2
-  },
-  "c5": {
-   "nonManifoldEdges": 4,
-   "misorientedEdges": 8,
-   "selfIntersections": 4
-  },
-  "c6": {
-   "nonManifoldEdges": 2,
-   "misorientedEdges": 4,
-   "selfIntersections": 1
-  },
-  "c7": {
-   "nonManifoldEdges": 5,
-   "misorientedEdges": 10
-  },
-  "l4": {
-   "nonManifoldEdges": 5,
-   "misorientedEdges": 10
   }
  },
  "tierC": [
@@ -621,12 +670,49 @@
   "finger-5-middle-phalanx",
   "finger-5-distal-phalanx",
   "palatine-right",
-  "palatine-left"
+  "palatine-left",
+  "v1",
+  "v2",
+  "v4",
+  "v5",
+  "v6"
  ],
+ "tierCZones": {
+  "v1": {
+   "triangles": 81,
+   "areaMm2": 1312,
+   "frozenAreaMm2": 1026
+  },
+  "v2": {
+   "triangles": 51,
+   "areaMm2": 927,
+   "frozenAreaMm2": 743
+  },
+  "v3": {
+   "triangles": 0,
+   "areaMm2": 0,
+   "frozenAreaMm2": 0
+  },
+  "v4": {
+   "triangles": 108,
+   "areaMm2": 2530,
+   "frozenAreaMm2": 1850
+  },
+  "v5": {
+   "triangles": 127,
+   "areaMm2": 2816,
+   "frozenAreaMm2": 1841
+  },
+  "v6": {
+   "triangles": 246,
+   "areaMm2": 6442,
+   "frozenAreaMm2": 4212
+  }
+ },
  "nodes": [
   {
    "name": "cranium",
-   "triangles": 4700,
+   "triangles": 4468,
    "target": "cranium",
    "opens": "skull",
    "bones": [
@@ -672,7 +758,7 @@
   },
   {
    "name": "mandible",
-   "triangles": 700,
+   "triangles": 644,
    "target": "mandible",
    "opens": "skull",
    "bones": [
@@ -688,7 +774,7 @@
   },
   {
    "name": "hyoid",
-   "triangles": 198,
+   "triangles": 172,
    "target": "hyoid",
    "opens": "skull",
    "bones": [
@@ -723,7 +809,7 @@
   },
   {
    "name": "ribs",
-   "triangles": 2840,
+   "triangles": 2656,
    "target": "ribs",
    "opens": "ribs-sternum",
    "bones": [
@@ -753,7 +839,7 @@
   },
   {
    "name": "ribs-left",
-   "triangles": 2840,
+   "triangles": 2656,
    "target": "ribs",
    "opens": "ribs-sternum",
    "bones": [
@@ -784,7 +870,7 @@
   },
   {
    "name": "rib-cartilage",
-   "triangles": 976,
+   "triangles": 930,
    "target": "rib-cartilage",
    "opens": "ribs-sternum",
    "bones": [
@@ -817,7 +903,7 @@
   },
   {
    "name": "rib-cartilage-left",
-   "triangles": 978,
+   "triangles": 928,
    "target": "rib-cartilage",
    "opens": "ribs-sternum",
    "bones": [
@@ -853,7 +939,7 @@
   },
   {
    "name": "clavicle",
-   "triangles": 340,
+   "triangles": 326,
    "target": "clavicle",
    "opens": "shoulder-arm",
    "bones": [
@@ -870,7 +956,7 @@
   },
   {
    "name": "clavicle-left",
-   "triangles": 340,
+   "triangles": 326,
    "target": "clavicle",
    "opens": "shoulder-arm",
    "bones": [
@@ -888,7 +974,7 @@
   },
   {
    "name": "scapula",
-   "triangles": 850,
+   "triangles": 782,
    "target": "scapula",
    "opens": "shoulder-arm",
    "bones": [
@@ -905,7 +991,7 @@
   },
   {
    "name": "scapula-left",
-   "triangles": 850,
+   "triangles": 782,
    "target": "scapula",
    "opens": "shoulder-arm",
    "bones": [
@@ -923,7 +1009,7 @@
   },
   {
    "name": "humerus",
-   "triangles": 640,
+   "triangles": 600,
    "target": "humerus",
    "opens": "shoulder-arm",
    "bones": [
@@ -940,7 +1026,7 @@
   },
   {
    "name": "humerus-left",
-   "triangles": 640,
+   "triangles": 600,
    "target": "humerus",
    "opens": "shoulder-arm",
    "bones": [
@@ -958,7 +1044,7 @@
   },
   {
    "name": "radius",
-   "triangles": 460,
+   "triangles": 422,
    "target": "radius",
    "opens": "elbow-forearm",
    "bones": [
@@ -975,7 +1061,7 @@
   },
   {
    "name": "radius-left",
-   "triangles": 460,
+   "triangles": 422,
    "target": "radius",
    "opens": "elbow-forearm",
    "bones": [
@@ -993,7 +1079,7 @@
   },
   {
    "name": "ulna",
-   "triangles": 460,
+   "triangles": 414,
    "target": "ulna",
    "opens": "elbow-forearm",
    "bones": [
@@ -1010,7 +1096,7 @@
   },
   {
    "name": "ulna-left",
-   "triangles": 460,
+   "triangles": 414,
    "target": "ulna",
    "opens": "elbow-forearm",
    "bones": [
@@ -1129,7 +1215,7 @@
   },
   {
    "name": "hip-bone-right",
-   "triangles": 1000,
+   "triangles": 960,
    "target": "hip-bone-right",
    "opens": "pelvis-hip",
    "bones": [
@@ -1145,7 +1231,7 @@
   },
   {
    "name": "hip-bone-left",
-   "triangles": 1000,
+   "triangles": 940,
    "target": "hip-bone-left",
    "opens": "pelvis-hip",
    "bones": [
@@ -1178,7 +1264,7 @@
   },
   {
    "name": "femur",
-   "triangles": 840,
+   "triangles": 806,
    "target": "femur",
    "opens": "thigh-knee",
    "bones": [
@@ -1195,7 +1281,7 @@
   },
   {
    "name": "femur-left",
-   "triangles": 840,
+   "triangles": 806,
    "target": "femur",
    "opens": "thigh-knee",
    "bones": [
@@ -1213,7 +1299,7 @@
   },
   {
    "name": "patella",
-   "triangles": 210,
+   "triangles": 184,
    "target": "patella",
    "opens": "patella",
    "bones": [
@@ -1230,7 +1316,7 @@
   },
   {
    "name": "patella-left",
-   "triangles": 210,
+   "triangles": 184,
    "target": "patella",
    "opens": "patella",
    "bones": [
@@ -1248,7 +1334,7 @@
   },
   {
    "name": "tibia",
-   "triangles": 640,
+   "triangles": 614,
    "target": "tibia",
    "opens": "leg",
    "bones": [
@@ -1265,7 +1351,7 @@
   },
   {
    "name": "tibia-left",
-   "triangles": 640,
+   "triangles": 614,
    "target": "tibia",
    "opens": "leg",
    "bones": [
@@ -1283,7 +1369,7 @@
   },
   {
    "name": "fibula",
-   "triangles": 360,
+   "triangles": 344,
    "target": "fibula",
    "opens": "leg",
    "bones": [
@@ -1300,7 +1386,7 @@
   },
   {
    "name": "fibula-left",
-   "triangles": 360,
+   "triangles": 344,
    "target": "fibula",
    "opens": "leg",
    "bones": [
@@ -1318,7 +1404,7 @@
   },
   {
    "name": "foot",
-   "triangles": 2776,
+   "triangles": 2582,
    "target": "foot",
    "opens": "leg",
    "bones": [
@@ -1367,7 +1453,7 @@
   },
   {
    "name": "foot-left",
-   "triangles": 2776,
+   "triangles": 2582,
    "target": "foot",
    "opens": "leg",
    "bones": [
@@ -1416,62 +1502,48 @@
    "plane": "hip"
   },
   {
-   "name": "spine",
-   "triangles": 1698,
-   "target": "spine",
-   "opens": "spine",
+   "name": "lumbar",
+   "triangles": 3598,
+   "target": "lumbar",
+   "opens": "lumbar",
    "bones": [
-    "c5",
-    "c6",
-    "c7",
-    "t12",
-    "l1",
-    "l2",
-    "l3",
-    "l4"
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6"
    ],
    "tierC": [],
-   "tierCEdge": [],
-   "tappable": true,
-   "label": "Male spine, see-through. Vertebrae hidden where they do not fit her body.",
-   "mirrored": false,
-   "ghost": true,
-   "hidden": [
-    "c1",
-    "c2",
-    "c3",
-    "c4",
-    "t1",
-    "t2",
-    "t3",
-    "t4",
-    "t5",
-    "t6",
-    "t7",
-    "t8",
-    "t9",
-    "t10",
-    "t11",
-    "l5"
+   "tierCEdge": [
+    "v1",
+    "v2",
+    "v4",
+    "v5",
+    "v6"
    ],
-   "donor": "Visible Human Male"
+   "tappable": true,
+   "tierCTriangles": 613,
+   "ghost": false,
+   "donor": "Visible Human Female",
+   "label": "Lower spine, V1 to V6. Levels not settled.",
+   "mirrored": false
   }
  ],
  "file": {
-  "name": "light-body.1cecb24704.glb",
-  "sha256": "1cecb24704328b94b946e3624994b34b59f8eb80c0ac4c2e0a7309f8b5ec7046",
-  "bytes": 167928,
-  "drawCalls": 34,
+  "name": "light-body.2991f5296d.glb",
+  "sha256": "2991f5296d7c47820fec3da1d6b68ce5e74bffbeb46e3649d415257e9125acc6",
+  "bytes": 174528,
+  "drawCalls": 35,
   "meshes": 22,
-  "drawnTriangles": 39970,
-  "packingMovedMm": 0.01
+  "drawnTriangles": 39988,
+  "packingMovedMm": 0.009
  },
  "triangles": {
-  "stored": 26278,
-  "drawnRightAndMiddle": 23602,
-  "drawnMirrored": 14670,
-  "drawnGhost": 1698,
-  "drawn": 39970,
+  "stored": 26982,
+  "drawnRightAndMiddle": 26054,
+  "drawnMirrored": 13934,
+  "drawn": 39988,
   "limit": 40000
  },
  "boundsMm": {
@@ -1500,6 +1572,7 @@
   "own-ribs-sternum.9816f1b494.glb": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
   "own-rib-cartilage.4452ca82cc.glb": "4452ca82ccd3eef744ff3b2a614de91336b1569b88a05dabbf2b3f4b4530649d",
   "own-skull.d5f8e5aac8.glb": "d5f8e5aac8080190e2c5d733b4ff1233cb0d2032cdb48ade7cf235f0f20bfae5",
+  "own-lumbar.6a607c2893.glb": "6a607c28934137c512df1e02cb149b0c8140f8ca15458065eb98a7335ca98c15",
   "own-spine.806fcc3b82.glb": "806fcc3b8221b9016e5416f44d283f4caa4d402afc87769031669fb962331726"
  }
 }

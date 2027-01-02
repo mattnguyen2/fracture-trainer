@@ -1,34 +1,29 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// The mesh itself stays outside the repo. This checks the numbers tools/own-model/light.py recorded about it.
+// The meshes stay outside the repo. This checks the numbers tools/own-model/light.py recorded about the light body that passed the phone test and the one that waits for it.
 const read = (f: string) => JSON.parse(readFileSync(`tools/own-model/${f}`, "utf8"));
-const body = read("light-body.json");
-interface LightNode { name: string; target: string; triangles: number; label: string; side?: string; mirrored: boolean; ghost: boolean; plane?: string; bones: string[]; tierC: string[]; tierCEdge: string[] }
-const nodes: LightNode[] = body.nodes;
-const left = nodes.filter((n) => n.mirrored);
+const HER = [...[1, 2, 3, 4, 5, 6, 7].map((n) => `c${n}`), ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `t${n}`)];
+interface LightNode { name: string; target: string; triangles: number; label: string; side?: string; mirrored: boolean; donor: string; plane?: string; bones: string[]; tierC: string[]; tierCEdge: string[] }
 
-describe("light body", () => {
-  it("opens under 40,000 triangles, counting the mirrored side and the ghost", () => {
+describe.each(["light-body.json", "light-body-next.json"])("%s", (file) => {
+  const body = read(file);
+  const nodes: LightNode[] = body.nodes;
+  const left = nodes.filter((n) => n.mirrored);
+
+  it("opens under 40,000 triangles, counting the mirrored side", () => {
     const drawn = nodes.reduce((sum, n) => sum + n.triangles, 0);
     expect(drawn).toBe(body.triangles.drawn);
     expect(drawn).toBeLessThan(40_000);
     expect(body.file.bytes).toBeLessThan(300 * 1024);
   });
 
-  it("hides C3 and every ghost vertebra that cuts into any of her bones", () => {
-    const cutting = new Set(Object.keys(body.ghost.cuts).map((k) => k.split("/")[0]));
-    expect(cutting.has("c3")).toBe(false); // hidden by decision, not because it cuts
-    expect([...body.ghost.hidden].sort()).toEqual([...cutting, "c3"].sort());
-    expect(body.ghost.lightCrossings).toEqual({});
-    const ghost = nodes.filter((n) => n.ghost);
-    expect(ghost).toHaveLength(1);
-    expect(ghost[0].bones).toEqual(["c5", "c6", "c7", "t12", "l1", "l2", "l3", "l4"]);
-    expect(ghost[0].bones.filter((b) => body.ghost.hidden.includes(b))).toEqual([]);
-    expect(ghost[0].label).toBe("Male spine, see-through. Vertebrae hidden where they do not fit her body.");
+  it("holds her bones only: no part of the male spine", () => {
+    for (const n of nodes) expect(n.donor, n.name).toBe("Visible Human Female");
+    expect(nodes.flatMap((n) => n.bones).filter((b) => /^[ctl]\d+$/.test(b))).toEqual([]);
   });
 
-  it("labels every mirrored bone and never mirrors the ghost, the skull or the real left hip bone", () => {
+  it("labels every mirrored bone and never mirrors the spine, the skull or the real left hip bone", () => {
     expect(left.map((n) => n.target).sort()).toEqual(["clavicle", "femur", "fibula", "foot", "hand", "humerus", "patella", "radius", "rib-cartilage", "ribs", "scapula", "tibia", "ulna"]);
     for (const n of left) {
       expect(n.label).toContain("Mirrored from the right");
@@ -71,22 +66,15 @@ describe("light body", () => {
 
   it("keeps every Tier C bone Tier C, on both sides", () => {
     // specs/full-skeleton-view.md section 5. Removing a bone here must be deliberate.
-    const whole = ["t5", "t6", "rib11", "third-toe-middle-phalanx", "third-toe-distal-phalanx", "fourth-toe-middle-phalanx", "fourth-toe-distal-phalanx",
+    const whole = ["rib11", "third-toe-middle-phalanx", "third-toe-distal-phalanx", "fourth-toe-middle-phalanx", "fourth-toe-distal-phalanx",
       "ethmoid", "lacrimal-right", "lacrimal-left", "concha-right", "concha-left", "vomer", "cartilage1", "cartilage4", "cartilage6", "cartilage7", "cartilage8", "cartilage9", "cartilage10"];
-    const edge = ["trapezoid", "metacarpal-2", "finger-5-middle-phalanx", "finger-5-distal-phalanx", "palatine-right", "palatine-left"];
+    const edge = ["trapezoid", "metacarpal-2", "finger-5-middle-phalanx", "finger-5-distal-phalanx", "palatine-right", "palatine-left", "v1", "v2", "v4", "v5", "v6",
+      ...(file === "light-body-next.json" ? ["rib1", "rib6", "rib7", "rib8", "rib9", ...HER.map((b) => `her-${b}`)] : [])];
     for (const n of nodes) {
       expect(n.tierC).toEqual(n.bones.filter((b) => whole.includes(b)));
       expect(n.tierCEdge).toEqual(n.bones.filter((b) => edge.includes(b)));
     }
     const all = nodes.flatMap((n) => n.bones);
-    const trimmed = ["t5", "t6"]; // hidden with the ghost trim, still Tier C in the Spine region
-    for (const b of trimmed) expect(body.ghost.hidden).toContain(b);
-    for (const b of [...whole, ...edge]) expect(all.includes(b)).toBe(!trimmed.includes(b));
-  });
-
-  it("was built from the frozen files", () => {
-    const regions = ["ankle", "hindfoot", "forefoot", "leg", "patella", "thigh-knee", "pelvis-hip", "shoulder-arm", "elbow-forearm", "wrist-hand", "ribs-sternum", "rib-cartilage", "skull", "spine"];
-    const want = Object.fromEntries(regions.map((r) => read(`provenance/own-${r}.json`)).map((m) => [m.file, m.sha256]));
-    expect(body.frozen).toEqual(want);
+    for (const b of [...whole, ...edge]) expect(all, b).toContain(b);
   });
 });

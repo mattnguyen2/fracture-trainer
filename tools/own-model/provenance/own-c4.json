@@ -1,0 +1,228 @@
+{
+ "file": "own-c4.505e87ccdb.glb",
+ "sha256": "505e87ccdb75de6fe629f98ccd40211c31325077101cf31d48da7f60fe5d6f09",
+ "bytes": 73472,
+ "frozen": "2026-12-31",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "status": "not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1118-1301.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "e990fd77630bc87ed3ff2f75e7785e13af3b138e8a4b0da845ed45741700dd77",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "d856425fad4917731cd322ad73ccebcb9c12ad761ce7339116c00b18c805b29d",
+   "licence": "MIT"
+  },
+  {
+   "name": "cache lumbar/scripts and lumbar/neck",
+   "sha256": {
+    "scripts/lum.py": "e1aa5463c0b8372c07e89884a13a31dbc18f38ca579530defb053c939f581d69",
+    "scripts/s2.py": "a2604d10ba91c193413873d24069ce049c53c6c50f0150509a67bf49a24bb04c",
+    "scripts/s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
+    "neck/scripts/nb.py": "db4523d9b2bd5adf2fc439c3c331aee90194be1cee094526d6c6381caec864be",
+    "neck/scripts/build.py": "bda6b3727ea2cf899d1aa54871d3da64fa61502ecee188ecdd1742d5796afc52",
+    "neck/scripts/zone.py": "05dbcac5bde3c82118fce2966f8128f0781952d04e54abb7d788958d1534f21c",
+    "neck/scripts/score.py": "92efdc4c89df4dfb4cce3e32e7dbe23111034e3c4e0f870fc5d5e26f10a73060",
+    "neck/scripts/freeze.py": "c36108bd147efcb05e23e10733c9e1b6f6fac5846b2030ce9de7401784623f4a",
+    "neck/seeds.py": "3e5b30298123b8bb8d9556fec574054a2c11c6262dabd1fb50f31ba8d403efa3"
+   }
+  }
+ ],
+ "handPlaced": {
+  "seedPoints": 1315,
+  "faint": 2,
+  "fill": 0,
+  "open": 0,
+  "note": "faint: boxes with a lower edge value. fill: balls where marrow was closed. open: spots where an opening was kept. The zone boxes were also set by hand"
+ },
+ "levels": "C4 because it is number 4 above the frozen T1, which carries the first rib, and it sits on the frozen C5. Counting down from the skull on the same scan gives the same number.",
+ "openings": {
+  "euler": -4,
+  "why": "the canal and one closed artery hole in each side process, both dark in the scan"
+ },
+ "tierC": {
+  "her-c4": "The left side process with its artery hole: the wall is fainter than the bone threshold. The right side process with its artery hole: the wall is fainter than the bone threshold. The back third of the right upper joint surface, where the gap to C3 is so narrow that the edge follows a line read by eye",
+  "decided": "by the builder, by the rule used for T1 to T12. Under the two-thirds rule by number: zone right joint 53.2%. Not yet confirmed by Mathew"
+ },
+ "zones": {
+  "where": "node extras.zones: first triangle and count, this file only",
+  "seenPct": {
+   "whole": {
+    "seen": 85.9,
+    "control": 12.4,
+    "areaMm2": 5206
+   },
+   "left": {
+    "seen": 89.0,
+    "control": 8.0,
+    "areaMm2": 420
+   },
+   "right": {
+    "seen": 83.5,
+    "control": 7.5,
+    "areaMm2": 534
+   },
+   "right joint": {
+    "seen": 49.5,
+    "control": 17.1,
+    "areaMm2": 155
+   },
+   "rest": {
+    "seen": 87.6,
+    "control": 12.8,
+    "areaMm2": 4098
+   }
+  },
+  "byPart": {
+   "whole": {
+    "points": 12000,
+    "seen": 86.1,
+    "faint": 81.9,
+    "control": 12.1
+   },
+   "body wall": {
+    "points": 2132,
+    "seen": 98.8,
+    "faint": 96.6,
+    "control": 12.1
+   },
+   "top of the body": {
+    "points": 785,
+    "seen": 98.2,
+    "faint": 75.9,
+    "control": 11.7
+   },
+   "bottom of the body": {
+    "points": 810,
+    "seen": 100.0,
+    "faint": 94.7,
+    "control": 13.7
+   },
+   "spinous and arch": {
+    "points": 1701,
+    "seen": 95.8,
+    "faint": 92.7,
+    "control": 14.7
+   },
+   "joint pillar left": {
+    "points": 1536,
+    "seen": 68.4,
+    "faint": 55.6,
+    "control": 13.4
+   },
+   "joint pillar right": {
+    "points": 1306,
+    "seen": 78.6,
+    "faint": 67.6,
+    "control": 13.4
+   },
+   "zone left": {
+    "points": 972,
+    "seen": 89.4,
+    "faint": 98.5,
+    "control": 9.9
+   },
+   "zone right": {
+    "points": 1235,
+    "seen": 82.9,
+    "faint": 94.6,
+    "control": 6.7
+   },
+   "zone right joint": {
+    "points": 357,
+    "seen": 53.2,
+    "faint": 46.8,
+    "control": 14.3
+   },
+   "facing her-c5 (3 mm)": {
+    "points": 2212,
+    "seen": 80.1,
+    "faint": 64.0,
+    "control": 13.7
+   },
+   "everything else": {
+    "points": 1150,
+    "seen": 73.0,
+    "faint": 67.7,
+    "control": 11.3
+   }
+  }
+ },
+ "knownFlaws": [
+  "Both side processes: their walls were found at 110 HU, below the 250 HU used elsewhere, inside boxes set by hand. Their outline can be off by about 1 mm.",
+  "The right joint with C3 is very narrow over its back third. The edge there follows a line read by eye in a bright view of the scan, and less than two thirds of it passes the edge rule."
+ ],
+ "notes": [
+  "Neighbours checked: her-c5, from their frozen files. Bones above it that are not built yet are only marked as neighbours here.",
+  "Sizes were not judged: no sourced values in the repo.",
+  "Lying down, unloaded. Do not teach the curve of the standing spine from it.",
+  "Photographs were not used."
+ ],
+ "pose": [
+  "body frame of the frozen chest: a shift only, [5.15625, 1312.0, -37.96875] mm from the scan"
+ ],
+ "bones": [
+  {
+   "id": "her-c4",
+   "side": "middle",
+   "node": "own_cervical_c4",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 4 loose pieces, 0.00 ml in all",
+    "closing 1.0 mm and filling marrow added 0.71 ml",
+    "thin wall: 0.03 ml filled from the 130 HU copy, set in 1.0 mm",
+    "thin wall of a side process, cols 246 to 262: 0.23 ml added at 110 HU",
+    "thin wall of a side process, cols 198 to 214: 0.29 ml added at 110 HU",
+    "clearance beside neighbours: 0.27 ml taken off",
+    "smoothing moved points by 0.141 mm on average, 0.37 mm at most; volume 11.11 -> 11.10 ml",
+    "simplified 61864 -> 20000 triangles; error 0.006 mm mean, 0.05 mm max",
+    "simplified to 4000 triangles, joints stepped back"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "her-c4": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": -4,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 11.08,
+    "selfIntersections": 0,
+    "eulerExpected": -4,
+    "lossMeanMm": 0.026,
+    "lossMaxMm": 0.14
+   }
+  },
+  "pairs": {
+   "her-c4/her-c5": {
+    "closestMm": 0.52,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fails": []
+ }
+}

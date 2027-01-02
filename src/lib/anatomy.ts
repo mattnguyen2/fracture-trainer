@@ -71,8 +71,6 @@ export interface AnatomyStructure {
   /** Body view only. */
   mirrored?: string;
   holdsTierC?: string;
-  /** From another donor: see-through, off until its switch is on, and `label` stays on screen while it is. */
-  ghost?: { toggle: string; label: string; off: string; card: string };
   /** Detailed regions this part opens. */
   opens?: { region: string; title: string; bytes: number }[];
 }
@@ -98,7 +96,7 @@ export const isGated = (s: AnatomyStructure): boolean => isUnreviewed(s) && s.la
 
 /** May be asked, or offered as an answer. Tier C, drawn parts and cartilage stay out even after an expert certifies them. */
 export const inGames = (s: AnatomyStructure): boolean =>
-  !isGated(s) && s.tier !== "C" && !s.drawn && s.layer !== "cartilage" && s.layer !== "joint-cartilage" && !s.ghost && !s.mirrored && !s.exploreOnly;
+  !isGated(s) && s.tier !== "C" && !s.drawn && s.layer !== "cartilage" && s.layer !== "joint-cartilage" && !s.mirrored && !s.exploreOnly;
 
 /** "the talus", but "L2" and "rib 3": numbered bones take no article, and vertebrae keep their capital. */
 export const inSentence = (name: string): string => {
@@ -107,12 +105,9 @@ export const inSentence = (name: string): string => {
 };
 
 /** Ids on screen. A game hides gated parts, whatever the switches say in Explore. Tier C bones stay, or levels would be
- * miscounted, and so do mirrored ones, or half a skeleton would show.
- * The ghost has its own switch. */
-export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean, ghost = false): Set<string> {
-  return new Set(
-    r.structures.filter((s) => (game ? !isGated(s) && !s.ghost : groups.has(groupOf(s.layer)) && (ghost || !s.ghost))).map((s) => s.id),
-  );
+ * miscounted, and so do mirrored ones, or half a skeleton would show. */
+export function shownIds(r: AnatomyRegion, groups: ReadonlySet<LayerGroup>, game: boolean): Set<string> {
+  return new Set(r.structures.filter((s) => (game ? !isGated(s) : groups.has(groupOf(s.layer)))).map((s) => s.id));
 }
 
 export interface AnatomyView {
@@ -198,7 +193,7 @@ export interface PhoneGate {
   passed: { date: string; phone: string; system: string } | null;
 }
 export const PHONE_GATE = packIndex.phoneGate as PhoneGate;
-/** The hub before the phone test has passed, and after. */
+/** The hub before the phone test has passed, and after. `next` holds only what changes: the skeleton. */
 export const hubFor = (passed: boolean): HubIndex => (passed ? { ...packIndex, ...packIndex.next } : packIndex);
 export const HUB: HubIndex = hubFor(PHONE_GATE.passed !== null);
 

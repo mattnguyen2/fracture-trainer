@@ -26,6 +26,6 @@ node tools/anatomy/own.mjs
 ```
 Reads the frozen files in the own-model cache, checks each against its provenance hash, and writes `content/anatomy/own-*.json` and
 `public/models/own-*.glb`. It needs no packages and changes no frozen file. Do not edit those JSON files by hand: change the script or the
-provenance and run it again. The regions are released: each is the `hero` or a row in one of the `groups` in `content/anatomy/index.json`. `own-body-next` and `own-lumbar` are released through `phoneGate` in the same file, which holds their phone pass (`specs/full-skeleton-view.md` section 17). To take one out, delete its row and the matching `opens` in the skeleton.
+provenance and run it again. The regions are released: each is the `hero` or a row in one of the `groups` in `content/anatomy/index.json`. `own-body-next` is the skeleton shown, because its phone pass is recorded under `phoneGate` in the same file (`specs/full-skeleton-view.md` section 41). To take one out, delete its row and the matching `opens` in the skeleton.
 Each needs a still picture in `public/images/anatomy`, shown without WebGL: the viewer's canvas on opening, 390 x 430 px at 2x.
 The source files are not in the repo; see section 2 of the spec.

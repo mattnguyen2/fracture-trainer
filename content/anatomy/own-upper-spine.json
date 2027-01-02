@@ -1,0 +1,304 @@
+{
+  "region": "own-upper-spine",
+  "title": "Upper spine",
+  "packs": [],
+  "note": "Her own T1, T2, T3, T4, T5, T6, T7, T8 and T9, as she lay in the scanner. The neck is in Neck. T10 and below are in Lower spine. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "Nothing here is in a game. The left ribs that meet these bones are not built. A bony spur at the lower right front corner of T8 is in the scan and is kept. So are the spurs on the front edges of T5 and T6, which nearly touch. The top spur of T5 meets a spur of T4, and the split between them was set by hand. Solid bone joins the front edges of T3 and T4, so the split there is drawn, not seen. A pit on the right side of T9, where rib 9 meets it, may not be real.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-t1.da25dda3f2.glb",
+    "sha256": "da25dda3f2df0372df824fc4c089abef03c0407d1b06f61e0dc308cc2ce87808",
+    "triangles": 36000,
+    "provenance": "tools/own-model/provenance/own-t1.json",
+    "with": [
+      {
+        "file": "own-t2.9cffe31c40.glb",
+        "sha256": "9cffe31c40acaf77649ac0008dfad2e9e6058209c93e20fee8fb8b64c882c614",
+        "provenance": "tools/own-model/provenance/own-t2.json"
+      },
+      {
+        "file": "own-t3.1a42174839.glb",
+        "sha256": "1a42174839a5d2541da3303f7baf42006be39c8c4be3080837ce4aceef3eb473",
+        "provenance": "tools/own-model/provenance/own-t3.json"
+      },
+      {
+        "file": "own-t4.1a2c01f55f.glb",
+        "sha256": "1a2c01f55f64189b6ec71ba6496007f12d8962a3867e3980d3291ee06671e51e",
+        "provenance": "tools/own-model/provenance/own-t4.json"
+      },
+      {
+        "file": "own-t5.37c301d9bf.glb",
+        "sha256": "37c301d9bfe6633b099f44dd41632670d3ce035aa3f1ce0bd914d92fd3d03252",
+        "provenance": "tools/own-model/provenance/own-t5.json"
+      },
+      {
+        "file": "own-t6.968c740f2a.glb",
+        "sha256": "968c740f2add5970b4c1d2d0cfbf2fb1a4abdaf3ed19f80e8f8d64e371932ed9",
+        "provenance": "tools/own-model/provenance/own-t6.json"
+      },
+      {
+        "file": "own-t7.13920bf4c6.glb",
+        "sha256": "13920bf4c6c5cb690ad10b3316e69ce90056e1b0b7b80663951d72cfaf04bafe",
+        "provenance": "tools/own-model/provenance/own-t7.json"
+      },
+      {
+        "file": "own-t8.80281ee946.glb",
+        "sha256": "80281ee946a1dfe21680eee1b8c5c4dc08ad1250a251ce7bfaef7b7e14a9f154",
+        "provenance": "tools/own-model/provenance/own-t8.json"
+      },
+      {
+        "file": "own-t9.c9a5f54122.glb",
+        "sha256": "c9a5f54122b7e86e8366445ed140070f1f228a0a92eb44b731485a44c54906df",
+        "provenance": "tools/own-model/provenance/own-t9.json"
+      }
+    ]
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (9 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-upper-spine.e9b406d50f.glb",
+    "attributionId": "attr-3d-21",
+    "bytes": 203532,
+    "triangles": 36000
+  },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-upper-spine.webp",
+    "alt": "Upper spine model, seen from the front."
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.0027,
+        -0.0536,
+        0.3438
+      ],
+      "target": [
+        -0.0027,
+        -0.0536,
+        -0.0867
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.4332,
+        -0.0536,
+        -0.0867
+      ],
+      "target": [
+        -0.0027,
+        -0.0536,
+        -0.0867
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.0027,
+        -0.0536,
+        -0.5172
+      ],
+      "target": [
+        -0.0027,
+        -0.0536,
+        -0.0867
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.4278,
+        -0.0536,
+        -0.0867
+      ],
+      "target": [
+        -0.0027,
+        -0.0536,
+        -0.0867
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "her-t1",
+      "name": "T1",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_thoracic_t1"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the first and second ribs meet it: the walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "T1 because it carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t2",
+      "name": "T2",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_thoracic_t2"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the second and third ribs meet it: the walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "T2 because it carries the second rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t3",
+      "name": "T3",
+      "layer": "bone",
+      "view": "left",
+      "nodes": [
+        "own_thoracic_t3"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the third and fourth ribs meet it: the walls show less clearly in the scan than the rest. Also the front of its bottom edge: solid bone joins it to T4, and the split between them is drawn, not seen.",
+      "exploreOnly": true,
+      "shapeNote": "T3 because it carries the third rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t4",
+      "name": "T4",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_thoracic_t4"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the fourth and fifth ribs meet it: the walls show less clearly in the scan than the rest. Also the front of its top edge: solid bone joins it to T3, and the split between them is drawn, not seen.",
+      "exploreOnly": true,
+      "shapeNote": "T4 because it carries the fourth rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t5",
+      "name": "T5",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_thoracic_t5"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the fifth and sixth ribs meet it: the walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "T5 because it carries the fifth rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t6",
+      "name": "T6",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_thoracic_t6"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the sixth and seventh ribs meet it: the walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "T6 because it carries the sixth rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t7",
+      "name": "T7",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_thoracic_t7"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the seventh and eighth ribs meet it: the walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "T7 because it carries the seventh rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t8",
+      "name": "T8",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_thoracic_t8"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the eighth and ninth ribs meet it: the walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "T8 because it carries the eighth rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-t9",
+      "name": "T9",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_thoracic_t9"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, and both sides where the ninth ribs meet it: the walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "T9 because it carries the ninth rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

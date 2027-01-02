@@ -1,0 +1,245 @@
+{
+ "file": "own-t8.80281ee946.glb",
+ "sha256": "80281ee946a1dfe21680eee1b8c5c4dc08ad1250a251ce7bfaef7b7e14a9f154",
+ "bytes": 73336,
+ "frozen": "2026-12-31",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "status": "not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1348-1459.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "086a1e115b68906a8fb8505a4fb7abb36a944a895d04f151ad165fdf0c2f4740",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "86860365e19f8eac0eb17305e4cf920b4481b1541cc607ffe71fd29b82677478",
+   "licence": "MIT"
+  },
+  {
+   "name": "cache lumbar/scripts and lumbar/up/scripts",
+   "sha256": {
+    "scripts/lum.py": "e1aa5463c0b8372c07e89884a13a31dbc18f38ca579530defb053c939f581d69",
+    "scripts/s2.py": "a2604d10ba91c193413873d24069ce049c53c6c50f0150509a67bf49a24bb04c",
+    "scripts/s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
+    "up/scripts/vb.py": "fb433d3cbeccadde2c5ea422704b1395900bc37c8afac16b4b43f84b54b57451",
+    "up/scripts/build.py": "5a5801415655861a0a1e7dd9b1c11b69f34aaa85b97c2af797ae1dc928f760a2",
+    "up/scripts/score.py": "d3e41fef57954c13f5c219ebaf7f132ca559efe8c9beef117b88dc26dec9ffde",
+    "up/scripts/freeze.py": "a1d857a15f4aef88c73ec35407c7e5eecd86de82163a32b4ee0a833418eb9523",
+    "up/t8/seeds.py": "d1458b96224f6203e30d68b1fbb7480a70f3ecbdb3508c8b744e2c98bca12aa3"
+   }
+  }
+ ],
+ "handPlaced": {
+  "seedPoints": 308,
+  "linesInsideTheBone": 8,
+  "note": "the box that sets the rib joint zones was also set by hand"
+ },
+ "levels": "T8 because it carries the eighth of the 12 frozen right ribs, and it sits on the frozen T9. Counting down from the skull on the same scan, with seven neck vertebrae, gives the same number.",
+ "tierC": {
+  "her-t8": "both sides where the ribs meet it and both side processes: the scan shows their walls less clearly than the rest",
+  "decided": "by the builder, to match T9 to T12. By number no part falls under the two-thirds rule. The left borders rest on seed points, because the left ribs are not built. Not yet confirmed by Mathew"
+ },
+ "zones": {
+  "where": "node extras.zones: first triangle and count, this file only",
+  "seenPct": {
+   "whole": {
+    "seen": 86.8,
+    "control": 16.0,
+    "areaMm2": 8477
+   },
+   "left": {
+    "seen": 74.2,
+    "control": 13.2,
+    "areaMm2": 960
+   },
+   "right": {
+    "seen": 75.0,
+    "control": 15.6,
+    "areaMm2": 1340
+   },
+   "rest": {
+    "seen": 90.9,
+    "control": 16.1,
+    "areaMm2": 6177
+   }
+  },
+  "byPart": {
+   "whole": {
+    "points": 12000,
+    "seen": 86.4,
+    "faint": 78.7,
+    "control": 15.9
+   },
+   "body wall": {
+    "points": 1780,
+    "seen": 82.8,
+    "faint": 79.9,
+    "control": 12.1
+   },
+   "top plate": {
+    "points": 939,
+    "seen": 94.6,
+    "faint": 74.8,
+    "control": 20.3
+   },
+   "bottom plate": {
+    "points": 990,
+    "seen": 93.7,
+    "faint": 69.9,
+    "control": 18.9
+   },
+   "spinous": {
+    "points": 1248,
+    "seen": 96.4,
+    "faint": 99.1,
+    "control": 10.4
+   },
+   "facing rib 8 (3 mm)": {
+    "points": 736,
+    "seen": 67.5,
+    "faint": 56.9,
+    "control": 16.7
+   },
+   "facing rib 9 (3 mm)": {
+    "points": 323,
+    "seen": 67.8,
+    "faint": 40.6,
+    "control": 13.3
+   },
+   "pedicle side wall left": {
+    "points": 438,
+    "seen": 75.1,
+    "faint": 57.8,
+    "control": 16.4
+   },
+   "side processes left": {
+    "points": 883,
+    "seen": 70.4,
+    "faint": 79.2,
+    "control": 13.6
+   },
+   "upper facet left": {
+    "points": 560,
+    "seen": 81.6,
+    "faint": 67.0,
+    "control": 16.4
+   },
+   "pedicle side wall right": {
+    "points": 353,
+    "seen": 84.1,
+    "faint": 54.7,
+    "control": 16.4
+   },
+   "side processes right": {
+    "points": 979,
+    "seen": 70.7,
+    "faint": 75.2,
+    "control": 13.4
+   },
+   "upper facet right": {
+    "points": 497,
+    "seen": 84.3,
+    "faint": 69.6,
+    "control": 15.7
+   },
+   "everything else": {
+    "points": 3374,
+    "seen": 92.1,
+    "faint": 83.8,
+    "control": 18.8
+   }
+  }
+ },
+ "knownFlaws": [
+  "Both end plates are levelled to remove streak ridges, 0.66 mm at most. Smoothed, not measured.",
+  "Side process and spinous process walls were found at 150 HU, below the 250 HU used elsewhere.",
+  "The left ribs 8 and 9 are not built. Their borders with this bone rest on seed points.",
+  "A bony spur at the lower right front corner is in the scan and is kept. It is this donor, not the usual shape."
+ ],
+ "notes": [
+  "Neighbours checked: right ribs 7, 8 and 9 (own-ribs-sternum.c0c1826395.glb), T9. T7 and the left ribs are only marked as neighbours here.",
+  "Sizes were not judged: no sourced values in the repo.",
+  "Lying down, unloaded. Do not teach the curve of the standing spine from it.",
+  "Photographs were not used."
+ ],
+ "pose": [
+  "body frame of the frozen chest: a shift only, [5.15625, 1312.0, -37.96875] mm from the scan"
+ ],
+ "bones": [
+  {
+   "id": "her-t8",
+   "side": "middle",
+   "node": "own_thoracic_t8",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.07 ml of loose pieces",
+    "wall fill and closing made 11.09 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 0.72 ml added at 150 HU",
+    "faint wall, spin: 0.23 ml added at 150 HU",
+    "clearance beside neighbours: 0.25 ml taken off",
+    "streak ridges, top plate: levelled, moved 0.11 mm on average, 0.44 at the 95th percentile, 0.66 mm at most",
+    "streak ridges, bottom plate: levelled, moved 0.10 mm on average, 0.36 at the 95th percentile, 0.61 mm at most",
+    "smoothing moved points by 0.133 mm on average, 0.44 mm at most; volume 26.71 -> 26.70 ml",
+    "simplified 98036 -> 20000 triangles; error 0.009 mm mean, 0.06 mm max",
+    "simplified to 4000 triangles, joints stepped back"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "her-t8": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 26.65,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.033,
+    "lossMaxMm": 0.47
+   }
+  },
+  "pairs": {
+   "her-t8/rib7": {
+    "closestMm": 8.01,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t8/rib8": {
+    "closestMm": 0.13,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t8/rib9": {
+    "closestMm": 0.41,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t8/her-t9": {
+    "closestMm": 0.57,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fails": []
+ }
+}

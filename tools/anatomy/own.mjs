@@ -40,16 +40,38 @@ const TIER_C = {
 /** Tier C by Mathew's decision (2026-12-25), after the file was frozen as traced. */
 const TIER_C_SINCE = ["cartilage4", "cartilage6", "cartilage7"];
 const TIER_C_EDGE = {
+  ...Object.fromEntries([[1, "first"], [6, "fifth"], [7, "sixth"], [8, "seventh"], [9, "eighth"]].map(([n, up]) => [`rib${n}`, `Where its head meets the ${up} thoracic vertebra, the border hardly shows in the scan.`])),
   trapezoid: "Its joint with metacarpal 2 fades for about 5 mm at the back of the hand.",
   "metacarpal-2": "Its joint with the trapezoid fades for about 5 mm at the back of the hand.",
   "finger-5-middle-phalanx": LITTLE, "finger-5-distal-phalanx": LITTLE,
   "palatine-right": "Few of its joints show in the scan.", "palatine-left": "Few of its joints show in the scan.",
 };
+/** Her vertebrae in the Upper spine region, top first. Each is one frozen file. */
+const HER_UPPER = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const ORDINAL = { 1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth" };
+/** Her vertebrae in the Neck region, top first. Built from C7 up. */
+const HER_NECK = [1, 2, 3, 4, 5, 6, 7];
+const NECK = HER_NECK.map((n) => `C${n}`).join(", ").replace(/, (C\d)$/, " and $1");
+const NECK_LEFT = HER_NECK[0] === 1 ? "" : ` ${HER_NECK[0] === 2 ? "C1 is" : `C1 to C${HER_NECK[0] - 1} are`} not built yet.`;
+/** Splits drawn through solid bone: the front edges of T3 and T4 are joined by a bridge. */
+const BRIDGE = { 4: " Also the front of its top edge: solid bone joins it to T3, and the split between them is drawn, not seen.", 3: " Also the front of its bottom edge: solid bone joins it to T4, and the split between them is drawn, not seen." };
 /** Vertebrae with Tier C zones: a piece of the mesh of its own, drawn paler. The rest of the bone is not Tier C. */
 const SIDES = "Both side processes: their walls hardly show in the scan";
 const TIER_C_ZONE = {
+  "her-c1": "Both upper joint surfaces, facing the skull base, and the back of the front arch, facing the dens: the gaps there are so narrow that the edges show less clearly in the scan than the rest.",
+  "her-c2": "Both side processes, with the artery hole in each: marked as in the rest of the neck, though here they show well. Also the left lower joint surface, and the front and tip of the dens: the gaps to C3, C1 and the skull base are so narrow there that the edges follow lines read by eye.",
+  "her-c3": "Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the left upper joint surface and the back of the right lower joint surface: the gaps to C2 and C4 are so narrow there that the edges follow lines read by eye.",
+  "her-c4": "Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the back third of the right upper joint surface: the gap to C3 is so narrow there that its edge follows a line read by eye.",
+  "her-c5": "Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest.",
+  "her-c6": "Both side processes, with the artery hole in each: their thin walls hardly show in the scan.",
+  "her-c7": "Both side processes, with the artery hole in each: their walls hardly show in the scan.",
   ...Object.fromEntries(["v1", "v2"].map((v) => [v, `${SIDES}.`])),
   ...Object.fromEntries(["v4", "v5", "v6"].map((v) => [v, `${SIDES}. Also the surface drawn at the bases of its joints.`])),
+  // T1 to T8 meet two ribs on each side, T9 one.
+  ...Object.fromEntries(HER_UPPER.map((n) => [`her-t${n}`, `Both side processes, and both sides where the ${ORDINAL[n]} ${n < 9 ? `and ${ORDINAL[n + 1]} ` : ""}ribs meet it: the walls show less clearly in the scan than the rest.${BRIDGE[n] ?? ""}`])),
+  "her-t10": "Both side processes, and both sides where the tenth ribs meet it: the walls show less clearly in the scan than the rest.",
+  "her-t11": "Both side processes, and both sides where the eleventh ribs meet it: the walls hardly show in the scan.",
+  "her-t12": "Both sides, where the twelfth ribs meet it: the border hardly shows in the scan.",
 };
 /** Bones Mathew recorded as donor size variants (DECISIONS.md 2026-12-21), with the measurements that failed. */
 const VARIANT = {
@@ -62,6 +84,9 @@ const VARIANT = {
 const NAMES = {
   "own-ankle": { tibia: "Distal tibia", fibula: "Distal fibula" },
   "own-pelvis-hip": { "hip-bone": "Right hip bone", "proximal-femur": "Proximal femur" },
+  "own-lumbar": { "her-t10": "T10", "her-t11": "T11", "her-t12": "T12" },
+  "own-upper-spine": Object.fromEntries(HER_UPPER.map((n) => [`her-t${n}`, `T${n}`])),
+  "own-neck": Object.fromEntries(HER_NECK.map((n) => [`her-c${n}`, `C${n}`])),
   "own-ribs-sternum": { "sternal-body": "Body of sternum with xiphoid" },
 };
 /** Best views picked by hand, where the bone is hidden or tiny in the one bestView would pick (pixels counted at 390 px wide). */
@@ -69,7 +94,7 @@ const VIEW = {
   "own-foot": { "second-toe-proximal-phalanx": "sole", "third-toe-proximal-phalanx": "sole", "fourth-toe-proximal-phalanx": "sole" },
   "own-skull": { "palatine-right": "below", "palatine-left": "below", "hyoid-body": "back", "hyoid-right-horn": "right", "hyoid-left-horn": "left" },
   "own-wrist-hand": { "thumb-sesamoid-ulnar": "front" },
-  "own-body": { fibula: "right" },
+  "own-body": { fibula: "right", neck: "back", "upper-spine": "back" },
 };
 const FINGER = { 2: "Index finger", 3: "Middle finger", 4: "Ring finger", 5: "Little finger" };
 function nameOf(region, id) {
@@ -97,11 +122,20 @@ const REGIONS = [
   { id: "own-shoulder-arm", title: "Shoulder and arm", turned: true, credit: 9, note: "Right side, as she lay.", limits: "The blade of the scapula is too thin for the scan, so its thickness is not real." },
   { id: "own-elbow-forearm", title: "Elbow and forearm", turned: true, credit: 10, note: "Right side, bent and turned palm inward as she lay. Not a standing arm." },
   { id: "own-wrist-hand", title: "Wrist and hand", turned: true, credit: 11, note: "Right hand with the fingers bent, as she lay. Not a flat hand." },
-  { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, from: [["own-ribs-sternum"], ["own-rib-cartilage"]], note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor. The Cartilage switch says coming soon, but the rib cartilage already shows with the bones." },
+  { id: "own-ribs-sternum", title: "Ribs and sternum", credit: 12, from: [["own-ribs-sternum"], ["own-rib-cartilage"]], note: "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage.", limits: "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor. The Cartilage switch says coming soon, but the rib cartilage already shows with the bones. The heads of ribs 6 to 9 were corrected on 2026-12-29, and those of ribs 1 and 2 on 2026-12-31." },
   { id: "own-spine", title: "Spine", credit: 13, note: "All 24 vertebrae, as he lay on the scan table. The curves are not those of a standing spine." },
-  { id: "own-lumbar", title: "Lower spine", credit: 19, zones: true, note: "Her own six vertebrae below the ribs, V1 to V6, as she lay in the scanner. Not the curve of a standing spine.",
-    exploreOnly: "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
-    limits: "This scan does not settle which level each vertebra is, so none is named as one and none is in a game. A little more surface drawn on V4, V5 and V6, mostly on the spinous process of V6, is not marked." },
+  { id: "own-neck", title: "Neck", from: HER_NECK.map((n) => [`own-c${n}`]), credit: 22, zones: true, note: `Her own ${NECK}, as she lay in the scanner. Not the curve of a standing neck.${NECK_LEFT} T1 and below are in Upper spine.`,
+    exploreOnly: "C1 to C7 are counted up from T1, the vertebra that carries the first rib.",
+    own: Object.fromEntries(HER_NECK.map((n) => [`her-c${n}`, `C${n} because ${n === 7 ? "it sits right above T1, which carries the first rib" : `it is number ${8 - n} above T1, which carries the first rib`}.`])),
+    limits: "Nothing here is in a game." },
+  { id: "own-upper-spine", title: "Upper spine", from: HER_UPPER.map((n) => [`own-t${n}`]), credit: 21, zones: true, note: "Her own T1, T2, T3, T4, T5, T6, T7, T8 and T9, as she lay in the scanner. The neck is in Neck. T10 and below are in Lower spine.",
+    exploreOnly: "T1 to T9 are named by the rib they carry.",
+    own: Object.fromEntries(HER_UPPER.map((n) => [`her-t${n}`, `T${n} because it carries the ${ORDINAL[n]} rib.`])),
+    limits: "Nothing here is in a game. The left ribs that meet these bones are not built. A bony spur at the lower right front corner of T8 is in the scan and is kept. So are the spurs on the front edges of T5 and T6, which nearly touch. The top spur of T5 meets a spur of T4, and the split between them was set by hand. Solid bone joins the front edges of T3 and T4, so the split there is drawn, not seen. A pit on the right side of T9, where rib 9 meets it, may not be real." },
+  { id: "own-lumbar", title: "Lower spine", from: [["own-t10"], ["own-t11"], ["own-t12"], ["own-lumbar"]], credit: 19, zones: true, note: "Her own T10, T11 and T12 and the six vertebrae below them, V1 to V6, as she lay in the scanner. Not the curve of a standing spine.",
+    exploreOnly: "V1 to V6 are places, counted down from the one below T12. They are not level names: do not read them as L1 to L6.",
+    own: { "her-t10": "T10 because it carries the tenth rib.", "her-t11": "T11 because it carries the eleventh rib.", "her-t12": "T12 because it carries the twelfth rib." },
+    limits: "This scan does not settle which level V1 to V6 are, so none is named as one. Nothing here is in a game. The left ribs that meet T10, T11 and T12 are not built. The front of the right side process of T10 is rough where rib 10 meets it, which may not be real. A pit on the right side of T11, where rib 11 meets it, may not be real. One small spot at the front right of T12 sits up to about 2 mm outside its wall. A little more surface drawn on V4, V5 and V6, mostly on the spinous process of V6, is not marked." },
   { id: "own-skull", title: "Skull", below: true, credit: 15, note: "Skull, jaw and hyoid as scanned, with the jaw open." },
 ];
 
@@ -196,7 +230,7 @@ const bestView = (views, center, box) => {
 /** Every whole bone a game may ask, found and named, in a fixed mixed order. The same rule as `inGames` in src/lib/anatomy.ts; tests compare them. */
 const quizOf = (region, parts) =>
   parts
-    .filter((s) => s.layer === "bone" && !s.tier && !s.drawn && !s.ghost && !s.mirrored && !s.exploreOnly)
+    .filter((s) => s.layer === "bone" && !s.tier && !s.drawn && !s.mirrored && !s.exploreOnly)
     .flatMap((s) => ["find", "name"].map((type) => ({ type, target: s.id, order: sha(`${region} ${type} ${s.id}`) })))
     .sort((a, b) => (a.order < b.order ? -1 : 1))
     .map(({ type, target }) => ({ type, target }));
@@ -361,7 +395,7 @@ for (const r of REGIONS) {
       ...(c && { tier: "C", tierReason: c[0], ...(c[1] && { drawn: true }) }),
       ...(edge && { tierCEdge: edge }),
       ...(zone && { tierCZone: zone }),
-      ...(r.exploreOnly && { exploreOnly: true, shapeNote: r.exploreOnly }),
+      ...(r.exploreOnly && { exploreOnly: true, shapeNote: r.own?.[b.id] ?? r.exploreOnly }),
       ...(variantOf(b.id, p.qa.size) && { variant: variantOf(b.id, p.qa.size) }),
       sources: [files[0].p.source.dataset], expertGate: true,
     };
@@ -389,11 +423,12 @@ for (const r of REGIONS) {
 }
 
 // The bodies: the light model and its parts. Each part opens the detailed regions that hold its bones.
-// own-body is released. own-body-next waits for its phone test: content/anatomy/index.json, "phoneGate".
+// own-body passed its phone test. own-body-next passed on 2027-01-01: content/anatomy/index.json, "phoneGate".
 const FOOT = ["own-foot", "own-ankle"];
-const LUMBAR = REGIONS.find((r) => r.id === "own-lumbar");
+/** The spine is three parts, one per region that holds it. Its names are in the regions' own words. */
+const SPINE = { neck: "own-neck", "upper-spine": "own-upper-spine", lumbar: "own-lumbar" };
 const cam = (id, label, x, z) => ({ id, label, position: [x, -0.542, z], target: [0, -0.542, 0] });
-function body({ id, record, folder, credit, missing }) {
+function body({ id, record, folder, credit, missing, limits = "" }) {
   const light = json(join(ROOT, "tools/own-model", record));
   const lightBytes = readFileSync(join(CACHE, "assembly", folder, light.file.name));
   if (sha(lightBytes) !== light.file.sha256) fail(`the light body does not match ${record}`);
@@ -406,19 +441,22 @@ function body({ id, record, folder, credit, missing }) {
     });
     const uncertain = [...n.tierC.map((b) => built[opens.map((o) => o.region).find((o) => built[o].structures.some((s) => s.id === b))].structures.find((s) => s.id === b).name)];
     return {
-      id: n.name, name: n.ghost ? "Male spine" : n.label.split(". ")[0], layer: n.target === "rib-cartilage" ? "cartilage" : "bone", view: n.mirrored ? "left" : (VIEW["own-body"][n.name] ?? "front"), nodes: [n.name], triangles: n.triangles,
+      id: n.name, name: n.label.split(". ")[0], layer: n.target === "rib-cartilage" ? "cartilage" : "bone", view: n.mirrored ? "left" : (VIEW["own-body"][n.name] ?? "front"), nodes: [n.name], triangles: n.triangles,
       ...(n.side && { side: n.side }),
       ...(n.mirrored && { mirrored: "Mirrored from the right. This is not her real left side, and detail is shown on the right side." }),
       ...(uncertain.length && { holdsTierC: `Holds parts that are Explore only: ${uncertain.join(", ")}.` }),
-      ...(n.target === "lumbar" && { exploreOnly: true, shapeNote: LUMBAR.exploreOnly, tierCZone: `The side processes of V1, V2, V4, V5 and V6, and the bases of the joints of V4, V5 and V6.` }),
-      ...(n.ghost && { ghost: { toggle: "Spine (different donor)", label: n.label, off: "Her own spine is not built.", card: "From a different person: a man, 38." } }),
-      opens, sources: [n.ghost ? "NLM Visible Human Male" : "NLM Visible Human Female"], expertGate: true,
+      ...(SPINE[n.target] && {
+        exploreOnly: true,
+        shapeNote: `${n.target === "lumbar" && n.bones.includes("her-t10") ? "T10 to T12 are named by the rib they carry. " : ""}${REGIONS.find((r) => r.id === SPINE[n.target]).exploreOnly}`,
+        tierCZone: n.bones.filter((b) => TIER_C_ZONE[b]).map((b) => `${nameOf(SPINE[n.target], b)}: ${TIER_C_ZONE[b]}`).join(" "),
+      }),
+      opens, sources: ["NLM Visible Human Female"], expertGate: true,
     };
   });
   save({
     region: id, title: "Skeleton", packs: [], reviewStatus: "pending",
-    note: `Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg, ribs and rib cartilage are mirrored. Rib cartilage is simplified: do not judge its shape or thickness. Not here: ${missing}. ${NOT_CURRENT}`,
-    limits: "The mirrored left rib cartilage is trimmed where it met the sternum or the right side.",
+    note: `Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg, ribs and rib cartilage are mirrored. Rib cartilage is simplified: do not judge its shape or thickness. ${missing ? `Not here: ${missing}. ` : ""}${NOT_CURRENT}`,
+    limits: `The mirrored left rib cartilage is trimmed where it met the sternum or the right side.${limits}`,
     donor: { id: "Visible Human Female", label: HER },
     frozen: { file: light.file.name, sha256: light.file.sha256, triangles: light.triangles.drawn, provenance: `tools/own-model/${record}` },
     unsourced: ["Teaching lines and a source for each bone's name: none recorded."],
@@ -428,9 +466,9 @@ function body({ id, record, folder, credit, missing }) {
     views: [cam("front", "Front", 0, 3), cam("right", "Right side", -3, 0), cam("back", "Back", 0, -3), cam("left", "Left side", 3, 0)],
     context: light.nodes.filter((n) => !n.tappable).map((n) => n.name),
     structures, quiz: quizOf(id, structures),
-    sources: ["Female", "Male"].filter((d) => structures.some((s) => s.sources[0].endsWith(` ${d}`))).map((d) => ({ label: `NLM Visible Human ${d}`, url: `https://data.lhncbc.nlm.nih.gov/public/Visible-Human/${d}-Images/` })),
+    sources: [{ label: "NLM Visible Human Female", url: "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/" }],
   });
 }
-body({ id: "own-body", record: "light-body.json", folder: "", credit: 14, missing: "her own spine" });
-body({ id: "own-body-next", record: "light-body-next.json", folder: "next", credit: 20, missing: "the vertebrae of her neck and chest" });
+body({ id: "own-body", record: "light-body.json", folder: "", credit: 14, missing: "the vertebrae of her neck and chest", limits: " The heads of ribs 1, 2 and 6 to 9 are from before they were corrected in December 2026." });
+body({ id: "own-body-next", record: "light-body-next.json", folder: "next", credit: 20 });
 for (const [id, b] of Object.entries(built)) console.log(id, b.structures.length, "parts", `${b.model.triangles} triangles, ${b.model.bytes} bytes, ${b.model.src}`);

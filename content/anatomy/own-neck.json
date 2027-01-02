@@ -1,0 +1,258 @@
+{
+  "region": "own-neck",
+  "title": "Neck",
+  "packs": [],
+  "note": "Her own C1, C2, C3, C4, C5, C6 and C7, as she lay in the scanner. Not the curve of a standing neck. T1 and below are in Upper spine. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "limits": "Nothing here is in a game.",
+  "reviewStatus": "pending",
+  "donor": {
+    "id": "Visible Human Female",
+    "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
+  },
+  "frozen": {
+    "file": "own-c1.fd3cdb0138.glb",
+    "sha256": "fd3cdb01389055ce06f7cd51989018474f75c58b98b7fa16164246b787dc8df8",
+    "triangles": 28000,
+    "provenance": "tools/own-model/provenance/own-c1.json",
+    "with": [
+      {
+        "file": "own-c2.c3e88019c5.glb",
+        "sha256": "c3e88019c5a6bc2edfcabda12506da52b764b4b6dd4c7cb6df724ef812db7de1",
+        "provenance": "tools/own-model/provenance/own-c2.json"
+      },
+      {
+        "file": "own-c3.bca414aa35.glb",
+        "sha256": "bca414aa356a59c4b6c1814d2f0454624d2f9106ad0fc2a33927c987b9611b2e",
+        "provenance": "tools/own-model/provenance/own-c3.json"
+      },
+      {
+        "file": "own-c4.505e87ccdb.glb",
+        "sha256": "505e87ccdb75de6fe629f98ccd40211c31325077101cf31d48da7f60fe5d6f09",
+        "provenance": "tools/own-model/provenance/own-c4.json"
+      },
+      {
+        "file": "own-c5.458a783f7f.glb",
+        "sha256": "458a783f7f1c0e9ab688b0ed4edf6941967598267f5cd3ba63664fc6c719de79",
+        "provenance": "tools/own-model/provenance/own-c5.json"
+      },
+      {
+        "file": "own-c6.b62680c439.glb",
+        "sha256": "b62680c43910480df77d6841ef4e8678a656351eb31bd2f4d78add967cc8912e",
+        "provenance": "tools/own-model/provenance/own-c6.json"
+      },
+      {
+        "file": "own-c7.f3bd490273.glb",
+        "sha256": "f3bd4902736e647d316c1632a4939154467b7900ed95878c086c7252dbac1e2b",
+        "provenance": "tools/own-model/provenance/own-c7.json"
+      }
+    ]
+  },
+  "unsourced": [
+    "Tier A or B: not recorded for any bone here (7 without a tier).",
+    "Teaching lines and a source for each bone's name: none recorded."
+  ],
+  "model": {
+    "src": "/models/own-neck.944b409d77.glb",
+    "attributionId": "attr-3d-22",
+    "bytes": 157496,
+    "triangles": 28000
+  },
+  "fallbackImage": {
+    "src": "/images/anatomy/own-neck.webp",
+    "alt": "Neck model, seen from the front."
+  },
+  "views": [
+    {
+      "id": "front",
+      "label": "Front",
+      "position": [
+        -0.0043,
+        0.1024,
+        0.2547
+      ],
+      "target": [
+        -0.0043,
+        0.1024,
+        -0.05
+      ]
+    },
+    {
+      "id": "right",
+      "label": "Right side",
+      "position": [
+        -0.309,
+        0.1024,
+        -0.05
+      ],
+      "target": [
+        -0.0043,
+        0.1024,
+        -0.05
+      ]
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "position": [
+        -0.0043,
+        0.1024,
+        -0.3547
+      ],
+      "target": [
+        -0.0043,
+        0.1024,
+        -0.05
+      ]
+    },
+    {
+      "id": "left",
+      "label": "Left side",
+      "position": [
+        0.3004,
+        0.1024,
+        -0.05
+      ],
+      "target": [
+        -0.0043,
+        0.1024,
+        -0.05
+      ]
+    }
+  ],
+  "context": [],
+  "structures": [
+    {
+      "id": "her-c1",
+      "name": "C1",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_cervical_c1"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both upper joint surfaces, facing the skull base, and the back of the front arch, facing the dens: the gaps there are so narrow that the edges show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "C1 because it is number 7 above T1, which carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-c2",
+      "name": "C2",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_cervical_c2"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, with the artery hole in each: marked as in the rest of the neck, though here they show well. Also the left lower joint surface, and the front and tip of the dens: the gaps to C3, C1 and the skull base are so narrow there that the edges follow lines read by eye.",
+      "exploreOnly": true,
+      "shapeNote": "C2 because it is number 6 above T1, which carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-c3",
+      "name": "C3",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_cervical_c3"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the left upper joint surface and the back of the right lower joint surface: the gaps to C2 and C4 are so narrow there that the edges follow lines read by eye.",
+      "exploreOnly": true,
+      "shapeNote": "C3 because it is number 5 above T1, which carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-c4",
+      "name": "C4",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_cervical_c4"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the back third of the right upper joint surface: the gap to C3 is so narrow there that its edge follows a line read by eye.",
+      "exploreOnly": true,
+      "shapeNote": "C4 because it is number 4 above T1, which carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-c5",
+      "name": "C5",
+      "layer": "bone",
+      "view": "front",
+      "nodes": [
+        "own_cervical_c5"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest.",
+      "exploreOnly": true,
+      "shapeNote": "C5 because it is number 3 above T1, which carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-c6",
+      "name": "C6",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_cervical_c6"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, with the artery hole in each: their thin walls hardly show in the scan.",
+      "exploreOnly": true,
+      "shapeNote": "C6 because it is number 2 above T1, which carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "her-c7",
+      "name": "C7",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "own_cervical_c7"
+      ],
+      "side": "middle",
+      "triangles": 4000,
+      "tierCZone": "Both side processes, with the artery hole in each: their walls hardly show in the scan.",
+      "exploreOnly": true,
+      "shapeNote": "C7 because it sits right above T1, which carries the first rib.",
+      "sources": [
+        "NLM Visible Human Female, normal CT"
+      ],
+      "expertGate": true
+    }
+  ],
+  "quiz": [],
+  "sources": [
+    {
+      "label": "NLM Visible Human Female, normal CT",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/"
+    }
+  ]
+}

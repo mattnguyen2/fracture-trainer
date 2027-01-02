@@ -1,5 +1,8 @@
 # Full skeleton view in 3D Identifier: spec (2026-12-24)
 
+**Update 2026-12-31, her whole spine (Mathew):** section 41 is the current light body. No part of the male spine is in the skeleton, released or next. This replaces the ghost, its switch and its text in sections 4 to 16, and "the whole skeleton did not change" and "still missing" in sections 18 to 40.
+**Update 2026-12-31, Tier C accepted (Mathew):** rib 1 to T1, the refrozen T1, T2, T5 and T8, and C1 to C7. This replaces "proposed" and "waits for Mathew" in sections 33 to 40.
+**Update 2026-12-31, Tier C accepted (Mathew):** the joint edges of right ribs 6 to 9, and the side process and rib joint areas of her T5 to T8. This replaces "proposed" and "waits for Mathew" in sections 23 to 28.
 **Update 2026-12-26, no male vertebra in the body (Mathew):** C5 to C7 are dropped, because they float with nothing behind the ribs. With her own V1 to V6 in, T12 and L1 to L4 no longer fit either, so the next light body has no ghost at all (section 17). This replaces "8 stay" and "C5 to C7 and T12 to L4" everywhere below. **The app still ships the older body** (`light-body.1cecb24704.glb`, with those 8 behind the switch) until the next one passes the phone test.
 **Update 2026-12-26 (Mathew):** our own whole bones are in Name it and Find it, with clues from `matching-game-descriptions.md`. Tier C, drawn, mirrored and see-through parts stay out. This replaces every "out of games until certified" line for bones; soft tissue still waits for an expert.
 **Released 2026-12-25:** the skeleton and all 13 detailed regions are in the normal build, after the phone test passed on an iPhone 17 Pro (`phone-frame-rate-test.md` section 10). This overrides every "not released", "does not ship" and `ANATOMY_PREVIEW` line below, the two-phone rule, and "the app never loads the skull master" in section 8.
@@ -652,7 +655,7 @@ Rule, set before the trial (builder's, not Mathew's): a region may lose at most 
 - After the pass: a later session can remove `own-body` and the old hub.
 
 ### Lower spine region
-- `own-lumbar`: V1 to V6 in full detail, 24,914 triangles, 135,272 bytes, under the 40,000 opening limit. A tap on the lower spine shows its card, and the button on it opens the region, as for every other part.
+- `own-lumbar`: V1 to V6 in full detail, 24,914 triangles, 135,272 bytes, under the 40,000 opening limit (T12 joined on 2026-12-29, section 18). A tap on the lower spine shows its card, and the button on it opens the region, as for every other part.
 - The Tier C zones are pieces of their own in this file too, drawn paler. What they mean is on the credits page, like all tiers.
 - Each card says that V1 to V6 are places, not level names. Nothing in it is asked in a game, and the region has no game tabs (`exploreOnly`).
 - **Male spine:** its hub row becomes "Male spine", with "from a different person: a man, 38. Not part of the skeleton". No part of the body opens it. The region file itself is unchanged, so inside the viewer its title is still "Spine".
@@ -661,3 +664,357 @@ Rule, set before the trial (builder's, not Mathew's): a region may lose at most 
 ### Still to do
 1. ~~Phone test.~~ Passed 2026-12-26 (`phone-frame-rate-test.md` section 11).
 2. Nobody with anatomy training has looked at V1 to V6.
+
+## 18. Her T12 in the Lower spine region, 2026-12-29 [measured]
+
+Built on branch `preview-skeleton-finish`, not merged. Frozen as `own-t12.d3cbc6511f.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t12.json`.
+
+- **Why this bone:** it is the next one up from V1, it can be named by the twelfth rib it carries, and it fits a region that already exists.
+- **Edge seen on the CT:** 85% of the whole bone, 86% outside the marked zones, against the 67% rule.
+- **Tier C, two small zones:** where the twelfth ribs meet it, 419 triangles. The part within 3 mm of right rib 12 scores 60%. The left side passes by number, but its border rests on seed points because the left rib is not built. Accepted by Mathew, 2026-12-29.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 11, right rib 12 (0.19 mm) or V1 (0.39 mm). Sizes were not judged.
+- **Known flaw, not marked:** one small spot at the front right of the body sits about 1.5 to 2 mm outside a faint wall.
+- **Region:** 28,914 triangles, 157,384 bytes, 7 bones. Under the 40,000 opening limit and lighter than the male spine that passed at 60 fps, but this file has not been timed on a phone.
+- **The whole skeleton did not change.** It has 12 triangles left, and any new file needs its own phone test. So T12 shows only in Lower spine, and its card says so.
+- **Still missing:** T1 to T10 and C1 to C7 (T11 joined the same day, section 19).
+
+## 19. Her T11 in the Lower spine region, 2026-12-29 [measured]
+
+Built on branch `preview-skeleton-finish`, not merged. Frozen as `own-t11.5fa8e7b0e5.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t11.json`.
+
+- **Name:** it carries the eleventh frozen rib and sits on T12.
+- **Edge seen on the CT:** 85% of the whole bone, 89% outside the marked zones, against the 67% rule.
+- **Tier C, both sides:** the side process and the area where the eleventh rib meets the bone, 858 triangles. As whole areas they score 60% on the left and 61% on the right. The left border rests on seed points because the left rib is not built. Accepted by Mathew, 2026-12-29.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 10, right rib 11 (0.13 mm), right rib 12 or T12 (0.45 mm). Sizes were not judged.
+- **Known flaw:** a pit on the right, inside the Tier C zone. A small spur on the frozen right rib 11 reaches in there, so the wall is set back. It may not be real.
+- **Region:** 32,914 triangles, 179,584 bytes, 8 bones. Under the 40,000 opening limit. Not timed on a phone.
+- **The whole skeleton did not change,** for the same reason as T12.
+- **Still missing:** T1 to T10 and C1 to C7 (T10 joined the same day, section 20).
+
+## 20. Her T10 in the Lower spine region, 2026-12-29 [measured]
+
+Built on branch `preview-skeleton-finish`, not merged. Frozen as `own-t10.4bc1b5e728.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t10.json`.
+
+- **Name:** it carries the tenth frozen rib and sits on T11.
+- **Edge seen on the CT:** 89% of the whole bone, 92% outside the marked zones, against the 67% rule.
+- **Tier C, both sides:** the side process and the area where the tenth rib meets the bone, 864 triangles. On the right, the surface facing rib 10 scores 64% and the side process 66.9%, just under the rule. As whole areas both sides pass (72% left, 76% right). The left is marked because its border rests on seed points: the left rib is not built. Accepted by Mathew, 2026-12-29.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 9, right rib 10 (0.11 mm), right rib 11 or T11 (0.60 mm). Sizes were not judged.
+- **Known flaw:** the front of the right side process is rough, inside the Tier C zone, because the frozen rib 10 it is set back from is rough there. It may not be real.
+- **Kept, not marked:** a small bright knob on the front of the right lamina. It is in the scan and could be calcified ligament.
+- **Region:** 36,914 triangles, 201,672 bytes, 9 bones. Under the 40,000 opening limit. Not timed on a phone.
+- **The whole skeleton did not change,** for the same reason as T12.
+- **Still missing:** T1 to T9 and C1 to C7 (T9 joined the same day, section 21).
+- **Before T9:** at 4,000 triangles it would take this region to 40,914, over the opening limit. It needs fewer triangles, a second region, or a new limit with a phone test. Mathew chose a second region (section 21).
+
+## 21. Upper spine region, with her T9, 2026-12-29 [measured]
+
+Built on branch `preview-skeleton-finish`, not merged. Mathew chose a second region because Lower spine is nearly full: Upper spine holds T9 and up, Lower spine stays T10 to V6. T9 is frozen as `own-t9.c9a5f54122.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t9.json`.
+
+- **Name:** it carries the ninth frozen rib and sits on T10.
+- **Edge seen on the CT:** 89% of the whole bone, 92% outside the marked zones, against the 67% rule.
+- **Tier C, both sides:** the side process and the area where the ninth rib meets the bone, 1,017 triangles. By number no part falls under the rule, but two only just pass: the surface facing right rib 9 scores 68% and the left side process 67%. As whole areas they score 72% left and 77% right. Marked to match T10 to T12: the left border rests on seed points because the left rib is not built, and the right wall is set back from the frozen rib. Accepted by Mathew, 2026-12-29.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 8, right rib 9 (0.12 mm), right rib 10 (0.56 mm) or T10 (0.60 mm). Sizes were not judged.
+- **Known flaw:** a pit on the right, where the pedicle meets the body, inside the Tier C zone. A small bump on the frozen right rib 9 reaches in there, so the wall is set back. It may not be real.
+- **Found on the way, not changed:** the frozen right rib 9 leaves out a small part of its neck, near slices 1430 to 1435.
+- **Region:** 4,000 triangles, 23,036 bytes, 1 bone. Room for nine bones of this size under the 40,000 opening limit. Not timed on a phone.
+- **The whole skeleton did not change,** for the same reason as T12. No part of it opens Upper spine: the way in is the row on the 3D Anatomy page.
+- **Still missing:** T1 to T8 and C1 to C7.
+
+## 22. Her T8: stopped, not frozen, 2026-12-29 [measured]
+
+- **Result:** built in the cache only (`lumbar/t8/`, read `REPORT.md` there). The surface facing the frozen right rib 9 is seen at 42%, against the 67% rule, and 4 triangles cross that rib. The whole bone scores 85%.
+- **Cause:** the frozen right rib 9 holds a piece that the CT shows as T8's own lower right corner. T8's side wall and lower end plate run into it without a break, and a dark line parts it from the rib head. T8 set back from that rib gets a notch that is not real.
+- **Trial with rib 9 left out:** the same surface scores 83%, the whole bone 87%, and the mesh checks pass. Not checked against a corrected rib 9.
+- **The same fault higher up, by eye:** ribs 6 and 7 hold the lower right corners of T5 and T6. Rib 8 holds a thin sliver of T7. Rib 5 looks clean.
+- **T7, T6 and T5 were not started.** Naming was not in doubt.
+
+## 23. Heads of right ribs 6 to 9 rebuilt, 2026-12-29 [measured]
+
+Asked for by Mathew after T8 stopped (section 22). Built on branch `preview-skeleton-finish`, not merged. New frozen file `own-ribs-sternum.bc25bff32e.glb`. The old one, `9816f1b494`, stays in the cache unchanged.
+
+- **What was wrong:** each of the four heads held the lower right corner of the vertebra above it (T5 to T8). Ribs 6, 7 and 9 also left out part of their own neck.
+- **What changed:** only those four heads and necks. The other ten bones have the same corners and triangles as before. The shafts and front ends of ribs 6 to 9 stayed within 0.5 mm.
+- **Edge seen on the CT, head and neck as a whole:** rib 6 83%, rib 7 77%, rib 8 72%, rib 9 77%, against the 67% rule.
+- **Tier C, joint edge only, proposed:** the border redrawn against the vertebra scores 66% (rib 6), 66.9% (rib 7), 17% (rib 8) and 49% (rib 9). Waits for Mathew. The ribs stay in the games, as other bones with one uncertain edge do.
+- **Checks:** closed, one piece each, no self crossing. No overlap with each other, the rib cartilage (closest 0.11 mm, rib 8) or T9 to T12 (closest 0.12 mm, rib 9 to T9).
+- **Rib 8:** a shallow dip on top of its head, where the corner of T7 sits.
+- **Region:** 70,398 triangles as before, 351,152 bytes. Not timed on a phone again.
+- **The whole skeleton did not change.** It still shows the old heads. Its rebuild and phone test are a separate job.
+
+### 23a. Ribs 6 and 7, second correction, same day [measured]
+
+Found while building T7: the new file still left out the back of the neck of ribs 6 and 7, where the scan shows bone. Frozen again as `own-ribs-sternum.341e5e8cc8.glb`, which is the file in use. `bc25bff32e` and `9816f1b494` stay in the cache unchanged. The numbers below replace the ones in section 23.
+
+- **What moved, against `bc25bff32e`:** ribs 6 and 7 at the back of the neck, up to 4.3 mm. Ribs 8 and 9 at a few points of the joint edge, up to 2.5 mm. The other ten bones have the same corners and triangles.
+- **Edge seen on the CT, head and neck as a whole:** rib 6 85%, rib 7 82%, rib 8 72%, rib 9 76%.
+- **Tier C, joint edge only, still proposed:** the redrawn border scores 57% (rib 6, now with the edge to T6), 69% (rib 7), 7% (rib 8, few points) and 49% (rib 9). The frozen record still says 17% for rib 8: that is the earlier file's number. 7% is right for this one.
+- **Left as it is:** a point about 1 mm wide on the neck of rib 6, toward T6, where the border does not show.
+- **Checks:** as in section 23, all passed. T8 (section 24) was built next to the earlier file. It still clears the new one: 0.35 mm to rib 8, 0.41 mm to rib 9. T9 clears rib 9 by 0.12 mm.
+- **Region:** 70,396 triangles, 351,128 bytes.
+
+## 24. Her T8 in the Upper spine region, 2026-12-29 [measured]
+
+Built on branch `preview-skeleton-finish`, not merged, against the corrected ribs (section 23). Frozen as `own-t8.8273992f3c.glb` (replaced on 2026-12-31 by `80281ee946`, section 33), 4,000 triangles. Record: `tools/own-model/provenance/own-t8.json`. Closes section 22.
+
+- **Name:** it carries the eighth frozen rib and sits on T9.
+- **Edge seen on the CT:** 87% of the whole bone, 91% outside the marked zones, against the 67% rule. Facing right rib 9 it scores 70%, was 42% with the old rib.
+- **Tier C, both sides, proposed:** the side process and the areas where the eighth and ninth ribs meet the bone, 1,279 triangles. One part is under the rule: the surface facing right rib 8, 65%. As whole areas they score 74% left and 75% right. The left borders rest on seed points because the left ribs are not built. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 7, right rib 8 (0.35 mm), right rib 9 (0.41 mm) or T9 (0.57 mm). Sizes were not judged.
+- **Kept:** a bony spur at the lower right front corner. It is in the scan. It is this donor, not the usual shape.
+- **Region:** 8,000 triangles, 45,680 bytes, 2 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: T1 to T7 and C1 to C7.
+
+## 25. Her T7 in the Upper spine region, 2026-12-29 [measured]
+
+Built the same way as T8 (section 24), on branch `preview-skeleton-finish`, not merged. Frozen as `own-t7.13920bf4c6.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t7.json`.
+
+- **Name:** it carries the seventh frozen rib and sits on T8.
+- **Edge seen on the CT:** 86% of the whole bone, 91% outside the marked zones, against the 67% rule. Facing right rib 7 67%, facing right rib 8 66%.
+- **Tier C, both sides, proposed:** the side process and the areas where the seventh and eighth ribs meet the bone, 1,356 triangles. Parts under the rule: facing rib 8 66%. As whole areas they score 73% left and 76% right. The left borders rest on seed points because the left ribs are not built. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 6, right rib 7 (0.24 mm), right rib 8 (0.33 mm) or T8 (0.59 mm). Sizes were not judged.
+- **Note:** the right lower corner, where T7 meets rib 8, was marked by hand on the scan. The spur on T8 next to it is not on T7.
+- **Region:** 12,000 triangles, 68,316 bytes, 3 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: T1 to T6 and C1 to C7.
+
+## 26. Her T6 in the Upper spine region, 2026-12-29 [measured]
+
+Built the same way as T7 (section 25), on branch `preview-skeleton-finish`, not merged. Frozen as `own-t6.968c740f2a.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t6.json`.
+
+- **Name:** it carries the sixth frozen rib and sits on T7.
+- **Edge seen on the CT:** 87% of the whole bone, 90% outside the marked zones, against the 67% rule. Facing right rib 6 65%, facing right rib 7 78%.
+- **Tier C, both sides, proposed:** the side process and the areas where the sixth and seventh ribs meet the bone, 1,216 triangles. Parts under the rule: facing rib 6 65%. As whole areas they score 73% left and 78% right. The left borders rest on seed points because the left ribs are not built. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 5, right rib 6 (0.25 mm), right rib 7 (0.13 mm) or T7 (0.59 mm). Sizes were not judged.
+- **Note:** a bony spur on the upper front edge is in the scan and is kept. It almost touches a spur of T5. The dark gap between them shows, and hand-placed points hold the two apart.
+- **Region:** 16,000 triangles, 90,556 bytes, 4 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: T1 to T5 and C1 to C7.
+
+## 27. Rib 6, last correction, 2026-12-29 [measured]
+
+Found while starting T5: rib 6 still held about 3 mm of the lower right corner of T5. Frozen again as `own-ribs-sternum.2102888386.glb` (replaced on 2026-12-31 by `c0c1826395`, section 33), which is the file in use. The three older files stay in the cache unchanged.
+
+- **What moved:** only the top of the head of rib 6, up to 3.3 mm. The other 13 bones have the same corners and triangles as in section 23a.
+- **Edge seen on the CT:** head and neck of rib 6 86%. Its redrawn border 57%, still Tier C, joint edge only, proposed. The other scores are those of section 23a.
+- **Checks:** as in section 23, all passed. Rib 6 clears T6 by 0.25 mm, as before. T6, T7 and T8 did not have to change.
+
+## 28. Her T5 in the Upper spine region, 2026-12-29 [measured]
+
+Built the same way as T6 (section 26), on branch `preview-skeleton-finish`, not merged. Frozen as `own-t5.3a2cbacd84.glb` (replaced on 2026-12-31 by `37c301d9bf`, section 33), 4,000 triangles. Record: `tools/own-model/provenance/own-t5.json`.
+
+- **Name:** it carries the fifth frozen rib and sits on T6.
+- **Edge seen on the CT:** 87% of the whole bone, 91% outside the marked zones, against the 67% rule. Facing right rib 5 76%, facing right rib 6 75%.
+- **Tier C, both sides, proposed:** the side process and the areas where the fifth and sixth ribs meet the bone, 1,148 triangles. No part is under the rule. Marked for the same reason as on T8: the walls show less clearly there. As whole areas they score 71% left and 75% right. The left borders rest on seed points because the left ribs are not built. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 4, right rib 5 (0.12 mm), right rib 6 (0.43 mm) or T6 (0.60 mm). Sizes were not judged.
+- **Note:** bony spurs on the upper and lower front edges are in the scan and are kept. Near the midline the upper one touches a spur of T4 and may be fused to it, so the split there was set with hand-placed points. The lower one stays clear of T6.
+- **Region:** 20,000 triangles, 112,956 bytes, 5 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: T1 to T4 and C1 to C7.
+
+## 29. Her T4 in the Upper spine region, 2026-12-31 [measured]
+
+Built the same way as T5 (section 28), on branch `preview-skeleton-finish`, not merged. Frozen as `own-t4.1a2c01f55f.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t4.json`.
+
+**Corrected the same day.** The first freeze (`9372e93e45`) left out 1 to 3 mm of the front wall of the right side process, on slices 1322 to 1331. The marker spread had given that wall to rib 4, and the frozen rib does not hold it, so neither bone did. The 67% score did not show it. Only the CT close-up did. Do not use the first freeze.
+
+- **Name:** it carries the fourth frozen rib and sits on T5. Counting down from the skull, with seven neck vertebrae, gives the same number.
+- **Edge seen on the CT:** 87% of the whole bone, 92% outside the marked zones, against the 67% rule. Facing right rib 4 73%, facing right rib 5 54%.
+- **Tier C, both sides, proposed:** the side process and the areas where the fourth and fifth ribs meet the bone, 1,035 triangles. Parts under the rule: facing rib 5 54%, pedicle side wall left 63%, split through the front bridge, top 11%. As whole areas they score 76% left and 79% right. The left borders rest on seed points because the left ribs are not built. **Top front edge**, 144 mm2: the split through the solid bone bridge, seen at 18%, so it is drawn, not traced. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 3, right rib 4 (0.13 mm), right rib 5 (0.13 mm) or T5 (0.47 mm). T3 was checked again against this file: 0.45 mm, no overlap. Sizes were not judged.
+- **Note:** solid bone about 15 mm wide joins the front edges of T3 and T4. The disc gap behind it is clear, and the split follows the plane of that disc. The lower right corner has a wall fainter than 250 HU and rests on a line set by hand inside the bone.
+- **Region:** 24,000 triangles, 135,224 bytes, 6 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: T1 to T3 and C1 to C7.
+
+## 30. Her T3 in the Upper spine region, 2026-12-31 [measured]
+
+Built the same way as T4 (section 29), on branch `preview-skeleton-finish`, not merged. Frozen as `own-t3.1a42174839.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-t3.json`.
+
+- **Name:** it carries the third frozen rib and sits on T4. Counting down from the skull, with seven neck vertebrae, gives the same number.
+- **Edge seen on the CT:** 87% of the whole bone, 90% outside the marked zones, against the 67% rule. Facing right rib 3 85%, facing right rib 4 71%.
+- **Tier C, both sides, proposed:** the side process and the areas where the third and fourth ribs meet the bone, 1,219 triangles. Parts under the rule: pedicle side wall left 64%, split through the front bridge, bottom 7%. As whole areas they score 75% left and 83% right. The left borders rest on seed points because the left ribs are not built. **Bottom front edge**, 127 mm2: the split through the solid bone bridge, seen at 21%, so it is drawn, not traced. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 2, right rib 3 (0.50 mm), right rib 4 (0.63 mm) or T4 (0.45 mm). Sizes were not judged.
+- **Note:** solid bone about 15 mm wide joins the front edges of T3 and T4, split as on T4. The front spurs of T2 and T3 nearly touch, and a dark gap between them shows. A small notch under the left lower joint surface is where a lip of T4 pushes in. The lower left corner has a wall fainter than 250 HU and rests on a line set by hand inside the bone.
+- **Region:** 28,000 triangles, 157,840 bytes, 7 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: T1 to T2 and C1 to C7.
+
+## 31. Her T2 in the Upper spine region, 2026-12-31 [measured]
+
+Built the same way as T3 (section 30), on branch `preview-skeleton-finish`, not merged. Frozen as `own-t2.c9ef0506be.glb` (replaced on 2026-12-31 by `9cffe31c40`, section 33), 4,000 triangles. Record: `tools/own-model/provenance/own-t2.json`.
+
+- **Name:** it carries the second frozen rib and sits on T3. Counting down from the skull, with seven neck vertebrae, gives the same number.
+- **Edge seen on the CT:** 89% of the whole bone, 92% outside the marked zones, against the 67% rule. Facing right rib 2 75%, facing right rib 3 47%.
+- **Tier C, both sides, proposed:** the side process and the areas where the second and third ribs meet the bone, 1,240 triangles. Parts under the rule: facing rib 3 47%. As whole areas they score 83% left and 80% right. The left borders rest on seed points because the left ribs are not built. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 1, right rib 2 (0.40 mm), right rib 3 (0.11 mm) or T3 (0.41 mm). Sizes were not judged.
+- **Note:** the front spurs of T2 and T3 nearly touch, and a dark gap between them shows. The front wall of the right side process was given to T2 with hand-placed points, because the marker spread had put it with rib 2. The frozen rib 2 still holds a crumb of that wall, slices 1280 to 1285, so the tip of the process has a small dent there that is not real.
+- **Region:** 32,000 triangles, 180,728 bytes, 8 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: T1 and C1 to C7.
+
+## 32. Her T1 in the Upper spine region, 2026-12-31 [measured]
+
+Built the same way as T2 (section 31), on branch `preview-skeleton-finish`, not merged. Frozen as `own-t1.e139f96c47.glb` (replaced on 2026-12-31 by `da25dda3f2`, section 33), 4,000 triangles. Record: `tools/own-model/provenance/own-t1.json`.
+
+- **Name:** it carries the first frozen rib and sits on T2. Counting down from the skull, with seven neck vertebrae, gives the same number.
+- **Edge seen on the CT:** 88% of the whole bone, 90% outside the marked zones, against the 67% rule. Facing right rib 1 79%, facing right rib 2 99%.
+- **Tier C, both sides, proposed:** the side process and the areas where the first and second ribs meet the bone, 1,126 triangles. No part is under the rule. Marked for the same reason as on T8: the walls show less clearly there. As whole areas they score 82% left and 88% right. The left borders rest on seed points because the left ribs are not built. Waits for Mathew.
+- **Checks on the frozen file:** closed, one piece, one canal, no self crossing. No overlap with right rib 1 (0.20 mm), right rib 2 (1.19 mm) or T2 (0.57 mm). Sizes were not judged.
+- **Note:** the marrow of the right side process, the walls against the left first rib and the right front corner rest on hand-placed points. The frozen right rib 1 holds a sliver of T1's body wall, slices 1278 to 1281, so the joint area there has a dent up to about 3 mm deep that is not real.
+- **Region:** 36,000 triangles, 203,488 bytes, 9 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: C1 to C7.
+
+## 33. T5, T8, ribs 1 and 2, T1 and T2 corrected, 2026-12-31 [measured]
+
+Asked for by Mathew. Built on branch `preview-skeleton-finish`, not merged. The replaced files are kept: T1, T2, T5 and T8 in the cache's `superseded/`, the ribs beside the new one in `frozen/`.
+
+- **T5, `37c301d9bf`, and T8, `80281ee946`:** the front wall of the right side process is back (T5 slices 1344 to 1353, T8 1414 to 1419). It was the fault found on T4 (section 29).
+- **Ribs, `c0c1826395`:** rib 1 held a sliver of the side wall of T1, rib 2 a crumb of the right side process of T2. Both are out. Away from slices 1277 to 1286 the two ribs moved by less than 0.5 mm. The other 12 bones have the same corners and triangles.
+- **T1, `da25dda3f2`, and T2, `9cffe31c40`:** rebuilt against those ribs. The two dents that were not real are gone.
+
+| Edge seen on the CT, 67% rule | Before | Now |
+|---|---|---|
+| T5 right side process | 69% | 79% |
+| T5 facing right rib 5 | 76% | 81% |
+| T8 facing right rib 8 | 65%, under | 67.5% |
+| T8 facing right rib 9 | 70% | 68% |
+| T1 facing right rib 1 | 79% | 86% |
+| T2 facing right rib 2 | 75% | 88% |
+| T2 facing right rib 3 | 47%, under | 52%, under |
+
+- **Whole bones:** T1 88%, T2 90%, T5 87%, T8 87%. Outside the marked zones 90%, 92%, 91% and 91%.
+- **Overlaps:** all 12 of her chest vertebrae checked against each other and against the right ribs: none. The smallest gap is 0.11 mm (T2 to rib 3, T10 to rib 10).
+- **Tier C, proposed, waits for Mathew:** the joint edge of rib 1 to T1, a patch a few mm wide. The scan shows 15% of the border redrawn there. The head and neck as a whole score 88%. Rib 2 needs none: 92% of its redrawn border shows.
+- **Tier C zones of T1, T2, T5 and T8:** the same areas as accepted before, on new files. Their frozen records say not yet confirmed.
+- **Left as it is:** the front lip of the right side process of T2, slices 1279 to 1282, is fainter than the bone threshold, so about 2 mm of it is missing. The frozen rib 8 still holds a crumb of the tip of T8, slices 1419 to 1422.
+- **Regions:** Upper spine 36,000 triangles, 203,532 bytes. Ribs and sternum 70,398 triangles, 351,172 bytes. Not timed on a phone.
+- **The whole skeleton did not change.**
+
+## 34. Neck region, her C7, 2026-12-31 [measured]
+
+Asked for by Mathew: a Neck region with C7 to C1, built one by one from the bottom, one commit each, under the rules used for T1 to T12. Built on branch `preview-skeleton-finish`, not merged. New region `own-neck`, in Head and neck, behind the same phone gate, Explore only, not in a game, not expert-reviewed. C7 is frozen as `own-c7.f3bd490273.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-c7.json`.
+
+- **Name:** it sits on the frozen T1, which carries the first rib. Counting down from the skull gives the same number.
+- **Edge seen on the CT:** 83% of the whole bone, 94% outside the marked zones, against the 67% rule. The surface facing T1 85%.
+- **Tier C, both sides, proposed:** the side process with its artery hole, 928 triangles. These are under the rule: left 30%, right 37%. Their walls are only 80 to 150 HU in the scan, so they were found at 75 HU inside hand-set boxes, and the marrow was closed by hand-set balls. The outline can be off by about 1 mm. Waits for Mathew.
+- **Artery holes:** both are open in the mesh, as in the scan. So the mesh has three openings, not one, and the check asks for exactly that.
+- **Checks on the frozen file:** closed, one piece, no self crossing. No overlap with T1 (0.51 mm) or right rib 1 (3.19 mm). Sizes were not judged.
+- **The whole skeleton did not change.**
+
+## 35. Her C6 in the Neck region, 2026-12-31 [measured]
+
+Built the same way as C7 (section 34), on branch `preview-skeleton-finish`, not merged. Frozen as `own-c6.b62680c439.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-c6.json`.
+
+- **Name:** it is number 2 above the frozen T1, which carries the first rib, and it sits on C7. Counting down from the skull gives the same number.
+- **Edge seen on the CT:** 90% of the whole bone, 96% outside the marked zones, against the 67% rule. Facing C7 90%.
+- **Tier C, proposed:** both side processes, with the artery hole in each: their thin walls hardly show in the scan. 930 triangles. Seen: left 63%, right 59%. Under the rule: left 63%, right 59%. Waits for Mathew.
+- **Openings:** the canal and one closed artery hole in each side process, both dark in the scan.
+- **Checks on the frozen file:** closed, one piece, no self crossing. No overlap with C7 (0.35 mm). Sizes were not judged.
+- **Note:** the front bar of the right side process is fainter than the rest on slices 1245 and 1246, and was closed at 80 HU inside a hand-set box.
+- **Region:** 8,000 triangles, 44,968 bytes, 2 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: C1 to C5.
+
+## 36. Her C5 in the Neck region, 2026-12-31 [measured]
+
+Built the same way as C6 (section 35), on branch `preview-skeleton-finish`, not merged. Frozen as `own-c5.458a783f7f.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-c5.json`.
+
+- **Name:** it is number 3 above the frozen T1, which carries the first rib, and it sits on C6. Counting down from the skull gives the same number.
+- **Edge seen on the CT:** 90% of the whole bone, 93% outside the marked zones, against the 67% rule. Facing C6 89%.
+- **Tier C, proposed:** both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. 938 triangles. Seen: left 86%, right 74%. No part is under the rule. Waits for Mathew.
+- **Openings:** the canal and one closed artery hole in each side process, both dark in the scan.
+- **Checks on the frozen file:** closed, one piece, no self crossing. No overlap with C7 (9.77 mm), C6 (0.5 mm). Sizes were not judged.
+- **Note:** the line of the right joint with C4 was marked on both sides by hand, because the first marker spread gave a wedge of C5 to C4. A bony spur behind the left lower joint surface is in the scan and is kept.
+- **Region:** 12,000 triangles, 66,992 bytes, 3 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: C1 to C4.
+
+## 37. Her C4 in the Neck region, 2026-12-31 [measured]
+
+Built the same way as C5 (section 36), on branch `preview-skeleton-finish`, not merged. Frozen as `own-c4.505e87ccdb.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-c4.json`.
+
+- **Name:** it is number 4 above the frozen T1, which carries the first rib, and it sits on C5. Counting down from the skull gives the same number.
+- **Edge seen on the CT:** 86% of the whole bone, 88% outside the marked zones, against the 67% rule. Facing C5 80%.
+- **Tier C, proposed:** both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the back third of the right upper joint surface: the gap to C3 is so narrow there that its edge follows a line read by eye. 1,023 triangles. Seen: left 89%, right 84%, right joint 50%. Under the rule: right joint 50%. Waits for Mathew.
+- **Openings:** the canal and one closed artery hole in each side process, both dark in the scan.
+- **Checks on the frozen file:** closed, one piece, no self crossing. No overlap with C5 (0.52 mm). Sizes were not judged.
+- **Note:** a first file from the same day, `own-c4.1b378e41ba.glb`, was replaced before C3 was built. Its right upper joint surface was up to about 2 mm off at the back. A brighter view of the scan shows the joint line there.
+- **Region:** 16,000 triangles, 89,388 bytes, 4 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: C1 to C3.
+
+## 38. Her C3 in the Neck region, 2026-12-31 [measured]
+
+Built the same way as C4 (section 37), on branch `preview-skeleton-finish`, not merged. Frozen as `own-c3.bca414aa35.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-c3.json`.
+
+- **Name:** it is number 5 above the frozen T1, which carries the first rib, and it sits on C4. Counting down from the skull gives the same number.
+- **Edge seen on the CT:** 85% of the whole bone, 90% outside the marked zones, against the 67% rule. Facing C4 63%.
+- **Tier C, proposed:** both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the left upper joint surface and the back of the right lower joint surface: the gaps to C2 and C4 are so narrow there that the edges follow lines read by eye. 1,456 triangles. Seen: left 89%, right 84%, left upper joint 48%, right lower joint 58%. Under the rule: left upper joint 48%, right lower joint 58%, facing her-c4 (3 mm) 63%. Waits for Mathew.
+- **Openings:** the canal and one closed artery hole in each side process, both dark in the scan.
+- **Checks on the frozen file:** closed, one piece, no self crossing. No overlap with C5 (9.15 mm), C4 (0.26 mm). Sizes were not judged.
+- **Note:** a bony rim of C3 hooks round the outside of the left joint with C2. It is in the scan and is kept.
+- **Region:** 20,000 triangles, 112,292 bytes, 5 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: C1 to C2.
+
+## 39. Her C2 in the Neck region, 2026-12-31 [measured]
+
+Built the same way as C3 (section 38), on branch `preview-skeleton-finish`, not merged. Frozen as `own-c2.c3e88019c5.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-c2.json`.
+
+- **Name:** it is number 6 above the frozen T1, which carries the first rib, and it sits on C3. Counting down from the skull gives the same number.
+- **Edge seen on the CT:** 91% of the whole bone, 96% outside the marked zones, against the 67% rule. Facing occipital 65%, Facing C3 69%.
+- **Tier C, proposed:** both side processes, with the artery hole in each: marked as in the rest of the neck, though here they show well. Also the left lower joint surface, and the front and tip of the dens: the gaps to C3, C1 and the skull base are so narrow there that the edges follow lines read by eye. 1,076 triangles. Seen: left 94%, right 98%, left lower joint 49%, front and tip of the dens 34%. Under the rule: left lower joint 49%, front and tip of the dens 34%, dens 66%, facing occipital (3 mm) 65%. Waits for Mathew.
+- **Openings:** the canal and one closed artery hole in each side process, both dark in the scan.
+- **Checks on the frozen file:** closed, one piece, no self crossing. No overlap with occipital (0.75 mm), C4 (8.67 mm), C3 (0.18 mm). Sizes were not judged.
+- **Note:** the tip of the dens carries a thin bony spur that nearly reaches the skull base in the scan. Its last millimetres are cut off. A loose fleck of calcium in front of the dens was left out.
+- **Region:** 24,000 triangles, 135,236 bytes, 6 bones. Not timed on a phone.
+- **The whole skeleton did not change.** Still missing: C1.
+
+## 40. Her C1 in the Neck region, 2026-12-31 [measured]
+
+Built the same way as C2 (section 39), on branch `preview-skeleton-finish`, not merged. Frozen as `own-c1.fd3cdb0138.glb`, 4,000 triangles. Record: `tools/own-model/provenance/own-c1.json`.
+
+- **Name:** it is number 7 above the frozen T1, which carries the first rib, and it sits on C2. Counting down from the skull gives the same number.
+- **Edge seen on the CT:** 90% of the whole bone, 97% outside the marked zones, against the 67% rule. Facing occipital 56%, Facing C2 78%.
+- **Tier C, proposed:** both upper joint surfaces, facing the skull base, and the back of the front arch, facing the dens: the gaps there are so narrow that the edges show less clearly in the scan than the rest. 713 triangles. Seen: left upper joint 51%, right upper joint 58%, back of the front arch 51%. Under the rule: left upper joint 51%, right upper joint 58%, back of the front arch 51%, facing occipital (3 mm) 56%. Waits for Mathew.
+- **Openings:** the canal and one closed artery hole in each side process, both dark in the scan.
+- **Checks on the frozen file:** closed, one piece, no self crossing. No overlap with occipital (0.42 mm), C2 (0.44 mm). Sizes were not judged.
+- **Note:** it has no body, as expected of C1. The frozen skull base lines up with the scan at both joints. A loose fleck of calcium under the front arch was left out.
+- **Region:** 28,000 triangles, 157,496 bytes, 7 bones. Not timed on a phone.
+- **The whole skeleton did not change.** The neck is complete, C1 to C7.
+
+## 41. Whole skeleton with her own spine, 2026-12-31 [measured]
+
+Asked for by Mathew. Built on branch `preview-skeleton-finish`, not merged. File: `light-body.2ee139c3a3.glb`, 198,824 bytes, 39 draw calls, in the cache's `assembly/next/`. Numbers: `tools/own-model/light-body-next.json`, checked by `tests/lightBody.test.ts` and `tests/lightBodyNext.test.ts`.
+
+- **New in it:** her C1 to C7 and T1 to T12, beside V1 to V6, and the corrected ribs (`own-ribs-sternum.c0c1826395.glb`). Nothing of the male spine.
+- **Triangles:** 39,746 of 40,000. The spine has 8,794 of them.
+- **Fit in full detail:** 144 bones, 9,203 pairs, no overlap. The mirrored left ribs also clear her vertebrae. The closest is left rib 11 to T11, 1.18 mm.
+- **Overlaps in the light body:** none after 14 rounds, apart from 17 skull seams inside one part.
+- **Three parts:** Neck, Upper spine and Lower spine, each opening its own region. Explore only, never in a game. Tier C zones are paler pieces, never smaller than the frozen ones.
+
+### How it fits under 40,000
+- The simplifier used for V1 to V6 may move corners, and loses about half as much at the same count. It is now used wherever it leaves a bone whole. Some skull plates keep the old one.
+- Triangles go where one more saves the most loss. Three rules on top: no bone may lose more than in the body the phone passed, a vertebra keeps its canal and artery holes, and the skull keeps its count.
+- Bones that touch after simplifying step back 0.1 mm at a time into themselves until nothing crosses.
+
+### Loss, last phone-tested body to this one, mm
+
+Lower spine compares V1 to V6 only. Its triangles include T10 to T12.
+
+| Region | Mean | 95% within | Worst point | Triangles, one side |
+|---|---|---|---|---|
+| ankle | 0.56 to 0.34 | 1.44 to 0.86 | 3.6 to 1.73 | 190 |
+| hindfoot | 0.48 to 0.38 | 1.3 to 0.98 | 3.04 to 2.2 | 596 |
+| forefoot | 0.45 to 0.33 | 1.25 to 0.91 | 2.45 to 2.3 | 1170 |
+| leg | 0.53 to 0.24 | 1.45 to 0.66 | 3.25 to 1.77 | 978 |
+| patella | 0.36 to 0.29 | 1.0 to 0.71 | 1.94 to 1.54 | 104 |
+| thigh-knee | 0.63 to 0.25 | 1.72 to 0.66 | 4.29 to 1.71 | 1140 |
+| pelvis-hip | 0.55 to 0.31 | 1.61 to 0.81 | 4.45 to 3.21 | 3624 |
+| shoulder-arm | 0.46 to 0.28 | 1.28 to 0.74 | 3.09 to 3.34 | 1478 |
+| elbow-forearm | 0.42 to 0.3 | 1.17 to 0.84 | 2.41 to 1.87 | 532 |
+| wrist-hand | 0.29 to 0.28 | 0.77 to 0.75 | 1.58 to 1.82 | 1630 |
+| ribs-sternum | 0.56 to 0.36 | 1.55 to 0.97 | 3.77 to 2.74 | 2720 |
+| rib-cartilage | 0.56 to 0.41 | 1.53 to 1.09 | 3.62 to 4.47 | 1644 |
+| skull | 0.73 to 0.59 | 2.16 to 1.93 | 7.57 to 8.52 | 5060 |
+| neck | none to 0.41 | none to 1.14 | none to 3.31 | 1906 |
+| upper-spine | none to 0.41 | none to 1.07 | none to 2.92 | 2196 |
+| lumbar | 0.34 to 0.32 | 0.89 to 0.82 | 3.64 to 1.89 | 4692 |
+
+- **Mean and 95%: no region is worse.** The single worst point is worse in the hand, the shoulder and arm, the rib cartilage and the skull.
+- **Small flaws:** C2 has one pinched edge and C5 one small fold. The other flawed bones are skull plates. No holes. Fine to look at, never for measuring.
+
+### Released and next
+- **Released 2027-01-01:** this file. The phone pass is recorded (`phone-frame-rate-test.md` section 12), so `phoneGate` is open.
+- **Before it:** `light-body.2991f5296d.glb`, passed on 2026-12-26. It stays in the app's files as `own-body`, no longer shown.
+- **Still open:** nobody with anatomy training has looked at any of it.

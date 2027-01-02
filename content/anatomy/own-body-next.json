@@ -3,26 +3,26 @@
   "title": "Skeleton",
   "packs": [],
   "reviewStatus": "pending",
-  "note": "Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg, ribs and rib cartilage are mirrored. Rib cartilage is simplified: do not judge its shape or thickness. Not here: the vertebrae of her neck and chest. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
+  "note": "Lying in a scanner, not standing. A light model for finding your way, not for judging a bone's shape. The left arm, leg, ribs and rib cartilage are mirrored. Rib cartilage is simplified: do not judge its shape or thickness. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
   "limits": "The mirrored left rib cartilage is trimmed where it met the sternum or the right side.",
   "donor": {
     "id": "Visible Human Female",
     "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
   },
   "frozen": {
-    "file": "light-body.2991f5296d.glb",
-    "sha256": "2991f5296d7c47820fec3da1d6b68ce5e74bffbeb46e3649d415257e9125acc6",
-    "triangles": 39988,
+    "file": "light-body.2ee139c3a3.glb",
+    "sha256": "2ee139c3a3433c70cad9a91f0ac2f58303ec33847d283b9261a81e0143c0315f",
+    "triangles": 39746,
     "provenance": "tools/own-model/light-body-next.json"
   },
   "unsourced": [
     "Teaching lines and a source for each bone's name: none recorded."
   ],
   "model": {
-    "src": "/models/own-body-next.2991f5296d.glb",
+    "src": "/models/own-body-next.2ee139c3a3.glb",
     "attributionId": "attr-3d-20",
-    "bytes": 174528,
-    "triangles": 39988
+    "bytes": 198824,
+    "triangles": 39746
   },
   "fallbackImage": {
     "src": "/images/anatomy/own-body-next.webp",
@@ -102,7 +102,7 @@
       "nodes": [
         "cranium"
       ],
-      "triangles": 4468,
+      "triangles": 4506,
       "holdsTierC": "Holds parts that are Explore only: Right lacrimal bone, Left lacrimal bone, Right inferior nasal concha, Left inferior nasal concha, Vomer, Ethmoid.",
       "opens": [
         {
@@ -124,7 +124,7 @@
       "nodes": [
         "mandible"
       ],
-      "triangles": 644,
+      "triangles": 436,
       "opens": [
         {
           "region": "own-skull",
@@ -145,12 +145,12 @@
       "nodes": [
         "sternum"
       ],
-      "triangles": 438,
+      "triangles": 452,
       "opens": [
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 351236
+          "bytes": 351172
         }
       ],
       "sources": [
@@ -166,14 +166,14 @@
       "nodes": [
         "ribs"
       ],
-      "triangles": 2656,
+      "triangles": 2268,
       "side": "right",
       "holdsTierC": "Holds parts that are Explore only: Rib 11.",
       "opens": [
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 351236
+          "bytes": 351172
         }
       ],
       "sources": [
@@ -189,7 +189,7 @@
       "nodes": [
         "ribs-left"
       ],
-      "triangles": 2656,
+      "triangles": 2268,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "holdsTierC": "Holds parts that are Explore only: Rib 11.",
@@ -197,7 +197,7 @@
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 351236
+          "bytes": 351172
         }
       ],
       "sources": [
@@ -213,13 +213,13 @@
       "nodes": [
         "rib-cartilage"
       ],
-      "triangles": 930,
+      "triangles": 832,
       "holdsTierC": "Holds parts that are Explore only: Rib cartilage 1, Rib cartilage 4, Rib cartilage 6, Rib cartilage 7, Rib cartilage 8, Rib cartilage 9, Rib cartilage 10.",
       "opens": [
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 351236
+          "bytes": 351172
         }
       ],
       "sources": [
@@ -235,7 +235,7 @@
       "nodes": [
         "rib-cartilage-left"
       ],
-      "triangles": 928,
+      "triangles": 812,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "holdsTierC": "Holds parts that are Explore only: Rib cartilage 1, Rib cartilage 4, Rib cartilage 6, Rib cartilage 7, Rib cartilage 8, Rib cartilage 9, Rib cartilage 10.",
@@ -243,7 +243,7 @@
         {
           "region": "own-ribs-sternum",
           "title": "Ribs and sternum",
-          "bytes": 351236
+          "bytes": 351172
         }
       ],
       "sources": [
@@ -259,7 +259,7 @@
       "nodes": [
         "clavicle"
       ],
-      "triangles": 326,
+      "triangles": 204,
       "side": "right",
       "opens": [
         {
@@ -281,7 +281,7 @@
       "nodes": [
         "clavicle-left"
       ],
-      "triangles": 326,
+      "triangles": 204,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -304,7 +304,7 @@
       "nodes": [
         "scapula"
       ],
-      "triangles": 782,
+      "triangles": 692,
       "side": "right",
       "opens": [
         {
@@ -326,7 +326,7 @@
       "nodes": [
         "scapula-left"
       ],
-      "triangles": 782,
+      "triangles": 692,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -349,7 +349,7 @@
       "nodes": [
         "humerus"
       ],
-      "triangles": 600,
+      "triangles": 582,
       "side": "right",
       "opens": [
         {
@@ -371,7 +371,7 @@
       "nodes": [
         "humerus-left"
       ],
-      "triangles": 600,
+      "triangles": 582,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -394,7 +394,7 @@
       "nodes": [
         "radius"
       ],
-      "triangles": 422,
+      "triangles": 254,
       "side": "right",
       "opens": [
         {
@@ -416,7 +416,7 @@
       "nodes": [
         "radius-left"
       ],
-      "triangles": 422,
+      "triangles": 254,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -439,7 +439,7 @@
       "nodes": [
         "ulna"
       ],
-      "triangles": 414,
+      "triangles": 278,
       "side": "right",
       "opens": [
         {
@@ -461,7 +461,7 @@
       "nodes": [
         "ulna-left"
       ],
-      "triangles": 414,
+      "triangles": 278,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -484,7 +484,7 @@
       "nodes": [
         "hand"
       ],
-      "triangles": 3276,
+      "triangles": 1630,
       "side": "right",
       "opens": [
         {
@@ -506,7 +506,7 @@
       "nodes": [
         "hand-left"
       ],
-      "triangles": 3276,
+      "triangles": 1630,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -529,7 +529,7 @@
       "nodes": [
         "hip-bone-right"
       ],
-      "triangles": 960,
+      "triangles": 1158,
       "opens": [
         {
           "region": "own-pelvis-hip",
@@ -550,7 +550,7 @@
       "nodes": [
         "hip-bone-left"
       ],
-      "triangles": 940,
+      "triangles": 1218,
       "opens": [
         {
           "region": "own-pelvis-hip",
@@ -571,7 +571,7 @@
       "nodes": [
         "sacrum"
       ],
-      "triangles": 898,
+      "triangles": 1248,
       "opens": [
         {
           "region": "own-pelvis-hip",
@@ -592,7 +592,7 @@
       "nodes": [
         "femur"
       ],
-      "triangles": 806,
+      "triangles": 1140,
       "side": "right",
       "opens": [
         {
@@ -614,7 +614,7 @@
       "nodes": [
         "femur-left"
       ],
-      "triangles": 806,
+      "triangles": 1140,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -637,7 +637,7 @@
       "nodes": [
         "patella"
       ],
-      "triangles": 184,
+      "triangles": 104,
       "side": "right",
       "opens": [
         {
@@ -659,7 +659,7 @@
       "nodes": [
         "patella-left"
       ],
-      "triangles": 184,
+      "triangles": 104,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -682,7 +682,7 @@
       "nodes": [
         "tibia"
       ],
-      "triangles": 614,
+      "triangles": 672,
       "side": "right",
       "opens": [
         {
@@ -704,7 +704,7 @@
       "nodes": [
         "tibia-left"
       ],
-      "triangles": 614,
+      "triangles": 672,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -727,7 +727,7 @@
       "nodes": [
         "fibula"
       ],
-      "triangles": 344,
+      "triangles": 306,
       "side": "right",
       "opens": [
         {
@@ -749,7 +749,7 @@
       "nodes": [
         "fibula-left"
       ],
-      "triangles": 344,
+      "triangles": 306,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "opens": [
@@ -772,7 +772,7 @@
       "nodes": [
         "foot"
       ],
-      "triangles": 2582,
+      "triangles": 1956,
       "side": "right",
       "holdsTierC": "Holds parts that are Explore only: Third toe middle phalanx, Third toe distal phalanx, Fourth toe middle phalanx, Fourth toe distal phalanx.",
       "opens": [
@@ -800,7 +800,7 @@
       "nodes": [
         "foot-left"
       ],
-      "triangles": 2582,
+      "triangles": 1956,
       "side": "left",
       "mirrored": "Mirrored from the right. This is not her real left side, and detail is shown on the right side.",
       "holdsTierC": "Holds parts that are Explore only: Third toe middle phalanx, Third toe distal phalanx, Fourth toe middle phalanx, Fourth toe distal phalanx.",
@@ -822,22 +822,70 @@
       "expertGate": true
     },
     {
+      "id": "neck",
+      "name": "Neck, C1 to C7",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "neck"
+      ],
+      "triangles": 1906,
+      "exploreOnly": true,
+      "shapeNote": "C1 to C7 are counted up from T1, the vertebra that carries the first rib.",
+      "tierCZone": "C1: Both upper joint surfaces, facing the skull base, and the back of the front arch, facing the dens: the gaps there are so narrow that the edges show less clearly in the scan than the rest. C2: Both side processes, with the artery hole in each: marked as in the rest of the neck, though here they show well. Also the left lower joint surface, and the front and tip of the dens: the gaps to C3, C1 and the skull base are so narrow there that the edges follow lines read by eye. C3: Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the left upper joint surface and the back of the right lower joint surface: the gaps to C2 and C4 are so narrow there that the edges follow lines read by eye. C4: Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. Also the back third of the right upper joint surface: the gap to C3 is so narrow there that its edge follows a line read by eye. C5: Both side processes, with the artery hole in each: their thin walls show less clearly in the scan than the rest. C6: Both side processes, with the artery hole in each: their thin walls hardly show in the scan. C7: Both side processes, with the artery hole in each: their walls hardly show in the scan.",
+      "opens": [
+        {
+          "region": "own-neck",
+          "title": "Neck",
+          "bytes": 157496
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
+      "id": "upper-spine",
+      "name": "Upper spine, T1 to T9",
+      "layer": "bone",
+      "view": "back",
+      "nodes": [
+        "upper-spine"
+      ],
+      "triangles": 2196,
+      "exploreOnly": true,
+      "shapeNote": "T1 to T9 are named by the rib they carry.",
+      "tierCZone": "T1: Both side processes, and both sides where the first and second ribs meet it: the walls show less clearly in the scan than the rest. T2: Both side processes, and both sides where the second and third ribs meet it: the walls show less clearly in the scan than the rest. T3: Both side processes, and both sides where the third and fourth ribs meet it: the walls show less clearly in the scan than the rest. Also the front of its bottom edge: solid bone joins it to T4, and the split between them is drawn, not seen. T4: Both side processes, and both sides where the fourth and fifth ribs meet it: the walls show less clearly in the scan than the rest. Also the front of its top edge: solid bone joins it to T3, and the split between them is drawn, not seen. T5: Both side processes, and both sides where the fifth and sixth ribs meet it: the walls show less clearly in the scan than the rest. T6: Both side processes, and both sides where the sixth and seventh ribs meet it: the walls show less clearly in the scan than the rest. T7: Both side processes, and both sides where the seventh and eighth ribs meet it: the walls show less clearly in the scan than the rest. T8: Both side processes, and both sides where the eighth and ninth ribs meet it: the walls show less clearly in the scan than the rest. T9: Both side processes, and both sides where the ninth ribs meet it: the walls show less clearly in the scan than the rest.",
+      "opens": [
+        {
+          "region": "own-upper-spine",
+          "title": "Upper spine",
+          "bytes": 203532
+        }
+      ],
+      "sources": [
+        "NLM Visible Human Female"
+      ],
+      "expertGate": true
+    },
+    {
       "id": "lumbar",
-      "name": "Lower spine, V1 to V6",
+      "name": "Lower spine, T10 to T12 and V1 to V6",
       "layer": "bone",
       "view": "front",
       "nodes": [
         "lumbar"
       ],
-      "triangles": 3598,
+      "triangles": 4692,
       "exploreOnly": true,
-      "shapeNote": "V1 to V6 are places, counted from the top. They are not level names: do not read them as L1 to L6.",
-      "tierCZone": "The side processes of V1, V2, V4, V5 and V6, and the bases of the joints of V4, V5 and V6.",
+      "shapeNote": "T10 to T12 are named by the rib they carry. V1 to V6 are places, counted down from the one below T12. They are not level names: do not read them as L1 to L6.",
+      "tierCZone": "T10: Both side processes, and both sides where the tenth ribs meet it: the walls show less clearly in the scan than the rest. T11: Both side processes, and both sides where the eleventh ribs meet it: the walls hardly show in the scan. T12: Both sides, where the twelfth ribs meet it: the border hardly shows in the scan. V1: Both side processes: their walls hardly show in the scan. V2: Both side processes: their walls hardly show in the scan. V4: Both side processes: their walls hardly show in the scan. Also the surface drawn at the bases of its joints. V5: Both side processes: their walls hardly show in the scan. Also the surface drawn at the bases of its joints. V6: Both side processes: their walls hardly show in the scan. Also the surface drawn at the bases of its joints.",
       "opens": [
         {
           "region": "own-lumbar",
           "title": "Lower spine",
-          "bytes": 135272
+          "bytes": 201672
         }
       ],
       "sources": [

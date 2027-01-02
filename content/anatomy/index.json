@@ -9,13 +9,16 @@
       "title": "Head and neck",
       "regions": [
         { "title": "Skull", "region": "own-skull", "blurb": "Skull, jaw and hyoid, bone by bone." },
-        { "title": "Spine", "region": "own-spine", "blurb": "All 24 vertebrae, from C1 to L5." }
+        { "title": "Neck", "region": "own-neck", "blurb": "Her own C1, C2, C3, C4, C5, C6 and C7." },
+        { "title": "Male spine", "region": "own-spine", "blurb": "All 24 vertebrae, C1 to L5, from a different person: a man, 38. Not part of the skeleton." }
       ]
     },
     {
       "title": "Trunk",
       "regions": [
         { "title": "Ribs and sternum", "region": "own-ribs-sternum", "blurb": "Right ribs 1 to 12, the sternum and the rib cartilage between them." },
+        { "title": "Upper spine", "region": "own-upper-spine", "blurb": "Her own T1, T2, T3, T4, T5, T6, T7, T8 and T9." },
+        { "title": "Lower spine", "region": "own-lumbar", "blurb": "Her own T10, T11 and T12 and the six vertebrae below them, V1 to V6." },
         { "title": "Pelvis and hip", "region": "own-pelvis-hip", "blurb": "Hip bones, sacrum, coccyx and the top of the femur." }
       ]
     },
@@ -37,43 +40,9 @@
       ]
     }
   ],
-  "phoneGate": { "file": "light-body.2991f5296d.glb", "sha256": "2991f5296d7c47820fec3da1d6b68ce5e74bffbeb46e3649d415257e9125acc6", "passed": { "date": "2026-12-26", "phone": "iPhone", "system": "iOS 18.7" } },
+  "phoneGate": { "file": "light-body.2ee139c3a3.glb", "sha256": "2ee139c3a3433c70cad9a91f0ac2f58303ec33847d283b9261a81e0143c0315f", "passed": { "date": "2027-01-01", "phone": "iPhone, model not given", "system": "iOS, version not given" } },
   "next": {
     "games": { "title": "Skeleton", "region": "own-body-next" },
-    "hero": { "title": "Skeleton", "region": "own-body-next", "blurb": "The whole skeleton in one light model. Tap a part, then open its region." },
-    "groups": [
-      {
-        "title": "Head and neck",
-        "regions": [
-          { "title": "Skull", "region": "own-skull", "blurb": "Skull, jaw and hyoid, bone by bone." },
-          { "title": "Male spine", "region": "own-spine", "blurb": "All 24 vertebrae, C1 to L5, from a different person: a man, 38. Not part of the skeleton." }
-        ]
-      },
-      {
-        "title": "Trunk",
-        "regions": [
-          { "title": "Ribs and sternum", "region": "own-ribs-sternum", "blurb": "Right ribs 1 to 12, the sternum and the rib cartilage between them." },
-          { "title": "Lower spine", "region": "own-lumbar", "blurb": "Her own six vertebrae below the ribs, V1 to V6." },
-          { "title": "Pelvis and hip", "region": "own-pelvis-hip", "blurb": "Hip bones, sacrum, coccyx and the top of the femur." }
-        ]
-      },
-      {
-        "title": "Upper limb",
-        "regions": [
-          { "title": "Shoulder and arm", "region": "own-shoulder-arm", "blurb": "Collar bone, shoulder blade and the whole humerus." },
-          { "title": "Elbow and forearm", "region": "own-elbow-forearm", "blurb": "Radius and ulna, elbow to wrist." },
-          { "title": "Wrist and hand", "region": "own-wrist-hand", "blurb": "The wrist bones, the hand and every finger bone." }
-        ]
-      },
-      {
-        "title": "Lower limb",
-        "regions": [
-          { "title": "Thigh and knee", "region": "own-thigh-knee", "blurb": "The whole femur, the kneecap and the top of the tibia." },
-          { "title": "Leg", "region": "own-leg", "blurb": "The whole tibia and fibula." },
-          { "title": "Ankle", "region": "own-ankle", "blurb": "The talus with the lower ends of the tibia and fibula." },
-          { "title": "Foot", "region": "own-foot", "blurb": "Every foot bone, from the talus and heel to the toes." }
-        ]
-      }
-    ]
+    "hero": { "title": "Skeleton", "region": "own-body-next", "blurb": "The whole skeleton in one light model. Tap a part, then open its region." }
   }
 }

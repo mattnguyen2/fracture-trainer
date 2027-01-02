@@ -1,76 +1,52 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// The next light body (specs/full-skeleton-view.md section 17), in the app only once content/anatomy/index.json records its phone pass. The mesh stays outside the repo; this checks what tools/own-model recorded about it.
+// The next light body (specs/full-skeleton-view.md section 41), in the app only once content/anatomy/index.json records its phone pass.
+// The rules both bodies share are in lightBody.test.ts.
 const read = (f: string) => JSON.parse(readFileSync(`tools/own-model/${f}`, "utf8"));
 const body = read("light-body-next.json");
-const released = read("light-body.json");
+const passed = read("light-body.json");
 const lumbar = read("provenance/own-lumbar.json");
 interface Loss { meanMm: number; p95Mm: number }
-interface LightNode { name: string; triangles: number; bones: string[]; ghost: boolean; mirrored: boolean; label: string; donor: string; tierC: string[]; tierCEdge: string[]; tierCTriangles?: number }
+interface LightNode { name: string; triangles: number; bones: string[]; label: string; tierCTriangles?: number }
 const nodes: LightNode[] = body.nodes;
 const V = ["v1", "v2", "v3", "v4", "v5", "v6"];
+const C = [1, 2, 3, 4, 5, 6, 7].map((n) => `her-c${n}`), T = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `her-t${n}`);
+const SPINE = { neck: C, "upper-spine": T.slice(0, 9), lumbar: [...T.slice(9), ...V] };
 
 describe("next light body", () => {
-  it("draws under 40,000 triangles", () => {
-    const drawn = nodes.reduce((sum, n) => sum + n.triangles, 0);
-    expect([body.triangles.drawn, body.file.drawnTriangles]).toEqual([drawn, drawn]);
-    expect(drawn).toBeLessThan(40_000);
-    expect(body.file.bytes).toBeLessThan(300 * 1024);
+  it("holds her whole spine, C1 to V6, in the three regions that open in detail, and never names V1 to V6 as levels", () => {
+    for (const [name, bones] of Object.entries(SPINE)) expect(nodes.find((n) => n.name === name)!.bones, name).toEqual(bones);
+    expect(nodes.find((n) => n.name === "lumbar")!.label).toMatch(/Levels of V1 to V6 not settled/);
   });
 
-  it("holds no male vertebra: each cuts into her or is hidden by decision", () => {
-    expect(nodes.some((n) => n.ghost || n.donor !== "Visible Human Female")).toBe(false);
-    const cutting = new Set(Object.keys(body.male.cuts).map((k) => k.split("/")[0]));
-    expect(body.male.hidden).toHaveLength(24);
-    expect(body.male.hidden.filter((b: string) => !cutting.has(b))).toEqual(["c3", "c5", "c6", "c7"]);
-    expect(nodes.flatMap((n) => n.bones).filter((b) => body.male.hidden.includes(b))).toEqual([]);
-  });
-
-  it("holds V1 to V6 as one part, never named as levels", () => {
-    const n = nodes.find((x) => x.name === "lumbar")!;
-    expect(n.bones).toEqual(V);
-    expect(n.label).toBe("Lower spine, V1 to V6. Levels not settled.");
-  });
-
-  it("keeps the hands identical to the released body", () => {
-    expect(body.hands).toEqual({ identicalTo: released.file.name, bones: 29 });
-    const hands = (b: { nodes: LightNode[] }) => b.nodes.filter((n) => n.name.startsWith("hand")).map((n) => [n.name, n.triangles, n.bones]);
-    expect(hands(body)).toEqual(hands(released));
-    expect(body.loss["wrist-hand"]).toEqual(released.loss["wrist-hand"]);
-  });
-
-  it("thins no region past the mark: 0.05 mm on average, 0.15 mm at the 95th percentile", () => {
-    for (const [region, now] of Object.entries<Loss>(released.loss)) {
-      if (region === "spine") continue;
-      expect(body.loss[region].meanMm - now.meanMm, region).toBeLessThanOrEqual(0.05 + 1e-9);
-      expect(body.loss[region].p95Mm - now.p95Mm, region).toBeLessThanOrEqual(0.15 + 1e-9);
+  it("loses no detail in any region against the body the phone passed, on average and at the 95th percentile", () => {
+    expect(Object.keys(body.lossOfBonesItHad).sort()).toEqual(Object.keys(passed.loss).sort());
+    for (const [region, was] of Object.entries<Loss>(passed.loss)) {
+      expect(body.lossOfBonesItHad[region].meanMm, region).toBeLessThanOrEqual(was.meanMm);
+      expect(body.lossOfBonesItHad[region].p95Mm, region).toBeLessThanOrEqual(was.p95Mm);
     }
   });
 
   it("splits the Tier C zones off as their own piece, never smaller than the frozen zones", () => {
     const zones = body.tierCZones as Record<string, { triangles: number; areaMm2: number; frozenAreaMm2: number }>;
-    expect(Object.keys(zones)).toEqual(V);
+    expect(Object.keys(zones)).toEqual([...C, ...T, ...V]);
     expect(zones.v3.triangles).toBe(0);
-    for (const v of V.filter((x) => x !== "v3")) expect(zones[v].areaMm2, v).toBeGreaterThanOrEqual(zones[v].frozenAreaMm2);
-    const n = nodes.find((x) => x.name === "lumbar")!;
-    expect(n.tierCTriangles).toBe(V.reduce((sum, v) => sum + zones[v].triangles, 0));
-    expect(n.tierCEdge).toEqual(["v1", "v2", "v4", "v5", "v6"]);
-    expect(body.file.drawCalls).toBe(nodes.length + 1);
+    for (const v of Object.keys(zones).filter((x) => x !== "v3")) expect(zones[v].areaMm2, v).toBeGreaterThanOrEqual(zones[v].frozenAreaMm2);
+    for (const [name, bones] of Object.entries(SPINE)) expect(nodes.find((n) => n.name === name)!.tierCTriangles, name).toBe(bones.reduce((sum, v) => sum + zones[v].triangles, 0));
+    expect(body.file.drawCalls).toBe(nodes.length + 3);
   });
 
-  it("keeps the released body's tiers and adds only V1, V2, V4, V5 and V6", () => {
-    expect(body.tierC).toEqual(released.tierC);
-    expect(body.tierCEdge).toEqual([...released.tierCEdge, "v1", "v2", "v4", "v5", "v6"]);
+  it("was built from the frozen files in use now, corrected ribs included, and no male one", () => {
+    const regions = ["ankle", "hindfoot", "forefoot", "leg", "patella", "thigh-knee", "pelvis-hip", "shoulder-arm", "elbow-forearm", "wrist-hand", "ribs-sternum", "rib-cartilage", "skull", "lumbar", ...[...C, ...T].map((b) => b.slice(4))];
+    expect(body.frozen).toEqual(Object.fromEntries(regions.map((r) => read(`provenance/own-${r}.json`)).map((m) => [m.file, m.sha256])));
   });
 
-  it("adds no overlap", () => {
-    expect([body.overlaps.left, body.overlaps.leftFromMirroring, body.cartilageTrim.overlaps]).toEqual([{}, 0, {}]);
-    for (const plane of ["hip", "chest"]) expect(body.mirror.fullDetailCheck[plane].overlaps).toEqual({});
-  });
-
-  it("was built from the frozen files, V1 to V6 included", () => {
-    expect(body.frozen).toEqual({ ...released.frozen, [lumbar.file]: lumbar.sha256 });
+  it("starts from bones that do not overlap in full detail", () => {
+    const whole = read("assembly.json");
+    expect(whole.overlaps).toEqual({});
+    expect(whole.regions).not.toHaveProperty("spine");
+    for (const r of Object.values<{ file: string; sha256: string }>(whole.regions)) expect(body.frozen[r.file]).toBe(r.sha256);
   });
 });
 

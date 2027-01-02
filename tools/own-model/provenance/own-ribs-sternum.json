@@ -1,8 +1,8 @@
 {
- "file": "own-ribs-sternum.9816f1b494.glb",
- "sha256": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
+ "file": "own-ribs-sternum.c0c1826395.glb",
+ "sha256": "c0c1826395edca5e7f45f6f5c32a525215aa1f4e6e7852549ec8915c3cd41e5f",
  "bytes": 1027048,
- "frozen": "2026-12-24",
+ "frozen": "2026-12-31",
  "rights": "All rights reserved for now (Mathew, 2026-12-21)",
  "credit": "Courtesy of the U.S. National Library of Medicine",
  "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
@@ -27,18 +27,23 @@
   },
   {
    "name": "tools/own-model",
-   "configSha256": "b9ec4a8c67d220d96485601445fb27baf662b7efeace55cd37f26fbec11a1abd",
+   "configSha256": "ad764e174b6f94734db14c38c721851f2e10ca4964a04273777326ee9abc8cc7",
    "licence": "MIT"
   }
  ],
  "automation": "classical image processing only; no trained model",
  "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
  "handPlaced": {
-  "seedPoints": 149,
+  "seedPoints": 290,
   "cuts": []
  },
  "tierC": {
-  "rib11": "Proposed, waits for Mathew. The front end stops at a bright line near slice 1608. The dense tip beyond it, about 10 mm long, is read as calcified cartilage and left out, but it could be bone."
+  "rib1": "Proposed, waits for Mathew. Joint edge only: a patch a few mm wide on the head, slices 1277 to 1282, where it meets T1. The scan shows 15% of the border redrawn there on 2026-12-31, against the 67% rule. The head and neck as a whole score 88%.",
+  "rib6": "Proposed, waits for Mathew. Joint edge only: where the head and neck meet T5 and T6. The scan shows 57% of the border redrawn there on 2026-12-29, against the 67% rule. The head and neck as a whole score 86%.",
+  "rib7": "Proposed, waits for Mathew. Joint edge only: where the head and neck meet T6 and T7. The scan shows 69% of the border redrawn there on 2026-12-29, just over the 67% rule. The head and neck as a whole score 82%.",
+  "rib8": "Proposed, waits for Mathew. Joint edge only: where the head meets T7. The scan shows 7% of the border redrawn there on 2026-12-29, against the 67% rule. The head and neck as a whole score 72%.",
+  "rib9": "Proposed, waits for Mathew. Joint edge only: where the head meets T8. The scan shows 49% of the border redrawn there on 2026-12-29, against the 67% rule. The head and neck as a whole score 76%.",
+  "rib11": "Accepted by Mathew, 2026-12-24. The front end stops at a bright line near slice 1608. The dense tip beyond it, about 10 mm long, is read as calcified cartilage and left out, but it could be bone."
  },
  "time": {
   "totalMinutes": 60,
@@ -61,6 +66,11 @@
   }
  },
  "notes": [
+  "Replaces own-ribs-sternum.2102888386.glb, which stays in frozen/. On 2026-12-31 the heads of ribs 1 and 2 were corrected: rib 1 held a sliver of the side wall of T1 (slices 1278 to 1281) and rib 2 a crumb of the right side process of T2 (slices 1280 to 1285). Away from slices 1277 to 1286 they did not move by more than 0.5 mm, and the other 12 bones have the same corners and triangles.",
+  "Earlier, 2102888386 replaced own-ribs-sternum.9816f1b494.glb, bc25bff32e and 341e5e8cc8, which stay in frozen/. The last two are of the same day: bc25bff32e left out the back of the neck of ribs 6 and 7, and 341e5e8cc8 still held about 3 mm of the corner of T5 in rib 6. The heads of right ribs 6 to 9 were rebuilt on 2026-12-29: each held the lower right corner of the vertebra above it, and ribs 6, 7 and 9 left out part of their own neck. Every other bone has the same corners and triangles as before. The shafts and front ends of ribs 6 to 9 did not move by more than 0.5 mm.",
+  "Rib 6 keeps a point about 1 mm wide on the back of its neck, toward T6, where the border does not show.",
+  "Rib 8 has a shallow dip on top of its head, where the corner of T7 sits. Its border with T7 hardly shows in the scan.",
+  "The time given is for the first build. The new heads were not timed.",
   "This is the female donor, the same as the leg, pelvis and foot. The frozen spine is the male donor, so do not join these ribs to it as one body.",
   "The rib cartilage is not built. The left ribs are not built.",
   "The body of the sternum and the xiphoid are fused in this donor and are one bone here. The xiphoid is forked.",
@@ -81,16 +91,16 @@
    "side": "right",
    "node": "own_rib_1_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "224e44abc382a02e",
+   "stageKey": "3e637d16430991d3",
    "repairs": [
-    "inside counted as solid more than 1.8 mm (thinnest part 1.8) within the label's outline: 1.29 ml",
+    "inside counted as solid more than 1.8 mm (thinnest part 1.8) within the label's outline: 1.28 ml",
     "dropped 5 loose pieces, 0.00 ml in all",
     "closing 1.2 mm and filling marrow added 0.40 ml",
     "thin wall: 0.03 ml filled from the 120 HU copy, set in 0.5 mm",
     "spikes thinner than about 1.2 mm removed: 0.19 ml",
     "clearance beside neighbours: 0.04 ml taken off",
-    "smoothing moved points by 0.136 mm on average, 0.35 mm at most; volume 10.46 -> 10.45 ml",
-    "simplified 73700 -> 3200 triangles; error 0.024 mm mean, 0.15 mm max"
+    "smoothing moved points by 0.136 mm on average, 0.35 mm at most; volume 10.41 -> 10.40 ml",
+    "simplified 73324 -> 3200 triangles; error 0.024 mm mean, 0.13 mm max"
    ]
   },
   {
@@ -98,16 +108,16 @@
    "side": "right",
    "node": "own_rib_2_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "26f09b3f04264ff6",
+   "stageKey": "b752ecf0e5a761c9",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 3.40 ml",
-    "dropped 8 loose pieces, 0.00 ml in all",
-    "closing 1.2 mm and filling marrow added 0.42 ml",
+    "dropped 9 loose pieces, 0.00 ml in all",
+    "closing 1.2 mm and filling marrow added 0.40 ml",
     "thin wall: 0.02 ml filled from the 120 HU copy, set in 0.5 mm",
     "spikes thinner than about 0.6 mm removed: 0.02 ml",
-    "clearance beside neighbours: 0.03 ml taken off",
-    "smoothing moved points by 0.137 mm on average, 0.36 mm at most; volume 12.05 -> 12.03 ml",
-    "simplified 90124 -> 3600 triangles; error 0.029 mm mean, 0.22 mm max"
+    "clearance beside neighbours: 0.01 ml taken off",
+    "smoothing moved points by 0.137 mm on average, 0.36 mm at most; volume 12.00 -> 11.98 ml",
+    "simplified 89504 -> 3600 triangles; error 0.028 mm mean, 0.20 mm max"
    ]
   },
   {
@@ -115,7 +125,7 @@
    "side": "right",
    "node": "own_rib_3_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "fa780f9f3ac5707d",
+   "stageKey": "a9403964139c0523",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 3.89 ml",
     "dropped 4 loose pieces, 0.00 ml in all",
@@ -132,7 +142,7 @@
    "side": "right",
    "node": "own_rib_4_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "b1a2d13fe198549b",
+   "stageKey": "a035ed030c81b8b6",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 4.66 ml",
     "dropped 3 loose pieces, 0.00 ml in all",
@@ -149,7 +159,7 @@
    "side": "right",
    "node": "own_rib_5_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "f2c075eb24d60142",
+   "stageKey": "7ba4a570ce09da3d",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 5.74 ml",
     "dropped 2 loose pieces, 0.01 ml in all",
@@ -166,16 +176,16 @@
    "side": "right",
    "node": "own_rib_6_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "e33a44a8787a7a2b",
+   "stageKey": "66526ec78c70d5be",
    "repairs": [
-    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 5.18 ml",
-    "dropped 6 loose pieces, 0.02 ml in all",
-    "closing 1.2 mm and filling marrow added 0.44 ml",
+    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 5.24 ml",
+    "dropped 7 loose pieces, 0.02 ml in all",
+    "closing 1.2 mm and filling marrow added 0.34 ml",
     "thin wall: 0.01 ml filled from the 120 HU copy, set in 0.5 mm",
-    "spikes thinner than about 1.2 mm removed: 0.15 ml",
-    "clearance beside neighbours: 0.07 ml taken off",
-    "smoothing moved points by 0.136 mm on average, 0.35 mm at most; volume 21.54 -> 21.52 ml",
-    "simplified 127994 -> 4600 triangles; error 0.032 mm mean, 0.21 mm max"
+    "spikes thinner than about 1.2 mm removed: 0.14 ml",
+    "clearance beside neighbours: 0.06 ml taken off",
+    "smoothing moved points by 0.136 mm on average, 0.36 mm at most; volume 21.46 -> 21.43 ml",
+    "simplified 126682 -> 4600 triangles; error 0.032 mm mean, 0.24 mm max"
    ]
   },
   {
@@ -183,16 +193,16 @@
    "side": "right",
    "node": "own_rib_7_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "09dfe0ef2e0c6bcf",
+   "stageKey": "03401e29111e6821",
    "repairs": [
-    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 5.05 ml",
+    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 5.13 ml",
     "dropped 0 loose pieces, 0.00 ml in all",
-    "closing 1.2 mm and filling marrow added 0.26 ml",
+    "closing 1.2 mm and filling marrow added 0.21 ml",
     "thin wall: 0.04 ml filled from the 120 HU copy, set in 0.5 mm",
-    "spikes thinner than about 1.2 mm removed: 0.16 ml",
-    "clearance beside neighbours: 0.08 ml taken off",
-    "smoothing moved points by 0.138 mm on average, 0.35 mm at most; volume 24.21 -> 24.18 ml",
-    "simplified 134602 -> 4600 triangles; error 0.028 mm mean, 0.20 mm max"
+    "spikes thinner than about 1.2 mm removed: 0.15 ml",
+    "clearance beside neighbours: 0.06 ml taken off",
+    "smoothing moved points by 0.137 mm on average, 0.35 mm at most; volume 24.22 -> 24.19 ml",
+    "simplified 133654 -> 4600 triangles; error 0.028 mm mean, 0.21 mm max"
    ]
   },
   {
@@ -200,16 +210,16 @@
    "side": "right",
    "node": "own_rib_8_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "c2d27ba98a6ed27b",
+   "stageKey": "2751db663924fc8b",
    "repairs": [
-    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 3.79 ml",
+    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 3.73 ml",
     "dropped 3 loose pieces, 0.00 ml in all",
-    "closing 1.2 mm and filling marrow added 0.56 ml",
+    "closing 1.2 mm and filling marrow added 0.61 ml",
     "thin wall: 0.17 ml filled from the 120 HU copy, set in 0.5 mm",
-    "spikes thinner than about 1.2 mm removed: 0.25 ml",
-    "clearance beside neighbours: 0.04 ml taken off",
-    "smoothing moved points by 0.137 mm on average, 0.36 mm at most; volume 19.13 -> 19.10 ml",
-    "simplified 119128 -> 4600 triangles; error 0.028 mm mean, 0.21 mm max"
+    "spikes thinner than about 1.2 mm removed: 0.24 ml",
+    "clearance beside neighbours: 0.06 ml taken off",
+    "smoothing moved points by 0.138 mm on average, 0.36 mm at most; volume 19.00 -> 18.97 ml",
+    "simplified 118436 -> 4600 triangles; error 0.027 mm mean, 0.19 mm max"
    ]
   },
   {
@@ -217,16 +227,16 @@
    "side": "right",
    "node": "own_rib_9_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "425acfe85de7b275",
+   "stageKey": "a7bb0f890b6fac36",
    "repairs": [
-    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 3.67 ml",
-    "dropped 4 loose pieces, 0.00 ml in all",
-    "closing 1.2 mm and filling marrow added 0.42 ml",
-    "thin wall: 0.15 ml filled from the 120 HU copy, set in 0.5 mm",
-    "spikes thinner than about 1.2 mm removed: 0.24 ml",
-    "clearance beside neighbours: 0.07 ml taken off",
-    "smoothing moved points by 0.140 mm on average, 0.36 mm at most; volume 18.82 -> 18.79 ml",
-    "simplified 117832 -> 4400 triangles; error 0.031 mm mean, 0.23 mm max"
+    "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 3.82 ml",
+    "dropped 6 loose pieces, 0.01 ml in all",
+    "closing 1.2 mm and filling marrow added 0.35 ml",
+    "thin wall: 0.21 ml filled from the 120 HU copy, set in 0.5 mm",
+    "spikes thinner than about 1.2 mm removed: 0.23 ml",
+    "clearance beside neighbours: 0.05 ml taken off",
+    "smoothing moved points by 0.141 mm on average, 0.36 mm at most; volume 18.59 -> 18.56 ml",
+    "simplified 115112 -> 4400 triangles; error 0.029 mm mean, 0.22 mm max"
    ]
   },
   {
@@ -234,7 +244,7 @@
    "side": "right",
    "node": "own_rib_10_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "9bcc63f9f16e4802",
+   "stageKey": "db40def54d5dabe0",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 1.48 ml",
     "dropped 7 loose pieces, 0.01 ml in all",
@@ -251,7 +261,7 @@
    "side": "right",
    "node": "own_rib_11_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "7745a54ce14000e0",
+   "stageKey": "3dc6e53ff8a9fa06",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 1.57 ml",
     "dropped 5 loose pieces, 0.00 ml in all",
@@ -268,7 +278,7 @@
    "side": "right",
    "node": "own_rib_12_right",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "619dd661abe2866c",
+   "stageKey": "58200530038f1bd3",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 0.5) within the label's outline: 1.01 ml",
     "dropped 1 loose pieces, 0.00 ml in all",
@@ -285,7 +295,7 @@
    "side": "midline",
    "node": "own_manubrium",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "2a870600f84526d2",
+   "stageKey": "c125c838f6329f50",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 1.8) within the label's outline: 11.50 ml",
     "dropped 33 loose pieces, 0.01 ml in all",
@@ -302,7 +312,7 @@
    "side": "midline",
    "node": "own_sternal_body",
    "variant": "Visible Human Female (female, 59 years)",
-   "stageKey": "a37876fb1690900a",
+   "stageKey": "1449c6f566931a80",
    "repairs": [
     "inside counted as solid more than 1.8 mm (thinnest part 1.8) within the label's outline: 11.05 ml",
     "dropped 30 loose pieces, 0.05 ml in all",
@@ -325,9 +335,9 @@
     "pieces": 1,
     "euler": 2,
     "zeroAreaTriangles": 0,
-    "volumeMl": 10.41,
+    "volumeMl": 10.37,
     "selfIntersections": 0,
-    "simplifyMaxMm": 0.147,
+    "simplifyMaxMm": 0.128,
     "eulerExpected": 2,
     "why": "solid, no hole"
    },
@@ -339,9 +349,9 @@
     "pieces": 1,
     "euler": 2,
     "zeroAreaTriangles": 0,
-    "volumeMl": 11.97,
+    "volumeMl": 11.92,
     "selfIntersections": 0,
-    "simplifyMaxMm": 0.224,
+    "simplifyMaxMm": 0.198,
     "eulerExpected": 2,
     "why": "solid, no hole"
    },
@@ -395,9 +405,9 @@
     "pieces": 1,
     "euler": 2,
     "zeroAreaTriangles": 0,
-    "volumeMl": 21.42,
+    "volumeMl": 21.34,
     "selfIntersections": 0,
-    "simplifyMaxMm": 0.208,
+    "simplifyMaxMm": 0.24,
     "eulerExpected": 2,
     "why": "solid, no hole"
    },
@@ -409,9 +419,9 @@
     "pieces": 1,
     "euler": 2,
     "zeroAreaTriangles": 0,
-    "volumeMl": 24.08,
+    "volumeMl": 24.09,
     "selfIntersections": 0,
-    "simplifyMaxMm": 0.201,
+    "simplifyMaxMm": 0.205,
     "eulerExpected": 2,
     "why": "solid, no hole"
    },
@@ -423,9 +433,9 @@
     "pieces": 1,
     "euler": 2,
     "zeroAreaTriangles": 0,
-    "volumeMl": 19.02,
+    "volumeMl": 18.89,
     "selfIntersections": 0,
-    "simplifyMaxMm": 0.206,
+    "simplifyMaxMm": 0.189,
     "eulerExpected": 2,
     "why": "solid, no hole"
    },
@@ -437,9 +447,9 @@
     "pieces": 1,
     "euler": 2,
     "zeroAreaTriangles": 0,
-    "volumeMl": 18.7,
+    "volumeMl": 18.48,
     "selfIntersections": 0,
-    "simplifyMaxMm": 0.231,
+    "simplifyMaxMm": 0.222,
     "eulerExpected": 2,
     "why": "solid, no hole"
    },
@@ -546,17 +556,17 @@
     "trianglesCrossing": 0
    },
    "rib6/rib7": {
-    "closestMm": 4.62,
+    "closestMm": 4.63,
     "verticesInside": 0,
     "trianglesCrossing": 0
    },
    "rib7/rib8": {
-    "closestMm": 3.97,
+    "closestMm": 3.64,
     "verticesInside": 0,
     "trianglesCrossing": 0
    },
    "rib8/rib9": {
-    "closestMm": 6.94,
+    "closestMm": 5.75,
     "verticesInside": 0,
     "trianglesCrossing": 0
    },
@@ -574,7 +584,7 @@
   "pairsNote": "91 pairs: 56 have boxes within 10 mm and were tested, the others are further apart. The spine, collar bone, shoulder blade and calcified cartilage are only marked as neighbours here and are not built. The frozen pelvis of the same donor starts below slice 1690, more than 60 mm under the lowest rib. The frozen spine is the male donor, so it is not tested",
   "labelLeftOut": {
    "rib1": {
-    "percent": 0.4,
+    "percent": 0.5,
     "worst5mmPercent": 2,
     "atSlice": 1283,
     "watchedSlices": [
@@ -639,7 +649,7 @@
     ]
    },
    "rib6": {
-    "percent": 1.2,
+    "percent": 1.1,
     "worst5mmPercent": 3,
     "atSlice": 1368,
     "watchedSlices": [
@@ -665,8 +675,8 @@
     ]
    },
    "rib8": {
-    "percent": 1.7,
-    "worst5mmPercent": 11,
+    "percent": 1.6,
+    "worst5mmPercent": 16,
     "atSlice": 1406,
     "watchedSlices": [
      1404,
@@ -678,11 +688,11 @@
     ]
    },
    "rib9": {
-    "percent": 1.2,
-    "worst5mmPercent": 4,
-    "atSlice": 1432,
+    "percent": 1.5,
+    "worst5mmPercent": 42,
+    "atSlice": 1430,
     "watchedSlices": [
-     1430,
+     1427,
      1575
     ],
     "meshSlices": [
@@ -769,7 +779,7 @@
   },
   "size": {
    "rib1 length along the curve": {
-    "mm": 137.4,
+    "mm": 134.5,
     "published": null,
     "sd": null,
     "verdict": null,
@@ -783,14 +793,14 @@
     "source": "no reference used"
    },
    "rib2 length along the curve": {
-    "mm": 224.5,
+    "mm": 223.6,
     "published": null,
     "sd": null,
     "verdict": null,
     "source": "no reference used"
    },
    "rib2 longest straight line": {
-    "mm": 125.9,
+    "mm": 124.2,
     "published": null,
     "sd": null,
     "verdict": null,
@@ -839,7 +849,7 @@
     "source": "no reference used"
    },
    "rib6 length along the curve": {
-    "mm": 300.4,
+    "mm": 298.2,
     "published": null,
     "sd": null,
     "verdict": null,
@@ -853,7 +863,7 @@
     "source": "no reference used"
    },
    "rib7 length along the curve": {
-    "mm": 295.5,
+    "mm": 293.3,
     "published": null,
     "sd": null,
     "verdict": null,
@@ -867,7 +877,7 @@
     "source": "no reference used"
    },
    "rib8 length along the curve": {
-    "mm": 277.0,
+    "mm": 278.7,
     "published": null,
     "sd": null,
     "verdict": null,
@@ -881,14 +891,14 @@
     "source": "no reference used"
    },
    "rib9 length along the curve": {
-    "mm": 280.5,
+    "mm": 271.4,
     "published": null,
     "sd": null,
     "verdict": null,
     "source": "no reference used"
    },
    "rib9 longest straight line": {
-    "mm": 201.6,
+    "mm": 202.4,
     "published": null,
     "sd": null,
     "verdict": null,

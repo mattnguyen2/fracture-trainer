@@ -1,0 +1,257 @@
+{
+ "file": "own-t4.1a2c01f55f.glb",
+ "sha256": "1a2c01f55f64189b6ec71ba6496007f12d8962a3867e3980d3291ee06671e51e",
+ "bytes": 73468,
+ "frozen": "2026-12-31",
+ "rights": "All rights reserved for now (Mathew, 2026-12-21)",
+ "credit": "Courtesy of the U.S. National Library of Medicine",
+ "notCurrentNotice": "Made from NLM data; does not reflect the most current or accurate data available from NLM.",
+ "openModelUsed": false,
+ "comparedWithOpenModelBeforeFreeze": false,
+ "automation": "classical image processing only; no trained model",
+ "madeBy": "Claude Code for Mathew Nguyen; no hand painting",
+ "status": "not reviewed by a person with anatomy training",
+ "source": {
+  "dataset": "NLM Visible Human Female, normal CT",
+  "donor": "Visible Human Female (female, 59 years)",
+  "files": "c_vf1258-1370.fre.Z",
+  "from": "https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Female-Images/radiological/normalCT/",
+  "manifestSha256": "4330cb3ca29a10ca69321f2dd495759989183d77d1721c1e0c10d78073cc0f72",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
+  "termsCopySha256": "f1fb494447a54d2190e496410163c8e1fc138a601d83d8c124f267f7103026b3"
+ },
+ "tools": [
+  {
+   "name": "3D Slicer",
+   "version": "5.12.4",
+   "use": "its bundled Python, VTK, SimpleITK and scipy",
+   "licence": "3D Slicer licence (BSD-style)"
+  },
+  {
+   "name": "tools/own-model",
+   "configSha256": "db939f1e2ca4e1b50bee6df7d6dc84d77c7c770a44c5c6c962508ffb0e43342c",
+   "licence": "MIT"
+  },
+  {
+   "name": "cache lumbar/scripts and lumbar/up/scripts",
+   "sha256": {
+    "scripts/lum.py": "e1aa5463c0b8372c07e89884a13a31dbc18f38ca579530defb053c939f581d69",
+    "scripts/s2.py": "a2604d10ba91c193413873d24069ce049c53c6c50f0150509a67bf49a24bb04c",
+    "scripts/s4.py": "806500cf0b9cc229c7f4e9d6c6691e39410c876a81bad4ab9f38bc59e44f141a",
+    "up/scripts/vb.py": "17652b25f2fdcb842b36942fb9d5b776e9b3539ce6c9070479f9e14dc39b409f",
+    "up/scripts/build.py": "5a5801415655861a0a1e7dd9b1c11b69f34aaa85b97c2af797ae1dc928f760a2",
+    "up/scripts/score.py": "d3e41fef57954c13f5c219ebaf7f132ca559efe8c9beef117b88dc26dec9ffde",
+    "up/scripts/freeze.py": "e326589a24052f2d50bcf339cea88e51db284e206b119e500cda07b674d34d5a",
+    "up/t4/seeds.py": "2a0bc5be4f76b552bb184ef4c084a900d5f0847f8f697d95306e4378f4f4d7cb"
+   }
+  }
+ ],
+ "handPlaced": {
+  "seedPoints": 328,
+  "linesInsideTheBone": 9,
+  "note": "the box that sets the rib joint zones was also set by hand"
+ },
+ "levels": "T4 because it carries the fourth of the 12 frozen right ribs, and it sits on the frozen T5. Counting down from the skull on the same scan, with seven neck vertebrae, gives the same number.",
+ "tierC": {
+  "her-t4": "both sides where the ribs meet it and both side processes: the scan shows their walls less clearly than the rest. Also the top front edge, where a bridge of solid bone to T3 was split by hand: the scan shows no edge there",
+  "decided": "by the builder, to match T9 to T12. Under the two-thirds rule by number: facing rib 5 (3 mm) 53.5%, pedicle side wall left 63.2%, split through the front bridge, top 11.4%. The left borders rest on seed points, because the left ribs are not built. Not yet confirmed by Mathew"
+ },
+ "zones": {
+  "where": "node extras.zones: first triangle and count, this file only",
+  "seenPct": {
+   "whole": {
+    "seen": 86.8,
+    "control": 15.9,
+    "areaMm2": 7660
+   },
+   "left": {
+    "seen": 75.6,
+    "control": 15.6,
+    "areaMm2": 671
+   },
+   "right": {
+    "seen": 78.6,
+    "control": 13.7,
+    "areaMm2": 982
+   },
+   "front top": {
+    "seen": 18.2,
+    "control": 12.5,
+    "areaMm2": 144
+   },
+   "rest": {
+    "seen": 91.6,
+    "control": 15.4,
+    "areaMm2": 5863
+   }
+  },
+  "byPart": {
+   "whole": {
+    "points": 12000,
+    "seen": 86.7,
+    "faint": 78.0,
+    "control": 15.0
+   },
+   "body wall": {
+    "points": 1488,
+    "seen": 90.5,
+    "faint": 92.6,
+    "control": 12.1
+   },
+   "top plate": {
+    "points": 822,
+    "seen": 67.8,
+    "faint": 40.6,
+    "control": 19.1
+   },
+   "bottom plate": {
+    "points": 716,
+    "seen": 91.9,
+    "faint": 61.2,
+    "control": 17.5
+   },
+   "spinous": {
+    "points": 1400,
+    "seen": 97.5,
+    "faint": 98.1,
+    "control": 11.2
+   },
+   "facing rib 4 (3 mm)": {
+    "points": 664,
+    "seen": 73.2,
+    "faint": 68.2,
+    "control": 16.4
+   },
+   "facing rib 5 (3 mm)": {
+    "points": 127,
+    "seen": 53.5,
+    "faint": 45.7,
+    "control": 13.4
+   },
+   "pedicle side wall left": {
+    "points": 144,
+    "seen": 63.2,
+    "faint": 56.9,
+    "control": 16.0
+   },
+   "side processes left": {
+    "points": 936,
+    "seen": 76.2,
+    "faint": 75.5,
+    "control": 14.2
+   },
+   "upper facet left": {
+    "points": 796,
+    "seen": 84.9,
+    "faint": 73.5,
+    "control": 14.6
+   },
+   "pedicle side wall right": {
+    "points": 130,
+    "seen": 77.7,
+    "faint": 78.5,
+    "control": 18.5
+   },
+   "side processes right": {
+    "points": 1034,
+    "seen": 77.1,
+    "faint": 83.7,
+    "control": 12.6
+   },
+   "upper facet right": {
+    "points": 602,
+    "seen": 88.5,
+    "faint": 73.4,
+    "control": 12.1
+   },
+   "split through the front bridge, top": {
+    "points": 201,
+    "seen": 11.4,
+    "faint": 2.0,
+    "control": 12.9
+   },
+   "everything else": {
+    "points": 3757,
+    "seen": 91.3,
+    "faint": 78.2,
+    "control": 17.3
+   }
+  }
+ },
+ "knownFlaws": [
+  "Both end plates are levelled to remove streak ridges, 1.55 mm at most. Smoothed, not measured.",
+  "Side process and spinous process walls were found at 150 HU, below the 250 HU used elsewhere.",
+  "The left ribs 4 and 5 are not built. Their borders with this bone rest on seed points.",
+  "A bridge of solid bone about 15 mm wide joins the front edges of T3 and T4. The two are drawn apart along the plane of the disc behind it, with hand-placed points. The scan shows no edge there.",
+  "Lower right corner: the wall is fainter than 250 HU and rests on a line set by hand inside the bone."
+ ],
+ "notes": [
+  "Neighbours checked: right ribs 3, 4 and 5 (own-ribs-sternum.2102888386.glb), T5. T3 and the left ribs are only marked, not built.",
+  "Sizes were not judged: no sourced values in the repo.",
+  "Lying down, unloaded. Do not teach the curve of the standing spine from it.",
+  "Photographs were not used."
+ ],
+ "pose": [
+  "body frame of the frozen chest: a shift only, [5.15625, 1312.0, -37.96875] mm from the scan"
+ ],
+ "bones": [
+  {
+   "id": "her-t4",
+   "side": "middle",
+   "node": "own_thoracic_t4",
+   "variant": "Visible Human Female (female, 59 years)",
+   "repairs": [
+    "dropped 0.00 ml of loose pieces",
+    "wall fill and closing made 8.22 ml solid that the scan shows darker than 250 HU",
+    "faint wall, side: 0.70 ml added at 150 HU",
+    "faint wall, spin: 0.23 ml added at 150 HU",
+    "clearance beside neighbours: 0.32 ml taken off",
+    "streak ridges, top plate: levelled, moved 0.13 mm on average, 0.44 at the 95th percentile, 1.55 mm at most",
+    "streak ridges, bottom plate: levelled, moved 0.07 mm on average, 0.35 at the 95th percentile, 0.70 mm at most",
+    "smoothing moved points by 0.137 mm on average, 0.37 mm at most; volume 21.28 -> 21.27 ml",
+    "simplified 90200 -> 20000 triangles; error 0.008 mm mean, 0.06 mm max",
+    "simplified to 4000 triangles, joints stepped back"
+   ]
+  }
+ ],
+ "qa": {
+  "bones": {
+   "her-t4": {
+    "triangles": 4000,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "misorientedEdges": 0,
+    "pieces": 1,
+    "euler": 0,
+    "zeroAreaTriangles": 0,
+    "volumeMl": 21.23,
+    "selfIntersections": 0,
+    "lossMeanMm": 0.032,
+    "lossMaxMm": 0.77
+   }
+  },
+  "pairs": {
+   "her-t4/rib3": {
+    "closestMm": 8.06,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t4/rib4": {
+    "closestMm": 0.13,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t4/rib5": {
+    "closestMm": 0.13,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   },
+   "her-t4/her-t5": {
+    "closestMm": 0.47,
+    "pointsInside": 0,
+    "trianglesCrossing": 0
+   }
+  },
+  "fails": []
+ }
+}

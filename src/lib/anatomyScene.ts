@@ -26,7 +26,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { AnatomyLayer, AnatomyRegion, Tap } from "./anatomy";
 import { motionOK } from "./motion";
 
-const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ligamentTierC" | "jointCartilageTierC" | "ghost", number> = {
+const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ligamentTierC" | "jointCartilageTierC", number> = {
   bone: 0xe8dcc0,
   cartilage: 0x9db4c0,
   "joint-cartilage": 0x8fb8d0,
@@ -37,13 +37,11 @@ const COLOR: Record<AnatomyLayer | "context" | "selected" | "tierC" | "ligamentT
   tierC: 0xffffff,
   ligamentTierC: 0xc4f0e6,
   jointCartilageTierC: 0xc3dcea,
-  ghost: 0xa9a3e0,
   context: 0x8f8876,
   selected: 0x7dd3fc,
 };
 /** Paler colors for Tier C. */
 const PALE: Partial<Record<AnatomyLayer, keyof typeof COLOR>> = { ligament: "ligamentTierC", "joint-cartilage": "jointCartilageTierC" };
-const GHOST_OPACITY = 0.4;
 /** What is left of the other parts when one is shown alone. */
 const SOLO_OPACITY = 0.22;
 /** The page behind the model (canvas in globals.css): the far side sinks into it a little. */
@@ -103,16 +101,15 @@ export async function createAnatomyScene(
 
   const byId = new Map(region.structures.map((s) => [s.id, s]));
   const byNode = new Map(region.structures.flatMap((s) => (s.nodes ?? []).map((n) => [n, s.id])));
-  /** `opacity` is the part's own, `alpha` is on screen now, `goal` is where it is heading: 0 is hidden. */
-  const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial; color: number; opacity: number; alpha: number; goal: number }[] = [];
+  /** `alpha` is on screen now, `goal` is where it is heading: 0 is hidden. */
+  const parts: { mesh: Mesh; id: string; material: MeshStandardMaterial; color: number; alpha: number; goal: number }[] = [];
   const addPart = (mesh: Mesh, id: string) => {
     const s = byId.get(id);
-    const color = COLOR[!s ? "context" : s.ghost ? "ghost" : s.tier === "C" || mesh.geometry.userData.tier === "C" ? (PALE[s.layer] ?? "tierC") : s.layer];
-    const opacity = s?.ghost ? GHOST_OPACITY : 1;
-    const material = new MeshStandardMaterial({ color, roughness: 0.95, opacity, transparent: opacity < 1, depthWrite: opacity === 1 });
+    const color = COLOR[!s ? "context" : s.tier === "C" || mesh.geometry.userData.tier === "C" ? (PALE[s.layer] ?? "tierC") : s.layer];
+    const material = new MeshStandardMaterial({ color, roughness: 0.95 });
     mesh.material = material;
     mesh.visible = false;
-    parts.push({ mesh, id, material, color, opacity, alpha: 0, goal: 0 });
+    parts.push({ mesh, id, material, color, alpha: 0, goal: 0 });
   };
   const meshesOf = (root: Object3D) => {
     const found: { mesh: Mesh; id: string }[] = [];
@@ -176,7 +173,7 @@ export async function createAnatomyScene(
         p.material.needsUpdate = true;
       }
       // A solid part stays solid to itself while it fades. One that settles see-through does not hide what is behind it.
-      p.material.depthWrite = p.opacity === 1 && p.goal !== SOLO_OPACITY;
+      p.material.depthWrite = p.goal !== SOLO_OPACITY;
     }
     if (turn) {
       turn.at = Math.min(1, turn.at + ms / TURN_MS);
@@ -295,7 +292,7 @@ export async function createAnatomyScene(
       p.material.color.set(on ? COLOR.selected : p.color);
       p.material.emissive.set(on ? COLOR.selected : 0x000000);
       p.material.emissiveIntensity = on ? 0.1 : 0;
-      p.goal = !shown(p.id) ? 0 : alone && lit !== null && !on ? SOLO_OPACITY : p.opacity;
+      p.goal = !shown(p.id) ? 0 : alone && lit !== null && !on ? SOLO_OPACITY : 1;
     }
     draw();
   };

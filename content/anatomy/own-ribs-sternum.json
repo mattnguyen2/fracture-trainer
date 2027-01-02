@@ -3,15 +3,15 @@
   "title": "Ribs and sternum",
   "packs": [],
   "note": "Right side only, with rib cartilage 1 to 10. Do not judge the shape or thickness of the cartilage. Courtesy of the U.S. National Library of Medicine. This model does not reflect the most current or accurate data available from NLM.",
-  "limits": "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor. The Cartilage switch says coming soon, but the rib cartilage already shows with the bones.",
+  "limits": "The gaps between rib, cartilage and sternum are set by us, not seen. Calcified spots are counted as cartilage. Cartilage 8 runs higher than usual in this donor. The Cartilage switch says coming soon, but the rib cartilage already shows with the bones. The heads of ribs 6 to 9 were corrected on 2026-12-29, and those of ribs 1 and 2 on 2026-12-31.",
   "reviewStatus": "pending",
   "donor": {
     "id": "Visible Human Female",
     "label": "Donor: one woman, 59 (Visible Human Female). One person's bones, not an average."
   },
   "frozen": {
-    "file": "own-ribs-sternum.9816f1b494.glb",
-    "sha256": "9816f1b4944fe371dea03fc5aa88de2f894fedd9976924ecb4cdca7ab238a546",
+    "file": "own-ribs-sternum.c0c1826395.glb",
+    "sha256": "c0c1826395edca5e7f45f6f5c32a525215aa1f4e6e7852549ec8915c3cd41e5f",
     "triangles": 70398,
     "provenance": "tools/own-model/provenance/own-ribs-sternum.json",
     "with": [
@@ -27,9 +27,9 @@
     "Teaching lines and a source for each bone's name: none recorded."
   ],
   "model": {
-    "src": "/models/own-ribs-sternum.99290b2add.glb",
+    "src": "/models/own-ribs-sternum.72f2c46c85.glb",
     "attributionId": "attr-3d-12",
-    "bytes": 351236,
+    "bytes": 351172,
     "triangles": 70398
   },
   "fallbackImage": {
@@ -106,6 +106,7 @@
       ],
       "side": "right",
       "triangles": 3200,
+      "tierCEdge": "Where its head meets the first thoracic vertebra, the border hardly shows in the scan.",
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],
@@ -181,6 +182,7 @@
       ],
       "side": "right",
       "triangles": 4600,
+      "tierCEdge": "Where its head meets the fifth thoracic vertebra, the border hardly shows in the scan.",
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],
@@ -196,6 +198,7 @@
       ],
       "side": "right",
       "triangles": 4600,
+      "tierCEdge": "Where its head meets the sixth thoracic vertebra, the border hardly shows in the scan.",
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],
@@ -211,6 +214,7 @@
       ],
       "side": "right",
       "triangles": 4600,
+      "tierCEdge": "Where its head meets the seventh thoracic vertebra, the border hardly shows in the scan.",
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],
@@ -226,6 +230,7 @@
       ],
       "side": "right",
       "triangles": 4400,
+      "tierCEdge": "Where its head meets the eighth thoracic vertebra, the border hardly shows in the scan.",
       "sources": [
         "NLM Visible Human Female, normal CT"
       ],
